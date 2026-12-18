@@ -57,7 +57,9 @@ _MONTHS = Decimal(12)
 type _Inputs = dict[str, Decimal | str]
 
 
-def _ended(event: NoticeIndemnityEvent, terms: NoticeTerms, ctx: _EventHandlerCtx) -> date:
+def _ended(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, ctx: _EventHandlerCtx
+) -> date:
     """Return the last day of the employment, the event checked against it.
 
     Returns:
@@ -161,7 +163,9 @@ def handle_fixed_term_end(
     left = months_left(ended, term)
     if not left:
         return EventEffect(
-            decisions=[_decision(terms, rule, "fixed_term_ended_at_term", _ZERO, inputs)]
+            decisions=[
+                _decision(terms, rule, "fixed_term_ended_at_term", _ZERO, inputs)
+            ]
         )
     stated = _cause(terms)
     if isinstance(stated, EventEffect):

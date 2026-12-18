@@ -13,7 +13,7 @@ from ccnl_engine.compensation.change.rules import (
     segment_shares,
 )
 from ccnl_engine.compensation.element.services import _resolve_chain
-from ccnl_engine.compensation.seasonal.chain import with_seasonal_supplement
+from ccnl_engine.compensation.seasonal.rules import with_seasonal_supplement
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.lodging.chain import with_lodging
 from ccnl_engine.pay_item.services import _hours_value

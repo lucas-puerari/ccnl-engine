@@ -166,7 +166,12 @@ class TimeSupplements(BaseModel):
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
     paid immediately when the worker elects rest instead of payment; it does
     not value the deferred base hours or track a rest balance. Its provenance
-    identifies the bank clause, separately from the overtime band.
+    identifies the bank clause, separately from the overtime band.  A share
+    of 0 pays nothing now: the rest of equal length replaces the whole
+    treatment (Turismo art. 123 c. 1: "anziché al trattamento economico").
+    ``overtime_bank_fixed_term_only`` keeps the bank to the fixed-term
+    workers (Turismo art. 123: "per i lavoratori stagionali"): another
+    worker's banked hours have no bank rule.
     ``overtime_bands`` is an ordered list of :class:`OvertimeBand` entries.
     All applicable bands accumulate (no "first match wins" truncation) unless
     a CCNL-specific note says otherwise.  ``supplement_bands`` are the
@@ -192,9 +197,10 @@ class TimeSupplements(BaseModel):
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     overtime_bank_share: Decimal | None = Field(
-        default=None, gt=Decimal(0), le=Decimal(1)
+        default=None, ge=Decimal(0), le=Decimal(1)
     )
     overtime_bank_provenance: RuleProvenance | None = None
+    overtime_bank_fixed_term_only: bool = False
     supplement_bands: tuple[SupplementBand, ...] = Field(default=())
     overtime_exempt_quota: OvertimeExemptQuota | None = None
     supplementary_excess: SupplementaryExcess | None = None

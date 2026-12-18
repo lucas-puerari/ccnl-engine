@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-18 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -88,6 +88,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 79 c. 5 supplementary hours of part-time workers | confirmed | Art. 79 c. 5 (PDF p. 80) applies a flat 30% to the pay of the supplementary hours for the thirteenth, fourteenth, ferie and TFR; the renewal of 5 June 2024 (p. 14) adds only c. 6 on consolidating continuous supplementary work. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 82-83 elastic clauses of part-time workers | confirmed | Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay left to the term of a fixed-term contract ended early, arts. 96-97 | confirmed | Art. 96 c. 1 and art. 97 c. 1 (PDF pp. 87-88), read on the page text: the whole pay from the end to the agreed term on an unjustified early end, half of it when a seasonal business closes or reduces the staff for just cause, nothing when the employer gives another like occupation; the 2024 renewal does not replace arts. 95-97. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The seasonal business of art. 89 c. 1 | confirmed | Art. 89 c. 1 (PDF p. 85) defines the aziende di stagione as those with one or more periods of closing to the public in the year. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The supplement of the fixed-term pay in a seasonal business, art. 95 | confirmed | Art. 95 c. 1 (PDF p. 87), read on the page text, raises the pay of the fixed-term staff of a seasonal public establishment by 20% for an engagement up to one month, 15% up to two months and 8% beyond, provincial agreements more favourable kept; the 2024 renewal does not replace it. |
 
 ## Salary table
 

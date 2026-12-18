@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-05 |
-| **Last review** | 2026-12-18 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -86,6 +86,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | leave accrual of a partial month | confirmed | Art. 225 c. 1 (p. 183): the days worked of a partial month accrue in 26ths for ferie and permessi as for the 13th and 14th; the month credit was missing, so a partial month accrued nothing. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of the open-ended staff of a seasonal business, arts. 205, 210 and 261 | confirmed | Art. 210 (p. 179, aziende alberghiere) and art. 261 (p. 199, complessi turistico-ricettivi dell'aria aperta), read on the page images, set 15 days of notice for the open-ended staff of a seasonal business; art. 205 defines it as a business with a closing period in the year. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Accordo apprendistato 2012 art. 1 c. 4 (p. 2) sets 30 days of notice from the end of the training for the party that withdraws. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay left to the term of a fixed-term contract ended early, arts. 211 and 262 | confirmed | Art. 211 c. 1 (p. 180, aziende alberghiere) and art. 262 c. 1 (p. 199, complessi all'aria aperta), read on the page text, owe a fixed-term worker dismissed without just cause, or by a closure by the employer's fault, the pay from the dismissal to the end of the engagement, less the sums already received; nothing for a closure for just cause (art. 213 leaves force majeure to the local organisations). |
+| 2026-12-19 | claude-opus-5-5 (ai) | The compensatory rest of the overtime of a seasonal worker, art. 123 | confirmed | Art. 123 (p. 120), read on the page text: a seasonal worker's overtime may be rested for an equal time at the term in place of the economic treatment of art. 122, the term extended by it; the ratei of the part month go by 26ths, the TFR excluded from that criterion; a written opt-out at hire keeps the pay. |
 
 ## Salary table
 

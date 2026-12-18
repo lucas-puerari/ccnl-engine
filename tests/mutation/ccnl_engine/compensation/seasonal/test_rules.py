@@ -8,8 +8,8 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.seasonal.chain import engagement_rate
 from ccnl_engine.compensation.seasonal.models import SeasonalBand, SeasonalSupplement
+from ccnl_engine.compensation.seasonal.rules import engagement_rate
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
 _SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)

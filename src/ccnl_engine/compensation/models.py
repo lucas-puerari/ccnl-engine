@@ -32,10 +32,7 @@ from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
 from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
 from ccnl_engine.fund.assistance.models import AssistanceContribution
 from ccnl_engine.fund.health.models import ContractualFund, check_share
-from ccnl_engine.fund.models import (
-    ContractualFundContribution,
-    EmployerFund,
-)
+from ccnl_engine.fund.models import ContractualFundContribution, EmployerFund
 from ccnl_engine.fund.solidarity.models import SolidarityFund
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.seniority.models import SeniorityIncrements
@@ -103,10 +100,8 @@ class CCNLParameters(BaseModel):
     tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
     raising the minimo (L. 199/2025);
     ``health_funds``, with their elemento distinto; ``hourly_pay``,
-    ``fixed_term_pay`` (operai edilizia, OTD); ``seasonal_supplement``: the
-    raise of the pay of a fixed-term worker of a seasonal business by the
-    length of the engagement (Pubblici esercizi art. 95);
-    ``loyalty_premium`` (fedeltà).
+    ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà);
+    ``seasonal_supplement`` (seasonal fixed terms, Pubblici esercizi art. 95).
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).

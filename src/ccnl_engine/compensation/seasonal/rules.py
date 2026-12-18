@@ -103,4 +103,6 @@ def with_seasonal_supplement(
     rate = engagement_rate(rule, period.started_on, contract.term_ends_on)
     elements = chain.base + chain.seniority + chain.allowances_total
     amount = money(elements * rate)
-    return replace(chain, allowances=(*chain.allowances, (_element(amount, rate), amount)))
+    return replace(
+        chain, allowances=(*chain.allowances, (_element(amount, rate), amount))
+    )

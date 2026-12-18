@@ -34,7 +34,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.compensation.seasonal.chain import SEASONAL_SUPPLEMENT
+from ccnl_engine.compensation.seasonal.rules import SEASONAL_SUPPLEMENT
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.inputs import (

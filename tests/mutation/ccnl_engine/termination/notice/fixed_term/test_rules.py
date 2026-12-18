@@ -26,7 +26,14 @@ _CLOSURE = DismissalGround.CLOSURE
         (date(2026, 10, 2), date(2026, 9, 30), "0"),
         (date(2026, 1, 31), date(2026, 3, 15), "1.5"),
     ],
-    ids=["month-and-half", "whole-months", "half-month", "at-term", "past-term", "february"],
+    ids=[
+        "month-and-half",
+        "whole-months",
+        "half-month",
+        "at-term",
+        "past-term",
+        "february",
+    ],
 )
 def test_months_left_count_months_and_thirtieths(
     ended: date, term: date, months: str
@@ -63,7 +70,7 @@ def test_the_share_owed(
     cause: TerminationCause,
     just: bool | None,
     ground: DismissalGround | None,
-    seasonal: bool,  # noqa: FBT001
+    seasonal: bool,
     share: str | None,
 ) -> None:
     """All on an unjustified dismissal, the closure share on a seasonal closure."""

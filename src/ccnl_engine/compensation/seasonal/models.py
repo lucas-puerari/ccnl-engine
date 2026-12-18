@@ -57,8 +57,10 @@ class SeasonalSupplement(BaseModel):
     def _ordered(self) -> Self:
         *bounded, last = (b.up_to_months for b in self.bands)
         ceilings = [c for c in bounded if c is not None]
-        if last is not None or len(ceilings) < len(bounded) or ceilings != sorted(
-            set(ceilings)
+        if (
+            last is not None
+            or len(ceilings) < len(bounded)
+            or ceilings != sorted(set(ceilings))
         ):
             msg = "seasonal bands must grow in months, the last open-ended"
             raise ValueError(msg)

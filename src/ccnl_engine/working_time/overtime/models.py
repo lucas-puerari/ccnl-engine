@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
@@ -119,15 +120,26 @@ class CCNLOvertimeBands:
         """Return the bands of the run's CCNL, level and employer.
 
         Returns:
-            :meth:`of` with the competence year, the level and the headcount.
+            :meth:`of` with the competence year, the level and the headcount;
+            without the bank rule for a worker not on a fixed term when the
+            CCNL keeps the bank to the fixed-term workers.
         """
-        return cls.of(
+        bands = cls.of(
             ctx.contract.ccnl,
             ctx.contract.tctx.competence.year,
             ctx.request.level_code,
             ctx.request.employer.headcount.value,
             ctx.request.roles,
         )
+        rules = ctx.contract.ccnl.work_rules
+        supplements = None if rules is None else rules.time_supplements
+        if (
+            supplements is not None
+            and supplements.overtime_bank_fixed_term_only
+            and not isinstance(ctx.request.contract_type, FixedTerm)
+        ):
+            return replace(bands, bank_share=None, bank_source=None)
+        return bands
 
     def require_roles(self, event: OvertimeEvent) -> None:
         """Block an event without a multiplier a band of a role pays apart.

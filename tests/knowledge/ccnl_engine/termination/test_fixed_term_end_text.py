@@ -158,7 +158,11 @@ def test_fipe_pays_the_term_left_on_an_unjustified_early_end() -> None:
 @pytest.mark.parametrize(
     ("ground", "business", "expected"),
     [
-        (DismissalGround.CLOSURE, "seasonal", ("fixed_term_end_indemnity_due", "1599.60")),
+        (
+            DismissalGround.CLOSURE,
+            "seasonal",
+            ("fixed_term_end_indemnity_due", "1599.60"),
+        ),
         (
             DismissalGround.JUSTIFIED_REASON,
             "seasonal",

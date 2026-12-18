@@ -655,9 +655,15 @@
       "discriminant": "seasonal",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for fixed_term/seasonal; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_an_unstated_term_of_a_seasonal_worker_is_a_missing_fact",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[one-month-20]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[ordinary-business]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[season-8]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]"
+      ],
+      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is not modelled."
     },
     {
       "id": "fixed_term_seasonal_caution_withholding",
@@ -672,7 +678,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Territorially defined cautionary withholding, maximum 50% of seasonal supplement and repayable on contractual completion. Implement and collect a variant-specific test."
+      "remediation": "Art. 97 cc. 2-3 (PDF p. 88) lets the employer withhold, against an unjustified early resignation, an amount 'determinata dai contratti integrativi territoriali' up to 50% of the art. 95 supplement, repaid at the term: the measure is territorial, no national amount exists. Collect the applicable provincial agreement and model the withholding and its repayment on the seasonal supplement."
     },
     {
       "id": "fixed_term_seasonal_early_closure",
@@ -685,9 +691,14 @@
       "discriminant": "seasonal_early_closure",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Seasonal closure: half remaining contractual wage absent equivalent replacement work. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[closure]",
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[not-seasonal]",
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[staff-reduction]",
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_half_on_a_seasonal_closure_for_just_cause[worker-fault]"
+      ],
+      "remediation": "Recheck work_rules.notice.fixed_term_end.closure_share against art. 96 c. 1 (PDF p. 88) at the next renewal: half the pay left to the term, read as the pay the closure takes away; art. 96 c. 2 (epidemics, left to the unions) is not modelled."
     },
     {
       "id": "fixed_term_seasonal_early_termination",
@@ -700,9 +711,11 @@
       "discriminant": "seasonal_early_termination",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Unjustified premature fixed-term termination: remaining agreed wage absent equivalent replacement work. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_fipe_pays_the_term_left_on_an_unjustified_early_end"
+      ],
+      "remediation": "Recheck work_rules.notice.fixed_term_end against art. 97 c. 1 (PDF p. 88) at the next renewal; another like occupation for the same time and pay owes nothing: the employer states no event."
     },
     {
       "id": "fourteenth_month_all",
@@ -1319,7 +1332,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement and test overtime/seasonal_compensatory_rest with article 127 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 127 (PDF p. 100): the seasonal worker's overtime rested for an equal time at the term, the term extended. The engine bank of time_supplements.overtime_bank_share 0 with overtime_bank_fixed_term_only (as Turismo art. 123) covers c. 1; c. 3 counts the part month of the extended contract in 26ths of a twelfth for ferie, 13th and 14th, while this CCNL counts part months as cumulated fractions (arts. 183-184): implement a per-contract accrual override for a fixed term ended after FixedTerm.term_ends_on, then load the bank and collect a scenario."
     },
     {
       "id": "parental_leave_hourly",

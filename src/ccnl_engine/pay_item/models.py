@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
-from ccnl_engine.pay_item.selection.policies import CompetencePeriod, PolicyDecision
-from ccnl_engine.pay_item.voce.models import VoceView
+from ccnl_engine.pay_item.base.models import PayItemBase
 
 __all__ = [
     "AbsenceDeduction",
@@ -47,99 +45,84 @@ __all__ = [
 ]
 
 
-class _PayItemBase(VoceView, BaseModel):
-    """Common fields shared by all PayItem variants, with their voce."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    item_id: str
-    competence_period: CompetencePeriod
-    payment_date: date
-    quantity: Decimal = Field(ge=Decimal(0))
-    amount: Decimal
-    source: str = ""
-    attributes: tuple[tuple[str, str], ...] = ()
-    policy_decision: PolicyDecision | None = None
-
-
-class BaseSalaryEarning(_PayItemBase):
+class BaseSalaryEarning(PayItemBase):
     """Monthly base salary at the contracted CCNL table rate."""
 
     kind: Literal["base_salary_earning"] = "base_salary_earning"
 
 
-class FixedAllowanceEarning(_PayItemBase):
+class FixedAllowanceEarning(PayItemBase):
     """Fixed monthly allowance (indennità fissa) from the CCNL."""
 
     kind: Literal["fixed_allowance_earning"] = "fixed_allowance_earning"
     allowance_code: str = ""
 
 
-class LoyaltyPremiumEarning(_PayItemBase):
+class LoyaltyPremiumEarning(PayItemBase):
     """Annual loyalty premium, excluded from extra-month pay."""
 
     kind: Literal["loyalty_premium_earning"] = "loyalty_premium_earning"
 
 
-class SeniorityEarning(_PayItemBase):
+class SeniorityEarning(PayItemBase):
     """Seniority increment (scatto di anzianità)."""
 
     kind: Literal["seniority_earning"] = "seniority_earning"
     seniority_count: int = 0
 
 
-class OvertimeEarning(_PayItemBase):
+class OvertimeEarning(PayItemBase):
     """Overtime supplement (straordinario / supplementare)."""
 
     kind: Literal["overtime_earning"] = "overtime_earning"
     hours: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class NightHolidayShiftEarning(_PayItemBase):
+class NightHolidayShiftEarning(PayItemBase):
     """Night, holiday or shift supplement."""
 
     kind: Literal["night_holiday_shift_earning"] = "night_holiday_shift_earning"
     hours: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class BonusEarning(_PayItemBase):
+class BonusEarning(PayItemBase):
     """One-time bonus payment (una tantum, gratifica), or a sales commission."""
 
     kind: Literal["bonus_earning", "commission_earning"] = "bonus_earning"
 
 
-class ProductivityBonusEarning(_PayItemBase):
+class ProductivityBonusEarning(PayItemBase):
     """Productivity bonus (PdR — premio di risultato)."""
 
     kind: Literal["productivity_bonus_earning"] = "productivity_bonus_earning"
 
 
-class ContractRenewalArrears(_PayItemBase):
+class ContractRenewalArrears(PayItemBase):
     """Arrears from a CCNL contract renewal (arretrati contrattuali)."""
 
     kind: Literal["contract_renewal_arrears"] = "contract_renewal_arrears"
 
 
-class OneOffEarning(_PayItemBase):
+class OneOffEarning(PayItemBase):
     """Any one-off payment not covered by a more specific variant."""
 
     kind: Literal["one_off_earning"] = "one_off_earning"
 
 
-class ExtraMonthEarning(_PayItemBase):
+class ExtraMonthEarning(PayItemBase):
     """Extra-month contractual payment: tredicesima (13) or quattordicesima (14)."""
 
     kind: Literal["extra_month_earning"] = "extra_month_earning"
     month_number: int = Field(ge=13, le=14)
 
 
-class RaccordoElementEarning(_PayItemBase):
+class RaccordoElementEarning(PayItemBase):
     """Elemento di Raccordo Contrattuale paid with the tredicesima."""
 
     kind: Literal["raccordo_element_earning"] = "raccordo_element_earning"
 
 
-class HourlyPercentageEarning(_PayItemBase):
+class HourlyPercentageEarning(PayItemBase):
     """Percentage of the hourly elements on the ordinary hours worked.
 
     The riposi annui paid with the pay, or the ferie and gratifica
@@ -150,7 +133,7 @@ class HourlyPercentageEarning(_PayItemBase):
     kind: Literal["hourly_percentage_earning"] = "hourly_percentage_earning"
 
 
-class PublicTfrReduction(_PayItemBase):
+class PublicTfrReduction(PayItemBase):
     """Reduction of the gross of a public employee under the TFR at INPS.
 
     DPCM 20 dicembre 1999 art. 1 c. 3: the gross is reduced by the 2.50%
@@ -160,7 +143,7 @@ class PublicTfrReduction(_PayItemBase):
     kind: Literal["public_tfr_reduction"] = "public_tfr_reduction"
 
 
-class FringeBenefitItem(_PayItemBase):
+class FringeBenefitItem(PayItemBase):
     """Non-cash fringe benefit (auto, insurance, etc.).
 
     ``threshold_annual`` is the applicable exemption (L. 207/2024 art. 1
@@ -174,13 +157,13 @@ class FringeBenefitItem(_PayItemBase):
     taxable_amount: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class StandbyEarning(_PayItemBase):
+class StandbyEarning(PayItemBase):
     """Standby pay at the CCNL rates, or an intermittent availability allowance."""
 
     kind: Literal["standby_earning", "availability_earning"] = "standby_earning"
 
 
-class TravelAllowanceItem(_PayItemBase):
+class TravelAllowanceItem(PayItemBase):
     """Cash travel allowance with exempt and taxable amounts.
 
     ``exempt_amount`` is below the art. 51 c. 5 TUIR daily cap;
@@ -192,103 +175,103 @@ class TravelAllowanceItem(_PayItemBase):
     taxable_amount: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class WelfareItem(_PayItemBase):
+class WelfareItem(PayItemBase):
     """Welfare / flexible benefit (buoni pasto, rimborsi welfare)."""
 
     kind: Literal["welfare_item"] = "welfare_item"
 
 
-class AbsenceDeduction(_PayItemBase):
+class AbsenceDeduction(PayItemBase):
     """Deduction for unpaid absence days."""
 
     kind: Literal["absence_deduction"] = "absence_deduction"
     absence_days: Decimal = Field(ge=Decimal(0))
 
 
-class LeaveSettlementItem(_PayItemBase):
+class LeaveSettlementItem(PayItemBase):
     """Settlement or accrual of paid leave (ferie / permessi)."""
 
     kind: Literal["leave_settlement_item"] = "leave_settlement_item"
 
 
-class SicknessItem(_PayItemBase):
+class SicknessItem(PayItemBase):
     """Sick-pay integration or deduction (malattia)."""
 
     kind: Literal["sickness_item"] = "sickness_item"
     sick_days: Decimal = Field(ge=Decimal(0))
 
 
-class SicknessInpsItem(_PayItemBase):
+class SicknessInpsItem(PayItemBase):
     """INPS sickness indemnity the employer advances (indennità di malattia)."""
 
     kind: Literal["sickness_inps_item"] = "sickness_inps_item"
     sick_days: Decimal = Field(ge=Decimal(0))
 
 
-class MaternityItem(_PayItemBase):
+class MaternityItem(PayItemBase):
     """Maternity leave indemnity (maternità INPS)."""
 
     kind: Literal["maternity_item"] = "maternity_item"
     absence_days: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class WorkInjuryItem(_PayItemBase):
+class WorkInjuryItem(PayItemBase):
     """Work-injury indemnity (infortunio INAIL)."""
 
     kind: Literal["work_injury_item"] = "work_injury_item"
     absence_days: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class AbsenceIntegrationItem(_PayItemBase):
+class AbsenceIntegrationItem(PayItemBase):
     """Employer pay of an insured absence: the CCNL top-up, the waiting period."""
 
     kind: Literal["absence_integration_item"] = "absence_integration_item"
     absence_days: Decimal = Field(default=Decimal(0), ge=Decimal(0))
 
 
-class EmployeeWithholdingItem(_PayItemBase):
+class EmployeeWithholdingItem(PayItemBase):
     """Employee withholding (ritenuta personale a carico dipendente)."""
 
     kind: Literal["employee_withholding_item"] = "employee_withholding_item"
 
 
-class EmployerContributionItem(_PayItemBase):
+class EmployerContributionItem(PayItemBase):
     """Employer social contribution entry (INPS, INAIL, fund)."""
 
     kind: Literal["employer_contribution_item"] = "employer_contribution_item"
 
 
-class NoticeIndemnityItem(_PayItemBase):
+class NoticeIndemnityItem(PayItemBase):
     """Indemnity of the notice not given (indennità sostitutiva del preavviso)."""
 
     kind: Literal["notice_indemnity_item"] = "notice_indemnity_item"
 
 
-class FixedTermIndemnityItem(_PayItemBase):
+class FixedTermIndemnityItem(PayItemBase):
     """Pay left to the term of a fixed-term contract ended before it."""
 
     kind: Literal["fixed_term_indemnity_item"] = "fixed_term_indemnity_item"
 
 
-class TfrAccrualItem(_PayItemBase):
+class TfrAccrualItem(PayItemBase):
     """TFR accrual for the period (quota TFR maturata)."""
 
     kind: Literal["tfr_accrual_item"] = "tfr_accrual_item"
 
 
-class TfrSettlementItem(_PayItemBase):
+class TfrSettlementItem(PayItemBase):
     """TFR settlement on contract end (liquidazione TFR)."""
 
     kind: Literal["tfr_settlement_item"] = "tfr_settlement_item"
 
 
-class TaxCreditItem(_PayItemBase):
+class TaxCreditItem(PayItemBase):
     """Tax credit applied to IRPEF (detrazione lavoro, familiare, ecc.)."""
 
     kind: Literal["tax_credit_item"] = "tax_credit_item"
 
 
-class TaxRefundItem(_PayItemBase):
+class TaxRefundItem(PayItemBase):
     """Tax returned to the worker by the conguaglio: IRPEF or surtax."""
 
     kind: Literal["tax_refund_item"] = "tax_refund_item"

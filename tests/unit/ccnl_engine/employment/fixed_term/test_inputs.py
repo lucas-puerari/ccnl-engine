@@ -71,5 +71,5 @@ def test_the_term_is_a_date() -> None:
     """The agreed term is stored, and a value that is not a date is refused."""
     assert FixedTerm().term_ends_on is None
     assert FixedTerm(term_ends_on=date(2026, 9, 30)).term_ends_on == date(2026, 9, 30)
-    with pytest.raises(InvalidInputError, match="FixedTerm.term_ends_on"):
+    with pytest.raises(InvalidInputError, match=r"FixedTerm\.term_ends_on"):
         FixedTerm(term_ends_on="2026-09-30")  # type: ignore[arg-type]
