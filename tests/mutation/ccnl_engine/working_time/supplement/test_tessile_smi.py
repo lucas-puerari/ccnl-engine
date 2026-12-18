@@ -41,6 +41,7 @@ def _amount(result: object, capability: str) -> Decimal | None:
     return amount
 
 
+@pytest.mark.census("tessile-smi")
 @pytest.mark.parametrize(("before", "amount"), [("40", "57.84"), ("43", "59.99")])
 def test_daytime_overtime_rises_past_five_weekly_hours(
     before: str, amount: str
@@ -67,6 +68,7 @@ def _night(roles: frozenset[str]) -> Decimal | None:
     return _amount(result, "night_work")
 
 
+@pytest.mark.census("tessile-smi")
 @pytest.mark.parametrize(
     ("roles", "amount"),
     [(frozenset(), "37.71"), (frozenset({"permanent_night"}), "38.99")],
