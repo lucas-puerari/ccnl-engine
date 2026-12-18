@@ -1,5 +1,3698 @@
 {
   "schema_version": 1,
   "ccnl_id": "elettrico-elettricita-futura",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice",
+      "institute": "annual_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "apprentice",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply contractual leave to apprentices."
+    },
+    {
+      "id": "annual_leave_first_year",
+      "institute": "annual_leave",
+      "variant": "first_year",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 31"
+      },
+      "discriminant": "first_year",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue proportional leave in year of hiring."
+    },
+    {
+      "id": "annual_leave_horizontal_part_time",
+      "institute": "annual_leave",
+      "variant": "horizontal_part_time",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "horizontal_part_time",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep days of horizontal part-time annual leave unprorated."
+    },
+    {
+      "id": "annual_leave_seniority_five_days",
+      "institute": "annual_leave",
+      "variant": "seniority_five_days",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 31"
+      },
+      "discriminant": "seniority_five_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "annual_leave_sickness_interrupts",
+      "institute": "annual_leave",
+      "variant": "sickness_interrupts",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 31"
+      },
+      "discriminant": "sickness_interrupts",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Interrupt annual leave for illness >=3 days or hospital >=24h."
+    },
+    {
+      "id": "annual_leave_six_day_week",
+      "institute": "annual_leave",
+      "variant": "six_day_week",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 31"
+      },
+      "discriminant": "six_day_week",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24-26 days based on seniority for six-day schedule."
+    },
+    {
+      "id": "base_salary_appendix_apprentice_levels_1_6",
+      "institute": "base_salary",
+      "variant": "appendix_apprentice_levels_1_6",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_apprentice_levels_1_6",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_apprentice_levels_1_6 per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_apprentice_levels_3_5",
+      "institute": "base_salary",
+      "variant": "appendix_apprentice_levels_3_5",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_apprentice_levels_3_5",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_apprentice_levels_3_5 per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "appendix_daily_hourly_divisors",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.34-38"
+      },
+      "discriminant": "appendix_daily_hourly_divisors",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_daily_hourly_divisors per Arts.34-38, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_dual_apprentice_full",
+      "institute": "base_salary",
+      "variant": "appendix_dual_apprentice_full",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_dual_apprentice_full",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_dual_apprentice_full per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_dual_apprentice_its",
+      "institute": "base_salary",
+      "variant": "appendix_dual_apprentice_its",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_dual_apprentice_its",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_dual_apprentice_its per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_dual_apprentice_training",
+      "institute": "base_salary",
+      "variant": "appendix_dual_apprentice_training",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_dual_apprentice_training",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_dual_apprentice_training per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_probation",
+      "institute": "base_salary",
+      "variant": "appendix_probation",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.12 bis-14"
+      },
+      "discriminant": "appendix_probation",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_probation per Arts.12 bis-14, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_probation_termination",
+      "institute": "base_salary",
+      "variant": "appendix_probation_termination",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.14-15"
+      },
+      "discriminant": "appendix_probation_termination",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_probation_termination per Arts.14-15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_promotion_protection",
+      "institute": "base_salary",
+      "variant": "appendix_promotion_protection",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.38 table"
+      },
+      "discriminant": "appendix_promotion_protection",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_promotion_protection per Art.38 table, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_appendix_q_to_vi_tranches",
+      "institute": "base_salary",
+      "variant": "appendix_q_to_vi_tranches",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.38 table"
+      },
+      "discriminant": "appendix_q_to_vi_tranches",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appendix_q_to_vi_tranches per Art.38 table, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_divisors",
+      "institute": "base_salary",
+      "variant": "divisors",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.hourly_divisor.periods[0].value",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "base_salary_four_tranches_14_levels",
+      "institute": "base_salary",
+      "variant": "four_tranches_14_levels",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "four_tranches_14_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "base_salary_integrated_minima",
+      "institute": "base_salary",
+      "variant": "integrated_minima",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "integrated_minima",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate salary from integrated minimum plus seniority and ad personam."
+    },
+    {
+      "id": "base_salary_part_time_prorata",
+      "institute": "base_salary",
+      "variant": "part_time_prorata",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_prorata",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportionate salary by normal vs reduced hours."
+    },
+    {
+      "id": "base_salary_probation",
+      "institute": "base_salary",
+      "variant": "probation",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "probation",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify minimum salary for probationary staff."
+    },
+    {
+      "id": "base_salary_probation_termination",
+      "institute": "base_salary",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "probation_termination",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half/full month wage on employer termination after first month of probation."
+    },
+    {
+      "id": "base_salary_promotion_protection",
+      "institute": "base_salary",
+      "variant": "promotion_protection",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "promotion_protection",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep seniority and selected legacy amounts; absorb merit selectively on promotion."
+    },
+    {
+      "id": "base_salary_quadri_integrated_function",
+      "institute": "base_salary",
+      "variant": "quadri_integrated_function",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 34"
+      },
+      "discriminant": "quadri_integrated_function",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Avoid double counting formerly separate quadri function premiums."
+    },
+    {
+      "id": "base_salary_shift_weekly_hours",
+      "institute": "base_salary",
+      "variant": "shift_weekly_hours",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "shift_weekly_hours",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 40 hours for turnists and semiturnists."
+    },
+    {
+      "id": "base_salary_weekly_hours_nonshift",
+      "institute": "base_salary",
+      "variant": "weekly_hours_nonshift",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "weekly_hours_nonshift",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 38-hour non-shift schedule."
+    },
+    {
+      "id": "bilingual_allowance_bolzano",
+      "institute": "bilingual_allowance",
+      "variant": "bolzano",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "bolzano",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure Bolzano bilingualism agreement."
+    },
+    {
+      "id": "board_lodging_canteen_company",
+      "institute": "board_lodging",
+      "variant": "canteen_company",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "canteen_company",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure company canteen and benefit exemptions."
+    },
+    {
+      "id": "board_lodging_part_time",
+      "institute": "board_lodging",
+      "variant": "part_time",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add company canteen and lodging configuration."
+    },
+    {
+      "id": "bonus_pdr_agency_worker",
+      "institute": "bonus_pdr",
+      "variant": "agency_worker",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 18"
+      },
+      "discriminant": "agency_worker",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add company PdR applicability and calculation for temporary agency workers."
+    },
+    {
+      "id": "bonus_pdr_annual_210",
+      "institute": "bonus_pdr",
+      "variant": "annual_210",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "annual_210",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual EUR 210 productivity allocation conditional on company accord."
+    },
+    {
+      "id": "bonus_pdr_annual_excluding_tfr",
+      "institute": "bonus_pdr",
+      "variant": "annual_excluding_tfr",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 44"
+      },
+      "discriminant": "annual_excluding_tfr",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay annual one-off without TFR base."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 7"
+      },
+      "discriminant": "company",
+      "rule": "not computed",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Company-specific productivity agreement required; implement company PdR inputs and formula."
+    },
+    {
+      "id": "bonus_pdr_disciplinary_reduction",
+      "institute": "bonus_pdr",
+      "variant": "disciplinary_reduction",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 44"
+      },
+      "discriminant": "disciplinary_reduction",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 1/2/4 percent disciplinary reductions and exclusions."
+    },
+    {
+      "id": "bonus_pdr_july_payment",
+      "institute": "bonus_pdr",
+      "variant": "july_payment",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 44"
+      },
+      "discriminant": "july_payment",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay applicable PdR in July with attendance weighting."
+    },
+    {
+      "id": "bonus_pdr_productivity_2025_2027",
+      "institute": "bonus_pdr",
+      "variant": "productivity_2025_2027",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "productivity_2025_2027",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 2025-27 negotiated productivity component, not automatic fixed payment."
+    },
+    {
+      "id": "bonus_pdr_profitability_productivity",
+      "institute": "bonus_pdr",
+      "variant": "profitability_productivity",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 44"
+      },
+      "discriminant": "profitability_productivity",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute conditional company-agreement PdR objective outcomes."
+    },
+    {
+      "id": "bonus_pdr_promotion_prorata",
+      "institute": "bonus_pdr",
+      "variant": "promotion_prorata",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 44"
+      },
+      "discriminant": "promotion_prorata",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate by promotion and 15-day cutoff."
+    },
+    {
+      "id": "bonus_pdr_welfare_election",
+      "institute": "bonus_pdr",
+      "variant": "welfare_election",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 44"
+      },
+      "discriminant": "welfare_election",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support employee PdR election of tax-eligible welfare or leave."
+    },
+    {
+      "id": "cash_handling_cashier",
+      "institute": "cash_handling",
+      "variant": "cashier",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "cashier",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 5.50 percent monthly cashier premium."
+    },
+    {
+      "id": "cash_handling_substitute",
+      "institute": "cash_handling",
+      "variant": "substitute",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "substitute",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 0.50 percent per day up to 5.50 percent."
+    },
+    {
+      "id": "disciplinary_deduction_enel_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "enel_suspension",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Allegato disciplinare Enel"
+      },
+      "discriminant": "enel_suspension",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/enel_suspension per Allegato disciplinare Enel, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_fine_and_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_and_suspension",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 25"
+      },
+      "discriminant": "fine_and_suspension",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fine cap four hours and unpaid suspension up to ten days."
+    },
+    {
+      "id": "disciplinary_deduction_food_allowance",
+      "institute": "disciplinary_deduction",
+      "variant": "food_allowance",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 25"
+      },
+      "discriminant": "food_allowance",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 80 percent pay during appealed dismissal, capped one year."
+    },
+    {
+      "id": "driving_allowance_company",
+      "institute": "driving_allowance",
+      "variant": "company",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "company",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure existing driver allowances."
+    },
+    {
+      "id": "equalisation_element_appendix_140_annual",
+      "institute": "equalisation_element",
+      "variant": "appendix_140_annual",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.38 protocol"
+      },
+      "discriminant": "appendix_140_annual",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/appendix_140_annual per Art.38 protocol, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_appendix_485_annual",
+      "institute": "equalisation_element",
+      "variant": "appendix_485_annual",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.44 bis"
+      },
+      "discriminant": "appendix_485_annual",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/appendix_485_annual per Art.44 bis, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_appendix_proration",
+      "institute": "equalisation_element",
+      "variant": "appendix_proration",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.44 bis"
+      },
+      "discriminant": "appendix_proration",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/appendix_proration per Art.44 bis, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_allowances_appendix_edr_10_33",
+      "institute": "fixed_allowances",
+      "variant": "appendix_edr_10_33",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.34-38"
+      },
+      "discriminant": "appendix_edr_10_33",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/appendix_edr_10_33 per Arts.34-38, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_allowances_appendix_sickness_30_days",
+      "institute": "fixed_allowances",
+      "variant": "appendix_sickness_30_days",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.34-38"
+      },
+      "discriminant": "appendix_sickness_30_days",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/appendix_sickness_30_days per Arts.34-38, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_allowances_changed_site",
+      "institute": "fixed_allowances",
+      "variant": "changed_site",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "changed_site",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recompute site-specific allowances on transfer."
+    },
+    {
+      "id": "fixed_allowances_edr_10_33",
+      "institute": "fixed_allowances",
+      "variant": "edr_10_33",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "edr_10_33",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters",
+      "calculation": "src/ccnl_engine: fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "fixed_allowances_legacy_base_ex_contingency",
+      "institute": "fixed_allowances",
+      "variant": "legacy_base_ex_contingency",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "legacy_base_ex_contingency",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply historical ex-contingency base to percentage supplements."
+    },
+    {
+      "id": "fixed_allowances_paid_absence",
+      "institute": "fixed_allowances",
+      "variant": "paid_absence",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "paid_absence",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay fixed monthly allowances on leave; sickness leave plus 15-day ceiling."
+    },
+    {
+      "id": "fixed_allowances_part_time",
+      "institute": "fixed_allowances",
+      "variant": "part_time",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate hours-based allowances while retaining flat independent allowances."
+    },
+    {
+      "id": "fixed_allowances_part_time_full",
+      "institute": "fixed_allowances",
+      "variant": "part_time_full",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_full",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep listed flat allowances unprorated."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "fourteenth_month_part_time",
+      "institute": "fourteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual pro rata across full and part-time periods."
+    },
+    {
+      "id": "fourteenth_month_shift",
+      "institute": "fourteenth_month",
+      "variant": "shift",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "shift",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include June shift allowance and March-May night pay average."
+    },
+    {
+      "id": "health_contribution_appendix_2026_2027",
+      "institute": "health_contribution",
+      "variant": "appendix_2026_2027",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.38 protocol"
+      },
+      "discriminant": "appendix_2026_2027",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_contribution/appendix_2026_2027 per Art.38 protocol, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_contribution_appendix_base_206",
+      "institute": "health_contribution",
+      "variant": "appendix_base_206",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.47"
+      },
+      "discriminant": "appendix_base_206",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_contribution/appendix_base_206 per Art.47, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_contribution_five_monthly_legacy",
+      "institute": "health_contribution",
+      "variant": "five_monthly_legacy",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Lettera sanità 2017"
+      },
+      "discriminant": "five_monthly_legacy",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_contribution/five_monthly_legacy per Lettera sanità 2017, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_contribution_minimum_206_70",
+      "institute": "health_contribution",
+      "variant": "minimum_206_70",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.47-48"
+      },
+      "discriminant": "minimum_206_70",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_contribution/minimum_206_70 per Arts.47-48, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_contribution_years_2026_2027",
+      "institute": "health_contribution",
+      "variant": "years_2026_2027",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "years_2026_2027",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EUR 2 / EUR 3 monthly health plan contributions over 14 months."
+    },
+    {
+      "id": "higher_duties_temporary_difference",
+      "institute": "higher_duties",
+      "variant": "temporary_difference",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 35"
+      },
+      "discriminant": "temporary_difference",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay day-one difference between integrated minima."
+    },
+    {
+      "id": "holiday_leave_abolished_holidays",
+      "institute": "holiday_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four paid days annually and settle leftovers Apr 30."
+    },
+    {
+      "id": "holiday_leave_appendix_four_abolished_days",
+      "institute": "holiday_leave",
+      "variant": "appendix_four_abolished_days",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_four_abolished_days",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday_leave/appendix_four_abolished_days per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "holiday_leave_part_time_full",
+      "institute": "holiday_leave",
+      "variant": "part_time_full",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_full",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep four abolished-holiday days for horizontal part-time."
+    },
+    {
+      "id": "holiday_pay_appendix_holiday_rest_coincidence",
+      "institute": "holiday_pay",
+      "variant": "appendix_holiday_rest_coincidence",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_holiday_rest_coincidence",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday_pay/appendix_holiday_rest_coincidence per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "holiday_pay_appendix_patron",
+      "institute": "holiday_pay",
+      "variant": "appendix_patron",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_patron",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday_pay/appendix_patron per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "leave_transfer_solidarity",
+      "institute": "leave_transfer",
+      "variant": "solidarity",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.48-49"
+      },
+      "discriminant": "solidarity",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave_transfer/solidarity per Arts.48-49, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "life_insurance_employer_policy",
+      "institute": "life_insurance",
+      "variant": "employer_policy",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.50-51"
+      },
+      "discriminant": "employer_policy",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement life_insurance/employer_policy per Arts.50-51, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "life_insurance_family_capital_initial_2018",
+      "institute": "life_insurance",
+      "variant": "family_capital_initial_2018",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Lettera polizza 2017"
+      },
+      "discriminant": "family_capital_initial_2018",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement life_insurance/family_capital_initial_2018 per Lettera polizza 2017, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "life_insurance_five_monthly",
+      "institute": "life_insurance",
+      "variant": "five_monthly",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.51"
+      },
+      "discriminant": "five_monthly",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement life_insurance/five_monthly per Art.51, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "marriage_allowance_company",
+      "institute": "marriage_allowance",
+      "variant": "company",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "company",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement optional company marriage allowance 15/30 salary."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 32"
+      },
+      "discriminant": "all",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid 15-day marriage/civil union leave."
+    },
+    {
+      "id": "maternity_mandatory_full_pay",
+      "institute": "maternity",
+      "variant": "mandatory_full_pay",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 20"
+      },
+      "discriminant": "mandatory_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "medical_visit_paid_and_expenses",
+      "institute": "medical_visit",
+      "variant": "paid_and_expenses",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 11"
+      },
+      "discriminant": "paid_and_expenses",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add paid mandatory exam time and travel expense reimbursement."
+    },
+    {
+      "id": "night_work_appendix_21_to_06",
+      "institute": "night_work",
+      "variant": "appendix_21_to_06",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.27-28"
+      },
+      "discriminant": "appendix_21_to_06",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/appendix_21_to_06 per Arts.27-28, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_festive_overtime_75",
+      "institute": "night_work",
+      "variant": "festive_overtime_75",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "festive_overtime_75",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "night_work_nonshift_50",
+      "institute": "night_work",
+      "variant": "nonshift_50",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "nonshift_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "night_work_overtime_60",
+      "institute": "night_work",
+      "variant": "overtime_60",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "overtime_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "on_call_appendix_callout_travel",
+      "institute": "on_call",
+      "variant": "appendix_callout_travel",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.30"
+      },
+      "discriminant": "appendix_callout_travel",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/appendix_callout_travel per Art.30, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "on_call_appendix_holiday_26",
+      "institute": "on_call",
+      "variant": "appendix_holiday_26",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.30"
+      },
+      "discriminant": "appendix_holiday_26",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/appendix_holiday_26 per Art.30, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "on_call_appendix_sixth_20",
+      "institute": "on_call",
+      "variant": "appendix_sixth_20",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.30"
+      },
+      "discriminant": "appendix_sixth_20",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/appendix_sixth_20 per Art.30, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "on_call_appendix_weekday_14",
+      "institute": "on_call",
+      "variant": "appendix_weekday_14",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.30"
+      },
+      "discriminant": "appendix_weekday_14",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/appendix_weekday_14 per Art.30, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "on_call_callout_rounding",
+      "institute": "on_call",
+      "variant": "callout_rounding",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "callout_rounding",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Round call-out under three hours up to next hour."
+    },
+    {
+      "id": "on_call_callout_travel",
+      "institute": "on_call",
+      "variant": "callout_travel",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "callout_travel",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay call-out travel hour at 150 percent."
+    },
+    {
+      "id": "on_call_dam_special",
+      "institute": "on_call",
+      "variant": "dam_special",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "dam_special",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure special dam on-call company fixed rate."
+    },
+    {
+      "id": "on_call_holiday_53_13",
+      "institute": "on_call",
+      "variant": "holiday_53_13",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "holiday_53_13",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 53.13 holiday on-call day."
+    },
+    {
+      "id": "on_call_senior_sixth_holiday",
+      "institute": "on_call",
+      "variant": "senior_sixth_holiday",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "senior_sixth_holiday",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grandfather senior-group EUR 36.01/60.08."
+    },
+    {
+      "id": "on_call_sixth_32_99",
+      "institute": "on_call",
+      "variant": "sixth_32_99",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "sixth_32_99",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 32.99 sixth on-call day."
+    },
+    {
+      "id": "on_call_strike_callout_ordinary_pay",
+      "institute": "on_call",
+      "variant": "strike_callout_ordinary_pay",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Accordo sciopero art.2"
+      },
+      "discriminant": "strike_callout_ordinary_pay",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/strike_callout_ordinary_pay per Accordo sciopero art.2, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "on_call_weekday_15_26",
+      "institute": "on_call",
+      "variant": "weekday_15_26",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "weekday_15_26",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 15.26 per regular on-call day."
+    },
+    {
+      "id": "overtime_appendix_multiperiod_45_plus",
+      "institute": "overtime",
+      "variant": "appendix_multiperiod_45_plus",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_multiperiod_45_plus",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/appendix_multiperiod_45_plus per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_appendix_multiperiod_unrecovered",
+      "institute": "overtime",
+      "variant": "appendix_multiperiod_unrecovered",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_multiperiod_unrecovered",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/appendix_multiperiod_unrecovered per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_appendix_shift_day_night",
+      "institute": "overtime",
+      "variant": "appendix_shift_day_night",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.28"
+      },
+      "discriminant": "appendix_shift_day_night",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/appendix_shift_day_night per Art.28, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_appendix_time_bank_70_hours",
+      "institute": "overtime",
+      "variant": "appendix_time_bank_70_hours",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_time_bank_70_hours",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/appendix_time_bank_70_hours per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_appendix_turn_replacement",
+      "institute": "overtime",
+      "variant": "appendix_turn_replacement",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_turn_replacement",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/appendix_turn_replacement per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_compensatory_over_180",
+      "institute": "overtime",
+      "variant": "compensatory_over_180",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "compensatory_over_180",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace excess scheduled overtime base with compensatory rest, retain premium."
+    },
+    {
+      "id": "overtime_legacy_40th_hour",
+      "institute": "overtime",
+      "variant": "legacy_40th_hour",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "legacy_40th_hour",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay legacy 40th hour at 20 percent."
+    },
+    {
+      "id": "overtime_multiperiod_over_40",
+      "institute": "overtime",
+      "variant": "multiperiod_over_40",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "multiperiod_over_40",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20 percent multiperiod hours >40."
+    },
+    {
+      "id": "overtime_part_time_elastic",
+      "institute": "overtime",
+      "variant": "part_time_elastic",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_elastic",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement elastic hours 20/40 percent premium and 15 percent threshold."
+    },
+    {
+      "id": "overtime_part_time_supplementary",
+      "institute": "overtime",
+      "variant": "part_time_supplementary",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_supplementary",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40 percent supplementary premium above weekly 15 percent."
+    },
+    {
+      "id": "overtime_teleworker_excluded",
+      "institute": "overtime",
+      "variant": "teleworker_excluded",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "teleworker_excluded",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude teleworker from statutory overtime regime, subject to individual rules."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "time_bank",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employee election to bank overtime after thresholds."
+    },
+    {
+      "id": "overtime_time_bank_premium",
+      "institute": "overtime",
+      "variant": "time_bank_premium",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "time_bank_premium",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50 percent premium and settle bank balance."
+    },
+    {
+      "id": "overtime_weekday_50",
+      "institute": "overtime",
+      "variant": "weekday_50",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "weekday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "paid_leave_alpine_rescue",
+      "institute": "paid_leave",
+      "variant": "alpine_rescue",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.50"
+      },
+      "discriminant": "alpine_rescue",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/alpine_rescue per Art.50, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_appendix_2025_holiday_eves",
+      "institute": "paid_leave",
+      "variant": "appendix_2025_holiday_eves",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_2025_holiday_eves",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/appendix_2025_holiday_eves per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_appendix_daily_11_rest",
+      "institute": "paid_leave",
+      "variant": "appendix_daily_11_rest",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.30-33"
+      },
+      "discriminant": "appendix_daily_11_rest",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/appendix_daily_11_rest per Arts.30-33, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_appendix_night_callout",
+      "institute": "paid_leave",
+      "variant": "appendix_night_callout",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.30-33"
+      },
+      "discriminant": "appendix_night_callout",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/appendix_night_callout per Arts.30-33, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_appendix_rol_72_16",
+      "institute": "paid_leave",
+      "variant": "appendix_rol_72_16",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_rol_72_16",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/appendix_rol_72_16 per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_arduous_shift",
+      "institute": "paid_leave",
+      "variant": "arduous_shift",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "arduous_shift",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure four-day arduous shift special leave."
+    },
+    {
+      "id": "paid_leave_callout_night_rest",
+      "institute": "paid_leave",
+      "variant": "callout_night_rest",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "callout_night_rest",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay rest depending on nocturnal callout duration."
+    },
+    {
+      "id": "paid_leave_civil_protection",
+      "institute": "paid_leave",
+      "variant": "civil_protection",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.50"
+      },
+      "discriminant": "civil_protection",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/civil_protection per Art.50, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_criminal_proceeding_work_related",
+      "institute": "paid_leave",
+      "variant": "criminal_proceeding_work_related",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 23"
+      },
+      "discriminant": "criminal_proceeding_work_related",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid interruption for work-related criminal proceeding."
+    },
+    {
+      "id": "paid_leave_daily_rest_protection",
+      "institute": "paid_leave",
+      "variant": "daily_rest_protection",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "daily_rest_protection",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay rest leave up to 11-hour daily minimum."
+    },
+    {
+      "id": "paid_leave_frequent_on_call",
+      "institute": "paid_leave",
+      "variant": "frequent_on_call",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "frequent_on_call",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 1/1.5/2 rest days at 55/60/65 on-call days per half-year."
+    },
+    {
+      "id": "paid_leave_gender_violence_12_months",
+      "institute": "paid_leave",
+      "variant": "gender_violence_12_months",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.49"
+      },
+      "discriminant": "gender_violence_12_months",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/gender_violence_12_months per Art.49, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_holiday_eves_2025",
+      "institute": "paid_leave",
+      "variant": "holiday_eves_2025",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "holiday_eves_2025",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant Dec 24/31 and Nov 2 full-day paid leave from 2025."
+    },
+    {
+      "id": "paid_leave_job_search",
+      "institute": "paid_leave",
+      "variant": "job_search",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "job_search",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-approved leave for job search during notice."
+    },
+    {
+      "id": "paid_leave_legacy_shift_arduous",
+      "institute": "paid_leave",
+      "variant": "legacy_shift_arduous",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "legacy_shift_arduous",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grandfather seven special days for prior beneficiaries."
+    },
+    {
+      "id": "paid_leave_legacy_shift_six_days",
+      "institute": "paid_leave",
+      "variant": "legacy_shift_six_days",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "legacy_shift_six_days",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply six legacy shift paid days to 2001 cohort."
+    },
+    {
+      "id": "paid_leave_personal_events",
+      "institute": "paid_leave",
+      "variant": "personal_events",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 32"
+      },
+      "discriminant": "personal_events",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure paid leave for specified personal events."
+    },
+    {
+      "id": "paid_leave_precautionary",
+      "institute": "paid_leave",
+      "variant": "precautionary",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 25"
+      },
+      "discriminant": "precautionary",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain pay and selected allowances during precautionary removal."
+    },
+    {
+      "id": "paid_leave_semishift_rol",
+      "institute": "paid_leave",
+      "variant": "semishift_rol",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "semishift_rol",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 96 semishift ROL hours annually."
+    },
+    {
+      "id": "paid_leave_shift_rol",
+      "institute": "paid_leave",
+      "variant": "shift_rol",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "shift_rol",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 160 shift ROL hours annually."
+    },
+    {
+      "id": "paid_leave_union_assembly_10_hours_2022",
+      "institute": "paid_leave",
+      "variant": "union_assembly_10_hours_2022",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2022",
+        "section": "Art.8"
+      },
+      "discriminant": "union_assembly_10_hours_2022",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_assembly_10_hours_2022 per Art.8, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_officer_36_quarter_2022",
+      "institute": "paid_leave",
+      "variant": "union_officer_36_quarter_2022",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2022",
+        "section": "Art.8"
+      },
+      "discriminant": "union_officer_36_quarter_2022",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_officer_36_quarter_2022 per Art.8, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 20"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "pension_contribution_annual_level_table",
+      "institute": "pension_contribution",
+      "variant": "annual_level_table",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "annual_level_table",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/annual_level_table per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_appendix_121_percent",
+      "institute": "pension_contribution",
+      "variant": "appendix_121_percent",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "appendix_121_percent",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/appendix_121_percent per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_appendix_14_monthly",
+      "institute": "pension_contribution",
+      "variant": "appendix_14_monthly",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "appendix_14_monthly",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/appendix_14_monthly per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_appendix_2026_2027",
+      "institute": "pension_contribution",
+      "variant": "appendix_2026_2027",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.38 protocol"
+      },
+      "discriminant": "appendix_2026_2027",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/appendix_2026_2027 per Art.38 protocol, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_appendix_annual_level_table",
+      "institute": "pension_contribution",
+      "variant": "appendix_annual_level_table",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "appendix_annual_level_table",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/appendix_annual_level_table per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_appendix_new_hires_auto",
+      "institute": "pension_contribution",
+      "variant": "appendix_new_hires_auto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "appendix_new_hires_auto",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/appendix_new_hires_auto per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_appendix_seniority_option",
+      "institute": "pension_contribution",
+      "variant": "appendix_seniority_option",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.39-41"
+      },
+      "discriminant": "appendix_seniority_option",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/appendix_seniority_option per Arts.39-41, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_base_20_monthly",
+      "institute": "pension_contribution",
+      "variant": "base_20_monthly",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "base_20_monthly",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/base_20_monthly per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_post_2020_yearly",
+      "institute": "pension_contribution",
+      "variant": "post_2020_yearly",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.46"
+      },
+      "discriminant": "post_2020_yearly",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/post_2020_yearly per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_seniority_substitute",
+      "institute": "pension_contribution",
+      "variant": "seniority_substitute",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 39"
+      },
+      "discriminant": "seniority_substitute",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension accrual option by hiring cohort."
+    },
+    {
+      "id": "pension_contribution_years_2026_2027",
+      "institute": "pension_contribution",
+      "variant": "years_2026_2027",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "years_2026_2027",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EUR 3 / EUR 4 employer monthly contributions over 14 months."
+    },
+    {
+      "id": "probation_fixed_term",
+      "institute": "probation",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 17"
+      },
+      "discriminant": "fixed_term",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap probation at half normal length for fixed-term contracts."
+    },
+    {
+      "id": "seniority_appendix_five_biennial",
+      "institute": "seniority",
+      "variant": "appendix_five_biennial",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.38-39"
+      },
+      "discriminant": "appendix_five_biennial",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/appendix_five_biennial per Arts.38-39, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_appendix_level_increment_table",
+      "institute": "seniority",
+      "variant": "appendix_level_increment_table",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.39-41"
+      },
+      "discriminant": "appendix_level_increment_table",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/appendix_level_increment_table per Arts.39-41, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_five_biennial",
+      "institute": "seniority",
+      "variant": "five_biennial",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 39"
+      },
+      "discriminant": "five_biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "seniority_level_amounts",
+      "institute": "seniority",
+      "variant": "level_amounts",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 39"
+      },
+      "discriminant": "level_amounts",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "seniority_part_time_timing",
+      "institute": "seniority",
+      "variant": "part_time_timing",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_timing",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep seniority timing unprorated."
+    },
+    {
+      "id": "seniority_post_2020_opt_in",
+      "institute": "seniority",
+      "variant": "post_2020_opt_in",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 39"
+      },
+      "discriminant": "post_2020_opt_in",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Honor opt-in/out between increments and pension contribution."
+    },
+    {
+      "id": "shift_allowance_appendix_rotating_four_percent",
+      "institute": "shift_allowance",
+      "variant": "appendix_rotating_four_percent",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_rotating_four_percent",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift_allowance/appendix_rotating_four_percent per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "shift_allowance_continuous",
+      "institute": "shift_allowance",
+      "variant": "continuous",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "continuous",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 11 percent minimum plus contingency for three-shift rotation."
+    },
+    {
+      "id": "shift_allowance_exit_night_component",
+      "institute": "shift_allowance",
+      "variant": "exit_night_component",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "exit_night_component",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 35 percent night component to vested exit shift amount."
+    },
+    {
+      "id": "shift_allowance_exit_shift",
+      "institute": "shift_allowance",
+      "variant": "exit_shift",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "exit_shift",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay non-revalued vested 10 percent per year shift allowance on removal."
+    },
+    {
+      "id": "shift_allowance_paid_absence",
+      "institute": "shift_allowance",
+      "variant": "paid_absence",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "paid_absence",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain shift premium and scheduled 35 percent night pay in paid absences."
+    },
+    {
+      "id": "shift_allowance_plant_suspension",
+      "institute": "shift_allowance",
+      "variant": "plant_suspension",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "plant_suspension",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain shift and night allowance three months on plant suspension."
+    },
+    {
+      "id": "shift_allowance_two_shift",
+      "institute": "shift_allowance",
+      "variant": "two_shift",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "two_shift",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 5.5 percent for two-shift rotation."
+    },
+    {
+      "id": "shift_allowance_two_shift_sunday",
+      "institute": "shift_allowance",
+      "variant": "two_shift_sunday",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "two_shift_sunday",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 3.6 percent for two-shift with Sunday rest."
+    },
+    {
+      "id": "sickness_appendix_apprentice_comporto",
+      "institute": "sickness",
+      "variant": "appendix_apprentice_comporto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_apprentice_comporto",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/appendix_apprentice_comporto per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_apprentice_comporto",
+      "institute": "sickness",
+      "variant": "apprentice_comporto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "apprentice_comporto",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 135/180-day apprentice and serious illness 270-day limits."
+    },
+    {
+      "id": "sickness_benefit_offset",
+      "institute": "sickness",
+      "variant": "benefit_offset",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "benefit_offset",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Offset state benefit and pay any excess to worker."
+    },
+    {
+      "id": "sickness_dialysis",
+      "institute": "sickness",
+      "variant": "dialysis",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "dialysis",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide paid dialysis leave outside sickness comporto."
+    },
+    {
+      "id": "sickness_disability_comporto",
+      "institute": "sickness",
+      "variant": "disability_comporto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "disability_comporto",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 18/24 months disability comporto."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 17"
+      },
+      "discriminant": "fixed_term_comporto",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement quarter-of-contract sickness/injury comporto."
+    },
+    {
+      "id": "sickness_full_pay",
+      "institute": "sickness",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "sickness_ordinary_comporto",
+      "institute": "sickness",
+      "variant": "ordinary_comporto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "ordinary_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "sickness_organ_donation",
+      "institute": "sickness",
+      "variant": "organ_donation",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "organ_donation",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply sickness pay to organ donors."
+    },
+    {
+      "id": "sickness_part_time_comporto_full",
+      "institute": "sickness",
+      "variant": "part_time_comporto_full",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_comporto_full",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep comporto and paid treatment durations unprorated."
+    },
+    {
+      "id": "sickness_serious_comporto",
+      "institute": "sickness",
+      "variant": "serious_comporto",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "serious_comporto",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement serious illness 32/36 months comporto and inpatient exclusion."
+    },
+    {
+      "id": "sickness_serious_pay",
+      "institute": "sickness",
+      "variant": "serious_pay",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "serious_pay",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement serious illness/disability 24 months full, then eight months 70 percent."
+    },
+    {
+      "id": "sickness_thirty_day_month",
+      "institute": "sickness",
+      "variant": "thirty_day_month",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "thirty_day_month",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use contractual 30-day months."
+    },
+    {
+      "id": "sickness_tuberculosis",
+      "institute": "sickness",
+      "variant": "tuberculosis",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "tuberculosis",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional 70 percent for up to 12 months of TBC."
+    },
+    {
+      "id": "study_leave_education_150_hours",
+      "institute": "study_leave",
+      "variant": "education_150_hours",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 37"
+      },
+      "discriminant": "education_150_hours",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay qualifying education leave up to 150 hours per triennium and 50/year."
+    },
+    {
+      "id": "study_leave_examinations",
+      "institute": "study_leave",
+      "variant": "examinations",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 37"
+      },
+      "discriminant": "examinations",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 11/16 days for school exams, 1/2 for tertiary exams."
+    },
+    {
+      "id": "sunday_holiday_appendix_non_rest_holiday",
+      "institute": "sunday_holiday",
+      "variant": "appendix_non_rest_holiday",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.28-30"
+      },
+      "discriminant": "appendix_non_rest_holiday",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/appendix_non_rest_holiday per Arts.28-30, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_appendix_rest_change_short_notice",
+      "institute": "sunday_holiday",
+      "variant": "appendix_rest_change_short_notice",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_rest_change_short_notice",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/appendix_rest_change_short_notice per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_appendix_rest_four_hours",
+      "institute": "sunday_holiday",
+      "variant": "appendix_rest_four_hours",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.27-28"
+      },
+      "discriminant": "appendix_rest_four_hours",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/appendix_rest_four_hours per Arts.27-28, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_appendix_work_premiums",
+      "institute": "sunday_holiday",
+      "variant": "appendix_work_premiums",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.28"
+      },
+      "discriminant": "appendix_work_premiums",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/appendix_work_premiums per Art.28, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_coincident_rest",
+      "institute": "sunday_holiday",
+      "variant": "coincident_rest",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "coincident_rest",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement substitute pay when statutory holiday coincides with weekly rest."
+    },
+    {
+      "id": "sunday_holiday_dam_guard_sunday",
+      "institute": "sunday_holiday",
+      "variant": "dam_guard_sunday",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "dam_guard_sunday",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 70 percent minimum hourly for dam guard and canal guard."
+    },
+    {
+      "id": "sunday_holiday_festive_night",
+      "institute": "sunday_holiday",
+      "variant": "festive_night",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "festive_night",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 75 percent holiday night work and no substitute holiday."
+    },
+    {
+      "id": "sunday_holiday_festivo_60",
+      "institute": "sunday_holiday",
+      "variant": "festivo_60",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "festivo_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "sunday_holiday_missed_sunday_rest",
+      "institute": "sunday_holiday",
+      "variant": "missed_sunday_rest",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "missed_sunday_rest",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 60 percent daily when no Sunday rest every four weeks."
+    },
+    {
+      "id": "sunday_holiday_moved_rest_holiday",
+      "institute": "sunday_holiday",
+      "variant": "moved_rest_holiday",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "moved_rest_holiday",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 100 percent when substitute rest coincides with holiday."
+    },
+    {
+      "id": "sunday_holiday_night_rest",
+      "institute": "sunday_holiday",
+      "variant": "night_rest",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "night_rest",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 75 percent Sunday-night rest work."
+    },
+    {
+      "id": "sunday_holiday_patron_saint",
+      "institute": "sunday_holiday",
+      "variant": "patron_saint",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "patron_saint",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "sunday_holiday_rest_compensation",
+      "institute": "sunday_holiday",
+      "variant": "rest_compensation",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "rest_compensation",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant full compensatory rest when at least four rest-day hours worked."
+    },
+    {
+      "id": "sunday_holiday_shift_rest_moved",
+      "institute": "sunday_holiday",
+      "variant": "shift_rest_moved",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "shift_rest_moved",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 40 percent when rest shifted without 48h notice."
+    },
+    {
+      "id": "sunday_holiday_shift_sunday_70",
+      "institute": "sunday_holiday",
+      "variant": "shift_sunday_70",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "shift_sunday_70",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 70 percent on ordinary Sunday hours of shift worker."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "sunday_rest",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 60 percent Sunday rest work and compensatory rest."
+    },
+    {
+      "id": "technical_allowance_arduous_company",
+      "institute": "technical_allowance",
+      "variant": "arduous_company",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "arduous_company",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Capture grandfathered company arduous work premium."
+    },
+    {
+      "id": "technical_allowance_live_voltage",
+      "institute": "technical_allowance",
+      "variant": "live_voltage",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "live_voltage",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 25 or 6.5 percent according to qualification scope."
+    },
+    {
+      "id": "technical_allowance_steam_certificate",
+      "institute": "technical_allowance",
+      "variant": "steam_certificate",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "steam_certificate",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute steam certificate 3 percent of historical daily minimum."
+    },
+    {
+      "id": "technical_allowance_team_leader",
+      "institute": "technical_allowance",
+      "variant": "team_leader",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "team_leader",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 1.55 for team-leader days."
+    },
+    {
+      "id": "technical_allowance_welding",
+      "institute": "technical_allowance",
+      "variant": "welding",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "welding",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 0.77 welding-certificate daily."
+    },
+    {
+      "id": "termination_notice_appendix_apprentice_15_days",
+      "institute": "termination_notice",
+      "variant": "appendix_apprentice_15_days",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.15"
+      },
+      "discriminant": "appendix_apprentice_15_days",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/appendix_apprentice_15_days per Art.15, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_appendix_contract_change",
+      "institute": "termination_notice",
+      "variant": "appendix_contract_change",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.12 bis-14"
+      },
+      "discriminant": "appendix_contract_change",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/appendix_contract_change per Arts.12 bis-14, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day end-of-training notice."
+    },
+    {
+      "id": "termination_notice_criminal_proceeding",
+      "institute": "termination_notice",
+      "variant": "criminal_proceeding",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 23"
+      },
+      "discriminant": "criminal_proceeding",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement notice substitute at termination after 12 months suspension."
+    },
+    {
+      "id": "termination_notice_dual_withdrawal",
+      "institute": "termination_notice",
+      "variant": "dual_withdrawal",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "dual_withdrawal",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional 15-day notice after failed credits."
+    },
+    {
+      "id": "termination_notice_enel_disciplinary_with_notice",
+      "institute": "termination_notice",
+      "variant": "enel_disciplinary_with_notice",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Allegato disciplinare Enel"
+      },
+      "discriminant": "enel_disciplinary_with_notice",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/enel_disciplinary_with_notice per Allegato disciplinare Enel, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_enel_disciplinary_without_notice",
+      "institute": "termination_notice",
+      "variant": "enel_disciplinary_without_notice",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Allegato disciplinare Enel"
+      },
+      "discriminant": "enel_disciplinary_without_notice",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/enel_disciplinary_without_notice per Allegato disciplinare Enel, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_illness_exceeded",
+      "institute": "termination_notice",
+      "variant": "illness_exceeded",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "illness_exceeded",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement substitute notice on termination after illness period."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "indemnity",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay or deduct substitute notice by actual missing period."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "probation",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement no notice during probation."
+    },
+    {
+      "id": "termination_notice_rehabilitation_seniority",
+      "institute": "termination_notice",
+      "variant": "rehabilitation_seniority",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.50"
+      },
+      "discriminant": "rehabilitation_seniority",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/rehabilitation_seniority per Art.50, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "termination_notice_retirement",
+      "institute": "termination_notice",
+      "variant": "retirement",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "retirement",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[elettrico-elettricita-futura-B1-roles3-notice_indemnity_due-2026-07-15]"
+      ],
+      "remediation": "Recheck eight-day pension notice against Art. 26 on renewal."
+    },
+    {
+      "id": "termination_notice_seniority_bands",
+      "institute": "termination_notice",
+      "variant": "seniority_bands",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "seniority_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "termination_notice_transfer_refusal",
+      "institute": "termination_notice",
+      "variant": "transfer_refusal",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "transfer_refusal",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay substitute notice on employer termination after refusal."
+    },
+    {
+      "id": "termination_notice_volunteer_seniority",
+      "institute": "termination_notice",
+      "variant": "volunteer_seniority",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.50"
+      },
+      "discriminant": "volunteer_seniority",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/volunteer_seniority per Art.50, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_additional_elements",
+      "institute": "termination_tfr",
+      "variant": "additional_elements",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.45"
+      },
+      "discriminant": "additional_elements",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/additional_elements per Art.45, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_gender_violence_advance",
+      "institute": "termination_tfr",
+      "variant": "gender_violence_advance",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.49"
+      },
+      "discriminant": "gender_violence_advance",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/gender_violence_advance per Art.49, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 45"
+      },
+      "discriminant": "included_elements",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR on listed wage items, excluding PdR."
+    },
+    {
+      "id": "termination_tfr_pre_2001_extra_months",
+      "institute": "termination_tfr",
+      "variant": "pre_2001_extra_months",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "pre_2001_extra_months",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historic-cohort additional months where eligibility met."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "thirteenth_month_part_time",
+      "institute": "thirteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual pro rata across full and part-time periods."
+    },
+    {
+      "id": "thirteenth_month_shift",
+      "institute": "thirteenth_month",
+      "variant": "shift",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "shift",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include December shift allowance and September-November average night pay."
+    },
+    {
+      "id": "transfer_allowance_appendix_month_salary",
+      "institute": "transfer_allowance",
+      "variant": "appendix_month_salary",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.22"
+      },
+      "discriminant": "appendix_month_salary",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/appendix_month_salary per Art.22, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_appendix_rent_difference",
+      "institute": "transfer_allowance",
+      "variant": "appendix_rent_difference",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.22"
+      },
+      "discriminant": "appendix_rent_difference",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/appendix_rent_difference per Art.22, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_commuting",
+      "institute": "transfer_allowance",
+      "variant": "commuting",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "commuting",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four-year commute allowance, full for first three and 85 percent fourth."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "family",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extra monthly wage when family moves."
+    },
+    {
+      "id": "transfer_allowance_housing_four_years",
+      "institute": "transfer_allowance",
+      "variant": "housing_four_years",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "housing_four_years",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute housing rent difference and four-year limit."
+    },
+    {
+      "id": "transfer_allowance_move_and_per_diem",
+      "institute": "transfer_allowance",
+      "variant": "move_and_per_diem",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "move_and_per_diem",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three-month transfer per diem and moving expenses."
+    },
+    {
+      "id": "transfer_allowance_part_time_full",
+      "institute": "transfer_allowance",
+      "variant": "part_time_full",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_full",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full transfer reimbursement for part-time."
+    },
+    {
+      "id": "travel_allowance_excess_travel_hours",
+      "institute": "travel_allowance",
+      "variant": "excess_travel_hours",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 42"
+      },
+      "discriminant": "excess_travel_hours",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay excess travel hours 50 percent first three, 100 percent beyond."
+    },
+    {
+      "id": "travel_allowance_meals_lodging",
+      "institute": "travel_allowance",
+      "variant": "meals_lodging",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 42"
+      },
+      "discriminant": "meals_lodging",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse authorized travel, meals and lodging from company inputs."
+    },
+    {
+      "id": "union_dues_fourteen_payments_2022",
+      "institute": "union_dues",
+      "variant": "fourteen_payments_2022",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2022",
+        "section": "Art.8"
+      },
+      "discriminant": "fourteen_payments_2022",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/fourteen_payments_2022 per Art.8, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_assemblies",
+      "institute": "union_leave",
+      "variant": "assemblies",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 8"
+      },
+      "discriminant": "assemblies",
+      "rule": "not computed",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ten paid hours annual assembly attendance, with eligibility and unpaid outside work."
+    },
+    {
+      "id": "union_leave_officers",
+      "institute": "union_leave",
+      "variant": "officers",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 8"
+      },
+      "discriminant": "officers",
+      "rule": "not computed",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid quarterly union officers leave conditional on union request."
+    },
+    {
+      "id": "union_leave_part_time_full",
+      "institute": "union_leave",
+      "variant": "part_time_full",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "part_time_full",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep paid union leave hours unprorated."
+    },
+    {
+      "id": "unpaid_leave_personal_unpaid",
+      "institute": "unpaid_leave",
+      "variant": "personal_unpaid",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 32"
+      },
+      "discriminant": "personal_unpaid",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-granted unpaid leave and holiday accrual reduction."
+    },
+    {
+      "id": "unpaid_leave_sick_child_and_guardian",
+      "institute": "unpaid_leave",
+      "variant": "sick_child_and_guardian",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 32"
+      },
+      "discriminant": "sick_child_and_guardian",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid 7-day child sickness / 15-day guardian leave."
+    },
+    {
+      "id": "worker_category_apprentice_a_bss",
+      "institute": "worker_category",
+      "variant": "apprentice_a_bss",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "apprentice_a_bss",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#apprenticeship[2].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "worker_category_apprentice_c_b",
+      "institute": "worker_category",
+      "variant": "apprentice_c_b",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "apprentice_c_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#apprenticeship[0:2].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+    },
+    {
+      "id": "worker_category_apprentice_tracks",
+      "institute": "worker_category",
+      "variant": "apprentice_tracks",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "apprentice_tracks",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model CS and B1 36-month and BSS/A1 24-month tracks."
+    },
+    {
+      "id": "worker_category_dual_internal_training",
+      "institute": "worker_category",
+      "variant": "dual_internal_training",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "dual_internal_training",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 25 percent pay for internal dual training hours."
+    },
+    {
+      "id": "worker_category_dual_its_bss",
+      "institute": "worker_category",
+      "variant": "dual_its_bss",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "dual_its_bss",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement retroactive 86/96 percent schedule for ITS/degree dual track."
+    },
+    {
+      "id": "worker_category_dual_master_a1",
+      "institute": "worker_category",
+      "variant": "dual_master_a1",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "dual_master_a1",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement dual master A1 track and shorter duration retroactive schedule."
+    },
+    {
+      "id": "worker_category_dual_phd_a1s",
+      "institute": "worker_category",
+      "variant": "dual_phd_a1s",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "dual_phd_a1s",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement dual doctoral A1S track and retroactive 86/96 percent schedule."
+    },
+    {
+      "id": "worker_category_group_b",
+      "institute": "worker_category",
+      "variant": "group_b",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 33"
+      },
+      "discriminant": "group_b",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map B group classifications and wages."
+    },
+    {
+      "id": "worker_category_group_c",
+      "institute": "worker_category",
+      "variant": "group_c",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 33"
+      },
+      "discriminant": "group_c",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map CS/C1 classifications; exclude abolished C2."
+    },
+    {
+      "id": "worker_category_groups_qa",
+      "institute": "worker_category",
+      "variant": "groups_qa",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 33"
+      },
+      "discriminant": "groups_qa",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map quadri and A group to payroll level."
+    },
+    {
+      "id": "worker_category_quadri_two_levels",
+      "institute": "worker_category",
+      "variant": "quadri_two_levels",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 34"
+      },
+      "discriminant": "quadri_two_levels",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply two distinct quadri minimum wages."
+    },
+    {
+      "id": "working_time_appendix_40_hours",
+      "institute": "working_time",
+      "variant": "appendix_40_hours",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art.27"
+      },
+      "discriminant": "appendix_40_hours",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_time/appendix_40_hours per Art.27, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_full_until_recovery",
+      "institute": "workplace_injury",
+      "variant": "full_until_recovery",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "full_until_recovery",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up insurance to 100 percent until clinical recovery."
+    },
+    {
+      "id": "workplace_injury_uninsured_death_disability",
+      "institute": "workplace_injury",
+      "variant": "uninsured_death_disability",
+      "source": {
+        "document_id": "filctem-ccnl-elettrico-2025",
+        "section": "Arts.50-51"
+      },
+      "discriminant": "uninsured_death_disability",
+      "rule": "not yet compared with bundle",
+      "calculation": "not yet verified",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/uninsured_death_disability per Arts.50-51, including eligibility and amount; collect a variant-specific pytest node."
+    }
+  ]
 }
