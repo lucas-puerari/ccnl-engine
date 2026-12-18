@@ -351,7 +351,7 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """67 CCNLs have a survey; every census is still open: none is complete."""
+    """68 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
