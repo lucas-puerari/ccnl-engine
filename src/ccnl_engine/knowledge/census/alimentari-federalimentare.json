@@ -1146,9 +1146,12 @@
       "discriminant": "quadri_100",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[code=1S].fixed_allowances[code=IND_FUNZIONE_QUADRO]",
       "calculation": "function_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[impiegato]"
+      ],
+      "remediation": "Recheck the linked tests against art. 23 (PDF p. 64) when the text changes"
     },
     {
       "id": "hardship_allowance_brewery",
@@ -3011,9 +3014,12 @@
       "discriminant": "net_topup_100_50",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 point 2 (PDF p. 110: \"il 100 o il 50 per cento della retribuzione normale netta\") when the text changes"
     },
     {
       "id": "sickness_salesman_over_6_years",
@@ -3056,9 +3062,14 @@
       "discriminant": "seniority_full_half_186_179",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[up-to-five-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_junior_worker_gets_nothing"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 point 2 (PDF p. 109) when the text changes"
     },
     {
       "id": "sickness_sugar_comporto_186_365",
