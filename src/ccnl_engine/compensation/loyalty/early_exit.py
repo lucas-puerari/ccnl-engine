@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.loyalty.cause.rules import _missing
 from ccnl_engine.compensation.loyalty.rules import LoyaltySettlement, _award_amount
 from ccnl_engine.compensation.loyalty.termination import (
     _closes,
-    _missing,
     _posted,
     _whole_years,
 )

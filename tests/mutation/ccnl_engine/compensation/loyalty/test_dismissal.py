@@ -13,6 +13,7 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.period.causes import NaspiCase
 from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -34,6 +35,7 @@ def _run(
     started: date = date(2000, 4, 15),
     run_month: int | None = None,
     open_employment: bool = False,
+    case: NaspiCase | None = None,
 ) -> PeriodResult:
     month = ended.month if run_month is None else run_month
     return calculate_period(
@@ -51,6 +53,7 @@ def _run(
                 ended_on=None if open_employment else ended,
                 ended_by=cause,
                 disciplinary_dismissal=disciplinary,
+                naspi_case=case,
             ),
             run=PayrollRun(run_kind=RunKind.TERMINATION, year=ended.year, month=month),
         ),
@@ -82,6 +85,20 @@ def test_resignation_and_disciplinary_dismissal_pay_zero() -> None:
     """Same EUR 2,763.57 base: resignation and disciplinary dismissal owe EUR 0."""
     assert _awards(_run(TerminationCause.RESIGNATION, None)) == []
     assert _awards(_run(disciplinary=True)) == []
+
+
+def test_a_protected_resignation_pays_the_twelfths_of_a_dismissal() -> None:
+    """D.Lgs. 151/2001 art. 55 c. 1: the same EUR 1,151.49 as a dismissal."""
+    result = _run(
+        TerminationCause.RESIGNATION, None, case=NaspiCase.PROTECTED_MATERNITY
+    )
+    assert _awards(result) == [Decimal("1151.49")]
+    assert (
+        _awards(_run(TerminationCause.RESIGNATION, None, case=NaspiCase.ORDINARY)) == []
+    )
+    assert _awards(_run(disciplinary=True, case=NaspiCase.ORDINARY)) == []
+    mutual = _run(TerminationCause.MUTUAL_AGREEMENT, None, case=NaspiCase.ORDINARY)
+    assert _awards(mutual) == []
 
 
 @pytest.mark.parametrize(
