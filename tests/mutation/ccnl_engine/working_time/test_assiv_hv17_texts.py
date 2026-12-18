@@ -76,6 +76,7 @@ def test_the_sf_daily_quota_of_the_week(
     assert ccnl.work_rules.absence_rules.daily_divisor_method is method
 
 
+@pytest.mark.census("vigilanza-privata-assiv")
 @pytest.mark.parametrize(
     ("rota", "annual"),
     [
