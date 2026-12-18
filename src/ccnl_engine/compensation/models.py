@@ -20,6 +20,7 @@ from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.hourly.models import HourlyPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
+from ccnl_engine.compensation.payment_day.models import PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
@@ -34,41 +35,10 @@ from ccnl_engine.fund.assistance.models import AssistanceContribution
 from ccnl_engine.fund.health.models import ContractualFund, check_share
 from ccnl_engine.fund.models import ContractualFundContribution, EmployerFund
 from ccnl_engine.fund.solidarity.models import SolidarityFund
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.seniority.models import SeniorityIncrements
 from ccnl_engine.territorial.condition.models import TerritorialCondition
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
-
-
-class PaymentDay(BaseModel):
-    """Calendar day on which the CCNL pays an extra month.
-
-    Attributes:
-        month: Month of the payment, 1-12.
-        day: Day of the month, 1-28 so that every month has it; ``None``
-            pays the extra month with the ordinary pay of ``month``, on its
-            day (FIPE art. 184 c. 2: "con la retribuzione del mese di
-            luglio"), the competence and its base staying in the month of
-            the extra month.
-        provenance: Source of the clause; ``missing`` is not allowed, a
-            day without a source is left out of the data instead.
-
-    Raises:
-        ValueError: When the provenance is ``missing``.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    month: int = Field(ge=1, le=12)
-    day: int | None = Field(default=None, ge=1, le=28)
-    provenance: RuleProvenance
-
-    @model_validator(mode="after")
-    def _check_source(self) -> Self:
-        if self.provenance.status is ProvenanceStatus.MISSING:
-            msg = "a stored payment day needs a source; omit it when missing"
-            raise ValueError(msg)
-        return self
 
 
 class RaccordoElement(BaseModel):
@@ -90,6 +60,8 @@ class CCNLParameters(BaseModel):
 
     ``accrual_rule``: month threshold of an extra-month window; ``*_payment_day``: their
     pay days; ``additional_months_by_category``: the payments of a category;
+    ``hourly_divisor_by_category``: the divisor of a category, in place of
+    ``hourly_divisor`` (Grafica Parte terza art. 3: impiegati "per 170");
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
     category, ``accrual_rule`` holding that of the categories not listed.
     ``flat_pay_max_weekly_hours``: hours at the full minimum (domestic: 30);
@@ -143,6 +115,9 @@ class CCNLParameters(BaseModel):
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     parental_leave_accrual: ParentalLeaveAccrual | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
+        default_factory=dict
+    )
+    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
     seniority_increments: SeniorityIncrements
@@ -204,6 +179,10 @@ class CCNLParameters(BaseModel):
             raise ValueError(msg)
         for field_name, series in (
             ("hourly_divisor", self.hourly_divisor),
+            *(
+                (f"hourly_divisor_by_category.{c}", d)
+                for c, d in self.hourly_divisor_by_category.items()
+            ),
             ("additional_months", self.additional_months),
         ):
             for p in series.periods:
