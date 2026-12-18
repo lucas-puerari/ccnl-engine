@@ -37,7 +37,7 @@ def test_the_elastic_hours_take_their_premium(kind: OvertimeKind, pay: Decimal) 
 
 
 def test_a_ccnl_without_the_clause_has_no_band() -> None:
-    """Logistica sets no elastic band: the rate is the caller's."""
+    """Alimentari sets no elastic band: the rate is the caller's."""
     event = OvertimeEvent(_DAY, hours=Decimal(10), kind=OvertimeKind.ELASTIC_PLACEMENT)
     with pytest.raises(MissingRuleError, match="elastica_collocazione"):
-        _run("logistica-trasporto-confetra", "3", event)
+        _run("alimentari-federalimentare", "3", event)

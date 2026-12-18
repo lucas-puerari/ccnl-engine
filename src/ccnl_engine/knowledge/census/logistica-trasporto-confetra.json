@@ -916,9 +916,12 @@
       "discriminant": "elastic",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 70; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-elastica_collocazione]",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-elastica_aumento]"
+      ],
+      "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
     {
       "id": "part_time_prorated_months",
@@ -946,9 +949,12 @@
       "discriminant": "supplementary",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 71; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-within-30]",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-past-30]"
+      ],
+      "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
     {
       "id": "pension_fund_cooperative",
