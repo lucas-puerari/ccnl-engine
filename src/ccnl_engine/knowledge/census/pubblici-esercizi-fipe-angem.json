@@ -43,9 +43,11 @@
       "discriminant": "collective_catering",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /levels/*/base_salary/periods (Ordinary collective-catering table matches the general level minima.): link a test that checks it against text 2, p. 3 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_minimum_is_1692_69_in_june_2026"
+      ],
+      "remediation": "Recheck the linked test against Livello when the text changes"
     },
     {
       "id": "base_salary_contingency",
@@ -58,9 +60,11 @@
       "discriminant": "contingency",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /levels/*/base_salary/periods (Contingenza is included in total minima; values match.): link a test that checks it against text 0, p. 119 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_minimum_includes_524_94_contingency"
+      ],
+      "remediation": "Recheck the linked test against Articolo 163 when the text changes"
     },
     {
       "id": "base_salary_daily_divisor",
@@ -730,9 +734,11 @@
       "discriminant": "renewal_parental_leave",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fourteenth_month",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /parameters/parental_leave_accrual (Parental leave accrues fourteenth from 2027-12-01; values match.): link a test that checks it against text 1, p. 17 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_and_ferie_text.py::test_parental_leave_accrues_fourteenth_from_december_2027"
+      ],
+      "remediation": "Recheck the linked test against Articolo 184 when the text changes"
     },
     {
       "id": "health_fund_all",
@@ -913,9 +919,11 @@
       "discriminant": "employer_full_wage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:injury",
       "calculation": "injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/insured_absence/injury (INAIL top-up to 100% matches; carenza separately modeled.): link a test that checks it against text 0, p. 135 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_injury_inail_is_topped_up_to_full_pay"
+      ],
+      "remediation": "Recheck the linked test against Articolo 191 when the text changes"
     },
     {
       "id": "injury_general",
@@ -1040,9 +1048,11 @@
       "discriminant": "renewal_fractional_months",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/leave_rules/ferie_accrual (Cumulative 30-day and >=15-day rules match.): link a test that checks it against text 1, p. 15 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_and_ferie_text.py::test_ferie_credits_cumulate_calendar_day_fractions"
+      ],
+      "remediation": "Recheck the linked test against Articolo 135 when the text changes"
     },
     {
       "id": "leave_rol_balneari",
@@ -1098,9 +1108,11 @@
       "discriminant": "2018_topup",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/insured_absence/maternity (Employer net top-up to 100% for five months matches.): link a test that checks it against text 0, p. 140 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_maternity_receives_full_net_pay"
+      ],
+      "remediation": "Recheck the linked test against Articolo 200 when the text changes"
     },
     {
       "id": "maternity_compulsory",
@@ -1420,9 +1432,11 @@
       "discriminant": "employer_contribution",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:pension_fund",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /parameters/employer_funds/0 (Fon.Te. 0.55% employer/employee rates match the article.): link a test that checks it against text 0, p. 129 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_collects_055_percent_from_each_side"
+      ],
+      "remediation": "Recheck the linked test against Articolo 185 when the text changes"
     },
     {
       "id": "pension_fund_fonte",
@@ -1435,9 +1449,11 @@
       "discriminant": "fonte",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_funds",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_uses_tfr_base_for_complementary_pension"
+      ],
+      "remediation": "Recheck the linked test against Articolo 185 when the text changes"
     },
     {
       "id": "pension_fund_renewal_fixed_term",
@@ -1499,9 +1515,11 @@
       "discriminant": "quadriennial",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /parameters/seniority_increments (Four-year cadence and level amounts match OCR table.): link a test that checks it against text 0, p. 127 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_seniority_adds_33_05_each_four_years"
+      ],
+      "remediation": "Recheck the linked test against Articolo 182 when the text changes"
     },
     {
       "id": "sickness_alberghi_diurni",
@@ -1569,9 +1587,11 @@
       "discriminant": "inps_employer_topup",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:sickness",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/sickness_rules (INPS 80%, employer carenza when >5 days matches.): link a test that checks it against text 0, p. 134 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_carenza_is_paid_only_when_illness_exceeds_five_days"
+      ],
+      "remediation": "Recheck the linked test against Articolo 190 when the text changes"
     },
     {
       "id": "sunday_work_rest_elsewhere",
@@ -1693,9 +1713,11 @@
       "discriminant": "indemnity",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_first_notice_band_for_quadro_pays_four_months"
+      ],
+      "remediation": "Recheck the linked test against Articolo 209 when the text changes"
     },
     {
       "id": "termination_pay_contract_catering_change",
@@ -2031,9 +2053,11 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_fourth_year_is_paid_at_95_percent[3-professionalizzante_48_mesi-47-0.95-pubblici-esercizi-fipe-angem]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_apprentice_pay_rises_80_85_90_95_by_year"
+      ],
+      "remediation": "Recheck the linked test against Articolo 68 when the text changes"
     },
     {
       "id": "worker_category_apprentice_training_paid",
