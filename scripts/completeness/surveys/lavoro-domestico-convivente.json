@@ -1,0 +1,830 @@
+{
+  "ccnl_id": "lavoro-domestico-convivente",
+  "texts": [
+    {
+      "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+      "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf",
+      "version": "CCNL sottoscritto 28 ottobre 2025, tabelle 2026",
+      "signed_on": "2025-10-28"
+    },
+    {
+      "url": "https://www.cassacolf.it/wp-content/uploads/2026/09/CCNL-sulla-disciplina-del-rapporto-di-lavoro-domestico-28ott25.pdf",
+      "sha256": "1c5868b1d9f78acb5e89c9a1c8757ff0dbda7af92dae02fd99036ec02ab11837",
+      "version": "Riproduzione Cas.Sa.Colf del CCNL 28 ottobre 2025",
+      "signed_on": "2025-10-28"
+    },
+    {
+      "url": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
+      "sha256": "bf881702d838dc9c721f07140f17ee6f7cc8b7eb920b4e7647bfa2176ee3d387",
+      "version": "Tabella DOMINA 2026; data di efficacia 1 gennaio 2026 (non firmata: signed_on è data convenzionale, non una firma accertata)",
+      "signed_on": "2026-01-01"
+    },
+    {
+      "url": "https://www.fiscoetasse.com/files/21293/tabella-lavoro-dom.pdf",
+      "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91",
+      "version": "Copia tabella Commissione 2026; 11 febbraio 2026 attribuito dal bundle; il PDF non reca firme",
+      "signed_on": "2026-02-11"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "accrual",
+      "variant": "fifteen_days",
+      "clause": "Chiarimenti a verbale n. 4",
+      "text": 0,
+      "page": 56,
+      "quote": "le frazioni di mese, quando raggiungono o superano i 15 giorni",
+      "requirement_ids": [
+        "accrual_fifteen_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "all",
+      "clause": "Art. 17 cc. 1-2",
+      "text": 0,
+      "page": 29,
+      "quote": "lavoro, il lavoratore ha diritto ad un periodo di ferie di 26 giorni",
+      "requirement_ids": [
+        "annual_leave_all"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "hospital_interruption",
+      "clause": "Art. 17 c. 12",
+      "text": 0,
+      "page": 30,
+      "quote": "interrompe il godimento delle ferie per",
+      "requirement_ids": [
+        "annual_leave_hospital_interruption"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_ratei",
+      "clause": "Art. 17 c. 9",
+      "text": 0,
+      "page": 30,
+      "quote": "tanti dodicesimi del periodo di ferie al quale ha diritto",
+      "requirement_ids": [
+        "annual_leave_termination_ratei"
+      ]
+    },
+    {
+      "id": "assistance_contribution",
+      "variant": "hourly",
+      "clause": "Art. 54 c. 2",
+      "text": 0,
+      "page": 54,
+      "quote": "nella misura oraria di euro 0,06 dei quali 0,02 a carico",
+      "requirement_ids": [
+        "assistance_contribution_hourly"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "annual_adjustment",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 44,
+      "quote": "secondo le variazioni del costo della",
+      "requirement_ids": [
+        "base_salary_annual_adjustment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "babysitter_under_six",
+      "clause": "Art. 34 c. 3 / Tabella H",
+      "text": 0,
+      "page": 42,
+      "quote": "Sino al compimento del sesto anno di età di ciascun bambino",
+      "requirement_ids": [
+        "base_salary_babysitter_under_six"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Chiarimenti a verbale n. 1",
+      "text": 0,
+      "page": 56,
+      "quote": "1/26 della retribuzione mensile.",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "function_allowance_d_ds",
+      "clause": "Tabella A / Art. 34 c. 2",
+      "text": 0,
+      "page": 42,
+      "quote": "indennità di funzione;",
+      "requirement_ids": [
+        "base_salary_function_allowance_d_ds"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "global_actual_pay",
+      "clause": "Chiarimenti a verbale n. 5",
+      "text": 0,
+      "page": 56,
+      "quote": "ivi incluse le indennità di vitto e alloggio.",
+      "requirement_ids": [
+        "base_salary_global_actual_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "increase_2027",
+      "clause": "Art. 55 c. 1 / Appendice n. 1",
+      "text": 1,
+      "page": 47,
+      "quote": "1° gennaio 2027           € 30,00;",
+      "requirement_ids": [
+        "base_salary_increase_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "job_sharing",
+      "clause": "Art. 8 c. 4",
+      "text": 0,
+      "page": 16,
+      "quote": "Il trattamento economico e normativo di ciascuno dei due lavoratori è riproporzionato",
+      "requirement_ids": [
+        "base_salary_job_sharing"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_minima_2026",
+      "clause": "Tabella A/B/C 2026",
+      "text": 0,
+      "page": 59,
+      "quote": "TABELLA MINIMI RETRIBUTIVI",
+      "requirement_ids": [
+        "base_salary_level_minima_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "multiple_non_self_sufficient",
+      "clause": "Art. 34 c. 4 / Tabella I",
+      "text": 0,
+      "page": 43,
+      "quote": "altresì dovuta l’indennità mensile nella misura di cui alla tabella",
+      "requirement_ids": [
+        "base_salary_multiple_non_self_sufficient"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "night_assistance",
+      "clause": "Art. 10 c. 1 / Tabella D",
+      "text": 0,
+      "page": 21,
+      "quote": "sarà corrisposta la retribuzione prevista dalla ta- bella D allegata al presente contratto",
+      "requirement_ids": [
+        "base_salary_night_assistance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "night_presence",
+      "clause": "Art. 11 c. 1 / Tabella E",
+      "text": 0,
+      "page": 22,
+      "quote": "sarà corrisposta la retribuzione prevista dalla tabella E",
+      "requirement_ids": [
+        "base_salary_night_presence"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "night_presence_extra",
+      "clause": "Art. 11 c. 2",
+      "text": 0,
+      "page": 22,
+      "quote": "retribuite aggiuntivamente sulla base delle retribuzioni",
+      "requirement_ids": [
+        "base_salary_night_presence_extra"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "relief_carer",
+      "clause": "Art. 14 c. 9 / Tabella G",
+      "text": 0,
+      "page": 26,
+      "quote": "Tali prestazioni saranno retribuite",
+      "requirement_ids": [
+        "base_salary_relief_carer"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "uni_certificate",
+      "clause": "Art. 34 c. 7 / Tabella L",
+      "text": 0,
+      "page": 43,
+      "quote": "in possesso della certificazione di qualità",
+      "requirement_ids": [
+        "base_salary_uni_certificate"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "daily_2026",
+      "clause": "Art. 36 c. 3 / Tabella F",
+      "text": 0,
+      "page": 44,
+      "quote": "I valori mensili si ottengo- no moltiplicando per 30 quelli giornalieri.",
+      "requirement_ids": [
+        "board_lodging_daily_2026"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "holiday_not_consumed",
+      "clause": "Art. 17 c. 7",
+      "text": 0,
+      "page": 29,
+      "quote": "il compenso sostitutivo convenzionale.",
+      "requirement_ids": [
+        "board_lodging_holiday_not_consumed"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "injury_not_at_home",
+      "clause": "Art. 29 c. 7",
+      "text": 0,
+      "page": 40,
+      "quote": "è dovuta solo nel caso in cui il lavoratore non sia degente",
+      "requirement_ids": [
+        "board_lodging_injury_not_at_home"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "regional_agreement",
+      "clause": "Art. 49 c. 3",
+      "text": 0,
+      "page": 52,
+      "quote": "indennità di vitto e alloggio;",
+      "requirement_ids": [
+        "board_lodging_regional_agreement"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "sickness_not_at_home",
+      "clause": "Art. 27 c. 9",
+      "text": 0,
+      "page": 38,
+      "quote": "solo nel caso in cui il lavoratore ammalato non sia degente",
+      "requirement_ids": [
+        "board_lodging_sickness_not_at_home"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "bereavement",
+      "clause": "Art. 19 c. 3",
+      "text": 0,
+      "page": 31,
+      "quote": "pari a 3 giorni lavorativi.",
+      "requirement_ids": [
+        "leave_bereavement"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "marriage",
+      "clause": "Art. 24 c. 1",
+      "text": 0,
+      "page": 34,
+      "quote": "un congedo retribuito di 15 giorni di calen- dario.",
+      "requirement_ids": [
+        "leave_marriage"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "medical_residency",
+      "clause": "Art. 19 c. 1",
+      "text": 0,
+      "page": 31,
+      "quote": "lavoratori conviventi: 16 ore annue ridotte a 12",
+      "requirement_ids": [
+        "leave_medical_residency"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "paternity_birth",
+      "clause": "Art. 19 c. 4",
+      "text": 0,
+      "page": 31,
+      "quote": "2 giornate di permesso retribuito",
+      "requirement_ids": [
+        "leave_paternity_birth"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "study_exams",
+      "clause": "Art. 23 c. 2",
+      "text": 0,
+      "page": 34,
+      "quote": "le ore relative agli esami annuali, entro l’orario giornaliero, saranno",
+      "requirement_ids": [
+        "leave_study_exams"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "training",
+      "clause": "Art. 20 cc. 1-2",
+      "text": 0,
+      "page": 32,
+      "quote": "il monte ore annuo dei permessi re- tribuiti ammonta a 64 ore.",
+      "requirement_ids": [
+        "leave_training"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "violence_accrual",
+      "clause": "Art. 21 c. 3",
+      "text": 0,
+      "page": 33,
+      "quote": "nonché ai fini della maturazione",
+      "requirement_ids": [
+        "leave_violence_accrual"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "compulsory_accrual",
+      "clause": "Art. 25 c. 2",
+      "text": 0,
+      "page": 35,
+      "quote": "compresi quelli relativi alla gratifica natalizia e",
+      "requirement_ids": [
+        "maternity_compulsory_accrual"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Art. 14 c. 6",
+      "text": 0,
+      "page": 26,
+      "quote": "la maggiorazione del 20% della retribuzione globale di fatto",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "day",
+      "clause": "Art. 15 c. 3",
+      "text": 0,
+      "page": 27,
+      "quote": "del 25%, se prestato dalle ore 6.00 alle ore 22.00;",
+      "requirement_ids": [
+        "overtime_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Art. 15 c. 3",
+      "text": 0,
+      "page": 27,
+      "quote": "del 60% in una delle festività indicate nell’art. 16",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night",
+      "clause": "Art. 15 c. 3",
+      "text": 0,
+      "page": 27,
+      "quote": "del 50%, se prestato dalle ore 22.00 alle ore 6.00;",
+      "requirement_ids": [
+        "overtime_night"
+      ]
+    },
+    {
+      "id": "paid_suspension",
+      "variant": "employer",
+      "clause": "Art. 18 c. 1",
+      "text": 0,
+      "page": 30,
+      "quote": "sarà corrisposta al lavoratore la retribuzione globale di fatto",
+      "requirement_ids": [
+        "paid_suspension_employer"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "unpaid_four_months",
+      "clause": "Art. 25 c. 7",
+      "text": 0,
+      "page": 36,
+      "quote": "non su- periore a quattro mesi senza maturazione di alcun istituto",
+      "requirement_ids": [
+        "parental_leave_unpaid_four_months"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "ten_days",
+      "clause": "Art. 25 c. 3",
+      "text": 0,
+      "page": 35,
+      "quote": "un periodo di dieci giorni lavorativi,",
+      "requirement_ids": [
+        "paternity_leave_ten_days"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "proposed",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 53,
+      "quote": "sia pari allo 1 per cento della retribuzione utile",
+      "requirement_ids": [
+        "pension_fund_proposed"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "biennial",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 44,
+      "quote": "Il numero massimo degli scatti è fissato in 7.",
+      "requirement_ids": [
+        "seniority_increments_biennial"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_regular",
+      "clause": "Art. 27 c. 4",
+      "text": 0,
+      "page": 37,
+      "quote": "10 giorni di calendario;",
+      "requirement_ids": [
+        "sickness_comporto_regular"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "oncology_comporto",
+      "clause": "Art. 27 c. 6",
+      "text": 0,
+      "page": 38,
+      "quote": "aumentati del 50% in caso di malattia oncologica",
+      "requirement_ids": [
+        "sickness_oncology_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "paid_days_seniority",
+      "clause": "Art. 27 c. 7",
+      "text": 0,
+      "page": 38,
+      "quote": "fino al 3° giorno consecutivo, il 50% della retribuzione",
+      "requirement_ids": [
+        "sickness_paid_days_seniority"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "half_day_rest",
+      "clause": "Art. 13 c. 2",
+      "text": 0,
+      "page": 23,
+      "quote": "maggiorata del 40%, a meno che tale riposo",
+      "requirement_ids": [
+        "sunday_holiday_half_day_rest"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "paid_holidays",
+      "clause": "Art. 16 cc. 1-3",
+      "text": 0,
+      "page": 28,
+      "quote": "il pagamento delle ore lavorate con la",
+      "requirement_ids": [
+        "sunday_holiday_paid_holidays"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_overlap",
+      "clause": "Art. 16 c. 4",
+      "text": 0,
+      "page": 28,
+      "quote": "al pagamento di 1/26 della retribuzione",
+      "requirement_ids": [
+        "sunday_holiday_sunday_overlap"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_work",
+      "clause": "Art. 13 c. 4",
+      "text": 0,
+      "page": 23,
+      "quote": "maggiorazione del 60% della retribuzione",
+      "requirement_ids": [
+        "sunday_holiday_sunday_work"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "at_least_25_hours",
+      "clause": "Art. 40 c. 1",
+      "text": 0,
+      "page": 45,
+      "quote": "15 giorni di calendario;",
+      "requirement_ids": [
+        "termination_notice_at_least_25_hours"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_worker",
+      "clause": "Art. 42 c. 1",
+      "text": 0,
+      "page": 49,
+      "quote": "le indennità di preavviso ed il T.F.R. devono corrispondersi",
+      "requirement_ids": [
+        "termination_notice_death_worker"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "indemnity",
+      "clause": "Art. 40 c. 4",
+      "text": 0,
+      "page": 46,
+      "quote": "un’indennità pari alla retribuzione corrispondente",
+      "requirement_ids": [
+        "termination_notice_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "independent_lodging",
+      "clause": "Art. 40 c. 3",
+      "text": 0,
+      "page": 46,
+      "quote": "60 giorni di calendario per anzianità superiore.",
+      "requirement_ids": [
+        "termination_notice_independent_lodging"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "post_maternity_double",
+      "clause": "Art. 40 c. 2",
+      "text": 0,
+      "page": 46,
+      "quote": "saranno raddoppiati nell’eventualità in cui il datore di lavoro",
+      "requirement_ids": [
+        "termination_notice_post_maternity_double"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_interregional",
+      "clause": "Art. 12 c. 4",
+      "text": 0,
+      "page": 23,
+      "quote": "un preavviso di 3 giorni o, in difetto,",
+      "requirement_ids": [
+        "termination_notice_probation_interregional"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_post_birth",
+      "clause": "Art. 25 c. 5",
+      "text": 0,
+      "page": 36,
+      "quote": "non sono tenuti al preavviso.",
+      "requirement_ids": [
+        "termination_notice_resignation_post_birth"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "transfer_refusal",
+      "clause": "Art. 32 c. 4",
+      "text": 0,
+      "page": 41,
+      "quote": "ha diritto all’in- dennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_transfer_refusal"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance",
+      "clause": "Art. 41 c. 2",
+      "text": 0,
+      "page": 47,
+      "quote": "nella misura massima del 70% di quanto maturato.",
+      "requirement_ids": [
+        "termination_tfr_advance"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "annual",
+      "clause": "Art. 41 c. 1",
+      "text": 0,
+      "page": 47,
+      "quote": "il totale è diviso per 13,5.",
+      "requirement_ids": [
+        "termination_tfr_annual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 45,
+      "quote": "spetta al lavoratore una mensilità aggiuntiva",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "convivente_trasferta",
+      "clause": "Art. 33 c. 2",
+      "text": 0,
+      "page": 42,
+      "quote": "una diaria giornaliera, pari al 20% della retribuzione",
+      "requirement_ids": [
+        "travel_reimbursement_convivente_trasferta"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "transfer",
+      "clause": "Art. 32 cc. 2-3",
+      "text": 0,
+      "page": 41,
+      "quote": "una diaria pari al 20% della retribuzione globale di fatto",
+      "requirement_ids": [
+        "travel_reimbursement_transfer"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "officials",
+      "clause": "Art. 43 c. 1",
+      "text": 0,
+      "page": 49,
+      "quote": "nella misura di 6 giorni lavorativi nell’anno.",
+      "requirement_ids": [
+        "union_leave_officials"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "regular_hours",
+      "clause": "Art. 14 c. 1",
+      "text": 0,
+      "page": 24,
+      "quote": "8 ore giornaliere, non consecutive, per un totale di 40 ore",
+      "requirement_ids": [
+        "working_time_regular_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "comporto_regular",
+      "clause": "Art. 29 cc. 1-2",
+      "text": 0,
+      "page": 39,
+      "quote": "la conservazione del posto per i seguenti periodi:",
+      "requirement_ids": [
+        "workplace_injury_comporto_regular"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "first_three_days",
+      "clause": "Art. 29 c. 6",
+      "text": 0,
+      "page": 40,
+      "quote": "la retribuzione globale di fatto per i primi tre giorni",
+      "requirement_ids": [
+        "workplace_injury_first_three_days"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "copyright",
+      "clause": "Frontespizio p. 2",
+      "text": 0,
+      "page": 2,
+      "quote": "PROPRIETÀ RISERVATA",
+      "reason": "Titolarità del testo, non una prestazione di lavoro."
+    },
+    {
+      "institute": "scope_and_hiring",
+      "clause": "Artt. 1, 4-7",
+      "text": 0,
+      "page": 11,
+      "quote": "disciplina, in maniera unitaria per tutto il territorio",
+      "reason": "Campo di applicazione e documenti/forme di assunzione: non determinano un importo."
+    },
+    {
+      "institute": "inail_public_benefits",
+      "clause": "Art. 29 cc. 3-5",
+      "text": 0,
+      "page": 40,
+      "quote": "Le prestazioni vengono erogate dall’INAIL",
+      "reason": "Prestazioni erogate da INAIL, non salario erogato dal datore; i primi tre giorni restano nel census."
+    },
+    {
+      "institute": "violence_leave_public_indemnity",
+      "clause": "Art. 21 c. 4",
+      "text": 0,
+      "page": 33,
+      "quote": "L’indennità è corrispo- sta direttamente dall’Inps",
+      "reason": "Indennità pagata direttamente dall’INPS, non dal datore; maturazioni del c. 3 da verificare separatamente."
+    },
+    {
+      "institute": "historical_tfr_1982_1989",
+      "clause": "Art. 41 cc. 3-5",
+      "text": 0,
+      "page": 47,
+      "quote": "dal 29 maggio 1982 al 31 dicembre 1989",
+      "reason": "Solo per anzianità maturata fino al 1989; non per quote sorte nel 2026-27. Saldi storici preesistenti non verificati."
+    },
+    {
+      "institute": "future_2028_increase",
+      "clause": "Art. 55 c. 1",
+      "text": 1,
+      "page": 47,
+      "quote": "1° gennaio 2028           € 15,00;",
+      "reason": "Aumento previsto dal 2028, non dovuto nel 2026-27."
+    },
+    {
+      "institute": "future_training_funds",
+      "clause": "Art. 53",
+      "text": 1,
+      "page": 46,
+      "quote": "Le Parti concordano di verificare nel corso della vigenza",
+      "reason": "Solo impegno a verificare accesso ai piani: nessuna contribuzione determinata."
+    },
+    {
+      "institute": "employer_bilateral_governance",
+      "clause": "Artt. 44-48",
+      "text": 0,
+      "page": 50,
+      "quote": "È costituita una Commissione nazionale",
+      "reason": "Composizione e procedure di commissioni, non un importo in cedolino."
+    },
+    {
+      "institute": "violence_joint_statement",
+      "clause": "Dichiarazione congiunta art. 28",
+      "text": 0,
+      "page": 39,
+      "quote": "concordano di promuovere",
+      "reason": "Iniziativa di prevenzione; non determina pagamento."
+    },
+    {
+      "institute": "maternity_future_initiatives",
+      "clause": "Dichiarazione congiunta art. 25",
+      "text": 0,
+      "page": 36,
+      "quote": "promuoveranno ogni utile iniziativa",
+      "reason": "Intento politico futuro, non obbligazione retributiva."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 116 PDF pages of the four texts read and decided by hand (CCNL 28 October 2025 as signed, 62 pages; the Cas.Sa.Colf reproduction, 52 pages; the DOMINA and Commissione 2026 tables, one page each). Not certified: the two reproductions give two values for the 2026 level B minimum of the orario ridotto (702.35 and 702.25), the copy of the Commissione table bears no signatures, and the 2027 table is not published."
+}
