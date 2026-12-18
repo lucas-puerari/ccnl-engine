@@ -755,9 +755,11 @@
       "discriminant": "extras_four_hour_minimum",
       "rule": "parameters.hourly_pay.minimum_service_hours",
       "calculation": "hourly_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 155 comma 3 against the text and link a marked test. Candidate tests (unmarked): test_a_short_service_is_paid_four_hours[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/hourly/test_extras_services.py::test_a_short_service_is_paid_four_hours[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked test against art. 155 c. 3 (2010 text, PDF p. 138: 'compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore') when the text changes"
     },
     {
       "id": "hourly_pay_extras_table",
@@ -770,9 +772,11 @@
       "discriminant": "extras_table",
       "rule": "parameters.hourly_pay.rates",
       "calculation": "hourly_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify every rate, profile and tranche, not only one selected test. Candidate tests (unmarked): test_five_hours_of_a_caller_selected_extra[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/hourly/test_extras.py::test_five_hours_of_a_caller_selected_extra[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked test against the replacement table of the renewal of 5 July 2024 (PDF p. 44); all 25 bundle rates (levels 4, 5, 6s, 6, 7 by five tranches) were compared with it on 2026-12-18 when the text changes"
     },
     {
       "id": "hourly_pay_extras_territorial",
