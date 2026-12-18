@@ -989,9 +989,12 @@
       "discriminant": "five_biennia",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments: match all amounts, scope and dates against text 0 p. 41; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_five_biennial_scatti[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_the_amount_of_each_level[logistica-trasporto-confetra-Q]"
+      ],
+      "remediation": "Recheck the art. 17 table at the next renewal"
     },
     {
       "id": "seniority_legacy_warehouse_pre_1980",
