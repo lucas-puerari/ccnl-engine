@@ -1,0 +1,1516 @@
+{
+  "ccnl_id": "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+  "texts": [
+    {
+      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+      "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85",
+      "version": "CCNL 8 febbraio 2018",
+      "signed_on": "2018-02-08"
+    },
+    {
+      "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+      "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43",
+      "version": "Rinnovo 5 giugno 2024",
+      "signed_on": "2024-06-05"
+    },
+    {
+      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922",
+      "version": "Accordo integrativo 26 giugno 2024",
+      "signed_on": "2024-06-26"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "parental_accrual",
+      "clause": "Articolo 135, rinnovo 2024",
+      "text": 1,
+      "page": 15,
+      "quote": "per congedo\nparentale, nonché per malattia od infortunio.",
+      "requirement_ids": [
+        "annual_leave_parental_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "proration",
+      "clause": "Articolo 135 comma 9",
+      "text": 0,
+      "page": 105,
+      "quote": "la eventuale frazione residua pari o superiore a quindici giorni.",
+      "requirement_ids": [
+        "annual_leave_proration"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sickness_interrupt",
+      "clause": "Articolo 135 comma 14",
+      "text": 0,
+      "page": 105,
+      "quote": "interrompe il decorso delle ferie.",
+      "requirement_ids": [
+        "annual_leave_sickness_interrupt"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "twenty_six_days",
+      "clause": "Articolo 134",
+      "text": 0,
+      "page": 104,
+      "quote": "Tutto il personale ha diritto ad un periodo di ferie nelle misura di ventisei\ngiorni.",
+      "requirement_ids": [
+        "annual_leave_twenty_six_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "y2018_tranches",
+      "clause": "Articolo 161, tabella gennaio 2018 - dicembre 2021",
+      "text": 0,
+      "page": 117,
+      "quote": "dic-21",
+      "requirement_ids": [
+        "base_salary_2018_tranches"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "catering_transfer_guarantee",
+      "clause": "Articolo 230",
+      "text": 0,
+      "page": 156,
+      "quote": "pari a quelle già percepite da ogni\nsingolo lavoratore",
+      "requirement_ids": [
+        "base_salary_catering_transfer_guarantee"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "collective_catering_2026",
+      "clause": "Articolo 161, tabella paragrafo II settembre 2026",
+      "text": 2,
+      "page": 3,
+      "quote": "4               524,94 €                      1.167,75 €                           1.692,69 €",
+      "requirement_ids": [
+        "base_salary_collective_catering_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "collective_catering_2027",
+      "clause": "Articolo 161, tabella paragrafo II giugno/dicembre 2027",
+      "text": 2,
+      "page": 4,
+      "quote": "4                   524,94 €           1.197,75 €                   1.722,69 €",
+      "requirement_ids": [
+        "base_salary_collective_catering_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "collective_catering_tranches",
+      "clause": "Articolo 161, rinnovo 2024",
+      "text": 1,
+      "page": 16,
+      "quote": "Per le aziende di cui all'art. 1 comma 1 paragrafo II",
+      "requirement_ids": [
+        "base_salary_collective_catering_tranches"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency",
+      "clause": "Articolo 163",
+      "text": 0,
+      "page": 119,
+      "quote": "4 524,94 524,64",
+      "requirement_ids": [
+        "base_salary_contingency"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "clause": "Articoli 159-160",
+      "text": 0,
+      "page": 116,
+      "quote": "- 172 per il personale con orario normale di quaranta ore settimanali.",
+      "requirement_ids": [
+        "base_salary_daily_hourly_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "national_2026",
+      "clause": "Articolo 161, tabella generale giugno 2026",
+      "text": 2,
+      "page": 1,
+      "quote": "giu-26",
+      "requirement_ids": [
+        "base_salary_national_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_apprentice",
+      "clause": "Articoli 68 e 72",
+      "text": 0,
+      "page": 74,
+      "quote": "- primo anno 80%",
+      "requirement_ids": [
+        "base_salary_professional_apprentice"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "qualification_apprentice",
+      "clause": "Articolo 75",
+      "text": 0,
+      "page": 77,
+      "quote": "- 1° anno: 50%;",
+      "requirement_ids": [
+        "base_salary_qualification_apprentice"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employee_employer",
+      "clause": "Articolo 24 comma 1",
+      "text": 0,
+      "page": 40,
+      "quote": "finanziamento è fissata nella misura globale dello 0,40 per cento di paga base",
+      "requirement_ids": [
+        "bilateral_funds_employee_employer"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "omitted_contribution",
+      "clause": "Articolo 24 comma 3",
+      "text": 0,
+      "page": 40,
+      "quote": "un elemento distinto della\nretribuzione, non assorbibile, di importo pari allo 0,60%",
+      "requirement_ids": [
+        "bilateral_funds_omitted_contribution"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "meal",
+      "clause": "Articolo 151",
+      "text": 0,
+      "page": 114,
+      "quote": "provvederanno alla somministrazione di pasti giornalieri ai propri dipendenti,",
+      "requirement_ids": [
+        "board_lodging_meal"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "meal_price_2026",
+      "clause": "Allegato C, punti 1-3",
+      "text": 0,
+      "page": 201,
+      "quote": "è di euro\n0,85.",
+      "requirement_ids": [
+        "board_lodging_meal_price_2026"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Articolo 11",
+      "text": 0,
+      "page": 27,
+      "quote": "Gli importi dei nuovi elementi economici integrativi di cui al presente",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "civic_leave",
+      "variant": "election",
+      "clause": "Articolo 140",
+      "text": 0,
+      "page": 107,
+      "quote": "coloro che adempiono funzioni presso gli uffici elettorali",
+      "requirement_ids": [
+        "civic_leave_election"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "catering_territorial",
+      "clause": "Articolo 232",
+      "text": 0,
+      "page": 157,
+      "quote": "con accordi provinciali/territoriali",
+      "requirement_ids": [
+        "company_supplement_catering_territorial"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "provincial_third_element",
+      "clause": "Articolo 165",
+      "text": 0,
+      "page": 120,
+      "quote": "l'eventuale terzo elemento provinciale e/o l'eventuale terzo",
+      "requirement_ids": [
+        "company_supplement_provincial_third_element"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "territorial",
+      "clause": "Articolo 18",
+      "text": 0,
+      "page": 34,
+      "quote": "Articolo 18- Retribuzione onnicomprensiva",
+      "requirement_ids": [
+        "company_supplement_territorial"
+      ]
+    },
+    {
+      "id": "damage_recovery",
+      "variant": "proven_loss",
+      "clause": "Articolo 147",
+      "text": 0,
+      "page": 112,
+      "quote": "Le trattenute saranno effettuate posteriormente all'accertamento del\ndanno.",
+      "requirement_ids": [
+        "damage_recovery_proven_loss"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours",
+      "clause": "Articolo 144",
+      "text": 0,
+      "page": 110,
+      "quote": "multa non superiore all'importo di tre ore di lavoro;",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "unjustified_absence",
+      "clause": "Articolo 145",
+      "text": 0,
+      "page": 112,
+      "quote": "una multa non eccedente l'importo del cinque per cento della retribuzione non",
+      "requirement_ids": [
+        "disciplinary_fine_unjustified_absence"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "company",
+      "clause": "Articolo 13, commi 1-9",
+      "text": 0,
+      "page": 28,
+      "quote": "Le parti concordano di istituire un premio di risultato",
+      "requirement_ids": [
+        "equalisation_element_company"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "company_2021",
+      "clause": "Articolo 13 comma 10, accordo 2018",
+      "text": 0,
+      "page": 29,
+      "quote": "novembre 2021",
+      "requirement_ids": [
+        "equalisation_element_company_2021"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "company_2027",
+      "clause": "Articolo 13 comma 10, rinnovo 2024",
+      "text": 1,
+      "page": 7,
+      "quote": "con la retribuzione del mese di novembre 2027",
+      "requirement_ids": [
+        "equalisation_element_company_2027"
+      ]
+    },
+    {
+      "id": "extra_work",
+      "variant": "service",
+      "clause": "Articolo 164",
+      "text": 0,
+      "page": 119,
+      "quote": "4 13,80 14,09 14,38 14,59 14,88",
+      "requirement_ids": [
+        "extra_work_service"
+      ]
+    },
+    {
+      "id": "extra_work",
+      "variant": "service_2026_2027",
+      "clause": "Articolo 164",
+      "text": 2,
+      "page": 7,
+      "quote": "4         14,88 €              15,60 €        16,17 €            16,74 €                17,17 €       17,75 €",
+      "requirement_ids": [
+        "extra_work_service_2026_2027"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "bereavement",
+      "clause": "Articolo 139",
+      "text": 0,
+      "page": 106,
+      "quote": "un congedo straordinario\nretribuito",
+      "requirement_ids": [
+        "family_leave_bereavement"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "emergencies",
+      "clause": "Articolo 139 comma 4",
+      "text": 0,
+      "page": 107,
+      "quote": "congedi\nretribuiti deducibili dalle ferie annuali",
+      "requirement_ids": [
+        "family_leave_emergencies"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "quadri",
+      "clause": "Articolo 154",
+      "text": 0,
+      "page": 114,
+      "quote": "A 75,00\nB 70,00",
+      "requirement_ids": [
+        "fixed_allowances_quadri"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "early_closure",
+      "clause": "Articolo 96",
+      "text": 0,
+      "page": 88,
+      "quote": "un indennizzo pari alla metà della retribuzione",
+      "requirement_ids": [
+        "fixed_term_early_closure"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "early_termination",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 88,
+      "quote": "il\npersonale avrà diritto ad una indennità pari all’ammontare della retribuzione",
+      "requirement_ids": [
+        "fixed_term_early_termination"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "proportional_accrual",
+      "clause": "Articolo 85 comma 5",
+      "text": 0,
+      "page": 83,
+      "quote": "spettano le ferie, la\ntredicesima e quattordicesima mensilità",
+      "requirement_ids": [
+        "fixed_term_proportional_accrual"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "excludes_seniority",
+      "clause": "Articolo 184",
+      "text": 0,
+      "page": 128,
+      "quote": "esclusi gli assegni familiari e gli\nscatti di anzianità maturati.",
+      "requirement_ids": [
+        "fourteenth_month_excludes_seniority"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "parental_2027",
+      "clause": "Articoli 184 e 201, rinnovo 2024",
+      "text": 1,
+      "page": 22,
+      "quote": "a far data dal 1° dicembre 2027, della\nquattordicesima mensilità.",
+      "requirement_ids": [
+        "fourteenth_month_parental_2027"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "fondo_est",
+      "clause": "Articolo 186",
+      "text": 0,
+      "page": 130,
+      "quote": "12,00 euro mensili, per dodici mensilità,",
+      "requirement_ids": [
+        "health_fund_fondo_est"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "fondo_est_2027",
+      "clause": "Articolo 186, rinnovo 2024",
+      "text": 1,
+      "page": 17,
+      "quote": "incrementato di tre euro mensili a carico del datore di lavoro.",
+      "requirement_ids": [
+        "health_fund_fondo_est_2027"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "quadri",
+      "clause": "Articolo 153",
+      "text": 0,
+      "page": 114,
+      "quote": "340,00 a carico\ndell'azienda e in euro 50,00 a carico del dipendente.",
+      "requirement_ids": [
+        "health_fund_quadri"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "quadri_2026",
+      "clause": "Articolo 153, rinnovo 2024",
+      "text": 1,
+      "page": 15,
+      "quote": "A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo",
+      "requirement_ids": [
+        "health_fund_quadri_2026"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "unpaid_fund_compensation",
+      "clause": "Articolo 186 comma 12, rinnovo 2024",
+      "text": 1,
+      "page": 18,
+      "quote": "importo pari ad euro 16,00 lordi, da corrispondere per 14",
+      "requirement_ids": [
+        "health_fund_unpaid_fund_compensation"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "paid",
+      "clause": "Articolo 138",
+      "text": 0,
+      "page": 106,
+      "quote": "retribuito di quindici giorni di calendario per contrarre",
+      "requirement_ids": [
+        "marriage_leave_paid"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "net_topup",
+      "clause": "Articolo 200, rinnovo 2024",
+      "text": 1,
+      "page": 21,
+      "quote": "cento\nper cento della retribuzione giornaliera netta",
+      "requirement_ids": [
+        "maternity_leave_net_topup"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_worker_window",
+      "clause": "Articolo 123",
+      "text": 0,
+      "page": 98,
+      "quote": "Il periodo notturno comprende l’intervallo tra le ore 23:00 e le ore 6:00",
+      "requirement_ids": [
+        "night_work_night_worker_window"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Articolo 124",
+      "text": 0,
+      "page": 99,
+      "quote": "verranno retribuite con la retribuzione oraria maggiorata del 25 per cento",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "day_night",
+      "clause": "Articolo 126",
+      "text": 0,
+      "page": 99,
+      "quote": "maggiorata del 30 per cento se diurno o 60 per cento se notturno.",
+      "requirement_ids": [
+        "overtime_day_night"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "multiperiod_threshold",
+      "clause": "Articolo 117 comma 8",
+      "text": 0,
+      "page": 97,
+      "quote": "esso decorre dalla prima ora\nsuccessiva all'orario definito",
+      "requirement_ids": [
+        "overtime_multiperiod_threshold"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "seasonal_compensatory_rest",
+      "clause": "Articolo 127",
+      "text": 0,
+      "page": 100,
+      "quote": "al godimento di riposi\ncompensativi di pari durata",
+      "requirement_ids": [
+        "overtime_seasonal_compensatory_rest"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "accrual_ramp",
+      "clause": "Articolo 114 commi 1-6",
+      "text": 0,
+      "page": 94,
+      "quote": "verranno riconosciute per i primi due anni le 32 ore di",
+      "requirement_ids": [
+        "paid_leave_accrual_ramp"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "cashout",
+      "clause": "Articolo 114 comma 12",
+      "text": 0,
+      "page": 95,
+      "quote": "I permessi non goduti entro settembre dell’anno",
+      "requirement_ids": [
+        "paid_leave_cashout"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "proration",
+      "clause": "Articolo 114 commi 13-14",
+      "text": 0,
+      "page": 95,
+      "quote": "La frazione inferiore ai quindici giorni non",
+      "requirement_ids": [
+        "paid_leave_proration"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly_and_nursing",
+      "clause": "Articolo 201 commi 2-3",
+      "text": 0,
+      "page": 141,
+      "quote": "metà dell’orario medio giornaliero",
+      "requirement_ids": [
+        "parental_leave_hourly_and_nursing"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "income_test",
+      "clause": "Articolo 199, rinnovo 2024",
+      "text": 1,
+      "page": 20,
+      "quote": "reddito individuale",
+      "requirement_ids": [
+        "parental_leave_income_test"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "maternity_paternity",
+      "clause": "Articolo 199, rinnovo 2024",
+      "text": 1,
+      "page": 18,
+      "quote": "astensione obbligatoria dal lavoro della lavoratrice",
+      "requirement_ids": [
+        "parental_leave_maternity_paternity"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "nursing_breaks",
+      "clause": "Articolo 202",
+      "text": 0,
+      "page": 141,
+      "quote": "un'indennità pari all'intero ammontare\ndella retribuzione relativa ai riposi medesimi.",
+      "requirement_ids": [
+        "parental_leave_nursing_breaks"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "paternity_compulsory",
+      "clause": "Articolo 199, rinnovo 2024",
+      "text": 1,
+      "page": 19,
+      "quote": "dieci giorni lavorativi",
+      "requirement_ids": [
+        "parental_leave_paternity_compulsory"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_annual_allowance",
+      "clause": "Articolo 83 comma 2",
+      "text": 0,
+      "page": 81,
+      "quote": "un’indennità\nannuale in ogni caso pari ad almeno 120 euro",
+      "requirement_ids": [
+        "part_time_elastic_annual_allowance"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_increase",
+      "clause": "Articolo 82 comma 7",
+      "text": 0,
+      "page": 81,
+      "quote": "maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della",
+      "requirement_ids": [
+        "part_time_elastic_increase"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_location",
+      "clause": "Articolo 82 comma 6",
+      "text": 0,
+      "page": 81,
+      "quote": "maggiorazione dell’1,5% da calcolare sulla quota oraria della retribuzione.",
+      "requirement_ids": [
+        "part_time_elastic_location"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Articolo 78",
+      "text": 0,
+      "page": 79,
+      "quote": "il trattamento economico e normativo secondo i criteri di proporzionalità",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_accrual",
+      "clause": "Articolo 79 commi 4-5",
+      "text": 0,
+      "page": 80,
+      "quote": "applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento.",
+      "requirement_ids": [
+        "part_time_supplemental_accrual"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "weekend",
+      "clause": "Articolo 84",
+      "text": 0,
+      "page": 82,
+      "quote": "almeno otto ore settimanali",
+      "requirement_ids": [
+        "part_time_weekend"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fonte",
+      "clause": "Articolo 185",
+      "text": 0,
+      "page": 129,
+      "quote": "0,55% (di cui lo 0,05% costituisce la quota associativa)",
+      "requirement_ids": [
+        "pension_fund_fonte"
+      ]
+    },
+    {
+      "id": "protected_leave",
+      "variant": "violence_extra_ninety",
+      "clause": "Congedi per le donne vittime di violenza di genere",
+      "text": 1,
+      "page": 3,
+      "quote": "pari al 100% della retribuzione di fatto.",
+      "requirement_ids": [
+        "protected_leave_violence_extra_ninety"
+      ]
+    },
+    {
+      "id": "safety_leave",
+      "variant": "representatives",
+      "clause": "Allegato N punto 4 bis",
+      "text": 0,
+      "page": 240,
+      "quote": "- 30 ore annue nelle aziende o unità produttive da 16 a 30 dipendenti;",
+      "requirement_ids": [
+        "safety_leave_representatives"
+      ]
+    },
+    {
+      "id": "safety_leave",
+      "variant": "small_employer",
+      "clause": "Allegato N punto 6 bis",
+      "text": 0,
+      "page": 242,
+      "quote": "- 12 ore annue in aziende fino a 5 dipendenti;",
+      "requirement_ids": [
+        "safety_leave_small_employer"
+      ]
+    },
+    {
+      "id": "safety_leave",
+      "variant": "training_additional",
+      "clause": "Allegato N punto 10",
+      "text": 0,
+      "page": 244,
+      "quote": "permessi retribuiti\naggiuntivi rispetto a quelli già previsti",
+      "requirement_ids": [
+        "safety_leave_training_additional"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "catering_transfer",
+      "clause": "Articolo 230 comma 2",
+      "text": 0,
+      "page": 156,
+      "quote": "l'intero periodo di servizio prestato senza interruzione presso la gestione",
+      "requirement_ids": [
+        "seniority_catering_transfer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_amount",
+      "clause": "Articolo 182",
+      "text": 0,
+      "page": 127,
+      "quote": "4 33,05",
+      "requirement_ids": [
+        "seniority_level_amount"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "six_quadrennial",
+      "clause": "Articolo 182",
+      "text": 0,
+      "page": 126,
+      "quote": "sei scatti per l'anzianità di\nservizio",
+      "requirement_ids": [
+        "seniority_six_quadrennial"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "inps_eighty_percent",
+      "clause": "Articolo 190",
+      "text": 0,
+      "page": 134,
+      "quote": "all'indennità di malattia da corrispondersi dall'INPS nella misura dell'80",
+      "requirement_ids": [
+        "sickness_inps_eighty_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "job_preservation",
+      "clause": "Articolo 194",
+      "text": 0,
+      "page": 136,
+      "quote": "un periodo di centottanta giorni per anno",
+      "requirement_ids": [
+        "sickness_job_preservation"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "company_over_fifty",
+      "clause": "Articolo 142 comma 9",
+      "text": 0,
+      "page": 109,
+      "quote": "cinquanta dipendenti",
+      "requirement_ids": [
+        "study_leave_company_over_fifty"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "paid",
+      "clause": "Articolo 142",
+      "text": 0,
+      "page": 108,
+      "quote": "centocinquanta ore pro capite in un triennio",
+      "requirement_ids": [
+        "study_leave_paid"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_not_worked",
+      "clause": "Articolo 131",
+      "text": 0,
+      "page": 102,
+      "quote": "dovrà essere corrisposta una giornata di\nretribuzione contrattuale senza alcuna maggiorazione.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_not_worked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_worked",
+      "clause": "Articolo 132",
+      "text": 0,
+      "page": 103,
+      "quote": "con la maggiorazione del 20\npercento.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_worked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "november_fourth",
+      "clause": "Articolo 133",
+      "text": 0,
+      "page": 103,
+      "quote": "Articolo 133 — IV novembre",
+      "requirement_ids": [
+        "sunday_holiday_november_fourth"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday",
+      "clause": "Articolo 130",
+      "text": 0,
+      "page": 101,
+      "quote": "pari al dieci per cento\ndella quota oraria della paga base e della contingenza",
+      "requirement_ids": [
+        "sunday_holiday_sunday"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Articolo 60 comma 4",
+      "text": 0,
+      "page": 70,
+      "quote": "",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "parental_resignation",
+      "clause": "Articolo 199 comma 5, rinnovo 2024",
+      "text": 1,
+      "page": 20,
+      "quote": "una indennità pari a quella spettante in caso di preavviso",
+      "requirement_ids": [
+        "termination_notice_parental_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_early_release",
+      "clause": "Articolo 210 comma 3",
+      "text": 0,
+      "page": 145,
+      "quote": "indennità relativa al periodo di anticipata risoluzione",
+      "requirement_ids": [
+        "termination_notice_resignation_early_release"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "service_bands",
+      "clause": "Articolo 208",
+      "text": 0,
+      "page": 144,
+      "quote": "b) oltre i 5 anni e fino a 10 anni di servizio compiuti:",
+      "requirement_ids": [
+        "termination_notice_service_bands"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "substitute_payment",
+      "clause": "Articolo 209",
+      "text": 0,
+      "page": 144,
+      "quote": "per l'intero periodo di preavviso stesso, la normale retribuzione",
+      "requirement_ids": [
+        "termination_notice_substitute_payment"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "all_terminations",
+      "clause": "Articolo 217",
+      "text": 0,
+      "page": 148,
+      "quote": "In ogni caso di cessazione del rapporto di lavoro il prestatore di lavoro ha",
+      "requirement_ids": [
+        "termination_tfr_all_terminations"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation",
+      "clause": "Articolo 110",
+      "text": 0,
+      "page": 92,
+      "quote": "senza obbligo di preavviso e con diritto al\ntrattamento di fine rapporto.",
+      "requirement_ids": [
+        "termination_tfr_probation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "proration",
+      "clause": "Articolo 217 comma 3",
+      "text": 0,
+      "page": 148,
+      "quote": "le frazioni di mese pari o superiori ai quindici giorni di",
+      "requirement_ids": [
+        "termination_tfr_proration"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "normal",
+      "clause": "Articolo 183",
+      "text": 0,
+      "page": 127,
+      "quote": "una mensilità di retribuzione in atto",
+      "requirement_ids": [
+        "thirteenth_month_normal"
+      ]
+    },
+    {
+      "id": "training_fund",
+      "variant": "quadrifor",
+      "clause": "Articolo 155",
+      "text": 0,
+      "page": 115,
+      "quote": "euro\n50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro.",
+      "requirement_ids": [
+        "training_fund_quadrifor"
+      ]
+    },
+    {
+      "id": "training_pay",
+      "variant": "apprentice_outside_shift",
+      "clause": "Articolo 65 comma 3",
+      "text": 0,
+      "page": 72,
+      "quote": "le ore di formazione saranno retribuite, fermo restando che le stesse",
+      "requirement_ids": [
+        "training_pay_apprentice_outside_shift"
+      ]
+    },
+    {
+      "id": "union_deductions",
+      "variant": "covelco_employee",
+      "clause": "Articoli 38-41",
+      "text": 0,
+      "page": 51,
+      "quote": "dei soli\nPubblici Esercizi",
+      "requirement_ids": [
+        "union_deductions_covelco_employee"
+      ]
+    },
+    {
+      "id": "union_deductions",
+      "variant": "membership",
+      "clause": "Articolo 53",
+      "text": 0,
+      "page": 56,
+      "quote": "L'Azienda provvederà alla trattenuta del contributo associativo sindacale.",
+      "requirement_ids": [
+        "union_deductions_membership"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly",
+      "clause": "Articolo 49",
+      "text": 0,
+      "page": 55,
+      "quote": "I lavoratori hanno anche diritto a partecipare alle assemblee durante",
+      "requirement_ids": [
+        "union_leave_assembly"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "representatives",
+      "clause": "Articolo 45",
+      "text": 0,
+      "page": 53,
+      "quote": "Articolo 45— Permessi sindacali retribuiti",
+      "requirement_ids": [
+        "union_leave_representatives"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsa",
+      "clause": "Articolo 47",
+      "text": 0,
+      "page": 54,
+      "quote": "permessi non retribuiti",
+      "requirement_ids": [
+        "union_leave_rsa"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "violence_assembly",
+      "clause": "Articolo 8",
+      "text": 1,
+      "page": 7,
+      "quote": "Si prevede un'ora di assemblea retribuita",
+      "requirement_ids": [
+        "union_leave_violence_assembly"
+      ]
+    },
+    {
+      "id": "work_schedule",
+      "variant": "forty_hours",
+      "clause": "Articolo 111 comma 1",
+      "text": 0,
+      "page": 93,
+      "quote": "La normale durata del lavoro settimanale effettivo è fissata in 40 ore,",
+      "requirement_ids": [
+        "work_schedule_forty_hours"
+      ]
+    },
+    {
+      "id": "work_schedule",
+      "variant": "multiperiod",
+      "clause": "Articolo 117",
+      "text": 0,
+      "page": 96,
+      "quote": "48 ore settimanali",
+      "requirement_ids": [
+        "work_schedule_multiperiod"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "catering_level_six_cohort",
+      "clause": "Articolo 54, rinnovo 2024",
+      "text": 1,
+      "page": 13,
+      "quote": "addetto servizi mensa con meno di 15 mesi di anzianità nel settore;",
+      "requirement_ids": [
+        "worker_category_catering_level_six_cohort"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "collective_catering_levels",
+      "clause": "Articolo 54, pp. 58-66",
+      "text": 0,
+      "page": 64,
+      "quote": "addetto servizi mensa intendendosi per tale il lavoratore con mansioni",
+      "requirement_ids": [
+        "worker_category_collective_catering_levels"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_education_apprentice",
+      "clause": "Articolo 76 comma 4",
+      "text": 0,
+      "page": 78,
+      "quote": "apprendistato di alta formazione",
+      "requirement_ids": [
+        "worker_category_higher_education_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels_updated",
+      "clause": "Articolo 54, rinnovo 2024",
+      "text": 1,
+      "page": 9,
+      "quote": "- Direttore servizio mensa o capo impianto mensa;",
+      "requirement_ids": [
+        "worker_category_levels_updated"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadri",
+      "clause": "Articolo 54",
+      "text": 0,
+      "page": 58,
+      "quote": "I lavoratori sono inquadrati nella classificazione unica articolata su dieci",
+      "requirement_ids": [
+        "worker_category_quadri"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "seasonal_apprentice",
+      "clause": "Articolo 74",
+      "text": 0,
+      "page": 76,
+      "quote": "Articolo 74 — Apprendistato in cicli stagionali",
+      "requirement_ids": [
+        "worker_category_seasonal_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "superior_duties",
+      "clause": "Articolo 58",
+      "text": 0,
+      "page": 67,
+      "quote": "Nel caso di assegnazione a mansioni superiori il prestatore ha diritto al trattamento",
+      "requirement_ids": [
+        "worker_category_superior_duties"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_topup",
+      "clause": "Articolo 191 comma 4",
+      "text": 0,
+      "page": 135,
+      "quote": "fino a raggiungere il cento per cento della retribuzione",
+      "requirement_ids": [
+        "workplace_injury_full_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_period",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_period"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "scope",
+      "clause": "Articolo 1, pp. 17-18",
+      "text": 0,
+      "page": 18,
+      "quote": "II) AZIENDE DELLA RISTORAZIONE COLLETTIVA",
+      "reason": "Il perimetro del bundle è soltanto il paragrafo II, non le altre attività elencate."
+    },
+    {
+      "institute": "contract_scope",
+      "clause": "Articoli 2-3",
+      "text": 0,
+      "page": 19,
+      "quote": "Articolo 2 — Inscindibilità delle norme contrattuali",
+      "reason": "Norme di applicabilità contrattuale, non regole di calcolo retributivo."
+    },
+    {
+      "institute": "equalisation_element",
+      "clause": "Articolo 13 comma 10",
+      "text": 0,
+      "page": 29,
+      "quote": "con la retribuzione del mese di novembre 2021",
+      "reason": "Erogazione una tantum nel 2021, non dovuta nel 2026-2027."
+    },
+    {
+      "institute": "union_relations",
+      "clause": "Articoli 4-10, pp. 21-26",
+      "text": 0,
+      "page": 21,
+      "quote": "TITOLO II - RELAZIONI SINDACALI",
+      "reason": "Informazione, pari opportunità e procedure di contrattazione, non calcoli di busta paga."
+    },
+    {
+      "institute": "bilateral_income_support",
+      "clause": "Articolo 21",
+      "text": 0,
+      "page": 37,
+      "quote": "Articolo 21 — Sostegno al reddito",
+      "reason": "Erogazione dell’ente bilaterale in crisi, non della busta paga del datore."
+    },
+    {
+      "institute": "collective_bargaining",
+      "clause": "Articolo 14, pp. 30-33",
+      "text": 0,
+      "page": 31,
+      "quote": "premio di risultato di cui all’articolo 11;",
+      "reason": "Ripartizione delle materie negoziabili, non importi dovuti senza accordo territoriale."
+    },
+    {
+      "institute": "training_and_disputes",
+      "clause": "Articoli 25-35, pp. 41-49",
+      "text": 0,
+      "page": 41,
+      "quote": "Articolo 25 — Conciliazione delle controversie",
+      "reason": "Formazione, gestione degli enti, conciliazione e arbitrato: non formula retributiva."
+    },
+    {
+      "institute": "unfair_dismissal",
+      "clause": "Articolo 36",
+      "text": 0,
+      "page": 50,
+      "quote": "L'importo dell'indennità suddetta non può essere inferiore a due mensilità",
+      "reason": "Indennità determinata discrezionalmente dal collegio per licenziamento illegittimo, non un credito di payroll ordinario."
+    },
+    {
+      "institute": "covelco",
+      "clause": "Articoli 38-41",
+      "text": 0,
+      "page": 51,
+      "quote": "dei soli\nPubblici Esercizi",
+      "reason": "Il contributo CO.VE.L.CO. - P.E. è riservato ai soli Pubblici Esercizi, non al paragrafo II Ristorazione Collettiva."
+    },
+    {
+      "institute": "seasonal_premium",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 87,
+      "quote": "il personale dei Pubblici Esercizi avrà diritto",
+      "reason": "Espressamente limitato al personale dei Pubblici Esercizi, non alla ristorazione collettiva."
+    },
+    {
+      "institute": "minor_company_salary",
+      "clause": "Articolo 162",
+      "text": 0,
+      "page": 118,
+      "quote": "Per il personale delle aziende minori dei pubblici esercizi e degli\nstabilimenti balneari",
+      "reason": "Solo pubblici esercizi e stabilimenti balneari: non collettiva."
+    },
+    {
+      "institute": "service_percentage",
+      "clause": "Articoli 166-167",
+      "text": 0,
+      "page": 120,
+      "quote": "personale dei pubblici esercizi\nretribuito a percentuale",
+      "reason": "Percentualisti del comparto pubblici esercizi; non collettiva."
+    },
+    {
+      "institute": "service_percentage",
+      "clause": "Articoli 168-179, pp. 121-125",
+      "text": 0,
+      "page": 121,
+      "quote": "Per le aziende ristoranti e similari di cui al punto I lettera a) dell'articolo",
+      "reason": "Clausole retribuzione a percentuale per aziende del paragrafo I, non ristorazione collettiva del paragrafo II."
+    },
+    {
+      "institute": "minor_company_salary",
+      "clause": "Articolo 162, pp. 5-7",
+      "text": 2,
+      "page": 4,
+      "quote": "La paga base nazionale delle aziende minori di cui all’art. 162 è stabilita come segue:",
+      "reason": "Art. 162 si applica a pubblici esercizi minori e balneari, non al paragrafo II."
+    },
+    {
+      "institute": "termination_tfr_seniority_exclusion",
+      "clause": "Articolo 217 comma 5",
+      "text": 0,
+      "page": 149,
+      "quote": "fino al 31 ottobre 2021.",
+      "reason": "Esclusione scatti dal TFR limitata al periodo fino all’ottobre 2021, non maturazione corrente 2026-27."
+    },
+    {
+      "institute": "procurement",
+      "clause": "Protocollo appalti, pp. 152-153",
+      "text": 0,
+      "page": 152,
+      "quote": "Protocollo appalti",
+      "reason": "Richieste alle istituzioni sulle gare, non trattamenti individuali."
+    },
+    {
+      "institute": "commercial_catering",
+      "clause": "Articoli 236-237, pp. 159-160",
+      "text": 0,
+      "page": 159,
+      "quote": "TITOLO XI - SETTORE RISTORAZIONE COMMERCIALE",
+      "reason": "Settore paragrafo III fuori dall’id ristorazione collettiva."
+    },
+    {
+      "institute": "beach_establishments",
+      "clause": "Articoli 239-252, pp. 162-168",
+      "text": 0,
+      "page": 162,
+      "quote": "TITOLO XII STABILIMENTI BALNEARI",
+      "reason": "Parte speciale degli stabilimenti balneari, non applicabile all’id ristorazione collettiva."
+    },
+    {
+      "institute": "daytime_hotels",
+      "clause": "Articolo 253, pp. 169-170",
+      "text": 0,
+      "page": 170,
+      "quote": "TITOLO XIII - ALBERGHI DIURNI",
+      "reason": "Parte speciale degli alberghi diurni, non applicabile all’id ristorazione collettiva."
+    },
+    {
+      "institute": "daytime_hotels",
+      "clause": "Articoli 253-268, pp. 171-176",
+      "text": 0,
+      "page": 171,
+      "quote": "LIVELLO TERZO",
+      "reason": "Parte speciale degli alberghi diurni fuori perimetro."
+    },
+    {
+      "institute": "nightclubs_and_bingo",
+      "clause": "Articoli 269-271, pp. 178-179",
+      "text": 0,
+      "page": 178,
+      "quote": "CAPO VII- NORME PER I LOCALI NOTTURNI",
+      "reason": "Norme per locali notturni e sale bingo, non le aziende della ristorazione collettiva."
+    },
+    {
+      "institute": "training_profiles",
+      "clause": "Allegato A, 1.1, pp. 183-189",
+      "text": 0,
+      "page": 183,
+      "quote": "1.1 PROFILI FORMATIVI",
+      "reason": "Contenuti didattici e profili formativi del paragrafo III, non un trattamento di payroll della collettiva."
+    },
+    {
+      "institute": "beach_training_profiles",
+      "clause": "Allegato A, 1.2",
+      "text": 0,
+      "page": 190,
+      "quote": "1.2 PROFILI FORMATIVI STABILIMENTI BALNEARI",
+      "reason": "Profili apprendistato balneari fuori perimetro."
+    },
+    {
+      "institute": "training_forms",
+      "clause": "Allegati 2-3, pp. 195-197",
+      "text": 0,
+      "page": 195,
+      "quote": "scheda formativa",
+      "reason": "Moduli di registrazione e autocertificazione della formazione, non calcoli."
+    },
+    {
+      "institute": "fixed_term_2008_notice",
+      "clause": "Allegato B, pp. 198-200",
+      "text": 0,
+      "page": 198,
+      "quote": "ALLEGATO B - AVVISO COMUNE SETTORE TURISMO",
+      "reason": "Avviso comune 2008 su successione/precedenza contratti, non pagamento nel 2026-27."
+    },
+    {
+      "institute": "seniority_legacy_allowance",
+      "clause": "Allegato F, pp. 208-210",
+      "text": 0,
+      "page": 210,
+      "quote": "la sua erogazione cesserà,\ncomunque, con il 31 maggio 1988.",
+      "reason": "Indennità supplementare terminata nel 1988; scatti transitori 1986-1990 non sono maturazioni correnti 2026-27."
+    },
+    {
+      "institute": "legacy_seniority_other_sectors",
+      "clause": "Allegati G-H, pp. 212-215",
+      "text": 0,
+      "page": 212,
+      "quote": "SCATTI",
+      "reason": "Scatti transitori 1986-1990 di stabilimenti balneari e alberghi diurni, non collettiva."
+    },
+    {
+      "institute": "bilateral_income_support",
+      "clause": "Allegato I, pp. 217-219",
+      "text": 0,
+      "page": 218,
+      "quote": "pari al sessanta per cento della retribuzione mensile lorda",
+      "reason": "Sostegno su domanda e accordo sindacale finanziato dall’ente bilaterale; non prestazione automatica del normale payroll."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "Allegato L, pp. 221-230",
+      "text": 0,
+      "page": 221,
+      "quote": "COSTITUZIONE DELLE RAPPRESENTANZE SINDACALI",
+      "reason": "Elezione, composizione e funzionamento delle RSU; le ore retribuite sono già censite in art. 45."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "Allegati L-M, pp. 231-239",
+      "text": 0,
+      "page": 233,
+      "quote": "ALLEGATO M - RAPPRESENTANZE SINDACALI AZIENDALI",
+      "reason": "Elezioni e rappresentanza sindacale, escluse le ore retribuite già censite."
+    },
+    {
+      "institute": "safety_committees",
+      "clause": "Allegato N, pp. 243-249",
+      "text": 0,
+      "page": 245,
+      "quote": "Seconda Parte",
+      "reason": "Funzioni consultive, formazione degli organismi paritetici e controversie in sicurezza non sono crediti retributivi, salvo permessi già censiti."
+    },
+    {
+      "institute": "telework_framework",
+      "clause": "Allegato O, pp. 250-255",
+      "text": 0,
+      "page": 253,
+      "quote": "compensazione o copertura dei costi direttamente derivanti dal lavoro",
+      "reason": "Accordo quadro su telelavoro: rimborsi di costi effettivi non quantificati come compenso nazionale; occorre accordo individuale."
+    },
+    {
+      "institute": "bingo",
+      "clause": "Allegato P, pp. 257-260",
+      "text": 0,
+      "page": 257,
+      "quote": "DISCIPLINA DEI LAVORATORI DIPENDENTI DA SALE BINGO",
+      "reason": "Sale Bingo di art. 1 paragrafo I, non ristorazione collettiva."
+    },
+    {
+      "institute": "bingo",
+      "clause": "Allegato P, pp. 261-270",
+      "text": 0,
+      "page": 269,
+      "quote": "Articolo 1",
+      "reason": "Elenco e classificazione dei lavoratori delle sale Bingo, altra attività rispetto a ristorazione collettiva."
+    },
+    {
+      "institute": "legacy_pay_tables",
+      "clause": "Tabelle retributive 2018-2020, pp. 276-280",
+      "text": 0,
+      "page": 276,
+      "quote": "Gennaio 2018",
+      "reason": "Tabelle storiche sostituite dalle decorrenze 2024-2027; non paga corrente."
+    },
+    {
+      "institute": "legacy_pay_tables",
+      "clause": "Tabelle retributive 2021, pp. 281-286",
+      "text": 0,
+      "page": 282,
+      "quote": "Marzo 2021",
+      "reason": "Tabelle storiche sostituite dagli aumenti dell’accordo integrativo 2024; non paga corrente."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "Lettura manuale di tutte le 286 pagine del testo 2018, 23 pagine del rinnovo 2024 e 8 pagine delle tabelle integrative; limitato alle aziende art. 1 comma 1 paragrafo II. Le lacune restano nei requisiti census."
+}
