@@ -4492,7 +4492,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "be2fe46e22db366d8ad9906561ba4e72df9c1c7267aba1e06fbca3a2bc63f820",
+    "source_hash": "7630ebfa16ad5be60808a8e6e9321f128feb37b07d08e0e3f55ee485a017bd69",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5835,6 +5835,46 @@
           }
         }
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2018-02-08",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "56",
+                "section": "Articolo 53 c. 1 - Contributi associativi",
+                "quote": "Tale contributo non sarà inferiore all’1% della paga base e contingenza în atto al primo gennaio di ciascun anno e per 14 mensilità"
+              },
+              "transformation": "1% of the paga base with the contingenza (the bundle base salary) in force on 1 January, on the 14 payments: the least the CCNL sets; a higher share agreed with the union is not modelled.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T14:00:00Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T14:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              }
+            }
+          }
+        ]
+      },
+      "reference": "january",
+      "payments": 14
     }
   },
   "verification": {

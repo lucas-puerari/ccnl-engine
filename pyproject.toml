@@ -141,6 +141,7 @@ max-public-methods = 15
 "src/ccnl_engine/employer/**" = ["TCH"]
 "src/ccnl_engine/employment/**" = ["TCH"]
 "src/ccnl_engine/pay_item/**" = ["TCH"]
+"src/ccnl_engine/personal_withholding/union/models.py" = ["TCH"]
 "src/ccnl_engine/seniority/**" = ["TCH"]
 "src/ccnl_engine/working_time/**" = ["TCH"]
 "src/ccnl_engine/provenance/ruleset/models.py" = ["TCH"]
@@ -292,6 +293,7 @@ source_paths = [
     "src/ccnl_engine/personal_withholding/rules.py",
     "src/ccnl_engine/personal_withholding/limit/rules.py",
     "src/ccnl_engine/personal_withholding/services.py",
+    "src/ccnl_engine/personal_withholding/union/services.py",
     # Leave: the accrual of ferie, ROL and ex festività, the leave taken and
     # the indemnity of the residual at the end of the employment.
     "src/ccnl_engine/leave/accrual/rules.py",

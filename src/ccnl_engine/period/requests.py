@@ -168,6 +168,7 @@ class PeriodCalculationRequest:
             the thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
+        union_dues_from: First month of the signed union delegation.
         tax_returns: The 730-4 statements the payslips settle; the exemptions
             of the contributions and the other employment facts as on
             :class:`~ccnl_engine.employment.inputs.Employment`.
@@ -230,6 +231,7 @@ class PeriodCalculationRequest:
     una_tantum_reduced_months: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
+    union_dues_from: date | None = None
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None

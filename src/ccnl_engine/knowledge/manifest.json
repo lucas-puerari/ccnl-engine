@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "80919db233e386489b3cf4b9ad0afcc8ff9023d89db7b451f627f634db60fd64",
+      "source_hash": "42fbc43485432386749ef3a1964c41009c0e0afc95b6a46ca37473973e5af761",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "be2fe46e22db366d8ad9906561ba4e72df9c1c7267aba1e06fbca3a2bc63f820",
+      "source_hash": "7630ebfa16ad5be60808a8e6e9321f128feb37b07d08e0e3f55ee485a017bd69",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "caff2d261895c4f45227ae069d6aa3ac16ad03851bdd194f5d4a60afbdee7d60",
+      "source_hash": "4a083b7072637bd32ef3b1588257df9ed37d2bd7d48398bdc8a758e8a856e55a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "b21fdd69fe97cc5e47212408b3b7d025d145a3f3f62277a2751041b2765ef547",
+      "source_hash": "9e90a364274d68415512cbdc0a77e4119a30cfab23ad3f988eb5fb4442c0ead9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
