@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-01-01 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause proposed by a separate model from the targeted research, its quote checked on the downloaded text. | confirmed | work_rules.sunday_holidays: 01-01, 01-06, easter_monday, 04-25, 05-01, 06-02, 08-15, 11-01, 11-04, 12-08, 12-25, 12-26, patron; divisor 26 |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:holiday], bands[5:day_shift], bands[6:night_shift], travel.<br>Left out: bands[0:night]: quote quote_not_in_file; bands[2:sunday]: quote quote_not_in_file; bands[3:sunday]: quote quote_not_in_file; bands[4:rest_day]: quote quote_not_in_file; bands[7:night_early]: quote skipped. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Identity of the CCNL, overtime and leave against the signed 2024-2026 text and the CNEL deposit G011/196244; minima checked by a pi job (60 of 60 conglobated totals equal). | corrected | No CCNL signed by AIEG or Acigraf is on the CNEL archive; the values are those of the Assografici, AIE, ANES CCNL (G011): name and signatories corrected, the ccnl_id kept.<br>Night holiday overtime 60% (was 80%).<br>Leave 27 days on six days, 22.5 on five (was 20). |
+| 2026-12-19 | claude-opus-5-5 (ai) | The hourly divisor of operai and impiegati against Parte seconda art. 3 (p. 84) and Parte terza art. 3 (p. 96) of the signed 2021 text. | corrected | The bundle divided every worker's pay by 173. Only the operai do (Parte seconda art. 3: 'dividendo gli importi mensili stessi per 173'); the impiegati divide by 170 (Parte terza art. 3), 156 on the night-shift schedule. The impiegati now take 170; the night-shift 156 is not modelled. |
 
 ## Salary table
 

@@ -127,7 +127,7 @@ def load_contract(
     """
     period_id = request.period_id
     base = week.with_level_divisor(
-        resolve_ccnl(repo, request.ccnl_id), request.level_code
+        resolve_ccnl(repo, request.ccnl_id), request.level_code, request.category
     )
     ccnl = with_rota(
         week.with_week_days(
