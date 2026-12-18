@@ -24,6 +24,8 @@ from ccnl_engine.working_time.hourly.components import rateo
 from ccnl_engine.working_time.inputs import ShiftKind
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
+pytestmark = pytest.mark.census("sanita-aran")
+
 _DAY = date(2026, 3, 10)
 _DERIVED = frozenset({"ccnl_hourly_rate_derived", "ccnl_supplement_applied"})
 

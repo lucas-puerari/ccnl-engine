@@ -838,9 +838,11 @@
       "discriminant": "higher_area",
       "rule": "ccnl/telecomunicazioni-asstel:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement difference from normal wage to minimum for higher area and qualifying band. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[telecomunicazioni-asstel-area]"
+      ],
+      "remediation": "Recheck art. 24 c. 3 (at least the difference from the minimum of the higher area, its first band when the profile has none) at the next renewal"
     },
     {
       "id": "higher_duties_higher_band",

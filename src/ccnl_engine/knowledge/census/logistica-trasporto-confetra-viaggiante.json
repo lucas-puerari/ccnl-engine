@@ -197,9 +197,11 @@
       "discriminant": "higher_duties (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_higher_duties in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck art. 7 c. 2 (at least the difference between the minimi conglobati; level change after three months) at the next renewal; the promotion is a new level the caller states"
     },
     {
       "id": "base_salary_hourly_divisor",

@@ -1,5 +1,1979 @@
 {
   "schema_version": 1,
   "ccnl_id": "sanita-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "additional_services_healthcare_hourly",
+      "institute": "additional_services",
+      "variant": "healthcare_hourly",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 32 c. 2"
+      },
+      "discriminant": "healthcare_hourly",
+      "rule": "ccnl/sanita-aran:additional_services",
+      "calculation": "additional_services",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for additional_services_healthcare_hourly; collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_donated_days",
+      "institute": "annual_leave",
+      "variant": "donated_days",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 38 cc. 1-2"
+      },
+      "discriminant": "donated_days",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track donated excess leave/suppressed holidays and recipient paid leave, max 30 days per request; test."
+    },
+    {
+      "id": "annual_leave_first_public_employment",
+      "institute": "annual_leave",
+      "variant": "first_public_employment",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 35 c. 4"
+      },
+      "discriminant": "first_public_employment",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "annual_leave_five_days",
+      "institute": "annual_leave",
+      "variant": "five_days",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 35 cc. 2-4"
+      },
+      "discriminant": "five_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 51 c. 1 lett. a"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate fixed-term leave using first-public-employment annual limits or 28/32 after three years across employers; test."
+    },
+    {
+      "id": "annual_leave_four_day_week",
+      "institute": "annual_leave",
+      "variant": "four_day_week",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 4"
+      },
+      "discriminant": "four_day_week",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate leave and daily absence counts on an elective four-day week while exempting marriage leave; test."
+    },
+    {
+      "id": "annual_leave_hourly_prior_year",
+      "institute": "annual_leave",
+      "variant": "hourly_prior_year",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 37 c. 4"
+      },
+      "discriminant": "hourly_prior_year",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Convert voluntarily elected prior-year leave balance to hours using scheduled daily hours and part-time proration; test."
+    },
+    {
+      "id": "annual_leave_interrupted_reimbursement",
+      "institute": "annual_leave",
+      "variant": "interrupted_reimbursement",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 35 c. 13"
+      },
+      "discriminant": "interrupted_reimbursement",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented advance vacation costs and return-trip expenses upon service-justified interruption; test."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 75 c. 9"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for annual_leave_part_time_vertical; collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_six_days",
+      "institute": "annual_leave",
+      "variant": "six_days",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 35 cc. 3-4"
+      },
+      "discriminant": "six_days",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for annual_leave_six_days; collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_suppressed_holidays",
+      "institute": "annual_leave",
+      "variant": "suppressed_holidays",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 35 c. 6"
+      },
+      "discriminant": "suppressed_holidays",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for annual_leave_suppressed_holidays; collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_termination_cashout",
+      "institute": "annual_leave",
+      "variant": "termination_cashout",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 35 c. 11"
+      },
+      "discriminant": "termination_cashout",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate permitted unused-leave cashout only on termination with the Art. 35 daily pay basis; test."
+    },
+    {
+      "id": "base_salary_2024_tables",
+      "institute": "base_salary",
+      "variant": "y2024_tables",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 61-62"
+      },
+      "discriminant": "2024_tables",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a sanita-aran pytest node checking all five 2024 area salaries and their effective dates."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 59 c. 3"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The /26 daily divisor is bundled and read by absence/pay services; collect a sanita-aran daily-wage /26 pytest node covering Art. 59."
+    },
+    {
+      "id": "base_salary_five_areas",
+      "institute": "base_salary",
+      "variant": "five_areas",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Tabella 2a"
+      },
+      "discriminant": "five_areas",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "base_salary_high_qualification_2023",
+      "institute": "base_salary",
+      "variant": "high_qualification_2023",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 100 c. 1"
+      },
+      "discriminant": "high_qualification_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 59 c. 4"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "base_salary_increments_2024",
+      "institute": "base_salary",
+      "variant": "increments_2024",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Tabelle 1a-1b"
+      },
+      "discriminant": "increments_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle stores resulting 2024 tabular salaries, not a separate increase payment; test the difference against all five 2023 amounts and the 2024 tables."
+    },
+    {
+      "id": "base_salary_legacy_classification_transition",
+      "institute": "base_salary",
+      "variant": "legacy_classification_transition",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 99"
+      },
+      "discriminant": "legacy_classification_transition",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model legacy-to-new classification transition and any preservation of individual pay; add a sanita-aran transition pytest node."
+    },
+    {
+      "id": "base_salary_monthly_definition",
+      "institute": "base_salary",
+      "variant": "monthly_definition",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 93-94"
+      },
+      "discriminant": "monthly_definition",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model each component of the contractual monthly remuneration definition; test eligible inclusions and exclusions under sanita-aran."
+    },
+    {
+      "id": "base_salary_new_areas_2023",
+      "institute": "base_salary",
+      "variant": "new_areas_2023",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella D"
+      },
+      "discriminant": "new_areas_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "base_salary_reduced_hours_divisor_151",
+      "institute": "base_salary",
+      "variant": "reduced_hours_divisor_151",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 94-95"
+      },
+      "discriminant": "reduced_hours_divisor_151",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add a 151 reduced-hours divisor conditional branch (the bundle only stores 156) and an exact sanita-aran pytest node."
+    },
+    {
+      "id": "base_salary_reemployment_initial",
+      "institute": "base_salary",
+      "variant": "reemployment_initial",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 26 c. 2"
+      },
+      "discriminant": "reemployment_initial",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Set restored employment to initial area/profile pay, not previously earned DEP/RIA/personal allowance; test."
+    },
+    {
+      "id": "base_salary_research_profiles",
+      "institute": "base_salary",
+      "variant": "research_profiles",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Tabella 2b"
+      },
+      "discriminant": "research_profiles",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for base_salary_research_profiles; collect a variant-specific pytest node."
+    },
+    {
+      "id": "biological_rest_radiation_exposed",
+      "institute": "biological_rest",
+      "variant": "radiation_exposed",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 110 c. 1"
+      },
+      "discriminant": "radiation_exposed",
+      "rule": "ccnl/sanita-aran:biological_rest",
+      "calculation": "biological_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for biological_rest_radiation_exposed; collect a variant-specific pytest node."
+    },
+    {
+      "id": "collaboration_pay_direct_intramural",
+      "institute": "collaboration_pay",
+      "variant": "direct_intramural",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 33 cc. 1-2, 5"
+      },
+      "discriminant": "direct_intramural",
+      "rule": "ccnl/sanita-aran:collaboration_pay",
+      "calculation": "collaboration_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model voluntary direct intramural collaboration with local rate from receipts, time registration, and full ordinary-hours prerequisite; test."
+    },
+    {
+      "id": "collaboration_pay_indirect_intramural",
+      "institute": "collaboration_pay",
+      "variant": "indirect_intramural",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 33 cc. 3, 5"
+      },
+      "discriminant": "indirect_intramural",
+      "rule": "ccnl/sanita-aran:collaboration_pay",
+      "calculation": "collaboration_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model indirect intramural local compensation only for additional voluntary hours, separately from direct collaboration; test."
+    },
+    {
+      "id": "disability_leave_law_104",
+      "institute": "disability_leave",
+      "variant": "law_104",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 39 c. 1"
+      },
+      "discriminant": "law_104",
+      "rule": "ccnl/sanita-aran:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for disability_leave_law_104; collect a variant-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_four_hours_max",
+      "institute": "disciplinary_deduction",
+      "variant": "four_hours_max",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 84 c. 3"
+      },
+      "discriminant": "four_hours_max",
+      "rule": "ccnl/sanita-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap authorized disciplinary fine at four hourly-pay equivalents and model imposed amount; test."
+    },
+    {
+      "id": "disciplinary_suspension_eleven_days_to_six_months",
+      "institute": "disciplinary_suspension",
+      "variant": "eleven_days_to_six_months",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 84 c. 8"
+      },
+      "discriminant": "eleven_days_to_six_months",
+      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate payroll deduction during imposed 11-day to six-month suspension, including minimum subsistence pay if applicable; test."
+    },
+    {
+      "id": "disciplinary_suspension_ten_days_unpaid",
+      "institute": "disciplinary_suspension",
+      "variant": "ten_days_unpaid",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 84 c. 4"
+      },
+      "discriminant": "ten_days_unpaid",
+      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct imposed disciplinary suspension pay for up to 10 days, preserving the recorded effective dates; test."
+    },
+    {
+      "id": "emergency_department_allowance_local_rate",
+      "institute": "emergency_department_allowance",
+      "variant": "local_rate",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 107 c. 4"
+      },
+      "discriminant": "local_rate",
+      "rule": "ccnl/sanita-aran:emergency_department_allowance",
+      "calculation": "emergency_department_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for emergency_department_allowance_local_rate; collect a variant-specific pytest node."
+    },
+    {
+      "id": "emergency_department_allowance_locally_differentiated",
+      "institute": "emergency_department_allowance",
+      "variant": "locally_differentiated",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 69 c. 2"
+      },
+      "discriminant": "locally_differentiated",
+      "rule": "ccnl/sanita-aran:emergency_department_allowance",
+      "calculation": "emergency_department_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept region/company and profession-specific emergency allowance rates and attendance facts; test."
+    },
+    {
+      "id": "hazardous_unit_allowance_sanitary",
+      "institute": "hazardous_unit_allowance",
+      "variant": "sanitary",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 68 c. 2"
+      },
+      "discriminant": "sanitary",
+      "rule": "ccnl/sanita-aran:hazardous_unit_allowance",
+      "calculation": "hazardous_unit_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for hazardous_unit_allowance_sanitary; collect a variant-specific pytest node."
+    },
+    {
+      "id": "hazardous_unit_allowance_technical_support",
+      "institute": "hazardous_unit_allowance",
+      "variant": "technical_support",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 68 c. 2"
+      },
+      "discriminant": "technical_support",
+      "rule": "ccnl/sanita-aran:hazardous_unit_allowance",
+      "calculation": "hazardous_unit_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €1.50 per eligible support-area technical care worker per attendance day; add scenario."
+    },
+    {
+      "id": "meal_voucher_smart_work",
+      "institute": "meal_voucher",
+      "variant": "smart_work",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 29 c. 4"
+      },
+      "discriminant": "smart_work",
+      "rule": "ccnl/sanita-aran:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count smart-working hours towards meal-voucher entitlement using ordinary scheduled hours; test."
+    },
+    {
+      "id": "medical_leave_appointments",
+      "institute": "medical_leave",
+      "variant": "appointments",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 54 c. 1"
+      },
+      "discriminant": "appointments",
+      "rule": "ccnl/sanita-aran:medical_leave",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for medical_leave_appointments; collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_hourly",
+      "institute": "night_work",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 67 c. 3"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[night]"
+      ],
+      "remediation": "Recheck the collected test against the cited signed clause."
+    },
+    {
+      "id": "nursing_allowance_qualified_nurses",
+      "institute": "nursing_allowance",
+      "variant": "qualified_nurses",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Tabella 3"
+      },
+      "discriminant": "qualified_nurses",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "calculation": "nursing_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "occupational_allowance_profile_eligibility",
+      "institute": "occupational_allowance",
+      "variant": "profile_eligibility",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 15"
+      },
+      "discriminant": "profile_eligibility",
+      "rule": "ccnl/sanita-aran:occupational_allowance",
+      "calculation": "occupational_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model occupational allowance profile eligibility and amounts and collect a sanita-aran profile-specific pytest node."
+    },
+    {
+      "id": "overtime_five_day_nonworking_day",
+      "institute": "overtime",
+      "variant": "five_day_nonworking_day",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 45 c. 7"
+      },
+      "discriminant": "five_day_nonworking_day",
+      "rule": "ccnl/sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model election between compensatory rest, overtime and time bank for work on scheduled nonworking weekday; test."
+    },
+    {
+      "id": "overtime_night_holiday_30",
+      "institute": "overtime",
+      "variant": "night_holiday_30",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 47 c. 8"
+      },
+      "discriminant": "night_holiday_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "overtime_night_holiday_50",
+      "institute": "overtime",
+      "variant": "night_holiday_50",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 47 c. 8"
+      },
+      "discriminant": "night_holiday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 48 cc. 1-3"
+      },
+      "discriminant": "time_bank",
+      "rule": "ccnl/sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue elected overtime/supplemental hours to personal bank; pay premium next month and base pay on election or use compensatory leave; test."
+    },
+    {
+      "id": "overtime_weekday_15",
+      "institute": "overtime",
+      "variant": "weekday_15",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 47 cc. 7-8"
+      },
+      "discriminant": "weekday_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_overtime_hour_holds_the_rateo_of_the_tredicesima"
+      ],
+      "remediation": "Recheck the collected test against the cited signed clause."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 50 c. 1 lett. b"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for paid_leave_bereavement; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_fixed_term_six_months",
+      "institute": "paid_leave",
+      "variant": "fixed_term_six_months",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 51 c. 1 lett. e-f"
+      },
+      "discriminant": "fixed_term_six_months",
+      "rule": "ccnl/sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Gate fixed-term personal, exam, bereavement and medical leave on six continuous months, and prorate annual maxima with half-unit rounding; test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 50 c. 2"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for paid_leave_marriage; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_personal_family",
+      "institute": "paid_leave",
+      "variant": "personal_family",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 51 c. 1"
+      },
+      "discriminant": "personal_family",
+      "rule": "ccnl/sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for paid_leave_personal_family; collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_child_sickness_thirty_days",
+      "institute": "parental_leave",
+      "variant": "child_sickness_thirty_days",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 c. 4"
+      },
+      "discriminant": "child_sickness_thirty_days",
+      "rule": "ccnl/sanita-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 full-pay days annually until third birthday, shared between parents; test."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 c. 3"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "ccnl/sanita-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for parental_leave_first_thirty_days; collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_hourly_part_time",
+      "institute": "parental_leave",
+      "variant": "hourly_part_time",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 45 cc. 2-3"
+      },
+      "discriminant": "hourly_part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 6-hour day and part-time scaling are bundled and read by absence/insured/parental/hourly; collect an exact sanita-aran hourly part-time parental-leave pytest node and check five-day 7h12 applicability."
+    },
+    {
+      "id": "parental_leave_maternity_paternity_full_pay",
+      "institute": "parental_leave",
+      "variant": "maternity_paternity_full_pay",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 c. 2"
+      },
+      "discriminant": "maternity_paternity_full_pay",
+      "rule": "ccnl/sanita-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full Art. 59(2)(c) pay and thirteenth/leave accrual on maternity and paternity leave; add test."
+    },
+    {
+      "id": "part_time_fixed_periodic_pay",
+      "institute": "part_time",
+      "variant": "fixed_periodic_pay",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 75 c. 10"
+      },
+      "discriminant": "fixed_periodic_pay",
+      "rule": "ccnl/sanita-aran:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate fixed and periodic salary, RIA, specific professional and radiation allowances and selected DEP by contractual working-time share; test."
+    },
+    {
+      "id": "part_time_supplemental_15",
+      "institute": "part_time",
+      "variant": "supplemental_15",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 75 c. 5"
+      },
+      "discriminant": "supplemental_15",
+      "rule": "ccnl/sanita-aran:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for part_time_supplemental_15; collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_supplemental_25",
+      "institute": "part_time",
+      "variant": "supplemental_25",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 75 c. 6"
+      },
+      "discriminant": "supplemental_25",
+      "rule": "ccnl/sanita-aran:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for part_time_supplemental_25; collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_supplemental_monthly_limit",
+      "institute": "part_time",
+      "variant": "supplemental_monthly_limit",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 75 c. 2"
+      },
+      "discriminant": "supplemental_monthly_limit",
+      "rule": "ccnl/sanita-aran:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce the ordinary 25% monthly limit of agreed part-time hours, or 25% annual hours for vertical part-time in selected months; test."
+    },
+    {
+      "id": "part_time_variable_performance_pay",
+      "institute": "part_time",
+      "variant": "variable_performance_pay",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 75 c. 11"
+      },
+      "discriminant": "variable_performance_pay",
+      "rule": "ccnl/sanita-aran:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow locally determined full or other nonproportional project/performance pay for part-time workers when not linked to hours; test."
+    },
+    {
+      "id": "patient_care_allowance_eligible_profiles",
+      "institute": "patient_care_allowance",
+      "variant": "eligible_profiles",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Tabella 4"
+      },
+      "discriminant": "eligible_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
+      "calculation": "patient_care_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "performance_bonus_agency_workers",
+      "institute": "performance_bonus",
+      "variant": "agency_workers",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 72 c. 4"
+      },
+      "discriminant": "agency_workers",
+      "rule": "ccnl/sanita-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply local accessory-pay eligibility to qualifying agency workers based on performance or allowance-eligible tasks; test."
+    },
+    {
+      "id": "performance_bonus_revoked_assignment",
+      "institute": "performance_bonus",
+      "variant": "revoked_assignment",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 22 cc. 9-10"
+      },
+      "discriminant": "revoked_assignment",
+      "rule": "ccnl/sanita-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suppress annual premialità on non-renewal or early revocation of an assignment; test both grounds."
+    },
+    {
+      "id": "performance_bonus_veterinary_out_of_hours",
+      "institute": "performance_bonus",
+      "variant": "veterinary_out_of_hours",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 15"
+      },
+      "discriminant": "veterinary_out_of_hours",
+      "rule": "ccnl/sanita-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model locally funded veterinary inspection bonus and suppress duplicate overtime or compensatory rest; test."
+    },
+    {
+      "id": "police_allowance_judicial_police",
+      "institute": "police_allowance",
+      "variant": "judicial_police",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 111 c. 1"
+      },
+      "discriminant": "judicial_police",
+      "rule": "ccnl/sanita-aran:police_allowance",
+      "calculation": "police_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for police_allowance_judicial_police; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_assistants",
+      "institute": "position_allowance",
+      "variant": "assistants",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 24 c. 7"
+      },
+      "discriminant": "assistants",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_assistants; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_base",
+      "institute": "position_allowance",
+      "variant": "base",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 23 c. 8"
+      },
+      "discriminant": "base",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_base; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_base_assignment",
+      "institute": "position_allowance",
+      "variant": "base_assignment",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 22 c. 1 lett. a"
+      },
+      "discriminant": "base_assignment",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Automatically assign base function allowance to eligible professionals not assigned medium/high duties, subject to €1,000 annual inclusive thirteenth; test."
+    },
+    {
+      "id": "position_allowance_high_qualification",
+      "institute": "position_allowance",
+      "variant": "high_qualification",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 26 cc. 5-6"
+      },
+      "discriminant": "high_qualification",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_high_qualification; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_high_qualification_interim",
+      "institute": "position_allowance",
+      "variant": "high_qualification_interim",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 26 c. 8"
+      },
+      "discriminant": "high_qualification_interim",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 20% interim premium for high-qualification personnel for up to twelve months; test."
+    },
+    {
+      "id": "position_allowance_interim",
+      "institute": "position_allowance",
+      "variant": "interim",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 22 c. 15"
+      },
+      "discriminant": "interim",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_interim; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_medium_high",
+      "institute": "position_allowance",
+      "variant": "medium_high",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 23 cc. 3-7"
+      },
+      "discriminant": "medium_high",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_medium_high; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_operators",
+      "institute": "position_allowance",
+      "variant": "operators",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 24 c. 7"
+      },
+      "discriminant": "operators",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_operators; collect a variant-specific pytest node."
+    },
+    {
+      "id": "position_allowance_part_time",
+      "institute": "position_allowance",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 22 c. 3"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for position_allowance_part_time; collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_childcare_worker",
+      "institute": "professional_allowance",
+      "variant": "childcare_worker",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "childcare_worker",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €640.41/year over twelve months for eligible childcare profiles including senior; test."
+    },
+    {
+      "id": "professional_allowance_general_psychiatric_nurse",
+      "institute": "professional_allowance",
+      "variant": "general_psychiatric_nurse",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "general_psychiatric_nurse",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €764.36/year over twelve months for both senior and non-senior eligible general/psychiatric nursing profiles; test."
+    },
+    {
+      "id": "professional_allowance_massage_physiotherapist",
+      "institute": "professional_allowance",
+      "variant": "massage_physiotherapist",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "massage_physiotherapist",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €516.46/year over twelve months for eligible masseur/physiotherapy staff including senior; test."
+    },
+    {
+      "id": "professional_allowance_nurse",
+      "institute": "professional_allowance",
+      "variant": "nurse",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "nurse",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for professional_allowance_nurse; collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_radiology_technician",
+      "institute": "professional_allowance",
+      "variant": "radiology_technician",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "radiology_technician",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for professional_allowance_radiology_technician; collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_specialized_auxiliary",
+      "institute": "professional_allowance",
+      "variant": "specialized_auxiliary",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "specialized_auxiliary",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €278.89/year over twelve months for eligible specialized auxiliary profile; test."
+    },
+    {
+      "id": "professional_allowance_support_technical_administrative",
+      "institute": "professional_allowance",
+      "variant": "support_technical_administrative",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "support_technical_administrative",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €402.83/year over twelve months for named support technical/administrative profiles; test."
+    },
+    {
+      "id": "professional_allowance_technical_coordinator",
+      "institute": "professional_allowance",
+      "variant": "technical_coordinator",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella J"
+      },
+      "discriminant": "technical_coordinator",
+      "rule": "ccnl/sanita-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €483.40/year over twelve months for technical coordinator profile; test."
+    },
+    {
+      "id": "qualification_allowance_assistants",
+      "institute": "qualification_allowance",
+      "variant": "assistants",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella K"
+      },
+      "discriminant": "assistants",
+      "rule": "ccnl/sanita-aran:qualification_allowance",
+      "calculation": "qualification_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for qualification_allowance_assistants; collect a variant-specific pytest node."
+    },
+    {
+      "id": "qualification_allowance_operators",
+      "institute": "qualification_allowance",
+      "variant": "operators",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella K"
+      },
+      "discriminant": "operators",
+      "rule": "ccnl/sanita-aran:qualification_allowance",
+      "calculation": "qualification_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €9.55/month for thirteen months to eligible operator-area staff; collect a profile-specific test."
+    },
+    {
+      "id": "qualification_allowance_support",
+      "institute": "qualification_allowance",
+      "variant": "support",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella K"
+      },
+      "discriminant": "support",
+      "rule": "ccnl/sanita-aran:qualification_allowance",
+      "calculation": "qualification_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €9.55/month for thirteen months to eligible support-area staff; collect a profile-specific test."
+    },
+    {
+      "id": "radiological_risk_exposed_non_technicians",
+      "institute": "radiological_risk",
+      "variant": "exposed_non_technicians",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 109 c. 1"
+      },
+      "discriminant": "exposed_non_technicians",
+      "rule": "ccnl/sanita-aran:radiological_risk",
+      "calculation": "radiological_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for radiological_risk_exposed_non_technicians; collect a variant-specific pytest node."
+    },
+    {
+      "id": "recovery_leave_therapy_sickness_pay",
+      "institute": "recovery_leave",
+      "variant": "therapy_sickness_pay",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 61 c. 1 lett. a"
+      },
+      "discriminant": "therapy_sickness_pay",
+      "rule": "ccnl/sanita-aran:recovery_leave",
+      "calculation": "recovery_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay qualifying rehabilitation-project leave at the prevailing sickness rate, with job conservation; test."
+    },
+    {
+      "id": "recovery_leave_two_paid_hours_daily",
+      "institute": "recovery_leave",
+      "variant": "two_paid_hours_daily",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 61 c. 1 lett. b"
+      },
+      "discriminant": "two_paid_hours_daily",
+      "rule": "ccnl/sanita-aran:recovery_leave",
+      "calculation": "recovery_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to two hours per day for certified rehabilitation-project appointments; test."
+    },
+    {
+      "id": "salary_anticipation_statutory_advance",
+      "institute": "salary_anticipation",
+      "variant": "statutory_advance",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "statutory_advance",
+      "rule": "ccnl/sanita-aran:salary_anticipation",
+      "calculation": "salary_anticipation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for salary_anticipation_statutory_advance; collect a variant-specific pytest node."
+    },
+    {
+      "id": "salary_anticipation_vacancy_advance",
+      "institute": "salary_anticipation",
+      "variant": "vacancy_advance",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 2"
+      },
+      "discriminant": "vacancy_advance",
+      "rule": "ccnl/sanita-aran:salary_anticipation",
+      "calculation": "salary_anticipation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model contractual-vacancy advance and offset when the renewal applies; collect a sanita-aran date-specific pytest node."
+    },
+    {
+      "id": "salary_preservation_arpa_transfer",
+      "institute": "salary_preservation",
+      "variant": "arpa_transfer",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 20 c. 1"
+      },
+      "discriminant": "arpa_transfer",
+      "rule": "ccnl/sanita-aran:salary_preservation",
+      "calculation": "salary_preservation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for salary_preservation_arpa_transfer; collect a variant-specific pytest node."
+    },
+    {
+      "id": "salary_preservation_interarea_progression",
+      "institute": "salary_preservation",
+      "variant": "interarea_progression",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 18 c. 4"
+      },
+      "discriminant": "interarea_progression",
+      "rule": "ccnl/sanita-aran:salary_preservation",
+      "calculation": "salary_preservation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for salary_preservation_interarea_progression; collect a variant-specific pytest node."
+    },
+    {
+      "id": "salary_preservation_mobility_ria",
+      "institute": "salary_preservation",
+      "variant": "mobility_ria",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 23 cc. 2-3"
+      },
+      "discriminant": "mobility_ria",
+      "rule": "ccnl/sanita-aran:salary_preservation",
+      "calculation": "salary_preservation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry prior earned RIA and differential/personal allowance across qualifying interagency mobility; test."
+    },
+    {
+      "id": "salary_preservation_temporary_incapacity",
+      "institute": "salary_preservation",
+      "variant": "temporary_incapacity",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 43 c. 2"
+      },
+      "discriminant": "temporary_incapacity",
+      "rule": "ccnl/sanita-aran:salary_preservation",
+      "calculation": "salary_preservation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate non-absorbable personal allowance for difference between former and temporary lower area fundamental pay, with new profile ancillary pay; test."
+    },
+    {
+      "id": "seniority_selective_differential",
+      "institute": "seniority",
+      "variant": "selective_differential",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 19 cc. 1-4"
+      },
+      "discriminant": "selective_differential",
+      "rule": "ccnl/sanita-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model awarded selective DEP by area and worker; not an automatic seniority increment. Add test."
+    },
+    {
+      "id": "seniority_selective_differential_area_values",
+      "institute": "seniority",
+      "variant": "selective_differential_area_values",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Tabella E"
+      },
+      "discriminant": "selective_differential_area_values",
+      "rule": "ccnl/sanita-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for seniority_selective_differential_area_values; collect a variant-specific pytest node."
+    },
+    {
+      "id": "shift_allowance_daily",
+      "institute": "shift_allowance",
+      "variant": "daily",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 67 c. 2"
+      },
+      "discriminant": "daily",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_3]",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
+      ],
+      "remediation": "No calculation gap for the tested €2.07 daily shift allowance; test eligibility exclusions, night-shift duplication and local increases separately."
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 40 cc. 1-2"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 51 c. 1 lett. b-c"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/sanita-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate fixed-term paid sickness duration and pro rata pay, with the two-month full-pay minimum and contract end cap; test."
+    },
+    {
+      "id": "sickness_lifesaving_therapy",
+      "institute": "sickness",
+      "variant": "lifesaving_therapy",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 41 c. 1"
+      },
+      "discriminant": "lifesaving_therapy",
+      "rule": "ccnl/sanita-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for sickness_lifesaving_therapy; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_nine_three_six",
+      "institute": "sickness",
+      "variant": "nine_three_six",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 40 c. 11"
+      },
+      "discriminant": "nine_three_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 25 c. 3"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/sanita-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply ordinary sickness pay during probation up to six-month job-preservation period; test."
+    },
+    {
+      "id": "standby_hourly",
+      "institute": "standby",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 31 c. 7"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/sanita-aran:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for standby_hourly; collect a variant-specific pytest node."
+    },
+    {
+      "id": "strike_deduction_daily",
+      "institute": "strike_deduction",
+      "variant": "daily",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 57 c. 2"
+      },
+      "discriminant": "daily",
+      "rule": "ccnl/sanita-aran:strike_deduction",
+      "calculation": "strike_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct one twenty-sixth of Art. 59(2)(b) monthly pay for a full-day strike; test."
+    },
+    {
+      "id": "strike_deduction_hourly",
+      "institute": "strike_deduction",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 57 c. 1"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/sanita-aran:strike_deduction",
+      "calculation": "strike_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for strike_deduction_hourly; collect a variant-specific pytest node."
+    },
+    {
+      "id": "study_leave_annual_150_hours",
+      "institute": "study_leave",
+      "variant": "annual_150_hours",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 62 c. 1"
+      },
+      "discriminant": "annual_150_hours",
+      "rule": "ccnl/sanita-aran:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for study_leave_annual_150_hours; collect a variant-specific pytest node."
+    },
+    {
+      "id": "study_leave_part_time_student",
+      "institute": "study_leave",
+      "variant": "part_time_student",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 62 c. 12"
+      },
+      "discriminant": "part_time_student",
+      "rule": "ccnl/sanita-aran:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate paid study-leave allowance for part-time university student program duration; test."
+    },
+    {
+      "id": "sunday_holiday_holiday_hourly",
+      "institute": "sunday_holiday",
+      "variant": "holiday_hourly",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 67 c. 4"
+      },
+      "discriminant": "holiday_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[holiday]"
+      ],
+      "remediation": "Recheck the collected test against the cited signed clause."
+    },
+    {
+      "id": "sunday_holiday_weekly_rest",
+      "institute": "sunday_holiday",
+      "variant": "weekly_rest",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 45 c. 1"
+      },
+      "discriminant": "weekly_rest",
+      "rule": "ccnl/sanita-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for sunday_holiday_weekly_rest; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 51 c. 4"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for termination_notice_fixed_term; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_incapacity_indemnity",
+      "institute": "termination_notice",
+      "variant": "incapacity_indemnity",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 40 c. 5"
+      },
+      "discriminant": "incapacity_indemnity",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute substitute notice pay on permanent incapacity termination; test."
+    },
+    {
+      "id": "termination_notice_service_bands",
+      "institute": "termination_notice",
+      "variant": "service_bands",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 53 c. 1"
+      },
+      "discriminant": "service_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "termination_notice_substitute_pay_basis",
+      "institute": "termination_notice",
+      "variant": "substitute_pay_basis",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 53 c. 9"
+      },
+      "discriminant": "substitute_pay_basis",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute substitute notice using fixed pay plus hospital-admission eligible ancillary pay; test."
+    },
+    {
+      "id": "termination_tfr_salary_increase_basis",
+      "institute": "termination_tfr",
+      "variant": "salary_increase_basis",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 62 c. 1"
+      },
+      "discriminant": "salary_increase_basis",
+      "rule": "ccnl/sanita-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include applicable 2024 tabular increases in public-sector TFR/service-premium basis and date-of-termination slices; test."
+    },
+    {
+      "id": "thirteenth_month_accrual",
+      "institute": "thirteenth_month",
+      "variant": "accrual",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 60 c. 4"
+      },
+      "discriminant": "accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "thirteenth_month_probation_exit",
+      "institute": "thirteenth_month",
+      "variant": "probation_exit",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 25 c. 8"
+      },
+      "discriminant": "probation_exit",
+      "rule": "ccnl/sanita-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay earned thirteenth-month fractions through final service day on probation termination; test."
+    },
+    {
+      "id": "training_leave_annual_hours",
+      "institute": "training_leave",
+      "variant": "annual_hours",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 48 cc. 3-4"
+      },
+      "discriminant": "annual_hours",
+      "rule": "ccnl/sanita-aran:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for training_leave_annual_hours; collect a variant-specific pytest node."
+    },
+    {
+      "id": "training_leave_five_year_service_unpaid",
+      "institute": "training_leave",
+      "variant": "five_year_service_unpaid",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 68 c. 2"
+      },
+      "discriminant": "five_year_service_unpaid",
+      "rule": "ccnl/sanita-aran:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant qualifying training leave after five years of service with no ordinary wage, observing statutory treatment; test."
+    },
+    {
+      "id": "training_pay_teaching",
+      "institute": "training_pay",
+      "variant": "teaching",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 66 c. 17"
+      },
+      "discriminant": "teaching",
+      "rule": "ccnl/sanita-aran:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for training_pay_teaching; collect a variant-specific pytest node."
+    },
+    {
+      "id": "training_pay_teaching_in_hours",
+      "institute": "training_pay",
+      "variant": "teaching_in_hours",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 66 c. 17"
+      },
+      "discriminant": "teaching_in_hours",
+      "rule": "ccnl/sanita-aran:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay teaching during working hours at 20% of €25.82/hour for preparation/correction outside working hours; test."
+    },
+    {
+      "id": "training_reimbursement_offsite",
+      "institute": "training_reimbursement",
+      "variant": "offsite",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 66 c. 8"
+      },
+      "discriminant": "offsite",
+      "rule": "ccnl/sanita-aran:training_reimbursement",
+      "calculation": "training_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse qualifying off-site employer training travel and accommodation expenses; test."
+    },
+    {
+      "id": "travel_reimbursement_business_trip_flat",
+      "institute": "travel_reimbursement",
+      "variant": "business_trip_flat",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 91 c. 3"
+      },
+      "discriminant": "business_trip_flat",
+      "rule": "ccnl/sanita-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for travel_reimbursement_business_trip_flat; collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_business_trip_meals",
+      "institute": "travel_reimbursement",
+      "variant": "business_trip_meals",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 91 c. 1"
+      },
+      "discriminant": "business_trip_meals",
+      "rule": "ccnl/sanita-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for travel_reimbursement_business_trip_meals; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_assembly_paid_hours",
+      "institute": "union_assembly",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 11 c. 1"
+      },
+      "discriminant": "paid_hours",
+      "rule": "ccnl/sanita-aran:union_assembly",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for union_assembly_paid_hours; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_detachment_income_guarantee",
+      "institute": "union_detachment",
+      "variant": "income_guarantee",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 11 c. 1"
+      },
+      "discriminant": "income_guarantee",
+      "rule": "ccnl/sanita-aran:union_detachment",
+      "calculation": "union_detachment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60–90% of eligible previous-year fund compensation based on local agreement, prorated for partial detachment; add test."
+    },
+    {
+      "id": "union_detachment_part_time",
+      "institute": "union_detachment",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 11 c. 4"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/sanita-aran:union_detachment",
+      "calculation": "union_detachment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate locally fixed detachment income guarantee according to partial or fractional detachment share; test."
+    },
+    {
+      "id": "union_dues_voluntary_deduction",
+      "institute": "union_dues",
+      "variant": "voluntary_deduction",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 12 cc. 2-4"
+      },
+      "discriminant": "voluntary_deduction",
+      "rule": "ccnl/sanita-aran:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement optional employee-authorized monthly union dues with following-month start/revocation; test."
+    },
+    {
+      "id": "unpaid_leave_unrecovered_hours",
+      "institute": "unpaid_leave",
+      "variant": "unrecovered_hours",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 55 c. 3"
+      },
+      "discriminant": "unrecovered_hours",
+      "rule": "ccnl/sanita-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track up to 36 short-notice leave hours annually and deduct hours not recovered within two months; test."
+    },
+    {
+      "id": "violence_leave_ninety_days",
+      "institute": "violence_leave",
+      "variant": "ninety_days",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 53 cc. 1, 3-5"
+      },
+      "discriminant": "ninety_days",
+      "rule": "ccnl/sanita-aran:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 90 days of certified violence-protection leave at maternity-leave rate; accrue thirteenth and annual leave; support hourly half-day use; test."
+    },
+    {
+      "id": "working_time_dressing_time",
+      "institute": "working_time",
+      "variant": "dressing_time",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 13"
+      },
+      "discriminant": "dressing_time",
+      "rule": "ccnl/sanita-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include up to ten clocked dressing/undressing minutes for eligible health, socio-health and technical care roles; test qualifying site and shift."
+    },
+    {
+      "id": "working_time_handover_fifteen_minutes",
+      "institute": "working_time",
+      "variant": "handover_fifteen_minutes",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 14"
+      },
+      "discriminant": "handover_fifteen_minutes",
+      "rule": "ccnl/sanita-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count up to 15 clocked minutes including handover for eligible 24-hour continuity units, subject to favorable local terms; test."
+    },
+    {
+      "id": "working_time_weekly",
+      "institute": "working_time",
+      "variant": "weekly",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 1"
+      },
+      "discriminant": "weekly",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted value and eligibility."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 42 c. 1"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/sanita-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for workplace_injury_full_pay; collect a variant-specific pytest node."
+    }
+  ]
 }
