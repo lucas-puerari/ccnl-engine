@@ -1,0 +1,76 @@
+"""The ratei of a fixed term extended by the rest of its overtime.
+
+Pubblici esercizi art. 127 (CCNL of 8 February 2018, PDF p. 100): the
+seasonal worker's overtime may be rested at the term, "che in tal caso deve
+intendersi automaticamente prorogato", and "(3) Conseguentemente il calcolo
+dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto
+dell'intera diversa durata del rapporto e la eventuale frazione di mese darà
+luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo [...] per
+quante sono le giornate risultanti."
+
+A fixed-term contract whose last day (``EmploymentPeriod.ended_on``) is past
+its agreed term (``FixedTerm.term_ends_on``) is so extended: its 13th, 14th
+and ferie count a fraction of a month in twenty-sixths, in place of the rule
+the CCNL sets for the other workers (cumulated fractions, arts. 135 and
+183-184).  The permits and the TFR keep their own rules (c. 4).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
+from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.leave.types import MonthCredit
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+
+__all__ = ["extended", "with_rest_extension"]
+
+
+def extended(contract: object, period: EmploymentPeriod | None) -> bool:
+    """Return whether a fixed-term contract ends past its agreed term.
+
+    Returns:
+        ``True`` for a ``FixedTerm`` with a stated term and a last day after
+        it; ``False`` otherwise.
+    """
+    if not isinstance(contract, FixedTerm) or contract.term_ends_on is None:
+        return False
+    ended = None if period is None else period.ended_on
+    return ended is not None and ended > contract.term_ends_on
+
+
+def with_rest_extension(
+    ccnl: CCNL, contract: object, period: EmploymentPeriod | None
+) -> CCNL:
+    """Return ``ccnl`` with the ratei of a fixed term extended by its rest.
+
+    Returns:
+        ``ccnl`` unchanged unless its time supplements carry the clause of
+        the extension and the contract is extended; then a copy whose 13th
+        and 14th and ferie count a fraction of a month in twenty-sixths.
+    """
+    rules = ccnl.work_rules
+    supplements = None if rules is None else rules.time_supplements
+    source = None if supplements is None else supplements.rest_extension_26ths
+    if rules is None or source is None or not extended(contract, period):
+        return ccnl
+    accrual = ExtraMonthAccrualRule(
+        comparison=AccrualComparison.WORKING_DAYS_26, provenance=source
+    )
+    parameters = ccnl.parameters.model_copy(
+        update={"accrual_rule": accrual, "accrual_rule_by_category": {}}
+    )
+    leave = rules.leave_rules
+    if leave is not None and leave.ferie_accrual is not None:
+        ferie = leave.ferie_accrual.model_copy(
+            update={"month_credit": MonthCredit.TWENTY_SIXTHS}
+        )
+        rules = rules.model_copy(
+            update={"leave_rules": leave.model_copy(update={"ferie_accrual": ferie})}
+        )
+    return ccnl.model_copy(update={"parameters": parameters, "work_rules": rules})

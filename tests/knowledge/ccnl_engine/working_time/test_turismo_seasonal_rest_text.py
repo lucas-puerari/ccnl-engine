@@ -27,7 +27,13 @@ di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le
 giornate risultanti": the October run pays 1,695.69 x 3 / 26 = 195.656, EUR
 195.66, and settles the 13th on June-September and 3/26 of October,
 1,695.69 x (4 + 3/26) / 12 = 581.531, EUR 581.53, and the 14th (from July)
-1,695.69 x (3 + 3/26) / 12 = 440.227, EUR 440.23.
+1,695.69 x (3 + 3/26) / 12 = 440.227, EUR 440.23.  The ferie of October
+accrue in 26ths too (art. 225 c. 1), 3/26 of a twelfth, paid at the daily
+pay of 1/26 (1,695.69 x 3/26 / 12 = 16.304, EUR 16.30).  "(4) E' comunque
+escluso da tale criterio di computo il trattamento di fine rapporto": read
+for the worker, the TFR keeps its own rule and accrues on the pay of the
+extension: (195.66 + 581.53 + 440.23 + 16.30 + 9.86 of permits) / 13.5 =
+1,243.58 / 13.5 = 92.117, EUR 92.12.
 """
 
 from __future__ import annotations
@@ -145,3 +151,10 @@ def test_the_rest_extends_the_contract_and_its_ratei_by_26ths() -> None:
         "base_salary_earning": [Decimal("195.66")],
         "extra_month_earning": [Decimal("581.53"), Decimal("440.23")],
     }
+    leave = [i.amount for i in result.pay_items if i.kind == "leave_settlement_item"]
+    assert Decimal("16.30") in leave
+    (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
+    assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
+        Decimal("1243.58"),
+        Decimal("92.12"),
+    )

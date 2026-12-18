@@ -20,8 +20,9 @@ from ccnl_engine import (
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NoticeIndemnityEvent
+from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
 from ccnl_engine.inputs import (
+    DismissalGround,
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
@@ -41,6 +42,7 @@ def _run(
     received: date = _ENDED,
     month: int = 8,
     term: date = _TERM,
+    tfr: tuple[TerminationTFREvent, ...] = (),
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -61,7 +63,7 @@ def _run(
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=(NoticeIndemnityEvent(received),)),
+            facts=PeriodFacts(events=(NoticeIndemnityEvent(received), *tfr)),
         )
     )
 
@@ -85,42 +87,76 @@ def _reasons(result: PeriodResult) -> list[tuple[str, Decimal | None]]:
     ]
 
 
-def _issue(result: PeriodResult, code: str) -> str | None:
+def _issue(result: PeriodResult, code: str) -> tuple[str | None, str]:
     (issue,) = (i for i in result.issues if i.code == code)
-    return issue.fact
+    return issue.fact, issue.message
 
 
 @pytest.mark.parametrize(
-    ("period", "received", "month", "field"),
+    ("period", "received", "month", "field", "message"),
     [
-        (EmploymentPeriod(_HIRED), _ENDED, 8, "Employment.employment_period"),
-        (_dismissal(), date(2026, 7, 20), 7, "NoticeIndemnityEvent"),
-        (_dismissal(), date(2026, 8, 16), 8, "NoticeIndemnityEvent.received_on"),
+        (
+            EmploymentPeriod(_HIRED),
+            _ENDED,
+            8,
+            "Employment.employment_period",
+            "NoticeIndemnityEvent needs Employment.employment_period.ended_on",
+        ),
+        (
+            _dismissal(),
+            date(2026, 7, 20),
+            7,
+            "NoticeIndemnityEvent",
+            (
+                "NoticeIndemnityEvent must be passed to the run of the month of "
+                "the last day of the employment, August 2026"
+            ),
+        ),
+        (
+            _dismissal(),
+            date(2026, 8, 16),
+            8,
+            "NoticeIndemnityEvent.received_on",
+            "NoticeIndemnityEvent.received_on must not follow the last day",
+        ),
     ],
     ids=["no-end", "other-month", "act-after-end"],
 )
 def test_the_act_is_checked_against_the_end(
-    period: EmploymentPeriod, received: date, month: int, field: str
+    period: EmploymentPeriod, received: date, month: int, field: str, message: str
 ) -> None:
     """The run of the month of the last day, an act on or before it."""
     with pytest.raises(InvalidInputError) as raised:
         _run(period, received=received, month=month)
 
-    assert raised.value.field == field
+    assert (raised.value.field, raised.value.feature) == (field, "termination_notice")
+    assert str(raised.value).startswith(message)
 
 
 def test_an_unstated_cause_is_a_missing_fact() -> None:
     """Who owes depends on how the contract ends."""
     period = EmploymentPeriod(_HIRED, _ENDED)
 
-    assert _issue(_run(period), "fixed_term_end_cause_unknown") == "ended_by"
+    assert _issue(_run(period), "fixed_term_end_cause_unknown") == (
+        "ended_by",
+        (
+            "the pay left to the term of a fixed-term contract depends on how "
+            "it ends (EmploymentPeriod.ended_by), which is not stated"
+        ),
+    )
 
 
 def test_an_unstated_just_cause_is_a_missing_fact() -> None:
     """A dismissal owes according to its just cause."""
     result = _run(_dismissal(None))
 
-    assert _issue(result, "fixed_term_end_just_cause_unknown") == "just_cause"
+    assert _issue(result, "fixed_term_end_just_cause_unknown") == (
+        "just_cause",
+        (
+            "a dismissal before the term owes the pay left to it according to "
+            "its just cause (EmploymentPeriod.just_cause), which is not stated"
+        ),
+    )
 
 
 def test_an_end_on_the_term_owes_nothing() -> None:
@@ -151,3 +187,53 @@ def test_the_indemnity_is_taxed_apart_without_tfr() -> None:
     (item,) = (i for i in result.pay_items if i.kind == "fixed_term_indemnity_item")
     assert item.amount == Decimal("2967.46")
     assert any(i.code == "notice_indemnity_tax_rate_unknown" for i in result.issues)
+
+
+def test_the_indemnity_records_how_it_is_computed() -> None:
+    """The months left, the monthly pay with the extra months, the share."""
+    result = _run(_dismissal())
+
+    (due,) = (
+        d for d in result.decisions if d.reason_code == "fixed_term_end_indemnity_due"
+    )
+    assert due.rule == "ccnl/turismo-federalberghi:work_rules.notice.fixed_term_end"
+    assert due.capability == "termination_notice"
+    assert dict(due.inputs) == {
+        "received_on": "2026-08-15",
+        "ended_on": "2026-08-15",
+        "term_ends_on": "2026-09-30",
+        "cause": "dismissal",
+        "just_cause": "false",
+        "months_left": Decimal("1.5"),
+        "monthly_pay": Decimal("1978.305"),
+        "share": Decimal(1),
+    }
+    assert due.amount == Decimal("2967.46")
+
+
+def test_a_dismissal_records_its_ground() -> None:
+    """The ground of the dismissal, when stated, is among the inputs."""
+    result = _run(_dismissal(True, dismissal_ground=DismissalGround.CLOSURE))
+
+    (nil,) = (d for d in result.decisions if d.reason_code == "fixed_term_end_not_owed")
+    assert nil.inputs["dismissal_ground"] == "closure"
+
+
+def test_the_indemnity_is_taxed_at_the_tfr_rate_stated() -> None:
+    """Art. 19 c. 2 TUIR: the rate of the TFR, on the indemnity less its INPS."""
+    tfr = (TerminationTFREvent(_ENDED, Decimal("1000.00"), Decimal("0.23")),)
+    result = _run(_dismissal(), tfr=tfr)
+
+    (taxed,) = (d for d in result.decisions if d.reason_code == "taxed_at_tfr_rate")
+    assert taxed.inputs["indemnity"] == Decimal("2967.46")
+    inps = taxed.inputs["employee_inps"]
+    assert isinstance(inps, Decimal)
+    assert taxed.inputs["taxable"] == Decimal("2967.46") - inps
+    (tax,) = (
+        e
+        for e in result.ledger_entries
+        if e.pay_item_kind == "fixed_term_indemnity_item"
+        and e.account.value == "separate_tax"
+    )
+    assert tax.amount == taxed.amount
+    assert tax.policy_decision_id == "it/earning/fixed_term_indemnity"

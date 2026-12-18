@@ -17,6 +17,7 @@ from ccnl_engine.compensation.option_element.rules import with_option_elements
 from ccnl_engine.compensation.provincial_element.services import (
     without_replaced_elements,
 )
+from ccnl_engine.compensation.rest_extension.rules import with_rest_extension
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
 from ccnl_engine.territorial.absence import daily_hours, deducted_days
@@ -69,11 +70,15 @@ def with_pay_elements(
 ) -> PayElements:
     """Return ``ccnl`` with the pay elements of the run's employer and worker.
 
+    A fixed term extended by the rest of its overtime counts its ratei by
+    the clause of the extension (:func:`with_rest_extension`).
+
     Returns:
         The CCNL, with the facts its elements leave open.
     """
     employer = request.employer
     level_code = request.level_code
+    ccnl = with_rest_extension(ccnl, request.contract_type, request.employment_period)
     ccnl, provincial_unknown = without_replaced_elements(
         ccnl,
         level_code,

@@ -4567,7 +4567,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c975d168b5c0f71939056a71b74dd395c0121472e7430e3cb236e6ca3f3f1596",
+    "source_hash": "648db7e4b8f6f1a768fe7cbbbe9fde2c58962b82ac6f445aa81de831827ff279",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4943,6 +4943,60 @@
           }
         }
       ],
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "100",
+          "section": "Titolo V, Capo III, Art. 127 cc. 1, 2 and 5 - Riposi compensativi lavoratori stagionali in aziende di stagione",
+          "quote": "(1) Le prestazioni lavorative straordinarie eccedenti il normale orario di lavoro settimanale potranno dare luogo, per i lavoratori stagionali, anziché al trattamento economico di cui all'articolo 125, al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine che in tal caso deve intendersi automaticamente prorogato. (2) I permessi non goduti di cui all'articolo 114 concorrono, insieme ai riposi compensativi del lavoro straordinario, alla proroga del contratto a termine. [...] (5) Il dipendente che non intenda avvalersi di quanto previsto dal presente articolo è tenuto a darne comunicazione scritta al datore di lavoro all'atto dell'assunzione."
+        },
+        "transformation": "The overtime a seasonal (fixed-term) worker rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 125, hour and premium (overtime_bank_share 0); only a fixed-term worker banks (overtime_bank_fixed_term_only). The rest, with the permits not taken (c. 2), is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by arts. 125-126.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest"
+        }
+      },
+      "overtime_bank_fixed_term_only": true,
+      "rest_extension_26ths": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "100",
+          "section": "Titolo V, Capo III, Art. 127 cc. 3-4 - Riposi compensativi lavoratori stagionali in aziende di stagione",
+          "quote": "(3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto."
+        },
+        "transformation": "A fixed term whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week), in place of the cumulated fractions of arts. 135 c. 9 and 183-184; the permits keep their rule. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest"
+        }
+      },
       "supplement_bands": [
         {
           "code": "FIPE_NOTTURNO",
@@ -6818,6 +6872,29 @@
         ],
         "findings": [
           "Art. 95 c. 1 (PDF p. 87), read on the page text, raises the pay of the fixed-term staff of a seasonal public establishment by 20% for an engagement up to one month, 15% up to two months and 8% beyond, provincial agreements more favourable kept; the 2024 renewal does not replace it."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The compensatory rest of the overtime of a seasonal worker, art. 127",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_fixed_term_only",
+          "work_rules.time_supplements.rest_extension_26ths"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 127 (PDF p. 100), read on the page text: a seasonal worker's overtime may be rested for an equal time at the term in place of the economic treatment of art. 125, the term extended by it and by the permits not taken; the ratei of ferie, 13th and 14th of the part month go by 26ths of a twelfth, the TFR excluded from that criterion; a written opt-out at hire keeps the pay. The 2024 renewal leaves art. 127 in place (it refers to it from art. 135)."
         ]
       }
     ],

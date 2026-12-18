@@ -36,7 +36,9 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown years: a run that pays an hourly percentage gated by them "
         "(operai agricoli art. 54-bis, from 2027) raises "
-        "MissingRequiredFactError; other runs do not read it",
+        "MissingRequiredFactError; a term passed by the last day counts the "
+        "ratei of the extension by the CCNL's clause (Pubblici esercizi "
+        "art. 127 c. 3), else the CCNL's own rule; other runs do not read it",
     ),
     "FixedTerm.peak_period": requires_fact(
         "leave",
@@ -64,6 +66,8 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         "arts. 96-97) has a missing_fact term_ends_on blocker; a fixed-term "
         "worker of a seasonal business whose pay the CCNL raises by the length "
         "of the engagement (Pubblici esercizi art. 95) raises "
-        "MissingRequiredFactError; other runs do not read it",
+        "MissingRequiredFactError; a term passed by the last day counts the "
+        "ratei of the extension by the CCNL's clause (Pubblici esercizi "
+        "art. 127 c. 3), else the CCNL's own rule; other runs do not read it",
     ),
 }

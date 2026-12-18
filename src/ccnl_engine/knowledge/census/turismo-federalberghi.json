@@ -1608,7 +1608,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_turismo_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[opted-out]",
         "tests/knowledge/ccnl_engine/working_time/test_turismo_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[rested]"
       ],
-      "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0 and overtime_bank_fixed_term_only against art. 123 (p. 120) at the next renewal; the caller states the rested hours banked and the extended last day; the part month goes by 26ths through the CCNL accrual rule (arts. 160-161, 225)."
+      "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0 and overtime_bank_fixed_term_only against art. 123 (p. 120) at the next renewal; the caller states the rested hours banked and the extended last day; the part month goes by 26ths through the CCNL accrual rule (arts. 160-161, 225); the TFR keeps its own rule and accrues on the extension (c. 4, worker-favourable reading)."
     },
     {
       "id": "seasonal_supplement_seasonal_hotel",

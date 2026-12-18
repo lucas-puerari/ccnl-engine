@@ -8,10 +8,34 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
 from ccnl_engine.compensation.seasonal.models import SeasonalBand, SeasonalSupplement
-from ccnl_engine.compensation.seasonal.rules import engagement_rate
+from ccnl_engine.compensation.seasonal.rules import (
+    SEASONAL_SUPPLEMENT,
+    _element,
+    engagement_rate,
+)
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    NoPensionFund,
+    SeniorityFact,
+    SenioritySource,
+)
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
+_PERIOD = EmploymentPeriod(date(2026, 7, 1))
 _SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 _RULE = SeasonalSupplement(
     bands=(
@@ -50,3 +74,82 @@ def test_bands_grow_to_an_open_end(ceilings: tuple[int | None, ...]) -> None:
     bands = tuple(SeasonalBand(up_to_months=c, rate=Decimal("0.1")) for c in ceilings)
     with pytest.raises(ValidationError, match="seasonal bands"):
         SeasonalSupplement(bands=bands, provenance=_SOURCE)
+
+
+def _run(term: date | None, period: EmploymentPeriod | None = _PERIOD) -> PeriodResult:
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 7),
+            payment_date=date(2026, 7, 27),
+            employment=Employment(
+                ccnl_id="pubblici-esercizi-fipe-angem",
+                level_code="4",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=FixedTerm(renewals=0, term_ends_on=term),
+                employment_period=period,
+                seniority=SeniorityFact.since(
+                    date(2026, 7, 1), SenioritySource.EMPLOYER_RECORDS
+                ),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(20), options={"seasonal_business": "seasonal"}
+            ),
+            facts=PeriodFacts(),
+        )
+    )
+
+
+def test_the_supplement_is_an_allowance_of_the_month() -> None:
+    """20% of the minimum of 1,692.69 for a one-month engagement."""
+    result = _run(date(2026, 7, 31))
+
+    (item,) = (
+        i
+        for i in result.pay_items
+        if getattr(i, "allowance_code", None) == SEASONAL_SUPPLEMENT
+    )
+    assert (SEASONAL_SUPPLEMENT, item.amount) == (
+        "MAGGIORAZIONE_STAGIONALE",
+        Decimal("338.54"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("term", "period"),
+    [(None, _PERIOD), (date(2026, 7, 31), None)],
+    ids=["no-term", "no-period"],
+)
+def test_the_engagement_must_be_stated(
+    term: date | None, period: EmploymentPeriod | None
+) -> None:
+    """The band needs the hire and the agreed term."""
+    with pytest.raises(MissingRequiredFactError) as raised:
+        _run(term, period)
+
+    assert str(raised.value) == (
+        "the seasonal supplement of a fixed-term worker of a seasonal "
+        "business is set by the length of the engagement: state "
+        "Employment.employment_period and FixedTerm.term_ends_on"
+    )
+    assert raised.value.feature == "base_salary"
+    assert raised.value.remediation == (
+        "State the hire and the agreed term of the contract."
+    )
+
+
+@pytest.mark.parametrize(
+    ("rate", "description"),
+    [
+        ("0.20", "Seasonal fixed-term supplement (20%)"),
+        ("0.08", "Seasonal fixed-term supplement (8%)"),
+    ],
+    ids=["20", "8"],
+)
+def test_the_element_names_its_rate(rate: str, description: str) -> None:
+    """The element carries the amount and names the rate of its band."""
+    element = _element(Decimal("1.50"), Decimal(rate))
+
+    assert (element.code, element.description) == (SEASONAL_SUPPLEMENT, description)
+    assert element.monthly.value_at(date(2026, 7, 1)) == Decimal("1.50")

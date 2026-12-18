@@ -1330,9 +1330,15 @@
       "discriminant": "seasonal_compensatory_rest",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 127 (PDF p. 100): the seasonal worker's overtime rested for an equal time at the term, the term extended. The engine bank of time_supplements.overtime_bank_share 0 with overtime_bank_fixed_term_only (as Turismo art. 123) covers c. 1; c. 3 counts the part month of the extended contract in 26ths of a twelfth for ferie, 13th and 14th, while this CCNL counts part months as cumulated fractions (arts. 183-184): implement a per-contract accrual override for a fixed term ended after FixedTerm.term_ends_on, then load the bank and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_contract_ended_at_its_term_cumulates_the_fractions",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_a_permanent_worker_has_no_seasonal_rest",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rest_extends_the_contract_and_its_ratei_by_26ths",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[opted-out]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seasonal_rest_text.py::test_the_rested_overtime_of_a_seasonal_worker_is_not_paid[rested]"
+      ],
+      "remediation": "Recheck work_rules.time_supplements.overtime_bank_share 0, overtime_bank_fixed_term_only and rest_extension_26ths against art. 127 (PDF p. 100) at the next renewal; the caller states the rested hours banked and the extended last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on), and the ratei and ferie of the extended term go by 26ths; the TFR keeps its own rule and accrues on the extension (c. 4, worker-favourable reading)."
     },
     {
       "id": "parental_leave_hourly",
