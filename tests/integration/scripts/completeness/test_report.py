@@ -400,6 +400,7 @@ def test_the_complete_ccnls() -> None:
         "turismo-confesercenti",
         "turismo-federalberghi",
         "uneba-uneba",
+        "universita-aran",
         "vigilanza-privata-assiv",
         "vigilanza-privata-assiv-sf",
     ]

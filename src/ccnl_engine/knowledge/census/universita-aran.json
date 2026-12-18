@@ -1,5 +1,1724 @@
 {
   "schema_version": 1,
   "ccnl_id": "universita-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "agency_work_allowance_performance",
+      "institute": "agency_work_allowance",
+      "variant": "performance",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 106 c. 4"
+      },
+      "discriminant": "performance",
+      "rule": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
+      "calculation": "agency_work_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model agency_work_allowance_performance in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "annual_leave_cashout_exception",
+      "institute": "annual_leave",
+      "variant": "cashout_exception",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 15 e dichiarazione n. 7"
+      },
+      "discriminant": "cashout_exception",
+      "rule": "Cash-out only at cessation under legal exceptions beyond worker control.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave_cashout_exception in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 22 c. 2 a"
+      },
+      "discriminant": "fixed_term",
+      "rule": "le ferie, ivi comprese le 4 giornate di cui all’art. 28, comma 6, maturano in proporzione alla durata del servizio prestato;",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "annual_leave_full_time",
+      "institute": "annual_leave",
+      "variant": "full_time",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 28 cc. 1-5"
+      },
+      "discriminant": "full_time",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.default_annual_days — La durata delle ferie è di 32 giorni lavorativi",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (annual_leave_full_time); verify the bundle against the cited text."
+    },
+    {
+      "id": "annual_leave_new_hire_five_days",
+      "institute": "annual_leave",
+      "variant": "new_hire_five_days",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 cc. 3-5"
+      },
+      "discriminant": "new_hire_five_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.leave_rules.entitlement_tiers — New hires 26 vacation days for five-day workweek; after three years 28, plus four suppressed-holiday rest days.",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct the school-derived 30/32-day entitlement: the cited university text specifies 28/26 days on five-day weeks; collect a university-specific new-hire test."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 21 c. 10"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "I lavoratori a tempo parziale verticale hanno diritto ad un numero di giorni di ferie proporzionato al numero di giornate di lavoro annue.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave_part_time_vertical in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "annual_leave_probation_termination",
+      "institute": "annual_leave",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 20 c. 9"
+      },
+      "discriminant": "probation_termination",
+      "rule": "le giornate di ferie maturate e non godute.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave_probation_termination in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 28 c. 15"
+      },
+      "discriminant": "termination",
+      "rule": "si procede al pagamento sostitutivo delle stesse sulla base del trattamento economico di cui al comma 1.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave_termination in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 9"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "I lavoratori a tempo parziale\n   verticale hanno diritto ad un numero di giorni di ferie proporzionato",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave_vertical_part_time in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "aou_equalisation_position_bands",
+      "institute": "aou_equalisation",
+      "variant": "position_bands",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 64 cc. 1-3"
+      },
+      "discriminant": "position_bands",
+      "rule": "è collocato nelle specifiche fasce di cui alla colonna A",
+      "calculation": "aou_equalisation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing clause-specific rule to the bundle and engine for aou_equalisation_position_bands; collect a universita-aran test."
+    },
+    {
+      "id": "aou_equalisation_retained_cohort",
+      "institute": "aou_equalisation",
+      "variant": "retained_cohort",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 64 cc. 6-7"
+      },
+      "discriminant": "retained_cohort",
+      "rule": "sono conservati “ad personam”, salvo eventuale successivo riassorbimento.",
+      "calculation": "aou_equalisation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing clause-specific rule to the bundle and engine for aou_equalisation_retained_cohort; collect a universita-aran test."
+    },
+    {
+      "id": "assignment_supplement_ep_additional",
+      "institute": "assignment_supplement",
+      "variant": "ep_additional",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 75 c. 9"
+      },
+      "discriminant": "ep_additional",
+      "rule": "tra il 50% e 66% dell’importo disponibile",
+      "calculation": "assignment_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model assignment_supplement_ep_additional in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_agile_equal_pay",
+      "institute": "base_salary",
+      "variant": "agile_equal_pay",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 11 c. 4"
+      },
+      "discriminant": "agile_equal_pay",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — il dipendente conserva i medesimi diritti e gli obblighi nascenti dal rapporto di lavoro in presenza",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers base_salary_agile_equal_pay (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "base_salary_cel",
+      "institute": "base_salary",
+      "variant": "cel",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 68"
+      },
+      "discriminant": "cel",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[0].base_salary — Il trattamento complessivo annuo lordo di cui all’art. 7 del CCNL del 28 marzo 2006",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers base_salary_cel (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "base_salary_foreign_iis_withholding",
+      "institute": "base_salary",
+      "variant": "foreign_iis_withholding",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 84 c. 6"
+      },
+      "discriminant": "foreign_iis_withholding",
+      "rule": "verrà applicata una ritenuta sullo stipendio metropolitano",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing clause-specific rule to the bundle and engine for base_salary_foreign_iis_withholding; collect a universita-aran test."
+    },
+    {
+      "id": "base_salary_promotion_personal_difference",
+      "institute": "base_salary",
+      "variant": "promotion_personal_difference",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 78 c. 7"
+      },
+      "discriminant": "promotion_personal_difference",
+      "rule": "conserva a titolo personale la differenza retributiva",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing clause-specific rule to the bundle and engine for base_salary_promotion_personal_difference; collect a universita-aran test."
+    },
+    {
+      "id": "base_salary_remote_equal_pay",
+      "institute": "base_salary",
+      "variant": "remote_equal_pay",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 16 c. 3"
+      },
+      "discriminant": "remote_equal_pay",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].base_salary — Sono altresì garantiti tutti i diritti previsti dalle vigenti disposizioni legislative e contrattuali per il lavoro svolto presso la sede",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers base_salary_remote_equal_pay (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "base_salary_university_areas",
+      "institute": "base_salary",
+      "variant": "university_areas",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 8"
+      },
+      "discriminant": "university_areas",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].base_salary — Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers base_salary_university_areas (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "cel_work_hours_range",
+      "institute": "cel_work_hours",
+      "variant": "range",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 91 c. 3"
+      },
+      "discriminant": "range",
+      "rule": "CEL annual hours 500 normally; contracts may provide different hours, never less than 250.",
+      "calculation": "cel_work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model cel_work_hours_range in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "child_sickness_under_three",
+      "institute": "child_sickness",
+      "variant": "under_three",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 31 c. 5"
+      },
+      "discriminant": "under_three",
+      "rule": "sono riconosciuti trenta giorni per ciascun anno",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model child_sickness_under_three in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "contract_vacancy_advance_2022_only",
+      "institute": "contract_vacancy",
+      "variant": "advance_2022_only",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "advance_2022_only",
+      "rule": "Contract-vacancy advance of 30% IPCA inflation, rising to 50% after six months, applies after expiry of the current CCNL if not renewed.",
+      "calculation": "contract_vacancy",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No 2026-2027 accrual: the 2025-2027 agreement does not expire until 31 December 2027; reconsider for the 2028 vacancy period if no renewal."
+    },
+    {
+      "id": "disciplinary_deduction_fines_and_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fines_and_suspension",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 45 c. 1, Art. 46 cc. 2-4"
+      },
+      "discriminant": "fines_and_suspension",
+      "rule": "multa di importo variabile da una ad un massimo di quattro ore di retribuzione;",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model disciplinary_deduction_fines_and_suspension in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 24 c. 5"
+      },
+      "discriminant": "temporary",
+      "rule": "al lavoratore è corrisposta la differenza di trattamento economico con la categoria superiore.",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model higher_duties_temporary in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "holiday_leave_suppressed_days",
+      "institute": "holiday_leave",
+      "variant": "suppressed_days",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 28 c. 6"
+      },
+      "discriminant": "suppressed_days",
+      "rule": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare",
+      "calculation": "holiday_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model holiday_leave_suppressed_days in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "leave_recovery_unrecovered_hours",
+      "institute": "leave_recovery",
+      "variant": "unrecovered_hours",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 100 c. 3"
+      },
+      "discriminant": "unrecovered_hours",
+      "rule": "in caso di mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
+      "calculation": "leave_recovery",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model leave_recovery_unrecovered_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "maternity_leave_full",
+      "institute": "maternity_leave",
+      "variant": "full",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 31 c. 2"
+      },
+      "discriminant": "full",
+      "rule": "spetta l’intera retribuzione fissa mensile",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model maternity_leave_full in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "maternity_leave_vertical_part_time",
+      "institute": "maternity_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 9"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "è comunque riconosciuto per intero il periodo di congedo di maternità e paternità",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model maternity_leave_vertical_part_time in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "meal_voucher_agile",
+      "institute": "meal_voucher",
+      "variant": "agile",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 3"
+      },
+      "discriminant": "agile",
+      "rule": "ai fini della verifica della sussistenza degli stessi le ore di lavoro convenzionali della giornata di lavoro",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model meal_voucher_agile in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "meal_voucher_employee_contribution",
+      "institute": "meal_voucher",
+      "variant": "employee_contribution",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 60 c. 1"
+      },
+      "discriminant": "employee_contribution",
+      "rule": "E’ dovuto il contributo di 1/3 da parte del personale",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model meal_voucher_employee_contribution in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "meal_voucher_employer_adopted",
+      "institute": "meal_voucher",
+      "variant": "employer_adopted",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 60 cc. 2, 7"
+      },
+      "discriminant": "employer_adopted",
+      "rule": "il valore unitario del buono pasto è rideterminato, per tutti i dipendenti del comparto, in misura pari ad almeno sette euro",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model meal_voucher_employer_adopted in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "medical_visit_leave_daily_accessory_reduction",
+      "institute": "medical_visit_leave",
+      "variant": "daily_accessory_reduction",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 c. 6"
+      },
+      "discriminant": "daily_accessory_reduction",
+      "rule": "il trattamento economico accessorio del lavoratore è sottoposto alla medesima decurtazione",
+      "calculation": "medical_visit_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model medical_visit_leave_daily_accessory_reduction in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "medical_visit_leave_hourly",
+      "institute": "medical_visit_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 cc. 1-2"
+      },
+      "discriminant": "hourly",
+      "rule": "nella misura massima di 18 ore annuali, comprensive anche",
+      "calculation": "medical_visit_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model medical_visit_leave_hourly in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "night_work_local_rate",
+      "institute": "night_work",
+      "variant": "local_rate",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 26 c. 6"
+      },
+      "discriminant": "local_rate",
+      "rule": "La contrattazione collettiva integrativa stabilisce la riduzione dell’orario di lavoro normale settimanale e mensile nei confronti dei lavoratori notturni e la relativa maggiorazione retributiva.",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model night_work_local_rate in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "on_call_local_rate",
+      "institute": "on_call",
+      "variant": "local_rate",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 56 c. 1"
+      },
+      "discriminant": "local_rate",
+      "rule": "Le Amministrazioni che richiedessero la reperibilità o la pronta disponibilità regoleranno tale istituto in contrattazione integrativa",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model on_call_local_rate in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "organizational_position_funzionari",
+      "institute": "organizational_position",
+      "variant": "funzionari",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 87 cc. 1-3"
+      },
+      "discriminant": "funzionari",
+      "rule": "Position allowance 1033-7000 annual gross, one third conditional on positive results; local maximum up to 12000.",
+      "calculation": "organizational_position",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model organizational_position_funzionari in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "overtime_agile_excluded",
+      "institute": "overtime",
+      "variant": "agile_excluded",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 14 c. 3"
+      },
+      "discriminant": "agile_excluded",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers overtime_agile_excluded (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "overtime_areas",
+      "institute": "overtime",
+      "variant": "areas",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "areas",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le nuove misure orarie dei compensi per lavoro straordinario sono stabilite",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers overtime_areas (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "overtime_compensatory_bank",
+      "institute": "overtime",
+      "variant": "compensatory_bank",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 27 c. 3"
+      },
+      "discriminant": "compensatory_bank",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — le ore di lavoro straordinario saranno retribuite.",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers overtime_compensatory_bank (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "overtime_drivers",
+      "institute": "overtime",
+      "variant": "drivers",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 25 c. 3 f"
+      },
+      "discriminant": "drivers",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — ha diritto al pagamento delle ore di straordinario eccedenti",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers overtime_drivers (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "overtime_part_time_vertical",
+      "institute": "overtime",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 21 c. 14"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Le ore di lavoro supplementare sono retribuite in misura pari a quella stabilita per le ore di lavoro straordinario.",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers overtime_part_time_vertical (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "overtime_supplemental_part_time_15",
+      "institute": "overtime",
+      "variant": "supplemental_part_time_15",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 5"
+      },
+      "discriminant": "supplemental_part_time_15",
+      "rule": "maggiorata di una\n   percentuale pari al 15%.",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model overtime_supplemental_part_time_15 in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "overtime_supplemental_part_time_25",
+      "institute": "overtime",
+      "variant": "supplemental_part_time_25",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 6"
+      },
+      "discriminant": "supplemental_part_time_25",
+      "rule": "è elevata al\n   25%.",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model overtime_supplemental_part_time_25 in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "paid_assembly_all",
+      "institute": "paid_assembly",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 16"
+      },
+      "discriminant": "all",
+      "rule": "per n. 12 ore annue pro capite senza decurtazione della retribuzione.",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_assembly_all in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "paid_leave_family_events",
+      "institute": "paid_leave",
+      "variant": "family_events",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 30"
+      },
+      "discriminant": "family_events",
+      "rule": "lutti per decesso del coniuge o di un parente entro il secondo grado",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave_family_events in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "paid_leave_fixed_term",
+      "institute": "paid_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 105 c. 1 e"
+      },
+      "discriminant": "fixed_term",
+      "rule": "permessi retribuiti per motivi personali o familiari",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "paid_leave_personal_hours",
+      "institute": "paid_leave",
+      "variant": "personal_hours",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 98 cc. 1-4"
+      },
+      "discriminant": "personal_hours",
+      "rule": "18 paid hours yearly, pro-rated for part-time; includes position pay but not actual-service allowances.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave_personal_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "paid_training_ep_36_hours",
+      "institute": "paid_training",
+      "variant": "ep_36_hours",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 73 c. 2"
+      },
+      "discriminant": "ep_36_hours",
+      "rule": "Fino ad un massimo di 36 ore annue retribuite",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_training_ep_36_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 31 c. 4"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model parental_leave_first_thirty_days in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 102 c. 2 (Art. 31 c. 13)"
+      },
+      "discriminant": "hourly",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.parental_hourly.day_hours — 6 hours/full-time day; part-time scaled (repo/src/ccnl_engine/absence/insured/parental/hourly/handlers.py)",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a universita-aran hourly-parental-leave test asserting the six-hour conversion and part-time proration; check the engine limitation for hourly CCNL rules."
+    },
+    {
+      "id": "part_time_all",
+      "institute": "part_time",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 21"
+      },
+      "discriminant": "all",
+      "rule": "Il rapporto di lavoro a tempo parziale può essere costituito relativamente a tutte le categorie",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model part_time_all in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "part_time_fixed_pay_proration",
+      "institute": "part_time",
+      "variant": "fixed_pay_proration",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 10"
+      },
+      "discriminant": "fixed_pay_proration",
+      "rule": "Il trattamento economico del personale con rapporto di lavoro a tempo parziale è",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model part_time_fixed_pay_proration in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "pension_fund_perseo_sirio",
+      "institute": "pension_fund",
+      "variant": "perseo_sirio",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 94 c. 3"
+      },
+      "discriminant": "perseo_sirio",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.employer_funds[0].rate — Il Fondo pensione viene finanziato ai sensi dell'art. 11 del predetto Accordo quadro",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[universita-aran-day1]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "performance_bonus_ep_fund_minimum",
+      "institute": "performance_bonus",
+      "variant": "ep_fund_minimum",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 88 c. 9"
+      },
+      "discriminant": "ep_fund_minimum",
+      "rule": "At least 15% of eligible EP fund allocated to result pay; not individual fixed award.",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model performance_bonus_ep_fund_minimum in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "performance_bonus_ep_results",
+      "institute": "performance_bonus",
+      "variant": "ep_results",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 76 c. 4"
+      },
+      "discriminant": "ep_results",
+      "rule": "L'importo della retribuzione di risultato eventualmente spettante è compreso tra il 10 % e",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model performance_bonus_ep_results in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "performance_bonus_local_results",
+      "institute": "performance_bonus",
+      "variant": "local_results",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 89"
+      },
+      "discriminant": "local_results",
+      "rule": "è strettamente correlata ad effettivi incrementi di produttività",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model performance_bonus_local_results in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "performance_bonus_top_rating",
+      "institute": "performance_bonus",
+      "variant": "top_rating",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 19 cc. 1-3"
+      },
+      "discriminant": "top_rating",
+      "rule": "non potrà comunque essere inferiore al 30% del valore medio pro-capite",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model performance_bonus_top_rating in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "performance_bonus_university_areas",
+      "institute": "performance_bonus",
+      "variant": "university_areas",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 120 c. 2"
+      },
+      "discriminant": "university_areas",
+      "rule": "trattamenti economici correlati alla valutazione individuale dell’attività svolta",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model performance_bonus_university_areas in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "position_allowance_ep_hospital_transfer",
+      "institute": "position_allowance",
+      "variant": "ep_hospital_transfer",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 122 c. 2"
+      },
+      "discriminant": "ep_hospital_transfer",
+      "rule": "conserva le posizioni economiche",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model position_allowance_ep_hospital_transfer in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "position_allowance_hospital_transfer",
+      "institute": "position_allowance",
+      "variant": "hospital_transfer",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 120 c. 4"
+      },
+      "discriminant": "hospital_transfer",
+      "rule": "conserva i differenziali",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model position_allowance_hospital_transfer in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "position_pay_ep_assignment",
+      "institute": "position_pay",
+      "variant": "ep_assignment",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 75 cc. 5-6"
+      },
+      "discriminant": "ep_assignment",
+      "rule": "La revoca o la cessazione dell’incarico comporta la perdita della connessa retribuzione accessoria",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing clause-specific rule to the bundle and engine for position_pay_ep_assignment; collect a universita-aran test."
+    },
+    {
+      "id": "position_pay_ep_interim",
+      "institute": "position_pay",
+      "variant": "ep_interim",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 88 c. 10"
+      },
+      "discriminant": "ep_interim",
+      "rule": "EP interim result award up to 20% of interim assignment position value.",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model position_pay_ep_interim in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "position_pay_ep_minimum",
+      "institute": "position_pay",
+      "variant": "ep_minimum",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 76 cc. 1-2"
+      },
+      "discriminant": "ep_minimum",
+      "rule": "L'importo minimo di posizione di cui al comma 1 è attribuito a tutto il personale appartenente alla",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing clause-specific rule to the bundle and engine for position_pay_ep_minimum; collect a universita-aran test."
+    },
+    {
+      "id": "professional_fees_ep_lawyer",
+      "institute": "professional_fees",
+      "variant": "ep_lawyer",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 71 c. 3"
+      },
+      "discriminant": "ep_lawyer",
+      "rule": "è riconosciuta la corresponsione dei compensi professionali",
+      "calculation": "professional_fees",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model professional_fees_ep_lawyer in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "protected_leave_law_104",
+      "institute": "protected_leave",
+      "variant": "law_104",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 99 c. 1"
+      },
+      "discriminant": "law_104",
+      "rule": "Three days disability leave or up to 18 hours monthly; counts for vacation and thirteenth.",
+      "calculation": "protected_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model protected_leave_law_104 in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "protected_leave_violence_120_days",
+      "institute": "protected_leave",
+      "variant": "violence_120_days",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 17 cc. 1-5"
+      },
+      "discriminant": "violence_120_days",
+      "rule": "per un periodo massimo di congedo di 120 giorni lavorativi",
+      "calculation": "protected_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model protected_leave_violence_120_days in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "radiation_risk_eligible",
+      "institute": "radiation_risk",
+      "variant": "eligible",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 92"
+      },
+      "discriminant": "eligible",
+      "rule": "L’indennità di rischio da radiazioni resta disciplinata dall’art. 20 del D.P.R. n.319/90.",
+      "calculation": "radiation_risk",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model radiation_risk_eligible in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "rehabilitation_leave_paid",
+      "institute": "rehabilitation_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 40 c. 1 b"
+      },
+      "discriminant": "paid",
+      "rule": "concessione dei permessi giornalieri orari retribuiti, nel limite massimo di due ore",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model rehabilitation_leave_paid in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "reinstatement_backpay_acquittal",
+      "institute": "reinstatement_backpay",
+      "variant": "acquittal",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 28 c. 4"
+      },
+      "discriminant": "acquittal",
+      "rule": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
+      "calculation": "reinstatement_backpay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model reinstatement_backpay_acquittal in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "responsibility_allowance_categories",
+      "institute": "responsibility_allowance",
+      "variant": "categories",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 91 cc. 2-4"
+      },
+      "discriminant": "categories",
+      "rule": "L’importo dell’indennità attribuita ai sensi del precedente comma è compreso tra un minimo di € 1.033 ed un massimo di € 5.165",
+      "calculation": "responsibility_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model responsibility_allowance_categories in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "responsibility_allowance_operators_collaborators",
+      "institute": "responsibility_allowance",
+      "variant": "operators_collaborators",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 117 c. 1"
+      },
+      "discriminant": "operators_collaborators",
+      "rule": "non superiore a € 3.000 annui lordi",
+      "calculation": "responsibility_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model responsibility_allowance_operators_collaborators in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "salary_differential_selected",
+      "institute": "salary_differential",
+      "variant": "selected",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 86 cc. 1-3"
+      },
+      "discriminant": "selected",
+      "rule": "Stable differentiated salary for selected employees, thirteen instalments; local agreement controls eligibility, cap and start date.",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model salary_differential_selected in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_area_promotion_protection",
+      "institute": "seniority",
+      "variant": "area_promotion_protection",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 118 c. 3"
+      },
+      "discriminant": "area_promotion_protection",
+      "rule": "fatta salva la quota dello stesso eventualmente necessaria a garantire",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_area_promotion_protection in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_b_new_hire_progression",
+      "institute": "seniority",
+      "variant": "b_new_hire_progression",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 79 c. 3"
+      },
+      "discriminant": "b_new_hire_progression",
+      "rule": "I neo assunti nella categoria B, permarranno nella posizione economica B1 per 12 mesi",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_b_new_hire_progression in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_classification_transition",
+      "institute": "seniority",
+      "variant": "classification_transition",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 118 c. 2"
+      },
+      "discriminant": "classification_transition",
+      "rule": "sono mantenuti a titolo di differenziale stipendiale",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_classification_transition in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_differential_collaboratori",
+      "institute": "seniority",
+      "variant": "differential_collaboratori",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Allegato G"
+      },
+      "discriminant": "differential_collaboratori",
+      "rule": "Annual differential €1.350, up to five awards, over thirteen instalments (art. 86).",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_differential_collaboratori in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_differential_ep",
+      "institute": "seniority",
+      "variant": "differential_ep",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Allegato G"
+      },
+      "discriminant": "differential_ep",
+      "rule": "Annual differential €2.200, up to five awards, over thirteen instalments (art. 86).",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_differential_ep in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_differential_funzionari",
+      "institute": "seniority",
+      "variant": "differential_funzionari",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Allegato G"
+      },
+      "discriminant": "differential_funzionari",
+      "rule": "Annual differential €1.550, up to five awards, over thirteen instalments (art. 86).",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_differential_funzionari in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_differential_operatori",
+      "institute": "seniority",
+      "variant": "differential_operatori",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Allegato G"
+      },
+      "discriminant": "differential_operatori",
+      "rule": "Annual differential €1.200, up to five awards, over thirteen instalments (art. 86).",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_differential_operatori in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "seniority_ria_acquired",
+      "institute": "seniority",
+      "variant": "ria_acquired",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 83"
+      },
+      "discriminant": "ria_acquired",
+      "rule": "retribuzione individuale di anzianità ove acquisita",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority_ria_acquired in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "shift_allowance_university_areas",
+      "institute": "shift_allowance",
+      "variant": "university_areas",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 120 c. 2 c"
+      },
+      "discriminant": "university_areas",
+      "rule": "al lavoro in turno, a particolari o gravose articolazioni dell’orario di",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model shift_allowance_university_areas in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "short_leave_unrecovered",
+      "institute": "short_leave",
+      "variant": "unrecovered",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 34 c. 3"
+      },
+      "discriminant": "unrecovered",
+      "rule": "la retribuzione viene proporzionalmente decurtata.",
+      "calculation": "short_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model short_leave_unrecovered in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "sickness_extended_unpaid",
+      "institute": "sickness",
+      "variant": "extended_unpaid",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 2"
+      },
+      "discriminant": "extended_unpaid",
+      "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness_extended_unpaid in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 22 c. 2 b"
+      },
+      "discriminant": "fixed_term",
+      "rule": "I periodi di trattamento intero o ridotto sono stabiliti in misura proporzionale",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "sickness_full_reduced_bands",
+      "institute": "sickness",
+      "variant": "full_reduced_bands",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 cc. 1, 8"
+      },
+      "discriminant": "full_reduced_bands",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the school-derived sickness bands with university Art. 35 (including allowances) and correct discrepancies; collect a universita-aran band-boundary test."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 20 c. 3"
+      },
+      "discriminant": "probation",
+      "rule": "Il periodo di prova è sospeso in caso di assenza per malattia.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness_probation in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "sickness_serious_therapy",
+      "institute": "sickness",
+      "variant": "serious_therapy",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 14"
+      },
+      "discriminant": "serious_therapy",
+      "rule": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness_serious_therapy in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "solidarity_leave_donation",
+      "institute": "solidarity_leave",
+      "variant": "donation",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 96 cc. 1-9"
+      },
+      "discriminant": "donation",
+      "rule": "Voluntary donation of leave above four weeks, four suppressed holidays, or banked hours.",
+      "calculation": "solidarity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model solidarity_leave_donation in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "strike_deduction_short",
+      "institute": "strike_deduction",
+      "variant": "short",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 17"
+      },
+      "discriminant": "short",
+      "rule": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro.",
+      "calculation": "strike_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model strike_deduction_short in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "study_leave_paid_hours",
+      "institute": "study_leave",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 32 c. 8"
+      },
+      "discriminant": "paid_hours",
+      "rule": "permessi straordinari retribuiti, nella misura massima di 150 ore",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model study_leave_paid_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "suspension_pay_criminal_case",
+      "institute": "suspension_pay",
+      "variant": "criminal_case",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 48 cc. 7-9"
+      },
+      "discriminant": "criminal_case",
+      "rule": "Al dipendente sospeso ai sensi dei commi da 1 a 5 sono corrisposti un'indennità pari al 50% della",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model suspension_pay_criminal_case in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "suspension_pay_disciplinary_pending",
+      "institute": "suspension_pay",
+      "variant": "disciplinary_pending",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 49"
+      },
+      "discriminant": "disciplinary_pending",
+      "rule": "per un periodo di tempo non superiore a trenta giorni, con conservazione della retribuzione.",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model suspension_pay_disciplinary_pending in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 42 c. 3"
+      },
+      "discriminant": "death",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (termination_notice_death); verify the bundle against the cited text."
+    },
+    {
+      "id": "termination_notice_dismissal",
+      "institute": "termination_notice",
+      "variant": "dismissal",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 cc. 1, 3-4"
+      },
+      "discriminant": "dismissal",
+      "rule": "anni di servizio mesi di preavviso",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-universita-aran-COLLABORATORE]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-universita-aran-COLLABORATORE]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 105 c. 4"
+      },
+      "discriminant": "fixed_term",
+      "rule": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice_fixed_term in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 c. 2"
+      },
+      "discriminant": "resignation",
+      "rule": "In caso di dimissioni i termini di preavviso sono ridotti della metà.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice_resignation in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "termination_notice_sickness_incapacity",
+      "institute": "termination_notice",
+      "variant": "sickness_incapacity",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 4"
+      },
+      "discriminant": "sickness_incapacity",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (termination_notice_sickness_incapacity); verify the bundle against the cited text."
+    },
+    {
+      "id": "termination_tfr_salary_increases",
+      "institute": "termination_tfr",
+      "variant": "salary_increases",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 9 c. 2"
+      },
+      "discriminant": "salary_increases",
+      "rule": "si considerano solo gli aumenti maturati alla data di cessazione del rapporto di lavoro.",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_tfr_salary_increases in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "thirteenth_month_probation_termination",
+      "institute": "thirteenth_month",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 20 c. 9"
+      },
+      "discriminant": "probation_termination",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — compresi i ratei della tredicesima mensilità;",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (thirteenth_month_probation_termination); verify the bundle against the cited text."
+    },
+    {
+      "id": "thirteenth_month_university",
+      "institute": "thirteenth_month",
+      "variant": "university",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 8"
+      },
+      "discriminant": "university",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — sono incrementati degli importi mensili lordi, per tredici mensilità, indicati",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a pytest node exercising universita-aran and this precise clause (thirteenth_month_university); verify the bundle against the cited text."
+    },
+    {
+      "id": "training_compensation_in_hours",
+      "institute": "training_compensation",
+      "variant": "in_hours",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 54 c. 9"
+      },
+      "discriminant": "in_hours",
+      "rule": "Se l’attività in questione è svolta durante l’orario di lavoro, il compenso di cui sopra spetta nella misura del 20%.",
+      "calculation": "training_compensation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model training_compensation_in_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "training_compensation_out_of_hours",
+      "institute": "training_compensation",
+      "variant": "out_of_hours",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 54 c. 9"
+      },
+      "discriminant": "out_of_hours",
+      "rule": "un compenso orario di € 25,82 lorde.",
+      "calculation": "training_compensation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model training_compensation_out_of_hours in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "transfer_pay_intersector_excess",
+      "institute": "transfer_pay",
+      "variant": "intersector_excess",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 57 c. 6"
+      },
+      "discriminant": "intersector_excess",
+      "rule": "la conservazione dell’eventuale eccedenza a titolo di assegno personale non riassorbibile",
+      "calculation": "transfer_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model transfer_pay_intersector_excess in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "transfer_pay_retained",
+      "institute": "transfer_pay",
+      "variant": "retained",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 57 c. 3"
+      },
+      "discriminant": "retained",
+      "rule": "al dipendente è garantita la posizione retributiva maturata nell’Amministrazione di provenienza",
+      "calculation": "transfer_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model transfer_pay_retained in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 13"
+      },
+      "discriminant": "delegated",
+      "rule": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni dei dipendenti",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union_dues_delegated in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "union_leave_pay_retention",
+      "institute": "union_leave",
+      "variant": "pay_retention",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 15"
+      },
+      "discriminant": "pay_retention",
+      "rule": "compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union_leave_pay_retention in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "university_allowance_all",
+      "institute": "university_allowance",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 10"
+      },
+      "discriminant": "all",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — L’indennità di Ateneo di cui all’art. 4 del CCNL 28/03/2006, come da ultimo",
+      "calculation": "university_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check whether this bundle field actually covers university_allowance_all (generic base rates alone do not prove this exception); collect a universita-aran clause-specific test."
+    },
+    {
+      "id": "university_allowance_area_collaboratori",
+      "institute": "university_allowance",
+      "variant": "area_collaboratori",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Tabella E2.3"
+      },
+      "discriminant": "area_collaboratori",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[2].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.053,97, subject to later increments.",
+      "calculation": "university_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+    },
+    {
+      "id": "university_allowance_area_ep",
+      "institute": "university_allowance",
+      "variant": "area_ep",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Tabella E2.3"
+      },
+      "discriminant": "area_ep",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[4].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €3.359,40, subject to later increments.",
+      "calculation": "university_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+    },
+    {
+      "id": "university_allowance_area_funzionari",
+      "institute": "university_allowance",
+      "variant": "area_funzionari",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Tabella E2.3"
+      },
+      "discriminant": "area_funzionari",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[3].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €2.842,16, subject to later increments.",
+      "calculation": "university_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+    },
+    {
+      "id": "university_allowance_area_operatori",
+      "institute": "university_allowance",
+      "variant": "area_operatori",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Tabella E2.3"
+      },
+      "discriminant": "area_operatori",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/universita-aran.json#levels[1].fixed_allowances[0].monthly — Baseline annual Ateneo allowance €1.546,16, subject to later increments.",
+      "calculation": "university_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile historical E2.3 annual amounts with the effective 2026/2027 B3 monthly amounts (including payment months); collect a university-specific per-area amount test."
+    },
+    {
+      "id": "university_allowance_prior_increment",
+      "institute": "university_allowance",
+      "variant": "prior_increment",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 115"
+      },
+      "discriminant": "prior_increment",
+      "rule": "è stata incrementa con la\n   decorrenza e degli importi annui lordi indicati nell’allegata Tabella D2.",
+      "calculation": "university_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model university_allowance_prior_increment in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "unpaid_leave_other_employment",
+      "institute": "unpaid_leave",
+      "variant": "other_employment",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 37 c. 2"
+      },
+      "discriminant": "other_employment",
+      "rule": "per un anno senza assegni per realizzare l’esperienza di una diversa attività lavorativa",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid_leave_other_employment in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "unpaid_leave_spouse_abroad",
+      "institute": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 33"
+      },
+      "discriminant": "spouse_abroad",
+      "rule": "può chiedere un’aspettativa senza assegni",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid_leave_spouse_abroad in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 39 c. 1"
+      },
+      "discriminant": "full_pay",
+      "rule": "In tali periodi al dipendente spetta l'intera retribuzione",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model workplace_injury_full_pay in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+    }
+  ]
 }
