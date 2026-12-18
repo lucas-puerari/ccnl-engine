@@ -20,6 +20,8 @@ from ccnl_engine.termination.notice.types import NoticeStart
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.models import NoticeRules
 
+pytestmark = pytest.mark.census("lavanderie-industriali-assosistema")
+
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _OP, _IMP = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 

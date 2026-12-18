@@ -13,9 +13,11 @@
       "discriminant": "five_day_week",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days: match all amounts, scope and dates against text 0 p. 45; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "annual_leave_legacy_warehouse",
@@ -43,9 +45,11 @@
       "discriminant": "six_day_week",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days: match all amounts, scope and dates against text 0 p. 45; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_apprentice_artisan_profiles",
@@ -105,9 +109,11 @@
       "discriminant": "daily_divisor_five_days",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_daily_divisor_six_days",
@@ -120,9 +126,11 @@
       "discriminant": "daily_divisor_six_days",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_general_2026_2027",
@@ -135,9 +143,13 @@
       "discriminant": "general_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary: match all amounts, scope and dates against text 0 p. 80; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-6]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "base_salary_higher_duties",
@@ -167,9 +179,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_hourly_divisor_is_168[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_junior_cutoff",
@@ -229,9 +243,11 @@
       "discriminant": "ebilog",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the actual Ebilog contributions (employer €3.50 and worker €0.50 monthly) in engine output, not merely a health-fund record; collect an exact contribution test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "board_lodging_free_employer_required",
@@ -379,9 +395,11 @@
       "discriminant": "ear_non_bilateral",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules: match all amounts, scope and dates against text 0 p. 65; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "fixed_allowance_edr_2011_cohort",
@@ -394,9 +412,11 @@
       "discriminant": "edr_2011_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2011]",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Only selected levels/tenure cells have a collected test: compare all levels, tenure bands and cohorts to the cited page, then collect variant-wide tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "fixed_allowance_edr_2021_non_travelling",
@@ -409,13 +429,11 @@
       "discriminant": "non-travelling level and monthly payment; 13 months, excludes other contractual institutes",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2021]",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[3S-10.00-10.00]",
-        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[Q-12.80-12.89]",
-        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[6-8.26-8.26]"
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2021[logistica-trasporto-confetra]"
       ],
-      "remediation": "Only 3S amount (10 EUR) is directly established by the read 2021 agreement; other level amounts and thirteen-month/exclusion behavior require comparison with consolidated tables, so downgrade to unverified pending that reading."
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "fixed_allowance_fixed_term_overrun",
@@ -539,9 +557,12 @@
       "discriminant": "sanilog",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: healthcare_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds needs an exact collected node testing the actual contribution/notice amount and eligibility against text, not just a declared limitation or the absence of an impiegato rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_is_150_a_year_from_the_employer[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_charges_a_twelfth_a_month[logistica-trasporto-confetra-permanent]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "maternity_section_one",
@@ -978,7 +999,7 @@
       "calculation": "src/ccnl_engine: pension_fund",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds: match all amounts, scope and dates against text 0 p. 63; collect a variant-specific test."
+      "remediation": "Art. 50 lists the elements of the monthly base; the engine uses the TFR base of the twelve monthly payments (tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py), which also holds the EDRs of 2011 and 2021. Implement when a fund base of listed monthly elements exists."
     },
     {
       "id": "relocation_allowance_worker_family_rent",
@@ -1101,7 +1122,7 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence: match all amounts, scope and dates against text 0 p. 88; collect a variant-specific test."
+      "remediation": "Art. 63 A c. 14 (p. 88): the top-up is computed against 'unicamente la parte di indennità afferente la normale retribuzione globale mensile [...] aumentata figurativamente dell'incidenza contributiva a carico del dipendente'. The engine subtracts the whole INPS/INAIL indemnity, ratei of the 13th and 14th included, with no gross-up: it tops up the month more than the text when the gross-up weighs more than the ratei share, and the ratei part is not offset against the extra months. Bands and durations are tested in tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py; implement when the integration can exclude the ratei share and gross it up."
     },
     {
       "id": "sickness_thermal_cures",
@@ -1358,9 +1379,11 @@
       "discriminant": "warehouse_mission_per_diem",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section",
       "calculation": "src/ccnl_engine: travel_expenses",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section: match all amounts, scope and dates against text 0 p. 96; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_mission_of_section_two"
+      ],
+      "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
     {
       "id": "union_dues_one_percent_extra_months",
@@ -1422,7 +1445,7 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence: match all amounts, scope and dates against text 0 p. 89; collect a variant-specific test."
+      "remediation": "Art. 63 A c. 14 (p. 88): the top-up is computed against 'unicamente la parte di indennità afferente la normale retribuzione globale mensile [...] aumentata figurativamente dell'incidenza contributiva a carico del dipendente'. The engine subtracts the whole INPS/INAIL indemnity, ratei of the 13th and 14th included, with no gross-up: it tops up the month more than the text when the gross-up weighs more than the ratei share, and the ratei part is not offset against the extra months. Bands and durations are tested in tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py; implement when the integration can exclude the ratei share and gross it up."
     }
   ]
 }
