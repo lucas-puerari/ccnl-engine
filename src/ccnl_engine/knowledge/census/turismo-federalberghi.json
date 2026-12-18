@@ -62,9 +62,11 @@
       "discriminant": "2012_notice_at_training_end",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "At end of training require thirty days notice or substitute indemnity under art. 188."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_apprentice_end_notice_text.py::test_the_employer_owes_thirty_days_from_the_end_of_training[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck work_rules.notice.apprentice_end_days against the accordo apprendistato 2012 art. 1 c. 4 (30 days from the end of the training, art. 188 indemnity) at the next renewal"
     },
     {
       "id": "apprenticeship_artisan_fourth_level_42_months",

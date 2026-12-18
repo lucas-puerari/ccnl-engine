@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from ccnl_engine.apprenticeship.completion import training_end
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
 from ccnl_engine.employer.option.rules import option_choice
@@ -63,6 +64,8 @@ class NoticeTerms:
             follows (:mod:`.training`), ``None`` when not stated.
         weekly_hours: Contractual weekly hours of the worker, ``None`` when
             not stated: they select the bands of some hours.
+        training_ended_on: Last day of an apprentice's training, ``None``
+            for another worker or when not known.
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
@@ -99,6 +102,7 @@ class NoticeTerms:
     training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
+    training_ended_on: date | None = None
 
 
 def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
@@ -116,6 +120,28 @@ def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
     if choice != SEASONAL_SEASONAL:
         return rules
     return rules.model_copy(update={"bands": rules.seasonal_bands})
+
+
+def _training_end(ctx: RunContext) -> date | None:
+    """Return the last day of training of an apprentice, now or before the run.
+
+    Returns:
+        The end of the training the caller states, else the one the track
+        of the level dates, of the apprentice of the run or of the one the
+        run follows; ``None`` for another worker or when not known.
+    """
+    request = ctx.request
+    contract = request.contract_type
+    apprentice = (
+        contract if isinstance(contract, Apprentice) else ctx.completed_apprentice
+    )
+    if apprentice is None:
+        return None
+    if apprentice.training_ends_on is not None:
+        return apprentice.training_ends_on
+    period = request.employment_period
+    hired_on = None if period is None else period.started_on
+    return training_end(ctx.contract.ccnl, ctx.contract.level, apprentice, hired_on)
 
 
 def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
@@ -187,6 +213,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         ),
         deferral=deferral_absences(ctx, rules),
         roles=request.roles,
+        training_ended_on=_training_end(ctx),
         weekly_hours=None if hours is None else hours.value,
         regime_unknown=request.employer.subsector is None
         and work is not None

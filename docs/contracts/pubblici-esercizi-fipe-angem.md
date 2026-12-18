@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | The CO.VE.L.CO. worker contribution of arts. 38-42, 2018 text, pp. 51-52. | corrected | Art. 40: 'l'aliquota a carico dei lavoratori [...] è fissata nella misura dello 0,10 per cento' of the 'retribuzioni corrisposte'; art. 41: withheld unless the worker refuses in writing; the bundle had no such fund. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 79 c. 5 supplementary hours of part-time workers | confirmed | Art. 79 c. 5 (PDF p. 80) applies a flat 30% to the pay of the supplementary hours for the thirteenth, fourteenth, ferie and TFR; the renewal of 5 June 2024 (p. 14) adds only c. 6 on consolidating continuous supplementary work. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 82-83 elastic clauses of part-time workers | confirmed | Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83. |
+| 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal. |
 
 ## Salary table
 

@@ -4882,7 +4882,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0261a6a78be93a42b8a988aca82088f90566f52a5409cf81f6aaa934f2bbb6f4",
+    "source_hash": "6718409dbaae7e4d646c23a3ae637ba413c7865888df11afc348e4348e06b497",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5982,6 +5982,7 @@
           "days": 15
         }
       ],
+      "apprentice_end_days": 30,
       "provenance": {
         "status": "verified",
         "location": {
@@ -5997,7 +5998,7 @@
           "section": "Parte generale, Titolo VIII, Capo II, Art. 187 - Preavviso; Art. 188 - Indennità sostitutiva del preavviso",
           "quote": "(1) Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni b) oltre i 5 anni e fino a 10 anni di servizio compiuti: livelli preavviso A e B cinque mesi 1 tre mesi 2 e 3 45 giorni 4 e 5 30 giorni 6S, 6 e 7 20 giorni c) oltre i 10 anni di servizio compiuti: livelli preavviso A e B sei mesi 1 quattro mesi 2 e 3 due mesi 4 e 5 45 giorni 6S, 6 e 7 20 giorni [...] (1) Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione salvo quanto diversamente previsto per i pubblici esercizi all'articolo 321."
         },
-        "transformation": "Art. 187 (read on the page images: the text layer is a poor OCR): 'fino a 5 anni' is up to 60 months of service, 'oltre i 5 anni e fino a 10' up to 120, 'oltre i 10 anni' any longer; levels A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; the same for dismissal and resignation. Art. 188 pays 'la normale retribuzione' of the whole notice: a notice of months is that many monthly pays; a notice of days is the pay of those days.",
+        "transformation": "Art. 187 (read on the page images: the text layer is a poor OCR): 'fino a 5 anni' is up to 60 months of service, 'oltre i 5 anni e fino a 10' up to 120, 'oltre i 10 anni' any longer; levels A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; the same for dismissal and resignation. Art. 188 pays 'la normale retribuzione' of the whole notice: a notice of months is that many monthly pays; a notice of days is the pay of those days. Accordo apprendistato 17 aprile 2012, art. 1 c. 4 (p. 2, read on the page image): at the end of the apprenticeship the party that withdraws gives 'un preavviso di trenta giorni decorrente dalla scadenza del periodo di formazione' (apprentice_end_days 30); a notice not given is paid by art. 188.",
         "note": "Art. 210 (Parte speciale, aziende alberghiere, p. 179) sets 15 days of notice for the staff hired open-ended by seasonal hotels ('nelle aziende stagionali'); the engine does not know whether the employer is seasonal and applies Art. 187. The renewals of 18 January 2014 and 5 July 2024 cited by this file do not amend Art. 187.",
         "extraction": {
           "method": "ai",
@@ -6998,6 +6999,27 @@
         ],
         "findings": [
           "Art. 210 (p. 179, aziende alberghiere) and art. 261 (p. 199, complessi turistico-ricettivi dell'aria aperta), read on the page images, set 15 days of notice for the open-ended staff of a seasonal business; art. 205 defines it as a business with a closing period in the year."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-turismo-federalberghi-apprentice-end-notice",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of a withdrawal at the end of an apprenticeship",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.apprentice_end_days"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          }
+        ],
+        "findings": [
+          "Accordo apprendistato 2012 art. 1 c. 4 (p. 2) sets 30 days of notice from the end of the training for the party that withdraws."
         ]
       }
     ],

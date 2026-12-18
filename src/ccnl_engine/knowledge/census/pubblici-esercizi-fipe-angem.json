@@ -1713,9 +1713,11 @@
       "discriminant": "apprentice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "30-day apprentice notice and article 209 substitute indemnity at end of apprenticeship. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_apprentice_end_notice_text.py::test_the_employer_owes_thirty_days_from_the_end_of_training[pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "Recheck work_rules.notice.apprentice_end_days against art. 60 c. 4 (30 days from the end of the apprenticeship, art. 209 indemnity) at the next renewal"
     },
     {
       "id": "termination_notice_indemnity",
