@@ -4141,7 +4141,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "97972c5d5b08e27fe3734cee4c01d2ce9c8f6728e440572df7312908d38ee211",
+      "source_hash": "24a393df4b535e17c19b7f501106abc3b30748515247be81fefd8b87b5332dff",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confapi.json.gz",
