@@ -55,6 +55,7 @@ def _worker_rates(hired: date) -> list[Decimal]:
     return [rates[day] for day in (3, 4, 91, 92, 151)]
 
 
+@pytest.mark.census("attivita-minerarie-assorisorse")
 @pytest.mark.parametrize(
     ("hired", "expected"),
     [

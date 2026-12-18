@@ -1,5 +1,1041 @@
 {
   "schema_version": 1,
   "ccnl_id": "energia-petrolio-confindustria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_to_ten_years_cleared",
+      "institute": "annual_leave",
+      "variant": "five_to_ten_years_cleared",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "seniority, vacation balance cleared by 31 March, year",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional 2026 early 25-day accrual and test balance and seniority."
+    },
+    {
+      "id": "annual_leave_saturday_holiday_exclusion",
+      "institute": "annual_leave",
+      "variant": "saturday_holiday_exclusion",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "Exclude Saturdays and art. 30 holidays from annual-leave debit.",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Saturday and public-holiday exclusion from leave usage, with a dated leave-debit test."
+    },
+    {
+      "id": "annual_leave_seniority_up_to_and_over_ten",
+      "institute": "annual_leave",
+      "variant": "seniority_up_to_and_over_ten",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "seniority at ten years",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 20 and 25 days, holiday exclusion, and 21st daily quota on unused leave."
+    },
+    {
+      "id": "annual_leave_sickness_injury_six_month_accrual",
+      "institute": "annual_leave",
+      "variant": "sickness_injury_six_month_accrual",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "sickness/injury absence duration",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement six-month cutoff on leave accrual during sickness/injury and test both boundaries."
+    },
+    {
+      "id": "annual_leave_solidarity_transfer",
+      "institute": "annual_leave",
+      "variant": "solidarity_transfer",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "donor accrued surplus, beneficiary entitlement, donated days",
+      "rule": "ccnl/energia-petrolio-confindustria:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement donated leave balance transfers and eligibility without cash equivalence; test."
+    },
+    {
+      "id": "base_salary_annual_fourteen_months",
+      "institute": "base_salary",
+      "variant": "annual_fourteen_months",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "annual fourteen months",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 14 monthly installments of global remuneration and test both extra months."
+    },
+    {
+      "id": "base_salary_crisis_startup_increase_deferral",
+      "institute": "base_salary",
+      "variant": "crisis_startup_increase_deferral",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "crisis startup increase deferral",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow signed company-level deferral of minimum increases by at most six months in crisis/startup; test."
+    },
+    {
+      "id": "base_salary_engineering_new_hires",
+      "institute": "base_salary",
+      "variant": "engineering_new_hires",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "engineering/construction, levels 4–6, first three years",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 85.5% minimum and CREA for eligible new hires, excluding apprentices; test."
+    },
+    {
+      "id": "base_salary_fixed_term_pro_rata",
+      "institute": "base_salary",
+      "variant": "fixed_term_pro_rata",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 3"
+      },
+      "discriminant": "Contract term and same-grade pro-rata across eligible contractual pay and accruals.",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/ccnl_engine/compensation/proration/services.py",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle supplies level salary and the engine prorates partial months; collect an exact energia-petrolio fixed-term versus permanent hire/cessation test covering pay components and accruals."
+    },
+    {
+      "id": "base_salary_general_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "general_levels_2026_2027",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 34, trattamento economico minimo"
+      },
+      "discriminant": "level, CREA step, pay date",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Resolve signed hypothesis versus CNEL printed minima (e.g. level 6 January 2026 1988.57 vs bundle 1980.95); test every tranche."
+    },
+    {
+      "id": "base_salary_global_monthly_components",
+      "institute": "base_salary",
+      "variant": "global_monthly_components",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "global monthly components",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the defined minimum, CREA, nonabsorbable seniority, function and merit components and exclusions; test the wage base."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "monthly gross",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 174.5 hourly and 21 daily against collected variant-specific tests."
+    },
+    {
+      "id": "base_salary_temporary_higher_duties",
+      "institute": "base_salary",
+      "variant": "temporary_higher_duties",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 17"
+      },
+      "discriminant": "own minimum and CREA level, temporary higher level",
+      "rule": "ccnl/energia-petrolio-confindustria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary higher-duty pay differential and subsequent reclassification; test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 37"
+      },
+      "discriminant": "company or production-unit agreement, objectives, paid absences, service fraction",
+      "rule": "ccnl/energia-petrolio-confindustria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept company-level agreed indicators, results and amounts; calculate earned premium during paid leave and partial-year service; collect a specific test."
+    },
+    {
+      "id": "fixed_allowances_acquired_crea_floor",
+      "institute": "fixed_allowances",
+      "variant": "acquired_crea_floor",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 9"
+      },
+      "discriminant": "previous CREA salary and lower reassessment",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Store acquired individual CREA pay and protect the previously acquired salary after downward assessment; test."
+    },
+    {
+      "id": "fixed_allowances_crea_score_rounding",
+      "institute": "fixed_allowances",
+      "variant": "crea_score_rounding",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 12"
+      },
+      "discriminant": "Compute 14-element CREA average: round above 0.640, first step above 0.570.",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement score-to-CREA-level mapping with strict 0.570 first-step and 0.640 thresholds; test boundaries."
+    },
+    {
+      "id": "fixed_allowances_edr_ipca",
+      "institute": "fixed_allowances",
+      "variant": "edr_ipca",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 34, EDR IPCA"
+      },
+      "discriminant": "level and calendar date",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile printed EDR amounts and no effect on other institutes; collect variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_petroleum_research_company",
+      "institute": "fixed_allowances",
+      "variant": "petroleum_research_company",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "petroleum research company",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support company-negotiated research and drilling indemnities, with employer configuration and test."
+    },
+    {
+      "id": "fixed_allowances_quadri_function",
+      "institute": "fixed_allowances",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 35"
+      },
+      "discriminant": "quadro, date",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 190 monthly through 2026 then 200 from January 2027 over 14 months."
+    },
+    {
+      "id": "healthcare_fund_death_disability_cover",
+      "institute": "healthcare_fund",
+      "variant": "death_disability_cover",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Parte IX"
+      },
+      "discriminant": "all workers, insured death or permanent disability",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 2026 FASIE employer insurance contribution and coverage; test."
+    },
+    {
+      "id": "healthcare_fund_fasie_2026",
+      "institute": "healthcare_fund",
+      "variant": "fasie_2026",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Parte IX, Linee di finanziamento"
+      },
+      "discriminant": "FASIE enrollment, January 2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual employer 50+18 universal and 158.30+25 enrolled, and worker 12; test."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 48"
+      },
+      "discriminant": "marriage or civil union after probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.leave_rules",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 consecutive calendar days at normal scheduled wages; test."
+    },
+    {
+      "id": "maternity_mandatory_leave",
+      "institute": "maternity",
+      "variant": "mandatory_leave",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 59"
+      },
+      "discriminant": "mandatory parental maternity/paternity absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test proving 100% total of normal actual gross pay on mandatory absence."
+    },
+    {
+      "id": "night_work_non_shift_occasional",
+      "institute": "night_work",
+      "variant": "non_shift_occasional",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "non-shift occasional night work",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test for 50% occasional night versus 35% regular."
+    },
+    {
+      "id": "night_work_non_shift_systematic",
+      "institute": "night_work",
+      "variant": "non_shift_systematic",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "not shift worker, systematic nights",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test distinguishing 35% systematic from 50% occasional night work."
+    },
+    {
+      "id": "on_call_company",
+      "institute": "on_call",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 39"
+      },
+      "discriminant": "written on-call obligation, agreed company rate, duration",
+      "rule": "ccnl/energia-petrolio-confindustria:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-agreed rate for written availability, payable for its duration and excluded from normal pay base; collect a test."
+    },
+    {
+      "id": "overtime_december_24_31_non_shift_after_13",
+      "institute": "overtime",
+      "variant": "december_24_31_non_shift_after_13",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 30"
+      },
+      "discriminant": "december 24 31 non shift after 13",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate weekday overtime on work after 13:00 on 24/31 December for non-shift workers; test."
+    },
+    {
+      "id": "overtime_december_24_31_shift_four_hours",
+      "institute": "overtime",
+      "variant": "december_24_31_shift_four_hours",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 30"
+      },
+      "discriminant": "december 24 31 shift four hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply weekday daytime overtime to four hours per complete shift on 24/31 December; test."
+    },
+    {
+      "id": "overtime_discontinuous_worker_extra_five_hours",
+      "institute": "overtime",
+      "variant": "discontinuous_worker_extra_five_hours",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 21"
+      },
+      "discriminant": "discontinuous duty and weekly hours above extended schedule",
+      "rule": "ccnl/energia-petrolio-confindustria:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement five-hour extension and 100% hourly pay for hours beyond it; test."
+    },
+    {
+      "id": "overtime_flexible_week_five_and_saturday_fifteen",
+      "institute": "overtime",
+      "variant": "flexible_week_five_and_saturday_fifteen",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "hours exceeding contracted week within flexible schedule, Saturday",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.supplement_bands[U_SATURDAY_SIXTH_DAY_13]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundled 15% Saturday supplement is read by the supplement engine, but no 5% flexible-week band is encoded. Add that band and collect an exact energia-petrolio test contrasting both cases with ordinary overtime."
+    },
+    {
+      "id": "overtime_multiweek_over_eight_hours",
+      "institute": "overtime",
+      "variant": "multiweek_over_eight_hours",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 20"
+      },
+      "discriminant": "multiweek over eight hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 10% on daily hours above eight under a multiweek schedule; check Saturday 15% separately."
+    },
+    {
+      "id": "overtime_quadri_explicit_holiday_night_saturday",
+      "institute": "overtime",
+      "variant": "quadri_explicit_holiday_night_saturday",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 55"
+      },
+      "discriminant": "quadro, express employer request, holiday/night/Saturday",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add express-request eligibility: ordinary quadri overtime excluded, holiday/night/Saturday owed; test."
+    },
+    {
+      "id": "overtime_seven_time_bands",
+      "institute": "overtime",
+      "variant": "seven_time_bands",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "weekly hours and weekday/night/Sunday/holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect exact test nodes for all seven coefficients and thresholds."
+    },
+    {
+      "id": "overtime_time_bank_fifty_percent",
+      "institute": "overtime",
+      "variant": "time_bank_fifty_percent",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Arts. 28-29"
+      },
+      "discriminant": "weekly overtime, individual choice of remaining 50%, expiry",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50% overtime-hour accrual and choice for remaining half, premium paid immediately; test."
+    },
+    {
+      "id": "paid_leave_student_exams",
+      "institute": "paid_leave",
+      "variant": "student_exams",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 58"
+      },
+      "discriminant": "student exam location and diploma or university qualification",
+      "rule": "ccnl/energia-petrolio-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid student exam permits, including two out-of-town days and four degree/diploma days; test."
+    },
+    {
+      "id": "paid_leave_study_150_hours_triennial",
+      "institute": "paid_leave",
+      "variant": "study_150_hours_triennial",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 59"
+      },
+      "discriminant": "150 paid hours per three years, unit pool, eligibility and concurrent absence cap",
+      "rule": "ccnl/energia-petrolio-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track triennial paid study-hours entitlement, site-wide pool and paid hours; test the cap."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 4"
+      },
+      "discriminant": "temporary elastic clause hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% total hourly wages on elastic hours including indirect accrual; test."
+    },
+    {
+      "id": "part_time_ordinary_hours_pro_rata",
+      "institute": "part_time",
+      "variant": "ordinary_hours_pro_rata",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 4"
+      },
+      "discriminant": "Reduced contractual hours divided by corresponding full-time hours; prorate eligible compensation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/ccnl_engine/compensation/proration/hourly_rules.py",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle supplies full-time salary and the engine can apply a part-time hours ratio; collect an exact energia-petrolio full-time/part-time salary and contractual-accrual comparison test."
+    },
+    {
+      "id": "seniority_frozen_edr_2015_cohort",
+      "institute": "seniority",
+      "variant": "frozen_edr_2015_cohort",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "employed at renewal and 2015 accrued twenty-fourths",
+      "rule": "ccnl/energia-petrolio-confindustria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5 euros gross monthly for eligible historic cohort, 12 payments, TFR inclusion only; test."
+    },
+    {
+      "id": "shift_allowance_disabled_family_care_leave_sixteen",
+      "institute": "shift_allowance",
+      "variant": "disabled_family_care_leave_sixteen",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "disability or family-care leave of shift worker",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the 16% shift premium on eligible disability and family-care leave; test."
+    },
+    {
+      "id": "shift_allowance_exit_shift_fifteen_to_thirtyfive_years",
+      "institute": "shift_allowance",
+      "variant": "exit_shift_fifteen_to_thirtyfive_years",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 26"
+      },
+      "discriminant": "shift tenure 15/20/25/30/35 years and prior three-year average",
+      "rule": "ccnl/energia-petrolio-confindustria:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement exit payment at 25/35/50/65/80% of prior three-year shift compensation, ending at pension qualification; test."
+    },
+    {
+      "id": "shift_allowance_extended_sickness_and_injury",
+      "institute": "shift_allowance",
+      "variant": "extended_sickness_and_injury",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "shift worker, absence over 15 working days, workplace injury or eligible disability leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.absence_rules",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 16% day supplement retroactively for qualifying long absences and workplace injury; test."
+    },
+    {
+      "id": "shift_allowance_logistics_5_4pct",
+      "institute": "shift_allowance",
+      "variant": "logistics_5_4pct",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 20bis"
+      },
+      "discriminant": "assigned logistics/aviation scheme, monthly gross and cancelled shift notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 5.4% logistics monthly supplement and late cancellation/moved-shift indemnity; test eligibility and payments."
+    },
+    {
+      "id": "shift_allowance_logistics_late_cancellation",
+      "institute": "shift_allowance",
+      "variant": "logistics_late_cancellation",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 20 bis"
+      },
+      "discriminant": "logistics late cancellation",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute the foregone premiums for a cancellation with under 12 hours notice; test."
+    },
+    {
+      "id": "shift_allowance_logistics_shift_moved_hours",
+      "institute": "shift_allowance",
+      "variant": "logistics_shift_moved_hours",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 20 bis"
+      },
+      "discriminant": "logistics shift moved hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compensate actually moved hours with expected premiums while retaining normal premiums; test."
+    },
+    {
+      "id": "shift_allowance_training_union_daily_work_twelve_half",
+      "institute": "shift_allowance",
+      "variant": "training_union_daily_work_twelve_half",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "training union daily work twelve half",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12.5% for training, union leave and day duties in absence of company practice; test."
+    },
+    {
+      "id": "shift_allowance_twohundredfortyfour_days_extra_eight_percent",
+      "institute": "shift_allowance",
+      "variant": "twohundredfortyfour_days_extra_eight_percent",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "244-day schedule, no union agreement, 12.5 excess days",
+      "rule": "ccnl/energia-petrolio-confindustria:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional 8% uplift on shift supplements for 12.5 excess days; test applicability in 2026."
+    },
+    {
+      "id": "shift_allowance_type_a",
+      "institute": "shift_allowance",
+      "variant": "type_a",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "type A shift, day/night, weekday/Sunday/holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect tests of type A 22/55/35/70 and holiday supplement."
+    },
+    {
+      "id": "shift_allowance_type_b_company_negotiated",
+      "institute": "shift_allowance",
+      "variant": "type_b_company_negotiated",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "type b company negotiated",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreed type B and aviation refueller premiums, with company configuration and tests."
+    },
+    {
+      "id": "shift_allowance_type_c",
+      "institute": "shift_allowance",
+      "variant": "type_c",
+      "source": {
+        "document_id": "rinnovo-2022.pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "type C day hours and holiday/Sunday hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 17.3% weekday and 32% Sunday/holiday and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_continuous_seniority_bands",
+      "institute": "sickness",
+      "variant": "continuous_seniority_bands",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "seniority, duration, INPS benefit",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 4/6/8 months at 100%, then 3/4/4 at 50%, insurer coordination and shift supplements with tests."
+    },
+    {
+      "id": "sickness_insurer_advance_and_offset",
+      "institute": "sickness",
+      "variant": "insurer_advance_and_offset",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "insurer advance and offset",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly sickness advance and offset against INPS/INAIL benefits; test."
+    },
+    {
+      "id": "sunday_holiday_infrasettimanale_shift_sixty_percent",
+      "institute": "sunday_holiday",
+      "variant": "infrasettimanale_shift_sixty_percent",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "shift type, in-week holiday, hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify additive 60% on in-week holiday shift hours, including type C; collect test."
+    },
+    {
+      "id": "sunday_holiday_sunday_collision_compensatory_day",
+      "institute": "sunday_holiday",
+      "variant": "sunday_collision_compensatory_day",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 30"
+      },
+      "discriminant": "holiday, Sunday collision, day worker or shift group B/A/C",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check compensatory rest for all contractual holidays including patron saint, not only statutory civil holidays; collect test."
+    },
+    {
+      "id": "supplementary_pension_fondenergia_employer_worker",
+      "institute": "supplementary_pension",
+      "variant": "fondenergia_employer_worker",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Parte X"
+      },
+      "discriminant": "enrollment and TFR-eligible wages",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer 2.65% and worker 2% of TFR base from 2018 if still applicable; verify subsequent renewals and test."
+    },
+    {
+      "id": "termination_notice_dismissal_and_resignation",
+      "institute": "termination_notice",
+      "variant": "dismissal_and_resignation",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 51"
+      },
+      "discriminant": "level, tenure, dismissal or resignation, month day",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect tests of five tenure bands, 1–3/4–5/6 level groups, half on resignation and dismissal date extension."
+    },
+    {
+      "id": "termination_tfr_foreign_assignment_italian_reference_pay",
+      "institute": "termination_tfr",
+      "variant": "foreign_assignment_italian_reference_pay",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 42-bis"
+      },
+      "discriminant": "foreign assignment and equivalent Italian wage",
+      "rule": "ccnl/energia-petrolio-confindustria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate TFR on hypothetical Italian compensation during foreign secondment; test."
+    },
+    {
+      "id": "termination_tfr_included_pay_components",
+      "institute": "termination_tfr",
+      "variant": "included_pay_components",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 52"
+      },
+      "discriminant": "component and termination timing",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR base including CREA, ex scatti, turni and function, excluding EDR IPCA; test."
+    },
+    {
+      "id": "termination_transfer_early_lease_termination",
+      "institute": "termination_transfer",
+      "variant": "early_lease_termination",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "early lease termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "termination_transfer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rental-break reimbursement subject to registered contract and authorization criteria; test."
+    },
+    {
+      "id": "termination_transfer_employer_relocation_family",
+      "institute": "termination_transfer",
+      "variant": "employer_relocation_family",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "employer relocation, dependent family members moving",
+      "rule": "ccnl/energia-petrolio-confindustria:termination_transfer",
+      "calculation": "termination_transfer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one monthly pay plus 10/30 monthly pay per accompanying dependent, distinguish voluntary relocation; test."
+    },
+    {
+      "id": "termination_transfer_requested_by_worker_travel_only",
+      "institute": "termination_transfer",
+      "variant": "requested_by_worker_travel_only",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "requested by worker travel only",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "termination_transfer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel-only reimbursement for employee-requested relocation; test."
+    },
+    {
+      "id": "termination_transfer_travel_and_household_effects",
+      "institute": "termination_transfer",
+      "variant": "travel_and_household_effects",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "travel and household effects",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "termination_transfer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement documented travel and household moving reimbursements on employer relocation; test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 36"
+      },
+      "discriminant": "December, service months",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 14 payments, December/June timing, annual accrual and 15-day rounding."
+    },
+    {
+      "id": "travel_allowance_daily_quota",
+      "institute": "travel_allowance",
+      "variant": "daily_quota",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "mission duration, overnight and holiday travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 24% of minimum plus CREA, indivisible quotas and exclusions with collected tests."
+    },
+    {
+      "id": "union_dues_voluntary_0_90pct",
+      "institute": "union_dues",
+      "variant": "voluntary_0_90pct",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Sezione A j"
+      },
+      "discriminant": "signed annual union delegation",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly 0.90% of minimum at previous 31 December when delegated; verify continued applicability and test."
+    },
+    {
+      "id": "worker_category_apprentice_levels_2_5",
+      "institute": "worker_category",
+      "variant": "apprentice_levels_2_5",
+      "source": {
+        "document_id": "rinnovo-2025.pdf",
+        "section": "Art. 7"
+      },
+      "discriminant": "destination level and training month",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle percentages exist but reference should include EDR from 2025; verify computation and collect scenario."
+    },
+    {
+      "id": "worker_category_level_6_first_twelve_months",
+      "institute": "worker_category",
+      "variant": "level_6_first_twelve_months",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 11"
+      },
+      "discriminant": "Non-apprentice workers performing basic executive tasks: level 6 for first twelve months then level 5 without CREA.",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement tenure-dependent 6-to-5 grade change for eligible non-apprentices and test anniversary."
+    },
+    {
+      "id": "workplace_injury_insured_top_up",
+      "institute": "workplace_injury",
+      "variant": "insured_top_up",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "seniority, injury duration, INAIL coordination",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify injury 100%/50% RGM seniority bands and INAIL offset, with collected tests."
+    },
+    {
+      "id": "workplace_injury_rescue_overtime_hours",
+      "institute": "workplace_injury",
+      "variant": "rescue_overtime_hours",
+      "source": {
+        "document_id": "ccnl-2017.pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "rescue overtime hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute rescue hours worked beyond the scheduled shift; test."
+    }
+  ]
 }

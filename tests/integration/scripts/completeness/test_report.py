@@ -351,16 +351,19 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """67 CCNLs have a survey; every census is still open: none is complete."""
+    """73 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 69
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 63
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
+        "acconciatura-estetica-confartigianato",
         "agenzie-viaggio-fiavet",
         "alimentari-federalimentare",
         "alimentari-pmi-unionalimentari",
+        "alimentaristi-cooperative-e016",
         "assicurazioni-ania",
+        "attivita-minerarie-assorisorse",
         "autoferrotranvieri-internavigatori",
         "bancari-abi",
         "bcc-credito-cooperativo",
@@ -377,6 +380,7 @@ def test_the_complete_ccnls() -> None:
         "edilizia-artigianato-cna",
         "edilizia-cooperative-ancpl",
         "elettrico-elettricita-futura",
+        "energia-petrolio-confindustria",
         "enti-ricerca-aran",
         "farmacie-private-h121",
         "funzioni-centrali-aran",
@@ -386,6 +390,8 @@ def test_the_complete_ccnls() -> None:
         "grafica-editoria-aieg",
         "igiene-ambientale-utilitalia",
         "impianti-sportivi-sport",
+        "industria-turistica-federturismo",
+        "informatica-pmi-unimatica",
         "istituzioni-servizi-socio-assistenziali-anaste",
         "istruzione-ricerca-aran",
         "lavanderie-industriali-assosistema",
