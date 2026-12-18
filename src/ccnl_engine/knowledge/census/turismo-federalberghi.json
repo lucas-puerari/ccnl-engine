@@ -1645,9 +1645,10 @@
       "calculation": "sunday_holidays",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_holiday_on_rest_day_uses_one_twenty_sixth"
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-the-holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_holiday_on_rest_day_text.py::test_a_holiday_on_the_weekly_rest_pays_one_day[rest-on-another-day]"
       ],
-      "remediation": "Recheck the linked test against Art. 127 comma 4 when the text changes"
+      "remediation": "Recheck the linked tests against art. 127 c. 4 (2010 text, PDF p. 123) when the text changes"
     },
     {
       "id": "sunday_holidays_maternity_holiday_topup",
