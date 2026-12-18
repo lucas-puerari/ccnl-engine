@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "2f55441b3a9540b8a61f010824148551354e8af4a65563399a3abd885ca28b95",
+    "source_hash": "a9627158ec38ec86e82cd2508a53cb86301862f14b1e9c14eb3444d320ff58d8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7129,6 +7129,116 @@
           "verified_at": "2026-11-15T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-commercio-confcommercio-travel"
+        }
+      },
+      "by_role": {
+        "trasporto_merci": {
+          "bands_divisor": "26",
+          "bands": [
+            {
+              "hours_from": "9",
+              "hours_until": "11",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2019-07-30",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "11",
+              "hours_from_exclusive": true,
+              "hours_until": "16",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2019-07-30",
+                    "valid_until": null,
+                    "value": "0.80"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "16",
+              "hours_from_exclusive": true,
+              "hours_until": "24",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2019-07-30",
+                    "valid_until": null,
+                    "value": "1.20"
+                  }
+                ]
+              }
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "204",
+              "section": "Art. 185 - Trattamento retributivo trasporto merci",
+              "quote": "Agli addetti al trasporto delle merci a mezzo autocarri e autotreni, comandati a prestare servizio extraurbano, sarà corrisposta, in sostituzione della diaria di cui al precedente art. 183, una indennità di trasferta forfettariamente determinata nella seguente misura: a) 50% (cinquanta per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 212 per le assenze da 9 a 11 ore; b) in luogo della precedente aliquota, l’80% (ottanta per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 212 per le assenze superiori a 11 e fino a 16 ore; c) in luogo delle precedenti aliquote, il 120% (centoventi per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 212 per le assenze superiori a 16 e fino a 24 ore."
+            },
+            "transformation": "For the role trasporto_merci of Employment.roles (goods carried by lorry on an extra-urban service), in place of the diaria of art. 183: a share of the daily quota of the retribuzione di fatto (art. 212, the monthly pay over 26) by the hours away of the day, read on TravelAllowanceEvent.hours_away: 50% from 9 to 11 hours, 80% above 11 and up to 16, 120% above 16 and up to 24; fewer than 9 hours pay none. The reductions of art. 183 belong to its diaria and do not apply. The CCNL states no TFR rule: the event states it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T12:00:00Z",
+              "effective_from": "2019-07-30",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-commercio-confcommercio-trasporto-merci"
+            }
+          }
+        },
+        "trasporto_mobili": {
+          "daily_share": {
+            "rate": "0.70",
+            "base": "pay",
+            "divisor": "26"
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "204",
+              "section": "Art. 184 - Disciplina speciale per il personale addetto al trasporto e messa in opera di mobili",
+              "quote": "A coloro che svolgano attività di trasporto e messa in opera di mobili, sarà corrisposta - relativamente al tempo di viaggio durante il quale il lavoratore non sia alla guida - in sostituzione della diaria di cui al precedente art. 183, una indennità di trasferta forfettariamente determinata nella misura del 70% della quota giornaliera della retribuzione di fatto di cui all’art. 212."
+            },
+            "transformation": "For the role trasporto_mobili of Employment.roles (carrying and fitting furniture), in place of the diaria of art. 183: each day of trasferta pays 70% of the daily quota of the retribuzione di fatto (art. 212, the monthly pay over 26), with or without an overnight stay; the reductions of art. 183 do not apply. The clause pays it for the travel time the worker does not drive: a day on which the worker drives the whole trip is not a trasferta day of this article, and the caller states no event for it. The CCNL states no TFR rule: the event states it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T12:00:00Z",
+              "effective_from": "2019-07-30",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-commercio-confcommercio-trasporto-mobili"
+            }
+          }
         }
       }
     },

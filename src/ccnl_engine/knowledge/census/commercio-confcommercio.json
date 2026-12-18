@@ -1713,9 +1713,21 @@
       "discriminant": "the trasporto merci clauses of the text",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 184; Art. 185 for trasporto merci and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[under-9]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[9]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[11]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[past-11]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[16]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[past-16]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[24]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_furniture_fitter_is_paid_seventy_percent[overnight]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_furniture_fitter_is_paid_seventy_percent[day-trip]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_a_worker_of_neither_role_keeps_the_diaria_of_art_183",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_unknown_roles_take_the_diaria_of_art_183_with_a_notice"
+      ],
+      "remediation": "Recheck the linked tests against arts. 184 and 185 when the text changes"
     },
     {
       "id": "una_tantum_all",

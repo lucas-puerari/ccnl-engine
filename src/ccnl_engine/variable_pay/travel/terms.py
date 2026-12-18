@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 
 if TYPE_CHECKING:
     from datetime import date
@@ -80,13 +80,15 @@ class TravelTerms:
         Returns:
             The legacy-section allowance for an employer of that section,
             else :attr:`rules`; then the allowance of the employer's
-            sub-sector and of the worker's category when the CCNL sets one
-            apart.
+            sub-sector, of the worker's role and of the worker's category
+            when the CCNL sets one apart.
 
         Raises:
             MissingRuleError: When the CCNL has a legacy-section allowance
                 and whether the employer belongs to it is unknown, or
                 allowances by category and the worker's is unknown.
+            InvalidInputError: When the worker holds two roles that each
+                have their own allowance.
         """
         rules = self.rules
         if rules is not None and rules.legacy_section is not None:
@@ -99,6 +101,17 @@ class TravelTerms:
             rules = rules.legacy_section if self.legacy else rules
         if rules is not None and self.subsector is not None:
             rules = rules.by_subsector.get(self.subsector, rules)
+        if rules is not None and rules.by_role and self.roles:
+            held = sorted(role for role in self.roles if role in rules.by_role)
+            if len(held) > 1:
+                msg = (
+                    f"the worker holds two roles with their own trasferta "
+                    f"({', '.join(held)}): state the one of the trip"
+                )
+                raise InvalidInputError(
+                    msg, field="Employment.roles", feature="travel_allowance"
+                )
+            rules = rules.by_role[held[0]] if held else rules
         if rules is None or not rules.by_category:
             return rules
         if self.category is None:
