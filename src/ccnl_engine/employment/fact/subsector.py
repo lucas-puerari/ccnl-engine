@@ -9,6 +9,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.employment.fact.roles import ROLES_FACT
 from ccnl_engine.event.facade import OvertimeEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
@@ -108,10 +109,44 @@ def _agreed_issue(whose: str) -> CalculationIssue:
     )
 
 
+def travel_role_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of a trasferta priced without the worker's roles.
+
+    Returns:
+        A provisional notice that does not block the payment when the run
+        prices a trasferta from the CCNL, the CCNL pays the trasferta of
+        some roles apart (``by_role``) and the roles are not stated: the
+        general rule prices it; else ``None``.
+    """
+    work = ctx.contract.ccnl.work_rules
+    rules = None if work is None else work.travel_allowance
+    priced = any(
+        isinstance(e, TravelAllowanceEvent) and e.daily_amount is None
+        for e in ctx.request.events
+    )
+    if rules is None or not priced or not rules.by_role:
+        return None
+    if ctx.request.roles is not None:
+        return None
+    others = ", ".join(sorted(rules.by_role))
+    return CalculationIssue(
+        code="travel_role_default",
+        capability="travel_allowance",
+        message=(
+            f"the CCNL pays the trasferta of some roles apart ({others}) and "
+            "the roles of the worker are not stated: the trasferta is priced "
+            "with the general rule of the CCNL; state Employment.roles (an "
+            "empty set for none)"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=ROLES_FACT,
+    )
+
+
 def subsector_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the sub-sector issues of the run.
 
     Returns:
-        The premium issue and the trasferta notice, ``None`` where absent.
+        The premium issue and the trasferta notices, ``None`` where absent.
     """
-    return subsector_issue(ctx), travel_subsector_issue(ctx)
+    return subsector_issue(ctx), travel_subsector_issue(ctx), travel_role_issue(ctx)

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 
 if TYPE_CHECKING:
     from datetime import date
@@ -80,8 +80,8 @@ class TravelTerms:
         Returns:
             The legacy-section allowance for an employer of that section,
             else :attr:`rules`; then the allowance of the employer's
-            sub-sector and of the worker's category when the CCNL sets one
-            apart.
+            sub-sector, of the worker's role and of the worker's category
+            when the CCNL sets one apart.
 
         Raises:
             MissingRuleError: When the CCNL has a legacy-section allowance
@@ -99,12 +99,36 @@ class TravelTerms:
             rules = rules.legacy_section if self.legacy else rules
         if rules is not None and self.subsector is not None:
             rules = rules.by_subsector.get(self.subsector, rules)
+        if rules is not None:
+            rules = self._of_role(rules)
         if rules is None or not rules.by_category:
             return rules
         if self.category is None:
             msg = "the CCNL pays the trasferta by category: state the category"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         return rules.by_category.get(self.category, rules)
+
+    def _of_role(self, rules: CcnlTravelAllowance) -> CcnlTravelAllowance:
+        """Return the allowance of the worker's role when the CCNL sets one apart.
+
+        Returns:
+            The ``by_role`` allowance of the one role of the worker that has
+            one, else ``rules``: also for roles not stated.
+
+        Raises:
+            InvalidInputError: When the worker holds two roles that each
+                have their own allowance.
+        """
+        held = sorted(role for role in self.roles or () if role in rules.by_role)
+        if len(held) > 1:
+            msg = (
+                f"the worker holds two roles with their own trasferta "
+                f"({', '.join(held)}): state the one of the trip"
+            )
+            raise InvalidInputError(
+                msg, field="Employment.roles", feature="travel_allowance"
+            )
+        return rules.by_role[held[0]] if held else rules
 
     def in_subsector(self, rules: CcnlTravelAllowance, day: date) -> bool:
         """Return whether the employer's sub-sector has the CCNL allowance.
