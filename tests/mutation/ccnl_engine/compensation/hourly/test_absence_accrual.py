@@ -92,6 +92,7 @@ def _sickness(days: int) -> SicknessEpisode:
     )
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 def test_cna_sickness_accrues_the_cassa_on_the_sick_days() -> None:
     """12 days from Monday 9 March: 10 working days, 80 hours, 899.22.
 
@@ -130,6 +131,7 @@ def test_short_illness_pays_the_riposi_of_its_carenza(
     assert items["cassa_edile_sickness0_accrual"] == Decimal(accrual)
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 def test_cna_injury_bands_and_no_deduction() -> None:
     """Injury Monday 9 March, inability to Friday 20 March.
 
@@ -185,6 +187,7 @@ def test_ancpl_accrual_stops_at_the_comporto() -> None:
     assert "cassa_edile_net_without_work" not in {x.id for x in result.limitations}
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66() -> None:
     """12 days: days 1-3 at 0.5495, days 4-12 the INPS pays at 0.3795.
 
@@ -197,6 +200,7 @@ def test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66() -> None:
     assert items["intg"] == Decimal("229.88")
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_ancpl_impiegato_sickness_is_paid_in_full() -> None:
     """Art. 99: the first 6 months in full, the deduction paid back."""
     items = _items(

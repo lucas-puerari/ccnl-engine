@@ -49,7 +49,10 @@ from tests.knowledge.ccnl_engine.support import regular_period
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
-pytestmark = pytest.mark.legal_scenario
+pytestmark = [
+    pytest.mark.legal_scenario,
+    pytest.mark.census("edilizia-artigianato-cna"),
+]
 
 _CCNL = "edilizia-artigianato-cna"
 _HIRED = date(2020, 1, 1)

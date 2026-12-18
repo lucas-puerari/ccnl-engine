@@ -68,6 +68,7 @@ def _pay(contract: object) -> dict[str, Decimal]:
     return {i.item_id.removesuffix("-regular"): i.amount for i in result.pay_items}
 
 
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_an_otd_is_paid_the_hours_and_the_terzo_elemento() -> None:
     """944.56 for the hours, 287.52 of terzo elemento, TFR 8.63% of the hours."""
     pay = _pay(FixedTerm())
@@ -76,6 +77,7 @@ def test_an_otd_is_paid_the_hours_and_the_terzo_elemento() -> None:
     assert pay["tfr_2026-01"] == Decimal("81.52")  # 944.56 x 8.63%
 
 
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_an_oti_keeps_the_monthly_pay() -> None:
     """The permanent operaio is paid the month and no terzo elemento."""
     pay = _pay(Permanent())

@@ -103,6 +103,7 @@ class TestLoadEdiliziaPmiConfapiAniem:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 class TestLoadEdiliziaCooperativeAncpl:
     """Unit tests for CCNL Edilizia Cooperative ANCPL (F016)."""
 
@@ -196,6 +197,7 @@ class TestLoadEdiliziaCooperativeAncpl:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("metalmeccanico-confimi-pmi")
 class TestLoadMetalmeccanicoConfimiPmi:
     """Tests for CCNL Metalmeccanici Piccola Industria CONFIMI (C01A)."""
 

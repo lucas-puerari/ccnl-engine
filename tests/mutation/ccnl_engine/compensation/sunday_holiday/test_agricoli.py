@@ -24,6 +24,8 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
 
 def _paid(year: int, month: int, subsector: str | None = None) -> list[str]:
     result = calculate_period(
