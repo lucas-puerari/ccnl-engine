@@ -11,6 +11,8 @@ reperibilita_struttura (1,727.83 + 77.47) / 165 = 10.94121, 8 hours 8.75.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.event.facade import NightShiftEvent, ShiftKind, ShiftWorkEvent
@@ -49,6 +51,7 @@ def _amounts(
     ]
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_nights_are_paid_by_their_length() -> None:
     """Two long nights 2 * 12.39 = 24.78, one short night 6.20."""
     assert _amounts(
@@ -57,6 +60,7 @@ def test_nights_are_paid_by_their_length() -> None:
     ) == [("night_work", Decimal("24.78")), ("night_work", Decimal("6.20"))]
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_custody_and_shift_hours_take_ten_percent_of_the_hourly_pay() -> None:
     """8 custody hours and 8 shift hours: 8.38 each."""
     assert _amounts(

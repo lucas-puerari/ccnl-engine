@@ -185,6 +185,7 @@ class TestStandaloneExtraRun:
             request, repo=bundled_repository(), resolver=bundled_policies()
         ).period_gross
 
+    @pytest.mark.census("cooperative-sociali")
     def test_half_quattordicesima_takes_the_ccnl_fraction(self) -> None:
         """Cooperative Sociali grants 13.5 months: the 14th is half a month."""
         run = PayrollRun.fourteenth(_YEAR, 6)

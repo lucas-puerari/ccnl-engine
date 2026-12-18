@@ -79,6 +79,7 @@ def _amount(result: PeriodResult, capability: str) -> Decimal:
     return decision.amount
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(
     ("kind", "shift", "rate"),
     [
@@ -103,6 +104,7 @@ def test_overtime_cumulates_on_the_hour_with_the_ratei(
     assert _amount(_run(event), "overtime") == expected
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 def test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts() -> None:
     """6 ordinary night hours: 30% outside shifts, 20% in a rotating shift."""
     hourly = _MONTHLY / Decimal(195)
@@ -117,6 +119,7 @@ def test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts() -> None
     )
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(
     ("kind", "rate"),
     [
@@ -137,6 +140,7 @@ def test_holiday_rest_day_and_night_holiday_work(
     )
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 def test_a_company_week_of_37_hours_divides_by_185() -> None:
     """Art. 15: 30 x 37 / 6 = 185."""
     event = OvertimeEvent(date(2026, 3, 10), Decimal(4))

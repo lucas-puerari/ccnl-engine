@@ -1,5 +1,2836 @@
 {
   "schema_version": 1,
   "ccnl_id": "sanita-privata-aiop-aris",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_lateness",
+      "institute": "absence_deduction",
+      "variant": "lateness",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 41"
+      },
+      "discriminant": "lateness",
+      "rule": "ccnl/sanita-privata-aiop-aris:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement absence_deduction/lateness from Art. 41 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "absence_deduction_unpaid_absence",
+      "institute": "absence_deduction",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 58"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "ccnl/sanita-privata-aiop-aris:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement absence_deduction/unpaid_absence from Art. 58 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_donated_days",
+      "institute": "annual_leave",
+      "variant": "donated_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 33"
+      },
+      "discriminant": "donated_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donated_days from Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_donation_receiver_max_30",
+      "institute": "annual_leave",
+      "variant": "donation_receiver_max_30",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 33"
+      },
+      "discriminant": "donation_receiver_max_30",
+      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donation_receiver_max_30 from Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_interrupted_expense_reimbursement",
+      "institute": "annual_leave",
+      "variant": "interrupted_expense_reimbursement",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 32"
+      },
+      "discriminant": "interrupted_expense_reimbursement",
+      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/interrupted_expense_reimbursement from Art. 32 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/part_time_vertical from Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_suppressed_holidays_four_days",
+      "institute": "annual_leave",
+      "variant": "suppressed_holidays_four_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 32"
+      },
+      "discriminant": "suppressed_holidays_four_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_ferie_include_the_festivita_soppresse"
+      ],
+      "remediation": "Bundle 34 equals 30+4; test asserts 34."
+    },
+    {
+      "id": "annual_leave_thirty_days",
+      "institute": "annual_leave",
+      "variant": "thirty_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 32"
+      },
+      "discriminant": "thirty_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_ferie_include_the_festivita_soppresse"
+      ],
+      "remediation": "Bundle 34 includes 30+4; test checks combined days, not stand-alone 30-day breakdown."
+    },
+    {
+      "id": "apprenticeship_first_stage_85_percent",
+      "institute": "apprenticeship",
+      "variant": "first_stage_85_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(14)"
+      },
+      "discriminant": "first_stage_85_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+      ],
+      "remediation": "85% for initial 9, 12, 18 months respectively."
+    },
+    {
+      "id": "apprenticeship_paid_training",
+      "institute": "apprenticeship",
+      "variant": "paid_training",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23"
+      },
+      "discriminant": "paid_training",
+      "rule": "ccnl/sanita-privata-aiop-aris:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/paid_training from Art. 23 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_second_stage_90_percent",
+      "institute": "apprenticeship",
+      "variant": "second_stage_90_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(14)"
+      },
+      "discriminant": "second_stage_90_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+      ],
+      "remediation": "90% after initial period, matches text."
+    },
+    {
+      "id": "base_salary_components",
+      "institute": "base_salary",
+      "variant": "components",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 50"
+      },
+      "discriminant": "components",
+      "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/components from Art. 50 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 58"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods;work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle gives 156 for all levels, but art. 58 requires 26 x 6 = 156 for 36h and 26 x 6.33 = 164.58 for 38h (D4/E etc). Implement level-dependent daily/hourly divisor, include RIA/individual allowances/higher-duty compensation, test both groups."
+    },
+    {
+      "id": "base_salary_eadr_conglobated",
+      "institute": "base_salary",
+      "variant": "eadr_conglobated",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 55"
+      },
+      "discriminant": "eadr_conglobated",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "EADR included in tabellari; collect direct inclusion test."
+    },
+    {
+      "id": "base_salary_level_a",
+      "institute": "base_salary",
+      "variant": "level_a",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
+      ],
+      "remediation": "Text 104 column D EUR 1467.45 matches bundle; test exercises both 2020 and 2026."
+    },
+    {
+      "id": "base_salary_level_a1",
+      "institute": "base_salary",
+      "variant": "level_a1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_a1",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A1].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_a2",
+      "institute": "base_salary",
+      "variant": "level_a2",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_a2",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A2].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_a3",
+      "institute": "base_salary",
+      "variant": "level_a3",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_a3",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A3].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_a4",
+      "institute": "base_salary",
+      "variant": "level_a4",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_a4",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A4].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_b",
+      "institute": "base_salary",
+      "variant": "level_b",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_b1",
+      "institute": "base_salary",
+      "variant": "level_b1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_b1",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B1].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_b2",
+      "institute": "base_salary",
+      "variant": "level_b2",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_b2",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B2].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_b3",
+      "institute": "base_salary",
+      "variant": "level_b3",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_b3",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B3].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_b4",
+      "institute": "base_salary",
+      "variant": "level_b4",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_b4",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B4].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_c",
+      "institute": "base_salary",
+      "variant": "level_c",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_c",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
+      ],
+      "remediation": "Text EUR 1803.61 matches bundle and test."
+    },
+    {
+      "id": "base_salary_level_c1",
+      "institute": "base_salary",
+      "variant": "level_c1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_c1",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C1].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_c2",
+      "institute": "base_salary",
+      "variant": "level_c2",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_c2",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C2].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_c3",
+      "institute": "base_salary",
+      "variant": "level_c3",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_c3",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C3].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_c4",
+      "institute": "base_salary",
+      "variant": "level_c4",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_c4",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C4].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_d",
+      "institute": "base_salary",
+      "variant": "level_d",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_d",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
+      ],
+      "remediation": "Text EUR 1953.87 matches bundle and test."
+    },
+    {
+      "id": "base_salary_level_d1",
+      "institute": "base_salary",
+      "variant": "level_d1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_d1",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D1].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_d2",
+      "institute": "base_salary",
+      "variant": "level_d2",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_d2",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D2].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_d3",
+      "institute": "base_salary",
+      "variant": "level_d3",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_d3",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D3].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_d4",
+      "institute": "base_salary",
+      "variant": "level_d4",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_d4",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D4].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_ds",
+      "institute": "base_salary",
+      "variant": "level_ds",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_ds",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
+      ],
+      "remediation": "Text EUR 2101.08 matches bundle and test."
+    },
+    {
+      "id": "base_salary_level_ds1",
+      "institute": "base_salary",
+      "variant": "level_ds1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_ds1",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS1].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_ds2",
+      "institute": "base_salary",
+      "variant": "level_ds2",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_ds2",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS2].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_ds3",
+      "institute": "base_salary",
+      "variant": "level_ds3",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_ds3",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS3].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_ds4",
+      "institute": "base_salary",
+      "variant": "level_ds4",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_ds4",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS4].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_e",
+      "institute": "base_salary",
+      "variant": "level_e",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_e",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_e1",
+      "institute": "base_salary",
+      "variant": "level_e1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_e1",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E1].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_e2",
+      "institute": "base_salary",
+      "variant": "level_e2",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 1"
+      },
+      "discriminant": "level_e2",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E2].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
+      ],
+      "remediation": "Text EUR 3554.39 matches bundle and test."
+    },
+    {
+      "id": "base_salary_lower_duties_incapacity",
+      "institute": "base_salary",
+      "variant": "lower_duties_incapacity",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 17"
+      },
+      "discriminant": "lower_duties_incapacity",
+      "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/lower_duties_incapacity from Art. 17 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_promotion_superminimum_absorption",
+      "institute": "base_salary",
+      "variant": "promotion_superminimum_absorption",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 49"
+      },
+      "discriminant": "promotion_superminimum_absorption",
+      "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/promotion_superminimum_absorption from Art. 49 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_research_collaborator_comparator",
+      "institute": "base_salary",
+      "variant": "research_collaborator_comparator",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 5 art. 24"
+      },
+      "discriminant": "research_collaborator_comparator",
+      "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/research_collaborator_comparator from Allegato 5 art. 24 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_table_one_all_levels",
+      "institute": "base_salary",
+      "variant": "table_one_all_levels",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 51"
+      },
+      "discriminant": "table_one_all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "28 figures checked against page 104, but only five specific levels have collected text-value tests."
+    },
+    {
+      "id": "board_lodging_meal_1_55",
+      "institute": "board_lodging",
+      "variant": "meal_1_55",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 68"
+      },
+      "discriminant": "meal_1_55",
+      "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/meal_1_55 from Art. 68 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "board_lodging_monthly_lodging_46_48",
+      "institute": "board_lodging",
+      "variant": "monthly_lodging_46_48",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 68"
+      },
+      "discriminant": "monthly_lodging_46_48",
+      "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/monthly_lodging_46_48 from Art. 68 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "board_lodging_research_collaborator_canteen",
+      "institute": "board_lodging",
+      "variant": "research_collaborator_canteen",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 5 art. 31"
+      },
+      "discriminant": "research_collaborator_canteen",
+      "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/research_collaborator_canteen from Allegato 5 art. 31 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_annual_presence_450",
+      "institute": "bonus_pdr",
+      "variant": "annual_presence_450",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 65"
+      },
+      "discriminant": "annual_presence_450",
+      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/annual_presence_450 from Art. 65 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 7"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company from Art. 7 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_presence_adjustment_15_day",
+      "institute": "bonus_pdr",
+      "variant": "presence_adjustment_15_day",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 65"
+      },
+      "discriminant": "presence_adjustment_15_day",
+      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/presence_adjustment_15_day from Art. 65 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_protected_absences",
+      "institute": "bonus_pdr",
+      "variant": "protected_absences",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 65"
+      },
+      "discriminant": "protected_absences",
+      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/protected_absences from Art. 65 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "coordination_allowance_fixed_129_11_thirteen",
+      "institute": "coordination_allowance",
+      "variant": "fixed_129_11_thirteen",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 62"
+      },
+      "discriminant": "fixed_129_11_thirteen",
+      "rule": "ccnl/sanita-privata-aiop-aris:coordination_allowance",
+      "calculation": "coordination_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement coordination_allowance/fixed_129_11_thirteen from Art. 62 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "coordination_allowance_variable_up_to_129_11",
+      "institute": "coordination_allowance",
+      "variant": "variable_up_to_129_11",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 62"
+      },
+      "discriminant": "variable_up_to_129_11",
+      "rule": "ccnl/sanita-privata-aiop-aris:coordination_allowance",
+      "calculation": "coordination_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement coordination_allowance/variable_up_to_129_11 from Art. 62 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "death_benefit_balance_of_month",
+      "institute": "death_benefit",
+      "variant": "balance_of_month",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 75"
+      },
+      "discriminant": "balance_of_month",
+      "rule": "ccnl/sanita-privata-aiop-aris:death_benefit",
+      "calculation": "death_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement death_benefit/balance_of_month from Art. 75 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_fine_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_suspension",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 42"
+      },
+      "discriminant": "fine_suspension",
+      "rule": "ccnl/sanita-privata-aiop-aris:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/fine_suspension from Art. 42 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_term_post_expiry_premium",
+      "institute": "fixed_term",
+      "variant": "post_expiry_premium",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 24(E)"
+      },
+      "discriminant": "post_expiry_premium",
+      "rule": "ccnl/sanita-privata-aiop-aris:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/post_expiry_premium from Art. 24(E) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "higher_duties_non_prevalent_hours",
+      "institute": "higher_duties",
+      "variant": "non_prevalent_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 16"
+      },
+      "discriminant": "non_prevalent_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/non_prevalent_hours from Art. 16 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 15"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/sanita-privata-aiop-aris:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/temporary from Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "home_care_allowance_a_b_initial_2_58",
+      "institute": "home_care_allowance",
+      "variant": "a_b_initial_2_58",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "a_b_initial_2_58",
+      "rule": "ccnl/sanita-privata-aiop-aris:home_care_allowance",
+      "calculation": "home_care_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_care_allowance/a_b_initial_2_58 from Art. 61(c) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "home_care_allowance_b2_to_ds_5_16",
+      "institute": "home_care_allowance",
+      "variant": "b2_to_ds_5_16",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "b2_to_ds_5_16",
+      "rule": "ccnl/sanita-privata-aiop-aris:home_care_allowance",
+      "calculation": "home_care_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_care_allowance/b2_to_ds_5_16 from Art. 61(c) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "hour_bank_deposit_premium",
+      "institute": "hour_bank",
+      "variant": "deposit_premium",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 21"
+      },
+      "discriminant": "deposit_premium",
+      "rule": "ccnl/sanita-privata-aiop-aris:hour_bank",
+      "calculation": "hour_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hour_bank/deposit_premium from Art. 21 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "hour_bank_unused_balance",
+      "institute": "hour_bank",
+      "variant": "unused_balance",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 21"
+      },
+      "discriminant": "unused_balance",
+      "rule": "ccnl/sanita-privata-aiop-aris:hour_bank",
+      "calculation": "hour_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hour_bank/unused_balance from Art. 21 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "maternity_mandatory_80_percent",
+      "institute": "maternity",
+      "variant": "mandatory_80_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(3)"
+      },
+      "discriminant": "mandatory_80_percent",
+      "rule": "ccnl/sanita-privata-aiop-aris:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/mandatory_80_percent from Art. 34(3) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_ordinary_2_74_hour",
+      "institute": "night_work",
+      "variant": "ordinary_2_74_hour",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61"
+      },
+      "discriminant": "ordinary_2_74_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[NIGHT_FIXED]",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
+      ],
+      "remediation": "2.74 EUR/hour 22:00-06:00 matches article 61 and test."
+    },
+    {
+      "id": "on_call_short_shift_10_percent",
+      "institute": "on_call",
+      "variant": "short_shift_10_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 60"
+      },
+      "discriminant": "short_shift_10_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.short_turn_premium",
+      "calculation": "on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+      ],
+      "remediation": "6 hours = 21.69/12*6*1.10 = 11.93."
+    },
+    {
+      "id": "on_call_twelve_hours_21_69",
+      "institute": "on_call",
+      "variant": "twelve_hours_21_69",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 60"
+      },
+      "discriminant": "twelve_hours_21_69",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.turn_rate",
+      "calculation": "on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+      ],
+      "remediation": "21.69 per 12-hour standby matches test."
+    },
+    {
+      "id": "overtime_holiday_night_50_percent",
+      "institute": "overtime",
+      "variant": "holiday_night_50_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 59"
+      },
+      "discriminant": "holiday_night_50_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
+      ],
+      "remediation": "50% equals text."
+    },
+    {
+      "id": "overtime_night_or_holiday_30_percent",
+      "institute": "overtime",
+      "variant": "night_or_holiday_30_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 59"
+      },
+      "discriminant": "night_or_holiday_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO,OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
+      ],
+      "remediation": "30% both variants equal text."
+    },
+    {
+      "id": "overtime_ordinary_20_percent",
+      "institute": "overtime",
+      "variant": "ordinary_20_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 59"
+      },
+      "discriminant": "ordinary_20_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
+      ],
+      "remediation": "20% equals art. 59."
+    },
+    {
+      "id": "overtime_part_time_vertical",
+      "institute": "overtime",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/part_time_vertical from Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_planned_multieweek_exemption",
+      "institute": "overtime",
+      "variant": "planned_multieweek_exemption",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 18"
+      },
+      "discriminant": "planned_multieweek_exemption",
+      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/planned_multieweek_exemption from Art. 18 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_telework_requested",
+      "institute": "overtime",
+      "variant": "telework_requested",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 28"
+      },
+      "discriminant": "telework_requested",
+      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/telework_requested from Art. 28 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_bereavement_five_days",
+      "institute": "paid_leave",
+      "variant": "bereavement_five_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "bereavement_five_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/bereavement_five_days from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_disability_accruals",
+      "institute": "paid_leave",
+      "variant": "disability_accruals",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(4)"
+      },
+      "discriminant": "disability_accruals",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/disability_accruals from Art. 34(4) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_marriage_15_days",
+      "institute": "paid_leave",
+      "variant": "marriage_15_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "marriage_15_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/marriage_15_days from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_medical_exam",
+      "institute": "paid_leave",
+      "variant": "medical_exam",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 13"
+      },
+      "discriminant": "medical_exam",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/medical_exam from Art. 13 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_medical_visits_12_hours",
+      "institute": "paid_leave",
+      "variant": "medical_visits_12_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(8)"
+      },
+      "discriminant": "medical_visits_12_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/medical_visits_12_hours from Art. 34(8) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_personal_family_18_hours",
+      "institute": "paid_leave",
+      "variant": "personal_family_18_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "personal_family_18_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/personal_family_18_hours from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_radiology_15_days",
+      "institute": "paid_leave",
+      "variant": "radiology_15_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61"
+      },
+      "discriminant": "radiology_15_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/radiology_15_days from Art. 61 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_residence_permit_one_day",
+      "institute": "paid_leave",
+      "variant": "residence_permit_one_day",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "residence_permit_one_day",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/residence_permit_one_day from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_safety_representative_hours",
+      "institute": "paid_leave",
+      "variant": "safety_representative_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 45"
+      },
+      "discriminant": "safety_representative_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/safety_representative_hours from Art. 45 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_serious_family_illness_three_days",
+      "institute": "paid_leave",
+      "variant": "serious_family_illness_three_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "serious_family_illness_three_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/serious_family_illness_three_days from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_study_exams",
+      "institute": "paid_leave",
+      "variant": "study_exams",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "study_exams",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/study_exams from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_training_fund_12_hours",
+      "institute": "paid_leave",
+      "variant": "training_fund_12_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 37"
+      },
+      "discriminant": "training_fund_12_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/training_fund_12_hours from Art. 37 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_assembly_15_hours",
+      "institute": "paid_leave",
+      "variant": "union_assembly_15_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 78"
+      },
+      "discriminant": "union_assembly_15_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_assembly_15_hours from Art. 78 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_leaders_12_hours_month",
+      "institute": "paid_leave",
+      "variant": "union_leaders_12_hours_month",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 79"
+      },
+      "discriminant": "union_leaders_12_hours_month",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_leaders_12_hours_month from Art. 79 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_violence_protection_90_days",
+      "institute": "paid_leave",
+      "variant": "violence_protection_90_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(6)"
+      },
+      "discriminant": "violence_protection_90_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/violence_protection_90_days from Art. 34(6) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_training_mandatory_hours",
+      "institute": "paid_training",
+      "variant": "mandatory_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 37"
+      },
+      "discriminant": "mandatory_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/mandatory_hours from Art. 37 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_training_rls_additional_hours",
+      "institute": "paid_training",
+      "variant": "rls_additional_hours",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 45"
+      },
+      "discriminant": "rls_additional_hours",
+      "rule": "ccnl/sanita-privata-aiop-aris:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/rls_additional_hours from Art. 45 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_hourly_use",
+      "institute": "parental_leave",
+      "variant": "hourly_use",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(3)"
+      },
+      "discriminant": "hourly_use",
+      "rule": "ccnl/sanita-privata-aiop-aris:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/hourly_use from Art. 34(3) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_optional_30_percent",
+      "institute": "parental_leave",
+      "variant": "optional_30_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(3)"
+      },
+      "discriminant": "optional_30_percent",
+      "rule": "ccnl/sanita-privata-aiop-aris:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/optional_30_percent from Art. 34(3) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_variation",
+      "institute": "part_time",
+      "variant": "elastic_variation",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "elastic_variation",
+      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_variation from Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_prorated_pay",
+      "institute": "part_time",
+      "variant": "prorated_pay",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "prorated_pay",
+      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/prorated_pay from Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_vertical_daily_allowances",
+      "institute": "part_time",
+      "variant": "vertical_daily_allowances",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "vertical_daily_allowances",
+      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/vertical_daily_allowances from Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "personal_allowance_legacy_c_to_d_transitions",
+      "institute": "personal_allowance",
+      "variant": "legacy_c_to_d_transitions",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Tabella 2"
+      },
+      "discriminant": "legacy_c_to_d_transitions",
+      "rule": "ccnl/sanita-privata-aiop-aris:personal_allowance",
+      "calculation": "personal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement personal_allowance/legacy_c_to_d_transitions from Tabella 2 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "personal_allowance_legacy_health_professions",
+      "institute": "personal_allowance",
+      "variant": "legacy_health_professions",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 51"
+      },
+      "discriminant": "legacy_health_professions",
+      "rule": "ccnl/sanita-privata-aiop-aris:personal_allowance",
+      "calculation": "personal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement personal_allowance/legacy_health_professions from Art. 51 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "probation_pay_accrued_entitlements",
+      "institute": "probation_pay",
+      "variant": "accrued_entitlements",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 14"
+      },
+      "discriminant": "accrued_entitlements",
+      "rule": "ccnl/sanita-privata-aiop-aris:probation_pay",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement probation_pay/accrued_entitlements from Art. 14 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e1_coadjutor_5438_29",
+      "institute": "professional_allowance",
+      "variant": "e1_coadjutor_5438_29",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e1_coadjutor_5438_29",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e1_coadjutor_5438_29 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e1_coadjutor_hospital_7194_24",
+      "institute": "professional_allowance",
+      "variant": "e1_coadjutor_hospital_7194_24",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e1_coadjutor_hospital_7194_24",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e1_coadjutor_hospital_7194_24 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e1_e2_office_5877_28",
+      "institute": "professional_allowance",
+      "variant": "e1_e2_office_5877_28",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e1_e2_office_5877_28",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e1_e2_office_5877_28 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e2_director_4141_98",
+      "institute": "professional_allowance",
+      "variant": "e2_director_4141_98",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e2_director_4141_98",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e2_director_4141_98 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e2_director_6765_58",
+      "institute": "professional_allowance",
+      "variant": "e2_director_6765_58",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e2_director_6765_58",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e2_director_6765_58 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e2_scientific_director_7571_26",
+      "institute": "professional_allowance",
+      "variant": "e2_scientific_director_7571_26",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e2_scientific_director_7571_26",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e2_scientific_director_7571_26 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e_assistant_4018_03",
+      "institute": "professional_allowance",
+      "variant": "e_assistant_4018_03",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e_assistant_4018_03",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e_assistant_4018_03 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e_assistant_senior_4901_17",
+      "institute": "professional_allowance",
+      "variant": "e_assistant_senior_4901_17",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e_assistant_senior_4901_17",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e_assistant_senior_4901_17 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e_e1_administrative_2003_85",
+      "institute": "professional_allowance",
+      "variant": "e_e1_administrative_2003_85",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e_e1_administrative_2003_85",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e_e1_administrative_2003_85 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_e_e1_administrative_senior_2871_50",
+      "institute": "professional_allowance",
+      "variant": "e_e1_administrative_senior_2871_50",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 64"
+      },
+      "discriminant": "e_e1_administrative_senior_2871_50",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/e_e1_administrative_senior_2871_50 from Art. 64 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_rehab_center_director_e1_5438_29",
+      "institute": "professional_allowance",
+      "variant": "rehab_center_director_e1_5438_29",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 6"
+      },
+      "discriminant": "rehab_center_director_e1_5438_29",
+      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional_allowance/rehab_center_director_e1_5438_29 from Allegato 6 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "risk_allowance_radiation_1239_50_year",
+      "institute": "risk_allowance",
+      "variant": "radiation_1239_50_year",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61"
+      },
+      "discriminant": "radiation_1239_50_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances[IND_RISCHIO_RADIAZIONI]",
+      "calculation": "risk_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
+      ],
+      "remediation": "1239.50/year divided by 12 rounds to 103.29/month."
+    },
+    {
+      "id": "seniority_apprentice_exclusion",
+      "institute": "seniority",
+      "variant": "apprentice_exclusion",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(14)"
+      },
+      "discriminant": "apprentice_exclusion",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/apprentice_exclusion from Art. 23(14) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_b1_impiegato_cuoco_five_years",
+      "institute": "seniority",
+      "variant": "b1_impiegato_cuoco_five_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "b1_impiegato_cuoco_five_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/b1_impiegato_cuoco_five_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_b4_educator_five_years",
+      "institute": "seniority",
+      "variant": "b4_educator_five_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "b4_educator_five_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/b4_educator_five_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_c1_administrative_five_years",
+      "institute": "seniority",
+      "variant": "c1_administrative_five_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "c1_administrative_five_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/c1_administrative_five_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_c_educator_15_years",
+      "institute": "seniority",
+      "variant": "c_educator_15_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "c_educator_15_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/c_educator_15_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_d1_educator_post_2018",
+      "institute": "seniority",
+      "variant": "d1_educator_post_2018",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d1_educator_post_2018",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/d1_educator_post_2018 from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_d1_legacy_pre_2005_weight",
+      "institute": "seniority",
+      "variant": "d1_legacy_pre_2005_weight",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d1_legacy_pre_2005_weight",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/d1_legacy_pre_2005_weight from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_d1_reduced_15_years",
+      "institute": "seniority",
+      "variant": "d1_reduced_15_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 48"
+      },
+      "discriminant": "d1_reduced_15_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/d1_reduced_15_years from Art. 48 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_d2_d3_reduced_thresholds",
+      "institute": "seniority",
+      "variant": "d2_d3_reduced_thresholds",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 48"
+      },
+      "discriminant": "d2_d3_reduced_thresholds",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/d2_d3_reduced_thresholds from Art. 48 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_d2_professional_progression",
+      "institute": "seniority",
+      "variant": "d2_professional_progression",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d2_professional_progression",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/d2_professional_progression from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_d3_professional_progression",
+      "institute": "seniority",
+      "variant": "d3_professional_progression",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d3_professional_progression",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/d3_professional_progression from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_ds1_20_years",
+      "institute": "seniority",
+      "variant": "ds1_20_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds1_20_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/ds1_20_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_ds2_25_years",
+      "institute": "seniority",
+      "variant": "ds2_25_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds2_25_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/ds2_25_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_ds3_30_years",
+      "institute": "seniority",
+      "variant": "ds3_30_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds3_30_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/ds3_30_years from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_frozen_1993_ria",
+      "institute": "seniority",
+      "variant": "frozen_1993_ria",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 56"
+      },
+      "discriminant": "frozen_1993_ria",
+      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/frozen_1993_ria from Art. 56 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "shift_allowance_three_shift_4_50",
+      "institute": "shift_allowance",
+      "variant": "three_shift_4_50",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "three_shift_4_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[ROTATION_THREE_AUX_DAILY,ROTATION_THREE_HEALTH_TECH_DAILY]",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
+        "tests/mutation/ccnl_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
+      ],
+      "remediation": "4.50 x 20 days=90 for both eligible role groups."
+    },
+    {
+      "id": "shift_allowance_two_shift_2_06",
+      "institute": "shift_allowance",
+      "variant": "two_shift_2_06",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "two_shift_2_06",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[ROTATION_TWO_DAILY]",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
+      ],
+      "remediation": "2.06 x 20 days=41.20."
+    },
+    {
+      "id": "sickness_comporto_540_600",
+      "institute": "sickness",
+      "variant": "comporto_540_600",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "comporto_540_600",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has ordinary 540 days and test covers 540 only, but not exceptional 600 on prolonged inpatient recurrence or unpaid 90 days thereafter; add these inputs and test."
+    },
+    {
+      "id": "sickness_first_365_days_full_pay",
+      "institute": "sickness",
+      "variant": "first_365_days_full_pay",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "first_365_days_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_sanita_privata_sickness_is_paid_in_full_for_a_year_in_four"
+      ],
+      "remediation": "100% net for 365 days in four years matches article 43 and test."
+    },
+    {
+      "id": "sickness_lifesaving_full_pay",
+      "institute": "sickness",
+      "variant": "lifesaving_full_pay",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "lifesaving_full_pay",
+      "rule": "ccnl/sanita-privata-aiop-aris:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/lifesaving_full_pay from Art. 43 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "specific_allowance_administrative_87_79",
+      "institute": "specific_allowance",
+      "variant": "administrative_87_79",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 63"
+      },
+      "discriminant": "administrative_87_79",
+      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "calculation": "specific_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific_allowance/administrative_87_79 from Art. 63 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "specific_allowance_c_nursing_516_45",
+      "institute": "specific_allowance",
+      "variant": "c_nursing_516_45",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 63"
+      },
+      "discriminant": "c_nursing_516_45",
+      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "calculation": "specific_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific_allowance/c_nursing_516_45 from Art. 63 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "specific_allowance_d1_d4_legacy_midwife_1239_50",
+      "institute": "specific_allowance",
+      "variant": "d1_d4_legacy_midwife_1239_50",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 63"
+      },
+      "discriminant": "d1_d4_legacy_midwife_1239_50",
+      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "calculation": "specific_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific_allowance/d1_d4_legacy_midwife_1239_50 from Art. 63 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "specific_allowance_d_nursing_428_66",
+      "institute": "specific_allowance",
+      "variant": "d_nursing_428_66",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 63"
+      },
+      "discriminant": "d_nursing_428_66",
+      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "calculation": "specific_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific_allowance/d_nursing_428_66 from Art. 63 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "specific_allowance_ds_nursing_428_66",
+      "institute": "specific_allowance",
+      "variant": "ds_nursing_428_66",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 63"
+      },
+      "discriminant": "ds_nursing_428_66",
+      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "calculation": "specific_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specific_allowance/ds_nursing_428_66 from Art. 63 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_holiday_half_shift_8_91",
+      "institute": "sunday_holiday",
+      "variant": "holiday_half_shift_8_91",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(b)"
+      },
+      "discriminant": "holiday_half_shift_8_91",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_HALF_SHIFT_OR_LESS]",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
+      ],
+      "remediation": "8.91 EUR for half shift or less and at least 2 hours."
+    },
+    {
+      "id": "sunday_holiday_holiday_over_half_shift_17_82",
+      "institute": "sunday_holiday",
+      "variant": "holiday_over_half_shift_17_82",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(b)"
+      },
+      "discriminant": "holiday_over_half_shift_17_82",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT]",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
+      ],
+      "remediation": "17.82 EUR for >half shift as in art. 61(b); test for holiday with compensatory rest."
+    },
+    {
+      "id": "sunday_holiday_holiday_rest_or_pay",
+      "institute": "sunday_holiday",
+      "variant": "holiday_rest_or_pay",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 31"
+      },
+      "discriminant": "holiday_rest_or_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT,HOLIDAY_HALF_SHIFT_OR_LESS]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Holiday premium computed, but test for holiday without rest returns provisional: implement payment of hourly wage when compensatory rest is not provided within four months and collect test."
+    },
+    {
+      "id": "sunday_holiday_sunday_shift",
+      "institute": "sunday_holiday",
+      "variant": "sunday_shift",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 30"
+      },
+      "discriminant": "sunday_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[SUNDAY_OVER_HALF_SHIFT,SUNDAY_HALF_SHIFT_OR_LESS]",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
+        "tests/mutation/ccnl_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
+      ],
+      "remediation": "No overtime surcharge on ordinary Sunday except the holiday turn allowance; tests prove two bands, but do not prove monthly salary treatment for changed rest day."
+    },
+    {
+      "id": "supplementary_work_part_time",
+      "institute": "supplementary_work",
+      "variant": "part_time",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/sanita-privata-aiop-aris:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_work/part_time from Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "suspension_pay_cautionary_half_salary",
+      "institute": "suspension_pay",
+      "variant": "cautionary_half_salary",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 42"
+      },
+      "discriminant": "cautionary_half_salary",
+      "rule": "ccnl/sanita-privata-aiop-aris:suspension_pay",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement suspension_pay/cautionary_half_salary from Art. 42 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "telework_expenses_phone_costs",
+      "institute": "telework_expenses",
+      "variant": "phone_costs",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 28"
+      },
+      "discriminant": "phone_costs",
+      "rule": "ccnl/sanita-privata-aiop-aris:telework_expenses",
+      "calculation": "telework_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement telework_expenses/phone_costs from Art. 28 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_compensation_research_precedence_breach_30_days",
+      "institute": "termination_compensation",
+      "variant": "research_precedence_breach_30_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 5 art. 29"
+      },
+      "discriminant": "research_precedence_breach_30_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_compensation",
+      "calculation": "termination_compensation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_compensation/research_precedence_breach_30_days from Allegato 5 art. 29 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(15)"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice_end from Art. 23(15) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_fixed_term_prorated",
+      "institute": "termination_notice",
+      "variant": "fixed_term_prorated",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 72"
+      },
+      "discriminant": "fixed_term_prorated",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/fixed_term_prorated from Art. 72 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_permanent_thirty_days",
+      "institute": "termination_notice",
+      "variant": "permanent_thirty_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 72"
+      },
+      "discriminant": "permanent_thirty_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-A-60-dismissal-None-expected3]",
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-DS4-61-resignation-None-expected4]",
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[sanita-privata-aiop-aris-E2-121-dismissal-None-expected5]"
+      ],
+      "remediation": "30 calendar days match article 72, tested at three levels."
+    },
+    {
+      "id": "termination_notice_research_collaborator_30_days",
+      "institute": "termination_notice",
+      "variant": "research_collaborator_30_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 5 art. 23"
+      },
+      "discriminant": "research_collaborator_30_days",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/research_collaborator_30_days from Allegato 5 art. 23 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_included_pay_components",
+      "institute": "termination_tfr",
+      "variant": "included_pay_components",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 73"
+      },
+      "discriminant": "included_pay_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.in_tfr_base;levels[*].fixed_allowances",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test exercises radiation and on-call entering TFR only; all art. 73 components (bonus, coordination, professional, specific, notice) need implementation and tests."
+    },
+    {
+      "id": "termination_tfr_post_1982_statutory_and_base",
+      "institute": "termination_tfr",
+      "variant": "post_1982_statutory_and_base",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 73"
+      },
+      "discriminant": "post_1982_statutory_and_base",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/post_1982_statutory_and_base from Art. 73 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_pre_1982_impiegati",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_impiegati",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 73"
+      },
+      "discriminant": "pre_1982_impiegati",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/pre_1982_impiegati from Art. 73 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_sickness_injury_accrual",
+      "institute": "termination_tfr",
+      "variant": "sickness_injury_accrual",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "sickness_injury_accrual",
+      "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/sickness_injury_accrual from Art. 43 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_accrual_twelfths",
+      "institute": "thirteenth_month",
+      "variant": "accrual_twelfths",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 66"
+      },
+      "discriminant": "accrual_twelfths",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The >15-day rule matches contract and is present in bundle, but no test for this CCNL's partial-year 13th was collected."
+    },
+    {
+      "id": "thirteenth_month_annual_components",
+      "institute": "thirteenth_month",
+      "variant": "annual_components",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 66"
+      },
+      "discriminant": "annual_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;levels[*].base_salary",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 payments confirmed by collected test, but no text-specific test proves art. 66 December 16 payout includes tabellare/13 and RIA only; add test."
+    },
+    {
+      "id": "travel_allowance_employer_training",
+      "institute": "travel_allowance",
+      "variant": "employer_training",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "employer_training",
+      "rule": "ccnl/sanita-privata-aiop-aris:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/employer_training from Art. 34(1) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_rehab_center_breakfast_2_19",
+      "institute": "travel_allowance",
+      "variant": "rehab_center_breakfast_2_19",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 6"
+      },
+      "discriminant": "rehab_center_breakfast_2_19",
+      "rule": "ccnl/sanita-privata-aiop-aris:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/rehab_center_breakfast_2_19 from Allegato 6 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_rehab_center_car",
+      "institute": "travel_allowance",
+      "variant": "rehab_center_car",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 6"
+      },
+      "discriminant": "rehab_center_car",
+      "rule": "ccnl/sanita-privata-aiop-aris:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/rehab_center_car from Allegato 6 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_rehab_center_meals_lodging",
+      "institute": "travel_allowance",
+      "variant": "rehab_center_meals_lodging",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 6"
+      },
+      "discriminant": "rehab_center_meals_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.quotas",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Meal 16.42 and overnight 32.84 match text p133, but no collected variant-specific test; breakfast 2.19 and mileage absent."
+    },
+    {
+      "id": "union_dues_one_percent_twelve_months",
+      "institute": "union_dues",
+      "variant": "one_percent_twelve_months",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 80"
+      },
+      "discriminant": "one_percent_twelve_months",
+      "rule": "ccnl/sanita-privata-aiop-aris:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/one_percent_twelve_months from Art. 80 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_unrecovered_hours_deduction",
+      "institute": "unpaid_leave",
+      "variant": "unrecovered_hours_deduction",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(7)"
+      },
+      "discriminant": "unrecovered_hours_deduction",
+      "rule": "ccnl/sanita-privata-aiop-aris:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/unrecovered_hours_deduction from Art. 34(7) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "ward_allowance_infectious_health_5_16",
+      "institute": "ward_allowance",
+      "variant": "infectious_health_5_16",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "infectious_health_5_16",
+      "rule": "ccnl/sanita-privata-aiop-aris:ward_allowance",
+      "calculation": "ward_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ward_allowance/infectious_health_5_16 from Art. 61(c) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "ward_allowance_infectious_support_1_03",
+      "institute": "ward_allowance",
+      "variant": "infectious_support_1_03",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "infectious_support_1_03",
+      "rule": "ccnl/sanita-privata-aiop-aris:ward_allowance",
+      "calculation": "ward_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ward_allowance/infectious_support_1_03 from Art. 61(c) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "ward_allowance_intensive_operating_dialysis_4_13",
+      "institute": "ward_allowance",
+      "variant": "intensive_operating_dialysis_4_13",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 61(c)"
+      },
+      "discriminant": "intensive_operating_dialysis_4_13",
+      "rule": "ccnl/sanita-privata-aiop-aris:ward_allowance",
+      "calculation": "ward_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ward_allowance/intensive_operating_dialysis_4_13 from Art. 61(c) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_a3_legacy_profiles",
+      "institute": "worker_category",
+      "variant": "a3_legacy_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "a3_legacy_profiles",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/a3_legacy_profiles from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_category_a_profiles",
+      "institute": "worker_category",
+      "variant": "category_a_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_a_profiles",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/category_a_profiles from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_category_b3_profiles",
+      "institute": "worker_category",
+      "variant": "category_b3_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_b3_profiles",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/category_b3_profiles from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_category_b_profiles",
+      "institute": "worker_category",
+      "variant": "category_b_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_b_profiles",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/category_b_profiles from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_category_c_profiles",
+      "institute": "worker_category",
+      "variant": "category_c_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_c_profiles",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/category_c_profiles from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_category_d_educator_l19",
+      "institute": "worker_category",
+      "variant": "category_d_educator_l19",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_d_educator_l19",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/category_d_educator_l19 from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_category_d_profiles",
+      "institute": "worker_category",
+      "variant": "category_d_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_d_profiles",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/category_d_profiles from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_d2_coordinator_admin",
+      "institute": "worker_category",
+      "variant": "d2_coordinator_admin",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d2_coordinator_admin",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/d2_coordinator_admin from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_d4_bed_count",
+      "institute": "worker_category",
+      "variant": "d4_bed_count",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d4_bed_count",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/d4_bed_count from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_ds4_directors",
+      "institute": "worker_category",
+      "variant": "ds4_directors",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds4_directors",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ds4_directors from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_ds_coordinator_after_24_months",
+      "institute": "worker_category",
+      "variant": "ds_coordinator_after_24_months",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds_coordinator_after_24_months",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ds_coordinator_after_24_months from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_e2_directors",
+      "institute": "worker_category",
+      "variant": "e2_directors",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e2_directors",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/e2_directors from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_e_by_bed_count",
+      "institute": "worker_category",
+      "variant": "e_by_bed_count",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e_by_bed_count",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/e_by_bed_count from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_operai_impiegati",
+      "institute": "worker_category",
+      "variant": "operai_impiegati",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 46"
+      },
+      "discriminant": "operai_impiegati",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/operai_impiegati from Art. 46 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_oss_b2_initial",
+      "institute": "worker_category",
+      "variant": "oss_b2_initial",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "oss_b2_initial",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/oss_b2_initial from Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_oss_b3_after_three_years",
+      "institute": "worker_category",
+      "variant": "oss_b3_after_three_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 48"
+      },
+      "discriminant": "oss_b3_after_three_years",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/oss_b3_after_three_years from Art. 48 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_rehab_center_director_e_e1",
+      "institute": "worker_category",
+      "variant": "rehab_center_director_e_e1",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Allegato 6"
+      },
+      "discriminant": "rehab_center_director_e_e1",
+      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/rehab_center_director_e_e1 from Allegato 6 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_apprentice_training",
+      "institute": "working_hours",
+      "variant": "apprentice_training",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23"
+      },
+      "discriminant": "apprentice_training",
+      "rule": "ccnl/sanita-privata-aiop-aris:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_hours/apprentice_training from Art. 23 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_changing_time_uniform",
+      "institute": "working_hours",
+      "variant": "changing_time_uniform",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 18(10)"
+      },
+      "discriminant": "changing_time_uniform",
+      "rule": "ccnl/sanita-privata-aiop-aris:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_hours/changing_time_uniform from Art. 18(10) and collect a variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_level_groups",
+      "institute": "working_hours",
+      "variant": "level_groups",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 18"
+      },
+      "discriminant": "level_groups",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "36h for A-DS3 except D4; D4 and other levels 38h, but bundle uses 156 uniformly. Implement 38h input/group and collect two tests."
+    },
+    {
+      "id": "workplace_injury_first_365_days_full_pay",
+      "institute": "workplace_injury",
+      "variant": "first_365_days_full_pay",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "first_365_days_full_pay",
+      "rule": "ccnl/sanita-privata-aiop-aris:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/first_365_days_full_pay from Art. 43 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_inail_advance_60_percent",
+      "institute": "workplace_injury",
+      "variant": "inail_advance_60_percent",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "inail_advance_60_percent",
+      "rule": "ccnl/sanita-privata-aiop-aris:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/inail_advance_60_percent from Art. 43 and collect a variant-specific pytest node."
+    }
+  ]
 }
