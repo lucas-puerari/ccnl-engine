@@ -173,6 +173,8 @@ class NoticeRules(BaseModel):
         training_extensions: What a resignation notice gains after the
             training the employer gave (CED art. 194), in order: for a
             level, the most hours first, then by service.
+        apprentice_end_days: Calendar days of notice of a withdrawal at the
+            end of an apprenticeship, from its term (FIPE art. 60 c. 4).
         provenance: Source of the clause.
     """
 
@@ -191,6 +193,7 @@ class NoticeRules(BaseModel):
     seasonal_bands: tuple[NoticeBand, ...] = ()
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     training_extensions: tuple[TrainingExtension, ...] = ()
+    apprentice_end_days: int | None = Field(default=None, ge=1)
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -11,14 +11,28 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
+from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.service.rules import service_band
+from ccnl_engine.termination.notice.workdays import period_of
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
     from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
+    from ccnl_engine.termination.notice.rules import NoticePeriod
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["NOTICE", "_band", "_issue", "_unstated", "_week_issues"]
+__all__ = [
+    "NOTICE",
+    "_band",
+    "_employer_period",
+    "_issue",
+    "_unstated",
+    "_week_issues",
+]
 
 #: Capability of the notice indemnity.
 NOTICE = "termination_notice"
@@ -204,3 +218,33 @@ def _week_assumed() -> CalculationIssue:
         capability=NOTICE,
         cause=IssueCause.CONDITION,
     )
+
+
+def _employer_period(
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    cause: TerminationCause,
+    ended: date,
+) -> tuple[NoticePeriod, int | str] | EventEffect:
+    """Return the notice the employer owes and the service it is read on.
+
+    Returns:
+        The notice at the end of an apprenticeship (no service read), else
+        that of the band of the service, or the effect of a missing fact.
+    """
+    special = apprentice_end_period(event, terms, cause, ended)
+    if special is not None:
+        return special, "apprentice_end"
+    found = _band(event, terms)
+    if isinstance(found, EventEffect):
+        return found
+    band, months = found
+    starts = present(terms.rules).start_of(band, event.received_on)
+    period = deferred(
+        lambda day: period_of(
+            band, day, starts, terms.week_days, terms.holidays, terms.absences
+        ),
+        event.received_on,
+        terms.deferral if cause is TerminationCause.DISMISSAL else (),
+    )
+    return period, months

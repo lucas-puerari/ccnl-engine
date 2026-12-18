@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 70 and 73-76 part-time supplementary, flexible and elastic hours | confirmed | Art. 70 c. 5 (PDF p. 97): flat 30% on the pay of supplementary hours; art. 74 c. 3 (p. 98): 1.5% alone on moved hours; art. 75 c. 2 (pp. 98-99): the hour plus 31.5% on added hours; art. 76 c. 1 keeps the premiums out of every other institute. The renewals of 2014 and 2024 read do not replace arts. 70-76. |
 | 2026-12-18 | claude-opus-5-5 (ai) | leave accrual of a partial month | confirmed | Art. 225 c. 1 (p. 183): the days worked of a partial month accrue in 26ths for ferie and permessi as for the 13th and 14th; the month credit was missing, so a partial month accrued nothing. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of the open-ended staff of a seasonal business, arts. 205, 210 and 261 | confirmed | Art. 210 (p. 179, aziende alberghiere) and art. 261 (p. 199, complessi turistico-ricettivi dell'aria aperta), read on the page images, set 15 days of notice for the open-ended staff of a seasonal business; art. 205 defines it as a business with a closing period in the year. |
+| 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Accordo apprendistato 2012 art. 1 c. 4 (p. 2) sets 30 days of notice from the end of the training for the party that withdraws. |
 
 ## Salary table
 
