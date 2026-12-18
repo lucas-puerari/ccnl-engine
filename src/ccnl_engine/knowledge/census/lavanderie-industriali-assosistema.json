@@ -1,5 +1,2695 @@
 {
   "schema_version": 1,
   "ccnl_id": "lavanderie-industriali-assosistema",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_discontinuous_pay_basis",
+      "institute": "annual_leave",
+      "variant": "discontinuous_pay_basis",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 108"
+      },
+      "discriminant": "discontinuous_pay_basis",
+      "rule": "ccnl/lavanderie-industriali-assosistema:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/discontinuous_pay_basis from Art. 108 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_home_substitute_22",
+      "institute": "annual_leave",
+      "variant": "home_substitute_22",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 5"
+      },
+      "discriminant": "home_substitute_22",
+      "rule": "ccnl/lavanderie-industriali-assosistema:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/home_substitute_22 under Allegato 8, par. 5; collect variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_impiegati_seniority",
+      "institute": "annual_leave",
+      "variant": "impiegati_seniority",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 119"
+      },
+      "discriminant": "impiegati_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has only 20 days and omits the 10/18-year tiers (21/25 days); add the correct tiers and an exact CCNL-specific seniority test."
+    },
+    {
+      "id": "annual_leave_impiegati_team_basis",
+      "institute": "annual_leave",
+      "variant": "impiegati_team_basis",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 119"
+      },
+      "discriminant": "impiegati_team_basis",
+      "rule": "ccnl/lavanderie-industriali-assosistema:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/impiegati_team_basis under Art. 119, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 110"
+      },
+      "discriminant": "operai_four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check work_rules.leave_rules.default_annual_days against Art. 110 (including conditions and pay base); add an exact collected CCNL-specific pytest test for annual_leave_operai_four_weeks."
+    },
+    {
+      "id": "annual_leave_operai_month_proration",
+      "institute": "annual_leave",
+      "variant": "operai_month_proration",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 110"
+      },
+      "discriminant": "operai_month_proration",
+      "rule": "ccnl/lavanderie-industriali-assosistema:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/operai_month_proration under Art. 110, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "annual_leave_piecework_team_basis",
+      "institute": "annual_leave",
+      "variant": "piecework_team_basis",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 110"
+      },
+      "discriminant": "piecework_team_basis",
+      "rule": "ccnl/lavanderie-industriali-assosistema:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/piecework_team_basis under Art. 110, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "base_salary_absence_actual_hours",
+      "institute": "base_salary",
+      "variant": "absence_actual_hours",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 73"
+      },
+      "discriminant": "absence_actual_hours",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/absence_actual_hours from Art. 73 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_appalto_acquired_pay",
+      "institute": "base_salary",
+      "variant": "appalto_acquired_pay",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 18"
+      },
+      "discriminant": "appalto_acquired_pay",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/appalto_acquired_pay under Art. 18 with eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_duration_schedule",
+      "institute": "base_salary",
+      "variant": "apprentice_duration_schedule",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 45, tabella disposizioni comuni"
+      },
+      "discriminant": "apprentice_duration_schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → apprenticeship[].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare all 24- and 36-month cohort durations and steps in apprenticeship[].periods with Art. 45; add an exact collected CCNL-specific pytest test for base_salary_apprentice_duration_schedule."
+    },
+    {
+      "id": "base_salary_apprentice_professional_periods",
+      "institute": "base_salary",
+      "variant": "apprentice_professional_periods",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 45"
+      },
+      "discriminant": "apprentice_professional_periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → apprenticeship[].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check apprenticeship[].periods against Art. 45 (including conditions and pay base); add an exact collected CCNL-specific pytest test for base_salary_apprentice_professional_periods."
+    },
+    {
+      "id": "base_salary_b1_tranches_2026_2027",
+      "institute": "base_salary",
+      "variant": "b1_tranches_2026_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "TEM"
+      },
+      "discriminant": "b1_tranches_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has dated B1 amounts, but signed renewal confirms increments only, not the all-level RCC table; establish signed amounts, compare the effective tranches, add an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 58"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/higher_duties from Art. 58 and collect variant-specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 73"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "base_salary_impiegati_qualification_floor",
+      "institute": "base_salary",
+      "variant": "impiegati_qualification_floor",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 115"
+      },
+      "discriminant": "impiegati_qualification_floor",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/impiegati_qualification_floor under Art. 115, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "base_salary_may_2026_delayed",
+      "institute": "base_salary",
+      "variant": "may_2026_delayed",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "TEM"
+      },
+      "discriminant": "may_2026_delayed",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement May 2026 tranche paid in June only to workers in force June 1, with no May variable-pay effects; collect a test."
+    },
+    {
+      "id": "base_salary_modulo_structure",
+      "institute": "base_salary",
+      "variant": "modulo_structure",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 71"
+      },
+      "discriminant": "modulo_structure",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/modulo_structure from Art. 71 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_operai_monthly_173",
+      "institute": "base_salary",
+      "variant": "operai_monthly_173",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 7"
+      },
+      "discriminant": "operai_monthly_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.hourly_divisor; confirm all text values and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_operai_monthly_actual_hours",
+      "institute": "base_salary",
+      "variant": "operai_monthly_actual_hours",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 105"
+      },
+      "discriminant": "operai_monthly_actual_hours",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/operai_monthly_actual_hours from Art. 105 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_sanitary_2025",
+      "institute": "base_salary",
+      "variant": "sanitary_2025",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 1, tabella 2/B"
+      },
+      "discriminant": "sanitary_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector; confirm all text values and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_sanitary_60_percent_revenue",
+      "institute": "base_salary",
+      "variant": "sanitary_60_percent_revenue",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 1, nota a verbale 1"
+      },
+      "discriminant": "sanitary_60_percent_revenue",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/sanitary_60_percent_revenue under Allegato 1, nota a verbale 1; collect variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_substitute_retained_third",
+      "institute": "base_salary",
+      "variant": "substitute_retained_third",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 58"
+      },
+      "discriminant": "substitute_retained_third",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/substitute_retained_third from Art. 58 and collect variant-specific test."
+    },
+    {
+      "id": "base_salary_suspension_full",
+      "institute": "base_salary",
+      "variant": "suspension_full",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 117"
+      },
+      "discriminant": "suspension_full",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/suspension_full under Art. 117 with eligibility and amounts; collect variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_tourism_2025",
+      "institute": "base_salary",
+      "variant": "tourism_2025",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 1, tabella B"
+      },
+      "discriminant": "tourism_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].base_salary / levels[].base_salary_by_subsector; confirm all text values and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_training_promotion_arrears",
+      "institute": "base_salary",
+      "variant": "training_promotion_arrears",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 56"
+      },
+      "discriminant": "training_promotion_arrears",
+      "rule": "ccnl/lavanderie-industriali-assosistema:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/training_promotion_arrears from Art. 56 and collect variant-specific test."
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 79"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bereavement_leave/three_days from Art. 79 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_employee_employer",
+      "institute": "bilateral_funds",
+      "variant": "employee_employer",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 4"
+      },
+      "discriminant": "employee_employer",
+      "rule": "ccnl/lavanderie-industriali-assosistema:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 0.10% employer and 0.05% worker on RCC and collect a test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 8, punto 4"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/lavanderie-industriali-assosistema:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Input company agreement, results and attendance criteria; compute negotiated award and test."
+    },
+    {
+      "id": "bonus_pdr_company_variability",
+      "institute": "bonus_pdr",
+      "variant": "company_variability",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 6"
+      },
+      "discriminant": "company_variability",
+      "rule": "ccnl/lavanderie-industriali-assosistema:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company_variability under Protocollo 6, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "bonus_pdr_excludes_tfr",
+      "institute": "bonus_pdr",
+      "variant": "excludes_tfr",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 6, B3"
+      },
+      "discriminant": "excludes_tfr",
+      "rule": "ccnl/lavanderie-industriali-assosistema:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/excludes_tfr under Protocollo 6, B3; collect variant-specific pytest node."
+    },
+    {
+      "id": "cash_handling_impiegati_6_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_6_percent",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 121"
+      },
+      "discriminant": "impiegati_6_percent",
+      "rule": "ccnl/lavanderie-industriali-assosistema:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling/impiegati_6_percent under Art. 121 with eligibility and amounts; collect variant-specific pytest node."
+    },
+    {
+      "id": "child_sickness_leave_one_day",
+      "institute": "child_sickness_leave",
+      "variant": "one_day",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 79"
+      },
+      "discriminant": "one_day",
+      "rule": "ccnl/lavanderie-industriali-assosistema:child_sickness_leave",
+      "calculation": "child_sickness_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement child_sickness_leave/one_day from Art. 79 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "damage_deduction_ten_percent",
+      "institute": "damage_deduction",
+      "variant": "ten_percent",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 97"
+      },
+      "discriminant": "ten_percent",
+      "rule": "ccnl/lavanderie-industriali-assosistema:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement damage_deduction/ten_percent from Art. 97 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_fine_two_hours_rcc",
+      "institute": "disciplinary_fine",
+      "variant": "two_hours_rcc",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 94"
+      },
+      "discriminant": "two_hours_rcc",
+      "rule": "ccnl/lavanderie-industriali-assosistema:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_fine/two_hours_rcc from Art. 94 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "donor_leave_full_net",
+      "institute": "donor_leave",
+      "variant": "full_net",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 79"
+      },
+      "discriminant": "full_net",
+      "rule": "ccnl/lavanderie-industriali-assosistema:donor_leave",
+      "calculation": "donor_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement donor_leave/full_net from Art. 79 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "dressing_time_sterilization_2026_2027",
+      "institute": "dressing_time",
+      "variant": "sterilization_2026_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. X"
+      },
+      "discriminant": "sterilization_2026_2027",
+      "rule": "ccnl/lavanderie-industriali-assosistema:dressing_time",
+      "calculation": "dressing_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement compensated dressing and undressing time 10 minutes/day in 2026 and 15 in 2027 for required on-site PPE/clothing in sterilization centers, including exceptions and company pause arrangements; collect tests."
+    },
+    {
+      "id": "employer_contribution_dismissal_41",
+      "institute": "employer_contribution",
+      "variant": "dismissal_41",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 96"
+      },
+      "discriminant": "dismissal_41",
+      "rule": "ccnl/lavanderie-industriali-assosistema:employer_contribution",
+      "calculation": "employer_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer_contribution/dismissal_41 from Art. 96 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_no_company_agreement",
+      "institute": "equalisation_element",
+      "variant": "no_company_agreement",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 8, punto 5"
+      },
+      "discriminant": "no_company_agreement",
+      "rule": "ccnl/lavanderie-industriali-assosistema:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute December 350 EUR in 2026-27 absent agreement, pro-rate by service and part-time; check 2026 renewal and test."
+    },
+    {
+      "id": "equalisation_element_part_time_and_exit",
+      "institute": "equalisation_element",
+      "variant": "part_time_and_exit",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 6, D"
+      },
+      "discriminant": "part_time_and_exit",
+      "rule": "ccnl/lavanderie-industriali-assosistema:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/part_time_and_exit under Protocollo 6, D; collect variant-specific pytest node."
+    },
+    {
+      "id": "ex_holidays_four_days",
+      "institute": "ex_holidays",
+      "variant": "four_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 109"
+      },
+      "discriminant": "four_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:ex_holidays",
+      "calculation": "ex_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ex_holidays/four_days from Art. 109 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "ex_holidays_impiegati_four_days",
+      "institute": "ex_holidays",
+      "variant": "impiegati_four_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 118"
+      },
+      "discriminant": "impiegati_four_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:ex_holidays",
+      "calculation": "ex_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ex_holidays/impiegati_four_days under Art. 118, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "fixed_allowances_incentive_modulo",
+      "institute": "fixed_allowances",
+      "variant": "incentive_modulo",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 71"
+      },
+      "discriminant": "incentive_modulo",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "fixed_allowances_quadro_130",
+      "institute": "fixed_allowances",
+      "variant": "quadro_130",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 54"
+      },
+      "discriminant": "quadro_130",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "fixed_allowances_tourism_incentive",
+      "institute": "fixed_allowances",
+      "variant": "tourism_incentive",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 1, tabella B"
+      },
+      "discriminant": "tourism_incentive",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → levels[].fixed_allowances; confirm all text values and collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_allowances_voluntary_demote_protection",
+      "institute": "fixed_allowances",
+      "variant": "voluntary_demote_protection",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 58"
+      },
+      "discriminant": "voluntary_demote_protection",
+      "rule": "ccnl/lavanderie-industriali-assosistema:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/voluntary_demote_protection from Art. 58 and collect variant-specific test."
+    },
+    {
+      "id": "fixed_term_extension_first_ten_days",
+      "institute": "fixed_term_extension",
+      "variant": "first_ten_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 46 M"
+      },
+      "discriminant": "first_ten_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:fixed_term_extension",
+      "calculation": "fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term_extension/first_ten_days from Art. 46 M; collect a variant-specific test."
+    },
+    {
+      "id": "fixed_term_extension_later_days",
+      "institute": "fixed_term_extension",
+      "variant": "later_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 46 M"
+      },
+      "discriminant": "later_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:fixed_term_extension",
+      "calculation": "fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term_extension/later_days from Art. 46 M; collect a variant-specific test."
+    },
+    {
+      "id": "flexibility_changed_25",
+      "institute": "flexibility",
+      "variant": "changed_25",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 63"
+      },
+      "discriminant": "changed_25",
+      "rule": "ccnl/lavanderie-industriali-assosistema:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility/changed_25 from Art. 63 including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "flexibility_major_event_120",
+      "institute": "flexibility",
+      "variant": "major_event_120",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 65"
+      },
+      "discriminant": "major_event_120",
+      "rule": "ccnl/lavanderie-industriali-assosistema:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility/major_event_120 from Art. 65 including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "flexibility_monday_friday_15",
+      "institute": "flexibility",
+      "variant": "monday_friday_15",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 63"
+      },
+      "discriminant": "monday_friday_15",
+      "rule": "ccnl/lavanderie-industriali-assosistema:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility/monday_friday_15 from Art. 63 including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "flexibility_saturday_20",
+      "institute": "flexibility",
+      "variant": "saturday_20",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 63"
+      },
+      "discriminant": "saturday_20",
+      "rule": "ccnl/lavanderie-industriali-assosistema:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility/saturday_20 from Art. 63 including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "flexibility_timely_five_days_25",
+      "institute": "flexibility_timely",
+      "variant": "five_days_25",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 64 a"
+      },
+      "discriminant": "five_days_25",
+      "rule": "ccnl/lavanderie-industriali-assosistema:flexibility_timely",
+      "calculation": "flexibility_timely",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexibility_timely/five_days_25 from Art. 64 a including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "flexible_hours_low_demand_40_paid",
+      "institute": "flexible_hours",
+      "variant": "low_demand_40_paid",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 8"
+      },
+      "discriminant": "low_demand_40_paid",
+      "rule": "ccnl/lavanderie-industriali-assosistema:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexible_hours/low_demand_40_paid under Protocollo 8; collect variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_monthly_12",
+      "institute": "health_fund",
+      "variant": "monthly_12",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 103"
+      },
+      "discriminant": "monthly_12",
+      "rule": "ccnl/lavanderie-industriali-assosistema:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/monthly_12 from Art. 103 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_nonpayment_edr_30",
+      "institute": "health_fund",
+      "variant": "nonpayment_edr_30",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Art. 103"
+      },
+      "discriminant": "nonpayment_edr_30",
+      "rule": "ccnl/lavanderie-industriali-assosistema:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed 2026 Art. 103 replacement: EUR 30 each contractual monthly pay for employer failure to pay FASIIL (2023 text was EUR 18); collect a variant-specific test."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 86"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/fifteen_days from Art. 86 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "maternity_leave_impiegati_100_net",
+      "institute": "maternity_leave",
+      "variant": "impiegati_100_net",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 123"
+      },
+      "discriminant": "impiegati_100_net",
+      "rule": "ccnl/lavanderie-industriali-assosistema:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity_leave/impiegati_100_net under Art. 123 with eligibility and amounts; collect variant-specific pytest node."
+    },
+    {
+      "id": "maternity_leave_operai_100_net",
+      "institute": "maternity_leave",
+      "variant": "operai_100_net",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 113"
+      },
+      "discriminant": "operai_100_net",
+      "rule": "ccnl/lavanderie-industriali-assosistema:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity_leave/operai_100_net under Art. 113 with eligibility and amounts; collect variant-specific pytest node."
+    },
+    {
+      "id": "night_work_home_same_as_internal",
+      "institute": "night_work",
+      "variant": "home_same_as_internal",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 6"
+      },
+      "discriminant": "home_same_as_internal",
+      "rule": "ccnl/lavanderie-industriali-assosistema:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/home_same_as_internal under Allegato 8, par. 6; collect variant-specific pytest node."
+    },
+    {
+      "id": "night_work_night_22_06",
+      "institute": "night_work",
+      "variant": "night_22_06",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "night_22_06",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands[0]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check work_rules.time_supplements.supplement_bands[0] against Art. 67 and add an exact collected CCNL-specific pytest test for night_work_night_22_06."
+    },
+    {
+      "id": "night_work_shift_35",
+      "institute": "night_work",
+      "variant": "shift_35",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "shift_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "on_call_healthcare_company",
+      "institute": "on_call",
+      "variant": "healthcare_company",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 66"
+      },
+      "discriminant": "healthcare_company",
+      "rule": "ccnl/lavanderie-industriali-assosistema:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/healthcare_company from Art. 66 including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "overtime_beyond_contract",
+      "institute": "overtime",
+      "variant": "beyond_contract",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "beyond_contract",
+      "rule": "ccnl/lavanderie-industriali-assosistema:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/beyond_contract under Art. 67, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "overtime_night_holiday_75",
+      "institute": "overtime",
+      "variant": "night_holiday_75",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "night_holiday_75",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "overtime_night_weekday_50",
+      "institute": "overtime",
+      "variant": "night_weekday_50",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "night_weekday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "overtime_shift_over_7h30",
+      "institute": "overtime",
+      "variant": "shift_over_7h30",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 69"
+      },
+      "discriminant": "shift_over_7h30",
+      "rule": "ccnl/lavanderie-industriali-assosistema:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/shift_over_7h30 from Art. 69 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_teleworker_measurable",
+      "institute": "overtime",
+      "variant": "teleworker_measurable",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 49, punto 6"
+      },
+      "discriminant": "teleworker_measurable",
+      "rule": "ccnl/lavanderie-industriali-assosistema:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/teleworker_measurable from Art. 49, punto 6; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_weekday_30_40",
+      "institute": "overtime",
+      "variant": "weekday_30_40",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "weekday_30_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.overtime_bands; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "paid_leave_rol_sterilizzazione_2027",
+      "institute": "paid_leave",
+      "variant": "rol_sterilizzazione_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. 62 e Art. Y"
+      },
+      "discriminant": "rol_sterilizzazione_2027",
+      "rule": "ccnl/lavanderie-industriali-assosistema:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional 2027 sterilization ROL: 8 hours on 6-day distribution, 16 on 7-day distribution; prorate from hire/exit; test each."
+    },
+    {
+      "id": "paid_leave_rol_sterilizzazione_prorata",
+      "institute": "paid_leave",
+      "variant": "rol_sterilizzazione_prorata",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. Y"
+      },
+      "discriminant": "rol_sterilizzazione_prorata",
+      "rule": "ccnl/lavanderie-industriali-assosistema:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pro-rata ROL for sterilization based on tenure, counting fractions of at least two weeks as full months; test."
+    },
+    {
+      "id": "paid_leave_rol_turnisti_2027",
+      "institute": "paid_leave",
+      "variant": "rol_turnisti_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. 62"
+      },
+      "discriminant": "rol_turnisti_2027",
+      "rule": "ccnl/lavanderie-industriali-assosistema:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement turnisti ROL entitlement 56 hours/year beginning 2027; test year boundary."
+    },
+    {
+      "id": "paid_training_apprentice_prior_qualification",
+      "institute": "paid_training",
+      "variant": "apprentice_prior_qualification",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 45"
+      },
+      "discriminant": "apprentice_prior_qualification",
+      "rule": "ccnl/lavanderie-industriali-assosistema:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/apprentice_prior_qualification from Art. 45 and collect variant-specific test."
+    },
+    {
+      "id": "parental_leave_child_sickness_one_paid_day",
+      "institute": "parental_leave",
+      "variant": "child_sickness_one_paid_day",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. 79"
+      },
+      "discriminant": "child_sickness_one_paid_day",
+      "rule": "ccnl/lavanderie-industriali-assosistema:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one paid day per year for child sickness ages 3–14 out of ten days (company-level criteria); test."
+    },
+    {
+      "id": "parental_leave_ratei_integrali",
+      "institute": "parental_leave",
+      "variant": "ratei_integrali",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. 79"
+      },
+      "discriminant": "ratei_integrali",
+      "rule": "ccnl/lavanderie-industriali-assosistema:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement uninterrupted accrual of leave, rest and thirteenth month during parental leave, except presence-based extras; test."
+    },
+    {
+      "id": "part_time_elastic_15",
+      "institute": "part_time",
+      "variant": "elastic_15",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 68 C"
+      },
+      "discriminant": "elastic_15",
+      "rule": "ccnl/lavanderie-industriali-assosistema:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_15 from Art. 68 C including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_prorated_pay",
+      "institute": "part_time",
+      "variant": "prorated_pay",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 68 B"
+      },
+      "discriminant": "prorated_pay",
+      "rule": "ccnl/lavanderie-industriali-assosistema:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/prorated_pay from Art. 68 B including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental_15",
+      "institute": "part_time",
+      "variant": "supplemental_15",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 68 C"
+      },
+      "discriminant": "supplemental_15",
+      "rule": "ccnl/lavanderie-industriali-assosistema:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_15 from Art. 68 C including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "paternity_leave_extra_day_100",
+      "institute": "paternity_leave",
+      "variant": "extra_day_100",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 79"
+      },
+      "discriminant": "extra_day_100",
+      "rule": "ccnl/lavanderie-industriali-assosistema:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paternity_leave/extra_day_100 from Art. 79 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "paternity_leave_ten_days_100",
+      "institute": "paternity_leave",
+      "variant": "ten_days_100",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 79"
+      },
+      "discriminant": "ten_days_100",
+      "rule": "ccnl/lavanderie-industriali-assosistema:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paternity_leave/ten_days_100 from Art. 79 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "piecework_home_accessories_480",
+      "institute": "piecework",
+      "variant": "home_accessories_480",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 4"
+      },
+      "discriminant": "home_accessories_480",
+      "rule": "ccnl/lavanderie-industriali-assosistema:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/home_accessories_480 under Allegato 8, par. 4, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "piecework_home_hourly_60",
+      "institute": "piecework",
+      "variant": "home_hourly_60",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 4"
+      },
+      "discriminant": "home_hourly_60",
+      "rule": "ccnl/lavanderie-industriali-assosistema:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/home_hourly_60 under Allegato 8, par. 4; collect variant-specific pytest node."
+    },
+    {
+      "id": "piecework_home_local_tariff",
+      "institute": "piecework",
+      "variant": "home_local_tariff",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 4"
+      },
+      "discriminant": "home_local_tariff",
+      "rule": "ccnl/lavanderie-industriali-assosistema:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/home_local_tariff under Allegato 8, par. 4, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "piecework_shift_break",
+      "institute": "piecework",
+      "variant": "shift_break",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 69"
+      },
+      "discriminant": "shift_break",
+      "rule": "ccnl/lavanderie-industriali-assosistema:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/shift_break from Art. 69 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "reimbursements_home_materials",
+      "institute": "reimbursements",
+      "variant": "home_materials",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 8"
+      },
+      "discriminant": "home_materials",
+      "rule": "ccnl/lavanderie-industriali-assosistema:reimbursements",
+      "calculation": "reimbursements",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reimbursements/home_materials under Allegato 8, par. 8, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "rol_daily_56_shift_52",
+      "institute": "rol",
+      "variant": "daily_56_shift_52",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62 C"
+      },
+      "discriminant": "daily_56_shift_52",
+      "rule": "ccnl/lavanderie-industriali-assosistema:rol",
+      "calculation": "rol",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rol/daily_56_shift_52 from Art. 62 C including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "rol_night_50_nights",
+      "institute": "rol",
+      "variant": "night_50_nights",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62 C"
+      },
+      "discriminant": "night_50_nights",
+      "rule": "ccnl/lavanderie-industriali-assosistema:rol",
+      "calculation": "rol",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rol/night_50_nights from Art. 62 C including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "rol_prorated_service",
+      "institute": "rol",
+      "variant": "prorated_service",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62 C"
+      },
+      "discriminant": "prorated_service",
+      "rule": "ccnl/lavanderie-industriali-assosistema:rol",
+      "calculation": "rol",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rol/prorated_service from Art. 62 C including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "seniority_apprentice_professional",
+      "institute": "seniority",
+      "variant": "apprentice_professional",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 45"
+      },
+      "discriminant": "apprentice_professional",
+      "rule": "ccnl/lavanderie-industriali-assosistema:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/apprentice_professional from Art. 45 and collect variant-specific test."
+    },
+    {
+      "id": "seniority_five_biennial_steps",
+      "institute": "seniority",
+      "variant": "five_biennial_steps",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 75"
+      },
+      "discriminant": "five_biennial_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.seniority_increments; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "seniority_level_change_preservation",
+      "institute": "seniority",
+      "variant": "level_change_preservation",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 75"
+      },
+      "discriminant": "level_change_preservation",
+      "rule": "ccnl/lavanderie-industriali-assosistema:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/level_change_preservation from Art. 75 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_transfer_apprentice",
+      "institute": "seniority",
+      "variant": "transfer_apprentice",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 18"
+      },
+      "discriminant": "transfer_apprentice",
+      "rule": "ccnl/lavanderie-industriali-assosistema:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/transfer_apprentice under Art. 18 with eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "shift_work_premium_1_05",
+      "institute": "shift_work",
+      "variant": "premium_1_05",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 69"
+      },
+      "discriminant": "premium_1_05",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands[4]",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check work_rules.time_supplements.supplement_bands[4] against Art. 69 (including conditions and pay base); add an exact collected CCNL-specific pytest test for shift_work_premium_1_05."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 45"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/apprentice from Art. 45 and collect variant-specific test."
+    },
+    {
+      "id": "sickness_cig_operai",
+      "institute": "sickness",
+      "variant": "cig_operai",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 112"
+      },
+      "discriminant": "cig_operai",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/cig_operai under Art. 112, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "sickness_comporto_395_455",
+      "institute": "sickness",
+      "variant": "comporto_395_455",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 84"
+      },
+      "discriminant": "comporto_395_455",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the 395-day window but not the 455-day exception; implement that condition and add a CCNL-specific test."
+    },
+    {
+      "id": "sickness_home_flat_0_5",
+      "institute": "sickness",
+      "variant": "home_flat_0_5",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 5"
+      },
+      "discriminant": "home_flat_0_5",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/home_flat_0_5 under Allegato 8, par. 5; collect variant-specific pytest node."
+    },
+    {
+      "id": "sickness_impiegati_cig",
+      "institute": "sickness",
+      "variant": "impiegati_cig",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 122"
+      },
+      "discriminant": "impiegati_cig",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/impiegati_cig under Art. 122, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "sickness_impiegati_four_months_full",
+      "institute": "sickness",
+      "variant": "impiegati_four_months_full",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 122"
+      },
+      "discriminant": "impiegati_four_months_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sickness_rules.full_pay_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check work_rules.sickness_rules.full_pay_integration_rate against Art. 122 (including conditions and pay base); add an exact collected CCNL-specific pytest test for sickness_impiegati_four_months_full."
+    },
+    {
+      "id": "sickness_operai_after_six_months",
+      "institute": "sickness",
+      "variant": "operai_after_six_months",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 112"
+      },
+      "discriminant": "operai_after_six_months",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_after_six_months under Art. 112 with eligibility and amounts; collect variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_days_1_180",
+      "institute": "sickness",
+      "variant": "operai_days_1_180",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 112"
+      },
+      "discriminant": "operai_days_1_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sickness_rules.carenza_integration_rate / full_pay_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle pays 100% in days 1–3, contrary to Art. 112 (50%); correct the carenza rate, check days 4–180 and add a CCNL-specific test."
+    },
+    {
+      "id": "sickness_scheduled_night_shift",
+      "institute": "sickness",
+      "variant": "scheduled_night_shift",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 112"
+      },
+      "discriminant": "scheduled_night_shift",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/scheduled_night_shift under Art. 112, including its conditions and values; add an exact collected CCNL-specific pytest test."
+    },
+    {
+      "id": "sickness_thirteenth_inps_share",
+      "institute": "sickness",
+      "variant": "thirteenth_inps_share",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 84, nota"
+      },
+      "discriminant": "thirteenth_inps_share",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/thirteenth_inps_share from Art. 84, nota including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_vertical_comporto",
+      "institute": "sickness",
+      "variant": "vertical_comporto",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 68 B"
+      },
+      "discriminant": "vertical_comporto",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/vertical_comporto from Art. 68 B including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_exam_days",
+      "institute": "study_leave",
+      "variant": "exam_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 90"
+      },
+      "discriminant": "exam_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/exam_days from Art. 90 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_general_150",
+      "institute": "study_leave",
+      "variant": "general_150",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 89"
+      },
+      "discriminant": "general_150",
+      "rule": "ccnl/lavanderie-industriali-assosistema:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/general_150 from Art. 89 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_literacy_250_300",
+      "institute": "study_leave",
+      "variant": "literacy_250_300",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 89"
+      },
+      "discriminant": "literacy_250_300",
+      "rule": "ccnl/lavanderie-industriali-assosistema:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/literacy_250_300 from Art. 89 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_daytime_50_55",
+      "institute": "sunday_holiday",
+      "variant": "daytime_50_55",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "daytime_50_55",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.time_supplements.supplement_bands / overtime_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains 50% ordinary holiday and 55% holiday overtime bands; verify remuneration base and category and add an exact CCNL-specific test."
+    },
+    {
+      "id": "sunday_holiday_discontinuous_38",
+      "institute": "sunday_holiday",
+      "variant": "discontinuous_38",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 107"
+      },
+      "discriminant": "discontinuous_38",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/discontinuous_38 from Art. 107 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_impiegati_calendar",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_calendar",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 118"
+      },
+      "discriminant": "impiegati_calendar",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check work_rules.sunday_holidays.holidays against Art. 118 and add an exact collected CCNL-specific pytest test for sunday_holiday_impiegati_calendar."
+    },
+    {
+      "id": "sunday_holiday_impiegati_coincidence_26",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_coincidence_26",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 118"
+      },
+      "discriminant": "impiegati_coincidence_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "sunday_holiday_marriage_26th",
+      "institute": "sunday_holiday",
+      "variant": "marriage_26th",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 86"
+      },
+      "discriminant": "marriage_26th",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/marriage_26th from Art. 86 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_operai_coincident_26",
+      "institute": "sunday_holiday",
+      "variant": "operai_coincident_26",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 109"
+      },
+      "discriminant": "operai_coincident_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.sunday_holidays; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "sunday_holiday_patron_double",
+      "institute": "sunday_holiday",
+      "variant": "patron_double",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 109"
+      },
+      "discriminant": "patron_double",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/patron_double from Art. 109 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_shift_holiday_conversion",
+      "institute": "sunday_holiday",
+      "variant": "shift_holiday_conversion",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "shift_holiday_conversion",
+      "rule": "ccnl/lavanderie-industriali-assosistema:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/shift_holiday_conversion from Art. 62 B including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_life_cover_0_24",
+      "institute": "supplementary_pension",
+      "variant": "life_cover_0_24",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Art. 104"
+      },
+      "discriminant": "life_cover_0_24",
+      "rule": "ccnl/lavanderie-industriali-assosistema:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer Previmoda death/disability insurance contribution of 0.24% of ERN from May 2025 per signed renewal Art. 104; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_matched_2",
+      "institute": "supplementary_pension",
+      "variant": "matched_2",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 102"
+      },
+      "discriminant": "matched_2",
+      "rule": "ccnl/lavanderie-industriali-assosistema:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_pension/matched_2 from Art. 102 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_tfr_post1993_full",
+      "institute": "supplementary_pension",
+      "variant": "tfr_post1993_full",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 3"
+      },
+      "discriminant": "tfr_post1993_full",
+      "rule": "ccnl/lavanderie-industriali-assosistema:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_pension/tfr_post1993_full under Protocollo 3; collect variant-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_tfr_pre1993_2_percent",
+      "institute": "supplementary_pension",
+      "variant": "tfr_pre1993_2_percent",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 3"
+      },
+      "discriminant": "tfr_pre1993_2_percent",
+      "rule": "ccnl/lavanderie-industriali-assosistema:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_pension/tfr_pre1993_2_percent under Protocollo 3; collect variant-specific pytest node."
+    },
+    {
+      "id": "telework_equipment_employer_cost",
+      "institute": "telework_equipment",
+      "variant": "employer_cost",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 49, punto 5"
+      },
+      "discriminant": "employer_cost",
+      "rule": "ccnl/lavanderie-industriali-assosistema:telework_equipment",
+      "calculation": "telework_equipment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement telework_equipment/employer_cost from Art. 49, punto 5; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_appalto_exempt",
+      "institute": "termination_notice",
+      "variant": "appalto_exempt",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 18"
+      },
+      "discriminant": "appalto_exempt",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/appalto_exempt under Art. 18 with eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_apprentice_resignation",
+      "institute": "termination_notice",
+      "variant": "apprentice_resignation",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 45"
+      },
+      "discriminant": "apprentice_resignation",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice_resignation from Art. 45 and collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_death_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_indemnity",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 101"
+      },
+      "discriminant": "death_indemnity",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/death_indemnity from Art. 101 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_impiegati_b1",
+      "institute": "termination_notice",
+      "variant": "impiegati_b1",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 124"
+      },
+      "discriminant": "impiegati_b1",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_lavanderie_notice.py::test_the_b1_notice_by_category[impiegato-61-dismissal-length3-first_or_sixteenth]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "termination_notice_impiegati_seniority_area",
+      "institute": "termination_notice",
+      "variant": "impiegati_seniority_area",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 124"
+      },
+      "discriminant": "impiegati_seniority_area",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice; confirm all text values and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_operai_b1",
+      "institute": "termination_notice",
+      "variant": "operai_b1",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 114"
+      },
+      "discriminant": "operai_b1",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_lavanderie_notice.py::test_the_b1_notice_by_category[operaio-48-dismissal-length0-day_after]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "termination_notice_operai_seniority_area",
+      "institute": "termination_notice",
+      "variant": "operai_seniority_area",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 114"
+      },
+      "discriminant": "operai_seniority_area",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → work_rules.notice; confirm all text values and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 43"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/probation from Art. 43 and collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_sickness_expiry",
+      "institute": "termination_notice",
+      "variant": "sickness_expiry",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 84"
+      },
+      "discriminant": "sickness_expiry",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/sickness_expiry from Art. 84 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_suspension_over_15_days",
+      "institute": "termination_notice",
+      "variant": "suspension_over_15_days",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 106"
+      },
+      "discriminant": "suspension_over_15_days",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/suspension_over_15_days from Art. 106 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_home_7_4",
+      "institute": "termination_tfr",
+      "variant": "home_7_4",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 5"
+      },
+      "discriminant": "home_7_4",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/home_7_4 under Allegato 8, par. 5; collect variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_second_advance_70",
+      "institute": "termination_tfr",
+      "variant": "second_advance_70",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 100"
+      },
+      "discriminant": "second_advance_70",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/second_advance_70 from Art. 100 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_statutory_post_1990",
+      "institute": "termination_tfr",
+      "variant": "statutory_post_1990",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 99"
+      },
+      "discriminant": "statutory_post_1990",
+      "rule": "ccnl/lavanderie-industriali-assosistema:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/statutory_post_1990 from Art. 99 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_impiegati_proration",
+      "institute": "thirteenth_month",
+      "variant": "impiegati_proration",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 120"
+      },
+      "discriminant": "impiegati_proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.accrual_rule_by_category",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check parameters.accrual_rule_by_category against Art. 120 and add an exact collected CCNL-specific pytest test for thirteenth_month_impiegati_proration."
+    },
+    {
+      "id": "thirteenth_month_night_prorate",
+      "institute": "thirteenth_month",
+      "variant": "night_prorate",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 67"
+      },
+      "discriminant": "night_prorate",
+      "rule": "ccnl/lavanderie-industriali-assosistema:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/night_prorate from Art. 67 including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_operai_team_piecework",
+      "institute": "thirteenth_month",
+      "variant": "operai_team_piecework",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 111"
+      },
+      "discriminant": "operai_team_piecework",
+      "rule": "ccnl/lavanderie-industriali-assosistema:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the monthly 1.05% team premium accrual and the piecework December/last-four-weeks choice under Art. 111; add an exact CCNL-specific test. The bundle's generic additional_months=13 does not calculate either rule."
+    },
+    {
+      "id": "thirteenth_month_probation_accrual",
+      "institute": "thirteenth_month",
+      "variant": "probation_accrual",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 43"
+      },
+      "discriminant": "probation_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.additional_months / parameters.accrual_rule_by_category",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/lavanderie-industriali-assosistema.json → parameters.additional_months / parameters.accrual_rule_by_category; verify variant conditions and collect exact variant test."
+    },
+    {
+      "id": "time_bank_timely_48h_recovery",
+      "institute": "time_bank",
+      "variant": "timely_48h_recovery",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 64 b"
+      },
+      "discriminant": "timely_48h_recovery",
+      "rule": "ccnl/lavanderie-industriali-assosistema:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement time_bank/timely_48h_recovery from Art. 64 b including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "time_bank_voluntary_overtime",
+      "institute": "time_bank",
+      "variant": "voluntary_overtime",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "voluntary_overtime",
+      "rule": "ccnl/lavanderie-industriali-assosistema:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement time_bank/voluntary_overtime from Art. 62 D including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "transfer_allowance_family_half_or_full",
+      "institute": "transfer_allowance",
+      "variant": "family_half_or_full",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 77"
+      },
+      "discriminant": "family_half_or_full",
+      "rule": "ccnl/lavanderie-industriali-assosistema:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/family_half_or_full from Art. 77 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "transfer_allowance_return_within_five_years",
+      "institute": "transfer_allowance",
+      "variant": "return_within_five_years",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 77"
+      },
+      "discriminant": "return_within_five_years",
+      "rule": "ccnl/lavanderie-industriali-assosistema:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/return_within_five_years from Art. 77 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_expense_over_25km",
+      "institute": "travel_allowance",
+      "variant": "expense_over_25km",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 76"
+      },
+      "discriminant": "expense_over_25km",
+      "rule": "ccnl/lavanderie-industriali-assosistema:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/expense_over_25km from Art. 76 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_journey_23_percent",
+      "institute": "travel_allowance",
+      "variant": "journey_23_percent",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 76"
+      },
+      "discriminant": "journey_23_percent",
+      "rule": "ccnl/lavanderie-industriali-assosistema:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/journey_23_percent from Art. 76 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_members",
+      "institute": "union_dues",
+      "variant": "members",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 28"
+      },
+      "discriminant": "members",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/members under Art. 28 including limits and pay basis; collect variant-specific test."
+    },
+    {
+      "id": "union_dues_non_members",
+      "institute": "union_dues",
+      "variant": "non_members",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 4-6"
+      },
+      "discriminant": "non_members",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_dues",
+      "calculation": "union_dues",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No 2026–27 withholding: Art. 5 refers to Protocol 9's one-off December 2023 non-member deduction. A new signed agreement would be necessary to impose a new deduction."
+    },
+    {
+      "id": "union_dues_residual_at_termination",
+      "institute": "union_dues",
+      "variant": "residual_at_termination",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 28, modulo"
+      },
+      "discriminant": "residual_at_termination",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/residual_at_termination under Art. 28, modulo including limits and pay basis; collect variant-specific test."
+    },
+    {
+      "id": "union_dues_voluntary_fund",
+      "institute": "union_dues",
+      "variant": "voluntary_fund",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 4"
+      },
+      "discriminant": "voluntary_fund",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/voluntary_fund under Protocollo 4; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_assembly_10h",
+      "institute": "union_leave",
+      "variant": "assembly_10h",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 23"
+      },
+      "discriminant": "assembly_10h",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/assembly_10h under Art. 23 including limits and pay basis; collect variant-specific test."
+    },
+    {
+      "id": "union_leave_assembly_shift_premiums",
+      "institute": "union_leave",
+      "variant": "assembly_shift_premiums",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 23, chiarimento n. 1"
+      },
+      "discriminant": "assembly_shift_premiums",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/assembly_shift_premiums under Art. 23, chiarimento n. 1 including limits and pay basis; collect variant-specific test."
+    },
+    {
+      "id": "union_leave_elected_public_office",
+      "institute": "union_leave",
+      "variant": "elected_public_office",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 26"
+      },
+      "discriminant": "elected_public_office",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/elected_public_office under Art. 26 including limits and pay basis; collect variant-specific test."
+    },
+    {
+      "id": "union_leave_home_16_hours",
+      "institute": "union_leave",
+      "variant": "home_16_hours",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 8, par. 5/bis"
+      },
+      "discriminant": "home_16_hours",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/home_16_hours under Allegato 8, par. 5/bis; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_previmoda_elected",
+      "institute": "union_leave",
+      "variant": "previmoda_elected",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Protocollo 3"
+      },
+      "discriminant": "previmoda_elected",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/previmoda_elected under Protocollo 3; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_rsu_121_200_formula",
+      "institute": "union_leave",
+      "variant": "rsu_121_200_formula",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 9, par. 3"
+      },
+      "discriminant": "rsu_121_200_formula",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_121_200_formula under Allegato 9, par. 3; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_rsu_15_120",
+      "institute": "union_leave",
+      "variant": "rsu_15_120",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 20"
+      },
+      "discriminant": "rsu_15_120",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_15_120 under Art. 20 with eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_rsu_16_120_one_hour",
+      "institute": "union_leave",
+      "variant": "rsu_16_120_one_hour",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Allegato 9, par. 3"
+      },
+      "discriminant": "rsu_16_120_one_hour",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_16_120_one_hour under Allegato 9, par. 3; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_rsu_meeting",
+      "institute": "union_leave",
+      "variant": "rsu_meeting",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 10"
+      },
+      "discriminant": "rsu_meeting",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional daily RSU meeting leave and collect test."
+    },
+    {
+      "id": "union_leave_rsu_over_120",
+      "institute": "union_leave",
+      "variant": "rsu_over_120",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 20"
+      },
+      "discriminant": "rsu_over_120",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_over_120 under Art. 20 with eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_safety_rep_annual",
+      "institute": "union_leave",
+      "variant": "safety_rep_annual",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 33"
+      },
+      "discriminant": "safety_rep_annual",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/safety_rep_annual from Art. 33 and collect variant-specific test."
+    },
+    {
+      "id": "union_leave_safety_training",
+      "institute": "union_leave",
+      "variant": "safety_training",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 35"
+      },
+      "discriminant": "safety_training",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/safety_training from Art. 35 and collect variant-specific test."
+    },
+    {
+      "id": "union_leave_union_office_monthly",
+      "institute": "union_leave",
+      "variant": "union_office_monthly",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 24"
+      },
+      "discriminant": "union_office_monthly",
+      "rule": "ccnl/lavanderie-industriali-assosistema:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/union_office_monthly under Art. 24 including limits and pay basis; collect variant-specific test."
+    },
+    {
+      "id": "violence_leave_extra_three_months",
+      "institute": "violence_leave",
+      "variant": "extra_three_months",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 80"
+      },
+      "discriminant": "extra_three_months",
+      "rule": "ccnl/lavanderie-industriali-assosistema:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement violence_leave/extra_three_months from Art. 80 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "wage_assignment_one_fifth_net",
+      "institute": "wage_assignment",
+      "variant": "one_fifth_net",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 74"
+      },
+      "discriminant": "one_fifth_net",
+      "rule": "ccnl/lavanderie-industriali-assosistema:wage_assignment",
+      "calculation": "wage_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement wage_assignment/one_fifth_net from Art. 74 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "welfare_credit_fixed_term_2027",
+      "institute": "welfare_credit",
+      "variant": "fixed_term_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. Welfare"
+      },
+      "discriminant": "fixed_term_2027",
+      "rule": "ccnl/lavanderie-industriali-assosistema:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility for fixed-term employees with term >=6 months, exclude trial/unpaid leave; collect scenario."
+    },
+    {
+      "id": "welfare_credit_full_time_2027",
+      "institute": "welfare_credit",
+      "variant": "full_time_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. Welfare"
+      },
+      "discriminant": "full_time_2027",
+      "rule": "ccnl/lavanderie-industriali-assosistema:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 100 welfare credit by March 2027 for eligible workers, previous 12 months prorated (>=15 days full month), no TFR base; collect scenario."
+    },
+    {
+      "id": "welfare_credit_part_time_2027",
+      "institute": "welfare_credit",
+      "variant": "part_time_2027",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. Welfare"
+      },
+      "discriminant": "part_time_2027",
+      "rule": "ccnl/lavanderie-industriali-assosistema:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part-time fraction for EUR 100 welfare credit with eligibility and tenure; collect scenario."
+    },
+    {
+      "id": "work_clothes_replacement_40_percent",
+      "institute": "work_clothes",
+      "variant": "replacement_40_percent",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 41"
+      },
+      "discriminant": "replacement_40_percent",
+      "rule": "ccnl/lavanderie-industriali-assosistema:work_clothes",
+      "calculation": "work_clothes",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_clothes/replacement_40_percent from Art. 41 and collect variant-specific test."
+    },
+    {
+      "id": "work_hours_discontinuous_50_72",
+      "institute": "work_hours",
+      "variant": "discontinuous_50_72",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 107"
+      },
+      "discriminant": "discontinuous_50_72",
+      "rule": "ccnl/lavanderie-industriali-assosistema:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/discontinuous_50_72 from Art. 107 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "work_hours_drivers_47",
+      "institute": "work_hours",
+      "variant": "drivers_47",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 108"
+      },
+      "discriminant": "drivers_47",
+      "rule": "ccnl/lavanderie-industriali-assosistema:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/drivers_47 from Art. 108 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "work_hours_forty_week",
+      "institute": "work_hours",
+      "variant": "forty_week",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62"
+      },
+      "discriminant": "forty_week",
+      "rule": "ccnl/lavanderie-industriali-assosistema:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/forty_week from Art. 62 and collect variant-specific test."
+    },
+    {
+      "id": "work_hours_shift_6x6_36",
+      "institute": "work_hours",
+      "variant": "shift_6x6_36",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "shift_6x6_36",
+      "rule": "ccnl/lavanderie-industriali-assosistema:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/shift_6x6_36 from Art. 62 B including pay base, eligibility and limits; collect variant-specific test."
+    },
+    {
+      "id": "work_hours_shift_paid_break",
+      "institute": "work_hours",
+      "variant": "shift_paid_break",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 69"
+      },
+      "discriminant": "shift_paid_break",
+      "rule": "ccnl/lavanderie-industriali-assosistema:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/shift_paid_break from Art. 69 including amounts and eligibility; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_a1_to_a2_service",
+      "institute": "worker_category",
+      "variant": "a1_to_a2_service",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 54"
+      },
+      "discriminant": "a1_to_a2_service",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/a1_to_a2_service from Art. 54; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_acting_quadro_six_months",
+      "institute": "worker_category",
+      "variant": "acting_quadro_six_months",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 54"
+      },
+      "discriminant": "acting_quadro_six_months",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/acting_quadro_six_months from Art. 54 and collect variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_a1_a2_2026",
+      "institute": "worker_category",
+      "variant": "apprentice_a1_a2_2026",
+      "source": {
+        "document_id": "filctem-accordo-2026-05-19",
+        "section": "Rinnovo Art. 45"
+      },
+      "discriminant": "apprentice_a1_a2_2026",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement A1/A2 apprenticeship schedule, first 20 months and next 4, with optional transition assessment at month 9; collect test."
+    },
+    {
+      "id": "worker_category_completed_training",
+      "institute": "worker_category",
+      "variant": "completed_training",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 56"
+      },
+      "discriminant": "completed_training",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/completed_training from Art. 56 and collect variant-specific test."
+    },
+    {
+      "id": "worker_category_intermedio_impiegati",
+      "institute": "worker_category",
+      "variant": "intermedio_impiegati",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 59"
+      },
+      "discriminant": "intermedio_impiegati",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/intermedio_impiegati from Art. 59 and collect variant-specific test."
+    },
+    {
+      "id": "worker_category_quadro_d2",
+      "institute": "worker_category",
+      "variant": "quadro_d2",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 54"
+      },
+      "discriminant": "quadro_d2",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/quadro_d2 from Art. 54; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_ten_modules",
+      "institute": "worker_category",
+      "variant": "ten_modules",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 54"
+      },
+      "discriminant": "ten_modules",
+      "rule": "ccnl/lavanderie-industriali-assosistema:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ten_modules from Art. 54; collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_inail_net_100",
+      "institute": "workplace_injury",
+      "variant": "inail_net_100",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 85"
+      },
+      "discriminant": "inail_net_100",
+      "rule": "ccnl/lavanderie-industriali-assosistema:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/inail_net_100 from Art. 85 including conditions and values; collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_planned_shift_premiums",
+      "institute": "workplace_injury",
+      "variant": "planned_shift_premiums",
+      "source": {
+        "document_id": "cnel-245795-lavanderie-2023",
+        "section": "Art. 85, chiarimento"
+      },
+      "discriminant": "planned_shift_premiums",
+      "rule": "ccnl/lavanderie-industriali-assosistema:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/planned_shift_premiums from Art. 85, chiarimento including conditions and values; collect a variant-specific test."
+    }
+  ]
 }
