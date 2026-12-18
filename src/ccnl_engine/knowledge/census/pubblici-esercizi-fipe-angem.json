@@ -531,9 +531,9 @@
       "discriminant": "family",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 139 c. 1 (PDF p. 106): 'congedo straordinario retribuito' sized to the event, 'con un limite massimo di cinque giorni di calendario', plus up to three for distance: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as Turismo arts. 133-134)"
+      "remediation": "Implement rule and input facts for extraordinary_leave/family; collect a specific test."
     },
     {
       "id": "extraordinary_leave_student",
@@ -546,9 +546,9 @@
       "discriminant": "student",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 142 c. 2 (PDF p. 108): 'permessi retribuiti per un massimo di centocinquanta ore pro capite in un triennio': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as Turismo arts. 133-134); the triennial cap and the unit's pool are management limits, not pay"
+      "remediation": "Implement rule and input facts for extraordinary_leave/student; collect a specific test."
     },
     {
       "id": "fixed_term_alberghi_diurni_caution_withholding",
@@ -1010,9 +1010,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 138 c. 1 (PDF p. 106): 'congedo straordinario retribuito di quindici giorni di calendario per contrarre matrimonio o unione civile': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as Turismo arts. 133-134); the five extra days of c. 5 are unpaid and go in as an ordinary unpaid absence"
+      "remediation": "Implement rule and input facts for leave/marriage; collect a specific test."
     },
     {
       "id": "leave_percentualist_paid_permits",
@@ -1160,9 +1160,9 @@
       "discriminant": "coffee_break",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 150 (PDF p. 113): the morning and afternoon coffee 'non va calcolata a nessun effetto contrattuale' (c. 2): a benefit in kind with no amount on the payslip"
+      "remediation": "Implement meal_benefit/coffee_break per Articolo 150; collect a specific pytest node."
     },
     {
       "id": "meal_benefit_daily_meals",
@@ -2016,9 +2016,9 @@
       "discriminant": "uniforms",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:work_clothing",
       "calculation": "work_clothing",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 148 (PDF p. 113): special uniforms and protective clothing are 'a carico del datore di lavoro': a supply in kind, no amount on the payslip; the replacement charged for a lost item (c. 4) is a deduction the caller states as an ordinary one"
+      "remediation": "Implement work_clothing/uniforms per Articolo 148, including eligibility and amount; collect a variant-specific pytest node."
     },
     {
       "id": "worker_category_apprentice",
