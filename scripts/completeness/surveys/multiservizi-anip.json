@@ -1,0 +1,1024 @@
+{
+  "ccnl_id": "multiservizi-anip",
+  "texts": [
+    {
+      "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+      "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f",
+      "version": "CCNL 8 giugno 2021, riproduzione integrale con allegati",
+      "signed_on": "2021-06-08"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "five_six_day",
+      "clause": "Articolo 42",
+      "text": 0,
+      "page": 59,
+      "quote": "Il lavoratore che ha un’anzianità di 12 mesi presso l’impresa ha diritto ogni anno a un periodo di ferie pagate:",
+      "requirement_ids": [
+        "annual_leave_five_six_day"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "anip_2025_levels",
+      "clause": "Articolo 73",
+      "text": 0,
+      "page": 83,
+      "quote": "2            109              10,00 €       779,21 €    513,96 €     1.293,17 €      10,33 €",
+      "requirement_ids": [
+        "base_salary_anip_2025_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_grade",
+      "clause": "Articolo 12",
+      "text": 0,
+      "page": 39,
+      "quote": "Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di",
+      "requirement_ids": [
+        "base_salary_apprentice_grade"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "clause": "Articolo 19",
+      "text": 0,
+      "page": 42,
+      "quote": "Ai fini della determinazione della retribuzione oraria, il divisore mensile è 173.",
+      "requirement_ids": [
+        "base_salary_hourly_daily_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ipca_2021_2024_balance",
+      "clause": "Articolo 73",
+      "text": 0,
+      "page": 83,
+      "quote": "Nel mese di giugno 2025, indipendentemente dalla ultrattività o meno del presente C.C.N.L., le parti",
+      "requirement_ids": [
+        "base_salary_ipca_2021_2024_balance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ipca_annual_2026",
+      "clause": "Articolo 73-bis",
+      "text": 0,
+      "page": 84,
+      "quote": "Nel mese di giugno 2026, sulla base del medesimo indice, IPCA consuntivata per l’anno 2025, si procederà a",
+      "requirement_ids": [
+        "base_salary_ipca_annual_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "painting_cohort_param125",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 33,
+      "quote": "Retribuzione tabellare € 893,59 da luglio 2025, salvo quanto previsto all’art. 73 del C.C.N.L.",
+      "requirement_ids": [
+        "base_salary_painting_cohort_param125"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_health_param115",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 33,
+      "quote": "Retribuzione tabellare € 822,12 da luglio 2025, salvo quanto previsto all’art. 73 del C.C.N.L.",
+      "requirement_ids": [
+        "base_salary_school_health_param115"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "onbsi_threshold_20_hours",
+      "clause": "Articolo 66",
+      "text": 0,
+      "page": 76,
+      "quote": "Per i lavoratori a part-time inferiore a 20 ore settimanali gli importi di cui sopra sono",
+      "requirement_ids": [
+        "bilateral_funds_onbsi_threshold_20_hours"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "free_accommodation",
+      "clause": "Articolo 25",
+      "text": 0,
+      "page": 45,
+      "quote": "Al personale cui, per esigenze di servizio, la ditta chieda di restare a disposizione nei locali dell’azienda, la",
+      "requirement_ids": [
+        "board_lodging_free_accommodation"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Articolo 3",
+      "text": 0,
+      "page": 16,
+      "quote": "Gli importi dei nuovi elementi economici integrativi di cui ai commi precedenti sono variabili, non",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "duty_allowance",
+      "variant": "cash_handling",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 44,
+      "quote": "Al lavoratore che ha normalmente maneggio di denaro con oneri per errori verrà corrisposta un’indennità nella",
+      "requirement_ids": [
+        "duty_allowance_cash_handling"
+      ]
+    },
+    {
+      "id": "duty_allowance",
+      "variant": "difficult_work",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 43,
+      "quote": "Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o",
+      "requirement_ids": [
+        "duty_allowance_difficult_work"
+      ]
+    },
+    {
+      "id": "duty_allowance",
+      "variant": "industrial_premises",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 44,
+      "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà",
+      "requirement_ids": [
+        "duty_allowance_industrial_premises"
+      ]
+    },
+    {
+      "id": "duty_allowance",
+      "variant": "radiation",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 44,
+      "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta",
+      "requirement_ids": [
+        "duty_allowance_radiation"
+      ]
+    },
+    {
+      "id": "duty_allowance",
+      "variant": "underground",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 44,
+      "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà",
+      "requirement_ids": [
+        "duty_allowance_underground"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "global_accrual",
+      "clause": "Articolo 21",
+      "text": 0,
+      "page": 42,
+      "quote": "L’impresa corrisponderà entro il 15 luglio una 14° mensilità pari a una retribuzione globale mensile.",
+      "requirement_ids": [
+        "fourteenth_month_global_accrual"
+      ]
+    },
+    {
+      "id": "health_funds",
+      "variant": "asim_hours_and_enrolment",
+      "clause": "Articolo 69",
+      "text": 0,
+      "page": 80,
+      "quote": "a carico del datore di lavoro la seguente contribuzione:",
+      "requirement_ids": [
+        "health_funds_asim_hours_and_enrolment"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "bereavement",
+      "clause": "Articolo 35",
+      "text": 0,
+      "page": 53,
+      "quote": "Al lavoratore colpito da lutto familiare per la morte di un genitore, di un figlio, di un fratello o del coniuge,",
+      "requirement_ids": [
+        "leave_bereavement"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "birth",
+      "clause": "Articolo 35",
+      "text": 0,
+      "page": 53,
+      "quote": "In occasione della nascita di un figlio sarà concessa al lavoratore una giornata di permesso retribuita.",
+      "requirement_ids": [
+        "leave_birth"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "marriage_cohort",
+      "clause": "Articolo 35",
+      "text": 0,
+      "page": 53,
+      "quote": "Per i neo assunti a partire dal 1° giugno 2001, il congedo è pari a 15 giorni di calendario.",
+      "requirement_ids": [
+        "leave_marriage_cohort"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_40_hours",
+      "clause": "Articolo 42",
+      "text": 0,
+      "page": 59,
+      "quote": "A partire dal 1° gennaio 1986 l’orario di lavoro è ridotto di 40 ore annue, di norma attraverso il riconoscimento",
+      "requirement_ids": [
+        "leave_rol_40_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "student_exams",
+      "clause": "Articolo 37",
+      "text": 0,
+      "page": 55,
+      "quote": "2 giorni per ciascun esame universitario;",
+      "requirement_ids": [
+        "leave_student_exams"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "study_150_hours",
+      "clause": "Articolo 36",
+      "text": 0,
+      "page": 54,
+      "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro capite per triennio, utilizzabili",
+      "requirement_ids": [
+        "leave_study_150_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "union_officers_paid",
+      "clause": "Articolo 61",
+      "text": 0,
+      "page": 73,
+      "quote": "I dirigenti delle rappresentanze sindacali aziendali hanno diritto, per l’espletamento del loro mandato, a",
+      "requirement_ids": [
+        "leave_union_officers_paid"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "violence_90_plus_90",
+      "clause": "Articolo 52-bis",
+      "text": 0,
+      "page": 66,
+      "quote": "Sussistendo le condizioni di cui al comma 1 dell’art. 24 del d.lgs. citato e a richiesta della lavoratrice, il congedo",
+      "requirement_ids": [
+        "leave_violence_90_plus_90"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "impiegate_four_months",
+      "clause": "Articolo 52",
+      "text": 0,
+      "page": 66,
+      "quote": "corresponsione della retribuzione intera per i primi 4 mesi di assenza e di quanto previsto dalla normativa",
+      "requirement_ids": [
+        "maternity_impiegate_four_months"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "continuous_in_deferred_pay",
+      "clause": "Articolo 38",
+      "text": 0,
+      "page": 56,
+      "quote": "Nei soli casi di prestazione notturna continuativa, la relativa maggiorazione dovrà essere computata nei",
+      "requirement_ids": [
+        "night_work_continuous_in_deferred_pay"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "day_night_holiday",
+      "clause": "Articolo 38",
+      "text": 0,
+      "page": 55,
+      "quote": "Il lavoro straordinario e quello compiuto nei giorni festivi e in ore notturne deve essere compensato con le",
+      "requirement_ids": [
+        "overtime_day_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplementary_28",
+      "clause": "Articolo 33",
+      "text": 0,
+      "page": 51,
+      "quote": "Le ore di lavoro supplementare sono retribuite come ore ordinarie, incrementate ai sensi dell’art. 6, comma 2",
+      "requirement_ids": [
+        "overtime_part_time_supplementary_28"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "apprentice_minimum",
+      "clause": "Articolo 12",
+      "text": 0,
+      "page": 39,
+      "quote": "E' ammesso il rapporto di lavoro a tempo parziale per gli apprendisti, con orario di lavoro in misura non",
+      "requirement_ids": [
+        "part_time_apprentice_minimum"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_placement",
+      "clause": "Articolo 33",
+      "text": 0,
+      "page": 50,
+      "quote": "Per le sole ore prestate al di fuori degli orari concordati nell'atto di instaurazione del rapporto a tempo parziale,",
+      "requirement_ids": [
+        "part_time_elastic_placement"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "anip_joining_fee_5_16",
+      "clause": "Allegato 18",
+      "text": 0,
+      "page": 183,
+      "quote": "quota una-tantum paritetica al",
+      "requirement_ids": [
+        "pension_fund_anip_joining_fee_5_16"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "anip_previambiente_contribution",
+      "clause": "Articolo 54",
+      "text": 0,
+      "page": 67,
+      "quote": "l’1%, a carico dell’Azienda, calcolato su minimo tabellare ed indennità di contingenza alla data",
+      "requirement_ids": [
+        "pension_fund_anip_previambiente_contribution"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "historical_level_bases",
+      "clause": "Appendice Articolo 54",
+      "text": 0,
+      "page": 86,
+      "quote": "2°         € 893,30                    € 8,93",
+      "requirement_ids": [
+        "pension_fund_historical_level_bases"
+      ]
+    },
+    {
+      "id": "quadri_allowance",
+      "variant": "monthly",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 23,
+      "quote": "corrisposta ai lavoratori interessati una indennità di funzione di importo pari a € 25,82 mensili lorde",
+      "requirement_ids": [
+        "quadri_allowance_monthly"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_time",
+      "clause": "Allegato 8",
+      "text": 0,
+      "page": 122,
+      "quote": "Il periodo di apprendistato è computato ai fini dell’anzianità di servizio ai sensi dell’art. 22 del presente",
+      "requirement_ids": [
+        "seniority_apprentice_time"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_transfer",
+      "clause": "Articolo 4",
+      "text": 0,
+      "page": 19,
+      "quote": "il periodo di apprendistato già svolto, rispetto al quale l'azienda cessante è tenuta a fornire idonea",
+      "requirement_ids": [
+        "seniority_apprentice_transfer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati",
+      "clause": "Articolo 22",
+      "text": 0,
+      "page": 42,
+      "quote": "Gli impiegati per l’anzianità di servizio maturata presso una stessa impresa hanno diritto, per ogni biennio di",
+      "requirement_ids": [
+        "seniority_impiegati"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati_table",
+      "clause": "Appendice Articolo 22",
+      "text": 0,
+      "page": 85,
+      "quote": "2°        € 61,18              € 62,43             € 64,30              € 65,55             € 66,18",
+      "requirement_ids": [
+        "seniority_impiegati_table"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai_sector",
+      "clause": "Articolo 22",
+      "text": 0,
+      "page": 43,
+      "quote": "L’anzianità forfettaria di settore non sarà corrisposta per i primi quattro anni di anzianità nel settore.",
+      "requirement_ids": [
+        "seniority_operai_sector"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai_table",
+      "clause": "Appendice Articolo 22",
+      "text": 0,
+      "page": 85,
+      "quote": "6°                   € 82,99",
+      "requirement_ids": [
+        "seniority_operai_table"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_comporto",
+      "clause": "Articolo 11",
+      "text": 0,
+      "page": 36,
+      "quote": "In caso di malattia ed infortunio non sul lavoro la conservazione del posto per i lavoratori assenti con contratto",
+      "requirement_ids": [
+        "sickness_fixed_term_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_5_7_months",
+      "clause": "Articolo 51",
+      "text": 0,
+      "page": 65,
+      "quote": "corresponsione, ad integrazione dei trattamenti INPS, dell’intera retribuzione (stipendio e contingenza) per 5",
+      "requirement_ids": [
+        "sickness_impiegati_5_7_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_180_270_days",
+      "clause": "Articolo 51",
+      "text": 0,
+      "page": 65,
+      "quote": "a partire dal primo giorno lavorativo di assenza e fino al 180° giorno, un’integrazione del trattamento INPS",
+      "requirement_ids": [
+        "sickness_operai_180_270_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "rolling_comporto",
+      "clause": "Articolo 51",
+      "text": 0,
+      "page": 63,
+      "quote": "Il diritto alla conservazione del posto viene a cessare qualora il lavoratore anche con più periodi di infermità",
+      "requirement_ids": [
+        "sickness_rolling_comporto"
+      ]
+    },
+    {
+      "id": "sixth_day_work",
+      "variant": "premium",
+      "clause": "Articolo 30",
+      "text": 0,
+      "page": 47,
+      "quote": "Nel caso di prestazione nel 6° giorno sarà corrisposta la retribuzione globale oraria per le ore lavorate, con la",
+      "requirement_ids": [
+        "sixth_day_work_premium"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_rest",
+      "clause": "Articolo 41",
+      "text": 0,
+      "page": 58,
+      "quote": "Soltanto nel caso in cui le ricorrenze festive di cui alle lett. b) e c) cadano in giornata di riposo settimanale",
+      "requirement_ids": [
+        "sunday_holiday_coincident_rest"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "shifted_rest_day",
+      "clause": "Articolo 40",
+      "text": 0,
+      "page": 57,
+      "quote": "il lavoratore avrà diritto a un’indennità pari al 7% della retribuzione base di una giornata lavorativa.",
+      "requirement_ids": [
+        "sunday_holiday_shifted_rest_day"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "change_of_contract",
+      "clause": "Articolo 4",
+      "text": 0,
+      "page": 19,
+      "quote": "Per il personale coinvolto nel passaggio di appalto di cui al presente articolo l'azienda cessante è esonerata dal",
+      "requirement_ids": [
+        "termination_notice_change_of_contract"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_levels_tenure",
+      "clause": "Articolo 57",
+      "text": 0,
+      "page": 69,
+      "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un",
+      "requirement_ids": [
+        "termination_notice_impiegati_levels_tenure"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Articolo 57",
+      "text": 0,
+      "page": 69,
+      "quote": "Giorni 15 di calendario per gli operai di qualsiasi livello, a prescindere dalla loro anzianità di servizio.",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation",
+      "clause": "Articolo 8",
+      "text": 0,
+      "page": 21,
+      "quote": "Durante il periodo di prova la risoluzione del rapporto di lavoro potrà aver luogo da ciascuna delle parti in",
+      "requirement_ids": [
+        "termination_notice_probation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_end_month",
+      "clause": "Articolo 8",
+      "text": 0,
+      "page": 22,
+      "quote": "Qualora il licenziamento avvenga oltre i termini predetti, al lavoratore sarà corrisposta la retribuzione fino a",
+      "requirement_ids": [
+        "termination_notice_probation_end_month"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_elements",
+      "clause": "Articolo 55",
+      "text": 0,
+      "page": 68,
+      "quote": "Sono elementi utili ai fini della determinazione del trattamento di fine rapporto di lavoro gli istituti",
+      "requirement_ids": [
+        "termination_tfr_included_elements"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "global_accrual",
+      "clause": "Articolo 20",
+      "text": 0,
+      "page": 42,
+      "quote": "L’impresa corrisponderà una tredicesima mensilità pari alla retribuzione mensile globale percepita dal",
+      "requirement_ids": [
+        "thirteenth_month_global_accrual"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "multiperiod",
+      "clause": "Articolo 31",
+      "text": 0,
+      "page": 48,
+      "quote": "Ciascun lavoratore può far confluire in una \"banca individuale delle ore\" le ore di lavoro eccedenti la 45° ora,",
+      "requirement_ids": [
+        "time_bank_multiperiod"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "family_status",
+      "clause": "Articolo 29",
+      "text": 0,
+      "page": 46,
+      "quote": "È dovuta inoltre la indennità nella misura di 1/3 della retribuzione globale mensile al lavoratore celibe senza",
+      "requirement_ids": [
+        "transfer_allowance_family_status"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated_one_percent",
+      "clause": "Articolo 61",
+      "text": 0,
+      "page": 74,
+      "quote": "nella misura dell’1% della retribuzione tabellare e indennità di",
+      "requirement_ids": [
+        "union_dues_delegated_one_percent"
+      ]
+    },
+    {
+      "id": "work_interruption",
+      "variant": "operai_unannounced_70",
+      "clause": "Articolo 34",
+      "text": 0,
+      "page": 52,
+      "quote": "per le ore perdute, per le quali gli operai non vengono trattenuti a disposizione, non essendo stati",
+      "requirement_ids": [
+        "work_interruption_operai_unannounced_70"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_duration_current",
+      "clause": "Allegato 8, Durata",
+      "text": 0,
+      "page": 120,
+      "quote": "III     livello          30 mesi",
+      "requirement_ids": [
+        "worker_category_apprentice_duration_current"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_two_first_18_months",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 30,
+      "quote": "Appartengono altresì a questo livello, per i primi 18 mesi di effettivo servizio, gli impiegati esecutivi che",
+      "requirement_ids": [
+        "worker_category_level_two_first_18_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "machine_diameter_cohort",
+      "clause": "Allegato 11",
+      "text": 0,
+      "page": 147,
+      "quote": "macchine industriali, che vengono definite tutte quelle di diametro superiore a 60 cm. il cui uso determina",
+      "requirement_ids": [
+        "worker_category_machine_diameter_cohort"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "mixed_levels",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 22,
+      "quote": "Il lavoratore che svolge promiscuamente mansioni rientranti in livelli diversi è inquadrato al livello superiore",
+      "requirement_ids": [
+        "worker_category_mixed_levels"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "new_sector_nine_months",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 33,
+      "quote": "Appartengono altresì a questo livello i lavoratori del II livello di prima assunzione nel settore per i primi nove",
+      "requirement_ids": [
+        "worker_category_new_sector_nine_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "prior_apprenticeship_periods",
+      "clause": "Allegato 8",
+      "text": 0,
+      "page": 121,
+      "quote": "Il periodo di apprendistato effettuato presso altre aziende sarà computato presso la nuova, fatta salva",
+      "requirement_ids": [
+        "worker_category_prior_apprenticeship_periods"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "apprentice_training_paid",
+      "clause": "Allegato 8",
+      "text": 0,
+      "page": 122,
+      "quote": "La formazione si svolgerà, di norma, durante l’orario di lavoro e, qualora non sia possibile, sarà",
+      "requirement_ids": [
+        "working_time_apprentice_training_paid"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "discontinuous_forty_five",
+      "clause": "Articolo 32",
+      "text": 0,
+      "page": 49,
+      "quote": "Per i lavoratori rientranti nel presente articolo l'orario di lavoro contrattuale è fissato nella misura di 45 ore",
+      "requirement_ids": [
+        "working_time_discontinuous_forty_five"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai_100",
+      "clause": "Articolo 51",
+      "text": 0,
+      "page": 65,
+      "quote": "Nei casi di infortuni sul lavoro indennizzabili dall’INAIL, all’operaio sarà corrisposto il 100% della retribuzione",
+      "requirement_ids": [
+        "workplace_injury_operai_100"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "apprenticeship_training_forms",
+      "clause": "Allegato 9, piano formativo e profili impiegati",
+      "reason": "Moduli individuali vuoti e contenuti formativi; non stabiliscono paga diversa dalla disciplina di apprendistato.",
+      "text": 0,
+      "page": 133,
+      "quote": "PIANO FORMATIVO INDIVIDUALE"
+    },
+    {
+      "institute": "apprenticeship_training_profiles",
+      "clause": "Allegato 9",
+      "reason": "Descrizioni dei programmi didattici e profili, senza nuovi importi rispetto all’inquadramento e all’accordo dell’allegato 8.",
+      "text": 0,
+      "page": 124,
+      "quote": "I contenuti della formazione, tra loro connessi e complementari e finalizzati alla comprensione dei"
+    },
+    {
+      "institute": "asim_historical_arrears",
+      "clause": "Allegato 15, verbale 16 e 29 luglio 2014",
+      "reason": "Rateizzazione degli arretrati ASIM per luglio 2013–giugno 2014, non una nuova trattenuta del 2026.",
+      "text": 0,
+      "page": 172,
+      "quote": "Le imprese provvederanno a versare al Fondo ASIM il contributo previsto dall'articolo 69"
+    },
+    {
+      "institute": "asim_statutes",
+      "clause": "Allegato 16, artt. 1–14",
+      "reason": "Regole di amministrazione del fondo; contribuzione dei dipendenti indicata dall’art. 69, nessun salario aggiuntivo.",
+      "text": 0,
+      "page": 180,
+      "quote": "In via ordinaria costituiscono entrate del Fondo:"
+    },
+    {
+      "institute": "canteen_request",
+      "clause": "Articolo 63",
+      "reason": "Impegno a richiedere alle stazioni appaltanti un servizio mensa; non stabilisce un rimborso né un buono pasto.",
+      "text": 0,
+      "page": 75,
+      "quote": "Le aziende si impegnano a richiedere alle stazioni appaltanti, informandone le Organizzazioni sindacali, servizi"
+    },
+    {
+      "institute": "conciliation",
+      "clause": "Articolo 60",
+      "reason": "Modalità procedurali di conciliazione e arbitrato; non stabilisce un importo dovuto in paga.",
+      "text": 0,
+      "page": 71,
+      "quote": "Il tentativo di conciliazione viene svolto con libertà di forme, anche tramite più riunioni, e deve esaurirsi entro"
+    },
+    {
+      "institute": "confapi_pension_agreement",
+      "clause": "Allegato 19",
+      "reason": "Applicabile ai dipendenti di imprese aderenti a Unionservizi-Confapi, non alla sola ANIP oggetto del survey.",
+      "text": 0,
+      "page": 184,
+      "quote": "per la parte delle imprese aderenti a UnionServizi/Confapi"
+    },
+    {
+      "institute": "covid_2020_notice",
+      "clause": "Avviso comune 23 giugno 2020",
+      "reason": "Dichiarazione storica di politica sanitaria e appalti nel 2020; nessun importo individuale dovuto nel 2026–2027.",
+      "text": 0,
+      "page": 87,
+      "quote": "A partire dal 20 aprile 2020 si sono incontrate in videoconferenza per esaminare la situazione del settore delle"
+    },
+    {
+      "institute": "disability_hiring_circular",
+      "clause": "Allegato 30, circolare 77/2001",
+      "reason": "Modalità di computo della quota di assunzione obbligatoria di disabili nel cambio appalto, non una formula retributiva.",
+      "text": 0,
+      "page": 246,
+      "quote": "il numero dei lavoratori acquisito non sia considerato ai fini del computo della quota d’obbligo di lavoratori disabili."
+    },
+    {
+      "institute": "disciplinary_fines",
+      "clause": "Articoli 46–47",
+      "reason": "Sanzioni per infrazioni e relative procedure, non retribuzione dovuta al dipendente.",
+      "text": 0,
+      "page": 61,
+      "quote": "Il datore di lavoro non potrà adottare alcun provvedimento disciplinare nei confronti del lavoratore senza"
+    },
+    {
+      "institute": "edar_2007_separate_payment",
+      "clause": "Allegato 20",
+      "reason": "EDAR come elemento generale cessato dal 1 giugno 2011; i soli importi personali residui sono già considerati nell’art. 22.",
+      "text": 0,
+      "page": 185,
+      "quote": "Con decorrenza dal 1° giugno 2011 l’EDAR di cui all’accordo 19/12/2007 cesserà di essere erogato;"
+    },
+    {
+      "institute": "equalisation_element",
+      "clause": "Articolo 3",
+      "reason": "Elemento di garanzia erogabile nel luglio 2013 per il periodo 2010–2012; non dovuto nel 2026–2027.",
+      "text": 0,
+      "page": 16,
+      "quote": "l’azienda erogherà,"
+    },
+    {
+      "institute": "fixed_term_staffing",
+      "clause": "Articolo 11",
+      "reason": "Durate e limiti numerici regolano assunzioni; nessun importo addizionale dovuto ai lavoratori.",
+      "text": 0,
+      "page": 35,
+      "quote": "Il contratto può avere una durata superiore, ma comunque non eccedente i 24 mesi, solo in presenza di almeno"
+    },
+    {
+      "institute": "historical_1998_increments",
+      "clause": "Allegato 7",
+      "reason": "Clausola riferita esclusivamente a incrementi con decorrenza 1998, già assorbiti dai successivi minimi.",
+      "text": 0,
+      "page": 118,
+      "quote": "CLAUSOLA ATTUATIVA DEGLI AUMENTI ECONOMICI"
+    },
+    {
+      "institute": "historical_procurement_decrees",
+      "clause": "Allegati 4–6",
+      "reason": "Decreti sul costo degli appalti 2011–2012 e impegni ministeriali del 2007, non importi dovuti individualmente nel 2026.",
+      "text": 0,
+      "page": 111,
+      "quote": "Determinazione del costo orario del lavoro per il personale dipendente da imprese esercenti servizi di pulizia"
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Articolo 2",
+      "reason": "Incontri informativi tra imprese e rappresentanze sindacali; nessuna erogazione retributiva.",
+      "text": 0,
+      "page": 12,
+      "quote": "Annualmente, a livello regionale e/o provinciale su richiesta di una delle parti saranno effettuati incontri fra i"
+    },
+    {
+      "institute": "ministerial_procurement_cost_decrees",
+      "clause": "Allegati 1–3",
+      "reason": "Decreti sul costo medio orario per gare pubbliche del 2013–2022, non nuovi minimi retributivi individuali applicabili nel 2026.",
+      "text": 0,
+      "page": 106,
+      "quote": "Il costo medio orario del lavoro per il personale dipendente da imprese esercenti servizi di pulizia,"
+    },
+    {
+      "institute": "onbsi_collection_circular",
+      "clause": "Allegato 14, circolare INPS 42/2011",
+      "reason": "Istruzioni amministrative F24/UniEmens sulla riscossione ONBSI; la cifra dovuta è quella già indicata dall’art. 66.",
+      "text": 0,
+      "page": 169,
+      "quote": "Il versamento di tali contributi avverrà tramite il modello F24, utilizzando il"
+    },
+    {
+      "institute": "onbsi_statutes",
+      "clause": "Allegato 12, artt. 1–8",
+      "reason": "Statuto dell’ente bilaterale e rinvio al contributo già disciplinato dall’art. 66; nessun ulteriore importo al lavoratore.",
+      "text": 0,
+      "page": 150,
+      "quote": "L’Organismo nazionale bilaterale è finanziato con le modalità stabilite dal CCNL per i Dipendenti delle imprese"
+    },
+    {
+      "institute": "procurement_code_2023",
+      "clause": "Allegato 26, D.Lgs. 36/2023 artt. 11, 57, 60",
+      "reason": "Clausole sociali, liquidazione di crediti e revisione del prezzo dell’appalto, non un nuovo salario CCNL.",
+      "text": 0,
+      "page": 210,
+      "quote": "Nei documenti di gara iniziali delle procedure di affidamento è obbligatorio l’inserimento delle clausole di"
+    },
+    {
+      "institute": "procurement_notice_2011",
+      "clause": "Avviso comune 31 maggio 2011",
+      "reason": "Richieste di interventi sulla legalità degli appalti; non obbligazioni di busta paga del 2026.",
+      "text": 0,
+      "page": 91,
+      "quote": "le Parti concordano di chiedere al legislatore una modifica della normativa in esame, per ottenere un"
+    },
+    {
+      "institute": "safety_training_agreement_2011",
+      "clause": "Allegato 31, accordo Stato-Regioni 21 dicembre 2011",
+      "reason": "Organizzazione della formazione sulla sicurezza, non un importo ANIP dovuto in paga; il tempo formativo è trattato dalla legge e dall’allegato 8.",
+      "text": 0,
+      "page": 250,
+      "quote": "Per ciascun corso si dovrà prevedere:"
+    },
+    {
+      "institute": "scope",
+      "clause": "Articolo 1",
+      "reason": "Definisce il perimetro di applicazione e non una somma dovuta in busta paga.",
+      "text": 0,
+      "page": 10,
+      "quote": "Il presente Contratto Collettivo Nazionale di Lavoro disciplina in maniera unitaria per tutto il territorio della"
+    },
+    {
+      "institute": "statutory_apprenticeship_extract",
+      "clause": "Allegato 22, D.Lgs. 81/2015 artt. 41–47",
+      "reason": "Riproduzione della legge nazionale; i livelli e la paga dell’apprendistato professionalizzante ANIP sono nell’accordo dell’allegato 8. Altri apprendistati sono disciplinati da legge, regione e protocolli formativi, non da una cifra ANIP qui.",
+      "text": 0,
+      "page": 191,
+      "quote": "Per le ore di formazione svolte nella istituzione formativa il datore di lavoro e' esonerato da ogni obbligo"
+    },
+    {
+      "institute": "statutory_part_time_fallback",
+      "clause": "Allegato 28, D.Lgs. 81/2015 art. 6",
+      "reason": "Maggiorazione suppletiva del 15% prevista soltanto se il contratto collettivo non disciplina il lavoro supplementare; ANIP art. 33 lo disciplina.",
+      "text": 0,
+      "page": 229,
+      "quote": "Nel caso in cui il contratto collettivo applicato al rapporto di lavoro non disciplini il lavoro supplementare,"
+    },
+    {
+      "institute": "statutory_safety_extract",
+      "clause": "Allegato 25, D.Lgs. 81/2008 artt. 2, 15, 26",
+      "reason": "Riproduzione di obblighi nazionali di sicurezza; nessuna retribuzione aggiuntiva CCNL.",
+      "text": 0,
+      "page": 200,
+      "quote": "Le misure relative alla sicurezza, all'igiene ed alla salute durante il lavoro non devono in nessun caso"
+    },
+    {
+      "institute": "statutory_strike_law",
+      "clause": "Allegato 29, legge 146/1990 artt. 1–12",
+      "reason": "Riproduzione della legge sui servizi pubblici essenziali e disciplina dello sciopero; eventuali sanzioni non sono paga dovuta ai dipendenti ANIP.",
+      "text": 0,
+      "page": 233,
+      "quote": "Allo scopo di contemperare l'esercizio del diritto di sciopero con il godimento dei diritti della persona,"
+    },
+    {
+      "institute": "statutory_working_time_extract",
+      "clause": "Allegato 27, D.Lgs. 66/2003 artt. 1–7",
+      "reason": "Riproduzione della normativa generale sui tempi di lavoro; la maggiorazione ANIP è negli artt. 30 e 38 del CCNL.",
+      "text": 0,
+      "page": 220,
+      "quote": "Il lavoro straordinario deve essere computato a parte e compensato con le maggiorazioni retributive previste"
+    },
+    {
+      "institute": "strike_code_2002",
+      "clause": "Codice sciopero, artt. 1–13",
+      "reason": "Disciplina procedurale di sciopero e prestazioni indispensabili; non introduce maggiorazioni retributive.",
+      "text": 0,
+      "page": 97,
+      "quote": "prima della proclamazione dello sciopero, le parti"
+    },
+    {
+      "institute": "temporary_work_quota",
+      "clause": "Articolo 16",
+      "reason": "Limite complessivo di utilizzo della somministrazione e dei contratti a termine; non istituisce paga.",
+      "text": 0,
+      "page": 40,
+      "quote": "Le parti convengono che i contratti di somministrazione e i contratti a tempo determinato, fatto salvo quanto"
+    },
+    {
+      "institute": "territorial_obt_statute",
+      "clause": "Allegato 13, artt. 1–11",
+      "reason": "Statuto-tipo di un organismo territoriale; il finanziamento rinvia ai contributi contrattuali o a separati accordi locali, senza cifra retributiva aggiuntiva.",
+      "text": 0,
+      "page": 159,
+      "quote": "OBT ......................... è finanziato attraverso i contributi versati dalle aziende e dai lavoratori secondo quanto"
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 259 PDF pages of the Filcams reproduction of the CCNL of 2021 and its annexes read and decided by hand. Not certified: the signed CNEL deposits could not be downloaded as PDF, so the reproduction is not checked against the signed text; the 2025 renewal is not signed by ANIP and is not applied."
+}

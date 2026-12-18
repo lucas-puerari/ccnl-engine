@@ -48,6 +48,7 @@ def _run(*events: ShiftWorkEvent | NightShiftEvent | StandbyEvent) -> PeriodResu
     )
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 def test_month_of_on_call_turns_and_night_shifts() -> None:
     """Two full turns, six hours, and three eight-hour night shifts.
 
@@ -81,6 +82,7 @@ def test_out_of_range_turn_is_not_paid(hours: str) -> None:
         _run(StandbyEvent(date(2026, 7, 3), StandbyKind.HOURS, Decimal(hours)))
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 def test_ordinary_night_hours_use_the_same_fixed_rate() -> None:
     """Five ordinary hours worked at night pay 5 * 2.74 = EUR 13.70."""
     result = _run(NightShiftEvent(date(2026, 7, 3), hours=Decimal(5)))

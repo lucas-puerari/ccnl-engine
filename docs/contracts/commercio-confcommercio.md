@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 102 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 103 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -109,6 +109,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | claude-opus-5-5 (ai) | The work injury of the operatori di vendita, protocol art. 12 of the 2026 text. | confirmed | Art. 12 (PDF pp. 497-498) names 'infortunio o malattia' in its first sentence and the Chiarimento a verbale makes the treatment inclusive of the INAIL indemnity; the bands follow the table of the sickness rules of the same levels. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The paid permits of the operatori di vendita, protocol art. 6 of the 2026 text. | confirmed | Art. 6 (PDF pp. 493-494): four days for the abolished holidays and nine more days a year, with no threshold of headcount and no ramp; the week of art. 4 is of five days. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The deduction of a late arrival, arts. 215, 239 and 240 of the 2026 text. | confirmed | Art. 240: a late arrival is deducted at the pay of the time lost; art. 215 sets the hourly quota at 1/168 for the 40-hour week; art. 239: an unjustified absence deducts a daily quota (1/26, art. 214) per day. |
+| 2026-12-18 | claude-opus-5-5 (ai) | The Sunday allowance of the agenti immobiliari FIMAA, protocol 4 art. 3 of the 2026 text. | confirmed | Protocol 4 art. 3 (PDF p. 527): in localities of tourist interest, sea, lake, mountain and spa resorts, Sunday work takes 10% of the paga base conglobata of art. 216 for every hour worked, the compensatory rest standing; elsewhere the protocol sets no Sunday rule. |
 
 ## Salary table
 
