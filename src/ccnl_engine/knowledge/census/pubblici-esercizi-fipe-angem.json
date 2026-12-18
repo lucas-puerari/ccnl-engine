@@ -1907,9 +1907,9 @@
       "discriminant": "membership",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_contributions",
       "calculation": "union_contributions",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 53 (p. 56): union dues withheld on the worker's delega, at the rate the union sets: no contractual rate, a net deduction the caller states; consistent with the Commercio survey exclusion of union dues"
+      "remediation": "trattenuta sindacale su delega almeno 1% paga base e contingenza; implement eligibility and calculation, add a collected variant-specific test."
     },
     {
       "id": "union_leave_annex_m_representatives",
