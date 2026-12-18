@@ -1,5 +1,1375 @@
 {
   "schema_version": 1,
   "ccnl_id": "ooss-unsic-confsal",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_all",
+      "institute": "annual_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 44"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "annual_leave_five_day",
+      "institute": "annual_leave",
+      "variant": "five_day",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 44, III"
+      },
+      "discriminant": "five_day",
+      "rule": "",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 44, III annual_leave/five_day; collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_recalled",
+      "institute": "annual_leave",
+      "variant": "recalled",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 44, X"
+      },
+      "discriminant": "recalled",
+      "rule": "",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 44, X annual_leave/recalled; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_destination_five",
+      "institute": "base_salary",
+      "variant": "apprentice_destination_five",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, durata convenzionale"
+      },
+      "discriminant": "apprentice_destination_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_apprentice_destination_four_first",
+      "institute": "base_salary",
+      "variant": "apprentice_destination_four_first",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, durata convenzionale"
+      },
+      "discriminant": "apprentice_destination_four_first",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_apprentice_destination_four_second",
+      "institute": "base_salary",
+      "variant": "apprentice_destination_four_second",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, durata convenzionale"
+      },
+      "discriminant": "apprentice_destination_four_second",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_apprentice_destination_three_first",
+      "institute": "base_salary",
+      "variant": "apprentice_destination_three_first",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, durata convenzionale"
+      },
+      "discriminant": "apprentice_destination_three_first",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_apprentice_destination_three_second",
+      "institute": "base_salary",
+      "variant": "apprentice_destination_three_second",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, durata convenzionale"
+      },
+      "discriminant": "apprentice_destination_three_second",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_apprentice_higher_training",
+      "institute": "base_salary",
+      "variant": "apprentice_higher_training",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, alta formazione"
+      },
+      "discriminant": "apprentice_higher_training",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, alta formazione base_salary/apprentice_higher_training; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_part_time",
+      "institute": "base_salary",
+      "variant": "apprentice_part_time",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, apprendistato e part time"
+      },
+      "discriminant": "apprentice_part_time",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, apprendistato e part time base_salary/apprentice_part_time; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_qualification_training",
+      "institute": "base_salary",
+      "variant": "apprentice_qualification_training",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, qualifica e diploma"
+      },
+      "discriminant": "apprentice_qualification_training",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, qualifica e diploma base_salary/apprentice_qualification_training; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_underclassification",
+      "institute": "base_salary",
+      "variant": "apprentice_underclassification",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, disposizioni comuni, 5"
+      },
+      "discriminant": "apprentice_underclassification",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_caf_caa_profiles",
+      "institute": "base_salary",
+      "variant": "caf_caa_profiles",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 4"
+      },
+      "discriminant": "caf_caa_profiles",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 4 profile selection and test."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, IV"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, III"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_intermittent_worked",
+      "institute": "base_salary",
+      "variant": "intermittent_worked",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 21, VI"
+      },
+      "discriminant": "intermittent_worked",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/intermittent_worked from Art. 21, VI; add a variant-specific collected test."
+    },
+    {
+      "id": "base_salary_levels_2026",
+      "institute": "base_salary",
+      "variant": "levels_2026",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, V"
+      },
+      "discriminant": "levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_levels_2027",
+      "institute": "base_salary",
+      "variant": "levels_2027",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, V"
+      },
+      "discriminant": "levels_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 27"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The level rates are present and compensation/element/services.py scales the monthly chain by weekly/full-time hours; add a collected ooss-unsic-confsal Art. 27 part-time salary test (including the relevant 2026 hours)."
+    },
+    {
+      "id": "base_salary_patronato_profiles",
+      "institute": "base_salary",
+      "variant": "patronato_profiles",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 3"
+      },
+      "discriminant": "patronato_profiles",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 3 profile selection and test."
+    },
+    {
+      "id": "base_salary_protected_demoted",
+      "institute": "base_salary",
+      "variant": "protected_demoted",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 24, V"
+      },
+      "discriminant": "protected_demoted",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 24, V base_salary/protected_demoted; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_reduced_hours_company",
+      "institute": "base_salary",
+      "variant": "reduced_hours_company",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 25, III"
+      },
+      "discriminant": "reduced_hours_company",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 25, III base_salary/reduced_hours_company; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_smart_work",
+      "institute": "base_salary",
+      "variant": "smart_work",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 33, IV"
+      },
+      "discriminant": "smart_work",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 33, IV base_salary/smart_work; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_superior_duties",
+      "institute": "base_salary",
+      "variant": "superior_duties",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 24, II"
+      },
+      "discriminant": "superior_duties",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 24, II base_salary/superior_duties; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_superminimum_absorption",
+      "institute": "base_salary",
+      "variant": "superminimum_absorption",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 59"
+      },
+      "discriminant": "superminimum_absorption",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 59 base_salary/superminimum_absorption; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_training_fund_profiles",
+      "institute": "base_salary",
+      "variant": "training_fund_profiles",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 5"
+      },
+      "discriminant": "training_fund_profiles",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 5 profile selection and test."
+    },
+    {
+      "id": "base_salary_union_profiles",
+      "institute": "base_salary",
+      "variant": "union_profiles",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 2"
+      },
+      "discriminant": "union_profiles",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 2 base_salary/union_profiles; collect a variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_employer_contractual_assistance",
+      "institute": "bilateral_funds",
+      "variant": "employer_contractual_assistance",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 10"
+      },
+      "discriminant": "employer_contractual_assistance",
+      "rule": "",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/employer_contractual_assistance from Art. 10; add a variant-specific collected test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 5, VII.b"
+      },
+      "discriminant": "company",
+      "rule": "",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company from Art. 5, VII.b; add a variant-specific collected test."
+    },
+    {
+      "id": "company_supplement_company_agreement",
+      "institute": "company_supplement",
+      "variant": "company_agreement",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, I.e"
+      },
+      "discriminant": "company_agreement",
+      "rule": "",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept applicable company or individual agreement facts, calculate company_supplement/company_agreement and its effects on other institutions; collect a specific test."
+    },
+    {
+      "id": "company_supplement_individual_superminimum",
+      "institute": "company_supplement",
+      "variant": "individual_superminimum",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, I.d"
+      },
+      "discriminant": "individual_superminimum",
+      "rule": "",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept applicable company or individual agreement facts, calculate company_supplement/individual_superminimum and its effects on other institutions; collect a specific test."
+    },
+    {
+      "id": "company_supplement_prior_favorable",
+      "institute": "company_supplement",
+      "variant": "prior_favorable",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 3"
+      },
+      "discriminant": "Existing more favorable company, territorial or individual treatment",
+      "rule": "",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept prior individual and company agreements, compare total treatment and preserve any positive difference; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "fine",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 65"
+      },
+      "discriminant": "fine",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 65 disciplinary_deduction/fine; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_precautionary",
+      "institute": "disciplinary_deduction",
+      "variant": "precautionary",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 68"
+      },
+      "discriminant": "precautionary",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 68 disciplinary_deduction/precautionary; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 65"
+      },
+      "discriminant": "suspension",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 65 disciplinary_deduction/suspension; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_unjustified_absence",
+      "institute": "disciplinary_deduction",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 69"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 69 disciplinary_deduction/unjustified_absence; collect a variant-specific test."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 62"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "fourteenth_month_monthly_instalments",
+      "institute": "fourteenth_month",
+      "variant": "monthly_instalments",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 62, II"
+      },
+      "discriminant": "monthly_instalments",
+      "rule": "",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 62, II fourteenth_month/monthly_instalments; collect a variant-specific test."
+    },
+    {
+      "id": "function_allowance_company_responsible",
+      "institute": "function_allowance",
+      "variant": "company_responsible",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 58, I.c"
+      },
+      "discriminant": "company_responsible",
+      "rule": "",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept applicable company or individual agreement facts, calculate function_allowance/company_responsible and its effects on other institutions; collect a specific test."
+    },
+    {
+      "id": "intermittent_availability_guaranteed",
+      "institute": "intermittent_availability",
+      "variant": "guaranteed",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 21, VII"
+      },
+      "discriminant": "guaranteed",
+      "rule": "",
+      "calculation": "intermittent_availability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement intermittent_availability/guaranteed from Art. 21, VII; add a variant-specific collected test."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 47, II"
+      },
+      "discriminant": "full_pay",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 47, II maternity/full_pay; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_all",
+      "institute": "overtime",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 26, IV"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace 2023 15%/20% and night/holiday overtime bands with 2026 flat 25% of gross hourly pay, plus time-bank option; test. Existing bundle field is partial or obsolete and does not compute the 2026 clause."
+    },
+    {
+      "id": "overtime_union_director_exempt",
+      "institute": "overtime",
+      "variant": "union_director_exempt",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 32, II"
+      },
+      "discriminant": "union_director_exempt",
+      "rule": "",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 32, II overtime/union_director_exempt; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_apprentice_compulsory_training",
+      "institute": "paid_leave",
+      "variant": "apprentice_compulsory_training",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, obblighi del datore"
+      },
+      "discriminant": "apprentice_compulsory_training",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, obblighi del datore paid_leave/apprentice_compulsory_training; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_election",
+      "institute": "paid_leave",
+      "variant": "election",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 9"
+      },
+      "discriminant": "election",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/election from Art. 9; add a variant-specific collected test."
+    },
+    {
+      "id": "paid_leave_family_emergency",
+      "institute": "paid_leave",
+      "variant": "family_emergency",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 36"
+      },
+      "discriminant": "family_emergency",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 36 paid_leave/family_emergency; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 41"
+      },
+      "discriminant": "marriage",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 41 paid_leave/marriage; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_marrow_donation",
+      "institute": "paid_leave",
+      "variant": "marrow_donation",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 39"
+      },
+      "discriminant": "marrow_donation",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 39 paid_leave/marrow_donation; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_medical_visits",
+      "institute": "paid_leave",
+      "variant": "medical_visits",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 38"
+      },
+      "discriminant": "medical_visits",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 38 paid_leave/medical_visits; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_relocation",
+      "institute": "paid_leave",
+      "variant": "relocation",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 55"
+      },
+      "discriminant": "relocation",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 55 paid_leave/relocation; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_rol",
+      "institute": "paid_leave",
+      "variant": "rol",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 34"
+      },
+      "discriminant": "rol",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 34 paid_leave/rol; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 35"
+      },
+      "discriminant": "study",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 35 paid_leave/study; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_study_exam",
+      "institute": "paid_leave",
+      "variant": "study_exam",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 35, IV"
+      },
+      "discriminant": "study_exam",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 35, IV paid_leave/study_exam; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 7"
+      },
+      "discriminant": "union_assembly",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_assembly from Art. 7; add a variant-specific collected test."
+    },
+    {
+      "id": "paid_leave_union_officer",
+      "institute": "paid_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 8"
+      },
+      "discriminant": "union_officer",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_officer from Art. 8; add a variant-specific collected test."
+    },
+    {
+      "id": "paternity_extra_three_days",
+      "institute": "paternity",
+      "variant": "extra_three_days",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 48, II"
+      },
+      "discriminant": "extra_three_days",
+      "rule": "",
+      "calculation": "paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 48, II paternity/extra_three_days; collect a variant-specific test."
+    },
+    {
+      "id": "relocation_moving",
+      "institute": "relocation",
+      "variant": "moving",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 55"
+      },
+      "discriminant": "moving",
+      "rule": "",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 55 relocation/moving; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_apprentice_retained",
+      "institute": "seniority",
+      "variant": "apprentice_retained",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, computo anzianità"
+      },
+      "discriminant": "apprentice_retained",
+      "rule": "",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, computo anzianità seniority/apprentice_retained; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_triennial",
+      "institute": "seniority",
+      "variant": "triennial",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 60"
+      },
+      "discriminant": "triennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, malattia e infortunio"
+      },
+      "discriminant": "apprentice",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, malattia e infortunio sickness/apprentice; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_comporto_200_730",
+      "institute": "sickness",
+      "variant": "comporto_200_730",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 52"
+      },
+      "discriminant": "comporto_200_730",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace 180 days in 365 with 200 days in 730; exclude certified serious conditions and test. Existing bundle field is partial or obsolete and does not compute the 2026 clause."
+    },
+    {
+      "id": "sickness_day_21_180",
+      "institute": "sickness",
+      "variant": "day_21_180",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 51, I"
+      },
+      "discriminant": "day_21_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "sickness_day_4_20",
+      "institute": "sickness",
+      "variant": "day_4_20",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 51, I"
+      },
+      "discriminant": "day_4_20",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 51, I sickness/day_4_20; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_protected",
+      "institute": "sickness",
+      "variant": "protected",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 51, II"
+      },
+      "discriminant": "protected",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 51, II sickness/protected; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_waiting_first_four",
+      "institute": "sickness",
+      "variant": "waiting_first_four",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 51, I"
+      },
+      "discriminant": "waiting_first_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.carenza_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads the 100% waiting-day integration, but the bundle does not limit it to the first four annual episodes; model the episode counter and add a collected ooss-unsic-confsal Art. 51 test for first and fifth episodes."
+    },
+    {
+      "id": "sunday_holiday_protected_absence",
+      "institute": "sunday_holiday",
+      "variant": "protected_absence",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 45, III"
+      },
+      "discriminant": "protected_absence",
+      "rule": "",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 45, III sunday_holiday/protected_absence; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_scheduled",
+      "institute": "sunday_holiday",
+      "variant": "scheduled",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 45"
+      },
+      "discriminant": "scheduled",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model contract-paid holidays including the new 4 October, locally selected patron day and any company additional holiday, separately from statutory Sunday premium. Existing bundle field is partial or obsolete and does not compute the 2026 clause."
+    },
+    {
+      "id": "supplemental_work_horizontal",
+      "institute": "supplemental_work",
+      "variant": "horizontal",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 28, II"
+      },
+      "discriminant": "horizontal",
+      "rule": "",
+      "calculation": "supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 28, II supplemental_work/horizontal; collect a variant-specific test."
+    },
+    {
+      "id": "supplemental_work_vertical_mixed",
+      "institute": "supplemental_work",
+      "variant": "vertical_mixed",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 28, III"
+      },
+      "discriminant": "vertical_mixed",
+      "rule": "",
+      "calculation": "supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 28, III supplemental_work/vertical_mixed; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, disposizioni comuni, 4"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, disposizioni comuni, 4 termination_notice/apprentice_end; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprentice_probation",
+      "institute": "termination_notice",
+      "variant": "apprentice_probation",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, periodo di prova"
+      },
+      "discriminant": "apprentice_probation",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, periodo di prova termination_notice/apprentice_probation; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_employee_omission",
+      "institute": "termination_notice",
+      "variant": "employee_omission",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 71, V"
+      },
+      "discriminant": "employee_omission",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 71, V termination_notice/employee_omission; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_employer_omission",
+      "institute": "termination_notice",
+      "variant": "employer_omission",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 71, III"
+      },
+      "discriminant": "employer_omission",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Dismissal bands are read by termination/notice indemnity settlement; add a collected ooss-unsic-confsal Art. 71(III) test of the actual omitted notice and the 2026 band."
+    },
+    {
+      "id": "termination_notice_good_cause",
+      "institute": "termination_notice",
+      "variant": "good_cause",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 70"
+      },
+      "discriminant": "good_cause",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 70 termination_notice/good_cause; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_level_one_five_to_ten",
+      "institute": "termination_notice",
+      "variant": "level_one_five_to_ten",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 71, I"
+      },
+      "discriminant": "level_one_five_to_ten",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-1-61-dismissal-0-55-None]"
+      ],
+      "remediation": "Recheck the 2026 notice band on renewal."
+    },
+    {
+      "id": "termination_notice_level_six_over_ten",
+      "institute": "termination_notice",
+      "variant": "level_six_over_ten",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 71, I"
+      },
+      "discriminant": "level_six_over_ten",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-6-121-dismissal-0-30-None]"
+      ],
+      "remediation": "Recheck the 2026 notice band on renewal."
+    },
+    {
+      "id": "termination_notice_levels_tenure",
+      "institute": "termination_notice",
+      "variant": "levels_tenure",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 71"
+      },
+      "discriminant": "levels_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine selects tenure bands, but level V still uses the obsolete V–VI 20/25/30 days rather than the 2026 IV–V 30/35/40 days, and resignation bands are missing; correct both and collect ooss-unsic-confsal tests across levels and tenures."
+    },
+    {
+      "id": "termination_notice_probation_exempt",
+      "institute": "termination_notice",
+      "variant": "probation_exempt",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 19, II"
+      },
+      "discriminant": "probation_exempt",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/probation_exempt from Art. 19, II; add a variant-specific collected test."
+    },
+    {
+      "id": "termination_tfr_accrual",
+      "institute": "termination_tfr",
+      "variant": "accrual",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 72"
+      },
+      "discriminant": "accrual",
+      "rule": "",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 72 termination_tfr/accrual; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_advance",
+      "institute": "termination_tfr",
+      "variant": "advance",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 72, IV"
+      },
+      "discriminant": "advance",
+      "rule": "",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 72, IV termination_tfr/advance; collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 61"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+    },
+    {
+      "id": "thirteenth_month_prorata",
+      "institute": "thirteenth_month",
+      "variant": "prorata",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 61, III"
+      },
+      "discriminant": "prorata",
+      "rule": "src/ccnl_engine/knowledge/agreement/ooss-unsic-confsal.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The >15-day accrual threshold is read by extra_month/qualification/services.py and 14 months are configured; add a collected ooss-unsic-confsal Art. 61(III) test for prorated thirteenth pay."
+    },
+    {
+      "id": "time_bank_residual_on_termination",
+      "institute": "time_bank",
+      "variant": "residual_on_termination",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 29, IV"
+      },
+      "discriminant": "residual_on_termination",
+      "rule": "",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 29, IV time_bank/residual_on_termination; collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_agreed",
+      "institute": "travel_allowance",
+      "variant": "agreed",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 54, II"
+      },
+      "discriminant": "agreed",
+      "rule": "",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 54, II travel_allowance/agreed; collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_documented",
+      "institute": "travel_expenses",
+      "variant": "documented",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 54, II"
+      },
+      "discriminant": "documented",
+      "rule": "",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 54, II travel_expenses/documented; collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_overnight",
+      "institute": "travel_expenses",
+      "variant": "overnight",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 54, III"
+      },
+      "discriminant": "overnight",
+      "rule": "",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 54, III travel_expenses/overnight; collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_own_car",
+      "institute": "travel_expenses",
+      "variant": "own_car",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 54, IV"
+      },
+      "discriminant": "own_car",
+      "rule": "",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 54, IV travel_expenses/own_car; collect a variant-specific test."
+    },
+    {
+      "id": "violence_leave_protected",
+      "institute": "violence_leave",
+      "variant": "protected",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 42"
+      },
+      "discriminant": "protected",
+      "rule": "",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 42 violence_leave/protected; collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_accident_day",
+      "institute": "workplace_injury",
+      "variant": "accident_day",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 53, III"
+      },
+      "discriminant": "accident_day",
+      "rule": "",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 53, III workplace_injury/accident_day; collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Appendice 1, malattia e infortunio"
+      },
+      "discriminant": "apprentice",
+      "rule": "",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Appendice 1, malattia e infortunio workplace_injury/apprentice; collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_subsequent",
+      "institute": "workplace_injury",
+      "variant": "subsequent",
+      "source": {
+        "document_id": "cnel-v925-2026-03-26",
+        "section": "Art. 53, IV"
+      },
+      "discriminant": "subsequent",
+      "rule": "",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 53, IV workplace_injury/subsequent; collect a variant-specific test."
+    }
+  ]
 }
