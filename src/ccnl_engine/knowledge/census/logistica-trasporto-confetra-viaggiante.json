@@ -1818,9 +1818,11 @@
       "discriminant": "delegated (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for union_dues_delegated in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck work_rules.union_dues against art. 41 parte III (pp. 58-59: at least 1% of the minimo tabellare conglobato on every payment, 13th and 14th included) at the next renewal; a higher share the delegation states is not modelled"
     },
     {
       "id": "unpaid_leave_addiction",

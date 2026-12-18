@@ -1996,7 +1996,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "1e6aa91119d9aec3adb4d557cc82698c8fa571d68ecdf91f7250345205207226",
+    "source_hash": "358668af5cb1b27ce07a187fefc1a999a0dc0e9765836d94eb9d90e170474cb5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2810,6 +2810,46 @@
           }
         }
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-11-11",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-2022-decoded.pdf",
+                  "title": "Art. 93",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                },
+                "page": "26",
+                "section": "Art. 21 - Versamenti dei contributi sindacali",
+                "quote": "l’ammontare del contributo sindacale espresso in percentuale, nella msura dell’1%, calcolato sull’elemento retributivo nazionale in vigore alle singole scadenze mensili"
+              },
+              "transformation": "1% of the elemento retributivo nazionale of each month (the bundle base salary); the delegation form on p. 27 states 'per 13 mensilità'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T16:00:00Z",
+                "effective_from": "2024-11-11",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              },
+              "note": "Read on the page images of pp. 26-27. The delegation runs from the month after it is handed in, which the caller states as union_dues_from. At level 8 the ERN includes the 51.65 function allowance, which the bundle pays apart: the dues there are 0.52 short. The rule starts with the bundle's first pay table."
+            }
+          }
+        ]
+      },
+      "reference": "month",
+      "payments": 13
     }
   },
   "verification": {

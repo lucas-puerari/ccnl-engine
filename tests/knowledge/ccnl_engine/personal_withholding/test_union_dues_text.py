@@ -1,4 +1,4 @@
-"""Union dues withheld on a signed delegation, as four CCNLs set them.
+"""Union dues withheld on a signed delegation, as eight CCNLs set them.
 
 - FIPE art. 53 c. 1 (CCNL of 8 February 2018, p. 56): "non sarà inferiore
   all'1% della paga base e contingenza in atto al primo gennaio di ciascun
@@ -10,14 +10,30 @@
   quota mensile pari all'1% della paga base e contingenza per 12
   mensilità";
 - Gas acqua art. 8 c. 3 (CCNL of 8 May 2025, p. 28): "l'1% sui minimi
-  tabellari integrati", withheld "di norma mensilmente".
+  tabellari integrati", withheld "di norma mensilmente";
+- Logistica art. 41 parte III (testo unico 2025, pp. 58-59), for both of its
+  bundles: "non potrà essere inferiore all'1% del minimo tabellare
+  conglobato", "su tutte le mensilità (comprese 13ª e 14ª)";
+- Tessile SMI art. 21 (p. 26): "nella msura dell'1%, calcolato
+  sull'elemento retributivo nazionale in vigore alle singole scadenze
+  mensili", on 13 payments as the delegation form of p. 27 states;
+- Multiservizi art. 61 C (p. 74): "nella misura dell'1% della retribuzione
+  tabellare e indennità di contingenza per 14 mensilità".
 
 July 2026, a delegation from January:
 - FIPE level 5: 1% of 1543.86 on 1 January = 15.44, on the July payslip
   (1580.09 since June) and on the quattordicesima;
 - Turismo level 4: 1% of 1660.69 on 1 January = 16.61, the same;
 - Sanità privata level C: 1% of 1803.61 = 18.04, none on the tredicesima;
-- Gas acqua level 3: 1% of 2191.09 = 21.91, none on the tredicesima.
+- Gas acqua level 3: 1% of 2191.09 = 21.91, none on the tredicesima;
+- Logistica level 5: 1% of 1761.64 = 17.62, also on the quattordicesima;
+  the EDR of 2021 is no minimo conglobato;
+- Logistica viaggiante L110: 1% of 1646.32 = 16.46, also on the
+  tredicesima;
+- Tessile SMI operaio level 3: 1% of 1853.17 = 18.53, also on the
+  tredicesima;
+- Multiservizi operaio level 3: 1% of 843.55 + 515.42 of contingenza =
+  13.59, also on the quattordicesima; the EDR is out of the base.
 The dues come off the net only: the gross and the taxes do not change.
 """
 
@@ -48,6 +64,7 @@ def _run(
     level: str,
     run: PayrollRun | None = None,
     start: date | None = date(2026, 1, 1),
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
 ) -> PeriodResult:
     result = calculate_period(
         PeriodCalculationRequest(
@@ -56,7 +73,7 @@ def _run(
             payment_date=date(2026, 7, 27),
             ccnl_id=ccnl_id,
             level_code=level,
-            category=WorkerCategory.IMPIEGATO,
+            category=category,
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
             union_dues_from=start,
@@ -80,34 +97,60 @@ def _dues(result: PeriodResult) -> Decimal:
     )
 
 
+_OP = WorkerCategory.OPERAIO
+_IMP = WorkerCategory.IMPIEGATO
+
+
 @pytest.mark.parametrize(
-    ("ccnl_id", "level", "extra", "dues", "on_extra"),
+    ("ccnl_id", "level", "category", "extra", "dues", "on_extra"),
     [
-        ("pubblici-esercizi-fipe-angem", "5", "fourteenth", "15.44", "15.44"),
-        ("turismo-federalberghi", "4", "fourteenth", "16.61", "16.61"),
-        ("sanita-privata-aiop-aris", "C", "thirteenth", "18.04", "0"),
-        ("gas-acqua-utilitalia", "3", "thirteenth", "21.91", "0"),
+        ("pubblici-esercizi-fipe-angem", "5", _IMP, "fourteenth", "15.44", "15.44"),
+        ("turismo-federalberghi", "4", _IMP, "fourteenth", "16.61", "16.61"),
+        ("sanita-privata-aiop-aris", "C", _IMP, "thirteenth", "18.04", "0"),
+        ("gas-acqua-utilitalia", "3", _IMP, "thirteenth", "21.91", "0"),
+        ("logistica-trasporto-confetra", "5", _IMP, "fourteenth", "17.62", "17.62"),
+        (
+            "logistica-trasporto-confetra-viaggiante",
+            "L110",
+            _OP,
+            "thirteenth",
+            "16.46",
+            "16.46",
+        ),
+        ("tessile-smi", "3", _OP, "thirteenth", "18.53", "18.53"),
+        ("multiservizi-anip", "3", _OP, "fourteenth", "13.59", "13.59"),
     ],
     ids=[
         "pubblici-esercizi-fipe-angem",
         "turismo-federalberghi",
         "sanita-privata-aiop-aris",
         "gas-acqua-utilitalia",
+        "logistica-trasporto-confetra",
+        "logistica-trasporto-confetra-viaggiante",
+        "tessile-smi",
+        "multiservizi-anip",
     ],
 )
 def test_the_dues_of_the_ccnl_come_off_the_net(
-    ccnl_id: str, level: str, extra: str, dues: str, on_extra: str
+    ccnl_id: str,
+    level: str,
+    category: WorkerCategory,
+    extra: str,
+    dues: str,
+    on_extra: str,
 ) -> None:
     """The monthly payslip, then the extra month the CCNL counts or not."""
-    plain = _run(ccnl_id, level, start=None)
-    delegated = _run(ccnl_id, level)
+    plain = _run(ccnl_id, level, start=None, category=category)
+    delegated = _run(ccnl_id, level, category=category)
     extra_run = getattr(PayrollRun, extra)(year=2026, payment_month=7)
 
     assert _dues(plain) == Decimal(0)
     assert _dues(delegated) == Decimal(dues)
     assert delegated.period_gross == plain.period_gross
     assert delegated.period_net == plain.period_net - Decimal(dues)
-    assert _dues(_run(ccnl_id, level, extra_run)) == Decimal(on_extra)
+    assert _dues(_run(ccnl_id, level, extra_run, category=category)) == Decimal(
+        on_extra
+    )
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
