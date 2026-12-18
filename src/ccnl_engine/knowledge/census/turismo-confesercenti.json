@@ -1,5 +1,4199 @@
 {
   "schema_version": 1,
   "ccnl_id": "turismo-confesercenti",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "all_inclusive_pay_seasonal_local_agreement",
+      "institute": "all_inclusive_pay",
+      "variant": "seasonal_local_agreement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 15-16"
+      },
+      "discriminant": "seasonal_local_agreement",
+      "rule": "ccnl/turismo-confesercenti:all_inclusive_pay",
+      "calculation": "all_inclusive_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement all_inclusive_pay/seasonal_local_agreement per Artt. 15-16, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "annual_leave_twenty_six_days",
+      "institute": "annual_leave",
+      "variant": "twenty_six_days",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 136-137"
+      },
+      "discriminant": "twenty_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+    },
+    {
+      "id": "base_salary_agency_general_september_2026",
+      "institute": "base_salary",
+      "variant": "agency_general_september_2026",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z3 2024 agencies"
+      },
+      "discriminant": "agency_general_september_2026",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/agency_general_september_2026 per Allegato Z3 2024 agencies, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_agency_small_2026_table",
+      "institute": "base_salary",
+      "variant": "agency_small_2026_table",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 404-405"
+      },
+      "discriminant": "agency_small_2026_table",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/agency_small_2026_table per Artt. 404-405, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_agency_small_reduction",
+      "institute": "base_salary",
+      "variant": "agency_small_reduction",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 401-403"
+      },
+      "discriminant": "agency_small_reduction",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/agency_small_reduction per Artt. 401-403, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_agency_small_september_2026",
+      "institute": "base_salary",
+      "variant": "agency_small_september_2026",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z3 2024 small agencies"
+      },
+      "discriminant": "agency_small_september_2026",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/agency_small_september_2026 per Allegato Z3 2024 small agencies, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_alberghi_camper_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "alberghi_camper_levels_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 159"
+      },
+      "discriminant": "alberghi_camper_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_subsectors.py::test_each_section_pays_its_table[None-1412.60]"
+      ],
+      "remediation": "Collected test exercises level 7 in June 2026 only; add collected scenarios covering the other levels and tranches before claiming this entire variant implemented."
+    },
+    {
+      "id": "base_salary_apprentice_long_professional_profiles",
+      "institute": "base_salary",
+      "variant": "apprentice_long_professional_profiles",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato 4"
+      },
+      "discriminant": "apprentice_long_professional_profiles",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/apprentice_long_professional_profiles per Allegato 4, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_beach_contingency_by_level",
+      "institute": "base_salary",
+      "variant": "beach_contingency_by_level",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 360-361"
+      },
+      "discriminant": "beach_contingency_by_level",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/beach_contingency_by_level per Artt. 360-361, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_beach_third_fourth_class_reduction",
+      "institute": "base_salary",
+      "variant": "beach_third_fourth_class_reduction",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 361-363"
+      },
+      "discriminant": "beach_third_fourth_class_reduction",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/beach_third_fourth_class_reduction per Artt. 361-363, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_bingo_non_absorbable_allowance",
+      "institute": "base_salary",
+      "variant": "bingo_non_absorbable_allowance",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato R Bingo artt. 2-3"
+      },
+      "discriminant": "bingo_non_absorbable_allowance",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/bingo_non_absorbable_allowance per Allegato R Bingo artt. 2-3, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_camping_small_reduction",
+      "institute": "base_salary",
+      "variant": "camping_small_reduction",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 275"
+      },
+      "discriminant": "camping_small_reduction",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/camping_small_reduction per Art. 275, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_catering_2027_tranches",
+      "institute": "base_salary",
+      "variant": "catering_2027_tranches",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 collective catering June/Dec 2027"
+      },
+      "discriminant": "catering_2027_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_catering_change_of_operator_guarantee",
+      "institute": "base_salary",
+      "variant": "catering_change_of_operator_guarantee",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 339"
+      },
+      "discriminant": "catering_change_of_operator_guarantee",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/catering_change_of_operator_guarantee per Art. 339, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_catering_mensa_cohort_six_super_transition",
+      "institute": "base_salary",
+      "variant": "catering_mensa_cohort_six_super_transition",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 285"
+      },
+      "discriminant": "catering_mensa_cohort_six_super_transition",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/catering_mensa_cohort_six_super_transition per Art. 285, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_catering_mensa_six_super_fifteen_months",
+      "institute": "base_salary",
+      "variant": "catering_mensa_six_super_fifteen_months",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments classification"
+      },
+      "discriminant": "catering_mensa_six_super_fifteen_months",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/catering_mensa_six_super_fifteen_months per Public establishments classification, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_catering_september_2026",
+      "institute": "base_salary",
+      "variant": "catering_september_2026",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 collective catering Sept 2025-2026"
+      },
+      "discriminant": "catering_september_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_collective_catering_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "collective_catering_levels_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 159"
+      },
+      "discriminant": "collective_catering_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+    },
+    {
+      "id": "base_salary_contingency_general_by_level",
+      "institute": "base_salary",
+      "variant": "contingency_general_by_level",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato B"
+      },
+      "discriminant": "contingency_general_by_level",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/contingency_general_by_level per Allegato B, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_daily_divisor_twenty_six",
+      "institute": "base_salary",
+      "variant": "daily_divisor_twenty_six",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 155-158"
+      },
+      "discriminant": "daily_divisor_twenty_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.absence_rules.daily_divisor_method and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_extra_balneari_twenty_percent",
+      "institute": "base_salary",
+      "variant": "extra_balneari_twenty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 161"
+      },
+      "discriminant": "extra_balneari_twenty_percent",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/extra_balneari_twenty_percent per Art. 161, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_extra_worker_default_hourly",
+      "institute": "base_salary",
+      "variant": "extra_worker_default_hourly",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 160-161"
+      },
+      "discriminant": "extra_worker_default_hourly",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/extra_worker_default_hourly per Artt. 160-161, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_higher_education_apprentice",
+      "institute": "base_salary",
+      "variant": "higher_education_apprentice",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 76-77"
+      },
+      "discriminant": "higher_education_apprentice",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/higher_education_apprentice per Artt. 76-77, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hostels_no_small_hotel_reduction",
+      "institute": "base_salary",
+      "variant": "hostels_no_small_hotel_reduction",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 241-244"
+      },
+      "discriminant": "hostels_no_small_hotel_reduction",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hostels_no_small_hotel_reduction per Artt. 241-244, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_commis_diploma_or_fifteen_months",
+      "institute": "base_salary",
+      "variant": "hotel_commis_diploma_or_fifteen_months",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 244 hotel classification"
+      },
+      "discriminant": "hotel_commis_diploma_or_fifteen_months",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_commis_diploma_or_fifteen_months per Art. 244 hotel classification, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_commis_first_fifteen_months_sixth",
+      "institute": "base_salary",
+      "variant": "hotel_commis_first_fifteen_months_sixth",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 244 hotel classification"
+      },
+      "discriminant": "hotel_commis_first_fifteen_months_sixth",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_commis_first_fifteen_months_sixth per Art. 244 hotel classification, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_general_2026_2027_tranches",
+      "institute": "base_salary",
+      "variant": "hotel_general_2026_2027_tranches",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z1 2024 hotel table"
+      },
+      "discriminant": "hotel_general_2026_2027_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_hotel_one_two_star_reductions",
+      "institute": "base_salary",
+      "variant": "hotel_one_two_star_reductions",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 228-229"
+      },
+      "discriminant": "hotel_one_two_star_reductions",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_one_two_star_reductions per Artt. 228-229, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_outsourced_existing_worker_guarantee",
+      "institute": "base_salary",
+      "variant": "hotel_outsourced_existing_worker_guarantee",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 239"
+      },
+      "discriminant": "hotel_outsourced_existing_worker_guarantee",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_outsourced_existing_worker_guarantee per Art. 239, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_outsourced_staff_pay_floor",
+      "institute": "base_salary",
+      "variant": "hotel_outsourced_staff_pay_floor",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Appalto di servizi"
+      },
+      "discriminant": "hotel_outsourced_staff_pay_floor",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_outsourced_staff_pay_floor per Appalto di servizi, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_outsourced_successive_contract",
+      "institute": "base_salary",
+      "variant": "hotel_outsourced_successive_contract",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Appalto di servizi"
+      },
+      "discriminant": "hotel_outsourced_successive_contract",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_outsourced_successive_contract per Appalto di servizi, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hotel_small_and_extra_2026_2027",
+      "institute": "base_salary",
+      "variant": "hotel_small_and_extra_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z1 hotel 2024 minori ed extra"
+      },
+      "discriminant": "hotel_small_and_extra_2026_2027",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hotel_small_and_extra_2026_2027 per Allegato Z1 hotel 2024 minori ed extra, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_hourly_divisor_172",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_172",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 158"
+      },
+      "discriminant": "hourly_divisor_172",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+    },
+    {
+      "id": "base_salary_maitre_service_share_supplement",
+      "institute": "base_salary",
+      "variant": "maitre_service_share_supplement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 312-316"
+      },
+      "discriminant": "maitre_service_share_supplement",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/maitre_service_share_supplement per Artt. 312-316, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_night_venue_service_rates",
+      "institute": "base_salary",
+      "variant": "night_venue_service_rates",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 324-327"
+      },
+      "discriminant": "night_venue_service_rates",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/night_venue_service_rates per Artt. 324-327, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_probation_minimum",
+      "institute": "base_salary",
+      "variant": "probation_minimum",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 112-113"
+      },
+      "discriminant": "probation_minimum",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/probation_minimum per Artt. 112-113, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_professional_apprentice",
+      "institute": "base_salary",
+      "variant": "professional_apprentice",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 64-66"
+      },
+      "discriminant": "professional_apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_pubblici_esercizi_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "pubblici_esercizi_levels_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 159"
+      },
+      "discriminant": "pubblici_esercizi_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_subsectors.py::test_each_section_pays_its_table[pubblici_esercizi-1390.20]"
+      ],
+      "remediation": "Collected test exercises level 7 in June 2026 only; add collected scenarios covering the other levels and tranches before claiming this entire variant implemented."
+    },
+    {
+      "id": "base_salary_public_establishments_contingency_by_level",
+      "institute": "base_salary",
+      "variant": "public_establishments_contingency_by_level",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 305"
+      },
+      "discriminant": "public_establishments_contingency_by_level",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/public_establishments_contingency_by_level per Art. 305, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_public_establishments_december_2027",
+      "institute": "base_salary",
+      "variant": "public_establishments_december_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 2024 general Dec 2027/catering"
+      },
+      "discriminant": "public_establishments_december_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_public_establishments_extra_hourly_2026_2027",
+      "institute": "base_salary",
+      "variant": "public_establishments_extra_hourly_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 minori December 2027 and extra"
+      },
+      "discriminant": "public_establishments_extra_hourly_2026_2027",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/public_establishments_extra_hourly_2026_2027 per Allegato Z2 minori December 2027 and extra, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_public_establishments_general_2026_2027",
+      "institute": "base_salary",
+      "variant": "public_establishments_general_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 2024 general June 2024-2025"
+      },
+      "discriminant": "public_establishments_general_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_public_establishments_june_2026_2027",
+      "institute": "base_salary",
+      "variant": "public_establishments_june_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 2024 general June 2026-2027"
+      },
+      "discriminant": "public_establishments_june_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_public_establishments_small_june_2026",
+      "institute": "base_salary",
+      "variant": "public_establishments_small_june_2026",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 minori June 2026"
+      },
+      "discriminant": "public_establishments_small_june_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_public_establishments_small_june_2027",
+      "institute": "base_salary",
+      "variant": "public_establishments_small_june_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 minori June 2027"
+      },
+      "discriminant": "public_establishments_small_june_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_public_establishments_small_reduction",
+      "institute": "base_salary",
+      "variant": "public_establishments_small_reduction",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato Z2 small public 2024-2025"
+      },
+      "discriminant": "public_establishments_small_reduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_public_establishments_third_fourth_class_reduction",
+      "institute": "base_salary",
+      "variant": "public_establishments_third_fourth_class_reduction",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 302-304"
+      },
+      "discriminant": "public_establishments_third_fourth_class_reduction",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/public_establishments_third_fourth_class_reduction per Artt. 302-304, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_qualification_apprentice",
+      "institute": "base_salary",
+      "variant": "qualification_apprentice",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 72-76"
+      },
+      "discriminant": "qualification_apprentice",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/qualification_apprentice per Artt. 72-76, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_agency_september_2026_increase",
+      "institute": "base_salary",
+      "variant": "renewal_agency_september_2026_increase",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Agency pay increases"
+      },
+      "discriminant": "renewal_agency_september_2026_increase",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_agency_september_2026_increase per Agency pay increases, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_agency_small_september_2026",
+      "institute": "base_salary",
+      "variant": "renewal_agency_small_september_2026",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Agency and smaller agency pay tables"
+      },
+      "discriminant": "renewal_agency_small_september_2026",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_agency_small_september_2026 per Agency and smaller agency pay tables, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_catering_december_2027",
+      "institute": "base_salary",
+      "variant": "renewal_catering_december_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal catering December 2027"
+      },
+      "discriminant": "renewal_catering_december_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_catering_september_2025",
+      "institute": "base_salary",
+      "variant": "renewal_catering_september_2025",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal catering September 2025"
+      },
+      "discriminant": "renewal_catering_september_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_catering_september_2026",
+      "institute": "base_salary",
+      "variant": "renewal_catering_september_2026",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal catering September 2026"
+      },
+      "discriminant": "renewal_catering_september_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_extra_worker_2026_2027_hourly",
+      "institute": "base_salary",
+      "variant": "renewal_extra_worker_2026_2027_hourly",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments extra worker rates"
+      },
+      "discriminant": "renewal_extra_worker_2026_2027_hourly",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_extra_worker_2026_2027_hourly per Public establishments extra worker rates, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_hotel_extra_2026_2027_hourly",
+      "institute": "base_salary",
+      "variant": "renewal_hotel_extra_2026_2027_hourly",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel extra wages"
+      },
+      "discriminant": "renewal_hotel_extra_2026_2027_hourly",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_hotel_extra_2026_2027_hourly per Hotel extra wages, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_hotel_full_2026_2027_table",
+      "institute": "base_salary",
+      "variant": "renewal_hotel_full_2026_2027_table",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel pay table"
+      },
+      "discriminant": "renewal_hotel_full_2026_2027_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_hotel_may_2026_increase",
+      "institute": "base_salary",
+      "variant": "renewal_hotel_may_2026_increase",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Fixed term and hotel increases"
+      },
+      "discriminant": "renewal_hotel_may_2026_increase",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_hotel_small_2026_2027_table",
+      "institute": "base_salary",
+      "variant": "renewal_hotel_small_2026_2027_table",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel small pay table"
+      },
+      "discriminant": "renewal_hotel_small_2026_2027_table",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_hotel_small_2026_2027_table per Hotel small pay table, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_public_establishments_2024_table",
+      "institute": "base_salary",
+      "variant": "renewal_public_establishments_2024_table",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments wages"
+      },
+      "discriminant": "renewal_public_establishments_2024_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_establishments_december_2027",
+      "institute": "base_salary",
+      "variant": "renewal_public_establishments_december_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public establishments Dec 2027/catering"
+      },
+      "discriminant": "renewal_public_establishments_december_2027",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_public_establishments_december_2027 per Renewal public establishments Dec 2027/catering, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_renewal_public_establishments_june_2026",
+      "institute": "base_salary",
+      "variant": "renewal_public_establishments_june_2026",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments wages"
+      },
+      "discriminant": "renewal_public_establishments_june_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_establishments_june_2027",
+      "institute": "base_salary",
+      "variant": "renewal_public_establishments_june_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public establishments June 2027"
+      },
+      "discriminant": "renewal_public_establishments_june_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_small_december_2027",
+      "institute": "base_salary",
+      "variant": "renewal_public_small_december_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public small employers December 2027"
+      },
+      "discriminant": "renewal_public_small_december_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_small_employer_reduction",
+      "institute": "base_salary",
+      "variant": "renewal_public_small_employer_reduction",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public small employers 2024"
+      },
+      "discriminant": "renewal_public_small_employer_reduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_small_june_2025",
+      "institute": "base_salary",
+      "variant": "renewal_public_small_june_2025",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public small employers June 2025"
+      },
+      "discriminant": "renewal_public_small_june_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_small_june_2026",
+      "institute": "base_salary",
+      "variant": "renewal_public_small_june_2026",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public small employers June 2026"
+      },
+      "discriminant": "renewal_public_small_june_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_public_small_june_2027",
+      "institute": "base_salary",
+      "variant": "renewal_public_small_june_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Renewal public small employers June 2027"
+      },
+      "discriminant": "renewal_public_small_june_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_renewal_temporary_higher_duties",
+      "institute": "base_salary",
+      "variant": "renewal_temporary_higher_duties",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 23 and 51"
+      },
+      "discriminant": "renewal_temporary_higher_duties",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/renewal_temporary_higher_duties per Art. 23 and 51, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_restaurant_service_percentages",
+      "institute": "base_salary",
+      "variant": "restaurant_service_percentages",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 306-310"
+      },
+      "discriminant": "restaurant_service_percentages",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/restaurant_service_percentages per Artt. 306-310, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_service_global_system_conversion",
+      "institute": "base_salary",
+      "variant": "service_global_system_conversion",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 311"
+      },
+      "discriminant": "service_global_system_conversion",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/service_global_system_conversion per Art. 311, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_temporary_higher_duties",
+      "institute": "base_salary",
+      "variant": "temporary_higher_duties",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 54-56"
+      },
+      "discriminant": "temporary_higher_duties",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/temporary_higher_duties per Artt. 54-56, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_travel_agencies_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "travel_agencies_levels_2026_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 159"
+      },
+      "discriminant": "travel_agencies_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.agenzie_viaggio",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+    },
+    {
+      "id": "base_salary_y18_apprentice_percentages",
+      "institute": "base_salary",
+      "variant": "y18_apprentice_percentages",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 58 apprentice pay"
+      },
+      "discriminant": "y18_apprentice_percentages",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_y18_catering_transfer_prior_pay_guarantee",
+      "institute": "base_salary",
+      "variant": "y18_catering_transfer_prior_pay_guarantee",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 323 catering guarantee"
+      },
+      "discriminant": "y18_catering_transfer_prior_pay_guarantee",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_catering_transfer_prior_pay_guarantee per 2018 art. 323 catering guarantee, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_higher_duties_pay",
+      "institute": "base_salary",
+      "variant": "y18_higher_duties_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 23 and 51"
+      },
+      "discriminant": "y18_higher_duties_pay",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_higher_duties_pay per 2018 art. 23 and 51, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_higher_education_apprentice_reference",
+      "institute": "base_salary",
+      "variant": "y18_higher_education_apprentice_reference",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 higher-education apprenticeship"
+      },
+      "discriminant": "y18_higher_education_apprentice_reference",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_higher_education_apprentice_reference per 2018 higher-education apprenticeship, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_hotel_apprentice_percentages",
+      "institute": "base_salary",
+      "variant": "y18_hotel_apprentice_percentages",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 58 apprentice pay"
+      },
+      "discriminant": "y18_hotel_apprentice_percentages",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_y18_hotel_higher_duties",
+      "institute": "base_salary",
+      "variant": "y18_hotel_higher_duties",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 51 hotel higher duties"
+      },
+      "discriminant": "y18_hotel_higher_duties",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_hotel_higher_duties per 2018 art. 51 hotel higher duties, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_hotel_qualification_apprentice_percentages",
+      "institute": "base_salary",
+      "variant": "y18_hotel_qualification_apprentice_percentages",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel qualification apprentice"
+      },
+      "discriminant": "y18_hotel_qualification_apprentice_percentages",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_hotel_qualification_apprentice_percentages per 2018 hotel qualification apprentice, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_qualification_apprentice_percentages",
+      "institute": "base_salary",
+      "variant": "y18_qualification_apprentice_percentages",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 apprendistato qualification pay"
+      },
+      "discriminant": "y18_qualification_apprentice_percentages",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_qualification_apprentice_percentages per 2018 apprendistato qualification pay, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_travel_apprentice_percentages",
+      "institute": "base_salary",
+      "variant": "y18_travel_apprentice_percentages",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 58 travel apprentice"
+      },
+      "discriminant": "y18_travel_apprentice_percentages",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#apprenticeship[0].periods and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "base_salary_y18_travel_higher_duties",
+      "institute": "base_salary",
+      "variant": "y18_travel_higher_duties",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 23 and 51"
+      },
+      "discriminant": "y18_travel_higher_duties",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_travel_higher_duties per 2018 arts. 23 and 51, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y18_travel_qualification_apprentice_percentages",
+      "institute": "base_salary",
+      "variant": "y18_travel_qualification_apprentice_percentages",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 travel qualifying apprentice pay"
+      },
+      "discriminant": "y18_travel_qualification_apprentice_percentages",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/2018_travel_qualification_apprentice_percentages per 2018 travel qualifying apprentice pay, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_y24_renewal_mensa_six_super_transition",
+      "institute": "base_salary",
+      "variant": "y24_renewal_mensa_six_super_transition",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments classification"
+      },
+      "discriminant": "y24_renewal_mensa_six_super_transition",
+      "rule": "ccnl/turismo-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/catering_mensa_cohort_six_super_transition per Public establishments classification, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bilateral_fund_y18_omitted_contribution_substitute_0_60",
+      "institute": "bilateral_fund",
+      "variant": "y18_omitted_contribution_substitute_0_60",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 bilateral fund"
+      },
+      "discriminant": "y18_omitted_contribution_substitute_0_60",
+      "rule": "ccnl/turismo-confesercenti:bilateral_fund",
+      "calculation": "bilateral_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_fund/2018_omitted_contribution_substitute_0_60 per 2018 bilateral fund, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_contribution",
+      "institute": "bilateral_funds",
+      "variant": "contribution",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 25"
+      },
+      "discriminant": "contribution",
+      "rule": "ccnl/turismo-confesercenti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/contribution per Art. 25, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_renewal_missing_contribution_point_six",
+      "institute": "bilateral_funds",
+      "variant": "renewal_missing_contribution_point_six",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 23"
+      },
+      "discriminant": "renewal_missing_contribution_point_six",
+      "rule": "ccnl/turismo-confesercenti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/renewal_missing_contribution_point_six per Art. 23, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_renewal_worker_employer_point_two_percent",
+      "institute": "bilateral_funds",
+      "variant": "renewal_worker_employer_point_two_percent",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 13 and 23"
+      },
+      "discriminant": "renewal_worker_employer_point_two_percent",
+      "rule": "ccnl/turismo-confesercenti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/renewal_worker_employer_point_two_percent per Art. 13 and 23, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_unpaid_contribution_substitute",
+      "institute": "bilateral_funds",
+      "variant": "unpaid_contribution_substitute",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 25 c. 3"
+      },
+      "discriminant": "unpaid_contribution_substitute",
+      "rule": "ccnl/turismo-confesercenti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 0.60% extra pay for 14 months if employer fails to contribute bilateral quota, including effects on TFR; collect test."
+    },
+    {
+      "id": "bilateral_funds_y18_hotel_omission_zero_point_six_percent",
+      "institute": "bilateral_funds",
+      "variant": "y18_hotel_omission_zero_point_six_percent",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel bilateral fund"
+      },
+      "discriminant": "y18_hotel_omission_zero_point_six_percent",
+      "rule": "ccnl/turismo-confesercenti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/2018_hotel_omission_zero_point_six_percent per 2018 hotel bilateral fund, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_y18_travel_omission_zero_point_six_percent",
+      "institute": "bilateral_funds",
+      "variant": "y18_travel_omission_zero_point_six_percent",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 13, 23 bilateral fund"
+      },
+      "discriminant": "y18_travel_omission_zero_point_six_percent",
+      "rule": "ccnl/turismo-confesercenti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/2018_travel_omission_zero_point_six_percent per 2018 arts. 13, 23 bilateral fund, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_hotel_2026_meal_lodging_prices",
+      "institute": "board_lodging",
+      "variant": "hotel_2026_meal_lodging_prices",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato C D1/B"
+      },
+      "discriminant": "hotel_2026_meal_lodging_prices",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/hotel_2026_meal_lodging_prices per Allegato C D1/B, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_public_establishments_coffee_meal",
+      "institute": "board_lodging",
+      "variant": "public_establishments_coffee_meal",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 347-349"
+      },
+      "discriminant": "public_establishments_coffee_meal",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/public_establishments_coffee_meal per Artt. 347-349, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_public_establishments_meal_price",
+      "institute": "board_lodging",
+      "variant": "public_establishments_meal_price",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato C D2/A D2/B"
+      },
+      "discriminant": "public_establishments_meal_price",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/public_establishments_meal_price per Allegato C D2/A D2/B, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_public_establishments_part_time_meal",
+      "institute": "board_lodging",
+      "variant": "public_establishments_part_time_meal",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato C D2/B"
+      },
+      "discriminant": "public_establishments_part_time_meal",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/public_establishments_part_time_meal per Allegato C D2/B, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_renewal_hotel_2026_meal_lodging_prices",
+      "institute": "board_lodging",
+      "variant": "renewal_hotel_2026_meal_lodging_prices",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel board and lodging 2026"
+      },
+      "discriminant": "renewal_hotel_2026_meal_lodging_prices",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/renewal_hotel_2026_meal_lodging_prices per Hotel board and lodging 2026, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_renewal_hotel_territorial_additional_price",
+      "institute": "board_lodging",
+      "variant": "renewal_hotel_territorial_additional_price",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel board and lodging territorial"
+      },
+      "discriminant": "renewal_hotel_territorial_additional_price",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/renewal_hotel_territorial_additional_price per Hotel board and lodging territorial, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_y18_hotel_meal_lodging_prices",
+      "institute": "board_lodging",
+      "variant": "y18_hotel_meal_lodging_prices",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 annex D1 meal and accommodation"
+      },
+      "discriminant": "y18_hotel_meal_lodging_prices",
+      "rule": "2018 hotel meal/lodging prices superseded by the 2024 agreement (2026 price table)",
+      "calculation": "board_lodging",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No 2018 price applies in 2026–2027; use the 2026 hotel meal and lodging price table instead."
+    },
+    {
+      "id": "board_lodging_y18_public_establishment_meal_eighty_five_cents",
+      "institute": "board_lodging",
+      "variant": "y18_public_establishment_meal_eighty_five_cents",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 annex D2 meal"
+      },
+      "discriminant": "y18_public_establishment_meal_eighty_five_cents",
+      "rule": "ccnl/turismo-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/2018_public_establishment_meal_eighty_five_cents per 2018 annex D2 meal, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 11"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/turismo-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company per Art. 11, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_no_integrative_agreement",
+      "institute": "bonus_pdr",
+      "variant": "no_integrative_agreement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 13"
+      },
+      "discriminant": "no_integrative_agreement",
+      "rule": "ccnl/turismo-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/no_integrative_agreement per Art. 13, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_renewal_hotel_company_performance",
+      "institute": "bonus_pdr",
+      "variant": "renewal_hotel_company_performance",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel/camping performance award"
+      },
+      "discriminant": "renewal_hotel_company_performance",
+      "rule": "ccnl/turismo-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/renewal_hotel_company_performance per Hotel/camping performance award, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_renewal_non_integrative_level_amounts",
+      "institute": "bonus_pdr",
+      "variant": "renewal_non_integrative_level_amounts",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 13"
+      },
+      "discriminant": "renewal_non_integrative_level_amounts",
+      "rule": "ccnl/turismo-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/renewal_non_integrative_level_amounts per Art. 13, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "cash_handling_agency_five_percent",
+      "institute": "cash_handling",
+      "variant": "agency_five_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 406-408"
+      },
+      "discriminant": "agency_five_percent",
+      "rule": "ccnl/turismo-confesercenti:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling/agency_five_percent per Artt. 406-408, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_fine_three_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_three_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 146"
+      },
+      "discriminant": "fine_three_hours",
+      "rule": "ccnl/turismo-confesercenti:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/fine_three_hours per Art. 146, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_unjustified_absence_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "unjustified_absence_fine",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 146-148"
+      },
+      "discriminant": "unjustified_absence_fine",
+      "rule": "ccnl/turismo-confesercenti:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/unjustified_absence_fine per Artt. 146-148, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "dismissal_indemnity_arbitrated_non_reinstatement",
+      "institute": "dismissal_indemnity",
+      "variant": "arbitrated_non_reinstatement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 39-40"
+      },
+      "discriminant": "arbitrated_non_reinstatement",
+      "rule": "ccnl/turismo-confesercenti:dismissal_indemnity",
+      "calculation": "dismissal_indemnity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement dismissal_indemnity/arbitrated_non_reinstatement per Artt. 39-40, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "equalisation_element_no_agreement_2027",
+      "institute": "equalisation_element",
+      "variant": "no_agreement_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 13"
+      },
+      "discriminant": "no_agreement_2027",
+      "rule": "ccnl/turismo-confesercenti:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/no_agreement_2027 per Art. 13, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "equalisation_element_no_agreement_november_2027",
+      "institute": "equalisation_element",
+      "variant": "no_agreement_november_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 13"
+      },
+      "discriminant": "no_agreement_november_2027",
+      "rule": "ccnl/turismo-confesercenti:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/no_agreement_november_2027 per Art. 13, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_beach_early_termination_indemnity",
+      "institute": "fixed_term",
+      "variant": "beach_early_termination_indemnity",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 352-355"
+      },
+      "discriminant": "beach_early_termination_indemnity",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/beach_early_termination_indemnity per Artt. 352-355, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_camping_seasonal_local_supplement",
+      "institute": "fixed_term",
+      "variant": "camping_seasonal_local_supplement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 258-262"
+      },
+      "discriminant": "camping_seasonal_local_supplement",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/camping_seasonal_local_supplement per Artt. 258-262, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_day_hotel_early_termination_indemnity",
+      "institute": "fixed_term",
+      "variant": "day_hotel_early_termination_indemnity",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 371-373"
+      },
+      "discriminant": "day_hotel_early_termination_indemnity",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/day_hotel_early_termination_indemnity per Artt. 371-373, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_public_establishments_duration_premium",
+      "institute": "fixed_term",
+      "variant": "public_establishments_duration_premium",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 287-290"
+      },
+      "discriminant": "public_establishments_duration_premium",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/public_establishments_duration_premium per Artt. 287-290, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_seasonal_early_dismissal_indemnity",
+      "institute": "fixed_term",
+      "variant": "seasonal_early_dismissal_indemnity",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 216-218"
+      },
+      "discriminant": "seasonal_early_dismissal_indemnity",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/seasonal_early_dismissal_indemnity per Artt. 216-218, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_seasonal_proportional_months_and_leave",
+      "institute": "fixed_term",
+      "variant": "seasonal_proportional_months_and_leave",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 210-214"
+      },
+      "discriminant": "seasonal_proportional_months_and_leave",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/seasonal_proportional_months_and_leave per Artt. 210-214, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_y18_early_dismissal_remaining_pay",
+      "institute": "fixed_term",
+      "variant": "y18_early_dismissal_remaining_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 279 fixed term"
+      },
+      "discriminant": "y18_early_dismissal_remaining_pay",
+      "rule": "ccnl/turismo-confesercenti:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/2018_early_dismissal_remaining_pay per 2018 art. 279 fixed term, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_beach_excludes_seniority",
+      "institute": "fourteenth_month",
+      "variant": "beach_excludes_seniority",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 365-366"
+      },
+      "discriminant": "beach_excludes_seniority",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/beach_excludes_seniority per Artt. 365-366, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_hotel_twenty_sixths",
+      "institute": "fourteenth_month",
+      "variant": "hotel_twenty_sixths",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 233-236"
+      },
+      "discriminant": "hotel_twenty_sixths",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "fourteenth_month_hotel_twenty_sixths_accrual",
+      "institute": "fourteenth_month",
+      "variant": "hotel_twenty_sixths_accrual",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel fourteenth month"
+      },
+      "discriminant": "hotel_twenty_sixths_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "fourteenth_month_parental_leave_from_december_2027",
+      "institute": "fourteenth_month",
+      "variant": "parental_leave_from_december_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 167-168"
+      },
+      "discriminant": "parental_leave_from_december_2027",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/parental_leave_from_december_2027 per Artt. 167-168, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_percentualist_seventy_percent",
+      "institute": "fourteenth_month",
+      "variant": "percentualist_seventy_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 316-319"
+      },
+      "discriminant": "percentualist_seventy_percent",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/percentualist_seventy_percent per Artt. 316-319, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_public_establishments_excludes_seniority",
+      "institute": "fourteenth_month",
+      "variant": "public_establishments_excludes_seniority",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 320-321"
+      },
+      "discriminant": "public_establishments_excludes_seniority",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/public_establishments_excludes_seniority per Artt. 320-321, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_renewal_parental_leave_accrual_2027",
+      "institute": "fourteenth_month",
+      "variant": "renewal_parental_leave_accrual_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 180"
+      },
+      "discriminant": "renewal_parental_leave_accrual_2027",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/renewal_parental_leave_accrual_2027 per Art. 180, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_renewal_parental_leave_december_2027",
+      "institute": "fourteenth_month",
+      "variant": "renewal_parental_leave_december_2027",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Artt. 144, 160, 161"
+      },
+      "discriminant": "renewal_parental_leave_december_2027",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/renewal_parental_leave_december_2027 per Artt. 144, 160, 161, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_y18_calendar_thirty_day_accrual",
+      "institute": "fourteenth_month",
+      "variant": "y18_calendar_thirty_day_accrual",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 fourteenth monthly accrual"
+      },
+      "discriminant": "y18_calendar_thirty_day_accrual",
+      "rule": "ccnl/turismo-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/2018_calendar_thirty_day_accrual per 2018 fourteenth monthly accrual, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "function_allowance_quadri_a_b",
+      "institute": "function_allowance",
+      "variant": "quadri_a_b",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 152"
+      },
+      "discriminant": "quadri_a_b",
+      "rule": "ccnl/turismo-confesercenti:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement function_allowance/quadri_a_b per Art. 152; collect specific test."
+    },
+    {
+      "id": "health_fund_aster_2026_2027_employer_monthly",
+      "institute": "health_fund",
+      "variant": "aster_2026_2027_employer_monthly",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 163"
+      },
+      "discriminant": "aster_2026_2027_employer_monthly",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/aster_2026_2027_employer_monthly per Art. 163, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_aster_monthly_2027",
+      "institute": "health_fund",
+      "variant": "aster_monthly_2027",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 169"
+      },
+      "discriminant": "aster_monthly_2027",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/aster_monthly_2027 per Art. 169, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_aster_unpaid_sixteen_fourteen_months",
+      "institute": "health_fund",
+      "variant": "aster_unpaid_sixteen_fourteen_months",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 163"
+      },
+      "discriminant": "aster_unpaid_sixteen_fourteen_months",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/aster_unpaid_sixteen_fourteen_months per Art. 163, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_quadri_2026",
+      "institute": "health_fund",
+      "variant": "quadri_2026",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 150-152"
+      },
+      "discriminant": "quadri_2026",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/quadri_2026 per Artt. 150-152, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_quadri_renewal_2026_annual_contribution",
+      "institute": "health_fund",
+      "variant": "quadri_renewal_2026_annual_contribution",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Artt. 111, 130, 144"
+      },
+      "discriminant": "quadri_renewal_2026_annual_contribution",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/quadri_renewal_2026_annual_contribution per Artt. 111, 130, 144, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_y18_hotel_omitted_aster_sixteen_euros",
+      "institute": "health_fund",
+      "variant": "y18_hotel_omitted_aster_sixteen_euros",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel ASTER substitute"
+      },
+      "discriminant": "y18_hotel_omitted_aster_sixteen_euros",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/2018_hotel_omitted_aster_sixteen_euros per 2018 hotel ASTER substitute, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_y18_omitted_aster_sixteen_euros",
+      "institute": "health_fund",
+      "variant": "y18_omitted_aster_sixteen_euros",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 163 ASTER"
+      },
+      "discriminant": "y18_omitted_aster_sixteen_euros",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/2018_omitted_aster_sixteen_euros per 2018 art. 163 ASTER, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_y18_travel_omitted_aster_sixteen_euros",
+      "institute": "health_fund",
+      "variant": "y18_travel_omitted_aster_sixteen_euros",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 travel ASTER substitute"
+      },
+      "discriminant": "y18_travel_omitted_aster_sixteen_euros",
+      "rule": "ccnl/turismo-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/2018_travel_omitted_aster_sixteen_euros per 2018 travel ASTER substitute, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "income_support_bilateral_crisis",
+      "institute": "income_support",
+      "variant": "bilateral_crisis",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 21"
+      },
+      "discriminant": "bilateral_crisis",
+      "rule": "ccnl/turismo-confesercenti:income_support",
+      "calculation": "income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement income_support/bilateral_crisis per Art. 21, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "income_support_multilocalised_crisis_fund",
+      "institute": "income_support",
+      "variant": "multilocalised_crisis_fund",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato L"
+      },
+      "discriminant": "multilocalised_crisis_fund",
+      "rule": "ccnl/turismo-confesercenti:income_support",
+      "calculation": "income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement income_support/multilocalised_crisis_fund per Allegato L, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "income_support_multilocalised_unemployment_twenty_percent",
+      "institute": "income_support",
+      "variant": "multilocalised_unemployment_twenty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato L"
+      },
+      "discriminant": "multilocalised_unemployment_twenty_percent",
+      "rule": "ccnl/turismo-confesercenti:income_support",
+      "calculation": "income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement income_support/multilocalised_unemployment_twenty_percent per Allegato L, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "income_support_territorial_crisis_sixty_percent",
+      "institute": "income_support",
+      "variant": "territorial_crisis_sixty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato K"
+      },
+      "discriminant": "territorial_crisis_sixty_percent",
+      "rule": "ccnl/turismo-confesercenti:income_support",
+      "calculation": "income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement income_support/territorial_crisis_sixty_percent per Allegato K, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "income_support_territorial_unemployment_twenty_percent",
+      "institute": "income_support",
+      "variant": "territorial_unemployment_twenty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato K"
+      },
+      "discriminant": "territorial_unemployment_twenty_percent",
+      "rule": "ccnl/turismo-confesercenti:income_support",
+      "calculation": "income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement income_support/territorial_unemployment_twenty_percent per Allegato K, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "income_support_unemployment_supplement",
+      "institute": "income_support",
+      "variant": "unemployment_supplement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 21-22"
+      },
+      "discriminant": "unemployment_supplement",
+      "rule": "ccnl/turismo-confesercenti:income_support",
+      "calculation": "income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement income_support/unemployment_supplement per Artt. 21-22, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "maternity_y18_employer_topup_to_net_full_pay",
+      "institute": "maternity",
+      "variant": "y18_employer_topup_to_net_full_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 178-180 maternity"
+      },
+      "discriminant": "y18_employer_topup_to_net_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "maternity_y18_hotel_topup_full_net",
+      "institute": "maternity",
+      "variant": "y18_hotel_topup_full_net",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 179 maternity"
+      },
+      "discriminant": "y18_hotel_topup_full_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "maternity_y18_travel_topup_full_net",
+      "institute": "maternity",
+      "variant": "y18_travel_topup_full_net",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 travel art. 179 maternity"
+      },
+      "discriminant": "y18_travel_topup_full_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "night_work_camping_qualified_2300_to_0600",
+      "institute": "night_work",
+      "variant": "camping_qualified_2300_to_0600",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 268-272"
+      },
+      "discriminant": "camping_qualified_2300_to_0600",
+      "rule": "ccnl/turismo-confesercenti:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/camping_qualified_2300_to_0600 per Artt. 268-272, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "night_work_day_hotel_2300_to_0600",
+      "institute": "night_work",
+      "variant": "day_hotel_2300_to_0600",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 378-381"
+      },
+      "discriminant": "day_hotel_2300_to_0600",
+      "rule": "ccnl/turismo-confesercenti:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/day_hotel_2300_to_0600 per Artt. 378-381, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "night_work_hotel_night_qualified_twelve_percent",
+      "institute": "night_work",
+      "variant": "hotel_night_qualified_twelve_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 218-223"
+      },
+      "discriminant": "hotel_night_qualified_twelve_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "night_work_public_establishments_2300_to_0600",
+      "institute": "night_work",
+      "variant": "public_establishments_2300_to_0600",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 294-298"
+      },
+      "discriminant": "public_establishments_2300_to_0600",
+      "rule": "ccnl/turismo-confesercenti:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/public_establishments_2300_to_0600 per Artt. 294-298, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "overtime_agency_day_thirty_percent",
+      "institute": "overtime",
+      "variant": "agency_day_thirty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 392-394"
+      },
+      "discriminant": "agency_day_thirty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "overtime_hotel_day_thirty_night_sixty",
+      "institute": "overtime",
+      "variant": "hotel_day_thirty_night_sixty",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 223-227"
+      },
+      "discriminant": "hotel_day_thirty_night_sixty",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "overtime_seasonal_compensatory_rest",
+      "institute": "overtime",
+      "variant": "seasonal_compensatory_rest",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 129-130"
+      },
+      "discriminant": "seasonal_compensatory_rest",
+      "rule": "ccnl/turismo-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/seasonal_compensatory_rest per Artt. 129-130, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "overtime_y18_hotel_multiperiod_threshold",
+      "institute": "overtime",
+      "variant": "y18_hotel_multiperiod_threshold",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 115 multi period"
+      },
+      "discriminant": "y18_hotel_multiperiod_threshold",
+      "rule": "ccnl/turismo-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/2018_hotel_multiperiod_threshold per 2018 hotel art. 115 multi period, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "overtime_y18_multiperiod_threshold",
+      "institute": "overtime",
+      "variant": "y18_multiperiod_threshold",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 115, 126, 134"
+      },
+      "discriminant": "y18_multiperiod_threshold",
+      "rule": "ccnl/turismo-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/2018_multiperiod_threshold per 2018 arts. 115, 126, 134, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "overtime_y18_travel_multiperiod_threshold",
+      "institute": "overtime",
+      "variant": "y18_travel_multiperiod_threshold",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 115 travel multiperiod"
+      },
+      "discriminant": "y18_travel_multiperiod_threshold",
+      "rule": "ccnl/turismo-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/2018_travel_multiperiod_threshold per 2018 art. 115 travel multiperiod, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_y18_catering_one_hundred_twenty_hours_option",
+      "institute": "paid_leave",
+      "variant": "y18_catering_one_hundred_twenty_hours_option",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 327 catering paid leave"
+      },
+      "discriminant": "y18_catering_one_hundred_twenty_hours_option",
+      "rule": "ccnl/turismo-confesercenti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/2018_catering_one_hundred_twenty_hours_option per 2018 art. 327 catering paid leave, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_y18_family_calamity_up_to_five_days",
+      "institute": "paid_leave",
+      "variant": "y18_family_calamity_up_to_five_days",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 134, 178"
+      },
+      "discriminant": "y18_family_calamity_up_to_five_days",
+      "rule": "ccnl/turismo-confesercenti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/2018_family_calamity_up_to_five_days per 2018 arts. 134, 178, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_y18_hotel_family_calamity_up_to_five_days",
+      "institute": "paid_leave",
+      "variant": "y18_hotel_family_calamity_up_to_five_days",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 134 family leave"
+      },
+      "discriminant": "y18_hotel_family_calamity_up_to_five_days",
+      "rule": "ccnl/turismo-confesercenti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/2018_hotel_family_calamity_up_to_five_days per 2018 hotel art. 134 family leave, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_y18_new_hire_phased_32_68_104_hours",
+      "institute": "paid_leave",
+      "variant": "y18_new_hire_phased_32_68_104_hours",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 phased paid leave hours"
+      },
+      "discriminant": "y18_new_hire_phased_32_68_104_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/2018_new_hire_phased_32_68_104_hours per 2018 phased paid leave hours, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_y18_travel_family_calamity_up_to_five_days",
+      "institute": "paid_leave",
+      "variant": "y18_travel_family_calamity_up_to_five_days",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 134 travel family leave"
+      },
+      "discriminant": "y18_travel_family_calamity_up_to_five_days",
+      "rule": "ccnl/turismo-confesercenti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/2018_travel_family_calamity_up_to_five_days per 2018 art. 134 travel family leave, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_annual_104_hours",
+      "institute": "paid_time_off",
+      "variant": "annual_104_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 115-117"
+      },
+      "discriminant": "annual_104_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/annual_104_hours per Artt. 115-117, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_anti_harassment_assembly_extra_hour",
+      "institute": "paid_time_off",
+      "variant": "anti_harassment_assembly_extra_hour",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 7 bis"
+      },
+      "discriminant": "anti_harassment_assembly_extra_hour",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/anti_harassment_assembly_extra_hour per Art. 7 bis, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_balneari_108_hours",
+      "institute": "paid_time_off",
+      "variant": "balneari_108_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 117"
+      },
+      "discriminant": "balneari_108_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/balneari_108_hours per Art. 117; collect specific test."
+    },
+    {
+      "id": "paid_time_off_beach_new_hire_phasing",
+      "institute": "paid_time_off",
+      "variant": "beach_new_hire_phasing",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 360"
+      },
+      "discriminant": "beach_new_hire_phasing",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/beach_new_hire_phasing per Art. 360, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_bisettimanale_extra_hour",
+      "institute": "paid_time_off",
+      "variant": "bisettimanale_extra_hour",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 120"
+      },
+      "discriminant": "bisettimanale_extra_hour",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/bisettimanale_extra_hour per Art. 120; collect specific test."
+    },
+    {
+      "id": "paid_time_off_collective_catering_120_hours_option",
+      "institute": "paid_time_off",
+      "variant": "collective_catering_120_hours_option",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 340-343"
+      },
+      "discriminant": "collective_catering_120_hours_option",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/collective_catering_120_hours_option per Artt. 340-343, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_day_hotel_annual_104_hours",
+      "institute": "paid_time_off",
+      "variant": "day_hotel_annual_104_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 374-378"
+      },
+      "discriminant": "day_hotel_annual_104_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/day_hotel_annual_104_hours per Artt. 374-378, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_day_hotel_new_hire_phasing",
+      "institute": "paid_time_off",
+      "variant": "day_hotel_new_hire_phasing",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 378"
+      },
+      "discriminant": "day_hotel_new_hire_phasing",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/day_hotel_new_hire_phasing per Art. 378, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_extended_flexibility_116_hours",
+      "institute": "paid_time_off",
+      "variant": "extended_flexibility_116_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 120"
+      },
+      "discriminant": "extended_flexibility_116_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/extended_flexibility_116_hours per Art. 120, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_family_emergency_five_days",
+      "institute": "paid_time_off",
+      "variant": "family_emergency_five_days",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 141"
+      },
+      "discriminant": "family_emergency_five_days",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/family_emergency_five_days per Art. 141; collect specific test."
+    },
+    {
+      "id": "paid_time_off_gender_violence_employer_extended_leave",
+      "institute": "paid_time_off",
+      "variant": "gender_violence_employer_extended_leave",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 177 bis"
+      },
+      "discriminant": "gender_violence_employer_extended_leave",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/gender_violence_employer_extended_leave per Art. 177 bis, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_gender_violence_extension",
+      "institute": "paid_time_off",
+      "variant": "gender_violence_extension",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 144"
+      },
+      "discriminant": "gender_violence_extension",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/gender_violence_extension per Art. 144, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_gender_violence_inps_full_pay",
+      "institute": "paid_time_off",
+      "variant": "gender_violence_inps_full_pay",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 177 bis"
+      },
+      "discriminant": "gender_violence_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/gender_violence_inps_full_pay per Art. 177 bis, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_gender_violence_leave",
+      "institute": "paid_time_off",
+      "variant": "gender_violence_leave",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 143-144"
+      },
+      "discriminant": "gender_violence_leave",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/gender_violence_leave per Artt. 143-144, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_marriage_fifteen_days",
+      "institute": "paid_time_off",
+      "variant": "marriage_fifteen_days",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 140-141"
+      },
+      "discriminant": "marriage_fifteen_days",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/marriage_fifteen_days per Artt. 140-141, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_public_establishments_104_hours",
+      "institute": "paid_time_off",
+      "variant": "public_establishments_104_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 290-294"
+      },
+      "discriminant": "public_establishments_104_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/public_establishments_104_hours per Artt. 290-294, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_public_establishments_new_hire_phasing",
+      "institute": "paid_time_off",
+      "variant": "public_establishments_new_hire_phasing",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 294"
+      },
+      "discriminant": "public_establishments_new_hire_phasing",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/public_establishments_new_hire_phasing per Art. 294, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_renewal_public_establishments_104_beach_108",
+      "institute": "paid_time_off",
+      "variant": "renewal_public_establishments_104_beach_108",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments PTO"
+      },
+      "discriminant": "renewal_public_establishments_104_beach_108",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/renewal_public_establishments_104_beach_108 per Public establishments PTO, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_renewal_unused_hours_september_payout",
+      "institute": "paid_time_off",
+      "variant": "renewal_unused_hours_september_payout",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Public establishments PTO"
+      },
+      "discriminant": "renewal_unused_hours_september_payout",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/renewal_unused_hours_september_payout per Public establishments PTO, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_safety_representative_over_fifteen",
+      "institute": "paid_time_off",
+      "variant": "safety_representative_over_fifteen",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato O section 1 §4 bis"
+      },
+      "discriminant": "safety_representative_over_fifteen",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/safety_representative_over_fifteen per Allegato O section 1 §4 bis, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_safety_representative_training_32_hours",
+      "institute": "paid_time_off",
+      "variant": "safety_representative_training_32_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato O section 1 §§8-10"
+      },
+      "discriminant": "safety_representative_training_32_hours",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/safety_representative_training_32_hours per Allegato O section 1 §§8-10, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_safety_representative_up_to_fifteen",
+      "institute": "paid_time_off",
+      "variant": "safety_representative_up_to_fifteen",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato O section 1 §6 bis"
+      },
+      "discriminant": "safety_representative_up_to_fifteen",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/safety_representative_up_to_fifteen per Allegato O section 1 §6 bis, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_study_150_hours_triennium",
+      "institute": "paid_time_off",
+      "variant": "study_150_hours_triennium",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 142-143"
+      },
+      "discriminant": "study_150_hours_triennium",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/study_150_hours_triennium per Artt. 142-143, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_union_representative_paid_leave",
+      "institute": "paid_time_off",
+      "variant": "union_representative_paid_leave",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato N artt. 7 bis-8"
+      },
+      "discriminant": "union_representative_paid_leave",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/union_representative_paid_leave per Allegato N artt. 7 bis-8, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_time_off_unused_hours_payout",
+      "institute": "paid_time_off",
+      "variant": "unused_hours_payout",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 117-120"
+      },
+      "discriminant": "unused_hours_payout",
+      "rule": "ccnl/turismo-confesercenti:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/unused_hours_payout per Artt. 117-120, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_training_apprenticeship_hours_outside_shift",
+      "institute": "paid_training",
+      "variant": "apprenticeship_hours_outside_shift",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 apprentice training"
+      },
+      "discriminant": "apprenticeship_hours_outside_shift",
+      "rule": "ccnl/turismo-confesercenti:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/apprenticeship_hours_outside_shift per 2018 apprentice training, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "paid_training_y18_hotel_outside_shift_training",
+      "institute": "paid_training",
+      "variant": "y18_hotel_outside_shift_training",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel training outside shift"
+      },
+      "discriminant": "y18_hotel_outside_shift_training",
+      "rule": "ccnl/turismo-confesercenti:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/2018_hotel_outside_shift_training per 2018 hotel training outside shift, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_annex_nursing_breaks_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "annex_nursing_breaks_inps_full_pay",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato T artt. 181-183"
+      },
+      "discriminant": "annex_nursing_breaks_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/nursing_breaks_inps_full_pay per Allegato T artt. 181-183, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_father_mandatory_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "father_mandatory_inps_full_pay",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 182"
+      },
+      "discriminant": "father_mandatory_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/father_mandatory_inps_full_pay per Art. 182, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_father_mandatory_ten_days",
+      "institute": "parental_leave",
+      "variant": "father_mandatory_ten_days",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 182"
+      },
+      "discriminant": "father_mandatory_ten_days",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/father_mandatory_ten_days per Art. 182, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_father_mandatory_ten_days_twenty_multiple",
+      "institute": "parental_leave",
+      "variant": "father_mandatory_ten_days_twenty_multiple",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 178"
+      },
+      "discriminant": "father_mandatory_ten_days_twenty_multiple",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/father_mandatory_ten_days_twenty_multiple per Art. 178, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_maternity_employer_net_top_up",
+      "institute": "parental_leave",
+      "variant": "maternity_employer_net_top_up",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 183-184"
+      },
+      "discriminant": "maternity_employer_net_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "parental_leave_maternity_inps_eighty_percent",
+      "institute": "parental_leave",
+      "variant": "maternity_inps_eighty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 182"
+      },
+      "discriminant": "maternity_inps_eighty_percent",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/maternity_inps_eighty_percent per Art. 182, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_maternity_net_full_top_up",
+      "institute": "parental_leave",
+      "variant": "maternity_net_full_top_up",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato T artt. 178-180"
+      },
+      "discriminant": "maternity_net_full_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "parental_leave_nursing_breaks_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "nursing_breaks_inps_full_pay",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 184-186"
+      },
+      "discriminant": "nursing_breaks_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/nursing_breaks_inps_full_pay per Artt. 184-186, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_renewal_father_mandatory_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "renewal_father_mandatory_inps_full_pay",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 178"
+      },
+      "discriminant": "renewal_father_mandatory_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/father_mandatory_inps_full_pay per Art. 178, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_renewal_maternity_employer_top_up",
+      "institute": "parental_leave",
+      "variant": "renewal_maternity_employer_top_up",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Artt. 178-180"
+      },
+      "discriminant": "renewal_maternity_employer_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.maternity and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "parental_leave_y18_childcare_breaks_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "y18_childcare_breaks_inps_full_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 180-181 bis parental leave"
+      },
+      "discriminant": "y18_childcare_breaks_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/2018_childcare_breaks_inps_full_pay per 2018 arts. 180-181 bis parental leave, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_y18_hotel_childcare_breaks_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "y18_hotel_childcare_breaks_inps_full_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 181 parenting break"
+      },
+      "discriminant": "y18_hotel_childcare_breaks_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/2018_hotel_childcare_breaks_inps_full_pay per 2018 hotel art. 181 parenting break, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "parental_leave_y18_travel_childcare_breaks_inps_full_pay",
+      "institute": "parental_leave",
+      "variant": "y18_travel_childcare_breaks_inps_full_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 travel art. 181 parenting breaks"
+      },
+      "discriminant": "y18_travel_childcare_breaks_inps_full_pay",
+      "rule": "ccnl/turismo-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/2018_travel_childcare_breaks_inps_full_pay per 2018 travel art. 181 parenting breaks, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_annual_allowance",
+      "institute": "part_time",
+      "variant": "elastic_annual_allowance",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 82-83"
+      },
+      "discriminant": "elastic_annual_allowance",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_annual_allowance per Artt. 82-83, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_duration_increase",
+      "institute": "part_time",
+      "variant": "elastic_duration_increase",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 82"
+      },
+      "discriminant": "elastic_duration_increase",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement elastic-clause supplement on eligible part-time hours with stated rate and alternatives; collect specific test."
+    },
+    {
+      "id": "part_time_elastic_relocation",
+      "institute": "part_time",
+      "variant": "elastic_relocation",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 82"
+      },
+      "discriminant": "elastic_relocation",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement elastic-clause supplement on eligible part-time hours with stated rate and alternatives; collect specific test."
+    },
+    {
+      "id": "part_time_elastic_y18_extended_hours_thirty_one_point_five",
+      "institute": "part_time_elastic",
+      "variant": "y18_extended_hours_thirty_one_point_five",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 75-76 elastic"
+      },
+      "discriminant": "y18_extended_hours_thirty_one_point_five",
+      "rule": "ccnl/turismo-confesercenti:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/2018_extended_hours_thirty_one_point_five per 2018 arts. 75-76 elastic, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_y18_hotel_annual_alternative_one_twenty",
+      "institute": "part_time_elastic",
+      "variant": "y18_hotel_annual_alternative_one_twenty",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 76 annual alternative"
+      },
+      "discriminant": "y18_hotel_annual_alternative_one_twenty",
+      "rule": "ccnl/turismo-confesercenti:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/2018_hotel_annual_alternative_one_twenty per 2018 art. 76 annual alternative, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_y18_hotel_elastic_thirty_one_point_five",
+      "institute": "part_time_elastic",
+      "variant": "y18_hotel_elastic_thirty_one_point_five",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel elastic variations"
+      },
+      "discriminant": "y18_hotel_elastic_thirty_one_point_five",
+      "rule": "ccnl/turismo-confesercenti:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/2018_hotel_elastic_thirty_one_point_five per 2018 hotel elastic variations, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_y18_shift_one_point_five_percent",
+      "institute": "part_time_elastic",
+      "variant": "y18_shift_one_point_five_percent",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 75 elastic"
+      },
+      "discriminant": "y18_shift_one_point_five_percent",
+      "rule": "ccnl/turismo-confesercenti:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/2018_shift_one_point_five_percent per 2018 art. 75 elastic, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_y18_travel_elastic_thirty_one_point_five",
+      "institute": "part_time_elastic",
+      "variant": "y18_travel_elastic_thirty_one_point_five",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 75-76 travel elastic"
+      },
+      "discriminant": "y18_travel_elastic_thirty_one_point_five",
+      "rule": "ccnl/turismo-confesercenti:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/2018_travel_elastic_thirty_one_point_five per 2018 arts. 75-76 travel elastic, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_proportional_pay",
+      "institute": "part_time",
+      "variant": "proportional_pay",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 78"
+      },
+      "discriminant": "proportional_pay",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/proportional_pay per Art. 78, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_supplementary_hours_inclusive_thirty_percent",
+      "institute": "part_time",
+      "variant": "supplementary_hours_inclusive_thirty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 79-82"
+      },
+      "discriminant": "supplementary_hours_inclusive_thirty_percent",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplementary_hours_inclusive_thirty_percent per Artt. 79-82, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_y18_hotel_proportional_pay",
+      "institute": "part_time",
+      "variant": "y18_hotel_proportional_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 69 part time"
+      },
+      "discriminant": "y18_hotel_proportional_pay",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/2018_hotel_proportional_pay per 2018 hotel art. 69 part time, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_y18_proportional_pay",
+      "institute": "part_time",
+      "variant": "y18_proportional_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 69 part time"
+      },
+      "discriminant": "y18_proportional_pay",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/2018_proportional_pay per 2018 art. 69 part time, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "part_time_y18_travel_proportional_pay",
+      "institute": "part_time",
+      "variant": "y18_travel_proportional_pay",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 arts. 69-70 part-time"
+      },
+      "discriminant": "y18_travel_proportional_pay",
+      "rule": "ccnl/turismo-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/2018_travel_proportional_pay per 2018 arts. 69-70 part-time, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "pension_fund_fonte_contributions",
+      "institute": "pension_fund",
+      "variant": "fonte_contributions",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 168-169"
+      },
+      "discriminant": "fonte_contributions",
+      "rule": "ccnl/turismo-confesercenti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/fonte_contributions per Artt. 168-169, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "remote_work_telework_communication_cost_reimbursement",
+      "institute": "remote_work",
+      "variant": "telework_communication_cost_reimbursement",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato P artt. 3-6"
+      },
+      "discriminant": "telework_communication_cost_reimbursement",
+      "rule": "ccnl/turismo-confesercenti:remote_work",
+      "calculation": "remote_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement remote_work/telework_communication_cost_reimbursement per Allegato P artt. 3-6, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "seniority_agency_pre_1990_eight_increments",
+      "institute": "seniority",
+      "variant": "agency_pre_1990_eight_increments",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 408-410"
+      },
+      "discriminant": "agency_pre_1990_eight_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.agenzie_viaggio.in_service_cohort",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_staff_of_1990_keep_eight[in-service-1990]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "seniority_beach_four_year_cadence",
+      "institute": "seniority",
+      "variant": "beach_four_year_cadence",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 364"
+      },
+      "discriminant": "beach_four_year_cadence",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "seniority_day_hotel_four_year_cadence",
+      "institute": "seniority",
+      "variant": "day_hotel_four_year_cadence",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 385-387"
+      },
+      "discriminant": "day_hotel_four_year_cadence",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "seniority_hotel_decennial_service_award",
+      "institute": "seniority",
+      "variant": "hotel_decennial_service_award",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato F"
+      },
+      "discriminant": "hotel_decennial_service_award",
+      "rule": "ccnl/turismo-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/hotel_decennial_service_award per Allegato F, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "seniority_level_fixed_step_amounts",
+      "institute": "seniority",
+      "variant": "level_fixed_step_amounts",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 164-165"
+      },
+      "discriminant": "level_fixed_step_amounts",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+    },
+    {
+      "id": "seniority_public_establishments_four_year_cadence",
+      "institute": "seniority",
+      "variant": "public_establishments_four_year_cadence",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 319-320"
+      },
+      "discriminant": "public_establishments_four_year_cadence",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "seniority_six_triennial_steps",
+      "institute": "seniority",
+      "variant": "six_triennial_steps",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 162-164"
+      },
+      "discriminant": "six_triennial_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has matching provision but no collected variant-specific test establishes the quoted values; add one."
+    },
+    {
+      "id": "seniority_y18_catering_transfer_continuous_service",
+      "institute": "seniority",
+      "variant": "y18_catering_transfer_continuous_service",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 323 personal quota"
+      },
+      "discriminant": "y18_catering_transfer_continuous_service",
+      "rule": "ccnl/turismo-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/2018_catering_transfer_continuous_service per 2018 art. 323 personal quota, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "seniority_y18_six_four_yearly_steps_by_level",
+      "institute": "seniority",
+      "variant": "y18_six_four_yearly_steps_by_level",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 seniority amounts"
+      },
+      "discriminant": "y18_six_four_yearly_steps_by_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "sickness_agency_first_three_full_then_seventy_five",
+      "institute": "sickness",
+      "variant": "agency_first_three_full_then_seventy_five",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 412-414"
+      },
+      "discriminant": "agency_first_three_full_then_seventy_five",
+      "rule": "ccnl/turismo-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/agency_first_three_full_then_seventy_five per Artt. 412-414, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sickness_beach_twenty_eight_percent_top_up",
+      "institute": "sickness",
+      "variant": "beach_twenty_eight_percent_top_up",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 366-368"
+      },
+      "discriminant": "beach_twenty_eight_percent_top_up",
+      "rule": "ccnl/turismo-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/beach_twenty_eight_percent_top_up per Artt. 366-368, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sickness_calendar_year_180_day_comporto",
+      "institute": "sickness",
+      "variant": "calendar_year_180_day_comporto",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 177-178"
+      },
+      "discriminant": "calendar_year_180_day_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sickness_rules and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "sickness_camping_waiting_and_net_top_up",
+      "institute": "sickness",
+      "variant": "camping_waiting_and_net_top_up",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 280-281"
+      },
+      "discriminant": "camping_waiting_and_net_top_up",
+      "rule": "ccnl/turismo-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/camping_waiting_and_net_top_up per Artt. 280-281, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sickness_hotel_waiting_and_net_top_up",
+      "institute": "sickness",
+      "variant": "hotel_waiting_and_net_top_up",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 236"
+      },
+      "discriminant": "hotel_waiting_and_net_top_up",
+      "rule": "ccnl/turismo-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/hotel_waiting_and_net_top_up per Art. 236, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sickness_public_establishments_first_three_if_over_five",
+      "institute": "sickness",
+      "variant": "public_establishments_first_three_if_over_five",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 322-323"
+      },
+      "discriminant": "public_establishments_first_three_if_over_five",
+      "rule": "ccnl/turismo-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/public_establishments_first_three_if_over_five per Artt. 322-323, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sickness_tuberculosis_service_credit",
+      "institute": "sickness",
+      "variant": "tuberculosis_service_credit",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 179-181"
+      },
+      "discriminant": "tuberculosis_service_credit",
+      "rule": "ccnl/turismo-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/tuberculosis_service_credit per Artt. 179-181, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_agency_festivo_forty_percent",
+      "institute": "sunday_holiday",
+      "variant": "agency_festivo_forty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 394-397"
+      },
+      "discriminant": "agency_festivo_forty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.40]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "sunday_holiday_camping_festivo_twenty_percent",
+      "institute": "sunday_holiday",
+      "variant": "camping_festivo_twenty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 273-275"
+      },
+      "discriminant": "camping_festivo_twenty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "sunday_holiday_day_hotel_festivo_twenty_percent",
+      "institute": "sunday_holiday",
+      "variant": "day_hotel_festivo_twenty_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 381-385"
+      },
+      "discriminant": "day_hotel_festivo_twenty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 134-135"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "sunday_holiday_paid_public_holidays",
+      "institute": "sunday_holiday",
+      "variant": "paid_public_holidays",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 134"
+      },
+      "discriminant": "paid_public_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.sunday_holidays.holidays and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "sunday_holiday_service_percentage_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "service_percentage_holiday_work",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 298-301"
+      },
+      "discriminant": "service_percentage_holiday_work",
+      "rule": "ccnl/turismo-confesercenti:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/service_percentage_holiday_work per Artt. 298-301, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_sunday_ten_percent",
+      "institute": "sunday_holiday",
+      "variant": "sunday_ten_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 133"
+      },
+      "discriminant": "sunday_ten_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.supplement_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "supplementary_work_y18_hotel_thirty_percent_settlement",
+      "institute": "supplementary_work",
+      "variant": "y18_hotel_thirty_percent_settlement",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 70 supplemental"
+      },
+      "discriminant": "y18_hotel_thirty_percent_settlement",
+      "rule": "ccnl/turismo-confesercenti:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_work/2018_hotel_thirty_percent_institute_settlement per 2018 hotel art. 70 supplemental, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "supplementary_work_y18_thirty_percent_institute_settlement",
+      "institute": "supplementary_work",
+      "variant": "y18_thirty_percent_institute_settlement",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 70 supplementary"
+      },
+      "discriminant": "y18_thirty_percent_institute_settlement",
+      "rule": "ccnl/turismo-confesercenti:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_work/2018_thirty_percent_institute_settlement per 2018 art. 70 supplementary, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "supplementary_work_y18_travel_thirty_percent_settlement",
+      "institute": "supplementary_work",
+      "variant": "y18_travel_thirty_percent_settlement",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 70 travel supplementary"
+      },
+      "discriminant": "y18_travel_thirty_percent_settlement",
+      "rule": "ccnl/turismo-confesercenti:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_work/2018_travel_thirty_percent_institute_settlement per 2018 art. 70 travel supplementary, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 60-61"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice_end per Artt. 60-61, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_camping_seasonal_fifteen_days",
+      "institute": "termination_notice",
+      "variant": "camping_seasonal_fifteen_days",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 263-267"
+      },
+      "discriminant": "camping_seasonal_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.notice.seasonal_bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.notice.seasonal_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "termination_notice_just_cause_resignation_in_lieu",
+      "institute": "termination_notice",
+      "variant": "just_cause_resignation_in_lieu",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 195-197"
+      },
+      "discriminant": "just_cause_resignation_in_lieu",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/just_cause_resignation_in_lieu per Artt. 195-197, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_levels_and_seniority",
+      "institute": "termination_notice",
+      "variant": "levels_and_seniority",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 192-193"
+      },
+      "discriminant": "levels_and_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.notice.bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "termination_notice_parental_resignation_indemnity",
+      "institute": "termination_notice",
+      "variant": "parental_resignation_indemnity",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Allegato T art. 178"
+      },
+      "discriminant": "parental_resignation_indemnity",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/parental_resignation_indemnity per Allegato T art. 178, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_pay_in_lieu",
+      "institute": "termination_notice",
+      "variant": "pay_in_lieu",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 193-195"
+      },
+      "discriminant": "pay_in_lieu",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/pay_in_lieu per Artt. 193-195, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_y18_early_employer_release_indemnity",
+      "institute": "termination_notice",
+      "variant": "y18_early_employer_release_indemnity",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 189 resignation"
+      },
+      "discriminant": "y18_early_employer_release_indemnity",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/2018_early_employer_release_indemnity per 2018 art. 189 resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_y18_hotel_employer_early_release",
+      "institute": "termination_notice",
+      "variant": "y18_hotel_employer_early_release",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 189 resignation"
+      },
+      "discriminant": "y18_hotel_employer_early_release",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/2018_hotel_employer_early_release per 2018 hotel art. 189 resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_y18_hotel_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "y18_hotel_maternity_resignation",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 hotel art. 178 maternal resignation"
+      },
+      "discriminant": "y18_hotel_maternity_resignation",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/2018_hotel_maternity_resignation per 2018 hotel art. 178 maternal resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_y18_maternity_resignation_indemnity",
+      "institute": "termination_notice",
+      "variant": "y18_maternity_resignation_indemnity",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 art. 178 maternal resignation"
+      },
+      "discriminant": "y18_maternity_resignation_indemnity",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/2018_maternity_resignation_indemnity per 2018 art. 178 maternal resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_y18_travel_employer_early_release",
+      "institute": "termination_notice",
+      "variant": "y18_travel_employer_early_release",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 travel art. 189 resignation"
+      },
+      "discriminant": "y18_travel_employer_early_release",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/2018_travel_employer_early_release per 2018 travel art. 189 resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_y18_travel_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "y18_travel_maternity_resignation",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 travel art. 178 maternal resignation"
+      },
+      "discriminant": "y18_travel_maternity_resignation",
+      "rule": "ccnl/turismo-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/2018_travel_maternity_resignation per 2018 travel art. 178 maternal resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_tfr_motorway_concession_advance_on_transfer",
+      "institute": "termination_tfr",
+      "variant": "motorway_concession_advance_on_transfer",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 346"
+      },
+      "discriminant": "motorway_concession_advance_on_transfer",
+      "rule": "ccnl/turismo-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/motorway_concession_advance_on_transfer per Art. 346, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_tfr_statutory_post_1982",
+      "institute": "termination_tfr",
+      "variant": "statutory_post_1982",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 202"
+      },
+      "discriminant": "statutory_post_1982",
+      "rule": "ccnl/turismo-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/statutory_post_1982 per Art. 202, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "termination_tfr_y18_motorway_transfer_advance_settlement",
+      "institute": "termination_tfr",
+      "variant": "y18_motorway_transfer_advance_settlement",
+      "source": {
+        "document_id": "cnel-90033",
+        "section": "2018 motorway concessions"
+      },
+      "discriminant": "y18_motorway_transfer_advance_settlement",
+      "rule": "ccnl/turismo-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/2018_motorway_transfer_advance_settlement per 2018 motorway concessions, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_agency_commission_annual_average",
+      "institute": "thirteenth_month",
+      "variant": "agency_commission_annual_average",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 410-412"
+      },
+      "discriminant": "agency_commission_annual_average",
+      "rule": "ccnl/turismo-confesercenti:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/agency_commission_annual_average per Artt. 410-412, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_camping_twenty_sixths",
+      "institute": "thirteenth_month",
+      "variant": "camping_twenty_sixths",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 279-280"
+      },
+      "discriminant": "camping_twenty_sixths",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "thirteenth_month_general_accrual",
+      "institute": "thirteenth_month",
+      "variant": "general_accrual",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 166"
+      },
+      "discriminant": "general_accrual",
+      "rule": "ccnl/turismo-confesercenti:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/general_accrual per Art. 166, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_hotel_twenty_sixths",
+      "institute": "thirteenth_month",
+      "variant": "hotel_twenty_sixths",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 230-233"
+      },
+      "discriminant": "hotel_twenty_sixths",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "thirteenth_month_hotel_twenty_sixths_accrual",
+      "institute": "thirteenth_month",
+      "variant": "hotel_twenty_sixths_accrual",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Hotel thirteenth month"
+      },
+      "discriminant": "hotel_twenty_sixths_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "thirteenth_month_renewal_maternity_paternity_full_accrual",
+      "institute": "thirteenth_month",
+      "variant": "renewal_maternity_paternity_full_accrual",
+      "source": {
+        "document_id": "cnel-194334",
+        "section": "Art. 178"
+      },
+      "discriminant": "renewal_maternity_paternity_full_accrual",
+      "rule": "ccnl/turismo-confesercenti:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/renewal_maternity_paternity_full_accrual per Art. 178, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "training_fund_quadri_quadrifor",
+      "institute": "training_fund",
+      "variant": "quadri_quadrifor",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 153-154"
+      },
+      "discriminant": "quadri_quadrifor",
+      "rule": "ccnl/turismo-confesercenti:training_fund",
+      "calculation": "training_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training_fund/quadri_quadrifor per Artt. 153-154, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "training_pay_apprentice_outside_shift",
+      "institute": "training_pay",
+      "variant": "apprentice_outside_shift",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 67"
+      },
+      "discriminant": "apprentice_outside_shift",
+      "rule": "ccnl/turismo-confesercenti:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training_pay/apprentice_outside_shift per Art. 67, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_agency_family_full_month",
+      "institute": "transfer_allowance",
+      "variant": "agency_family_full_month",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 398-400"
+      },
+      "discriminant": "agency_family_full_month",
+      "rule": "ccnl/turismo-confesercenti:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/agency_family_full_month per Artt. 398-400, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "travel_allowance_agency_daily_fifteen_percent",
+      "institute": "travel_allowance",
+      "variant": "agency_daily_fifteen_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 397-398"
+      },
+      "discriminant": "agency_daily_fifteen_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.travel_allowance.daily_share and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "travel_expenses_probation_dismissal_out_of_province",
+      "institute": "travel_expenses",
+      "variant": "probation_dismissal_out_of_province",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 113-114"
+      },
+      "discriminant": "probation_dismissal_out_of_province",
+      "rule": "ccnl/turismo-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/probation_dismissal_out_of_province per Artt. 113-114, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "travel_expenses_recall_from_leave",
+      "institute": "travel_expenses",
+      "variant": "recall_from_leave",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 137-139"
+      },
+      "discriminant": "recall_from_leave",
+      "rule": "ccnl/turismo-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/recall_from_leave per Artt. 137-139, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "uniform_mandatory_special_uniform",
+      "institute": "uniform",
+      "variant": "mandatory_special_uniform",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 148-149"
+      },
+      "discriminant": "mandatory_special_uniform",
+      "rule": "ccnl/turismo-confesercenti:uniform",
+      "calculation": "uniform",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement uniform/mandatory_special_uniform per Artt. 148-149, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "union_assembly_ten_paid_hours",
+      "institute": "union_assembly",
+      "variant": "ten_paid_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 46"
+      },
+      "discriminant": "ten_paid_hours",
+      "rule": "ccnl/turismo-confesercenti:union_assembly",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_assembly/ten_paid_hours per Art. 46, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "union_assembly_violence_prevention_extra_hour",
+      "institute": "union_assembly",
+      "variant": "violence_prevention_extra_hour",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 8"
+      },
+      "discriminant": "violence_prevention_extra_hour",
+      "rule": "ccnl/turismo-confesercenti:union_assembly",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional paid annual assembly hour for violence/harassment; add collected test."
+    },
+    {
+      "id": "union_dues_coresi_opt_out",
+      "institute": "union_dues",
+      "variant": "coresi_opt_out",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 40"
+      },
+      "discriminant": "coresi_opt_out",
+      "rule": "ccnl/turismo-confesercenti:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/coresi_opt_out per Art. 40, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "union_dues_voluntary_one_percent",
+      "institute": "union_dues",
+      "variant": "voluntary_one_percent",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 50"
+      },
+      "discriminant": "voluntary_one_percent",
+      "rule": "ccnl/turismo-confesercenti:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/voluntary_one_percent per Art. 50, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "union_leave_representative_paid_hours",
+      "institute": "union_leave",
+      "variant": "representative_paid_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Art. 43"
+      },
+      "discriminant": "representative_paid_hours",
+      "rule": "ccnl/turismo-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/representative_paid_hours per Art. 43, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_apprentice_duration_by_level",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_by_level",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 62-64"
+      },
+      "discriminant": "apprentice_duration_by_level",
+      "rule": "ccnl/turismo-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/apprentice_duration_by_level per Artt. 62-64, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "working_time_agency_discontinuous_forty_five_hours",
+      "institute": "working_time",
+      "variant": "agency_discontinuous_forty_five_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 391-392"
+      },
+      "discriminant": "agency_discontinuous_forty_five_hours",
+      "rule": "ccnl/turismo-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_time/agency_discontinuous_forty_five_hours per Artt. 391-392, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "working_time_beach_operai_forty_four_hours",
+      "institute": "working_time",
+      "variant": "beach_operai_forty_four_hours",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 356-360"
+      },
+      "discriminant": "beach_operai_forty_four_hours",
+      "rule": "ccnl/turismo-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_time/beach_operai_forty_four_hours per Artt. 356-360, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_camping_uninsured_disability_death",
+      "institute": "workplace_injury",
+      "variant": "camping_uninsured_disability_death",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 281-284"
+      },
+      "discriminant": "camping_uninsured_disability_death",
+      "rule": "ccnl/turismo-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/camping_uninsured_disability_death per Artt. 281-284, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_day_hotel_full_wage_top_up",
+      "institute": "workplace_injury",
+      "variant": "day_hotel_full_wage_top_up",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 387-388"
+      },
+      "discriminant": "day_hotel_full_wage_top_up",
+      "rule": "ccnl/turismo-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/day_hotel_full_wage_top_up per Artt. 387-388, including eligibility, rates and proportionality; collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_first_day_and_three_day_waiting",
+      "institute": "workplace_injury",
+      "variant": "first_day_and_three_day_waiting",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 174-176"
+      },
+      "discriminant": "first_day_and_three_day_waiting",
+      "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.insured_absence.injury and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+    },
+    {
+      "id": "workplace_injury_hotel_uninsured_disability_death",
+      "institute": "workplace_injury",
+      "variant": "hotel_uninsured_disability_death",
+      "source": {
+        "document_id": "cnel-246905",
+        "section": "Artt. 237-239"
+      },
+      "discriminant": "hotel_uninsured_disability_death",
+      "rule": "ccnl/turismo-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/hotel_uninsured_disability_death per Artt. 237-239, including eligibility, rates and proportionality; collect a specific pytest node."
+    }
+  ]
 }

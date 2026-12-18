@@ -61,13 +61,18 @@ def ramp_factor(
     """Return the share of the yearly hours a ramp leaves, and whether exact.
 
     Returns:
-        The share of the half of an apprentice's apprenticeship, else the
+        1 once the apprenticeship of a CCNL with apprentice shares is over
+        (Commercio art. 53: "in misura pari al 100% dal termine del periodo
+        di apprendistato", not the new-hire ramp again), else the
+        share of the half of an apprentice's apprenticeship, else the
         step of the entry ramp of a worker on the entry pay, else of the
         new-hire ramp that reaches the worker (its first step, inexactly,
         without a hire date; inexactly when an unknown seasonal term could
         spare it), else 1.
     """
     shares = permit.apprentice_shares
+    if shares is not None and facts.apprenticeship_over:
+        return _ONE, True
     if shares is not None and facts.apprentice_half is not None:
         return shares[int(facts.apprentice_half)], True
     if facts.entry_pay and permit.entry_ramp:
