@@ -2847,9 +2847,12 @@
       "discriminant": "feed_day_5",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands[code=ALIM_TURNO_DIURNO_ZOOTECNICI]",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[feed]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[carni]"
+      ],
+      "remediation": "Recheck the linked test against art. 31, third nota a verbale (PDF p. 92), when the text changes"
     },
     {
       "id": "shift_work_oil_age_55_retained",
@@ -3485,9 +3488,12 @@
       "discriminant": "sunday_overlap_1_26",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[all-saints-and-fourth-november]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[december]"
+      ],
+      "remediation": "Recheck the linked test against arts. 30 and 34 (PDF pp. 86 and 94) when the text changes; 4 October on a Sunday stays open (closed list of 2024)"
     },
     {
       "id": "termination_notice_apprentice_end",
