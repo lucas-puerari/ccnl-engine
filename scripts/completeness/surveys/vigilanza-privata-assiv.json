@@ -1,0 +1,1084 @@
+{
+  "ccnl_id": "vigilanza-privata-assiv",
+  "texts": [
+    {
+      "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+      "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b",
+      "version": "Tabelle retributive dell'accordo integrativo del 16 febbraio 2024, Vigilanza privata, Paga Conglobata dal 1/6/2023 al 1/12/2026 (firmate)",
+      "signed_on": "2024-02-16"
+    },
+    {
+      "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+      "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c",
+      "version": "Ipotesi di accordo del 16 febbraio 2024, CCNL Vigilanza privata e servizi di sicurezza (firmata)",
+      "signed_on": "2024-02-16"
+    },
+    {
+      "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+      "sha256": "44f75506c6c1dcba8b4018f473fdfca8da52d770c64009be6931499c2a2745e2",
+      "version": "Ipotesi di accordo del 30 maggio 2023, CCNL Vigilanza privata e servizi di sicurezza (firmata)",
+      "signed_on": "2023-05-30"
+    },
+    {
+      "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+      "sha256": "629fdc8b61bc21746e7a36e0e97242b8256aa3d7dd478bf6e06d4de8f94f7232",
+      "version": "Tabelle dell'accordo del 30 maggio 2023 (firmate)",
+      "signed_on": "2023-05-30"
+    },
+    {
+      "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+      "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79",
+      "version": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+      "signed_on": "2013-04-08"
+    },
+    {
+      "url": "https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf",
+      "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab",
+      "version": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013, copia ASSIV (scansione con timbro di deposito al Ministero)",
+      "signed_on": "2013-04-08"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "five_plus_one",
+      "clause": "Art. 85",
+      "text": 4,
+      "page": 60,
+      "quote": "25 giorni di lavoro quando si applica il sistema 5 + 1 (cinque giorni di lavoro e un giorno di riposo);",
+      "requirement_ids": [
+        "annual_leave_five_plus_one"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_plus_two_administrative",
+      "clause": "Art. 85",
+      "text": 4,
+      "page": 61,
+      "quote": "22 giorni di lavoro quando si applica il sistema 5 + 2",
+      "requirement_ids": [
+        "annual_leave_five_plus_two_administrative"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_plus_one_plus_one",
+      "clause": "Art. 85",
+      "text": 4,
+      "page": 61,
+      "quote": "23 giorni di lavoro quando si applica il sistema 6 + 1 + 1 (sei giorni di lavoro, il giorno di riposo settimanale ed un giorno di permesso);",
+      "requirement_ids": [
+        "annual_leave_six_plus_one_plus_one"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_accrual",
+      "clause": "Art. 87",
+      "text": 4,
+      "page": 61,
+      "quote": "Le frazioni di mese superiori a 15 giorni verranno considerate mese intero.",
+      "requirement_ids": [
+        "annual_leave_termination_accrual"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "commission_producers",
+      "clause": "Art. 34, produttori/esattori subordinati",
+      "text": 4,
+      "page": 44,
+      "quote": "Tale inquadramento non produce effetti economici salvo, che il trattamento economico di fatto mensile, non risulti inferiore a quello dei livelli indicati al precedente comma che costituisce una retribuzione minima garantita.",
+      "requirement_ids": [
+        "base_salary_commission_producers"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "gpg_levels_2026_2027",
+      "clause": "Art. 106; accordo integrativo 16 febbraio 2024, tabella",
+      "text": 1,
+      "page": 2,
+      "quote": "Gli aumenti delle retribuzioni dei livelli Q, 1°, 2°, 3°, 5° saranno ottenuti applicando i valori parametrali convenzionali del CCNL.",
+      "requirement_ids": [
+        "base_salary_gpg_levels_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_ad_personam",
+      "clause": "Art. 31, chiarimento a verbale",
+      "text": 4,
+      "page": 41,
+      "quote": "Gli importi degli ad personam di cui al presente articolo, seguiranno la dinamica dei futuri aumenti contrattuali, a far tempo dalla data del 1 febbraio 2013, con l’applicazione della stessa percentuale di aumento, rispetto al trattamento tabellare, riconosciuta all’attuale livello di inquadramento.",
+      "requirement_ids": [
+        "base_salary_legacy_ad_personam"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time",
+      "clause": "Art. 56 c. 3",
+      "text": 4,
+      "page": 47,
+      "quote": "il trattamento economico e normativo secondo criteri di proporzionalità all’entità della prestazione lavorativa;",
+      "requirement_ids": [
+        "base_salary_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "third_element_pre_1996",
+      "clause": "Art. 110",
+      "text": 4,
+      "page": 76,
+      "quote": "L’assegno ad personam di cui sopra concorre a formare la normale retribuzione di cui all’art. 105 del presente CCNL.",
+      "requirement_ids": [
+        "base_salary_third_element_pre_1996"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "three_days",
+      "clause": "2023 Permessi decesso",
+      "text": 3,
+      "page": 25,
+      "quote": "hanno diritto a tre giorni complessivi di permesso retribuito all'anno",
+      "requirement_ids": [
+        "bereavement_leave_three_days"
+      ]
+    },
+    {
+      "id": "bilateral_contribution",
+      "variant": "employer_default",
+      "clause": "2023 Articolo 3",
+      "text": 3,
+      "page": 14,
+      "quote": "non assorbibile di importo pari allo 0,30 per cento di paga base e contingenza",
+      "requirement_ids": [
+        "bilateral_contribution_employer_default"
+      ]
+    },
+    {
+      "id": "bilateral_contribution",
+      "variant": "employer_employee",
+      "clause": "2023 Articolo 3",
+      "text": 3,
+      "page": 14,
+      "quote": "0,10 per cento a carico del datore di lavoro e 0,10 per cento a carico del lavoratore.",
+      "requirement_ids": [
+        "bilateral_contribution_employer_employee"
+      ]
+    },
+    {
+      "id": "blood_donation_leave",
+      "variant": "day",
+      "clause": "2023 Permessi sangue",
+      "text": 3,
+      "page": 26,
+      "quote": "ed alla corresponsione della retribuzione",
+      "requirement_ids": [
+        "blood_donation_leave_day"
+      ]
+    },
+    {
+      "id": "break",
+      "variant": "paid_ten_minutes",
+      "clause": "Art. 74",
+      "text": 4,
+      "page": 56,
+      "quote": "intervallo per pausa retribuita da fruirsi sul posto di lavoro della durata di minuti dieci,",
+      "requirement_ids": [
+        "break_paid_ten_minutes"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "local_agreement",
+      "clause": "Art. 118",
+      "text": 4,
+      "page": 81,
+      "quote": "avrà diritto ad una indennità di cassa o maneggio denaro, che sarà fissata nei contratti integrativi locali.",
+      "requirement_ids": [
+        "cash_handling_local_agreement"
+      ]
+    },
+    {
+      "id": "child_sickness_leave",
+      "variant": "unpaid",
+      "clause": "2023 Congedo malattia figlio",
+      "text": 3,
+      "page": 39,
+      "quote": "cinque giorni lavorativi all'anno, per le malattie di ogni figlio",
+      "requirement_ids": [
+        "child_sickness_leave_unpaid"
+      ]
+    },
+    {
+      "id": "contractual_assistance_contribution",
+      "variant": "employer_employee",
+      "clause": "2023 Articolo 6",
+      "text": 3,
+      "page": 16,
+      "quote": "cento a carico del datore di lavoro e 0,10 per cento a carico del lavoratore.",
+      "requirement_ids": [
+        "contractual_assistance_contribution_employer_employee"
+      ]
+    },
+    {
+      "id": "daily_rest",
+      "variant": "late_recovery",
+      "clause": "Art. 72",
+      "text": 4,
+      "page": 55,
+      "quote": "una indennità pari al 40% della quota oraria della normale retribuzione di cui all’art. 105 CCNL per ogni ora recuperata oltre il termine.",
+      "requirement_ids": [
+        "daily_rest_late_recovery"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "hourly_daily",
+      "clause": "2023 testi condivisi, Art. Congedi e permessi handicap",
+      "text": 3,
+      "page": 27,
+      "quote": "due ore di permesso giornaliero retribuito (se l'orario di lavoro è inferiore a 6 ore giornaliere, il permesso retribuito è pari a un'ora)",
+      "requirement_ids": [
+        "disability_leave_hourly_daily"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "three_days_monthly",
+      "clause": "2023 Permessi handicap",
+      "text": 3,
+      "page": 27,
+      "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito",
+      "requirement_ids": [
+        "disability_leave_three_days_monthly"
+      ]
+    },
+    {
+      "id": "election_leave",
+      "variant": "days_worked",
+      "clause": "2023 Permessi elezioni",
+      "text": 3,
+      "page": 27,
+      "quote": "giorni di attività lavorativa.",
+      "requirement_ids": [
+        "election_leave_days_worked"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "gpg_normal_pay",
+      "clause": "Art. 117",
+      "text": 4,
+      "page": 81,
+      "quote": "Ogni anno, entro il 15 Luglio, deve essere corrisposto al lavoratore un importo pari ad una mensilità della normale retribuzione di cui all’art. 105.",
+      "requirement_ids": [
+        "fourteenth_month_gpg_normal_pay"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "airport_xray",
+      "clause": "Art. 31 tabella B",
+      "text": 4,
+      "page": 40,
+      "quote": "Euro 2,00 Giornaliera",
+      "requirement_ids": [
+        "function_allowance_airport_xray"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "control_room",
+      "clause": "Art. 31 tabella B",
+      "text": 4,
+      "page": 40,
+      "quote": "Euro 4,50 Giornaliera",
+      "requirement_ids": [
+        "function_allowance_control_room"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "coordinator",
+      "clause": "Art. 31 tabella B",
+      "text": 4,
+      "page": 40,
+      "quote": "Euro 3,00 Giornaliera",
+      "requirement_ids": [
+        "function_allowance_coordinator"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "escort_lead",
+      "clause": "Art. 31 tabella B",
+      "text": 4,
+      "page": 40,
+      "quote": "Euro 0,50 Oraria",
+      "requirement_ids": [
+        "function_allowance_escort_lead"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "extension_ninety_days",
+      "clause": "2023 Congedi violenza",
+      "text": 3,
+      "page": 28,
+      "quote": "prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 70% della retribuzione corrente.",
+      "requirement_ids": [
+        "gender_violence_leave_extension_ninety_days"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "first_ninety_days",
+      "clause": "2023 Congedi violenza",
+      "text": 3,
+      "page": 28,
+      "quote": "un'indennità corrispondente all'ultima retribuzione",
+      "requirement_ids": [
+        "gender_violence_leave_first_ninety_days"
+      ]
+    },
+    {
+      "id": "injury_insurance",
+      "variant": "gpg_death",
+      "clause": "Art. 128",
+      "text": 4,
+      "page": 86,
+      "quote": "€ 51.650,00 per il caso di morte;",
+      "requirement_ids": [
+        "injury_insurance_gpg_death"
+      ]
+    },
+    {
+      "id": "injury_insurance",
+      "variant": "gpg_disability_over_50",
+      "clause": "Art. 128",
+      "text": 4,
+      "page": 86,
+      "quote": "€ 103.300,00 per il caso di invalidità permanente",
+      "requirement_ids": [
+        "injury_insurance_gpg_disability_over_50"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_days",
+      "clause": "2023 Congedo matrimonio",
+      "text": 3,
+      "page": 23,
+      "quote": "ha diritto ad un congedo straordinario retribuito di quindici giorni di calendario",
+      "requirement_ids": [
+        "marriage_leave_fifteen_days"
+      ]
+    },
+    {
+      "id": "marrow_donation_leave",
+      "variant": "recovery",
+      "clause": "2023 Permessi midollo",
+      "text": 3,
+      "page": 26,
+      "quote": "hanno diritto alla retribuzione per le giornate di degenza ospedaliera",
+      "requirement_ids": [
+        "marrow_donation_leave_recovery"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "holiday_integration",
+      "clause": "2023 testi condivisi, Art. Festività",
+      "text": 3,
+      "page": 38,
+      "quote": "il cento per cento della quota giornaliera della retribuzione di fatto",
+      "requirement_ids": [
+        "maternity_leave_holiday_integration"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "net_full_pay",
+      "clause": "2023 Congedo maternità",
+      "text": 3,
+      "page": 37,
+      "quote": "cento per cento della retribuzione giornaliera netta",
+      "requirement_ids": [
+        "maternity_leave_net_full_pay"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "fixed_watch_count_room",
+      "clause": "Art. 108 tabella",
+      "text": 4,
+      "page": 74,
+      "quote": "Euro 4,18",
+      "requirement_ids": [
+        "night_work_fixed_watch_count_room"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "road_zone_escort",
+      "clause": "Art. 108, tabella",
+      "text": 4,
+      "page": 74,
+      "quote": "Euro 5,61",
+      "requirement_ids": [
+        "night_work_road_zone_escort"
+      ]
+    },
+    {
+      "id": "nursing_leave",
+      "variant": "first_year",
+      "clause": "2023 Riposi giornalieri",
+      "text": 3,
+      "page": 39,
+      "quote": "due periodi di riposo, anche cumulabili, durante la giornata.",
+      "requirement_ids": [
+        "nursing_leave_first_year"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Art. 116 e",
+      "text": 4,
+      "page": 80,
+      "quote": "40% per tutte le ore prestate, oltre i limiti dell’orario giornaliero contrattuale,",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rest_day",
+      "clause": "Art. 116 d",
+      "text": 4,
+      "page": 80,
+      "quote": "35% per tutte le ore prestate, oltre i limiti dell’orario giornaliero contrattuale, nel giorno di riposo settimanale con diritto al recupero;",
+      "requirement_ids": [
+        "overtime_rest_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "union_data_noncompliance",
+      "clause": "Art. 80",
+      "text": 4,
+      "page": 59,
+      "quote": "quella del 50% su tutte le ore di straordinario effettuate.",
+      "requirement_ids": [
+        "overtime_union_data_noncompliance"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday",
+      "clause": "Art. 116 c",
+      "text": 4,
+      "page": 79,
+      "quote": "30% dal primo aprile 2006 per le ore prestate in giorni feriali, secondo quanto previsto dall’art. 79, dal personale del ruolo tecnico-operativo e oltre la 40ma ora settimanale, dal personale del ruolo amministrativo;",
+      "requirement_ids": [
+        "overtime_weekday"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "administrative",
+      "clause": "Art. 84 B",
+      "text": 4,
+      "page": 60,
+      "quote": "restano confermate le tre giornate di permessi annuali.",
+      "requirement_ids": [
+        "paid_time_off_administrative"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "court_witness",
+      "clause": "Art. 121",
+      "text": 4,
+      "page": 82,
+      "quote": "è da considerarsi in servizio a tutti gli effetti con diritto alla normale retribuzione",
+      "requirement_ids": [
+        "paid_time_off_court_witness"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "gpg_five_plus_one",
+      "clause": "Arts. 76, 84",
+      "text": 4,
+      "page": 56,
+      "quote": "verranno concessi sette giorni di permesso di conguaglio per ogni anno di servizio prestato sistema 5+1.",
+      "requirement_ids": [
+        "paid_time_off_gpg_five_plus_one"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "2023 Congedo parentale",
+      "text": 3,
+      "page": 38,
+      "quote": "Il congedo parentale può essere frazionato, anche a ore, secondo quanto previsto dalle vigenti disposizioni di legge, in misura pari alla metà dell'orario giornaliero e, comunque, non inferiore a quattro ore giornaliere.",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "part_time_elasticity",
+      "variant": "changed_schedule",
+      "clause": "Art. 59",
+      "text": 4,
+      "page": 49,
+      "quote": "una maggiorazione della normale retribuzione di cui al successivo art. 105 dell’intera prestazione, nella misura del 20%.",
+      "requirement_ids": [
+        "part_time_elasticity_changed_schedule"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "ten_days",
+      "clause": "2023 Congedo paternità",
+      "text": 3,
+      "page": 37,
+      "quote": "Il padre lavoratore dipendente si astiene dal lavoro per un periodo di 10 giorni lavorativi",
+      "requirement_ids": [
+        "paternity_leave_ten_days"
+      ]
+    },
+    {
+      "id": "prenatal_leave",
+      "variant": "paid_visits",
+      "clause": "Art. 129 n. 6",
+      "text": 4,
+      "page": 87,
+      "quote": "Le lavoratrici gestanti hanno diritto a permessi retribuiti per l’effettuazione di esami prenatali,",
+      "requirement_ids": [
+        "prenatal_leave_paid_visits"
+      ]
+    },
+    {
+      "id": "presence_allowance",
+      "variant": "administrative",
+      "clause": "Art. 108, tabella",
+      "text": 4,
+      "page": 75,
+      "quote": "Euro 0,63",
+      "requirement_ids": [
+        "presence_allowance_administrative"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "fixed_watch_count_room",
+      "clause": "Art. 108, tabella",
+      "text": 4,
+      "page": 75,
+      "quote": "Euro 0,65",
+      "requirement_ids": [
+        "risk_allowance_fixed_watch_count_room"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "road_zone_escort",
+      "clause": "Art. 108, tabella",
+      "text": 4,
+      "page": 74,
+      "quote": "Euro 3,12",
+      "requirement_ids": [
+        "risk_allowance_road_zone_escort"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "change_of_contract",
+      "clause": "Art. 27 c. 4",
+      "text": 4,
+      "page": 30,
+      "quote": "Ad essi verrà mantenuta l’anzianità convenzionale e gli scatti di anzianità maturati nel precedente rapporto di lavoro nelle misure previste all’art. 111, nel limite massimo del numero di scatti previsti dal CCNL,",
+      "requirement_ids": [
+        "seniority_change_of_contract"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "legacy_2013_cohort",
+      "clause": "Art. 111 norma transitoria",
+      "text": 4,
+      "page": 78,
+      "quote": "Per il personale in forza alla data di stipula del presente CCNL, resta valida la precedente disciplina, sia rispetto al valore degli scatti di anzianità che alla loro dinamica, secondo il previgente sistema classificatorio.",
+      "requirement_ids": [
+        "seniority_legacy_2013_cohort"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "six_steps_by_level",
+      "clause": "Art. 111 table",
+      "text": 4,
+      "page": 77,
+      "quote": "il lavoratore avrà diritto a sei scatti triennali.",
+      "requirement_ids": [
+        "seniority_six_steps_by_level"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "net_180_days",
+      "clause": "Art. 124",
+      "text": 4,
+      "page": 83,
+      "quote": "Il lavoratore assente per malattia regolarmente riconosciuta ha diritto alla normale retribuzione netta mensile di cui all’art. 105 per un periodo massimo di 180 giorni, comprensiva dell’indennità di malattia a carico dell’INPS",
+      "requirement_ids": [
+        "sickness_net_180_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary_comporto_240_days",
+      "clause": "Art. 125",
+      "text": 4,
+      "page": 83,
+      "quote": "fino a 240 ( duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell’arco di un anno solare;",
+      "requirement_ids": [
+        "sickness_ordinary_comporto_240_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "same_episode_300_day_comporto",
+      "clause": "Art. 125",
+      "text": 4,
+      "page": 84,
+      "quote": "fino a 300 (trecento) giorni di malattia, ancorché non continuativi, riferibili allo stesso episodio morboso, nell’arco di un anno solare,",
+      "requirement_ids": [
+        "sickness_same_episode_300_day_comporto"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "exam_six_days",
+      "clause": "Art. 93",
+      "text": 4,
+      "page": 65,
+      "quote": "le aziende concederanno altri sei giorni retribuiti all’anno, per la relativa preparazione.",
+      "requirement_ids": [
+        "study_leave_exam_six_days"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "triennial_150_hours",
+      "clause": "Art. 92",
+      "text": 4,
+      "page": 64,
+      "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro- capite per il triennio,",
+      "requirement_ids": [
+        "study_leave_triennial_150_hours"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_during_vacation",
+      "clause": "Art. 85 dichiarazione a verbale",
+      "text": 4,
+      "page": 61,
+      "quote": "spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_during_vacation"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_ordinary_work",
+      "clause": "Art. 89; art. 116 a",
+      "text": 4,
+      "page": 79,
+      "quote": "35% per le ore di lavoro normale - nei limiti dell’orario giornaliero contrattuale - prestate nei giorni di festività nazionali ed infrasettimanali di cui al precedente art. 88;",
+      "requirement_ids": [
+        "sunday_holiday_holiday_ordinary_work"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_rest_overlap",
+      "clause": "Art. 89 c. 2",
+      "text": 4,
+      "page": 62,
+      "quote": "un ulteriore importo pari alla quota giornaliera di tale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_rest_overlap"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_recovered",
+      "clause": "Art. 73",
+      "text": 4,
+      "page": 55,
+      "quote": "un compenso pari al 30% della quota giornaliera della normale retribuzione di cui all’art. 105 CCNL nel caso in cui il recupero del riposo avvenga entro il settimo giorno.",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_recovered"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_recovered_late",
+      "clause": "Art. 73",
+      "text": 4,
+      "page": 55,
+      "quote": "una somma anche a titolo di risarcimento danni pari al 40% della normale retribuzione giornaliera e/o oraria, di cui ad art. 105 del presente CCNL.",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_recovered_late"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_hourly",
+      "clause": "Art. 108 c. 3",
+      "text": 4,
+      "page": 75,
+      "quote": "un’indennità per ogni ora effettivamente lavorata dalle ore 0 alle ore 24 della domenica, così definita:",
+      "requirement_ids": [
+        "sunday_holiday_sunday_hourly"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "beyond_120_hours",
+      "clause": "Art. 61",
+      "text": 4,
+      "page": 50,
+      "quote": "una ulteriore maggiorazione del 50% sull’importo della retribuzione oraria di fatto per esse dovuta.",
+      "requirement_ids": [
+        "supplemental_work_beyond_120_hours"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "up_to_120_hours",
+      "clause": "Art. 61",
+      "text": 4,
+      "page": 50,
+      "quote": "integrazione diretta a percentuale (38%) della retribuzione del lavoro supplementare",
+      "requirement_ids": [
+        "supplemental_work_up_to_120_hours"
+      ]
+    },
+    {
+      "id": "supplementary_health",
+      "variant": "employer_default",
+      "clause": "2023 Assistenza sanitaria",
+      "text": 3,
+      "page": 30,
+      "quote": "non assorbibile di importo pari ad euro 30,00 lordi,",
+      "requirement_ids": [
+        "supplementary_health_employer_default"
+      ]
+    },
+    {
+      "id": "supplementary_health",
+      "variant": "full_time",
+      "clause": "2023 Assistenza sanitaria",
+      "text": 3,
+      "page": 29,
+      "quote": "10 euro mensili per ciascun iscritto;",
+      "requirement_ids": [
+        "supplementary_health_full_time"
+      ]
+    },
+    {
+      "id": "supplementary_health",
+      "variant": "part_time",
+      "clause": "2023 Assistenza sanitaria",
+      "text": 3,
+      "page": 29,
+      "quote": "7 euro mensili per ciascun iscritto.",
+      "requirement_ids": [
+        "supplementary_health_part_time"
+      ]
+    },
+    {
+      "id": "supplementary_health",
+      "variant": "quadri_quas",
+      "clause": "Art. 33",
+      "text": 4,
+      "page": 43,
+      "quote": "350 euro a carico del datore di lavoro e 56 euro a carico del lavoratore",
+      "requirement_ids": [
+        "supplementary_health_quadri_quas"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "voluntary",
+      "clause": "2023 Previdenza Integrativa",
+      "text": 3,
+      "page": 29,
+      "quote": "0,50% della retribuzione utile per il computo del TFR a carico del lavoratore;",
+      "requirement_ids": [
+        "supplementary_pension_voluntary"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "mother_resignation",
+      "clause": "Art. 129",
+      "text": 4,
+      "page": 87,
+      "quote": "In tale caso la lavoratrice ha diritto al TFR e ad una indennità pari a quella spettante in caso di preavviso secondo le modalità previste ai rispettivi dal presente Contratto, indipendentemente dal motivo delle dimissioni.",
+      "requirement_ids": [
+        "termination_notice_mother_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "other_levels",
+      "clause": "Art. 139",
+      "text": 4,
+      "page": 96,
+      "quote": "giorni quindici per gli altri livelli;",
+      "requirement_ids": [
+        "termination_notice_other_levels"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "quadri_first_level",
+      "clause": "Art. 139",
+      "text": 4,
+      "page": 96,
+      "quote": "mesi due per il Quadro e il primo livello;",
+      "requirement_ids": [
+        "termination_notice_quadri_first_level"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "second_level",
+      "clause": "Art. 139",
+      "text": 4,
+      "page": 96,
+      "quote": "mesi uno per il secondo livello;",
+      "requirement_ids": [
+        "termination_notice_second_level"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "post_1990",
+      "clause": "Art. 141",
+      "text": 4,
+      "page": 99,
+      "quote": "Per i periodi prestati dal 1° Gennaio 1990, il trattamento di fine rapporto, per tutti i dipendenti, è pari alla retribuzione dovuta nell’anno divisa per 13,5.",
+      "requirement_ids": [
+        "termination_tfr_post_1990"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1990_legacy",
+      "clause": "Art. 141",
+      "text": 4,
+      "page": 98,
+      "quote": "Al 31 Maggio 1982 il calcolo del trattamento deve essere effettuato in base alla retribuzione di cui all’art. 112 in atto a tale momento",
+      "requirement_ids": [
+        "termination_tfr_pre_1990_legacy"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "gpg_with_night_risk_presence",
+      "clause": "Art. 117; art. 108",
+      "text": 4,
+      "page": 81,
+      "quote": "oltre le indennità di cui ai puti 1 e 2 dell’art. 108.",
+      "requirement_ids": [
+        "thirteenth_month_gpg_with_night_risk_presence"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "five_percent_recovery",
+      "clause": "Arts. 81-82",
+      "text": 4,
+      "page": 59,
+      "quote": "Oltre al recupero il lavoratore avrà diritto ad una maggiorazione del 5% delle quote orarie della normale retribuzione di cui all’art. 105;",
+      "requirement_ids": [
+        "time_bank_five_percent_recovery"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "beyond_jurisdiction",
+      "clause": "Art. 100",
+      "text": 4,
+      "page": 69,
+      "quote": "indennità di trasferta pari al 30% della quota giornaliera della normale retribuzione mensile di cui all’art. 105 se la missione dura oltre l’orario contrattuale giornaliero di lavoro e sino alle 24 ore.",
+      "requirement_ids": [
+        "travel_allowance_beyond_jurisdiction"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "documented_costs",
+      "clause": "Art. 100",
+      "text": 4,
+      "page": 69,
+      "quote": "al rimborso delle spese effettive di viaggio con i mezzi autorizzati;",
+      "requirement_ids": [
+        "travel_allowance_documented_costs"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated_employee",
+      "clause": "Art. 22",
+      "text": 4,
+      "page": 28,
+      "quote": "tabellare conglobata per 14 mensilità.",
+      "requirement_ids": [
+        "union_dues_delegated_employee"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly_thirteen_hours",
+      "clause": "Art. 20",
+      "text": 4,
+      "page": 27,
+      "quote": "entro il limite di 13 ore annue, regolarmente retribuite, durante l’orario di lavoro,",
+      "requirement_ids": [
+        "union_leave_assembly_thirteen_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "committee_seventy_hours",
+      "clause": "Art. 16",
+      "text": 4,
+      "page": 26,
+      "quote": "nella misura massima di settanta ore annue.",
+      "requirement_ids": [
+        "union_leave_committee_seventy_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "safety_representative",
+      "clause": "2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza",
+      "text": 3,
+      "page": 32,
+      "quote": "Ogni componente avrà a disposizione il seguente monte ore di permessi retribuiti:",
+      "requirement_ids": [
+        "union_leave_safety_representative"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_net_advance",
+      "clause": "Art. 127",
+      "text": 4,
+      "page": 85,
+      "quote": "Il datore di lavoro corrisponderà al lavoratore assente per infortunio sul lavoro alle normali scadenze di paga, una indennità pari alla normale retribuzione netta mensile di cui all’art. 105 comprensiva dell’indennità di infortunio a carico dell’INAIL.",
+      "requirement_ids": [
+        "workplace_injury_full_net_advance"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "servizi_fiduciari_pay",
+      "clause": "Art. 26 sezione speciale",
+      "reason": "Separate vigilanza-privata-assiv-sf bundle; excluded from this GPG survey.",
+      "text": 4,
+      "page": 118,
+      "quote": "Art. 26 - Mensilità supplementare (13ma )"
+    },
+    {
+      "institute": "servizi_fiduciari_renewal",
+      "clause": "Accordo 16 febbraio 2024, art. 11 SF",
+      "reason": "Separate vigilanza-privata-assiv-sf bundle; SF Sunday premiums do not apply to GPG.",
+      "text": 1,
+      "page": 3,
+      "quote": "Maggiorazioni per gli Operatori di Sicurezza"
+    },
+    {
+      "institute": "una_tantum_2023",
+      "clause": "2023 testi condivisi p.40",
+      "reason": "Last instalment due September 2025, no payment in 2026–2027.",
+      "text": 3,
+      "page": 40,
+      "quote": "UNA TANTUM GPG"
+    },
+    {
+      "institute": "una_tantum_2013",
+      "clause": "Art. 142",
+      "reason": "2013–2015 arrears not due in 2026–2027.",
+      "text": 4,
+      "page": 100,
+      "quote": "Euro 150 1 febbraio 2015"
+    },
+    {
+      "institute": "copertura_economica_2016",
+      "clause": "Accordo 30 maggio 2023, art. 109",
+      "reason": "EUR 20 monthly coverage absorbed into new salary in June 2023; do not pay twice in 2026.",
+      "text": 2,
+      "page": 2,
+      "quote": "L'elemento di copertura economica sin qui erogato ai sensi degli artt. 109 e 24"
+    },
+    {
+      "institute": "ordinary_night_percentage",
+      "clause": "Art. 75",
+      "reason": "No generic GPG ordinary night percentage; art.108 has service-specific daily night allowance.",
+      "text": 4,
+      "page": 56,
+      "quote": "nessuna particolare maggiorazione competerà al dipendente"
+    },
+    {
+      "institute": "commuting",
+      "clause": "Art. 99",
+      "reason": "Ordinary commute not compensable.",
+      "text": 4,
+      "page": 68,
+      "quote": "non competono ai lavoratori particolari compensi od indennità."
+    },
+    {
+      "institute": "collective_disputes",
+      "clause": "Art. 145",
+      "reason": "Collective litigation procedure, not a payroll entitlement.",
+      "text": 4,
+      "page": 101,
+      "quote": "Le controversie concernenti l’interpretazione, l’applicazione, la stipula o il rinnovo dei contratti collettivi"
+    },
+    {
+      "institute": "appalto_staffing_procedure",
+      "clause": "Art. 26",
+      "reason": "Contractor handover staffing calculation, not a payroll computation; seniority/TFR effects surveyed separately.",
+      "text": 4,
+      "page": 30,
+      "quote": "qui indicato ai soli fini di gestione della presente procedura"
+    },
+    {
+      "institute": "unpaid_family_leave",
+      "clause": "Art. 98",
+      "reason": "No paid entitlement; absence may suspend accrual, not a separate cash benefit.",
+      "text": 4,
+      "page": 68,
+      "quote": "resta esclusa la maturazione della retribuzione, di tutti gli istituti contrattuali e di legge, ivi compresa l’anzianità di servizio."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 289 pages of the six texts the bundle cites read and decided by hand. Not certified: the 2013 text refers to apprenticeship and fixed-term annexes that are not in the texts read, so their economic perimeter is not checked; the fiduciary section is a separate bundle."
+}

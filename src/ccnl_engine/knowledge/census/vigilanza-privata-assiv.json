@@ -1,5 +1,1772 @@
 {
   "schema_version": 1,
   "ccnl_id": "vigilanza-privata-assiv",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_plus_one",
+      "institute": "annual_leave",
+      "variant": "five_plus_one",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 85"
+      },
+      "discriminant": "five_plus_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "leave days by rota",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+1-25]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "annual_leave_five_plus_two_administrative",
+      "institute": "annual_leave",
+      "variant": "five_plus_two_administrative",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 85"
+      },
+      "discriminant": "five_plus_two_administrative",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "leave days by rota",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+2-22]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "annual_leave_six_plus_one_plus_one",
+      "institute": "annual_leave",
+      "variant": "six_plus_one_plus_one",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 85"
+      },
+      "discriminant": "six_plus_one_plus_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "leave days by rota",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[6+1+1-23]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 87"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "leave termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_ferie_accrue_and_settle[vigilanza-privata-assiv-None-26]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "base_salary_commission_producers",
+      "institute": "base_salary",
+      "variant": "commission_producers",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 34, produttori/esattori subordinati"
+      },
+      "discriminant": "commission_producers",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate commissions with monthly guaranteed minimum and commissions-based leave and supplementary months.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "base_salary_gpg_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "gpg_levels_2026_2027",
+      "source": {
+        "document_id": "univigilanza-accordo-integrativo-16-02-2024",
+        "section": "Art. 106; accordo integrativo 16 febbraio 2024, tabella"
+      },
+      "discriminant": "gpg_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels[*].base_salary",
+      "calculation": "base salary by level",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amounts match the agreement table (e.g. IV EUR 1468.88 April 2026 and 1528.88 December 2026); add a collected GPG payroll test for every level and tranche.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "base_salary_legacy_ad_personam",
+      "institute": "base_salary",
+      "variant": "legacy_ad_personam",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 31, chiarimento a verbale"
+      },
+      "discriminant": "legacy_ad_personam",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate preserved legacy ad personam differential and index it with subsequent contractual raises.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 56 c. 3"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters",
+      "calculation": "monthly pay prorating",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test proportional monthly base pay against a part-time GPG employment.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "base_salary_third_element_pre_1996",
+      "institute": "base_salary",
+      "variant": "third_element_pre_1996",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 110"
+      },
+      "discriminant": "third_element_pre_1996",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve historic third element (up to EUR 20.66) for employees in force on 31 December 1995 and include it in normal pay.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Permessi decesso"
+      },
+      "discriminant": "three_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "bilateral_contribution_employer_default",
+      "institute": "bilateral_contribution",
+      "variant": "employer_default",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Articolo 3"
+      },
+      "discriminant": "employer_default",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "bilateral_contribution_employer_employee",
+      "institute": "bilateral_contribution",
+      "variant": "employer_employee",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Articolo 3"
+      },
+      "discriminant": "employer_employee",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "blood_donation_leave_day",
+      "institute": "blood_donation_leave",
+      "variant": "day",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Permessi sangue"
+      },
+      "discriminant": "day",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "break_paid_ten_minutes",
+      "institute": "break",
+      "variant": "paid_ten_minutes",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 74"
+      },
+      "discriminant": "paid_ten_minutes",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "cash_handling_local_agreement",
+      "institute": "cash_handling",
+      "variant": "local_agreement",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 118"
+      },
+      "discriminant": "local_agreement",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow locally specified cash handling allowance with location/agreement discriminant.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "child_sickness_leave_unpaid",
+      "institute": "child_sickness_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedo malattia figlio"
+      },
+      "discriminant": "unpaid",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "contractual_assistance_contribution_employer_employee",
+      "institute": "contractual_assistance_contribution",
+      "variant": "employer_employee",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Articolo 6"
+      },
+      "discriminant": "employer_employee",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "daily_rest_late_recovery",
+      "institute": "daily_rest",
+      "variant": "late_recovery",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 72"
+      },
+      "discriminant": "late_recovery",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 40% of normal hourly wage for each reduced-rest hour recovered after 30 days.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "disability_leave_hourly_daily",
+      "institute": "disability_leave",
+      "variant": "hourly_daily",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 testi condivisi, Art. Congedi e permessi handicap"
+      },
+      "discriminant": "hourly_daily",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement alternative 1/2 paid hours per day for disabled worker or parent alongside three monthly days.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "disability_leave_three_days_monthly",
+      "institute": "disability_leave",
+      "variant": "three_days_monthly",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Permessi handicap"
+      },
+      "discriminant": "three_days_monthly",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "election_leave_days_worked",
+      "institute": "election_leave",
+      "variant": "days_worked",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Permessi elezioni"
+      },
+      "discriminant": "days_worked",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "fourteenth_month_gpg_normal_pay",
+      "institute": "fourteenth_month",
+      "variant": "gpg_normal_pay",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 117"
+      },
+      "discriminant": "gpg_normal_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.additional_months",
+      "calculation": "additional monthly pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect GPG 14th payment on July 15 and 1 July–30 June accrual, including partial-year fractions.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "function_allowance_airport_xray",
+      "institute": "function_allowance",
+      "variant": "airport_xray",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 31 tabella B"
+      },
+      "discriminant": "airport_xray",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 2 daily airport radiogenic screening allowance.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "function_allowance_control_room",
+      "institute": "function_allowance",
+      "variant": "control_room",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 31 tabella B"
+      },
+      "discriminant": "control_room",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 4.50 daily control room allowance.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "function_allowance_coordinator",
+      "institute": "function_allowance",
+      "variant": "coordinator",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 31 tabella B"
+      },
+      "discriminant": "coordinator",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 3 daily coordinator allowance, excluded from TFR and other institute bases.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "function_allowance_escort_lead",
+      "institute": "function_allowance",
+      "variant": "escort_lead",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 31 tabella B"
+      },
+      "discriminant": "escort_lead",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 0.50 hourly head-escort allowance.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "gender_violence_leave_extension_ninety_days",
+      "institute": "gender_violence_leave",
+      "variant": "extension_ninety_days",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedi violenza"
+      },
+      "discriminant": "extension_ninety_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "gender_violence_leave_first_ninety_days",
+      "institute": "gender_violence_leave",
+      "variant": "first_ninety_days",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedi violenza"
+      },
+      "discriminant": "first_ninety_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "injury_insurance_gpg_death",
+      "institute": "injury_insurance",
+      "variant": "gpg_death",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 128"
+      },
+      "discriminant": "gpg_death",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Record and compute insured death benefit EUR 51,650 where employer-administered insurance is in scope.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "injury_insurance_gpg_disability_over_50",
+      "institute": "injury_insurance",
+      "variant": "gpg_disability_over_50",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 128"
+      },
+      "discriminant": "gpg_disability_over_50",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Record EUR 103,300 full disability insurance indemnity at 51% or greater permanent incapacity.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedo matrimonio"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "marrow_donation_leave_recovery",
+      "institute": "marrow_donation_leave",
+      "variant": "recovery",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Permessi midollo"
+      },
+      "discriminant": "recovery",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "maternity_leave_holiday_integration",
+      "institute": "maternity_leave",
+      "variant": "holiday_integration",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 testi condivisi, Art. Festività"
+      },
+      "discriminant": "holiday_integration",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate statutory indemnity to 100% of daily actual wage when holiday occurs within maternity/parental leave.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "maternity_leave_net_full_pay",
+      "institute": "maternity_leave",
+      "variant": "net_full_pay",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedo maternità"
+      },
+      "discriminant": "net_full_pay",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "night_work_fixed_watch_count_room",
+      "institute": "night_work",
+      "variant": "fixed_watch_count_room",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 108 tabella"
+      },
+      "discriminant": "fixed_watch_count_room",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[NOTTE_FIXED_WATCH_COUNT_ROOM]",
+      "calculation": "night shift by service",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "night_work_road_zone_escort",
+      "institute": "night_work",
+      "variant": "road_zone_escort",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 108, tabella"
+      },
+      "discriminant": "road_zone_escort",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[NOTTE_ROAD_ZONE_ESCORT]",
+      "calculation": "night shift by service",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "nursing_leave_first_year",
+      "institute": "nursing_leave",
+      "variant": "first_year",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Riposi giornalieri"
+      },
+      "discriminant": "first_year",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 116 e"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "hourly overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[holiday-OT_FESTIVO-1.40]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "overtime_rest_day",
+      "institute": "overtime",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 116 d"
+      },
+      "discriminant": "rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_RIPOSO]",
+      "calculation": "hourly overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[rest_day-OT_RIPOSO-1.35]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "overtime_union_data_noncompliance",
+      "institute": "overtime",
+      "variant": "union_data_noncompliance",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 80"
+      },
+      "discriminant": "union_data_noncompliance",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 50% instead of ordinary premium if employer fails to provide overtime data within 30 days of union request.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 116 c"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "hourly overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[weekday-OT_DIURNO-1.30]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "paid_time_off_administrative",
+      "institute": "paid_time_off",
+      "variant": "administrative",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 84 B"
+      },
+      "discriminant": "administrative",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue ex-holiday/patron day plus three administrative leave days and settle unused by January.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "paid_time_off_court_witness",
+      "institute": "paid_time_off",
+      "variant": "court_witness",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 121"
+      },
+      "discriminant": "court_witness",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "paid_time_off_gpg_five_plus_one",
+      "institute": "paid_time_off",
+      "variant": "gpg_five_plus_one",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Arts. 76, 84"
+      },
+      "discriminant": "gpg_five_plus_one",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue seven 5+1 conguaglio days plus annual art.84 GPG permissions and pay unused entitlements by January.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedo parentale"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.parental_hourly",
+      "calculation": "parental hourly",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle regulated=true, but no GPG payroll test proves half daily hours and four-hour minimum.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "part_time_elasticity_changed_schedule",
+      "institute": "part_time_elasticity",
+      "variant": "changed_schedule",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 59"
+      },
+      "discriminant": "changed_schedule",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20% on all hours moved under agreed part-time elasticity clause.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "paternity_leave_ten_days",
+      "institute": "paternity_leave",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Congedo paternità"
+      },
+      "discriminant": "ten_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "prenatal_leave_paid_visits",
+      "institute": "prenatal_leave",
+      "variant": "paid_visits",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 129 n. 6"
+      },
+      "discriminant": "paid_visits",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "presence_allowance_administrative",
+      "institute": "presence_allowance",
+      "variant": "administrative",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 108, tabella"
+      },
+      "discriminant": "administrative",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EUR 0.63 per day administrative presence allowance and thirteenth-month basis.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "risk_allowance_fixed_watch_count_room",
+      "institute": "risk_allowance",
+      "variant": "fixed_watch_count_room",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 108, tabella"
+      },
+      "discriminant": "fixed_watch_count_room",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EUR 0.65 daily fixed-watch/count-room/control-room risk allowance, applying the noncumulation rule.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "risk_allowance_road_zone_escort",
+      "institute": "risk_allowance",
+      "variant": "road_zone_escort",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 108, tabella"
+      },
+      "discriminant": "road_zone_escort",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EUR 3.12 daily risk allowance for road-zone/escort/anti-robbery service, noncumulative with other art. 108 allowance.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "seniority_change_of_contract",
+      "institute": "seniority",
+      "variant": "change_of_contract",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 27 c. 4"
+      },
+      "discriminant": "change_of_contract",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain conventional tenure and scatti across contractor change without transferring TFR tenure.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "seniority_legacy_2013_cohort",
+      "institute": "seniority",
+      "variant": "legacy_2013_cohort",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 111 norma transitoria"
+      },
+      "discriminant": "legacy_2013_cohort",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Capture pre-April-2013 step dynamics and rates by pre-existing classification.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "seniority_six_steps_by_level",
+      "institute": "seniority",
+      "variant": "six_steps_by_level",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 111 table"
+      },
+      "discriminant": "six_steps_by_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
+      "calculation": "seniority increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values match Q 31.30, 1 26.12, 2 23.83, 3 22.46, 4 21.13, 5 20.52, 6 19.66; collect a level-specific scenario.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sickness_net_180_days",
+      "institute": "sickness",
+      "variant": "net_180_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 124"
+      },
+      "discriminant": "net_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sickness_rules",
+      "calculation": "sickness daily integration",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sickness_ordinary_comporto_240_days",
+      "institute": "sickness",
+      "variant": "ordinary_comporto_240_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 125"
+      },
+      "discriminant": "ordinary_comporto_240_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle records 240 days; collect a specific comporto cap test distinct from the 180 paid days.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sickness_same_episode_300_day_comporto",
+      "institute": "sickness",
+      "variant": "same_episode_300_day_comporto",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 125"
+      },
+      "discriminant": "same_episode_300_day_comporto",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support 300-day job-protection limit for certified single illness episode; bundle max_duration_days=240 only.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "study_leave_exam_six_days",
+      "institute": "study_leave",
+      "variant": "exam_six_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 93"
+      },
+      "discriminant": "exam_six_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "study_leave_triennial_150_hours",
+      "institute": "study_leave",
+      "variant": "triennial_150_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 92"
+      },
+      "discriminant": "triennial_150_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 150-hour per-person triennial study leave subject to 2% simultaneous headcount and course-hour constraint.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sunday_holiday_holiday_during_vacation",
+      "institute": "sunday_holiday",
+      "variant": "holiday_during_vacation",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 85 dichiarazione a verbale"
+      },
+      "discriminant": "holiday_during_vacation",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add extra daily quota for national holiday falling during annual leave.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sunday_holiday_holiday_ordinary_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_ordinary_work",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 89; art. 116 a"
+      },
+      "discriminant": "holiday_ordinary_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
+      "calculation": "holiday ordinary work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test ordinary holiday hours with the 35% premium and the separate art. 89 fact-pay quota.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sunday_holiday_holiday_rest_overlap",
+      "institute": "sunday_holiday",
+      "variant": "holiday_rest_overlap",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 89 c. 2"
+      },
+      "discriminant": "holiday_rest_overlap",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sunday_holidays",
+      "calculation": "holiday rest-day pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect overlap/no-substitute-rest scenario, confirm exact holiday list and EUR /26.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sunday_holiday_rest_day_recovered",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_recovered",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 73"
+      },
+      "discriminant": "rest_day_recovered",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[GPG_RIPOSO_SETTIMANALE]",
+      "calculation": "daily rest premium",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered-GPG_RIPOSO_SETTIMANALE-16.37]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sunday_holiday_rest_day_recovered_late",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_recovered_late",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 73"
+      },
+      "discriminant": "rest_day_recovered_late",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[GPG_RIPOSO_SETTIMANALE_OLTRE_7]",
+      "calculation": "daily rest premium",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered_after_seven_days-GPG_RIPOSO_SETTIMANALE_OLTRE_7-21.83]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sunday_holiday_sunday_hourly",
+      "institute": "sunday_holiday",
+      "variant": "sunday_hourly",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 108 c. 3"
+      },
+      "discriminant": "sunday_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+      "calculation": "Sunday hourly EUR 0.71",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect GPG Sunday EUR 0.71/hour test; bundle has value but no matching collected scenario identified.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplemental_work_beyond_120_hours",
+      "institute": "supplemental_work",
+      "variant": "beyond_120_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 61"
+      },
+      "discriminant": "beyond_120_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 50% to the 38% settlement beyond 120 supplemental hours in the year.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplemental_work_up_to_120_hours",
+      "institute": "supplemental_work",
+      "variant": "up_to_120_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 61"
+      },
+      "discriminant": "up_to_120_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 38% supplemental-hours accrual/settlement on contract regular-hour basis.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplementary_health_employer_default",
+      "institute": "supplementary_health",
+      "variant": "employer_default",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Assistenza sanitaria"
+      },
+      "discriminant": "employer_default",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplementary_health_full_time",
+      "institute": "supplementary_health",
+      "variant": "full_time",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Assistenza sanitaria"
+      },
+      "discriminant": "full_time",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplementary_health_part_time",
+      "institute": "supplementary_health",
+      "variant": "part_time",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Assistenza sanitaria"
+      },
+      "discriminant": "part_time",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplementary_health_quadri_quas",
+      "institute": "supplementary_health",
+      "variant": "quadri_quas",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 33"
+      },
+      "discriminant": "quadri_quas",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "supplementary_pension_voluntary",
+      "institute": "supplementary_pension",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 Previdenza Integrativa"
+      },
+      "discriminant": "voluntary",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_notice_mother_resignation",
+      "institute": "termination_notice",
+      "variant": "mother_resignation",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 129"
+      },
+      "discriminant": "mother_resignation",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay employer notice indemnity on resignation in protected maternity/adoption period.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_notice_other_levels",
+      "institute": "termination_notice",
+      "variant": "other_levels",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 139"
+      },
+      "discriminant": "other_levels",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day notice plus mid/end month effective start.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_notice_quadri_first_level",
+      "institute": "termination_notice",
+      "variant": "quadri_first_level",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 139"
+      },
+      "discriminant": "quadri_first_level",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2/3/4 monthly notice by service <=5, 5–10, >10 years; verify substitutes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_notice_second_level",
+      "institute": "termination_notice",
+      "variant": "second_level",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 139"
+      },
+      "discriminant": "second_level",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one-month notice plus mid/end month effective start.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_tfr_post_1990",
+      "institute": "termination_tfr",
+      "variant": "post_1990",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 141"
+      },
+      "discriminant": "post_1990",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full GPG TFR eligible annual compensation (base, increments, 13th/14th, ad personam; excluding overtime and reimbursements).",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_tfr_pre_1990_legacy",
+      "institute": "termination_tfr",
+      "variant": "pre_1990_legacy",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 141"
+      },
+      "discriminant": "pre_1990_legacy",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support historical pre-1982 and 1982–1989 qualified/unqualified accruals if legacy employee still in force.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "thirteenth_month_gpg_with_night_risk_presence",
+      "institute": "thirteenth_month",
+      "variant": "gpg_with_night_risk_presence",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 117; art. 108"
+      },
+      "discriminant": "gpg_with_night_risk_presence",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include actual night/risk/presence allowances in 13th base as art.108 mandates; add complete calculation and scenario.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "time_bank_five_percent_recovery",
+      "institute": "time_bank",
+      "variant": "five_percent_recovery",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Arts. 81-82"
+      },
+      "discriminant": "five_percent_recovery",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue hours for time bank, 5% supplement, compensatory rests and overtime+5% on unused credits.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "travel_allowance_beyond_jurisdiction",
+      "institute": "travel_allowance",
+      "variant": "beyond_jurisdiction",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 100"
+      },
+      "discriminant": "beyond_jurisdiction",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel daily share",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "travel_allowance_documented_costs",
+      "institute": "travel_allowance",
+      "variant": "documented_costs",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 100"
+      },
+      "discriminant": "documented_costs",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented eligible fares, meals and lodging and extra travel distance, without treating reimbursement as wages.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "union_dues_delegated_employee",
+      "institute": "union_dues",
+      "variant": "delegated_employee",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 22"
+      },
+      "discriminant": "delegated_employee",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "union_leave_assembly_thirteen_hours",
+      "institute": "union_leave",
+      "variant": "assembly_thirteen_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 20"
+      },
+      "discriminant": "assembly_thirteen_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "union_leave_committee_seventy_hours",
+      "institute": "union_leave",
+      "variant": "committee_seventy_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 16"
+      },
+      "discriminant": "committee_seventy_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "union_leave_safety_representative",
+      "institute": "union_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "section": "2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza"
+      },
+      "discriminant": "safety_representative",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid annual safety representative leave (30/40 hours by company headcount) when elected.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "workplace_injury_full_net_advance",
+      "institute": "workplace_injury",
+      "variant": "full_net_advance",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 127"
+      },
+      "discriminant": "full_net_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.injury",
+      "calculation": "INAIL integration",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 100% net and advance; collect a GPG injury payroll test including INAIL reconciliation.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    }
+  ]
 }
