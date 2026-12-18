@@ -1,0 +1,82 @@
+"""The rules a CCNL keeps for the workers hired by a day.
+
+Commercio, protocol 2 of the agenzie di scommesse, arts. 5, 6 and 9: the
+workers hired before 1 January 2000 keep thirty days of ferie, the biennial
+increments of the CCNL Agenzie Ippiche of 1996 and ten months of sickness
+at full pay.  Allegato 4: in the provinces of Trieste and Gorizia the
+workers in service on 1 October 1976 have the INPS sickness indemnity
+topped up to 100% of the pay.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.seniority.models import SeniorityIncrements
+from ccnl_engine.sickness.integration.models import SicknessRules
+
+__all__ = ["HireCohort"]
+
+
+class HireCohort(BaseModel):
+    """Rules that replace the CCNL's for the workers hired by a day.
+
+    A worker is in the cohort when hired on or before ``hired_until``
+    (``EmploymentPeriod.started_on``, else the start of the
+    ``SeniorityFact``), the employer is of one of ``subsectors``
+    (``EmployerProfile.subsector``) and the worker works in one of
+    ``provinces`` (``PeriodFacts.work_province``); an empty tuple sets no
+    condition.  The first cohort of the CCNL the worker is in applies.
+
+    Attributes:
+        hired_until: Last hire day of the cohort, inclusive.
+        subsectors: Sub-sectors of the employer the cohort is limited to.
+        provinces: ISO 3166-2:IT work provinces the cohort is limited to.
+        seniority_increments: Increments in place of the CCNL's, ``None``
+            to keep them.
+        sickness_rules: Sickness rules in place of the CCNL's, ``None`` to
+            keep them.
+        annual_leave_days: Days of ferie a year in place of the CCNL's,
+            ``None`` to keep them.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    hired_until: date
+    subsectors: tuple[str, ...] = ()
+    provinces: tuple[str, ...] = ()
+    seniority_increments: SeniorityIncrements | None = None
+    sickness_rules: SicknessRules | None = None
+    annual_leave_days: Decimal | None = Field(default=None, gt=0)
+    provenance: RuleProvenance
+
+    def holds(
+        self, hired_on: date | None, subsector: str | None, province: str | None
+    ) -> bool | None:
+        """Return whether a worker is in the cohort.
+
+        Returns:
+            ``False`` when a stated fact rules the worker out, ``None`` when
+            no stated fact does and one of the hire date and a needed
+            province is not stated, else ``True``.  An unstated sub-sector
+            is the main sector of the CCNL, outside a cohort of sub-sectors;
+            a cohort of provinces with neither the hire date nor the
+            province stated holds no worker.
+        """
+        if self.subsectors and subsector not in self.subsectors:
+            return False
+        if self.provinces and province is not None and province not in self.provinces:
+            return False
+        if hired_on is not None and hired_on > self.hired_until:
+            return False
+        unplaced = bool(self.provinces) and province is None
+        if hired_on is None and unplaced:
+            return False
+        if hired_on is None or unplaced:
+            return None
+        return True
