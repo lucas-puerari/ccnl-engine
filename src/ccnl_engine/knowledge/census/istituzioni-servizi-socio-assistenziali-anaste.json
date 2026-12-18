@@ -1,5 +1,1291 @@
 {
   "schema_version": 1,
   "ccnl_id": "istituzioni-servizi-socio-assistenziali-anaste",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_full_time",
+      "institute": "annual_leave",
+      "variant": "full_time",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 56(1)"
+      },
+      "discriminant": "full_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "apprenticeship_eligible_profiles",
+      "institute": "apprenticeship",
+      "variant": "eligible_profiles",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 22(4)"
+      },
+      "discriminant": "eligible_profiles",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for apprenticeship_eligible_profiles; collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_levels_1_5",
+      "institute": "apprenticeship",
+      "variant": "levels_1_5",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 22(7,14)"
+      },
+      "discriminant": "levels_1_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[3-6-0.95]"
+      ],
+      "remediation": "Recheck the linked text-value scenario on renewal."
+    },
+    {
+      "id": "apprenticeship_levels_6_10",
+      "institute": "apprenticeship",
+      "variant": "levels_6_10",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 22(7,14)"
+      },
+      "discriminant": "levels_6_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_anaste_tracks.py::test_each_level_follows_its_track[8-28-0.95]"
+      ],
+      "remediation": "Recheck the linked text-value scenario on renewal."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 68(2-3)"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "base_salary_driving_licence_loss",
+      "institute": "base_salary",
+      "variant": "driving_licence_loss",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 94(1-3)"
+      },
+      "discriminant": "driving_licence_loss",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for base_salary_driving_licence_loss; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 34(4)"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for base_salary_higher_duties; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_level_table",
+      "institute": "base_salary",
+      "variant": "level_table",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 69(3)"
+      },
+      "discriminant": "level_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "base_salary_medical_reassignment",
+      "institute": "base_salary",
+      "variant": "medical_reassignment",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 37(2)"
+      },
+      "discriminant": "medical_reassignment",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for base_salary_medical_reassignment; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_mixed_duties",
+      "institute": "base_salary",
+      "variant": "mixed_duties",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 35(3)"
+      },
+      "discriminant": "mixed_duties",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for base_salary_mixed_duties; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_nurse_allowance",
+      "institute": "base_salary",
+      "variant": "nurse_allowance",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 70(2)"
+      },
+      "discriminant": "nurse_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_anaste_nurse_allowance.py::test_nurse_allowance_absorbs_individual_excess[60.00-95.00]"
+      ],
+      "remediation": "Recheck the linked text-value scenario on renewal."
+    },
+    {
+      "id": "base_salary_probation",
+      "institute": "base_salary",
+      "variant": "probation",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 24(3)"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "base_salary_promotion_superminimum",
+      "institute": "base_salary",
+      "variant": "promotion_superminimum",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 36"
+      },
+      "discriminant": "promotion_superminimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "base_salary_quadri_allowance",
+      "institute": "base_salary",
+      "variant": "quadri_allowance",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 70(1)"
+      },
+      "discriminant": "quadri_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "base_salary_tardiness_deduction",
+      "institute": "base_salary",
+      "variant": "tardiness_deduction",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 88(2)"
+      },
+      "discriminant": "tardiness_deduction",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for base_salary_tardiness_deduction; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_tranche_2026_2027",
+      "institute": "base_salary",
+      "variant": "tranche_2026_2027",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 69(1-2)"
+      },
+      "discriminant": "tranche_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "base_salary_transfer_contract",
+      "institute": "base_salary",
+      "variant": "transfer_contract",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 81(2b)"
+      },
+      "discriminant": "transfer_contract",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for base_salary_transfer_contract; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_weekly_hours",
+      "institute": "base_salary",
+      "variant": "weekly_hours",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 38(1)"
+      },
+      "discriminant": "weekly_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 49"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for bereavement_leave_three_days; collect a variant-specific test."
+    },
+    {
+      "id": "blood_donation_leave_statutory",
+      "institute": "blood_donation_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 53"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:blood_donation_leave",
+      "calculation": "blood_donation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for blood_donation_leave_statutory; collect a variant-specific test."
+    },
+    {
+      "id": "board_lodging_meal_lodging",
+      "institute": "board_lodging",
+      "variant": "meal_lodging",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 79(2)"
+      },
+      "discriminant": "meal_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "childcare_breaks_first_year",
+      "institute": "childcare_breaks",
+      "variant": "first_year",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(17)"
+      },
+      "discriminant": "first_year",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:childcare_breaks",
+      "calculation": "childcare_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for childcare_breaks_first_year; collect a variant-specific test."
+    },
+    {
+      "id": "disability_leave_statutory",
+      "institute": "disability_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 47"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for disability_leave_statutory; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_suspension",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 91(4)"
+      },
+      "discriminant": "fine_suspension",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for disciplinary_deduction_fine_suspension; collect a variant-specific test."
+    },
+    {
+      "id": "electoral_leave_three_days",
+      "institute": "electoral_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 50"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:electoral_leave",
+      "calculation": "electoral_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for electoral_leave_three_days; collect a variant-specific test."
+    },
+    {
+      "id": "family_illness_leave_three_days",
+      "institute": "family_illness_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 51(1)"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:family_illness_leave",
+      "calculation": "family_illness_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for family_illness_leave_three_days; collect a variant-specific test."
+    },
+    {
+      "id": "gender_violence_leave_one_hundred_twenty_days",
+      "institute": "gender_violence_leave",
+      "variant": "one_hundred_twenty_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 54 bis"
+      },
+      "discriminant": "one_hundred_twenty_days",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:gender_violence_leave",
+      "calculation": "gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for gender_violence_leave_one_hundred_twenty_days; collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_missing_enrolment",
+      "institute": "health_fund",
+      "variant": "missing_enrolment",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 104(5)"
+      },
+      "discriminant": "missing_enrolment",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "health_fund_ordinary",
+      "institute": "health_fund",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 104(2,4)"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 48"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for marriage_leave_fifteen_days; collect a variant-specific test."
+    },
+    {
+      "id": "maternity_compulsory",
+      "institute": "maternity",
+      "variant": "compulsory",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(1)"
+      },
+      "discriminant": "compulsory",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "maternity_holiday_13th",
+      "institute": "maternity",
+      "variant": "holiday_13th",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(23)"
+      },
+      "discriminant": "holiday_13th",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "maternity_prenatal_visits",
+      "institute": "maternity",
+      "variant": "prenatal_visits",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(3)"
+      },
+      "discriminant": "prenatal_visits",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "maternity_top_up_100",
+      "institute": "maternity",
+      "variant": "top_up_100",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(15)"
+      },
+      "discriminant": "top_up_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "night_work_scheduled_unscheduled",
+      "institute": "night_work",
+      "variant": "scheduled_unscheduled",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 78(3)"
+      },
+      "discriminant": "scheduled_unscheduled",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.bands",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_private.py::test_the_supplement_on_the_hourly_base[istituzioni-servizi-socio-assistenziali-anaste-10-event6-night_work-24.05]"
+      ],
+      "remediation": "Recheck the linked text-value scenario on renewal."
+    },
+    {
+      "id": "on_call_local_agreement",
+      "institute": "on_call",
+      "variant": "local_agreement",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 80"
+      },
+      "discriminant": "local_agreement",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for on_call_local_agreement; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_day_night_holiday",
+      "institute": "overtime",
+      "variant": "day_night_holiday",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 77(5)"
+      },
+      "discriminant": "day_night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "paid_dressing_time_required",
+      "institute": "paid_dressing_time",
+      "variant": "required",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 18(3)"
+      },
+      "discriminant": "required",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:paid_dressing_time",
+      "calculation": "paid_dressing_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for paid_dressing_time_required; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_rol_26_hours",
+      "institute": "paid_leave",
+      "variant": "rol_26_hours",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 40(3)"
+      },
+      "discriminant": "rol_26_hours",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for paid_leave_rol_26_hours; collect a variant-specific test."
+    },
+    {
+      "id": "parental_leave_statutory",
+      "institute": "parental_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(9)"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for parental_leave_statutory; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_8_percent",
+      "institute": "part_time",
+      "variant": "elastic_8_percent",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 44(4)"
+      },
+      "discriminant": "elastic_8_percent",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for part_time_elastic_8_percent; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_minimum_hours",
+      "institute": "part_time",
+      "variant": "minimum_hours",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 43(7)"
+      },
+      "discriminant": "minimum_hours",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for part_time_minimum_hours; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental_15_percent",
+      "institute": "part_time",
+      "variant": "supplemental_15_percent",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 44(5)"
+      },
+      "discriminant": "supplemental_15_percent",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for part_time_supplemental_15_percent; collect a variant-specific test."
+    },
+    {
+      "id": "paternity_mandatory",
+      "institute": "paternity",
+      "variant": "mandatory",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(7)"
+      },
+      "discriminant": "mandatory",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:paternity",
+      "calculation": "paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for paternity_mandatory; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_triennial_levels",
+      "institute": "seniority",
+      "variant": "triennial_levels",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 73"
+      },
+      "discriminant": "triennial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "sickness_annual_tiers",
+      "institute": "sickness",
+      "variant": "annual_tiers",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 62(1)"
+      },
+      "discriminant": "annual_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine sickness pay reads the bundle's flat 100% rate, not the signed 2026 90% for the first 20 annual days and 100% thereafter; encode annual tiers and collect an ANASTE-specific 20/21-day pay test."
+    },
+    {
+      "id": "sickness_carenza_cap",
+      "institute": "sickness",
+      "variant": "carenza_cap",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 62(3)"
+      },
+      "discriminant": "carenza_cap",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.carenza_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads the carenza rate but bundle omits the signed 2026 21 employer-paid carenza days per calendar year; add the cap and collect an ANASTE-specific boundary test across events."
+    },
+    {
+      "id": "sickness_comporto_270",
+      "institute": "sickness",
+      "variant": "comporto_270",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 63"
+      },
+      "discriminant": "comporto_270",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules.comporto_windows[0].comporto_days",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine counts a 36-month window, but the bundle and existing old-text test encode 180 days, not the signed 2026 270 days; correct value and exceptions and collect an ANASTE-specific 270/271-day test."
+    },
+    {
+      "id": "sickness_factual_pay_basis",
+      "institute": "sickness",
+      "variant": "factual_pay_basis",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 67"
+      },
+      "discriminant": "factual_pay_basis",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "sickness_serious_illness",
+      "institute": "sickness",
+      "variant": "serious_illness",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 62(6-7)"
+      },
+      "discriminant": "serious_illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads ordinary sickness rates/comporto, but bundle lacks the signed 2026 serious-condition exceptions to the 21-day carenza cap; encode exceptions and collect an ANASTE-specific serious-illness test."
+    },
+    {
+      "id": "study_leave_ecm",
+      "institute": "study_leave",
+      "variant": "ecm",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 59"
+      },
+      "discriminant": "ecm",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for study_leave_ecm; collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_general",
+      "institute": "study_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 57"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for study_leave_general; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_night_holiday",
+      "institute": "sunday_holiday",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 78(3)"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 55(9)"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays.fourth_november_on_sunday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads this switch but bundle sets it false, contrary to signed Art. 55(9); correct the 4 November Sunday supplement/optional time-bank treatment and collect an ANASTE-specific November test."
+    },
+    {
+      "id": "sunday_holiday_sunday_overlap",
+      "institute": "sunday_holiday",
+      "variant": "sunday_overlap",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 55(5)"
+      },
+      "discriminant": "sunday_overlap",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 42(3)"
+      },
+      "discriminant": "sunday_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_4]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads the ordinary Sunday 15% supplement; collect an ANASTE-specific Sunday-work test also checking the substitute weekly rest under Art. 42(3)."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 55(3-4)"
+      },
+      "discriminant": "worked_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine computes the 15% holiday supplement (a collected ANASTE case tests only that amount); collect an ANASTE-specific test for the full Art. 55(3-4) paid-rest versus worked-hours election."
+    },
+    {
+      "id": "supplementary_pension_tfr_allocation",
+      "institute": "supplementary_pension",
+      "variant": "tfr_allocation",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 103"
+      },
+      "discriminant": "tfr_allocation",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for supplementary_pension_tfr_allocation; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_just_cause_resignation",
+      "institute": "termination_notice",
+      "variant": "just_cause_resignation",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 96(3)"
+      },
+      "discriminant": "just_cause_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "termination_notice_level_days",
+      "institute": "termination_notice",
+      "variant": "level_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 98(1-4)"
+      },
+      "discriminant": "level_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_c.py::test_notice_band[istituzioni-servizi-socio-assistenziali-anaste-3S-60-dismissal-None-expected0]"
+      ],
+      "remediation": "Recheck the linked text-value scenario on renewal."
+    },
+    {
+      "id": "termination_notice_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "maternity_resignation",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 46(22)"
+      },
+      "discriminant": "maternity_resignation",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for termination_notice_maternity_resignation; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_absence_accrual",
+      "institute": "termination_tfr",
+      "variant": "absence_accrual",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 99(3-4)"
+      },
+      "discriminant": "absence_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "termination_tfr_disciplinary",
+      "institute": "termination_tfr",
+      "variant": "disciplinary",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 91(15)"
+      },
+      "discriminant": "disciplinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "termination_tfr_excluded_components",
+      "institute": "termination_tfr",
+      "variant": "excluded_components",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 99(2)"
+      },
+      "discriminant": "excluded_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 24(5)"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 74"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "time_bank_accrual",
+      "institute": "time_bank",
+      "variant": "accrual",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 41(1)"
+      },
+      "discriminant": "accrual",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for time_bank_accrual; collect a variant-specific test."
+    },
+    {
+      "id": "time_bank_payout",
+      "institute": "time_bank",
+      "variant": "payout",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 41(3)"
+      },
+      "discriminant": "payout",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for time_bank_payout; collect a variant-specific test."
+    },
+    {
+      "id": "travel_home_care_local",
+      "institute": "travel",
+      "variant": "home_care_local",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 37 bis(6)"
+      },
+      "discriminant": "home_care_local",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for travel_home_care_local; collect a variant-specific test."
+    },
+    {
+      "id": "travel_mission",
+      "institute": "travel",
+      "variant": "mission",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 82"
+      },
+      "discriminant": "mission",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules",
+      "calculation": "travel",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "travel_own_vehicle_local",
+      "institute": "travel",
+      "variant": "own_vehicle_local",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 95"
+      },
+      "discriminant": "own_vehicle_local",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for travel_own_vehicle_local; collect a variant-specific test."
+    },
+    {
+      "id": "travel_quadri_transfer",
+      "institute": "travel",
+      "variant": "quadri_transfer",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 33(2)"
+      },
+      "discriminant": "quadri_transfer",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for travel_quadri_transfer; collect a variant-specific test."
+    },
+    {
+      "id": "travel_relocation",
+      "institute": "travel",
+      "variant": "relocation",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 84"
+      },
+      "discriminant": "relocation",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for travel_relocation; collect a variant-specific test."
+    },
+    {
+      "id": "travel_residential_service",
+      "institute": "travel",
+      "variant": "residential_service",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 83"
+      },
+      "discriminant": "residential_service",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:travel",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for travel_residential_service; collect a variant-specific test."
+    },
+    {
+      "id": "union_assembly_annual_hours",
+      "institute": "union_assembly",
+      "variant": "annual_hours",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 11"
+      },
+      "discriminant": "annual_hours",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:union_assembly",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for union_assembly_annual_hours; collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 13"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for union_dues_delegated; collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_representatives",
+      "institute": "union_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 12"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/istituzioni-servizi-socio-assistenziali-anaste:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility, dates and amount for union_leave_representatives; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_1",
+      "institute": "worker_category",
+      "variant": "level_1",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 27"
+      },
+      "discriminant": "level_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].description",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "worker_category_levels_2_3",
+      "institute": "worker_category",
+      "variant": "levels_2_3",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 27"
+      },
+      "discriminant": "levels_2_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].description",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "worker_category_levels_3s_5",
+      "institute": "worker_category",
+      "variant": "levels_3s_5",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 27"
+      },
+      "discriminant": "levels_3s_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].description",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "worker_category_levels_6_7",
+      "institute": "worker_category",
+      "variant": "levels_6_7",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 27"
+      },
+      "discriminant": "levels_6_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].description",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "worker_category_levels_8_10",
+      "institute": "worker_category",
+      "variant": "levels_8_10",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 27"
+      },
+      "discriminant": "levels_8_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].description",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 27"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#levels[*].description",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "workplace_injury_first_three_days",
+      "institute": "workplace_injury",
+      "variant": "first_three_days",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 65(3)"
+      },
+      "discriminant": "first_three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    },
+    {
+      "id": "workplace_injury_inail_topup",
+      "institute": "workplace_injury",
+      "variant": "inail_topup",
+      "source": {
+        "document_id": "anaste-ccnl-2026-2028",
+        "section": "Art. 65(3-4)"
+      },
+      "discriminant": "inail_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/istituzioni-servizi-socio-assistenziali-anaste.json#work_rules.insured_absence",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific text-value pytest node."
+    }
+  ]
 }

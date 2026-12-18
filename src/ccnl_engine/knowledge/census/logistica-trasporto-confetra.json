@@ -505,9 +505,13 @@
       "discriminant": "june_and_prorated",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months: match all amounts, scope and dates against text 0 p. 42; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-fifteen-days]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-sixteen-days]"
+      ],
+      "remediation": "Recheck the payment day and the over-15-days twelfths of arts. 18-19 at the next renewal"
     },
     {
       "id": "healthcare_fund_artisan_sanarti",
@@ -1296,9 +1300,13 @@
       "discriminant": "november_and_prorated",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months: match all amounts, scope and dates against text 0 p. 41; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-fifteen-days]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-sixteen-days]"
+      ],
+      "remediation": "Recheck the payment day and the over-15-days twelfths of arts. 18-19 at the next renewal"
     },
     {
       "id": "travel_expenses_mission_meal_lodging",
