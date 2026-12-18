@@ -1,0 +1,1770 @@
+{
+  "ccnl_id": "carta-cartone-assocarta",
+  "texts": [
+    {
+      "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+      "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77",
+      "version": "CCNL 30 novembre 2016, rinnovato 28 luglio 2021",
+      "signed_on": "2021-07-28"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
+      "sha256": "0f5fed9944514d7364253221b29fee9c45c621897309f8f4e748f30adb6690c7",
+      "version": "Ipotesi di rinnovo 28 luglio 2021, deposito CNEL 138131",
+      "signed_on": "2021-07-28"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200",
+      "sha256": "6568c6dfcab1f25d26ad8659399fbc6db25068588ad0649674dbbed38a37b26c",
+      "version": "Ipotesi di rinnovo 10 febbraio 2026, deposito CNEL 246200",
+      "signed_on": "2026-02-10"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term_daily",
+      "clause": "Text 1 page 12",
+      "text": 1,
+      "page": 12,
+      "quote": "Gli istituti a carattere annuale saranno frazionati per 365esimi",
+      "requirement_ids": [
+        "annual_leave_fixed_term_daily"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati_quadri_over_ten_184_hours",
+      "clause": "Text 1 page 4",
+      "text": 1,
+      "page": 4,
+      "quote": "I lavoratori con qualifica impiegato e quadro con oltre 10 anni di anzianità aziendale",
+      "requirement_ids": [
+        "annual_leave_impiegati_quadri_over_ten_184_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "legacy_200_hours",
+      "clause": "Text 1 page 5",
+      "text": 1,
+      "page": 5,
+      "quote": "Solo x impiegati con anzianità al",
+      "requirement_ids": [
+        "annual_leave_legacy_200_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "month_fraction_fifteen_days",
+      "clause": "Text 0 page 80",
+      "text": 0,
+      "page": 80,
+      "quote": "Le frazioni di mese fino a 15 giorni (di calendario) non saranno calcolate, mentre saranno considerate come mese intero le frazioni superiori ai 15 giorni (di calendario).",
+      "requirement_ids": [
+        "annual_leave_month_fraction_fifteen_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_and_absence_proration",
+      "clause": "Text 0 page 63",
+      "text": 0,
+      "page": 63,
+      "quote": "anche il rateo di maturazione ferie verrà adeguato in ragione del livello di integrazione retributiva prevista dal presente contratto e/o dalle specifiche norme di legge regolamentanti la materia.",
+      "requirement_ids": [
+        "annual_leave_part_time_and_absence_proration"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "probation_over_month",
+      "clause": "Text 0 page 10",
+      "text": 0,
+      "page": 10,
+      "quote": "se la prova ha avuto una durata superiore al mese, saranno corrisposti anche i ratei di ferie maturati",
+      "requirement_ids": [
+        "annual_leave_probation_over_month"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sickness_suspends_long_holiday",
+      "clause": "Text 0 page 61",
+      "text": 0,
+      "page": 61,
+      "quote": "La malattia o l'infortunio non sul lavoro regolarmente certificati e comunicati, insorti durante il periodo di ferie continuative ne sospendono il decorso qualora comportino ricovero ospedaliero oppure abbiano una prognosi iniziale superiore a 10 giorni.",
+      "requirement_ids": [
+        "annual_leave_sickness_suspends_long_holiday"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "solidarity_donation",
+      "clause": "Text 0 page 72",
+      "text": 0,
+      "page": 72,
+      "quote": "una quota di rol/ex festività/permessi retribuiti in favore di propri colleghi per motivi di solidarietà.",
+      "requirement_ids": [
+        "annual_leave_solidarity_donation"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "standard_176_hours",
+      "clause": "Text 1 page 4",
+      "text": 1,
+      "page": 4,
+      "quote": "I lavoratori hanno diritto a un periodo di ferie annuali nella misura di quattro settimane e due giorni",
+      "requirement_ids": [
+        "annual_leave_standard_176_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_over_fifty",
+      "clause": "CCNL 2021 p. 16",
+      "text": 0,
+      "page": 16,
+      "quote": "Ai lavoratori di età superiore a cinquant'anni e beneficiari di indennità di mobilità",
+      "requirement_ids": [
+        "base_salary_apprentice_over_fifty"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_standard",
+      "clause": "CCNL 2021 p. 16",
+      "text": 0,
+      "page": 16,
+      "quote": "La retribuzione dell'apprendista viene determinata dalle percentuali di seguito riportate",
+      "requirement_ids": [
+        "base_salary_apprentice_standard"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_type_one",
+      "clause": "CCNL 2021 p. 15",
+      "text": 0,
+      "page": 15,
+      "quote": "non inferiore al 45% della retribuzione di riferimento spettante per il livello di",
+      "requirement_ids": [
+        "base_salary_apprentice_type_one"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "changed_duties_protection",
+      "clause": "Text 0 page 40",
+      "text": 0,
+      "page": 40,
+      "quote": "In tali casi il lavoratore ha diritto alla conservazione del livello di inquadramento e del trattamento retributivo in godimento, fatta eccezione per gli elementi retributivi collegati a particolari modalità di svolgimento della precedente prestazione lavorativa.",
+      "requirement_ids": [
+        "base_salary_changed_duties_protection"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "continuous_37h20_paid_40",
+      "clause": "Text 0 page 30",
+      "text": 0,
+      "page": 30,
+      "quote": "L'orario medio settimanale del lavoratore turnista che presta la sua attività in cicli continui di 7 giorni su 7 in tre turni avvicendati di 8 ore consecutive è di 37 ore e 20 minuti retribuite 40.",
+      "requirement_ids": [
+        "base_salary_continuous_37h20_paid_40"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "continuous_cycle_table_a_b",
+      "clause": "Text 0 page 93",
+      "text": 0,
+      "page": 93,
+      "quote": "La Tabella B si applica ai lavoratori delle cartiere che lavorano a ciclo continuo di sette giorni su sette e che non sono inseriti nei tre turni avvicendati.",
+      "requirement_ids": [
+        "base_salary_continuous_cycle_table_a_b"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "continuous_one_two_shift_37h20_paid_40",
+      "clause": "Text 0 page 30",
+      "text": 0,
+      "page": 30,
+      "quote": "L'orario medio settimanale del lavoratore turnista che presta la sua attività in cicli continui di 7 giorni su 7 in due turni avvicendati di 8 ore consecutive o in un unico turno di 8 ore consecutive, è di 37 ore e 20 minuti retribuite 40.",
+      "requirement_ids": [
+        "base_salary_continuous_one_two_shift_37h20_paid_40"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "continuous_tab_c_abolition",
+      "clause": "Text 2 page 8",
+      "text": 2,
+      "page": 8,
+      "quote": "ed eliminiamo la C",
+      "requirement_ids": [
+        "base_salary_continuous_tab_c_abolition"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "emc",
+      "clause": "CCNL 2021 p. 49",
+      "text": 0,
+      "page": 49,
+      "quote": "i valori del TEM e dell'Elemento di Modernizzazione Contrattuale",
+      "requirement_ids": [
+        "base_salary_emc"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_temporary_and_permanent",
+      "clause": "Text 0 page 40",
+      "text": 0,
+      "page": 40,
+      "quote": "nel caso di assegnazione a mansioni superiori il dipendente ha diritto al trattamento corrispondente all'attività svolta e l'assegnazione stessa diviene definitiva trascorso il periodo di:",
+      "requirement_ids": [
+        "base_salary_higher_duties_temporary_and_permanent"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor_173",
+      "clause": "Text 0 page 92",
+      "text": 0,
+      "page": 92,
+      "quote": "Agli effetti contrattuali, previdenziali e fiscali, la conversione degli importi da mensili a orari verrà determinata, per tutti i lavoratori, dividendo gli importi mensili stessi per 173.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor_173"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_transfer_pay_protection",
+      "clause": "Text 0 page 86",
+      "text": 0,
+      "page": 86,
+      "quote": "L'impiegato trasferito conserva il trattamento economico goduto precedentemente, escluse quelle indennità e competenze che siano inerenti alle condizioni locali o alle particolari prestazioni presso lo stabilimento di origine e che non ricorrano nella nuova destinazione.",
+      "requirement_ids": [
+        "base_salary_impiegati_transfer_pay_protection"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_annual_guarantee_seven_percent",
+      "clause": "Text 0 page 91",
+      "text": 0,
+      "page": 91,
+      "quote": "Nel caso di retribuzione inferiore, la differenza sarà corrisposta nel mese di dicembre a titolo di \"importo annuo aggiuntivo onnicomprensivo\".",
+      "requirement_ids": [
+        "base_salary_quadri_annual_guarantee_seven_percent"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "renewal_tranches",
+      "clause": "Text 2 page 8",
+      "text": 2,
+      "page": 8,
+      "quote": "aprile 2026 € 125",
+      "requirement_ids": [
+        "base_salary_renewal_tranches"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "cartotecnico_enipg",
+      "clause": "Text 1 page 30",
+      "text": 1,
+      "page": 30,
+      "quote": "0,10% a regime, dal 2024",
+      "requirement_ids": [
+        "bilateral_funds_cartotecnico_enipg"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "agency",
+      "clause": "Text 0 page 13",
+      "text": 0,
+      "page": 13,
+      "quote": "In sede aziendale, tra Direzione e R.S.U. saranno individuati criteri e modalità per la determinazione del premio di partecipazione ai lavoratori con contratto di somministrazione.",
+      "requirement_ids": [
+        "bonus_pdr_agency"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Text 0 page 37",
+      "text": 0,
+      "page": 37,
+      "quote": "Una volta individuati gli obiettivi verranno definiti i parametri, i meccanismi e gli importi collegati.",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "small_company_level_ratio",
+      "clause": "CCNL 2021 p. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "I lavoratori inquadrati nei gruppi A e B percepiscono un importo maggiorato del 20%.",
+      "requirement_ids": [
+        "bonus_pdr_small_company_level_ratio"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "impiegati",
+      "clause": "Text 0 page 84",
+      "text": 0,
+      "page": 84,
+      "quote": "indennità nella misura del 5% sullo stipendio contrattuale.",
+      "requirement_ids": [
+        "cash_allowance_impiegati"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_2027_increment",
+      "clause": "Text 2 page 8",
+      "text": 2,
+      "page": 8,
+      "quote": "Byblos incremento dello 0,2%",
+      "requirement_ids": [
+        "complementary_pension_byblos_2027_increment"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_contribution_election",
+      "clause": "Text 0 page 116",
+      "text": 0,
+      "page": 116,
+      "quote": "Qualora il lavoratore contribuisca al Fondo, è dovuto anche il contributo del datore di lavoro stabilito dalle fonti istitutive.",
+      "requirement_ids": [
+        "complementary_pension_byblos_contribution_election"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_eligible_contracts",
+      "clause": "Text 0 page 115",
+      "text": 0,
+      "page": 115,
+      "quote": "a) i lavoratori dipendenti, operai, impiegati, quadri, che abbiano superato il periodo di prova, ai quali",
+      "requirement_ids": [
+        "complementary_pension_byblos_eligible_contracts"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_employer_one_point_five",
+      "clause": "Text 0 page 39",
+      "text": 0,
+      "page": 39,
+      "quote": "A decorrere dal 1° gennaio 2023, in favore dei lavoratori dipendenti iscritti al Fondo Byblos, verrà riconosciuto un contributo aggiuntivo a carico del datore di lavoro pari al 0,3% della normale retribuzione annua così come sopra definita.",
+      "requirement_ids": [
+        "complementary_pension_byblos_employer_one_point_five"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_tfr_post_1993",
+      "clause": "Text 1 page 25",
+      "text": 1,
+      "page": 25,
+      "quote": "100% dell’accantonamento del T.F.R. maturato nell’anno per i dipendenti assunti per la prima volta dopo il 28 aprile 1993;",
+      "requirement_ids": [
+        "complementary_pension_byblos_tfr_post_1993"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_tfr_prior_1993",
+      "clause": "Text 1 page 25",
+      "text": 1,
+      "page": 25,
+      "quote": "quota dell’accantonamento del T.F.R. maturato nell’anno pari al 2% della retribuzione utile alla determinazione dello stesso T.F.R. per tutti gli altri dipendenti.",
+      "requirement_ids": [
+        "complementary_pension_byblos_tfr_prior_1993"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "byblos_worker_one_percent",
+      "clause": "Text 1 page 25",
+      "text": 1,
+      "page": 25,
+      "quote": "contributo a carico del dipendente pari all’1% della normale retribuzione annua (comprensiva della l3.ma mensilità o gratifica natalizia);",
+      "requirement_ids": [
+        "complementary_pension_byblos_worker_one_percent"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "sickness_maternity_contributions",
+      "clause": "Text 0 page 112",
+      "text": 0,
+      "page": 112,
+      "quote": "in tali casi la contribuzione sarà pari a quella versata al Fondo nell'ultimo mese solare precedente gli eventi citati.",
+      "requirement_ids": [
+        "complementary_pension_sickness_maternity_contributions"
+      ]
+    },
+    {
+      "id": "downtime",
+      "variant": "force_majeure_day",
+      "clause": "Art. 61",
+      "text": 1,
+      "page": 34,
+      "quote": "In caso di interruzioni temporanee di lavoro per causa di forza maggiore verificatesi dopo l’inizio\ndel lavoro, al lavoratore sarà corrisposta la normale retribuzione limitatamente alla giornata in\ncorso.",
+      "requirement_ids": [
+        "downtime_force_majeure_day"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "annual",
+      "clause": "CCNL 2021 p. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "un importo annuo di 250 euro lordi",
+      "requirement_ids": [
+        "equalisation_element_annual"
+      ]
+    },
+    {
+      "id": "healthcare_contribution",
+      "variant": "dependants_optional",
+      "clause": "Text 0 page 131",
+      "text": 0,
+      "page": 131,
+      "quote": "- coniuge, conviventi e figli a carico degli iscritti in qualità di aventi diritto nei limiti previsti dal Regolamento e previa contribuzione aggiuntiva a carico degli iscritti a decorrere dalla data dell'adesione volontaria del singolo iscritto.",
+      "requirement_ids": [
+        "healthcare_contribution_dependants_optional"
+      ]
+    },
+    {
+      "id": "healthcare_contribution",
+      "variant": "noncompliant",
+      "clause": "CCNL 2021 p. 39",
+      "text": 0,
+      "page": 39,
+      "quote": "una quota di retribuzione mensile pari a 25 € lordi.",
+      "requirement_ids": [
+        "healthcare_contribution_noncompliant"
+      ]
+    },
+    {
+      "id": "healthcare_contribution",
+      "variant": "salute_sempre_2027_increment",
+      "clause": "Text 2 page 8",
+      "text": 2,
+      "page": 8,
+      "quote": "Salute Sempre: incremento di € 3,00",
+      "requirement_ids": [
+        "healthcare_contribution_salute_sempre_2027_increment"
+      ]
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest_discount_rate_plus_two",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 151,
+      "quote": "Nel caso in cui l'Azienda ne ritardi l'accredito dello stipendio di oltre 10 giorni rispetto alla data di\n           valuta prevista, decoreranno - dal giorno successivo a quello di scadenza dei suddetti 10 giorni - gli\n           interessi nella misura del 2% in più del tasso ufficiale di sconto.",
+      "requirement_ids": [
+        "late_payment_interest_discount_rate_plus_two"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "civil_union",
+      "clause": "Congedo matrimoniale",
+      "text": 1,
+      "page": 37,
+      "quote": "Il succitato congedo viene esteso anche ai casi di unione civile.",
+      "requirement_ids": [
+        "marriage_leave_civil_union"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "marriage_fifteen_days",
+      "clause": "Congedo matrimoniale",
+      "text": 1,
+      "page": 37,
+      "quote": "Ferme restando le norme di legge e di Accordo Interconfederale vigenti in materia, in caso di\nmatrimonio compete al lavoratore non in prova un periodo di congedo di 15 giorni consecutivi (con\ndecorrenza della normale retribuzione) da fruire nei termini di legge.",
+      "requirement_ids": [
+        "marriage_leave_marriage_fifteen_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "full_pay",
+      "clause": "CCNL 2021 p. 46",
+      "text": 0,
+      "page": 46,
+      "quote": "Durante il periodo di congedo di maternità di cui al comma precedente, le lavoratrici hanno diritto",
+      "requirement_ids": [
+        "maternity_full_pay"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_guard_fifteen_percent",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 56,
+      "quote": "Ai guardiani, portieri e custodi, che dovessero prestare servizio normalmente di notte, sarà corrisposta una maggiorazione del 15% sul salario contrattuale del 1° livello retributivo del gruppo D.",
+      "requirement_ids": [
+        "night_work_night_guard_fifteen_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "non_shift",
+      "clause": "CCNL 2021 p. 36",
+      "text": 0,
+      "page": 36,
+      "quote": "lavoro notturno per i lavoratori non turnisti: 55%",
+      "requirement_ids": [
+        "night_work_non_shift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "third_turn",
+      "clause": "CCNL 2021 p. 36",
+      "text": 0,
+      "page": 36,
+      "quote": "26% per il terzo turno",
+      "requirement_ids": [
+        "night_work_third_turn"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "company",
+      "clause": "Text 0 page 42",
+      "text": 0,
+      "page": 42,
+      "quote": "Al fine di assicurare la funzionalità e la sicurezza degli impianti a fronte di esigenze non prevedibili, la direzione può istituire turni di reperibilità per l'area manutenzione e centrale termoelettrica sulla base della regolamentazione concordata in sede aziendale.",
+      "requirement_ids": [
+        "on_call_company"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "compensatory_rest_thirty_percent_cap",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "I lavoratori possono chiedere di destinare a riposi compensativi retribuiti da fruire individualmente le ore di lavoro straordinario prestate per esigenze indifferibili di durata temporanea entro un limite annuo del 30% delle stesse.",
+      "requirement_ids": [
+        "overtime_compensatory_rest_thirty_percent_cap"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous",
+      "clause": "Text 0 page 56",
+      "text": 0,
+      "page": 56,
+      "quote": "saranno considerate straordinarie ai soli effetti contrattuali e retribuite con le maggiorazioni di cui all'art. 21",
+      "requirement_ids": [
+        "overtime_discontinuous"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_day",
+      "clause": "CCNL 2021 p. 31",
+      "text": 0,
+      "page": 31,
+      "quote": "maggiorazione del 30% sulla retribuzione oraria.",
+      "requirement_ids": [
+        "overtime_flexible_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_night",
+      "clause": "CCNL 2021 p. 31",
+      "text": 0,
+      "page": 31,
+      "quote": "La maggiorazione è elevata al 40%",
+      "requirement_ids": [
+        "overtime_flexible_night"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "indifferible_annual_72_hours",
+      "clause": "Text 2 page 3",
+      "text": 2,
+      "page": 3,
+      "quote": "Le prestazioni straordinarie, per le causali sopra elencate, possono essere richieste entro il limite di 78 72 ore annue pro capite.",
+      "requirement_ids": [
+        "overtime_indifferible_annual_72_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_day_thirty_percent",
+      "clause": "Text 0 page 35",
+      "text": 0,
+      "page": 35,
+      "quote": "- lavoro straordinario diurno collegato con l'orario normale: 30%;",
+      "requirement_ids": [
+        "overtime_ordinary_day_thirty_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_night_fifty_five_percent",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "b) se notturno, con un minimo di quattro ore di retribuzione: 55%;",
+      "requirement_ids": [
+        "overtime_ordinary_night_fifty_five_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "shift_extension_first_third",
+      "clause": "Cambio delle squadre",
+      "text": 1,
+      "page": 33,
+      "quote": "Al dipendente che prolunga il suo turno di lavoro deve essere corrisposta la retribuzione relativa al\nmaggior lavoro prestato con la maggiorazione del 30% per il prolungamento del primo e del terzo\nturno e del 55% per il prolungamento del secondo turno da computare sulla normale retribuzione.",
+      "requirement_ids": [
+        "overtime_shift_extension_first_third"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "unconnected_day_three_hour_minimum",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "a) se diurno, con un minimo di tre ore di retribuzione: 30%;",
+      "requirement_ids": [
+        "overtime_unconnected_day_three_hour_minimum"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "unconnected_night_four_hour_minimum",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "b) se notturno, con un minimo di quattro ore di retribuzione: 55%;",
+      "requirement_ids": [
+        "overtime_unconnected_night_four_hour_minimum"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays_four_days",
+      "clause": "Giorni Festivi",
+      "text": 1,
+      "page": 2,
+      "quote": "Tali giornate sono retribuite nella misura atta a consentire nella settimana in cui sono fruite il\nraggiungimento della retribuzione settimanale ragguagliata a 40 ore.",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays_four_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "continuous_three_shift_2027",
+      "clause": "Text 2 page 8",
+      "text": 2,
+      "page": 8,
+      "quote": "aumentano da 32 a 40 a decorrere dal mese di gennaio 2027.",
+      "requirement_ids": [
+        "paid_leave_continuous_three_shift_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "continuous_three_shift_32_hours",
+      "clause": "Text 0 page 30",
+      "text": 0,
+      "page": 30,
+      "quote": "In relazione alla maggiore funzionalità conseguente a quanto sopra previsto, sono riconosciuti ai lavoratori a ciclo continuo su tre turni, due giorni di riposo retribuito a godimento individuale su base annua.",
+      "requirement_ids": [
+        "paid_leave_continuous_three_shift_32_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "dayworker_rol",
+      "clause": "CCNL 2021 p. 29",
+      "text": 0,
+      "page": 29,
+      "quote": "In applicazione del Protocollo d'intesa 22 gennaio 1983 l'orario di lavoro viene ridotto di 40 ore",
+      "requirement_ids": [
+        "paid_leave_dayworker_rol"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "three_shift_128_hours",
+      "clause": "Text 1 page 5",
+      "text": 1,
+      "page": 5,
+      "quote": "3 Turni (no c.c.)",
+      "requirement_ids": [
+        "paid_leave_three_shift_128_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "inps_30_percent",
+      "clause": "Text 0 page 46",
+      "text": 0,
+      "page": 46,
+      "quote": "Per il periodo di congedo parentale alle lavoratrici e ai lavoratori sarà corrisposta da parte dell'INPS, fino al sesto anno di vita del bambino, un'indennità pari al 30 per cento della retribuzione, per un periodo massimo complessivo tra i genitori di sei mesi.",
+      "requirement_ids": [
+        "parental_leave_inps_30_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic",
+      "clause": "CCNL 2021 p. 10",
+      "text": 0,
+      "page": 10,
+      "quote": "Le modifiche dell'orario comportano il diritto del lavoratore ad una maggiorazione del 15%",
+      "requirement_ids": [
+        "part_time_elastic"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental",
+      "clause": "CCNL 2021 p. 10",
+      "text": 0,
+      "page": 10,
+      "quote": "Il lavoro supplementare è retribuito con una maggiorazione del 15%",
+      "requirement_ids": [
+        "part_time_supplemental"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "sixteen_hours",
+      "clause": "CCNL 2021 p. 47",
+      "text": 0,
+      "page": 47,
+      "quote": "Ai padri lavoratori viene concesso un congedo retribuito di 16 ore",
+      "requirement_ids": [
+        "paternity_leave_sixteen_hours"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "impiegati_early_rent_termination",
+      "clause": "Text 0 page 87",
+      "text": 0,
+      "page": 87,
+      "quote": "precedentemente alla comunicazione del trasferimento, avrà diritto al rimborso di tale indennizzo fino alla concorrenza di un massimo di 4 mesi di pigione.",
+      "requirement_ids": [
+        "relocation_impiegati_early_rent_termination"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "impiegati_family_daily",
+      "clause": "Text 0 page 86",
+      "text": 0,
+      "page": 86,
+      "quote": "All'impiegato che venga trasferito sarà corrisposto il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari (mobilia, bagagli, ecc.), previ opportuni accordi da prendersi con l'azienda.",
+      "requirement_ids": [
+        "relocation_impiegati_family_daily"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "operai_married_family",
+      "clause": "Text 0 page 68",
+      "text": 0,
+      "page": 68,
+      "quote": "Se l'operaio è coniugato sarà, invece, corrisposta una indennità \"una tantum\" nella misura di quindici giornate della normale retribuzione più due giornate della normale retribuzione per ogni familiare a carico e convivente che con lui si trasferisce.",
+      "requirement_ids": [
+        "relocation_operai_married_family"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "operai_single_ten_day_meals",
+      "clause": "Text 0 page 68",
+      "text": 0,
+      "page": 68,
+      "quote": "una speciale indennità di trasferta nella misura corrispondente al rimborso delle spese del vitto ed alloggio, limitatamente all'operaio, per la durata di dieci giorni.",
+      "requirement_ids": [
+        "relocation_operai_single_ten_day_meals"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "polyfunctional",
+      "clause": "CCNL 2021 p. 27",
+      "text": 0,
+      "page": 27,
+      "quote": "non sarà inferiore, al momento della sua",
+      "requirement_ids": [
+        "role_allowance_polyfunctional"
+      ]
+    },
+    {
+      "id": "safety_leave",
+      "variant": "rls_hundred_to_149_sixty_hours",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 53,
+      "quote": "Nelle aziende o unità produttive da 100 a 149 dipendenti il Rappresentante dei lavoratori per la sicurezza in sostituzione di quanto previsto dall'accordo interconfederale sopra citato, utilizza per la specifica funzione permessi retribuiti fino a 60 ore all'anno.",
+      "requirement_ids": [
+        "safety_leave_rls_hundred_to_149_sixty_hours"
+      ]
+    },
+    {
+      "id": "safety_leave",
+      "variant": "rls_over_fifteen_forty_hours",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 53,
+      "quote": "Nelle aziende o unità produttive che occupano più di 15 dipendenti, per l'espletamento dei compiti previsti dall'art. 50 del D.Lgs. n. 81/2008, i Rappresentanti per la sicurezza utilizzano permessi, distinti da quelli per la R.S.U. pari a 40 ore annue per ogni Rappresentante.",
+      "requirement_ids": [
+        "safety_leave_rls_over_fifteen_forty_hours"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice",
+      "clause": "Text 0 page 13",
+      "text": 0,
+      "page": 13,
+      "quote": "L'anzianità utile ai fini della maturazione degli aumenti periodici di anzianità decorre dalla data di trasformazione del rapporto.",
+      "requirement_ids": [
+        "seniority_apprentice"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "category_change_leave_notice_sickness",
+      "clause": "Text 0 page 48",
+      "text": 0,
+      "page": 48,
+      "quote": "Nel caso di passaggio di qualifica l'anzianità trascorsa nella qualifica di provenienza deve valere agli effetti del preavviso, delle ferie e del trattamento di malattia.",
+      "requirement_ids": [
+        "seniority_category_change_leave_notice_sickness"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "general_levels",
+      "clause": "Text 1 page 38",
+      "text": 1,
+      "page": 38,
+      "quote": "per ogni biennio e fino a un massimo di 5",
+      "requirement_ids": [
+        "seniority_general_levels"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "grandfathered_1979_cartario_fourteen_steps",
+      "clause": "Text 0 page 85",
+      "text": 0,
+      "page": 85,
+      "quote": "Gli impiegati in servizio al 21 luglio 1979 mantengono il diritto alla maturazione di 14 scatti biennali per il settore cartario e di 12 scatti biennali per il settore cartotecnico, secondo gli importi previsti al 2° comma del presente articolo.",
+      "requirement_ids": [
+        "seniority_grandfathered_1979_cartario_fourteen_steps"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "grandfathered_1979_cartotecnico_twelve_steps",
+      "clause": "Text 0 page 85",
+      "text": 0,
+      "page": 85,
+      "quote": "Gli impiegati in servizio al 21 luglio 1979 mantengono il diritto alla maturazione di 14 scatti biennali per il settore cartario e di 12 scatti biennali per il settore cartotecnico, secondo gli importi previsti al 2° comma del presente articolo.",
+      "requirement_ids": [
+        "seniority_grandfathered_1979_cartotecnico_twelve_steps"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion_revalue_scatti",
+      "clause": "Aumenti periodici di anzianità",
+      "text": 1,
+      "page": 38,
+      "quote": "Gli aumenti periodici decorrono dal 1° del mese immediatamente successivo a quello in cui si\ncompie il biennio di anzianità.",
+      "requirement_ids": [
+        "seniority_promotion_revalue_scatti"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "cartotecnico_three_shift",
+      "clause": "CCNL 2021 p. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "detto importo, viene elevato a 9,00 euro lordi mensili.",
+      "requirement_ids": [
+        "shift_allowance_cartotecnico_three_shift"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "changed_shift_higher_preserved",
+      "clause": "Text 0 page 40",
+      "text": 0,
+      "page": 40,
+      "quote": "A fronte della provvisoria modifica del turno giornaliero di lavoro il lavoratore manterrà la maggiorazione originariamente applicabile, se più favorevole.",
+      "requirement_ids": [
+        "shift_allowance_changed_shift_higher_preserved"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "day_turn",
+      "clause": "CCNL 2021 p. 36",
+      "text": 0,
+      "page": 36,
+      "quote": "8% per il primo e secondo turno",
+      "requirement_ids": [
+        "shift_allowance_day_turn"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "nonoccasional_average_indirect_pay",
+      "clause": "Text 0 page 49",
+      "text": 0,
+      "page": 49,
+      "quote": "saranno computate per le ferie, per i permessi retribuiti, per la tredicesima mensilità e la gratifica natalizia, in base alla media maturata negli ultimi 12 mesi ai titoli di cui sopra.",
+      "requirement_ids": [
+        "shift_allowance_nonoccasional_average_indirect_pay"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "paper_three_shift",
+      "clause": "CCNL 2021 p. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "indennità in cifra fissa",
+      "requirement_ids": [
+        "shift_allowance_paper_three_shift"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "paper_three_shift_fixed_monthly",
+      "clause": "Text 0 page 32",
+      "text": 0,
+      "page": 32,
+      "quote": "Ai lavoratori triturnisti non a ciclo continuo è corrisposta dall'1.5.1990 una indennità in cifra fissa onnicomprensiva di € 6,20 lorde mensili.",
+      "requirement_ids": [
+        "shift_allowance_paper_three_shift_fixed_monthly"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "six_by_six_preserved",
+      "clause": "Text 1 page 20",
+      "text": 1,
+      "page": 20,
+      "quote": "Nei periodi plurisettimanali sopra indicati sarà comunque mantenuta la maggiorazione per lavoro a turni di cui all’art. 22 anche nel periodo di adozione dello schema 6x6.",
+      "requirement_ids": [
+        "shift_allowance_six_by_six_preserved"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "turnist_over_sixty_daily_transfer",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 31,
+      "quote": "Tale importo sarà riassorbito fino a concorrenza nel caso di nuova assegnazione a lavoro in turni.",
+      "requirement_ids": [
+        "shift_allowance_turnist_over_sixty_daily_transfer"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "CCNL 2021 p. 14",
+      "text": 0,
+      "page": 14,
+      "quote": "All'apprendista assente per malattia, sarà corrisposta da parte dell'azienda",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cig_suspension",
+      "clause": "Text 0 page 70",
+      "text": 0,
+      "page": 70,
+      "quote": "la integrazione da parte della azienda di quanto il lavoratore percepisce dagli istituti assicurativi sarà effettuata fino al raggiungimento del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione.",
+      "requirement_ids": [
+        "sickness_cig_suspension"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "first_180_days_full_net",
+      "clause": "Art. 70",
+      "text": 1,
+      "page": 41,
+      "quote": "Il lavoratore non in prova che è assente dal lavoro per malattia o infortunio non sul lavoro ha diritto\nal seguente trattamento:",
+      "requirement_ids": [
+        "sickness_first_180_days_full_net"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term",
+      "clause": "CCNL 2021 p. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "L'integrazione economica a carico dell'azienda cessa con l'esaurimento",
+      "requirement_ids": [
+        "sickness_fixed_term"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "following_six_months_half_net",
+      "clause": "Art. 70",
+      "text": 1,
+      "page": 42,
+      "quote": "- per i successivi 6 mesi corresponsione del 50% della normale retribuzione di fatto netta come\n  sopra definita.",
+      "requirement_ids": [
+        "sickness_following_six_months_half_net"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_saving_therapy_exclusion",
+      "clause": "Art. 70",
+      "text": 1,
+      "page": 42,
+      "quote": "Nel computo dei limiti della conservazione del posto e del trattamento economico come sopra\ndefiniti non saranno conteggiate:",
+      "requirement_ids": [
+        "sickness_hospital_saving_therapy_exclusion"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_during_notice",
+      "clause": "Text 0 page 88",
+      "text": 0,
+      "page": 88,
+      "quote": "Uguali diritti spetteranno all'impiegato nel periodo di preavviso e sino alla scadenza del periodo stesso.",
+      "requirement_ids": [
+        "sickness_impiegati_during_notice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_six_months_full_six_half",
+      "clause": "Text 0 page 88",
+      "text": 0,
+      "page": 88,
+      "quote": "conservazione del posto per 12 mesi e corresponsione della normale retribuzione per 6 mesi e della metà di essa per altri 6 mesi.",
+      "requirement_ids": [
+        "sickness_impiegati_six_months_full_six_half"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_during_notice",
+      "clause": "Text 0 page 70",
+      "text": 0,
+      "page": 70,
+      "quote": "corrisponderà la normale retribuzione per le ore lavorative mancanti al compimento del periodo di preavviso con la detrazione di quanto è dovuto, per i giorni stessi, dall'INPS.",
+      "requirement_ids": [
+        "sickness_operai_during_notice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "short_events_double_after_four",
+      "clause": "Art. 70",
+      "text": 1,
+      "page": 42,
+      "quote": "I periodi di assenza non superiori a 3 giorni vengono computati in misura doppia ai fini del\nraggiungimento dei limiti del periodo di comporto e del trattamento economico.",
+      "requirement_ids": [
+        "sickness_short_events_double_after_four"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "student_forty_hours_annual",
+      "clause": "Text 0 page 44",
+      "text": 0,
+      "page": 44,
+      "quote": "saranno concessi permessi retribuiti, per esigenze di studio, nella misura di una settimana di calendario all'anno (pari a 40 ore), in aggiunta ai permessi",
+      "requirement_ids": [
+        "study_leave_student_forty_hours_annual"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "three_years",
+      "clause": "CCNL 2021 p. 44",
+      "text": 0,
+      "page": 44,
+      "quote": "150 ore \"pro-capite\" per triennio",
+      "requirement_ids": [
+        "study_leave_three_years"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "impiegati_changed_rest_short_notice",
+      "clause": "Text 0 page 76",
+      "text": 0,
+      "page": 76,
+      "quote": "In caso di modificazione dei turni di riposo l'impiegato sarà preavvisato entro il terzo giorno precedente a quello fissato per il riposo stesso, con diritto, in difetto - per il giorno in cui avrebbe dovuto avere il riposo - ad una maggiorazione pari a quella fissata per il lavoro festivo.",
+      "requirement_ids": [
+        "sunday_holiday_impiegati_changed_rest_short_notice"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "october_four",
+      "clause": "Text 2 page 4",
+      "text": 2,
+      "page": 4,
+      "quote": "4 ottobre per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale",
+      "requirement_ids": [
+        "sunday_holiday_october_four"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_holiday_six_point_six_six_hours",
+      "clause": "Text 0 page 59",
+      "text": 0,
+      "page": 59,
+      "quote": "1) nel caso di festività godute coincidenti con un giorno per il quale è prevista una prestazione lavorativa, il trattamento per la festività sarà ragguagliato a 6,66 ore di normale retribuzione;",
+      "requirement_ids": [
+        "sunday_holiday_operai_holiday_six_point_six_six_hours"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "paid_during_qualified_absence",
+      "clause": "Text 0 page 60",
+      "text": 0,
+      "page": 60,
+      "quote": "Fermo restando quanto specificato ai precedenti punti A) e B) dovrà essere egualmente corrisposto per intero il trattamento economico al lavoratore, anche se risulti assente dal lavoro per i seguenti motivi:",
+      "requirement_ids": [
+        "sunday_holiday_paid_during_qualified_absence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_compensatory",
+      "clause": "CCNL 2021 p. 36",
+      "text": 0,
+      "page": 36,
+      "quote": "per le ore normali di lavoro: 80%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_compensatory"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_festival_one_twenty_sixth",
+      "clause": "Giorni Festivi",
+      "text": 1,
+      "page": 2,
+      "quote": "Nel caso in cui una delle festività di cui alle lettere b) e c) cada di domenica, è dovuto in aggiunta al\nnormale trattamento economico, un importo pari a un ventiseiesimo della normale retribuzione\nmensile.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_festival_one_twenty_sixth"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "worked_holiday_fifty_five_percent",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "- lavoro festivo: 55%;",
+      "requirement_ids": [
+        "sunday_holiday_worked_holiday_fifty_five_percent"
+      ]
+    },
+    {
+      "id": "telework_cost",
+      "variant": "company",
+      "clause": "Text 0 page 18",
+      "text": 0,
+      "page": 18,
+      "quote": "Sempre in sede aziendale e per gli stessi lavoratori vengono definite le modalità di utilizzo degli impianti necessari per lo svolgimento del lavoro nonché gli aspetti economici derivanti dal funzionamento degli stessi.",
+      "requirement_ids": [
+        "telework_cost_company"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice",
+      "clause": "Text 0 page 13",
+      "text": 0,
+      "page": 13,
+      "quote": "Al termine del periodo di apprendistato le parti possono recedere dal contratto, con preavviso di 15 giorni decorrente dal medesimo termine.",
+      "requirement_ids": [
+        "termination_notice_apprentice"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_transfer_refusal",
+      "clause": "Text 0 page 86",
+      "text": 0,
+      "page": 86,
+      "quote": "L'impiegato che non accetti il trasferimento avrà diritto al trattamento di fine rapporto e al preavviso, salvo che per gli impiegati dei gruppi categoriali A e B",
+      "requirement_ids": [
+        "termination_notice_impiegati_transfer_refusal"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "late_salary_over_one_month",
+      "clause": "Text 0 page 83",
+      "text": 0,
+      "page": 83,
+      "quote": "In caso di ritardo superiore a 1 mese, rispetto alla scadenza del termine di cui al comma precedente, il lavoratore potrà risolvere il rapporto di lavoro per giusta causa, con diritto alla corresponsione dell'indennità di mancato preavviso.",
+      "requirement_ids": [
+        "termination_notice_late_salary_over_one_month"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_suspension_over_fifteen_days",
+      "clause": "Text 0 page 57",
+      "text": 0,
+      "page": 57,
+      "quote": "l'operaio potrà risolvere il rapporto di lavoro con diritto al trattamento di fine rapporto e alla indennità sostitutiva del preavviso.",
+      "requirement_ids": [
+        "termination_notice_operai_suspension_over_fifteen_days"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "over_five_years",
+      "clause": "CCNL 2021 p. 41",
+      "text": 0,
+      "page": 41,
+      "quote": "mesi 3 e 15 giorni per i dipendenti del Gruppo A",
+      "requirement_ids": [
+        "termination_notice_over_five_years"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "up_to_five_years",
+      "clause": "CCNL 2021 p. 41",
+      "text": 0,
+      "page": 41,
+      "quote": "mesi 2 e 15 giorni per i dipendenti del Gruppo A",
+      "requirement_ids": [
+        "termination_notice_up_to_five_years"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "commissions_and_profit_share",
+      "clause": "Text 0 page 51",
+      "text": 0,
+      "page": 51,
+      "quote": "Le partecipazioni agli utili sono computate fino ad un massimo pari all'importo degli altri elementi della retribuzione normale annua.",
+      "requirement_ids": [
+        "termination_tfr_commissions_and_profit_share"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "clause": "Text 0 page 52",
+      "text": 0,
+      "page": 52,
+      "quote": "In caso di morte del lavoratore il trattamento di fine rapporto e l'indennità sostitutiva del preavviso debbono essere corrisposte al coniuge, ai figli e, se vivono a carico del lavoratore, ai parenti entro il terzo grado e agli affini entro il secondo grado.",
+      "requirement_ids": [
+        "termination_tfr_death_beneficiaries"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "month_fraction_fifteen_days",
+      "clause": "Text 0 page 51",
+      "text": 0,
+      "page": 51,
+      "quote": "La quota è proporzionalmente ridotta per frazioni di anno computandosi come mese intero le frazioni di mese uguali o superiori a 15 giorni.",
+      "requirement_ids": [
+        "termination_tfr_month_fraction_fifteen_days"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982_cartotecnico_operai",
+      "clause": "Allegato 4, Art. 27",
+      "text": 0,
+      "page": 107,
+      "quote": "Per le anzianità di servizio maturate precedentemente al 1° luglio 1975 restano ferme le seguenti\n           misure:",
+      "requirement_ids": [
+        "termination_tfr_pre_1982_cartotecnico_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982_impiegati",
+      "clause": "Allegato 4, Art. 24",
+      "text": 0,
+      "page": 108,
+      "quote": "In ogni caso di risoluzione del rapporto di lavoro sarà corrisposta all'impiegato licenziato o\n           dimissionario una indennità di anzianità nella misura di trenta trentesimi della retribuzione globale mensile\n           per ogni anno di servizio.",
+      "requirement_ids": [
+        "termination_tfr_pre_1982_impiegati"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation_over_fifteen_days",
+      "clause": "Text 0 page 10",
+      "text": 0,
+      "page": 10,
+      "quote": "inoltre, se la prova ha avuto una durata superiore a 15 giorni, sarà corrisposto il trattamento di fine rapporto secondo la misura e i criteri previsti dall'art. 52",
+      "requirement_ids": [
+        "termination_tfr_probation_over_fifteen_days"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sunday_premium",
+      "clause": "CCNL 2021 p. 49",
+      "text": 0,
+      "page": 49,
+      "quote": "Tale maggiorazione compete invece sul t.f.r.",
+      "requirement_ids": [
+        "termination_tfr_sunday_premium"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "yearly_divisor",
+      "clause": "Text 0 page 51",
+      "text": 0,
+      "page": 51,
+      "quote": "una quota pari alla retribuzione globale divisa",
+      "requirement_ids": [
+        "termination_tfr_yearly_divisor"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fixed_term_daily",
+      "clause": "Text 0 page 12",
+      "text": 0,
+      "page": 12,
+      "quote": "Gli istituti a carattere annuale saranno frazionati per 365esimi e corrisposti per quanti sono i giorni di durata del rapporto a termine.",
+      "requirement_ids": [
+        "thirteenth_month_fixed_term_daily"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "impiegati_30_26",
+      "clause": "Text 0 page 86",
+      "text": 0,
+      "page": 86,
+      "quote": "una tredicesima mensilità pari a 30/26 della normale retribuzione mensile",
+      "requirement_ids": [
+        "thirteenth_month_impiegati_30_26"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "operai_200_hours",
+      "clause": "Text 0 page 65",
+      "text": 0,
+      "page": 65,
+      "quote": "La gratifica natalizia di cui all'accordo interconfederale vigente è stabilita, per ciascun anno, nella misura di 200 ore della normale retribuzione.",
+      "requirement_ids": [
+        "thirteenth_month_operai_200_hours"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "service_fraction_fifteen_days",
+      "clause": "Text 0 page 86",
+      "text": 0,
+      "page": 86,
+      "quote": "La frazione di mese non superiore ai 15 giorni non sarà considerata, mentre sarà considerata come mese intero la frazione di mese superiore a 15 giorni.",
+      "requirement_ids": [
+        "thirteenth_month_service_fraction_fifteen_days"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "shift_average",
+      "clause": "CCNL 2021 p. 49",
+      "text": 0,
+      "page": 49,
+      "quote": "in base alla media maturata negli ultimi 12 mesi",
+      "requirement_ids": [
+        "thirteenth_month_shift_average"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "continuous_quarterly_combined_56_hours",
+      "clause": "Text 0 page 32",
+      "text": 0,
+      "page": 32,
+      "quote": "Per i lavoratori inseriti nelle turnazioni a ciclo continuo nello stesso trimestre non può essere superato il limite complessivo di 56 ore tra utilizzo della banca ore e dello straordinario obbligatorio.",
+      "requirement_ids": [
+        "time_bank_continuous_quarterly_combined_56_hours"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "individual_time_account_company",
+      "clause": "Text 0 page 33",
+      "text": 0,
+      "page": 33,
+      "quote": "Il regolamento applicativo dell'istituto verrà realizzato a livello aziendale e potrà essere inserito nell'ambito della contrattazione di secondo livello",
+      "requirement_ids": [
+        "time_bank_individual_time_account_company"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "mandatory_64_hours_annual",
+      "clause": "Text 0 page 34",
+      "text": 0,
+      "page": 34,
+      "quote": "L'Azienda, previa comunicazione alla R.S.U. e con un preavviso minimo di 2 giorni, può disporre direttamente dell'attivazione dell'istituto della Banca Ore in modo obbligatorio entro il plafond di 64 ore annue.",
+      "requirement_ids": [
+        "time_bank_mandatory_64_hours_annual"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "unrecovered_plus_five",
+      "clause": "Text 1 page 24",
+      "text": 1,
+      "page": 24,
+      "quote": "maggiorazione di straordinario spettante incrementata del 5%",
+      "requirement_ids": [
+        "time_bank_unrecovered_plus_five"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "mission",
+      "clause": "CCNL 2021 p. 42",
+      "text": 0,
+      "page": 42,
+      "quote": "il rimborso delle spese effettive di viaggio",
+      "requirement_ids": [
+        "travel_expenses_mission"
+      ]
+    },
+    {
+      "id": "union_assembly",
+      "variant": "small_company_five_hours",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 8,
+      "quote": "Nelle aziende che occupano meno di 16 dipendenti i lavoratori hanno diritto a 5 ore annue retribuite per partecipare alle assemblee.",
+      "requirement_ids": [
+        "union_assembly_small_company_five_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated_one_percent",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 8,
+      "quote": "L'azienda opererà la trattenuta in percentuale nella misura dell'1% sullo stipendio o salario contrattuale previo rilascio di delega individuale firmata dall'interessato.",
+      "requirement_ids": [
+        "union_dues_delegated_one_percent"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "national_representative_ten_hours",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 8,
+      "quote": "potranno essere concessi a norma dell'art. 30 di detta legge n. 300, permessi retribuiti nella misura di 10 ore mensili (corrispondenti a 120\n           ore per anno solare) per ciascuna delle Organizzazioni sindacali, compatibilmente con le esigenze\n           tecnico-aziendali.",
+      "requirement_ids": [
+        "union_leave_national_representative_ten_hours"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "three_months",
+      "clause": "CCNL 2021 p. 47",
+      "text": 0,
+      "page": 47,
+      "quote": "Durante tale periodo la lavoratrice ha diritto a percepire un indennità",
+      "requirement_ids": [
+        "violence_leave_three_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "cutter_extruder_c1_c2",
+      "clause": "Text 0 page 29",
+      "text": 0,
+      "page": 29,
+      "quote": "Conduttore di Estrusore",
+      "requirement_ids": [
+        "worker_category_cutter_extruder_c1_c2"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "graphic_career",
+      "clause": "Text 0 page 76",
+      "text": 0,
+      "page": 76,
+      "quote": "La permanenza dell'operaio al livello D/2 è fissata in anni uno, trascorso il quale lo stesso acquisirà il diritto al passaggio al livello D/1.",
+      "requirement_ids": [
+        "worker_category_graphic_career"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "graphic_profiles",
+      "clause": "Text 0 page 75",
+      "text": 0,
+      "page": 75,
+      "quote": "Capo macchina rotativa rotocalco a 10 elementi.",
+      "requirement_ids": [
+        "worker_category_graphic_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "impiegati_profile_mapping",
+      "clause": "Text 0 page 20",
+      "text": 0,
+      "page": 20,
+      "quote": "Le dizioni \"impiegati\" e \"operai\" vengono mantenute agli effetti delle norme di legge e contrattuali, delle disposizioni previdenziali e assistenziali che prevedono un trattamento differenziato o che comunque fanno riferimento a tali qualifiche.",
+      "requirement_ids": [
+        "worker_category_impiegati_profile_mapping"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels_b1_b2s_b2",
+      "clause": "Text 0 page 22",
+      "text": 0,
+      "page": 22,
+      "quote": "Profili del livello B2S",
+      "requirement_ids": [
+        "worker_category_levels_b1_b2s_b2"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels_c1s_c1",
+      "clause": "Text 0 page 23",
+      "text": 0,
+      "page": 23,
+      "quote": "Profili del livello C1S",
+      "requirement_ids": [
+        "worker_category_levels_c1s_c1"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels_c2_c3",
+      "clause": "Text 0 page 24",
+      "text": 0,
+      "page": 24,
+      "quote": "Profili del livello C2",
+      "requirement_ids": [
+        "worker_category_levels_c2_c3"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels_d1_d2_e",
+      "clause": "Text 0 page 26",
+      "text": 0,
+      "page": 26,
+      "quote": "Profili del livello D2",
+      "requirement_ids": [
+        "worker_category_levels_d1_d2_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadri_and_groups_a",
+      "clause": "Text 0 page 21",
+      "text": 0,
+      "page": 21,
+      "quote": "La categoria di quadro, introdotta nel nostro ordinamento dalla legge n. 190/1985 si colloca in una posizione intermedia tra i dirigenti e gli impiegati con funzioni direttive",
+      "requirement_ids": [
+        "worker_category_quadri_and_groups_a"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice",
+      "clause": "CCNL 2021 p. 14",
+      "text": 0,
+      "page": 14,
+      "quote": "L'apprendista assente dal lavoro per infortunio sul lavoro o malattia professionale",
+      "requirement_ids": [
+        "workplace_injury_apprentice"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_net_topup",
+      "clause": "Text 0 page 90",
+      "text": 0,
+      "page": 90,
+      "quote": "dell'indennità erogata dall'INAIL fino a raggiungere il 100% della retribuzione normale netta",
+      "requirement_ids": [
+        "workplace_injury_impiegati_net_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai_net_topup",
+      "clause": "Text 0 page 69",
+      "text": 0,
+      "page": 69,
+      "quote": "Tale criterio consente all'operaio, nei limiti sopra indicati, di percepire la normale retribuzione netta (escluso l'eventuale compenso per lavoro straordinario) che avrebbe conseguito effettuando il proprio normale orario di lavoro.",
+      "requirement_ids": [
+        "workplace_injury_operai_net_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "quadri_insurance",
+      "clause": "Text 0 page 92",
+      "text": 0,
+      "page": 92,
+      "quote": "L'azienda inoltre stipulerà, nell'interesse del quadro, una polizza che assicuri, in caso di infortunio occorso anche non in occasione di lavoro e in caso di malattia professionale:",
+      "requirement_ids": [
+        "workplace_injury_quadri_insurance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "quadri_nonoccupational_death_disability",
+      "clause": "Text 0 page 91",
+      "text": 0,
+      "page": 91,
+      "quote": "In aggiunta a quanto previsto dalle norme di legge e di contratto, l'azienda erogherà a favore del quadro, in caso di morte e in caso di invalidità permanente tale da non consentire la prosecuzione del rapporto di lavoro",
+      "requirement_ids": [
+        "workplace_injury_quadri_nonoccupational_death_disability"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "disciplinary_sanctions",
+      "clause": "Art. 51",
+      "reason": "disciplinary fines and suspensions are sanctions, not wages owed",
+      "text": 0,
+      "page": 50,
+      "quote": "multa sino a tre ore di normale retribuzione"
+    },
+    {
+      "institute": "dispute_conciliation",
+      "clause": "Art. 2",
+      "reason": "procedure for settlement, not a payroll entitlement",
+      "text": 0,
+      "page": 4,
+      "quote": "Le controversie individuali, anche se plurime che insorgessero circa"
+    },
+    {
+      "institute": "environment_policy",
+      "clause": "Sostenibilità",
+      "reason": "industrial environmental advocacy without computable wage",
+      "text": 1,
+      "page": 6,
+      "quote": "Le Parti considerano fondamentale rimarcare il ruolo dell’intero settore"
+    },
+    {
+      "institute": "fund_investment_governance",
+      "clause": "Allegato 9 Art. 27",
+      "reason": "managed by pension fund, not employer payroll",
+      "text": 0,
+      "page": 125,
+      "quote": "Le risorse finanziarie del Fondo destinate ad investimenti"
+    },
+    {
+      "institute": "future_classification",
+      "clause": "Classification reform",
+      "reason": "classification change slated for September 2028; no new payroll amount owed in 2026-27",
+      "text": 2,
+      "page": 7,
+      "quote": "In ogni caso, le Parti si impegnano a garantire l’entrata in vigore"
+    },
+    {
+      "institute": "historic_lump_sum",
+      "clause": "Una tantum 2021",
+      "reason": "2021 October lump sum was one-off and is not owed in 2026-27",
+      "text": 0,
+      "page": 95,
+      "quote": "una tantum di 150 euro lorde non riparametrabili"
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Art. 1",
+      "reason": "the bargaining representation rules establish signatory eligibility, not worker pay",
+      "text": 0,
+      "page": 2,
+      "quote": "Il sistema delle relazioni sindacali si articola:"
+    },
+    {
+      "institute": "piecework_homework_old_rules",
+      "clause": "Art. Abrogazioni",
+      "reason": "arts. 73 and 74 repealed in 2021; old homework and piecework amounts cannot be claimed in 2026",
+      "text": 1,
+      "page": 10,
+      "quote": "Si considerano quindi abrogati gli artt:"
+    },
+    {
+      "institute": "reform_committee",
+      "clause": "Gruppo di lavoro",
+      "reason": "future advisory work without current pay",
+      "text": 1,
+      "page": 8,
+      "quote": "Le Parti ritengono che sia fondamentale avviare un confronto"
+    },
+    {
+      "institute": "retroactive_vacancy_lump_sum",
+      "clause": "Renewal vacanza",
+      "reason": "2026 minimum tranches already absorb vacancy, no separate arrears amount",
+      "text": 2,
+      "page": 8,
+      "quote": "Gli aumenti di cui sopra comprendono e assorbono la copertura economica"
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "all 206 pages are read and logged, but 44 logged institute/variant pairs still lack a census row or a recorded exclusion"
+}

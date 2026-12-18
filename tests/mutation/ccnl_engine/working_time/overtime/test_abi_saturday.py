@@ -29,6 +29,7 @@ _ABI = load_ccnl("bancari-abi")
 _SATURDAY = date(2026, 3, 7)
 
 
+@pytest.mark.census("bancari-abi")
 @pytest.mark.parametrize(
     ("kind", "code", "supplement"),
     [

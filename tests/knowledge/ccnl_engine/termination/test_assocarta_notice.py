@@ -24,6 +24,7 @@ _RULES = None if _WORK is None else _WORK.notice
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 
 
+@pytest.mark.census("carta-cartone-assocarta")
 @pytest.mark.parametrize(
     ("level", "cause", "months", "expected"),
     [
@@ -48,6 +49,7 @@ def test_the_band_of_each_group(
     assert (band.months, band.days) == expected
 
 
+@pytest.mark.census("carta-cartone-assocarta")
 def test_the_terms_run_from_the_first_or_the_fifteenth() -> None:
     """In the TFR base, derived until the signed text."""
     assert _RULES is not None

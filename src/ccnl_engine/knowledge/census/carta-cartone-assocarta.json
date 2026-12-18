@@ -1,5 +1,2283 @@
 {
   "schema_version": 1,
   "ccnl_id": "carta-cartone-assocarta",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_fixed_term_daily",
+      "institute": "annual_leave",
+      "variant": "fixed_term_daily",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 12"
+      },
+      "discriminant": "fixed_term_daily",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement daily /365 fixed-term accrual."
+    },
+    {
+      "id": "annual_leave_impiegati_quadri_over_ten_184_hours",
+      "institute": "annual_leave",
+      "variant": "impiegati_quadri_over_ten_184_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 4"
+      },
+      "discriminant": "impiegati_quadri_over_ten_184_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 184 hours from over ten years; bundle has only 20 days."
+    },
+    {
+      "id": "annual_leave_legacy_200_hours",
+      "institute": "annual_leave",
+      "variant": "legacy_200_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 5"
+      },
+      "discriminant": "legacy_200_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement preservation of 200-hour historic cohort."
+    },
+    {
+      "id": "annual_leave_month_fraction_fifteen_days",
+      "institute": "annual_leave",
+      "variant": "month_fraction_fifteen_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 80"
+      },
+      "discriminant": "month_fraction_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 15-day month threshold in leave and paid permit accrual at hiring or departure."
+    },
+    {
+      "id": "annual_leave_part_time_and_absence_proration",
+      "institute": "annual_leave",
+      "variant": "part_time_and_absence_proration",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 63"
+      },
+      "discriminant": "part_time_and_absence_proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate leave and paid permits for part time, CIG and other qualifying unpaid or reduced-pay absences."
+    },
+    {
+      "id": "annual_leave_probation_over_month",
+      "institute": "annual_leave",
+      "variant": "probation_over_month",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 10"
+      },
+      "discriminant": "probation_over_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay accrued leave on termination of probation after more than one month; confirm 2026 amendment."
+    },
+    {
+      "id": "annual_leave_sickness_suspends_long_holiday",
+      "institute": "annual_leave",
+      "variant": "sickness_suspends_long_holiday",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 61"
+      },
+      "discriminant": "sickness_suspends_long_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pause scheduled continuous leave for qualifying hospitalisation or illness with initial prognosis exceeding ten days."
+    },
+    {
+      "id": "annual_leave_solidarity_donation",
+      "institute": "annual_leave",
+      "variant": "solidarity_donation",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 72"
+      },
+      "discriminant": "solidarity_donation",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transfer eligible leave and ROL balances to colleagues under company-defined solidarity procedures."
+    },
+    {
+      "id": "annual_leave_standard_176_hours",
+      "institute": "annual_leave",
+      "variant": "standard_176_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 4"
+      },
+      "discriminant": "standard_176_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "work_rules.leave_rules.default_annual_days is 20 (160h), signed text 176h (22 days); correct and test."
+    },
+    {
+      "id": "base_salary_apprentice_over_fifty",
+      "institute": "base_salary",
+      "variant": "apprentice_over_fifty",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 16"
+      },
+      "discriminant": "apprentice_over_fifty",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify base_salary/apprentice_over_fifty per clause on page 16; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_standard",
+      "institute": "base_salary",
+      "variant": "apprentice_standard",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 16"
+      },
+      "discriminant": "apprentice_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or verify base_salary/apprentice_standard per clause on page 16; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_type_one",
+      "institute": "base_salary",
+      "variant": "apprentice_type_one",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 15"
+      },
+      "discriminant": "apprentice_type_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify base_salary/apprentice_type_one per clause on page 15; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_changed_duties_protection",
+      "institute": "base_salary",
+      "variant": "changed_duties_protection",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 40"
+      },
+      "discriminant": "changed_duties_protection",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve classification and pay upon lower-duty reassignment, except duty-specific components."
+    },
+    {
+      "id": "base_salary_continuous_37h20_paid_40",
+      "institute": "base_salary",
+      "variant": "continuous_37h20_paid_40",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 30"
+      },
+      "discriminant": "continuous_37h20_paid_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay continuous-cycle 37h20 weekly shifts at 40-hour rate without prorating related benefits."
+    },
+    {
+      "id": "base_salary_continuous_cycle_table_a_b",
+      "institute": "base_salary",
+      "variant": "continuous_cycle_table_a_b",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 93"
+      },
+      "discriminant": "continuous_cycle_table_a_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply current table A to cartiere continuous three-shift workers and preserved table B only to its eligible non-three-shift cohort; validate current amounts by level."
+    },
+    {
+      "id": "base_salary_continuous_one_two_shift_37h20_paid_40",
+      "institute": "base_salary",
+      "variant": "continuous_one_two_shift_37h20_paid_40",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 30"
+      },
+      "discriminant": "continuous_one_two_shift_37h20_paid_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay continuous-cycle one/two-shift 37h20 weeks as 40; absorb 96 ROL/ex-holiday hours and schedule five additional annual days."
+    },
+    {
+      "id": "base_salary_continuous_tab_c_abolition",
+      "institute": "base_salary",
+      "variant": "continuous_tab_c_abolition",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 8"
+      },
+      "discriminant": "continuous_tab_c_abolition",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Remove table C from April 2026; retain table A and grandfathered table B."
+    },
+    {
+      "id": "base_salary_emc",
+      "institute": "base_salary",
+      "variant": "emc",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 49"
+      },
+      "discriminant": "emc",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or verify base_salary/emc per clause on page 49; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_higher_duties_temporary_and_permanent",
+      "institute": "base_salary",
+      "variant": "higher_duties_temporary_and_permanent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 40"
+      },
+      "discriminant": "higher_duties_temporary_and_permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay superior-duty salary immediately and make promotion permanent after 30 continuous or 60 discontinuous days unless replacing an absent worker."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 92"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains 173, but collect an Assocarta-specific hourly-conversion test."
+    },
+    {
+      "id": "base_salary_impiegati_transfer_pay_protection",
+      "institute": "base_salary",
+      "variant": "impiegati_transfer_pay_protection",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 86"
+      },
+      "discriminant": "impiegati_transfer_pay_protection",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pay on transfer excluding previous-site or task-specific elements."
+    },
+    {
+      "id": "base_salary_quadri_annual_guarantee_seven_percent",
+      "institute": "base_salary",
+      "variant": "quadri_annual_guarantee_seven_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 91"
+      },
+      "discriminant": "quadri_annual_guarantee_seven_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate quadri annual minimum of contractual annual compensation plus 7%, paying any shortfall in December."
+    },
+    {
+      "id": "base_salary_renewal_tranches",
+      "institute": "base_salary",
+      "variant": "renewal_tranches",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 8"
+      },
+      "discriminant": "renewal_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify all 13 level parametric increases April 2026/January 2027/January 2028/September 2028 and collect test."
+    },
+    {
+      "id": "bilateral_funds_cartotecnico_enipg",
+      "institute": "bilateral_funds",
+      "variant": "cartotecnico_enipg",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 30"
+      },
+      "discriminant": "cartotecnico_enipg",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 0.1% gross pay ENIPG cartotecnico only; no contribution for paper/tissue."
+    },
+    {
+      "id": "bonus_pdr_agency",
+      "institute": "bonus_pdr",
+      "variant": "agency",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 13"
+      },
+      "discriminant": "agency",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ingest the agency-worker company agreement and apply its negotiated participation-premium rules."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 37"
+      },
+      "discriminant": "company",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ingest and apply negotiated variable company productivity-bonus parameters; no national amount."
+    },
+    {
+      "id": "bonus_pdr_small_company_level_ratio",
+      "institute": "bonus_pdr",
+      "variant": "small_company_level_ratio",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 38"
+      },
+      "discriminant": "small_company_level_ratio",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify bonus_pdr/small_company_level_ratio per clause on page 38; collect a variant-specific test."
+    },
+    {
+      "id": "cash_allowance_impiegati",
+      "institute": "cash_allowance",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 84"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5% cash-handling allowance for qualifying impiegati."
+    },
+    {
+      "id": "complementary_pension_byblos_2027_increment",
+      "institute": "complementary_pension",
+      "variant": "byblos_2027_increment",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 8"
+      },
+      "discriminant": "byblos_2027_increment",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters",
+      "calculation": "complementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle parameters pension_funds Byblos 1.7% Jan 2027 with variant-specific test."
+    },
+    {
+      "id": "complementary_pension_byblos_contribution_election",
+      "institute": "complementary_pension",
+      "variant": "byblos_contribution_election",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 116"
+      },
+      "discriminant": "byblos_contribution_election",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Distinguish TFR-only membership, elective worker contribution and suspension/reactivation of matching employer contribution."
+    },
+    {
+      "id": "complementary_pension_byblos_eligible_contracts",
+      "institute": "complementary_pension",
+      "variant": "byblos_eligible_contracts",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 115"
+      },
+      "discriminant": "byblos_eligible_contracts",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for Byblos eligibility after probation for fixed-term, permanent, part-time and apprenticeship contracts; exclude unrelated sectors."
+    },
+    {
+      "id": "complementary_pension_byblos_employer_one_point_five",
+      "institute": "complementary_pension",
+      "variant": "byblos_employer_one_point_five",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 39"
+      },
+      "discriminant": "byblos_employer_one_point_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.employer_funds[0].rate",
+      "calculation": "complementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle computes 1.5% for 2026 and 1.7% from 2027; independently verify the contribution base and collect an exact contract-specific test before treating as implemented."
+    },
+    {
+      "id": "complementary_pension_byblos_tfr_post_1993",
+      "institute": "complementary_pension",
+      "variant": "byblos_tfr_post_1993",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 25"
+      },
+      "discriminant": "byblos_tfr_post_1993",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
+      "calculation": "complementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify full TFR diversion for first employment after 28 April 1993 and collect a text-specific test."
+    },
+    {
+      "id": "complementary_pension_byblos_tfr_prior_1993",
+      "institute": "complementary_pension",
+      "variant": "byblos_tfr_prior_1993",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 25"
+      },
+      "discriminant": "byblos_tfr_prior_1993",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
+      "calculation": "complementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 2% TFR-base contribution for pre-29-April-1993 cohort and collect a text-specific test."
+    },
+    {
+      "id": "complementary_pension_byblos_worker_one_percent",
+      "institute": "complementary_pension",
+      "variant": "byblos_worker_one_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 25"
+      },
+      "discriminant": "byblos_worker_one_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.pension_funds",
+      "calculation": "complementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify worker 1% Byblos contributions including thirteenth month and collect a text-specific test."
+    },
+    {
+      "id": "complementary_pension_sickness_maternity_contributions",
+      "institute": "complementary_pension",
+      "variant": "sickness_maternity_contributions",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 112"
+      },
+      "discriminant": "sickness_maternity_contributions",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Continue Byblos contributions during qualifying sickness, injury and compulsory maternity using last pre-event month."
+    },
+    {
+      "id": "downtime_force_majeure_day",
+      "institute": "downtime",
+      "variant": "force_majeure_day",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Art. 61"
+      },
+      "discriminant": "force_majeure_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.absence_rules",
+      "calculation": "downtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add normal pay for interruption day, including on-site unnotified pre-start interruption and ROL priority."
+    },
+    {
+      "id": "equalisation_element_annual",
+      "institute": "equalisation_element",
+      "variant": "annual",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 38"
+      },
+      "discriminant": "annual",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify equalisation_element/annual per clause on page 38; collect a variant-specific test."
+    },
+    {
+      "id": "healthcare_contribution_dependants_optional",
+      "institute": "healthcare_contribution",
+      "variant": "dependants_optional",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 131"
+      },
+      "discriminant": "dependants_optional",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support member-funded optional dependant enrolment only on employee election and fund terms."
+    },
+    {
+      "id": "healthcare_contribution_noncompliant",
+      "institute": "healthcare_contribution",
+      "variant": "noncompliant",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 39"
+      },
+      "discriminant": "noncompliant",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify healthcare_contribution/noncompliant per clause on page 39; collect a variant-specific test."
+    },
+    {
+      "id": "healthcare_contribution_salute_sempre_2027_increment",
+      "institute": "healthcare_contribution",
+      "variant": "salute_sempre_2027_increment",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 8"
+      },
+      "discriminant": "salute_sempre_2027_increment",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional 3 euro monthly health contribution January 2027."
+    },
+    {
+      "id": "late_payment_interest_discount_rate_plus_two",
+      "institute": "late_payment",
+      "variant": "interest_discount_rate_plus_two",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 72"
+      },
+      "discriminant": "interest_discount_rate_plus_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate interest on salary credited more than ten days late, official discount rate plus two percentage points, accrued from following day; test."
+    },
+    {
+      "id": "marriage_leave_civil_union",
+      "institute": "marriage_leave",
+      "variant": "civil_union",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Congedo matrimoniale"
+      },
+      "discriminant": "civil_union",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Extend paid fifteen-day marriage leave to registered civil union, without repeating on subsequent marriage."
+    },
+    {
+      "id": "marriage_leave_marriage_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "marriage_fifteen_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Congedo matrimoniale"
+      },
+      "discriminant": "marriage_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.leave_rules",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add fifteen calendar days at normal pay, excluding probation, offsetting INPS for operai."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 46"
+      },
+      "discriminant": "full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify maternity/full_pay per clause on page 46; collect a variant-specific test."
+    },
+    {
+      "id": "night_work_night_guard_fifteen_percent",
+      "institute": "night_work",
+      "variant": "night_guard_fifteen_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 59"
+      },
+      "discriminant": "night_guard_fifteen_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 15% of first D-level contractual salary for regular night security guards, with non-cumulation and test."
+    },
+    {
+      "id": "night_work_non_shift",
+      "institute": "night_work",
+      "variant": "non_shift",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 36"
+      },
+      "discriminant": "non_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or verify night_work/non_shift per clause on page 36; collect a variant-specific test."
+    },
+    {
+      "id": "night_work_third_turn",
+      "institute": "night_work",
+      "variant": "third_turn",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 36"
+      },
+      "discriminant": "third_turn",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify night_work/third_turn per clause on page 36; collect a variant-specific test."
+    },
+    {
+      "id": "on_call_company",
+      "institute": "on_call",
+      "variant": "company",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 42"
+      },
+      "discriminant": "company",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ingest company-specific maintenance and power-plant on-call rules, where agreed."
+    },
+    {
+      "id": "overtime_compensatory_rest_thirty_percent_cap",
+      "institute": "overtime",
+      "variant": "compensatory_rest_thirty_percent_cap",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "compensatory_rest_thirty_percent_cap",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for requested compensatory rest up to 30% of eligible overtime, paying only the supplement when earned."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 56"
+      },
+      "discriminant": "discontinuous",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply overtime to discontinuous operai beyond the contracted week, with cyclic recovery excluded."
+    },
+    {
+      "id": "overtime_flexible_day",
+      "institute": "overtime",
+      "variant": "flexible_day",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 31"
+      },
+      "discriminant": "flexible_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify overtime/flexible_day per clause on page 31; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_flexible_night",
+      "institute": "overtime",
+      "variant": "flexible_night",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 31"
+      },
+      "discriminant": "flexible_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify overtime/flexible_night per clause on page 31; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_indifferible_annual_72_hours",
+      "institute": "overtime",
+      "variant": "indifferible_annual_72_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 3"
+      },
+      "discriminant": "indifferible_annual_72_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply the 2026 amendment reducing compulsory overtime for temporary urgent causes to 72 annual hours per employee (the OCR retains the struck-through 78); distinguish from ordinary consensual overtime."
+    },
+    {
+      "id": "overtime_ordinary_day_thirty_percent",
+      "institute": "overtime",
+      "variant": "ordinary_day_thirty_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 35"
+      },
+      "discriminant": "ordinary_day_thirty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 30-percent ordinary day overtime and account for connected and unconnected shifts."
+    },
+    {
+      "id": "overtime_ordinary_night_fifty_five_percent",
+      "institute": "overtime",
+      "variant": "ordinary_night_fifty_five_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "ordinary_night_fifty_five_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 55-percent unconnected night overtime with the four-hour minimum, distinguishing shift-worker night overtime."
+    },
+    {
+      "id": "overtime_shift_extension_first_third",
+      "institute": "overtime",
+      "variant": "shift_extension_first_third",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Cambio delle squadre"
+      },
+      "discriminant": "shift_extension_first_third",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add distinct shift-extension bands: first/third shift 30%, second shift 55%, maximum two extra hours."
+    },
+    {
+      "id": "overtime_unconnected_day_three_hour_minimum",
+      "institute": "overtime",
+      "variant": "unconnected_day_three_hour_minimum",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "unconnected_day_three_hour_minimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay at least three hours for qualifying unconnected daytime overtime at the 30% supplement."
+    },
+    {
+      "id": "overtime_unconnected_night_four_hour_minimum",
+      "institute": "overtime",
+      "variant": "unconnected_night_four_hour_minimum",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "unconnected_night_four_hour_minimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay at least four hours for qualifying unconnected night overtime at the 55% supplement."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_four_days",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_four_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Giorni Festivi"
+      },
+      "discriminant": "abolished_holidays_four_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant four days of former-holiday paid leave within applicable ROL schedule without double counting; test."
+    },
+    {
+      "id": "paid_leave_continuous_three_shift_2027",
+      "institute": "paid_leave",
+      "variant": "continuous_three_shift_2027",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 8"
+      },
+      "discriminant": "continuous_three_shift_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Increase continuous three-shift leave from 32 to 40 hours January 2027."
+    },
+    {
+      "id": "paid_leave_continuous_three_shift_32_hours",
+      "institute": "paid_leave",
+      "variant": "continuous_three_shift_32_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 30"
+      },
+      "discriminant": "continuous_three_shift_32_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four paid days (32 hours) annually for continuous three-shift workers in 2026, increasing by eight hours in 2027."
+    },
+    {
+      "id": "paid_leave_dayworker_rol",
+      "institute": "paid_leave",
+      "variant": "dayworker_rol",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 29"
+      },
+      "discriminant": "dayworker_rol",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify paid_leave/dayworker_rol per clause on page 29; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_three_shift_128_hours",
+      "institute": "paid_leave",
+      "variant": "three_shift_128_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 5"
+      },
+      "discriminant": "three_shift_128_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 128-hour ROL/ex-holiday for non-continuous three shift."
+    },
+    {
+      "id": "parental_leave_inps_30_percent",
+      "institute": "parental_leave",
+      "variant": "inps_30_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 46"
+      },
+      "discriminant": "inps_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model INPS-funded parental leave and statutory changes to rates/ages independently; no contractual employer top-up is stated."
+    },
+    {
+      "id": "part_time_elastic",
+      "institute": "part_time",
+      "variant": "elastic",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 10"
+      },
+      "discriminant": "elastic",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify part_time/elastic per clause on page 10; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental",
+      "institute": "part_time",
+      "variant": "supplemental",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 10"
+      },
+      "discriminant": "supplemental",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify part_time/supplemental per clause on page 10; collect a variant-specific test."
+    },
+    {
+      "id": "paternity_leave_sixteen_hours",
+      "institute": "paternity_leave",
+      "variant": "sixteen_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 47"
+      },
+      "discriminant": "sixteen_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify paternity_leave/sixteen_hours per clause on page 47; collect a variant-specific test."
+    },
+    {
+      "id": "relocation_impiegati_early_rent_termination",
+      "institute": "relocation",
+      "variant": "impiegati_early_rent_termination",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 87"
+      },
+      "discriminant": "impiegati_early_rent_termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse registered pre-existing rent early-termination penalty up to four months of rent."
+    },
+    {
+      "id": "relocation_impiegati_family_daily",
+      "institute": "relocation",
+      "variant": "impiegati_family_daily",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 86"
+      },
+      "discriminant": "impiegati_family_daily",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1/3 monthly wage single, 2/3 with family, plus 1/15 per transferring dependent; reimburse travel and transport."
+    },
+    {
+      "id": "relocation_operai_married_family",
+      "institute": "relocation",
+      "variant": "operai_married_family",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 68"
+      },
+      "discriminant": "operai_married_family",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 normal-pay days plus 2 days per transferring dependent cohabiting family member."
+    },
+    {
+      "id": "relocation_operai_single_ten_day_meals",
+      "institute": "relocation",
+      "variant": "operai_single_ten_day_meals",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 68"
+      },
+      "discriminant": "operai_single_ten_day_meals",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse single transferred operaio travel and household moving expenses plus ten days meals/lodging."
+    },
+    {
+      "id": "role_allowance_polyfunctional",
+      "institute": "role_allowance",
+      "variant": "polyfunctional",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 27"
+      },
+      "discriminant": "polyfunctional",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify role_allowance/polyfunctional per clause on page 27; collect a variant-specific test."
+    },
+    {
+      "id": "safety_leave_rls_hundred_to_149_sixty_hours",
+      "institute": "safety_leave",
+      "variant": "rls_hundred_to_149_sixty_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 58"
+      },
+      "discriminant": "rls_hundred_to_149_sixty_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track sixty RLS paid hours yearly for employers with 100–149 staff; test."
+    },
+    {
+      "id": "safety_leave_rls_over_fifteen_forty_hours",
+      "institute": "safety_leave",
+      "variant": "rls_over_fifteen_forty_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 58"
+      },
+      "discriminant": "rls_over_fifteen_forty_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 40 paid RLS leave hours yearly for employers with more than 15 staff, subject to 100–149 override; test."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 13"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Start periodic step accrual on conversion, not the apprenticeship start date."
+    },
+    {
+      "id": "seniority_category_change_leave_notice_sickness",
+      "institute": "seniority",
+      "variant": "category_change_leave_notice_sickness",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 48"
+      },
+      "discriminant": "category_change_leave_notice_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry pre-change seniority into notice, leave and illness entitlements across worker-category changes."
+    },
+    {
+      "id": "seniority_general_levels",
+      "institute": "seniority",
+      "variant": "general_levels",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 38"
+      },
+      "discriminant": "general_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify by-level five biennial increments and collect test."
+    },
+    {
+      "id": "seniority_grandfathered_1979_cartario_fourteen_steps",
+      "institute": "seniority",
+      "variant": "grandfathered_1979_cartario_fourteen_steps",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 85"
+      },
+      "discriminant": "grandfathered_1979_cartario_fourteen_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve up to fourteen biennial steps for pre-21-July-1979 cartario impiegati; revalue correctly on promotion."
+    },
+    {
+      "id": "seniority_grandfathered_1979_cartotecnico_twelve_steps",
+      "institute": "seniority",
+      "variant": "grandfathered_1979_cartotecnico_twelve_steps",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 85"
+      },
+      "discriminant": "grandfathered_1979_cartotecnico_twelve_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve up to twelve biennial steps for pre-21-July-1979 cartotecnico impiegati."
+    },
+    {
+      "id": "seniority_promotion_revalue_scatti",
+      "institute": "seniority",
+      "variant": "promotion_revalue_scatti",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Aumenti periodici di anzianità"
+      },
+      "discriminant": "promotion_revalue_scatti",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement revaluation of acquired steps to new grade on promotion and preserve the running biennial fraction; collect test."
+    },
+    {
+      "id": "shift_allowance_cartotecnico_three_shift",
+      "institute": "shift_allowance",
+      "variant": "cartotecnico_three_shift",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 32"
+      },
+      "discriminant": "cartotecnico_three_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify shift_allowance/cartotecnico_three_shift per clause on page 32; collect a variant-specific test."
+    },
+    {
+      "id": "shift_allowance_changed_shift_higher_preserved",
+      "institute": "shift_allowance",
+      "variant": "changed_shift_higher_preserved",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 40"
+      },
+      "discriminant": "changed_shift_higher_preserved",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep the originally scheduled higher premium on a provisionally changed daily shift; do not confuse with age-60 reassignment."
+    },
+    {
+      "id": "shift_allowance_day_turn",
+      "institute": "shift_allowance",
+      "variant": "day_turn",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 36"
+      },
+      "discriminant": "day_turn",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify shift_allowance/day_turn per clause on page 36; collect a variant-specific test."
+    },
+    {
+      "id": "shift_allowance_nonoccasional_average_indirect_pay",
+      "institute": "shift_allowance",
+      "variant": "nonoccasional_average_indirect_pay",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 49"
+      },
+      "discriminant": "nonoccasional_average_indirect_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include the preceding twelve-month non-occasional shift premium average in leave, paid permits and Christmas pay; exclude occasional premiums and do not include Sunday-with-rest premium."
+    },
+    {
+      "id": "shift_allowance_paper_three_shift",
+      "institute": "shift_allowance",
+      "variant": "paper_three_shift",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 32"
+      },
+      "discriminant": "paper_three_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify shift_allowance/paper_three_shift per clause on page 32; collect a variant-specific test."
+    },
+    {
+      "id": "shift_allowance_paper_three_shift_fixed_monthly",
+      "institute": "shift_allowance",
+      "variant": "paper_three_shift_fixed_monthly",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 32"
+      },
+      "discriminant": "paper_three_shift_fixed_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 6.20 euro monthly non-continuous three-shift allowance, separate from percent shift premium."
+    },
+    {
+      "id": "shift_allowance_six_by_six_preserved",
+      "institute": "shift_allowance",
+      "variant": "six_by_six_preserved",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 20"
+      },
+      "discriminant": "six_by_six_preserved",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain shift premium under alternating six-by-six work schedules."
+    },
+    {
+      "id": "shift_allowance_turnist_over_sixty_daily_transfer",
+      "institute": "shift_allowance",
+      "variant": "turnist_over_sixty_daily_transfer",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Art. 50"
+      },
+      "discriminant": "turnist_over_sixty_daily_transfer",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement age-60 medically required shift-to-day transfer: 50% average shift allowance times full shift years/30, capped at 30/30, absorbed upon renewed shift assignment; test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 14"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or verify sickness/apprentice per clause on page 14; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_cig_suspension",
+      "institute": "sickness",
+      "variant": "cig_suspension",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 70"
+      },
+      "discriminant": "cig_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up sickness during CIG suspension to net CIG entitlement, not ordinary net wage."
+    },
+    {
+      "id": "sickness_first_180_days_full_net",
+      "institute": "sickness",
+      "variant": "first_180_days_full_net",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Art. 70"
+      },
+      "discriminant": "first_180_days_full_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has full-pay integration for 180 days; collect a specific test and verify net daily denominator."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 12"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify sickness/fixed_term per clause on page 12; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_following_six_months_half_net",
+      "institute": "sickness",
+      "variant": "following_six_months_half_net",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Art. 70"
+      },
+      "discriminant": "following_six_months_half_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 0.50 reduced integration rate; collect a specific text-based test including INPS noncumulation."
+    },
+    {
+      "id": "sickness_hospital_saving_therapy_exclusion",
+      "institute": "sickness",
+      "variant": "hospital_saving_therapy_exclusion",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Art. 70"
+      },
+      "discriminant": "hospital_saving_therapy_exclusion",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude hospital stays, day hospital, specified saving therapies and qualifying absences over a month (up to 90 days)."
+    },
+    {
+      "id": "sickness_impiegati_during_notice",
+      "institute": "sickness",
+      "variant": "impiegati_during_notice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 88"
+      },
+      "discriminant": "impiegati_during_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve the impiegati illness entitlement during notice until its expiry."
+    },
+    {
+      "id": "sickness_impiegati_six_months_full_six_half",
+      "institute": "sickness",
+      "variant": "impiegati_six_months_full_six_half",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 88"
+      },
+      "discriminant": "impiegati_six_months_full_six_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay impiegati ordinary wages six months then half for another six, distinct from operai net-of-INPS integration."
+    },
+    {
+      "id": "sickness_operai_during_notice",
+      "institute": "sickness",
+      "variant": "operai_during_notice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 70"
+      },
+      "discriminant": "operai_during_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up operai sickness during notice to normal wages for missing notice hours net of INPS."
+    },
+    {
+      "id": "sickness_short_events_double_after_four",
+      "institute": "sickness",
+      "variant": "short_events_double_after_four",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Art. 70"
+      },
+      "discriminant": "short_events_double_after_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement double-counting of sick leaves of at most three days after four exempt events in the 36-month window."
+    },
+    {
+      "id": "study_leave_student_forty_hours_annual",
+      "institute": "study_leave",
+      "variant": "student_forty_hours_annual",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 44"
+      },
+      "discriminant": "student_forty_hours_annual",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant student workers 40 paid hours annually in addition to statutory study leave; the further 40 hours are unpaid, not a second paid allotment."
+    },
+    {
+      "id": "study_leave_three_years",
+      "institute": "study_leave",
+      "variant": "three_years",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 44"
+      },
+      "discriminant": "three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify study_leave/three_years per clause on page 44; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_impiegati_changed_rest_short_notice",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_changed_rest_short_notice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 76"
+      },
+      "discriminant": "impiegati_changed_rest_short_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay holiday-rate supplement on previously scheduled impiegato rest day if changed without three-day notice."
+    },
+    {
+      "id": "sunday_holiday_october_four",
+      "institute": "sunday_holiday",
+      "variant": "october_four",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-2",
+        "section": "Page 4"
+      },
+      "discriminant": "october_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Resolve ratification and October 4 holiday plus local Easter substitution."
+    },
+    {
+      "id": "sunday_holiday_operai_holiday_six_point_six_six_hours",
+      "institute": "sunday_holiday",
+      "variant": "operai_holiday_six_point_six_six_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 59"
+      },
+      "discriminant": "operai_holiday_six_point_six_six_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 6.66 ordinary wage hours for qualifying operai holidays on scheduled workdays and worked holidays."
+    },
+    {
+      "id": "sunday_holiday_paid_during_qualified_absence",
+      "institute": "sunday_holiday",
+      "variant": "paid_during_qualified_absence",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 60"
+      },
+      "discriminant": "paid_during_qualified_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Continue holiday remuneration during qualifying injury, sickness, maternity, leave, permits and other listed absence, subject to suspension exception."
+    },
+    {
+      "id": "sunday_holiday_sunday_compensatory",
+      "institute": "sunday_holiday",
+      "variant": "sunday_compensatory",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 36"
+      },
+      "discriminant": "sunday_compensatory",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or verify sunday_holiday/sunday_compensatory per clause on page 36; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_sunday_festival_one_twenty_sixth",
+      "institute": "sunday_holiday",
+      "variant": "sunday_festival_one_twenty_sixth",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Giorni Festivi"
+      },
+      "discriminant": "sunday_festival_one_twenty_sixth",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sunday_holidays.divisor=26; collect exact test for 1/26 when listed holiday falls on Sunday, including rest-day exclusion."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday_fifty_five_percent",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday_fifty_five_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "worked_holiday_fifty_five_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 55% premium for work on contractual holidays; do not combine lower supplements."
+    },
+    {
+      "id": "telework_cost_company",
+      "institute": "telework_cost",
+      "variant": "company",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 18"
+      },
+      "discriminant": "company",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "telework_cost",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support company-specific telework equipment cost agreement; no national fixed amount."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 13"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute apprentice end-of-training 15-day notice and pay in lieu."
+    },
+    {
+      "id": "termination_notice_impiegati_transfer_refusal",
+      "institute": "termination_notice",
+      "variant": "impiegati_transfer_refusal",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 86"
+      },
+      "discriminant": "impiegati_transfer_refusal",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply notice and TFR for impiegati refusing transfer, with the stipulated A/B-group exclusion from notice."
+    },
+    {
+      "id": "termination_notice_late_salary_over_one_month",
+      "institute": "termination_notice",
+      "variant": "late_salary_over_one_month",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 83"
+      },
+      "discriminant": "late_salary_over_one_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice indemnity on resignation for cause when salary is delayed over one month after the ten-day grace period."
+    },
+    {
+      "id": "termination_notice_operai_suspension_over_fifteen_days",
+      "institute": "termination_notice",
+      "variant": "operai_suspension_over_fifteen_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 57"
+      },
+      "discriminant": "operai_suspension_over_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay TFR and notice indemnity when an operaio terminates after suspension exceeding fifteen consecutive days."
+    },
+    {
+      "id": "termination_notice_over_five_years",
+      "institute": "termination_notice",
+      "variant": "over_five_years",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 41"
+      },
+      "discriminant": "over_five_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[AS-resignation-61-expected1]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[B1-resignation-120-expected3]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[C1S-dismissal-72-expected5]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[E-resignation-200-expected6]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_terms_run_from_the_first_or_the_fifteenth"
+      ],
+      "remediation": "Recheck the bands and start date against the signed text if amended."
+    },
+    {
+      "id": "termination_notice_up_to_five_years",
+      "institute": "termination_notice",
+      "variant": "up_to_five_years",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 41"
+      },
+      "discriminant": "up_to_five_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[Q-dismissal-60-expected0]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[B2S-dismissal-12-expected2]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[C3-dismissal-30-expected4]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_band_of_each_group[D1-dismissal-6-expected7]",
+        "tests/knowledge/ccnl_engine/termination/test_assocarta_notice.py::test_the_terms_run_from_the_first_or_the_fifteenth"
+      ],
+      "remediation": "Recheck the bands and start date against the signed text if amended."
+    },
+    {
+      "id": "termination_tfr_commissions_and_profit_share",
+      "institute": "termination_tfr",
+      "variant": "commissions_and_profit_share",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 51"
+      },
+      "discriminant": "commissions_and_profit_share",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include eligible commissions and cap profit shares at other normal annual pay in TFR base."
+    },
+    {
+      "id": "termination_tfr_death_beneficiaries",
+      "institute": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 52"
+      },
+      "discriminant": "death_beneficiaries",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Route death TFR and notice indemnity to eligible beneficiaries."
+    },
+    {
+      "id": "termination_tfr_month_fraction_fifteen_days",
+      "institute": "termination_tfr",
+      "variant": "month_fraction_fifteen_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 51"
+      },
+      "discriminant": "month_fraction_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR accrual fraction rounding at 15 days."
+    },
+    {
+      "id": "termination_tfr_pre_1982_cartotecnico_operai",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_cartotecnico_operai",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Allegato 4, Art. 27"
+      },
+      "discriminant": "pre_1982_cartotecnico_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add transitional pre-1982 accrued seniority indemnity for operai in cartotecnico, by historical accrual period and grade; test historic-hire termination."
+    },
+    {
+      "id": "termination_tfr_pre_1982_impiegati",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_impiegati",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Allegato 4, Art. 24"
+      },
+      "discriminant": "pre_1982_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add preserved pre-1982 accrued seniority indemnity for impiegati, thirty thirtieths annual, with historical wage base and monthly fractions; test."
+    },
+    {
+      "id": "termination_tfr_probation_over_fifteen_days",
+      "institute": "termination_tfr",
+      "variant": "probation_over_fifteen_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 10"
+      },
+      "discriminant": "probation_over_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay TFR on probation termination only when probation lasted more than 15 days; confirm 2026 amendment."
+    },
+    {
+      "id": "termination_tfr_sunday_premium",
+      "institute": "termination_tfr",
+      "variant": "sunday_premium",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 49"
+      },
+      "discriminant": "sunday_premium",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify termination_tfr/sunday_premium per clause on page 49; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_yearly_divisor",
+      "institute": "termination_tfr",
+      "variant": "yearly_divisor",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 51"
+      },
+      "discriminant": "yearly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 13.5 annual quota, commission and profit shares; collect test."
+    },
+    {
+      "id": "thirteenth_month_fixed_term_daily",
+      "institute": "thirteenth_month",
+      "variant": "fixed_term_daily",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 12"
+      },
+      "discriminant": "fixed_term_daily",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate fixed-term thirteenth month by actual contract days /365."
+    },
+    {
+      "id": "thirteenth_month_impiegati_30_26",
+      "institute": "thirteenth_month",
+      "variant": "impiegati_30_26",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 86"
+      },
+      "discriminant": "impiegati_30_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30/26 impiegati month and annual accrual and collect test."
+    },
+    {
+      "id": "thirteenth_month_operai_200_hours",
+      "institute": "thirteenth_month",
+      "variant": "operai_200_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 65"
+      },
+      "discriminant": "operai_200_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 200 normal-pay hours for operai rather than assuming a generic additional monthly amount."
+    },
+    {
+      "id": "thirteenth_month_service_fraction_fifteen_days",
+      "institute": "thirteenth_month",
+      "variant": "service_fraction_fifteen_days",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 86"
+      },
+      "discriminant": "service_fraction_fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Round thirteenth-month service fractions using the greater-than-15-days threshold for annual accrual."
+    },
+    {
+      "id": "thirteenth_month_shift_average",
+      "institute": "thirteenth_month",
+      "variant": "shift_average",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 49"
+      },
+      "discriminant": "shift_average",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify thirteenth_month/shift_average per clause on page 49; collect a variant-specific test."
+    },
+    {
+      "id": "time_bank_continuous_quarterly_combined_56_hours",
+      "institute": "time_bank",
+      "variant": "continuous_quarterly_combined_56_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 32"
+      },
+      "discriminant": "continuous_quarterly_combined_56_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce the combined 56-hour per-quarter ceiling for compulsory overtime and bank-of-hours usage by continuous-cycle workers."
+    },
+    {
+      "id": "time_bank_individual_time_account_company",
+      "institute": "time_bank",
+      "variant": "individual_time_account_company",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 33"
+      },
+      "discriminant": "individual_time_account_company",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement individually accounted carryover of unused ROL, banked hours and agreed bonuses only when a local implementing agreement exists."
+    },
+    {
+      "id": "time_bank_mandatory_64_hours_annual",
+      "institute": "time_bank",
+      "variant": "mandatory_64_hours_annual",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 34"
+      },
+      "discriminant": "mandatory_64_hours_annual",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track the mandatory 64-hour annual bank, normal wage continuation, 30/40-percent supplements and unrecovered balances."
+    },
+    {
+      "id": "time_bank_unrecovered_plus_five",
+      "institute": "time_bank",
+      "variant": "unrecovered_plus_five",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 24"
+      },
+      "discriminant": "unrecovered_plus_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement premium +5% on time bank not recovered."
+    },
+    {
+      "id": "travel_expenses_mission",
+      "institute": "travel_expenses",
+      "variant": "mission",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 42"
+      },
+      "discriminant": "mission",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify travel_expenses/mission per clause on page 42; collect a variant-specific test."
+    },
+    {
+      "id": "union_assembly_small_company_five_hours",
+      "institute": "union_assembly",
+      "variant": "small_company_five_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 9"
+      },
+      "discriminant": "small_company_five_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add five paid assembly hours per year for employers with fewer than 16 employees and a specific test."
+    },
+    {
+      "id": "union_dues_delegated_one_percent",
+      "institute": "union_dues",
+      "variant": "delegated_one_percent",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 11"
+      },
+      "discriminant": "delegated_one_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement revocable authorized monthly union deduction of 1% of contractual salary (173-hour convention for operai), with test."
+    },
+    {
+      "id": "union_leave_national_representative_ten_hours",
+      "institute": "union_leave",
+      "variant": "national_representative_ten_hours",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Art. 12"
+      },
+      "discriminant": "national_representative_ten_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant 10 paid hours per month (120 per calendar year) to designated union representatives subject to technical needs; test."
+    },
+    {
+      "id": "violence_leave_three_months",
+      "institute": "violence_leave",
+      "variant": "three_months",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 47"
+      },
+      "discriminant": "three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify violence_leave/three_months per clause on page 47; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_cutter_extruder_c1_c2",
+      "institute": "worker_category",
+      "variant": "cutter_extruder_c1_c2",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 29"
+      },
+      "discriminant": "cutter_extruder_c1_c2",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify packaging cutter and extrusion operators at C1 or C2 according to autonomy, machine variety and responsibility."
+    },
+    {
+      "id": "worker_category_graphic_career",
+      "institute": "worker_category",
+      "variant": "graphic_career",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 76"
+      },
+      "discriminant": "graphic_career",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Promote eligible graphic worker after one D2 year and apply the D1 and specialization time bands."
+    },
+    {
+      "id": "worker_category_graphic_profiles",
+      "institute": "worker_category",
+      "variant": "graphic_profiles",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 75"
+      },
+      "discriminant": "graphic_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map graphic-job profiles to the specific B2S, B2, C1S, C1, C2, C3 and D1 levels; distinct from automatic graphic career progression."
+    },
+    {
+      "id": "worker_category_impiegati_profile_mapping",
+      "institute": "worker_category",
+      "variant": "impiegati_profile_mapping",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 20"
+      },
+      "discriminant": "impiegati_profile_mapping",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the explicitly designated impiegati profiles for category-dependent entitlements even where classification group overlaps operai."
+    },
+    {
+      "id": "worker_category_levels_b1_b2s_b2",
+      "institute": "worker_category",
+      "variant": "levels_b1_b2s_b2",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 22"
+      },
+      "discriminant": "levels_b1_b2s_b2",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify B1, B2S and B2 profiles separately, including high-output machine operator and supervisory promotion."
+    },
+    {
+      "id": "worker_category_levels_c1s_c1",
+      "institute": "worker_category",
+      "variant": "levels_c1s_c1",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 23"
+      },
+      "discriminant": "levels_c1s_c1",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify C1S and C1 professional machine/office profiles, with specified qualification and skill criteria."
+    },
+    {
+      "id": "worker_category_levels_c2_c3",
+      "institute": "worker_category",
+      "variant": "levels_c2_c3",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 24"
+      },
+      "discriminant": "levels_c2_c3",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify C2 and C3 profiles; promote qualifying C3 office staff after two years of actual service."
+    },
+    {
+      "id": "worker_category_levels_d1_d2_e",
+      "institute": "worker_category",
+      "variant": "levels_d1_d2_e",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 26"
+      },
+      "discriminant": "levels_d1_d2_e",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify D1, D2 and E, including D2-to-D1 after one year and profile-specific progression."
+    },
+    {
+      "id": "worker_category_quadri_and_groups_a",
+      "institute": "worker_category",
+      "variant": "quadri_and_groups_a",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 21"
+      },
+      "discriminant": "quadri_and_groups_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify quadri and A-super/A professionals using actual functions; apply distinct category and level-based pay/notice."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "carta-cartone-assocarta-2021",
+        "section": "Page 14"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify workplace_injury/apprentice per clause on page 14; collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_impiegati_net_topup",
+      "institute": "workplace_injury",
+      "variant": "impiegati_net_topup",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 90"
+      },
+      "discriminant": "impiegati_net_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INAIL to 100% net ordinary pay for impiegati, excluding overtime; preserve injury-day pay."
+    },
+    {
+      "id": "workplace_injury_operai_net_topup",
+      "institute": "workplace_injury",
+      "variant": "operai_net_topup",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 69"
+      },
+      "discriminant": "operai_net_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INAIL to 100% net ordinary pay from the day after injury through the protected period, plus full injury-day pay."
+    },
+    {
+      "id": "workplace_injury_quadri_insurance",
+      "institute": "workplace_injury",
+      "variant": "quadri_insurance",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 92"
+      },
+      "discriminant": "quadri_insurance",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide the mandatory quadri insurance policy and applicable death or disability insured benefits."
+    },
+    {
+      "id": "workplace_injury_quadri_nonoccupational_death_disability",
+      "institute": "workplace_injury",
+      "variant": "quadri_nonoccupational_death_disability",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 91"
+      },
+      "discriminant": "quadri_nonoccupational_death_disability",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay the distinct non-accidental death/permanent disability quadri amounts according to family dependants (20,658.28/25,822.84/30,987.41 euro)."
+    }
+  ]
 }

@@ -1,0 +1,2646 @@
+{
+  "ccnl_id": "bancari-abi",
+  "texts": [
+    {
+      "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+      "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933",
+      "version": "CCNL 23 novembre 2023 testo coordinato FABI",
+      "signed_on": "2023-11-23"
+    },
+    {
+      "url": "https://www.fisac-cgil.it/wp-content/uploads/NORME2.pdf",
+      "sha256": "c6506346fe9e68332ddd33d960f28ec965c42eaeb15170f6da2bd7bcd70f1ddd",
+      "version": "Ipotesi di rinnovo 23 novembre 2023 norme",
+      "signed_on": "2023-11-23"
+    },
+    {
+      "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+      "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33",
+      "version": "CCNL 19 dicembre 2019",
+      "signed_on": "2019-12-19"
+    },
+    {
+      "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
+      "sha256": "0e9f61004ff3d713f586e3805772eff0fe23f017f37d85edd804668eba87bae7",
+      "version": "Accordo rinnovo 23 novembre 2023",
+      "signed_on": "2023-11-23"
+    },
+    {
+      "url": "https://www.fisac-cgil.it/wp-content/uploads/TABELLE-AUMENTI-STIPENDIO-UNA-TANTUM-SCALA-PARAMETRALE_2.pdf",
+      "sha256": "1f2260dfeb404131c90cadb5c55b3798100234926c6e8f1f5dfead388b24476a",
+      "version": "Tabelle rinnovo 23 novembre 2023",
+      "signed_on": "2023-11-23"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "areas",
+      "clause": "Art. 60 comma 2",
+      "text": 0,
+      "page": 89,
+      "quote": "–– con oltre 10 anni di anzianità giorni 25 lavorativi;",
+      "requirement_ids": [
+        "annual_leave_areas"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "employer_recall_expenses",
+      "clause": "2019 Art. 58 commi 7–9, vacation recall and rescheduling expenses",
+      "text": 2,
+      "page": 127,
+      "quote": "con diritto al rimborso delle spese derivanti dall’interruzione che la\nlavoratrice/lavoratore dimostri di aver sostenuto.",
+      "requirement_ids": [
+        "annual_leave_employer_recall_expenses"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_year_disabled",
+      "clause": "2019 Art. 58 commi 2–3, disabled worker first-year minimum",
+      "text": 2,
+      "page": 126,
+      "quote": "non può co-\nmunque essere inferiore a 6 giorni se l'assunzione è av-\nvenuta nel secondo semestre ed a 12 giorni se la stessa\nè avvenuta nel primo.",
+      "requirement_ids": [
+        "annual_leave_first_year_disabled"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_current_rate",
+      "clause": "2019 Art. 37(2)(a), vacation pay after schedule conversion",
+      "text": 2,
+      "page": 80,
+      "quote": "corrente al momento in cui fruisce delle ferie.",
+      "requirement_ids": [
+        "annual_leave_part_time_current_rate"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_vertical",
+      "clause": "Art. 38 comma 2 lettera a",
+      "text": 0,
+      "page": 57,
+      "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglio-\n              ne annuale dell’interessato al minor numero di giornate lavorative mediamente prestate",
+      "requirement_ids": [
+        "annual_leave_part_time_vertical"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "quadri",
+      "clause": "Art. 60 comma 3",
+      "text": 0,
+      "page": 89,
+      "quote": "il periodo annuale di ferie è fissato in 26 giorni.",
+      "requirement_ids": [
+        "annual_leave_quadri"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sickness_absence",
+      "clause": "Art. 60 comma 13",
+      "text": 0,
+      "page": 90,
+      "quote": "la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi",
+      "requirement_ids": [
+        "annual_leave_sickness_absence"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_payout",
+      "clause": "Art. 60 comma 12",
+      "text": 0,
+      "page": 90,
+      "quote": "1/360 della retribu-\n              zione annua per ogni giornata",
+      "requirement_ids": [
+        "annual_leave_termination_payout"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_levels",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 75,
+      "quote": "relativa-\n              mente alle voci stipendio, scatti di anzianità ed importo ex ristrutturazione tabellare,\n              le tabelle in allegato n. 2.",
+      "requirement_ids": [
+        "base_salary_all_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice",
+      "clause": "Art. 36 comma 1",
+      "text": 0,
+      "page": 54,
+      "quote": "trascorsi i primi 18 mesi viene attribuito il tratta-\n              mento economico tabellare, da riconoscere con assegno temporaneo",
+      "requirement_ids": [
+        "base_salary_apprentice"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "complementary_post_2012",
+      "clause": "Art. 3 comma 2",
+      "text": 0,
+      "page": 19,
+      "quote": "–– tabelle retributive ridotte del 20%, nei confronti del personale assunto successiva-\n                 mente al 19 gennaio 2012.",
+      "requirement_ids": [
+        "base_salary_complementary_post_2012"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "conversion_ad_personam_absorbable",
+      "clause": "PDF page 280",
+      "text": 2,
+      "page": 280,
+      "quote": "maggiore retribuzione già percepita",
+      "requirement_ids": [
+        "base_salary_conversion_ad_personam_absorbable"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "criminal_case_detention",
+      "clause": "Art. 47 comma 3",
+      "text": 0,
+      "page": 72,
+      "quote": "Nei casi di cui sopra, alla lavoratrice/lavoratore che sia privato della libertà per-\n              sonale verrà conservato il posto di lavoro con diritto alla retribuzione fermi restando i\n              casi di risoluzione del rapporto da imputare a causa diversa.",
+      "requirement_ids": [
+        "base_salary_criminal_case_detention"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_level_substitution",
+      "clause": "Art. 106 comma 3",
+      "text": 0,
+      "page": 144,
+      "quote": "l’assegno contrattuale inerente al livello superiore corrispondente ai\n              compiti",
+      "requirement_ids": [
+        "base_salary_higher_level_substitution"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 114 comma 15",
+      "text": 0,
+      "page": 152,
+      "quote": "1/360 della retribuzione\n              annua per ogni giornata diviso 7,4",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "insourced",
+      "clause": "Art. 4 comma 1",
+      "text": 0,
+      "page": 19,
+      "quote": "mantengono il trattamento economico percepito all’atto del passaggio secondo le intese",
+      "requirement_ids": [
+        "base_salary_insourced"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_1999_nonabsorbable_personal",
+      "clause": "2019 Art. 87 note, legacy 1999 tabular restructuring allowance",
+      "text": 2,
+      "page": 185,
+      "quote": "Tale assegno non è rias-\nsorbibile per effetto di futuri incrementi retributivi,",
+      "requirement_ids": [
+        "base_salary_1999_nonabsorbable_personal"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_2a3",
+      "clause": "Art. 100 norma di raccordo",
+      "text": 0,
+      "page": 140,
+      "quote": "“Integrazione stipendio ex ccnl 2019”, non riassorbibile in caso di futuri incrementi\n              retributivi",
+      "requirement_ids": [
+        "base_salary_legacy_2a3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "multiperiod_exit_balance",
+      "clause": "Art. 113 comma 8",
+      "text": 0,
+      "page": 150,
+      "quote": "un compenso pari alla paga oraria per il numero delle ore eccedenti",
+      "requirement_ids": [
+        "base_salary_multiperiod_exit_balance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "nine_levels_2026",
+      "clause": "Annex 2 March 2026",
+      "text": 0,
+      "page": 167,
+      "quote": "3ª Area 4° Livello                                 3.341,90               41,55              7,99",
+      "requirement_ids": [
+        "base_salary_nine_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "precautionary_suspension",
+      "clause": "Art. 46 comma 7",
+      "text": 0,
+      "page": 71,
+      "quote": "conserva, per il periodo relativo, il diritto all’intero trattamento economico",
+      "requirement_ids": [
+        "base_salary_precautionary_suspension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation_employer_month_end",
+      "clause": "2019 Art. 40 comma 4, employer terminates probation",
+      "text": 2,
+      "page": 98,
+      "quote": "Nell'ipotesi\ndi recesso ad iniziativa dell'impresa dette competenze\ndevono essere corrisposte sino alla fine del mese in\ncorso.",
+      "requirement_ids": [
+        "base_salary_probation_employer_month_end"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "promotion_absorbable_personal",
+      "clause": "2019 Art. 103 comma 5, previous higher pay preserved after grade promotion",
+      "text": 2,
+      "page": 215,
+      "quote": "viene mantenuta come assegno “ad personam” assorbi-\nbile con successivi scatti di anzianità e/o passaggi di li-\nvello retributivo.",
+      "requirement_ids": [
+        "base_salary_promotion_absorbable_personal"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "substitute_quadri",
+      "clause": "Art. 92 comma 3",
+      "text": 0,
+      "page": 130,
+      "quote": "l’assegno contrattuale inerente al livello superiore corrispondente ai compiti che effet-\n              tivamente la lavoratrice/lavoratore è stato chiamato ad esplicare.",
+      "requirement_ids": [
+        "base_salary_substitute_quadri"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "temporary_higher_area",
+      "clause": "Art. 99 comma 5",
+      "text": 0,
+      "page": 139,
+      "quote": "alla corresponsione della relativa differenza di retribuzione.",
+      "requirement_ids": [
+        "base_salary_temporary_higher_area"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "transition_ad_personam",
+      "clause": "Appendice 1",
+      "text": 0,
+      "page": 189,
+      "quote": "L’eventuale maggiore retribuzione già percepita dal lavoratore, rispetto al tratta-\n              mento determinato come suesposto, verrà mantenuta come “assegno ad personam”,",
+      "requirement_ids": [
+        "base_salary_transition_ad_personam"
+      ]
+    },
+    {
+      "id": "blind_switchboard",
+      "variant": "five_days",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 109,
+      "quote": "è fissata in € 6, elevata ad € 7 in caso di settimana lavorativa di-\n              stribuita su cinque giorni.",
+      "requirement_ids": [
+        "blind_switchboard_five_days"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "absence",
+      "clause": "Art. 52 comma 9",
+      "text": 0,
+      "page": 78,
+      "quote": "il premio aziendale viene ridotto di tanti dodice-\n              simi quanti sono i mesi interi di assenza.",
+      "requirement_ids": [
+        "bonus_pdr_absence"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "absence_last_rating",
+      "clause": "2019 Art. 80 comma 4, missing evaluation during long absence",
+      "text": 2,
+      "page": 172,
+      "quote": "si fa riferimento - agli effetti degli automatismi, del pre-\nmio aziendale, dell'ex premio di rendimento e del premio\nvariabile di risultato - all'ultimo giudizio conseguito\ndall'interessato.",
+      "requirement_ids": [
+        "bonus_pdr_absence_last_rating"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "agency_workers",
+      "clause": "Art. 37 comma 2",
+      "text": 0,
+      "page": 57,
+      "quote": "le Parti aziendali definiscono i\n              criteri e le modalità per la determinazione e la corresponsione alle lavoratrici/lavora-\n              tori interessati di erogazioni correlate ai risultati conseguiti",
+      "requirement_ids": [
+        "bonus_pdr_agency_workers"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 77,
+      "quote": "Il premio aziendale viene erogato alle condizioni e con i criteri stabiliti nella\n              contrattazione di secondo livello",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "detached",
+      "clause": "Art. 21 comma 2",
+      "text": 0,
+      "page": 33,
+      "quote": "Alla lavoratrice/lavoratore distaccato sarà corrisposto il premio aziendale tempo\n              per tempo erogato dall’impresa distaccante",
+      "requirement_ids": [
+        "bonus_pdr_detached"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "negative_company_result",
+      "clause": "2019 Art. 51 comma 6, negative ordinary operating result",
+      "text": 2,
+      "page": 117,
+      "quote": "non daranno luogo all'erogazione del\npremio aziendale,",
+      "requirement_ids": [
+        "bonus_pdr_negative_company_result"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "negative_rating",
+      "clause": "Art. 84 comma 5",
+      "text": 0,
+      "page": 120,
+      "quote": "non vengono erogati in caso di giudizio di sintesi negativo.",
+      "requirement_ids": [
+        "bonus_pdr_negative_rating"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "receiving_company_incentive",
+      "clause": "Art. 20 comma 2",
+      "text": 2,
+      "page": 45,
+      "quote": "Alla lavoratrice/lavoratore distaccato sarà\ncorrisposto il premio aziendale tempo per tempo erogato\ndall'impresa distaccante e l’eventuale premio\nincentivante dell'impresa distaccataria",
+      "requirement_ids": [
+        "bonus_pdr_receiving_company_incentive"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "variable_result",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 80,
+      "quote": "un unico premio variabile di risultato da determinare sulla base di cri-\n              teri, concordati tra le parti",
+      "requirement_ids": [
+        "bonus_pdr_variable_result"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "ex_performance",
+      "clause": "Art. 50 comma 6",
+      "text": 0,
+      "page": 75,
+      "quote": "Tali quote, denominate “ex premio di rendimento”:",
+      "requirement_ids": [
+        "company_supplement_ex_performance"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "precrisis",
+      "clause": "Art. 29 Indicatori di pre-crisi",
+      "text": 0,
+      "page": 37,
+      "quote": "le Parti aziendali opereranno sull’eventuale quota\n              aziendale del premio di rendimento eccedente lo standard di settore e/o altre eroga-\n              zioni aziendali",
+      "requirement_ids": [
+        "company_supplement_precrisis"
+      ]
+    },
+    {
+      "id": "contract_expiry_allowance",
+      "variant": "three_months_inflation",
+      "clause": "PDF page 364",
+      "text": 2,
+      "page": 364,
+      "quote": "apposito elemento della retribuzione pari al 30% del",
+      "requirement_ids": [
+        "contract_expiry_allowance_three_months_inflation"
+      ]
+    },
+    {
+      "id": "disability_allowance",
+      "variant": "dependent_child",
+      "clause": "Art. 77 comma 9",
+      "text": 0,
+      "page": 110,
+      "quote": "viene corrisposta\n              una provvidenza annuale di € 103,29.",
+      "requirement_ids": [
+        "disability_allowance_dependent_child"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "unpaid",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 73,
+      "quote": "la sospensione dal servizio e dal trattamento economico per un periodo non supe-\n                  riore a 10 giorni;",
+      "requirement_ids": [
+        "disciplinary_suspension_unpaid"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "accrual",
+      "clause": "Appendice 13",
+      "text": 0,
+      "page": 239,
+      "quote": "tale periodo è computato ai fini dell’anzianità di servizio a tutti gli effetti, nonché\n                  ai fini della maturazione delle ferie, della tredicesima mensilità, del trattamento di",
+      "requirement_ids": [
+        "domestic_violence_leave_accrual"
+      ]
+    },
+    {
+      "id": "education_bonus",
+      "variant": "degrees",
+      "clause": "Art. 69 comma 8",
+      "text": 0,
+      "page": 106,
+      "quote": "€ 136,35 al conseguimento della laurea;",
+      "requirement_ids": [
+        "education_bonus_degrees"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_second_level",
+      "clause": "Art. 31 dichiarazione delle Parti",
+      "text": 0,
+      "page": 43,
+      "quote": "in 258,00 euro annui la misura dell’elemento di garanzia\n              retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrat-\n              tazione di secondo livello",
+      "requirement_ids": [
+        "equalisation_element_no_second_level"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "post_expiry",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 22,
+      "quote": "rà corrisposto alle lavoratrici/lavoratori un apposito elemento della retribuzione pari al\n              30% del tasso di inflazione previsto applicato alla voce stipendio.",
+      "requirement_ids": [
+        "equalisation_element_post_expiry"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "violence_four_months",
+      "clause": "PDF page 394",
+      "text": 2,
+      "page": 394,
+      "quote": "è elevato a 4 mesi.",
+      "requirement_ids": [
+        "family_leave_violence_four_months"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "violence_hourly",
+      "clause": "2019 Appendix 13, hourly and daily violence leave",
+      "text": 2,
+      "page": 387,
+      "quote": "il congedo in parola può essere fruito, sia dal\npersonale a tempo pieno sia da! personale a tempo\nparziale, su base oraria o giornaliera",
+      "requirement_ids": [
+        "family_leave_violence_hourly"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "qd3_qd4",
+      "clause": "Art. 71",
+      "text": 0,
+      "page": 107,
+      "quote": "è fissata in € 361,52 per ciascun\n              interessato in servizio",
+      "requirement_ids": [
+        "health_fund_qd3_qd4"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "sunday_coincidence",
+      "clause": "Art. 59 comma 4",
+      "text": 0,
+      "page": 89,
+      "quote": "in alternativa al compenso aggiuntivo, altrettante\n              giornate di permesso",
+      "requirement_ids": [
+        "holiday_pay_sunday_coincidence"
+      ]
+    },
+    {
+      "id": "incentive_bonus",
+      "variant": "company",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 79,
+      "quote": "L’impresa può prevedere l’istituzione di premi incentivanti",
+      "requirement_ids": [
+        "incentive_bonus_company"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "annual_reduction",
+      "clause": "Art. 108 comma 7",
+      "text": 0,
+      "page": 145,
+      "quote": "viene riconosciuta annualmente una giornata\n              di riduzione d’orario",
+      "requirement_ids": [
+        "leave_annual_reduction"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "dsa_child_hours",
+      "clause": "Appendice 4 accordo 31 marzo 2015",
+      "text": 0,
+      "page": 202,
+      "quote": "la stessa ne consentirà la fruizione anche ad ore, nel massimo di 5 giorni l’anno",
+      "requirement_ids": [
+        "leave_dsa_child_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ex_holidays",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 90,
+      "quote": "spetta annualmente un numero di permessi giornalieri\n              retribuiti",
+      "requirement_ids": [
+        "leave_ex_holidays"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ex_holidays_unused",
+      "clause": "Art. 61 comma 3",
+      "text": 0,
+      "page": 91,
+      "quote": "viene liquidata la corrispondente retribuzione sulla base dell’ultima mensili-\n              tà percepita nell’anno di competenza secondo il comune criterio",
+      "requirement_ids": [
+        "leave_ex_holidays_unused"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "family_hospital",
+      "clause": "Art. 64 comma 7",
+      "text": 0,
+      "page": 99,
+      "quote": "spettano\n              alle lavoratrici/lavoratori anche in caso di ricovero del figlio o del coniuge o del geni-\n              tore",
+      "requirement_ids": [
+        "leave_family_hospital"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "foc_contribution",
+      "clause": "Art. 35 comma 6",
+      "text": 0,
+      "page": 46,
+      "quote": "Il contributo dei dipendenti è fissato nella misura di una giornata lavorativa an-\n              nua pro capite",
+      "requirement_ids": [
+        "leave_foc_contribution"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "gender_violence_four_months",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 97,
+      "quote": "il congedo di cui all’articolo 24, comma 1, del d.lgs. 15 giugno\n              2015, n. 80, è elevato a 4 mesi.",
+      "requirement_ids": [
+        "leave_gender_violence_four_months"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "learning_disorder",
+      "clause": "Art. 64 comma 9",
+      "text": 0,
+      "page": 99,
+      "quote": "sono retribuiti.",
+      "requirement_ids": [
+        "leave_learning_disorder"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "marriage",
+      "clause": "Art. 64 comma 6",
+      "text": 0,
+      "page": 99,
+      "quote": "In occasione del matrimonio viene concesso un congedo straordinario retribuito\n              di 15 giorni consecutivi di calendario",
+      "requirement_ids": [
+        "leave_marriage"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "paternity_seven_days",
+      "clause": "Art. 67 comma 5",
+      "text": 0,
+      "page": 103,
+      "quote": "ai lavoratori spettano 7 giorni di permesso retribuito",
+      "requirement_ids": [
+        "leave_paternity_seven_days"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "student_exam",
+      "clause": "Art. 69 comma 3",
+      "text": 0,
+      "page": 105,
+      "quote": "un permesso retribuito di 8 giorni\n              lavorativi",
+      "requirement_ids": [
+        "leave_student_exam"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "time_bank",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 100,
+      "quote": "La “Banca del tempo” costituisce un bacino annuale di ore di assenza retribuita",
+      "requirement_ids": [
+        "leave_time_bank"
+      ]
+    },
+    {
+      "id": "legal_costs",
+      "variant": "work_related_advance",
+      "clause": "2019 Art. 46 comma 9, advance all legal fees",
+      "text": 2,
+      "page": 107,
+      "quote": "tutte le spese legali saranno anticipate dalle imprese\nnelle situazioni caratterizzate da significativi elementi\noggettivi di riscontro e per tutti i gradi di giudizio.",
+      "requirement_ids": [
+        "legal_costs_work_related_advance"
+      ]
+    },
+    {
+      "id": "legal_costs",
+      "variant": "work_related_prosecution",
+      "clause": "Art. 46 comma 1",
+      "text": 2,
+      "page": 106,
+      "quote": "le eventuali sanzioni pecuniarie e le spese giudiziali,\ncomprese quelle di assistenza legale, sono a carico\ndell'impresa, fermo restando il diritto dell'interessato a\nscegliersi un legale di sua fiducia.",
+      "requirement_ids": [
+        "legal_costs_work_related_prosecution"
+      ]
+    },
+    {
+      "id": "legal_expenses",
+      "variant": "work_related",
+      "clause": "Art. 47 comma 1",
+      "text": 0,
+      "page": 72,
+      "quote": "le eventuali sanzioni pecuniarie e le spese\n              giudiziali, comprese quelle di assistenza legale, sono a carico dell’impresa",
+      "requirement_ids": [
+        "legal_expenses_work_related"
+      ]
+    },
+    {
+      "id": "long_term_care",
+      "variant": "all",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 108,
+      "quote": "a € 100 pro capite a carico dell’im-\n              presa, da versare entro il mese di gennaio di ogni anno",
+      "requirement_ids": [
+        "long_term_care_all"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "full_pay",
+      "clause": "Art. 67 comma 1",
+      "text": 0,
+      "page": 103,
+      "quote": "compete il trattamento economico in misura pari alla retribuzione\n              goduta in servizio, anche per i periodi di interdizione anticipata",
+      "requirement_ids": [
+        "maternity_full_pay"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "legacy_mensa",
+      "clause": "Annex 2",
+      "text": 0,
+      "page": 167,
+      "quote": "Differenza ex mensa*",
+      "requirement_ids": [
+        "meal_voucher_legacy_mensa"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "smart_hub",
+      "clause": "Art. 40 Diritti e doveri",
+      "text": 0,
+      "page": 66,
+      "quote": "il buono pasto viene riconosciuto nelle giornate in cui l’attività lavorativa in moda-\n                 lità agile è prestata presso altra sede/hub aziendale;",
+      "requirement_ids": [
+        "meal_voucher_smart_hub"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "smart_work_hub",
+      "clause": "Art. 40, lavoro agile, trattamento economico",
+      "text": 0,
+      "page": 66,
+      "quote": "il buono pasto viene riconosciuto nelle giornate in cui l’attività lavorativa in moda-\n                 lità agile è prestata presso altra sede/hub aziendale;",
+      "requirement_ids": [
+        "meal_voucher_smart_work_hub"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "standard",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 79,
+      "quote": "un buono giornaliero per la consuma-\n              zione del pasto di € 4,00.",
+      "requirement_ids": [
+        "meal_voucher_standard"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "annex_night_shift",
+      "clause": "Annex 3",
+      "text": 0,
+      "page": 168,
+      "quote": "- turno notturno                                                                         30,68",
+      "requirement_ids": [
+        "night_work_annex_night_shift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "auxiliary_overnight",
+      "clause": "2019 Annex 3, unified area overnight presence",
+      "text": 2,
+      "page": 258,
+      "quote": "— pernottamento 18,42",
+      "requirement_ids": [
+        "night_work_auxiliary_overnight"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "auxiliary_security",
+      "clause": "2019 Annex 3, overnight auxiliary security",
+      "text": 2,
+      "page": 258,
+      "quote": "vigilanza notturna superiore all'orario normale 24,52\ndiurno",
+      "requirement_ids": [
+        "night_work_auxiliary_security"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "guard_monthly_2015_legacy",
+      "clause": "2015 ABI Art. 91 comma 3, imported in 2023 coordinated appendix",
+      "text": 0,
+      "page": 293,
+      "quote": "Al personale addetto alla guardiania notturna spetta – in aggiunta al trattamento\n              economico proprio dell’area professionale di appartenenza – una indennità mensile\n              nella misura stabilita in allegato n. 3.",
+      "requirement_ids": [
+        "night_work_guard_monthly_2015_legacy"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "guard_substitute",
+      "clause": "Art. 117 comma 5",
+      "text": 0,
+      "page": 154,
+      "quote": "Al personale di cui al comma 1, che sostituisce il guardiano notturno, oltre al\n              riposo compensativo nella giornata successiva, è corrisposto uno speciale compenso\n              nelle misure indicate in allegato (all. n. 3).",
+      "requirement_ids": [
+        "night_work_guard_substitute"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift",
+      "clause": "Art. 110 comma 6",
+      "text": 0,
+      "page": 147,
+      "quote": "L’indennità di turno notturno viene\n              erogata in misura intera se la prestazione è compresa per oltre 2 ore fra le 22 e le 6",
+      "requirement_ids": [
+        "night_work_night_shift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "quadri_shift",
+      "clause": "Art. 96 comma 6",
+      "text": 0,
+      "page": 132,
+      "quote": "Ai quadri direttivi utilizzati nei turni notturni (compresi fra le ore 22.00 e\n              le ore 6.00) spetta, per ciascuna notte in cui effettuano detti turni, il compenso",
+      "requirement_ids": [
+        "night_work_quadri_shift"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "standby",
+      "clause": "Art. 44 comma 2",
+      "text": 0,
+      "page": 70,
+      "quote": "€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95;",
+      "requirement_ids": [
+        "on_call_standby"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_first_50",
+      "clause": "Art. 114 commi 2-3",
+      "text": 0,
+      "page": 151,
+      "quote": "Le prestazioni aggiuntive, fino a 50 ore nell’anno, rappresentano uno\n              strumento di flessibilità e quindi non costituiscono lavoro straordinario",
+      "requirement_ids": [
+        "overtime_bank_first_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "final_50_paid",
+      "clause": "Art. 114 comma 5",
+      "text": 0,
+      "page": 151,
+      "quote": "5. Le ulteriori 50 ore danno diritto al compenso per lavoro straordinario appresso\n              indicato.",
+      "requirement_ids": [
+        "overtime_final_50_paid"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_55",
+      "clause": "Art. 114 comma 15",
+      "text": 0,
+      "page": 152,
+      "quote": "55% di notte (fra le 22 e le ore 6);",
+      "requirement_ids": [
+        "overtime_night_55"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday_65",
+      "clause": "Art. 114 comma 15",
+      "text": 0,
+      "page": 152,
+      "quote": "65% di notte nei giorni destinati a riposo settimanale e nelle festività",
+      "requirement_ids": [
+        "overtime_night_holiday_65"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "on_call_intervention",
+      "clause": "Art. 44 comma 2",
+      "text": 0,
+      "page": 70,
+      "quote": "voro straordinario per la durata dell’intervento medesimo, con un minimo di € 18,42;",
+      "requirement_ids": [
+        "overtime_on_call_intervention"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "saturday_30",
+      "clause": "Art. 114 comma 15",
+      "text": 0,
+      "page": 152,
+      "quote": "30% nel giorno di sabato",
+      "requirement_ids": [
+        "overtime_saturday_30"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_25",
+      "clause": "Art. 114 comma 15",
+      "text": 0,
+      "page": 152,
+      "quote": "25% nei giorni feriali;",
+      "requirement_ids": [
+        "overtime_weekday_25"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hour_day_divisor",
+      "clause": "Appendice 4 accordo 15 dicembre 2015",
+      "text": 0,
+      "page": 203,
+      "quote": "Il monte ore corrispondente alla giornata lavorativa intera è confermato in 7 ore\n                 e 30 minuti",
+      "requirement_ids": [
+        "parental_leave_hour_day_divisor"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly_equivalence",
+      "clause": "PDF page 307",
+      "text": 2,
+      "page": 307,
+      "quote": "confermato in 7 ore e 30 minuti (8 ore nel caso di",
+      "requirement_ids": [
+        "parental_leave_hourly_equivalence"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "apprentice_min_25h",
+      "clause": "2019 Art. 36 comma 4, minimum part-time apprenticeship hours",
+      "text": 2,
+      "page": 73,
+      "quote": "il rapporto non può avere durata inferiore a 25 ore\nsettimanali.",
+      "requirement_ids": [
+        "part_time_apprentice_min_25h"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "areas_weekly_limits",
+      "clause": "2019 Art. 37 comma 16(a), areas weekly schedules",
+      "text": 2,
+      "page": 85,
+      "quote": "la durata settimanale dell'orario del personale a\ntempo parziale può essere compresa tra le 15 e le 32\nore e 30 minuti",
+      "requirement_ids": [
+        "part_time_areas_weekly_limits"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "prorated_pay",
+      "clause": "Art. 38 comma 12",
+      "text": 0,
+      "page": 59,
+      "quote": "Il trattamento economico del personale a tempo parziale viene determinato pro-\n              porzionando la retribuzione complessiva",
+      "requirement_ids": [
+        "part_time_prorated_pay"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_hours",
+      "clause": "Art. 38 comma 16",
+      "text": 0,
+      "page": 60,
+      "quote": "nei limiti di 2 ore al giorno e 50 ore per anno (dal 1° gennaio\n                  al 31 dicembre)",
+      "requirement_ids": [
+        "part_time_supplementary_hours"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "previbank_residual",
+      "clause": "Art. 29 Previdenza complementare",
+      "text": 0,
+      "page": 38,
+      "quote": "Le Parti firmatarie individuano Previbank quale Fondo di previdenza comple-\n              mentare residuale di settore cui possano aderire le lavoratrici/lavoratori privi di forme\n              di previdenza complementare aziendale.",
+      "requirement_ids": [
+        "pension_fund_previbank_residual"
+      ]
+    },
+    {
+      "id": "promotion_minimum",
+      "variant": "qd3_annual_3000",
+      "clause": "Art. 90 comma 3",
+      "text": 2,
+      "page": 188,
+      "quote": "viene a beneficiare di un incremento annuo inferiore a €",
+      "requirement_ids": [
+        "promotion_minimum_qd3_annual_3000"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "area_family",
+      "clause": "Art. 119 comma 5",
+      "text": 0,
+      "page": 156,
+      "quote": "un minimo di 15 giorni ed\n                      un massimo normalmente di 30 giorni",
+      "requirement_ids": [
+        "relocation_allowance_area_family"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "area_rent_difference",
+      "clause": "Art. 119 commi 6-7",
+      "text": 0,
+      "page": 156,
+      "quote": "è garantito per 5 anni ed il relativo ammontare viene ridotto pro quota",
+      "requirement_ids": [
+        "relocation_allowance_area_rent_difference"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "area_settlement_diaria",
+      "clause": "Art. 115 comma 5",
+      "text": 2,
+      "page": 242,
+      "quote": "d) la diaria nella misura prevista nell'allegato n. 7 per il",
+      "requirement_ids": [
+        "relocation_allowance_area_settlement_diaria"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "area_single",
+      "clause": "Art. 119 comma 5",
+      "text": 0,
+      "page": 155,
+      "quote": "con un minimo di 3 giorni.",
+      "requirement_ids": [
+        "relocation_allowance_area_single"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "areas_post_termination",
+      "clause": "2019 Art. 115 comma 11, area move expenses upon termination",
+      "text": 2,
+      "page": 243,
+      "quote": "qualora la risolu-\nzione del rapporto avvenga entro 2 anni dalla data\ndell'ultimo trasferimento",
+      "requirement_ids": [
+        "relocation_allowance_areas_post_termination"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_family",
+      "clause": "Art. 97 comma 9",
+      "text": 0,
+      "page": 135,
+      "quote": "quattro mensilità, qualora l’effettivo cambio di residenza concerna anche i fami-\n                  liari conviventi",
+      "requirement_ids": [
+        "relocation_allowance_quadri_family"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_post_termination",
+      "clause": "2019 Art. 93 comma 11, move expense on termination",
+      "text": 2,
+      "page": 197,
+      "quote": "qualora la risoluzione del rapporto av-\nvenga entro cinque anni dalla data dell'ultimo trasferi-\nmento",
+      "requirement_ids": [
+        "relocation_allowance_quadri_post_termination"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_salary_percentage",
+      "clause": "2019 Art. 93 comma 10, QD relocation reference monthly salary",
+      "text": 2,
+      "page": 197,
+      "quote": "perii 1° e 2 ° livello dei quadri direttivi: 85,09% della\nvoce stipendio;",
+      "requirement_ids": [
+        "relocation_allowance_quadri_salary_percentage"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_settlement_diaria",
+      "clause": "2019 Art. 93 comma 4, QD move settlement and family per diem",
+      "text": 2,
+      "page": 195,
+      "quote": "con un massimo\nnormalmente di 120 giorni, più tante diarie - pari\nal 60% della misura prevista in allegato n. 7 -",
+      "requirement_ids": [
+        "relocation_allowance_quadri_settlement_diaria"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_short_notice",
+      "clause": "Art. 93 comma 3",
+      "text": 2,
+      "page": 194,
+      "quote": "il quadro direttivo beneficerà di un’erogazione",
+      "requirement_ids": [
+        "relocation_allowance_quadri_short_notice"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_single",
+      "clause": "Art. 97 comma 9",
+      "text": 0,
+      "page": 135,
+      "quote": "una mensilità e mezza, qualora l’effettivo cambio di residenza concerna il solo inte-\n                  ressato.",
+      "requirement_ids": [
+        "relocation_allowance_quadri_single"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "quadri_single_or_family_lump",
+      "clause": "Art. 93 comma 9",
+      "text": 2,
+      "page": 196,
+      "quote": "- quattro mensilità, qualora l'effettivo cambio di",
+      "requirement_ids": [
+        "relocation_allowance_quadri_single_or_family_lump"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "short_notice_quadri",
+      "clause": "Art. 97 comma 3",
+      "text": 0,
+      "page": 133,
+      "quote": "un’erogazione commisurata a tante diarie\n              per quanti sono i residui giorni di preavviso non fruito.",
+      "requirement_ids": [
+        "relocation_allowance_short_notice_quadri"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "absence_over_month",
+      "clause": "2019 Art. 52 comma 2, cash risk during absence",
+      "text": 2,
+      "page": 119,
+      "quote": "non spetta nel caso di as-\nsenza dal servizio superiore al mese che non sia dovuta\na ferie o a malattia,",
+      "requirement_ids": [
+        "risk_allowance_absence_over_month"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "cash",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 78,
+      "quote": "L’indennità di rischio per il personale incaricato del servizio di cassa e della\n              custodia pegni spetta nei casi, nelle misure mensili e con i criteri indicati nella tabella\n              allegata (all. n. 5).",
+      "requirement_ids": [
+        "risk_allowance_cash"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "cash_handling_long_shift",
+      "clause": "PDF page 261",
+      "text": 2,
+      "page": 261,
+      "quote": "indennità di rischio devono essere proporzionalmente",
+      "requirement_ids": [
+        "risk_allowance_cash_handling_long_shift"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "cash_profiles",
+      "clause": "Annex 5",
+      "text": 0,
+      "page": 170,
+      "quote": "126,62           94,95",
+      "requirement_ids": [
+        "risk_allowance_cash_profiles"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "long_teller_shift",
+      "clause": "Annex 5",
+      "text": 0,
+      "page": 170,
+      "quote": "maggiorate di un ulteriore 14%.",
+      "requirement_ids": [
+        "risk_allowance_long_teller_shift"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "part_time",
+      "clause": "Art. 38 comma 13",
+      "text": 0,
+      "page": 60,
+      "quote": "la stessa gli viene corrisposta in proporzione alla durata dell’adibizione,\n              con un minimo pari a 2/5 del valore giornaliero dell’indennità stessa.",
+      "requirement_ids": [
+        "risk_allowance_part_time"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "company_key_role",
+      "clause": "2019 Art. 91 comma 2, key-role company pay",
+      "text": 2,
+      "page": 190,
+      "quote": "trattamenti retributivi che possono anche compor-\ntare il superamento del trattamento tabellare fissato in\nsede nazionale.",
+      "requirement_ids": [
+        "role_allowance_company_key_role"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "qd3_pre_2008_legacy",
+      "clause": "2019 Art. 90 transitory rule, pre-2008 QD2 to QD3 promotion",
+      "text": 2,
+      "page": 189,
+      "quote": "Per i passaggi dal 2° al 3° livello retributivo della\ncategoria dei quadri direttivi, avvenuti fino al 31 dicem-\nbre 2007,",
+      "requirement_ids": [
+        "role_allowance_qd3_pre_2008_legacy"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "qd3_promotion",
+      "clause": "Art. 94 comma 3",
+      "text": 0,
+      "page": 131,
+      "quote": "un incremento annuo inferiore a € 3.000, l’impresa provvede a erogare\n              la differenza necessaria",
+      "requirement_ids": [
+        "role_allowance_qd3_promotion"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "retained_quadri",
+      "clause": "Art. 91 comma 7",
+      "text": 0,
+      "page": 130,
+      "quote": "un importo\n              corrispondente sotto forma di assegno ad personam riassorbibile.",
+      "requirement_ids": [
+        "role_allowance_retained_quadri"
+      ]
+    },
+    {
+      "id": "saturday_work",
+      "variant": "day_guard_flat",
+      "clause": "2019 Annex 3, unified area Saturday day guard",
+      "text": 2,
+      "page": 258,
+      "quote": "- custodia diurna nella giornata di sabato 49,04",
+      "requirement_ids": [
+        "saturday_work_day_guard_flat"
+      ]
+    },
+    {
+      "id": "saturday_work",
+      "variant": "tourist_branch",
+      "clause": "Art. 108 comma 8",
+      "text": 0,
+      "page": 145,
+      "quote": "per ogni sabato di effettivo espletamento di detto incarico.",
+      "requirement_ids": [
+        "saturday_work_tourist_branch"
+      ]
+    },
+    {
+      "id": "scholarship",
+      "variant": "dependent_student",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 106,
+      "quote": "€ 74,89 agli studenti di scuola di istruzione secondaria di primo grado;",
+      "requirement_ids": [
+        "scholarship_dependent_student"
+      ]
+    },
+    {
+      "id": "scholarship",
+      "variant": "university_first_year_advance",
+      "clause": "2019 Art. 66 commi 6–7, first-year student advance",
+      "text": 2,
+      "page": 147,
+      "quote": "un importo pari\na € 116,20.",
+      "requirement_ids": [
+        "scholarship_university_first_year_advance"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "abi_1994_automatismi",
+      "clause": "1994 ABI art. 117",
+      "text": 0,
+      "page": 285,
+      "quote": "nei confronti del personale interessato, assunto successivamente al 19 dicembre\n                  1994, viene riconosciuto un unico assegno mensile",
+      "requirement_ids": [
+        "seniority_abi_1994_automatismi"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "abi_1994_lire_allowance",
+      "clause": "1994 ABI art. 117(C)",
+      "text": 0,
+      "page": 286,
+      "quote": "Gli assegni mensili per anzianità di cui alla lett. C) che precede sono corrisposti,\n              dal 1° gennaio 1995, nelle seguenti misure:",
+      "requirement_ids": [
+        "seniority_abi_1994_lire_allowance"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "abi_1994_pre_cohort",
+      "clause": "1994 ABI art. 117(A)",
+      "text": 0,
+      "page": 285,
+      "quote": "Nel caso in\n                  cui ciò comportasse il passaggio all’area professionale superiore, si riconoscerà in\n                  sostituzione un assegno mensile di equivalente importo.",
+      "requirement_ids": [
+        "seniority_abi_1994_pre_cohort"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "abi_1994_rating_requirement",
+      "clause": "1994 ABI art. 119",
+      "text": 0,
+      "page": 287,
+      "quote": "Ai fini del conseguimento degli automatismi di cui all’art. 117, il lavoratore deve\n              avere riportato per gli ultimi tre anni classifiche annuali non inferiori a quella di normale.",
+      "requirement_ids": [
+        "seniority_abi_1994_rating_requirement"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "abi_1994_ten_year_allowance",
+      "clause": "1994 ABI art. 121",
+      "text": 0,
+      "page": 287,
+      "quote": "in servizio alla data del 19 dicembre 1994, che abbiano maturato 10 anni di anzianità\n              nel rispettivo livello, hanno diritto ad un assegno mensile per anzianità, dal 1° gennaio\n              1995, di L. 38.500 ove ricorrano le seguenti condizioni:",
+      "requirement_ids": [
+        "seniority_abi_1994_ten_year_allowance"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "acri_annual_differences",
+      "clause": "2019 Annex 2, monthly seniority allowances and ACRI differences",
+      "text": 2,
+      "page": 257,
+      "quote": "154,10 annue, quale “differenza assegno di anzianità ex vice capo\nufficio”;",
+      "requirement_ids": [
+        "seniority_acri_annual_differences"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "acri_ausiliari_legacy",
+      "clause": "1994 ACRI art. 14",
+      "text": 0,
+      "page": 291,
+      "quote": "dopo sette anni di appartenenza alla categoria, un assegno pari a £. 33.000 per 14\n                  mensilità (£. 44.000 per gli operai)",
+      "requirement_ids": [
+        "seniority_acri_ausiliari_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "acri_impiegati_legacy",
+      "clause": "1994 ACRI art. 10",
+      "text": 0,
+      "page": 288,
+      "quote": "verrà riconosciuto, dopo 10 anni di permanenza nel grado\n              con note di qualifica anche non consecutive non inferiori a “sufficiente”, un assegno di\n              anzianità pari a £. 57.750",
+      "requirement_ids": [
+        "seniority_acri_impiegati_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "acri_subalterni_legacy",
+      "clause": "1994 ACRI art. 12",
+      "text": 0,
+      "page": 289,
+      "quote": "dopo sette anni di appartenenza alla categoria subalterni sarà riconosciuto un asse-\n                  gno pari a £. 35.000 per 14 mensilità",
+      "requirement_ids": [
+        "seniority_acri_subalterni_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_half",
+      "clause": "Art. 36 comma 5",
+      "text": 0,
+      "page": 54,
+      "quote": "il periodo di apprendistato è computato integralmente nella maturazione\n              dell’anzianità di servizio e, limitatamente alla metà, per la maturazione degli scatti di\n              anzianità e degli automatismi.",
+      "requirement_ids": [
+        "seniority_apprentice_half"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "part_time_full_service",
+      "clause": "2019 Art. 37(2)(c), part-time tenure for contractual benefits",
+      "text": 2,
+      "page": 81,
+      "quote": "i periodi di\nlavoro a tempo parziale sono equiparati a quelli a tempo\npieno agli effetti della maturazione delle anzianità",
+      "requirement_ids": [
+        "seniority_part_time_full_service"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "transition_credit",
+      "clause": "Appendice 1",
+      "text": 0,
+      "page": 189,
+      "quote": "Le anzianità maturate dalla data di assunzione nelle imprese di cui al primo com-\n              ma sono valutate per intero ai fini degli scatti di anzianità, dei trattamenti di ferie e di\n              malattia.",
+      "requirement_ids": [
+        "seniority_transition_credit"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "annex_table",
+      "clause": "Annex 2 March 2026",
+      "text": 0,
+      "page": 167,
+      "quote": "QD 4° Livello                                      5.160,06               95,31             14,30",
+      "requirement_ids": [
+        "seniority_increments_annex_table"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "areas",
+      "clause": "Art. 103",
+      "text": 0,
+      "page": 142,
+      "quote": "Gli scatti di anzianità per il personale assunto dopo tale\n              data spettano nel numero complessivo massimo di 8",
+      "requirement_ids": [
+        "seniority_increments_areas"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "areas_1994_cohort_twelve",
+      "clause": "Art. 99 comma 2",
+      "text": 2,
+      "page": 210,
+      "quote": "resta confermato il numero massimo complessivo di 12",
+      "requirement_ids": [
+        "seniority_increments_areas_1994_cohort_twelve"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "on_promotion",
+      "clause": "Art. 107",
+      "text": 0,
+      "page": 144,
+      "quote": "lo stesso numero di scatti di anzianità e di importi ex ristrutturazione tabellare\n                  maturati all’atto del passaggio",
+      "requirement_ids": [
+        "seniority_increments_on_promotion"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "quadri",
+      "clause": "Art. 94",
+      "text": 0,
+      "page": 131,
+      "quote": "Gli scatti di anzianità per il personale assunto dopo tali date appartenente al 1° ed al 2° livello dei quadri\n              direttivi spettano nel numero complessivo massimo di 8;",
+      "requirement_ids": [
+        "seniority_increments_quadri"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "annex_daytime",
+      "clause": "Annex 3",
+      "text": 0,
+      "page": 168,
+      "quote": "- turno diurno                                                                            4,30",
+      "requirement_ids": [
+        "shift_work_annex_daytime"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "daytime",
+      "clause": "Art. 110 comma 3",
+      "text": 0,
+      "page": 147,
+      "quote": "l’orario di 37 ore con diritto all’indennità di\n              turno diurno",
+      "requirement_ids": [
+        "shift_work_daytime"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "late_exit",
+      "clause": "Art. 109 comma 3",
+      "text": 0,
+      "page": 146,
+      "quote": "alle lavoratrici/lavoratori\n              compete l’indennità giornaliera di cui all’allegato n. 3",
+      "requirement_ids": [
+        "shift_work_late_exit"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 36 comma 6",
+      "text": 0,
+      "page": 54,
+      "quote": "–– 6 mesi in caso di comporto c.d. secco,\n              –– 8 mesi in caso di comporto c.d. per sommatoria.",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "dialysis_days_excluded",
+      "clause": "2019 Art. 62 comma 6, dialysis treatment exempt from comporto",
+      "text": 2,
+      "page": 137,
+      "quote": "non si terrà conto delle assenze per il tempo stret-\ntamente necessario alla lavoratrice/lavoratore per sotto-\nporsi al trattamento di dialisi.",
+      "requirement_ids": [
+        "sickness_dialysis_days_excluded"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "oncology",
+      "clause": "Art. 66 comma 5",
+      "text": 0,
+      "page": 101,
+      "quote": "sono raddoppiati con un massimo di 36 mesi com-\n              plessivi.",
+      "requirement_ids": [
+        "sickness_oncology"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "rolling_48_months",
+      "clause": "Art. 66 comma 2",
+      "text": 0,
+      "page": 101,
+      "quote": "b) da oltre 5 anni e fino a 10 anni                                           10",
+      "requirement_ids": [
+        "sickness_rolling_48_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "secco",
+      "clause": "Art. 66 comma 1",
+      "text": 0,
+      "page": 101,
+      "quote": "a) fino a 5 anni                                                               6",
+      "requirement_ids": [
+        "sickness_secco"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_disability",
+      "clause": "Art. 66 comma 4",
+      "text": 0,
+      "page": 101,
+      "quote": "I periodi suindicati sono aumentati del 50%",
+      "requirement_ids": [
+        "sickness_severe_disability"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "statutory_last_episode",
+      "clause": "Art. 66 chiarimento",
+      "text": 0,
+      "page": 103,
+      "quote": "a 2 mesi di aspettativa con retribuzione al 50%",
+      "requirement_ids": [
+        "sickness_statutory_last_episode"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "unpaid_extension",
+      "clause": "Art. 66 comma 12",
+      "text": 0,
+      "page": 102,
+      "quote": "può chiedere di essere collocato in\n              aspettativa non retribuita per la durata massima di 8 mesi e senza alcun effetto sul\n              decorso dell’anzianità.",
+      "requirement_ids": [
+        "sickness_unpaid_extension"
+      ]
+    },
+    {
+      "id": "solidarity_contribution",
+      "variant": "ten_euro_2023",
+      "clause": "Appendice 6 art. 22 rinnovo",
+      "text": 0,
+      "page": 205,
+      "quote": "il\n              contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere",
+      "requirement_ids": [
+        "solidarity_contribution_ten_euro_2023"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "employee_contribution",
+      "clause": "Allegato 10 art. 6 comma 1",
+      "text": 0,
+      "page": 181,
+      "quote": "un contributo ordinario dello 0,2%, di cui due terzi a carico del datore di lavoro e",
+      "requirement_ids": [
+        "solidarity_fund_employee_contribution"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "employer_additional_contribution",
+      "clause": "Art. 6 comma 1(b)",
+      "text": 3,
+      "page": 14,
+      "quote": "un contributo addizionale, a carico del datore di lavoro, in caso di fruizione\ndelle prestazioni di cui all'art. 5, comma 1, lettera a) punto 2 nella misura\nnon inferiore all'1,5%, calcolato in rapporto alle retribuzioni perse.",
+      "requirement_ids": [
+        "solidarity_fund_employer_additional_contribution"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "employer_ordinary_contribution",
+      "clause": "Art. 6 comma 1(a)",
+      "text": 3,
+      "page": 14,
+      "quote": "un contributo ordinario dello 0,2%, di cui due terzi a carico del datore di\nlavoro e un terzo a carico dei lavoratori, calcolato sulla retribuzione\nimponibile ai fini previdenziali di tutti i lavoratori dipendenti, compresi i\ndirigenti, con contratto a tempo indeterminato;",
+      "requirement_ids": [
+        "solidarity_fund_employer_ordinary_contribution"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "extraordinary_lump",
+      "clause": "Annex 10 art. 5 comma 1(b)",
+      "text": 0,
+      "page": 180,
+      "quote": "Qualora l’erogazione avvenga su richiesta del lavoratore in unica soluzione, l’as-\n                  segno straordinario è pari ad un importo corrispondente al 60% del valore attuale,",
+      "requirement_ids": [
+        "solidarity_fund_extraordinary_lump"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "generational_part_time",
+      "clause": "Art. 35 comma 28",
+      "text": 0,
+      "page": 50,
+      "quote": "dell’orario di lavoro, un importo pari al 25% della retribuzione persa.",
+      "requirement_ids": [
+        "solidarity_fund_generational_part_time"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "annual_20_hours",
+      "clause": "2019 Art. 65 comma 4, annually paid student hours",
+      "text": 2,
+      "page": 144,
+      "quote": "un permesso retribuito di 20 ore all'anno, da fruire in 4 gior-\nnate lavorative e per 5 ore al giorno;",
+      "requirement_ids": [
+        "study_leave_annual_20_hours"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "exams_travel_preparation",
+      "clause": "2019 Art. 65 comma 2, exam and travel paid leave",
+      "text": 2,
+      "page": 143,
+      "quote": "un ulteriore giorno di permesso retribuito, da\nfruire nella giornata lavorativa precedente quella in cui è\nprevista la prova di esame.",
+      "requirement_ids": [
+        "study_leave_exams_travel_preparation"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "part_time_proportional",
+      "clause": "2019 Art. 37(2)(d), student absence on part-time schedule",
+      "text": 2,
+      "page": 82,
+      "quote": "i permessi per motivi di studio spettanti al personale\na tempo pieno vanno, espressi in ore, proporzionati\nalla ridotta prestazione lavorativa.",
+      "requirement_ids": [
+        "study_leave_part_time_proportional"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "unpaid_30_days",
+      "clause": "2019 Art. 65 comma 5, extraordinary unpaid student leave",
+      "text": 2,
+      "page": 144,
+      "quote": "un permesso straordinario non\nretribuito sino a 30 gg. di calendario, fruibile in non più\ndi due periodi;",
+      "requirement_ids": [
+        "study_leave_unpaid_30_days"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "guard_rest_30",
+      "clause": "Art. 117 comma 12",
+      "text": 0,
+      "page": 154,
+      "quote": "con diritto ad un compenso pari al 30%\n              della paga oraria, calcolata come all’art. 114.",
+      "requirement_ids": [
+        "sunday_holiday_guard_rest_30"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_30",
+      "clause": "Art. 115 comma 5",
+      "text": 0,
+      "page": 153,
+      "quote": "maggiorata del 30%.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_30"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_25",
+      "clause": "Art. 115 comma 3",
+      "text": 0,
+      "page": 153,
+      "quote": "compensativo – ad un compenso pari alla paga oraria calcolata come all’art. 114, mag-\n              giorata del 25% salvo,",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_25"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "semiholiday_extra_30",
+      "clause": "Art. 115 comma 6",
+      "text": 0,
+      "page": 153,
+      "quote": "maggiorata del 30%.",
+      "requirement_ids": [
+        "sunday_holiday_semiholiday_extra_30"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_nonrest_20",
+      "clause": "Art. 115 comma 4",
+      "text": 0,
+      "page": 153,
+      "quote": "un compenso pari al 20% della paga oraria.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_nonrest_20"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "generational_extra",
+      "clause": "Appendice 2",
+      "text": 0,
+      "page": 190,
+      "quote": "la correspon-\n              sione di una quota aggiuntiva dell’1%, sulla contribuzione datoriale di finanziamento",
+      "requirement_ids": [
+        "supplementary_pension_generational_extra"
+      ]
+    },
+    {
+      "id": "temporary_assignment",
+      "variant": "quadri_level_pay",
+      "clause": "Art. 18 comma 3",
+      "text": 1,
+      "page": 30,
+      "quote": "deve essere corrisposto per il periodo della\nsostituzione, fino all’attribuzione del livello o al rientro dell’assente ai sensi\ndei precedenti comma, l’assegno contrattuale inerente al livello superiore",
+      "requirement_ids": [
+        "temporary_assignment_quadri_level_pay"
+      ]
+    },
+    {
+      "id": "termination_bonus",
+      "variant": "justified_employee",
+      "clause": "Art. 88 comma 4",
+      "text": 0,
+      "page": 124,
+      "quote": "con anzianità fino a 10 anni di effettivo servizio 4 mensilità;",
+      "requirement_ids": [
+        "termination_bonus_justified_employee"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "acri_1994_three_months",
+      "clause": "1994 ACRI art. 132",
+      "text": 0,
+      "page": 292,
+      "quote": "la misura del predetto preavviso sarà pari a tre mesi.",
+      "requirement_ids": [
+        "termination_notice_acri_1994_three_months"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "acri_1995_funzionari",
+      "clause": "1995 ACRI art. 89",
+      "text": 0,
+      "page": 292,
+      "quote": "la misura del predetto preavviso sarà pari a quattro mesi.",
+      "requirement_ids": [
+        "termination_notice_acri_1995_funzionari"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 36 comma 8",
+      "text": 0,
+      "page": 56,
+      "quote": "spetta alla lavoratrice/lavo-\n              ratore un preavviso di un mese, da riconoscersi tramite la corrispondente indennità\n              sostitutiva.",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death",
+      "clause": "Art. 87 comma 5",
+      "text": 0,
+      "page": 124,
+      "quote": "l’indennità di mancato preavviso compete agli aventi causa",
+      "requirement_ids": [
+        "termination_notice_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer",
+      "clause": "Art. 87 comma 4",
+      "text": 0,
+      "page": 123,
+      "quote": "spetta alla lavoratrice/lavoratore un preavviso secondo quanto\n              previsto nell’allegato n. 6.",
+      "requirement_ids": [
+        "termination_notice_employer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_death",
+      "clause": "Allegato 6 comma 4",
+      "text": 0,
+      "page": 172,
+      "quote": "l’indennità di mancato preavviso compete nelle seguenti misure:",
+      "requirement_ids": [
+        "termination_notice_employer_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_disability",
+      "clause": "Allegato 6 comma 3",
+      "text": 0,
+      "page": 172,
+      "quote": "il preavviso – o in difetto la corrispondente indennità – compete nelle seguenti misure:",
+      "requirement_ids": [
+        "termination_notice_employer_disability"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_pension",
+      "clause": "Allegato 6 comma 1",
+      "text": 0,
+      "page": 171,
+      "quote": "l’indennità di mancato preavviso compete nelle seguenti misure:",
+      "requirement_ids": [
+        "termination_notice_employer_pension"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "esodo_difference",
+      "clause": "Allegato 10 art. 10 comma 13",
+      "text": 0,
+      "page": 186,
+      "quote": "il datore di lavoro corri-\n               sponde al lavoratore, sempre che abbia formalmente effettuato la rinuncia al preavviso,",
+      "requirement_ids": [
+        "termination_notice_esodo_difference"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fund_waiver_difference",
+      "clause": "Art. 6 Fondo art. 10 comma 13",
+      "text": 3,
+      "page": 20,
+      "quote": "il datore di lavoro corrisponde al lavoratore, sempre che abbia formalmente\neffettuato la rinuncia al preavviso, in aggiunta agli assegni suindicati, una\nindennità una tantum, di importo pari alla differenza tra i trattamenti sopra\nindicati.",
+      "requirement_ids": [
+        "termination_notice_fund_waiver_difference"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "legacy_workers",
+      "clause": "2015 ABI allegato 6",
+      "text": 0,
+      "page": 296,
+      "quote": "1ª area professionale, nonché      1 mensilità         trattamento sub c)   1/4 di mensilità per ogni",
+      "requirement_ids": [
+        "termination_notice_legacy_workers"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "maternity_resignation_month_end",
+      "clause": "2019 Art. 84 comma 3, resignation in dismissal-protected period",
+      "text": 2,
+      "page": 178,
+      "quote": "il trattamento economico fino al\ntermine del mese in corso.",
+      "requirement_ids": [
+        "termination_notice_maternity_resignation_month_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "paid_job_search",
+      "clause": "2019 Art. 83 comma 2, paid job-search leave during employer notice",
+      "text": 2,
+      "page": 177,
+      "quote": "non inferiori a due ore giornaliere, per consentirgli\nla ricerca di altra occupazione.",
+      "requirement_ids": [
+        "termination_notice_paid_job_search"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_none",
+      "clause": "2019 Art. 40 comma 3, at-will termination during trial",
+      "text": 2,
+      "page": 98,
+      "quote": "Durante il periodo di prova ciascuna delle Parti\npuò recedere senza preavviso.",
+      "requirement_ids": [
+        "termination_notice_probation_none"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 88 comma 1",
+      "text": 0,
+      "page": 124,
+      "quote": "con il preavviso di un mese",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "acri_full_historical_basis",
+      "clause": "Art. 90 comma 5",
+      "text": 0,
+      "page": 125,
+      "quote": "continua ad applicarsi, in luogo del presente articolo, l’art. 45 del predetto\n              ccnl.",
+      "requirement_ids": [
+        "termination_tfr_acri_full_historical_basis"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "acri_transport_risk",
+      "clause": "1994 ACRI art. 45",
+      "text": 0,
+      "page": 292,
+      "quote": "sono considerati utili l’eventuale concorso spese tranviarie e le indennità di rischio.",
+      "requirement_ids": [
+        "termination_tfr_acri_transport_risk"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "areas",
+      "clause": "Art. 90 comma 2",
+      "text": 0,
+      "page": 125,
+      "quote": "Per le aree professionali:\n              –– stipendio;\n              –– scatti di anzianità;",
+      "requirement_ids": [
+        "termination_tfr_areas"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "full_base_from_july_2023",
+      "clause": "Art. 21",
+      "text": 1,
+      "page": 37,
+      "quote": "La base di calcolo di cui all’art. 86, comma 6, del ccnl 19\ndicembre 2019 trova applicazione sino al 30 giugno 2023.",
+      "requirement_ids": [
+        "termination_tfr_full_base_from_july_2023"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pension_contributions_excluded",
+      "clause": "Appendice 5",
+      "text": 0,
+      "page": 203,
+      "quote": "escludere dalla base di calcolo del TFR i contributi\n              versati dalle imprese per il finanziamento dei trattamenti previdenziali",
+      "requirement_ids": [
+        "termination_tfr_pension_contributions_excluded"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "quadri",
+      "clause": "Art. 90 comma 3",
+      "text": 0,
+      "page": 125,
+      "quote": "tutti gli emolumenti costitutivi del trattamento economico aventi carattere conti-\n                  nuativo",
+      "requirement_ids": [
+        "termination_tfr_quadri"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "violence_leave_accrual",
+      "clause": "PDF page 388",
+      "text": 2,
+      "page": 388,
+      "quote": "del trattamento di fine rapporto e del premio",
+      "requirement_ids": [
+        "termination_tfr_violence_leave_accrual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "acri_1999_components",
+      "clause": "2019 Art. 50 comma 4, ACRI legacy percentage and flat daily allowances",
+      "text": 2,
+      "page": 115,
+      "quote": "mentre le diarie forfettizzate in via\nmensile o per periodi maggiori saranno computate nella\nmisura del 40%.",
+      "requirement_ids": [
+        "thirteenth_month_acri_1999_components"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 77,
+      "quote": "Al personale viene corrisposta annualmente, entro il 20 dicembre, la gratifica-\n              zione di Natale",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation",
+      "clause": "Art. 41 comma 4",
+      "text": 0,
+      "page": 67,
+      "quote": "ivi compresi\n              i ratei della gratificazione di Natale per i mesi di servizio prestato",
+      "requirement_ids": [
+        "thirteenth_month_probation"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "exit_absence_cashout",
+      "clause": "2019 Art. 110 comma 10, banked hours upon prolonged absence or termination",
+      "text": 2,
+      "page": 231,
+      "quote": "Tale compenso viene riconosciuto, al-\ntresì, nei casi di cessazione del rapporto, per le presta-\nzioni aggiuntive non recuperate.",
+      "requirement_ids": [
+        "time_bank_exit_absence_cashout"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "part_time_supplementary_choice",
+      "clause": "2019 Art. 37(2)(e), optional supplementary-hour recovery",
+      "text": 2,
+      "page": 86,
+      "quote": "In alternativa al compenso per lavoro supplementare\nla lavoratrice/lavoratore può optare per fruire di per-\nmessi a recupero secondo il meccanismo della banca\ndelle ore",
+      "requirement_ids": [
+        "time_bank_part_time_supplementary_choice"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "paid_hours",
+      "clause": "Art. 80 comma 3",
+      "text": 0,
+      "page": 116,
+      "quote": "un “pacchetto formativo” non inferiore a 24 ore annuali",
+      "requirement_ids": [
+        "training_paid_hours"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "paid_part_time_minimum_24h",
+      "clause": "2019 Art. 37(2)(e), part-time professional training",
+      "text": 2,
+      "page": 82,
+      "quote": "fermo restando îl pacchetto di 24 ore retribuite di cui alla lett.\na) del predetto articolo.",
+      "requirement_ids": [
+        "training_paid_part_time_minimum_24h"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "unpaid_hours",
+      "clause": "Art. 80 comma 3",
+      "text": 0,
+      "page": 116,
+      "quote": "le residue 13 non retribuite",
+      "requirement_ids": [
+        "training_unpaid_hours"
+      ]
+    },
+    {
+      "id": "training_pay",
+      "variant": "extra_thirteen_hours",
+      "clause": "Art. 16",
+      "text": 3,
+      "page": 34,
+      "quote": "un ulteriore “pacchetto” di 26 ore annuali, di cui 8 13 retribuite (8 fino\nal 31 dicembre 2023)",
+      "requirement_ids": [
+        "training_pay_extra_thirteen_hours"
+      ]
+    },
+    {
+      "id": "training_pay",
+      "variant": "part_time_excess_hours",
+      "clause": "2019 Art. 37(2)(b), newly hired part-time induction",
+      "text": 2,
+      "page": 81,
+      "quote": "la parte eccedente verrà compensata con la paga\noraria calcolata secondo i criteri stabiliti all'art. 110",
+      "requirement_ids": [
+        "training_pay_part_time_excess_hours"
+      ]
+    },
+    {
+      "id": "transport_allowance",
+      "variant": "city_over_200000",
+      "clause": "Art. 53 comma 5",
+      "text": 0,
+      "page": 79,
+      "quote": "che presta servizio in centri con popolazione superiore a duecento-\n              mila abitanti viene corrisposto mensilmente un concorso spese tranviarie",
+      "requirement_ids": [
+        "transport_allowance_city_over_200000"
+      ]
+    },
+    {
+      "id": "transport_allowance",
+      "variant": "city_table",
+      "clause": "Annex 4",
+      "text": 0,
+      "page": 169,
+      "quote": "– Milano                                    2,92          “",
+      "requirement_ids": [
+        "transport_allowance_city_table"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "extended_areas",
+      "clause": "Art. 78 comma 6",
+      "text": 0,
+      "page": 113,
+      "quote": "il trattamento di diaria è ridotto del 15%",
+      "requirement_ids": [
+        "travel_allowance_extended_areas"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "extended_quadri",
+      "clause": "Art. 78 comma 7",
+      "text": 0,
+      "page": 114,
+      "quote": "la diaria è ridotta del 15% a partire dal 15° giorno successivo all’apposita",
+      "requirement_ids": [
+        "travel_allowance_extended_quadri"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "foreign",
+      "clause": "Art. 78 comma 8",
+      "text": 0,
+      "page": 114,
+      "quote": "una diaria non\n              inferiore alla metà di quella prevista dal presente contratto.",
+      "requirement_ids": [
+        "travel_allowance_foreign"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "italy",
+      "clause": "Art. 78 commi 2-4",
+      "text": 0,
+      "page": 113,
+      "quote": "può optare per il trat-\n              tamento di diaria di cui all’allegato n. 7",
+      "requirement_ids": [
+        "travel_allowance_italy"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "italy_city_level",
+      "clause": "Allegato 7",
+      "text": 0,
+      "page": 173,
+      "quote": "Centri fino a 200.000                       133,66                  79,40                   62,75",
+      "requirement_ids": [
+        "travel_allowance_italy_city_level"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "legacy_first_area",
+      "clause": "2015 ABI allegato 7",
+      "text": 0,
+      "page": 298,
+      "quote": "Centri fino a 200.000            133,66              79,40                62,75               58,88",
+      "requirement_ids": [
+        "travel_allowance_legacy_first_area"
+      ]
+    },
+    {
+      "id": "underground_allowance",
+      "variant": "annex_amount",
+      "clause": "Annex 3",
+      "text": 0,
+      "page": 168,
+      "quote": "- lavori in locali sotterranei                                                           45,99",
+      "requirement_ids": [
+        "underground_allowance_annex_amount"
+      ]
+    },
+    {
+      "id": "underground_allowance",
+      "variant": "regular",
+      "clause": "Art. 53 comma 4",
+      "text": 0,
+      "page": 79,
+      "quote": "spetta\n              un’indennità nella misura indicata nell’allegato n. 3.",
+      "requirement_ids": [
+        "underground_allowance_regular"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "personal_family",
+      "clause": "Art. 64 comma 3",
+      "text": 0,
+      "page": 99,
+      "quote": "una aspettativa non retribuita per motivi di studio,\n              familiari e personali",
+      "requirement_ids": [
+        "unpaid_leave_personal_family"
+      ]
+    },
+    {
+      "id": "wage_bridge",
+      "variant": "expired_ccnl",
+      "clause": "Art. 8",
+      "text": 2,
+      "page": 21,
+      "quote": "In caso di mancato accordo, dopo 3 mesi dalla\ndata di scadenza del contratto verrà corrisposto alle\nlavoratrici/lavoratori un apposito elemento della\nretribuzione pari al 30% del tasso di inflazione previsto\napplicato alla voce stipendio.",
+      "requirement_ids": [
+        "wage_bridge_expired_ccnl"
+      ]
+    },
+    {
+      "id": "wage_bridge",
+      "variant": "generational_25",
+      "clause": "Art. 5 comma 12",
+      "text": 1,
+      "page": 6,
+      "quote": "il F.O.C. garantisce, tramite il datore di lavoro, alla\nlavoratrice/lavoratore interessato da una riduzione dell’orario di\nlavoro, un importo pari al 25% della retribuzione persa",
+      "requirement_ids": [
+        "wage_bridge_generational_25"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "complementary_post_1999",
+      "clause": "2019 Art. 2 comma 3, complementary administrative/technical staff",
+      "text": 2,
+      "page": 11,
+      "quote": "al personale assunto successivamente alla data\ndel 1° novembre 1999 si applica la seguente declaratoria\ndi inquadramento:",
+      "requirement_ids": [
+        "worker_category_complementary_post_1999"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_area_prevalence",
+      "clause": "Art. 99 commi 6–7",
+      "text": 0,
+      "page": 139,
+      "quote": "per almeno 3 ore giornaliere\n              (anche non consecutive nella giornata) e per un periodo di almeno 10 giorni mensili",
+      "requirement_ids": [
+        "worker_category_higher_area_prevalence"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadri_branch_staffing",
+      "clause": "Art. 91 comma 4",
+      "text": 0,
+      "page": 129,
+      "quote": "il 4° livello retributivo da 10 addetti in poi.",
+      "requirement_ids": [
+        "worker_category_quadri_branch_staffing"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "small_branch_manager",
+      "clause": "Art. 101 comma 5",
+      "text": 0,
+      "page": 142,
+      "quote": "succursali                      1                     3ª A – 2° livello",
+      "requirement_ids": [
+        "worker_category_small_branch_manager"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "third_area_profiles",
+      "clause": "2019 Art. 97, third-area cashier/operations grade profiles",
+      "text": 2,
+      "page": 207,
+      "quote": "- cassieri e addetti agli sportelli, compresi coloro che\neffettuino esborsi e/o introiti di valori;",
+      "requirement_ids": [
+        "worker_category_third_area_profiles"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "complementary_post_2012",
+      "clause": "Art. 3 comma 2",
+      "text": 0,
+      "page": 19,
+      "quote": "tramite riconoscimento di una riduzione dell’orario settimanale di lavoro di\n                 30 minuti",
+      "requirement_ids": [
+        "working_time_complementary_post_2012"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "multiperiod",
+      "clause": "Art. 113",
+      "text": 0,
+      "page": 150,
+      "quote": "l’orario settimanale medio nel periodo preso a riferimento deve comunque risultare",
+      "requirement_ids": [
+        "working_time_multiperiod"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "part_time_semifestive",
+      "clause": "2019 Art. 37(2)(a), semifestive part-time schedule",
+      "text": 2,
+      "page": 81,
+      "quote": "la durata della prestazione lavorativa non può eccedere\nle 5 ore nella giornata.",
+      "requirement_ids": [
+        "working_time_part_time_semifestive"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "special_36h",
+      "clause": "Art. 108 comma 5",
+      "text": 0,
+      "page": 145,
+      "quote": "L’orario settimanale di lavoro è fissato in 36 ore nei casi di articolazione:",
+      "requirement_ids": [
+        "working_time_special_36h"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "standard_37h",
+      "clause": "Art. 108",
+      "text": 0,
+      "page": 145,
+      "quote": "l’orario\n              settimanale sarà distribuito su 37 ore.",
+      "requirement_ids": [
+        "working_time_standard_37h"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_offset",
+      "clause": "Art. 66 comma 10",
+      "text": 0,
+      "page": 102,
+      "quote": "è corrisposto dall’impresa con deduzione di tutte\n              le somme che la lavoratrice/lavoratore ha diritto di riscuotere da parte dell’Istituto\n              assicuratore.",
+      "requirement_ids": [
+        "workplace_injury_inail_offset"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "historical_2023_arrears_table",
+      "clause": "Tabelle rinnovo 23 novembre 2023, una tantum dicembre 2023",
+      "reason": "The one-off amounts settled July–November 2023 arrears in December 2023, not a recurrent payment owed in 2026–27; the March 2026 stipendio column remains applicable.",
+      "text": 4,
+      "page": 1,
+      "quote": "Situazione a dicembre 2023: riconoscimento dell'aumento su Stipendio e Tredicesima ed erogazione UNA TANTUM (arretrati da\nluglio a novembre)"
+    },
+    {
+      "institute": "historical_2015_foc_hiring_grants",
+      "clause": "Appendix 10, Art. 2",
+      "text": 2,
+      "page": 336,
+      "quote": "il F.O.C.\n\nriconosce all'azienda le seguenti prestazioni:",
+      "reason": "2015 hiring grants are FOC payments to the employer, not wages owed to employees in 2026–27."
+    },
+    {
+      "institute": "historical_2018_expansive_solidarity_subsidy",
+      "clause": "Appendix 10, Art. 4",
+      "text": 2,
+      "page": 348,
+      "quote": "il F.O.C. garantisce,\ntramite il datore di lavoro, al lavoratore interessato da\nuna riduzione stabile dell'orario di lavoro, un importo pari\nal 25% della retribuzione persa",
+      "reason": "Historical subsidy for 2015-law expansive solidarity is not an independent 2026–27 rate: the 2023 renewal replaces this mechanism with its own conditional 25% generational part-time provision, surveyed separately as wage_bridge/generational_25."
+    },
+    {
+      "institute": "historical_foc_2012_2022_term",
+      "clause": "Appendix 10, Art. 3",
+      "text": 2,
+      "page": 324,
+      "quote": "fino al 31 dicembre 2022, salva proroga stabilita\nper accordo fra le Parti stipulanti",
+      "reason": "The original 2012–22 financing term alone cannot establish contributions owed in 2026–27; the subsequent renewal and its expiry must be assessed separately."
+    },
+    {
+      "institute": "european_csr_voluntary_recommendations",
+      "clause": "Appendix 9, conclusion",
+      "text": 0,
+      "page": 220,
+      "quote": "recommend to consider its content through voluntary means and",
+      "reason": "Voluntary CSR guidance and dialogue procedures set no employer payroll entitlement or rate; equality rights are not an independently calculable payment."
+    },
+    {
+      "institute": "european_educational_leave_possibility",
+      "clause": "Appendix 8, paragraph 3",
+      "text": 0,
+      "page": 213,
+      "quote": "Within LLL opportunities may arise for educational leave",
+      "reason": "Contemplates a possibility rather than a quantified paid-leave entitlement; applicable Italian paid-training hours are inventoried separately."
+    },
+    {
+      "institute": "european_lifelong_learning_declaration",
+      "clause": "Appendix 8, European bank social partners joint statement",
+      "text": 0,
+      "page": 212,
+      "quote": "The bank social partners recognise the value of regularly reviewed training plans for all employees.",
+      "reason": "European joint-statement principles and examples do not set a separate national wage rate; paid training is inventoried under training/paid_hours."
+    },
+    {
+      "institute": "foc_employer_hiring_grants",
+      "clause": "Art. 35 comma 7",
+      "reason": "FOC pays hiring incentive to the employer, not employee payroll; financing stipulated only to contract expiry unless renewed.",
+      "text": 0,
+      "page": 46,
+      "quote": "il Fondo provvederà ad erogare alle imprese di\n              cui al comma 5, per un periodo di 3 anni"
+    },
+    {
+      "institute": "foc_employer_hiring_grants_2023",
+      "clause": "Art. 5 rinnovo 2023 comma 8",
+      "reason": "FOC grants are paid directly to the employer, not employee wages.",
+      "text": 3,
+      "page": 8,
+      "quote": "L'importo di cui al comma 6 verrà erogato dal Fondo direttamente\nall'impresa interessata, al superamento del periodo di prova da parte della\nlavoratrice/lavoratore assunto."
+    },
+    {
+      "institute": "foc_unemployed_support",
+      "clause": "Art. 35 comma 16",
+      "reason": "Benefit goes directly from FOC to former employees no longer on employer payroll.",
+      "text": 0,
+      "page": 48,
+      "quote": "il F.O.C.\n              eroga ai soggetti stessi le seguenti prestazioni:"
+    },
+    {
+      "institute": "historic_three_month_violence_limit",
+      "clause": "PDF page 387",
+      "reason": "Three-month ceiling superseded by explicit four-month amendment at PDF page 394.",
+      "text": 2,
+      "page": 387,
+      "quote": "massima di tre mesi"
+    },
+    {
+      "institute": "historical_2019_prosolidar_six_euro",
+      "clause": "Appendix 6, CCNL 19 dicembre 2019",
+      "reason": "The annual EUR 6 employee deduction and employer match were superseded from 2023 by EUR 10 each in renewal art. 22 (text 3, p. 46); retain the opt-out, not the old amount.",
+      "text": 2,
+      "page": 310,
+      "quote": "Il contributo dei dipendenti è fissato nella misura\ndi 6 (sei) euro annui da trattenere sull'importo della\ntredicesima mensilità"
+    },
+    {
+      "institute": "historical_2019_meal_voucher_amount",
+      "clause": "Art. 53 (2019), superseded by 2023 renewal art. 8",
+      "reason": "The EUR 1.81 amount was replaced by EUR 4.00 and is not owed as such in 2026–27.",
+      "text": 2,
+      "page": 120,
+      "quote": "buono giornaliero per la consumazione del pasto di €\n1,81."
+    },
+    {
+      "institute": "historical_2023_one_off_arrears",
+      "clause": "Art. 20 rinnovo 2023",
+      "reason": "Lump sum compensates July–November 2023 back pay only; not a new payment in 2026–27.",
+      "text": 3,
+      "page": 41,
+      "quote": "Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e\nil 30 novembre 2023 vengono riconosciuti sotto forma di importo “una\ntantum” secondo le misure e le coni ni di seguito indicate:"
+    },
+    {
+      "institute": "omitted_european_declaration",
+      "clause": "PDF page 321",
+      "reason": "European declaration omitted from this edition; no specified economic term.",
+      "text": 2,
+      "page": 321,
+      "quote": "in fase di stampa"
+    },
+    {
+      "institute": "qd_extra_hours_discretionary",
+      "clause": "Art. 96 comma 3",
+      "reason": "Employer evaluates whether to pay; neither unconditional entitlement nor national rate. A local award, if made, needs company-specific input.",
+      "text": 0,
+      "page": 132,
+      "quote": "L’impresa valuta la possibilità di corrispondere al quadro direttivo un’apposi-\n              ta erogazione a fronte di un impegno temporale particolarmente significativo durante\n              l’anno."
+    },
+    {
+      "institute": "external_financed_training_optional_pay",
+      "clause": "2019 Art. 80 comma 6",
+      "reason": "Optional externally financed extra training; does not displace mandatory 24 plus 13 current paid training hours.",
+      "text": 2,
+      "page": 165,
+      "quote": "La formazione al di fuori dell'orario di lavoro, in\ncaso di copertura con finanziamenti da parte di fonti\nesterne, anche nell’ambito di iniziative promosse tramite\nEnbicredito, potrà essere, in tutto o in parte, retribuita."
+    },
+    {
+      "institute": "fund_ordinary_suspension_payment",
+      "clause": "Renewal Art. 6, fund Art. 5(1)(a)(2)",
+      "reason": "The solidarity fund, rather than employer payroll, administers ordinary income-support payments; employer contributions have separate census rows. Confirm disbursement channel before including as wage.",
+      "text": 3,
+      "page": 12,
+      "quote": "Il Fondo provvede, nell'ambito dei processi di cui all'art. 2:"
+    },
+    {
+      "institute": "commercial_policy_legal_advance_recommendation",
+      "clause": "2019 commercial policy agreement section 7",
+      "reason": "This is a recommendation, not an additional fixed payment; the independently mandatory Art. 46 legal-expense protection is covered by legal_costs_work_related_advance.",
+      "text": 2,
+      "page": 377,
+      "quote": "le Parti\nraccomandano alle imprese di anticipare - con la\nmassima ampiezza possibile, nelle situazioni\ncaratterizzate da significativi elementi oggettivi di\nriscontro e per tutti i gradi di giudizio - le spese legali"
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "all 784 pages are read and logged, but part of the logged institute/variant pairs (historical annexes, mission bands by city size, notice matrices) still await row-by-row reconciliation"
+}
