@@ -1412,9 +1412,12 @@
       "discriminant": "level_a",
       "rule": "levels[].fixed_allowances",
       "calculation": "quadri_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 145 against the text and link a marked test. Candidate tests (unmarked): test_quadri_allowance_absorbs_individual_treatments[A-None-75.00-turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_allowance.py::test_quadri_allowance_absorbs_individual_treatments[A-None-75.00-turismo-federalberghi]",
+        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_allowance.py::test_quadri_allowance_absorbs_individual_treatments[A-50.00-25.00-turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 145 (2010 text, PDF p. 133: A 75.00 from January 2009, assorbibile fino a concorrenza) when the text changes"
     },
     {
       "id": "quadri_allowance_level_b",
@@ -1427,9 +1430,11 @@
       "discriminant": "level_b",
       "rule": "levels[].fixed_allowances",
       "calculation": "quadri_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 145 against the text and link a marked test. Candidate tests (unmarked): test_quadri_allowance_absorbs_individual_treatments[B-90.00-0.00-turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_allowance.py::test_quadri_allowance_absorbs_individual_treatments[B-90.00-0.00-turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 145 (2010 text, PDF p. 133: B 70.00 from January 2009, assorbibile fino a concorrenza) when the text changes"
     },
     {
       "id": "quadri_allowance_twelve_month_element",
@@ -1659,9 +1664,24 @@
       "discriminant": "ordinary_all_levels",
       "rule": "work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 187 against the text and link a marked test. Candidate tests (unmarked): test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-A-60-4-0-4]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-A-60-4-0-4]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-1-121-4-0-4]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-3-61-0-45-None]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-2-121-2-0-2]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-6s-121-0-20-None]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-4-60-0-20-None]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-B-121-6-0-6]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-A-60-4-0-4]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-1-121-4-0-4]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-3-61-0-45-None]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-2-121-2-0-2]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-6s-121-0-20-None]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-4-60-0-20-None]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-B-121-6-0-6]"
+      ],
+      "remediation": "Recheck the linked tests against art. 187 (2010 text, PDF pp. 158-159), one case for each level group and service band read when the text changes"
     },
     {
       "id": "termination_notice_pay_in_lieu",
