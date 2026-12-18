@@ -212,7 +212,7 @@ def _handle_notice_indemnity(
     cause, just_cause = stated
     inputs: _Inputs = {
         "cause": cause.value,
-        "just_cause": str(just_cause).lower(),
+        "just_cause": str(terms.just_cause).lower(),
         "received_on": event.received_on.isoformat(),
         "ended_on": ended.isoformat(),
     }
