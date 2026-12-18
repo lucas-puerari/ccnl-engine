@@ -16,9 +16,10 @@ its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`):
 The engine derives it only when the absence rule is ``verified``: a rule
 taken by analogy (``derived``, the metalmeccanici read the 1/26 of a
 festività falling on a Sunday) leaves the rate to the caller.  An absence of
-hours under a daily rule, and any absence of a part-time worker under a
-daily rule (whose day is not a 26th of the full-time month), are not derived
-either.  Every refusal names its reason.
+hours under a daily rule is deducted at the hourly quota only when the rule
+says so (``hours_at_hourly_quota``); otherwise it, and any absence of days of
+a part-time worker under a daily rule (whose day is not a 26th of the
+full-time month), are not derived either.  Every refusal names its reason.
 """
 
 from __future__ import annotations
@@ -119,8 +120,10 @@ def _units(
     """Return the units deducted and the days of a monthly pay, or why not.
 
     Returns:
-        The hours and ``None`` for ``by_hourly``, the working days and the
-        divisor for a daily rule, or the reason the absence is not derived.
+        The hours and ``None`` for ``by_hourly`` (or an absence of hours
+        under a daily rule deducting hours at the hourly quota), the working
+        days and the divisor for a daily rule, or the reason the absence is
+        not derived.
     """
     method = rules.daily_divisor_method
     if method is DailyDivisorMethod.BY_HOURLY:
@@ -129,6 +132,8 @@ def _units(
     name = f"the CCNL ({terms.ruleset}) deducts an absence by {method.value}"
     if days is None:
         return f"{name}, whose quota of a day the engine does not derive"
+    if event.working_days is None and rules.hours_at_hourly_quota:
+        return event.hours, None
     if event.working_days is None:
         return Unstated(
             "AbsenceEvent.working_days",
