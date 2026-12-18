@@ -121,6 +121,8 @@ def test_the_calendar_day_tables_of_the_terziario(
         ("turismo-federalberghi", "3", 61, 0, 45, None),
         ("turismo-federalberghi", "2", 121, 2, 0, "2"),
         ("turismo-federalberghi", "6s", 121, 0, 20, None),
+        ("turismo-federalberghi", "4", 60, 0, 20, None),
+        ("turismo-federalberghi", "B", 121, 6, 0, "6"),
         ("pubblici-esercizi-fipe-angem", "Qa", 121, 6, 0, "6"),
         ("pubblici-esercizi-fipe-angem", "5", 61, 0, 30, None),
     ],
