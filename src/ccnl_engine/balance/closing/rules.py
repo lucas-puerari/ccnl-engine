@@ -20,6 +20,9 @@ __all__ = ["held_tfr", "settled"]
 TFR_SETTLEMENT = "tfr_settlement_item"
 #: Pay item of the indemnity of a notice not given.
 NOTICE_INDEMNITY = "notice_indemnity_item"
+#: Pay item of the pay left to the term of a fixed-term contract ended early,
+#: paid on the same act as the notice indemnity.
+FIXED_TERM_INDEMNITY = "fixed_term_indemnity_item"
 
 
 def held_tfr(entries: tuple[LedgerEntry, ...]) -> Decimal:
@@ -52,5 +55,5 @@ def settled(
     return state.after(
         run_id,
         settles_tfr=posted(TFR_SETTLEMENT),
-        pays_notice=posted(NOTICE_INDEMNITY),
+        pays_notice=posted(NOTICE_INDEMNITY) or posted(FIXED_TERM_INDEMNITY),
     )

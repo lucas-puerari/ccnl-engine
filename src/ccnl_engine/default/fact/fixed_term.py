@@ -36,7 +36,9 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown years: a run that pays an hourly percentage gated by them "
         "(operai agricoli art. 54-bis, from 2027) raises "
-        "MissingRequiredFactError; other runs do not read it",
+        "MissingRequiredFactError; a term passed by the last day counts the "
+        "ratei of the extension by the CCNL's clause (Pubblici esercizi "
+        "art. 127 c. 3), else the CCNL's own rule; other runs do not read it",
     ),
     "FixedTerm.peak_period": requires_fact(
         "leave",
@@ -54,5 +56,18 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown planned length: a sickness episode of a CCNL that scales the "
         "sick pay and the comporto of a short contract by it (Chimica art. 40 "
         "B-C) raises MissingRequiredFactError; other runs do not read it",
+    ),
+    "FixedTerm.term_ends_on": requires_fact(
+        "termination_notice",
+        "employment.contract_type.term_ends_on",
+        FactEnforcement.REPORTED,
+        "unknown term: a fixed-term contract ended early under a CCNL that "
+        "pays the pay left to the term (Turismo art. 211, Pubblici esercizi "
+        "arts. 96-97) has a missing_fact term_ends_on blocker; a fixed-term "
+        "worker of a seasonal business whose pay the CCNL raises by the length "
+        "of the engagement (Pubblici esercizi art. 95) raises "
+        "MissingRequiredFactError; a term passed by the last day counts the "
+        "ratei of the extension by the CCNL's clause (Pubblici esercizi "
+        "art. 127 c. 3), else the CCNL's own rule; other runs do not read it",
     ),
 }

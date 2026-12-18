@@ -33,6 +33,7 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
+from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
 from ccnl_engine.termination.notice.inputs import employer_owes
 from ccnl_engine.termination.notice.selection import (
     NOTICE,
@@ -205,6 +206,12 @@ def _handle_notice_indemnity(
         The item, entry, base deltas, decision, issues and limitations.
     """
     terms = present(ctx.notice)  # built by the run
+    if (
+        terms.fixed_term is not None
+        and terms.rules is not None
+        and terms.rules.fixed_term_end is not None
+    ):
+        return handle_fixed_term_end(event, terms, ctx)
     ended = _check(event, terms, ctx)
     stated = _cause(terms)
     if isinstance(stated, EventEffect):

@@ -76,6 +76,8 @@ def _permit(**kwargs: object) -> PermitRules:
         (MonthCredit.HALF_OR_MORE, 14, False),
         # A cumulated month never credits a twelfth by itself: its days add up.
         (MonthCredit.CUMULATED, 30, False),
+        (MonthCredit.TWENTY_SIXTHS, 30, False),
+        (MonthCredit.TWENTY_SIXTHS_OR_CUMULATED, 30, False),
     ],
 )
 def test_month_credit(credit: MonthCredit, served: int, expected: bool) -> None:

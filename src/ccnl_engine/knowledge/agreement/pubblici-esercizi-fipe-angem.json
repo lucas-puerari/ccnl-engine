@@ -842,6 +842,48 @@
         }
       }
     },
+    "seasonal_supplement": {
+      "bands": [
+        {
+          "up_to_months": 1,
+          "rate": "0.20"
+        },
+        {
+          "up_to_months": 2,
+          "rate": "0.15"
+        },
+        {
+          "up_to_months": null,
+          "rate": "0.08"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "87",
+          "section": "Titolo IV, Capo IV, Art. 95 c. 1 - Maggiorazione contratti a termine in aziende di stagione",
+          "quote": "(1) Ferme restando le condizioni di miglior favore in atto per effetto degli Accordi Integrativi provinciali, il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata del: - 20 per cento per ingaggio fino ad un mese; - 15 per cento per ingaggio fino a due mesi; - 8 per cento per ingaggio oltre i due mesi fino alla fine della stagione."
+        },
+        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial agreement is not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement"
+        }
+      }
+    },
     "employer_options": {
       "guarantee_element": {
         "choices": [
@@ -865,6 +907,39 @@
             "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente."
           },
           "transformation": "Cash by default (c. 10), maintainer decision of 2026-12-07 (pay by default with a non-blocking notice): the presentation of a platform and the absence of an agreement by 31 October 2026 are facts of the firm; welfare (c. 11) after a company or territorial agreement; not_due without a platform."
+        }
+      },
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "85",
+            "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
+            "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
+          },
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default; the notice of art. 208 has no seasonal schedule, so the option changes nothing else.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T10:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T10:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business"
+          }
         }
       }
     }
@@ -4682,7 +4757,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "11dbe8574ca8911d60e9183355d1800c5c7fbdec8e82ef3a5585790aec232b53",
+    "source_hash": "bd30a452d916bf39152ace508f145ad89f186a6e8f602f71cd692d943641cdfa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5104,6 +5179,60 @@
           }
         }
       ],
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "100",
+          "section": "Titolo V, Capo III, Art. 127 cc. 1, 2 and 5 - Riposi compensativi lavoratori stagionali in aziende di stagione",
+          "quote": "(1) Le prestazioni lavorative straordinarie eccedenti il normale orario di lavoro settimanale potranno dare luogo, per i lavoratori stagionali, anziché al trattamento economico di cui all'articolo 125, al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine che in tal caso deve intendersi automaticamente prorogato. (2) I permessi non goduti di cui all'articolo 114 concorrono, insieme ai riposi compensativi del lavoro straordinario, alla proroga del contratto a termine. [...] (5) Il dipendente che non intenda avvalersi di quanto previsto dal presente articolo è tenuto a darne comunicazione scritta al datore di lavoro all'atto dell'assunzione."
+        },
+        "transformation": "The overtime a seasonal (fixed-term) worker rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 125, hour and premium (overtime_bank_share 0); only a fixed-term worker banks (overtime_bank_fixed_term_only). The rest, with the permits not taken (c. 2), is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by arts. 125-126.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest"
+        }
+      },
+      "overtime_bank_fixed_term_only": true,
+      "rest_extension_26ths": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "100",
+          "section": "Titolo V, Capo III, Art. 127 cc. 3-4 - Riposi compensativi lavoratori stagionali in aziende di stagione",
+          "quote": "(3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto."
+        },
+        "transformation": "A fixed term whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week). Read for the worker (general criterion of 2026-12-06), the clause never pays less than the cumulated fractions of arts. 135 c. 9 and 183-184 that apply to the other workers: the 13th and the 14th take the higher of the two counts over their window, the ferie the higher credit month by month (the balance keeps only the days summed); the permits keep their rule. The engine is not told why the contract ran past its term: any fixed term ended after term_ends_on is read as extended, which pays no less than the CCNL's own count. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest"
+        }
+      },
       "supplement_bands": [
         {
           "code": "FIPE_NOTTURNO",
@@ -5742,6 +5871,35 @@
         }
       ],
       "apprentice_end_days": 30,
+      "fixed_term_end": {
+        "closure_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "87-88",
+            "section": "Titolo IV, Capo IV, Art. 96 c. 1 - Cessazione anticipata dell'attività nelle aziende di stagione; Art. 97 c. 1 - Risoluzione anticipata del contratto a termine in aziende di stagione",
+            "quote": "Articolo 96 (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine, a meno che non provveda ad altra analoga occupazione per uguale durata e medesima retribuzione. [...] Articolo 97 (1) Nel caso di ingiustificata risoluzione anticipata del contratto a termine, il personale avrà diritto ad una indennità pari all'ammontare della retribuzione che avrebbe percepito dalla data di risoluzione fino al termine stabilito, a meno che il datore di lavoro non provveda ad altra analoga occupazione per uguale e medesima retribuzione."
+          },
+          "transformation": "Art. 97 c. 1: a fixed-term contract ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth; read for every fixed-term contract (worker-favourable: the civil law owes the same damages). Art. 96 c. 1: a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) that closes early or reduces the staff for just cause (a dismissal with just cause on the ground closure or justified_reason) pays half of the same pay left (closure_share 0.5): the pay 'che essi avrebbero dovuto percepire per effetto del contratto a termine' is the pay the closure takes away, as art. 97 counts it; half of the pay of the whole contract would pay a closure for just cause in the last week more than art. 97 pays an unjustified one. Another like occupation for the same time and pay owes nothing: the employer states no event. Art. 96 c. 2 (epidemics, left to the unions) is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T10:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T10:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -6981,6 +7139,92 @@
         ],
         "findings": [
           "Art. 199 c. 9 of the 2024 renewal (p. 21) restates the INPS indemnity of the parental leave of D.Lgs. 151/2001 art. 34 as of June 2024; c. 12 owes no employer indemnity during the parental leave, the extra months of arts. 183-184 apart. The census row labels the clause art. 201."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay left to the term of a fixed-term contract ended early, arts. 96-97",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.fixed_term_end"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 96 c. 1 and art. 97 c. 1 (PDF pp. 87-88), read on the page text: the whole pay from the end to the agreed term on an unjustified early end, half of it when a seasonal business closes or reduces the staff for just cause, nothing when the employer gives another like occupation; the 2024 renewal does not replace arts. 95-97."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The seasonal business of art. 89 c. 1",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_options.seasonal_business"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 89 c. 1 (PDF p. 85) defines the aziende di stagione as those with one or more periods of closing to the public in the year."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The supplement of the fixed-term pay in a seasonal business, art. 95",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seasonal_supplement"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 95 c. 1 (PDF p. 87), read on the page text, raises the pay of the fixed-term staff of a seasonal public establishment by 20% for an engagement up to one month, 15% up to two months and 8% beyond, provincial agreements more favourable kept; the 2024 renewal does not replace it."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The compensatory rest of the overtime of a seasonal worker, art. 127",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_fixed_term_only",
+          "work_rules.time_supplements.rest_extension_26ths"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 127 (PDF p. 100), read on the page text: a seasonal worker's overtime may be rested for an equal time at the term in place of the economic treatment of art. 125, the term extended by it and by the permits not taken; the ratei of ferie, 13th and 14th of the part month go by 26ths of a twelfth, the TFR excluded from that criterion; a written opt-out at hire keeps the pay. The 2024 renewal leaves art. 127 in place (it refers to it from art. 135)."
         ]
       }
     ],

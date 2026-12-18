@@ -97,6 +97,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "last_month_paid_days": "ExtraordinaryLeaveEvent.last_month_paid_days",
     "sickness_known_from": "OpeningBalances.sickness_known_from",
     "suspends_accrual": "AbsenceEvent.suspends_accrual",
+    "term_ends_on": "FixedTerm.term_ends_on",
     "tfr_fund": "Employment.tfr_fund",
     "tfr_quotas": "OpeningBalances.tfr_quotas",
     "tfr_treasury_fund": "Employment.tfr_treasury_fund",

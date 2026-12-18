@@ -1,0 +1,79 @@
+"""The pay left to the term of a fixed-term contract and the share owed."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.employment.period.causes import DismissalGround, TerminationCause
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+from ccnl_engine.termination.notice.fixed_term.rules import months_left, owed_share
+
+_D = TerminationCause.DISMISSAL
+_CLOSURE = DismissalGround.CLOSURE
+
+
+@pytest.mark.parametrize(
+    ("ended", "term", "months"),
+    [
+        (date(2026, 8, 15), date(2026, 9, 30), "1.5"),
+        (date(2026, 6, 30), date(2026, 9, 30), "3"),
+        (date(2026, 9, 15), date(2026, 9, 30), "0.5"),
+        (date(2026, 9, 30), date(2026, 9, 30), "0"),
+        (date(2026, 10, 2), date(2026, 9, 30), "0"),
+        (date(2026, 1, 31), date(2026, 3, 15), "1.5"),
+    ],
+    ids=[
+        "month-and-half",
+        "whole-months",
+        "half-month",
+        "at-term",
+        "past-term",
+        "february",
+    ],
+)
+def test_months_left_count_months_and_thirtieths(
+    ended: date, term: date, months: str
+) -> None:
+    """Whole months from the day after the end, then a day a thirtieth."""
+    assert months_left(ended, term) == Decimal(months)
+
+
+def _rule(closure: str | None) -> FixedTermEnd:
+    return FixedTermEnd(
+        closure_share=None if closure is None else Decimal(closure),
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+    )
+
+
+@pytest.mark.parametrize(
+    ("closure", "cause", "just", "ground", "seasonal", "share"),
+    [
+        (None, _D, False, None, False, "1"),
+        ("0.5", _D, False, _CLOSURE, False, "1"),
+        ("0.5", _D, True, _CLOSURE, True, "0.5"),
+        ("0.5", _D, True, DismissalGround.JUSTIFIED_REASON, True, "0.5"),
+        ("0.5", _D, True, _CLOSURE, False, None),
+        ("0.5", _D, True, None, True, None),
+        ("0.5", _D, True, DismissalGround.INCAPACITY, True, None),
+        (None, _D, True, _CLOSURE, True, None),
+        ("0.5", _D, None, _CLOSURE, True, None),
+        ("0.5", TerminationCause.RESIGNATION, False, None, True, None),
+        ("0.5", TerminationCause.MUTUAL_AGREEMENT, None, None, True, None),
+    ],
+)
+def test_the_share_owed(
+    closure: str | None,
+    cause: TerminationCause,
+    just: bool | None,
+    ground: DismissalGround | None,
+    seasonal: bool,
+    share: str | None,
+) -> None:
+    """All on an unjustified dismissal, the closure share on a seasonal closure."""
+    owed = owed_share(_rule(closure), cause, just, ground, seasonal_business=seasonal)
+
+    assert owed == (None if share is None else Decimal(share))

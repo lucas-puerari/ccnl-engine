@@ -22,6 +22,7 @@ from ccnl_engine.compensation.hourly.models import HourlyPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
+from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
 from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
@@ -31,10 +32,7 @@ from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
 from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
 from ccnl_engine.fund.assistance.models import AssistanceContribution
 from ccnl_engine.fund.health.models import ContractualFund, check_share
-from ccnl_engine.fund.models import (
-    ContractualFundContribution,
-    EmployerFund,
-)
+from ccnl_engine.fund.models import ContractualFundContribution, EmployerFund
 from ccnl_engine.fund.solidarity.models import SolidarityFund
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.seniority.models import SeniorityIncrements
@@ -102,7 +100,8 @@ class CCNLParameters(BaseModel):
     tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
     raising the minimo (L. 199/2025);
     ``health_funds``, with their elemento distinto; ``hourly_pay``,
-    ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà).
+    ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà);
+    ``seasonal_supplement`` (seasonal fixed terms, Pubblici esercizi art. 95).
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
@@ -167,6 +166,7 @@ class CCNLParameters(BaseModel):
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
     fixed_term_pay: FixedTermPay | None = None
+    seasonal_supplement: SeasonalSupplement | None = None
     fpls_discontinuity: FplsDiscontinuousWorkers | None = None
     special_pension_fund: SpecialPensionFund | None = None
     renewals: tuple[RenewalAgreement, ...] = ()

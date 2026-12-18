@@ -65,6 +65,11 @@ class MonthCredit(StrEnum):
             art. 225: "i giorni lavorati - determinati in ventiseiesimi -
             ... daranno diritto alla maturazione di un ugual numero di
             ventiseiesimi di un rateo di ... ferie e permessi").
+        TWENTY_SIXTHS_OR_CUMULATED: A month fraction accrues the higher of
+            its twenty-sixths and of the rateos its days newly reach when
+            cumulated: a seasonal fixed term extended by the rest of its
+            overtime (Pubblici Esercizi art. 127 c. 3), never below the
+            CCNL's own count; the balance keeps the days summed.
     """
 
     WHOLE_MONTH = "whole_month"
@@ -72,6 +77,7 @@ class MonthCredit(StrEnum):
     HALF_OR_MORE = "half_or_more"
     CUMULATED = "cumulated"
     TWENTY_SIXTHS = "twenty_sixths"
+    TWENTY_SIXTHS_OR_CUMULATED = "twenty_sixths_or_cumulated"
 
     def credits(self, served_days: int, month_days: int) -> bool:
         """Return whether a month served ``served_days`` days accrues.
@@ -83,6 +89,14 @@ class MonthCredit(StrEnum):
             return served_days >= month_days
         if self is MonthCredit.HALF_OR_MORE:
             return served_days >= HALF_MONTH_DAYS
-        if self in {MonthCredit.CUMULATED, MonthCredit.TWENTY_SIXTHS}:
+        if self in _BY_SHARE:
             return False
         return served_days > HALF_MONTH_DAYS
+
+
+#: The month rules that credit a share of a twelfth, not a whole one.
+_BY_SHARE = frozenset({
+    MonthCredit.CUMULATED,
+    MonthCredit.TWENTY_SIXTHS,
+    MonthCredit.TWENTY_SIXTHS_OR_CUMULATED,
+})

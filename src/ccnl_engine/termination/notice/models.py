@@ -19,6 +19,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
+from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
@@ -175,6 +176,9 @@ class NoticeRules(BaseModel):
             level, the most hours first, then by service.
         apprentice_end_days: Calendar days of notice of a withdrawal at the
             end of an apprenticeship, from its term (FIPE art. 60 c. 4).
+        fixed_term_end: The indemnity of a fixed-term contract ended before
+            its term (Turismo art. 211, Pubblici esercizi arts. 96-97);
+            ``None`` when the CCNL sets none.
         provenance: Source of the clause.
     """
 
@@ -194,6 +198,7 @@ class NoticeRules(BaseModel):
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     training_extensions: tuple[TrainingExtension, ...] = ()
     apprentice_end_days: int | None = Field(default=None, ge=1)
+    fixed_term_end: FixedTermEnd | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
