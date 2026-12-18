@@ -108,6 +108,7 @@ def _decision(result: PeriodResult, capability: str) -> tuple[str, str, Decimal]
     return decision.status.value, decision.reason_code, Decimal(pay)
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 @pytest.mark.parametrize("options", [{}, {PATRON_PERMITS: "holiday"}])
 def test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron(
     options: dict[str, str],
@@ -144,6 +145,7 @@ def test_a_part_time_keeps_the_whole_days() -> None:
     assert balances[_PATRON, 2026].accrued_twelfths == Decimal(80)
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_the_patron_day_accrues_the_ten_hours_at_once() -> None:
     """The month of the patron day credits a whole year of 10 hours."""
     balances = _balances(_run(9, options=_PERMITS))
@@ -196,6 +198,7 @@ def test_a_patron_of_29_february_accrues_in_a_common_year() -> None:
     assert _balances(result)[_PATRON, 2026].accrued_twelfths == Decimal(120)
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_december_pays_the_days_and_hours_left_of_the_year() -> None:
     """The 4.5 days and the patron hours not taken lapse with the December pay."""
     days = LeaveBalance(_DAYS, 2026, Decimal("49.5"), Decimal(12))
@@ -239,6 +242,7 @@ def test_the_days_taken_in_january_come_from_the_new_year() -> None:
     assert balance.taken_twelfths == Decimal(12)
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_the_closing_run_pays_ferie_rounded_days_and_hours() -> None:
     """Gone on 31 October: 10 months of ferie, 18.33 rounded up to 18.5 days."""
     ferie = LeaveBalance(_FERIE, 2026, Decimal(198), Decimal(60))

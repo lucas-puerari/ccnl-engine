@@ -377,6 +377,7 @@ def test_the_complete_ccnls() -> None:
         "lavoro-domestico-non-convivente",
         "legno-arredamento-federlegno",
         "logistica-trasporto-confetra",
+        "logistica-trasporto-confetra-viaggiante",
         "metalmeccanico-artigianato",
         "metalmeccanico-confapi",
         "metalmeccanico-federmeccanica",

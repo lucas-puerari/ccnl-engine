@@ -130,6 +130,9 @@ def _request(
             seniority=replace(_SENIORITY, promotion=SeniorityPromotion(day, "5")),
             period_id=PeriodId(year=day.year, month=day.month),
             employment_period=EmploymentPeriod(hired),
+            level_code="4",
+            roles=None,
+            category=None,
         ),
     )
 

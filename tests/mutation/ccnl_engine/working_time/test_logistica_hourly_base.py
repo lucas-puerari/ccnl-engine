@@ -87,6 +87,7 @@ def test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr() -> Non
     assert "hourly_base[EDR_2021]" not in holiday.inputs
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 @pytest.mark.parametrize("kind", [HolidayWorkKind.SUNDAY, HolidayWorkKind.HOLIDAY])
 def test_the_travelling_staff_take_half_on_sunday_and_holidays(
     kind: HolidayWorkKind,
@@ -116,6 +117,7 @@ def test_the_sunday_of_the_other_workers_takes_its_band() -> None:
     )
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_the_travelling_staff_take_no_night_maggiorazione() -> None:
     """Art. 12 c. 4: the night rates exclude the travelling staff (0%)."""
     result = _run(_VIAGGIANTE, "L110", NightShiftEvent(date(2026, 3, 10), hours=_HOURS))
