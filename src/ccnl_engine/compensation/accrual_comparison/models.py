@@ -34,6 +34,12 @@ class AccrualComparison(StrEnum):
             saranno cumulate [...] un rateo mensile per ogni trenta giorni
             di calendario, nonché per la eventuale frazione residua pari o
             superiore a quindici giorni").
+        WORKING_DAYS_26_OR_CUMULATED: The months served in part accrue the
+            higher of their twenty-sixths (``WORKING_DAYS_26``) and of their
+            days cumulated (``CUMULATED_FRACTIONS``), over the window: a
+            seasonal fixed term extended by the rest of its overtime
+            (Pubblici Esercizi art. 127 c. 3: "tanti ventiseiesimi di un
+            dodicesimo"), never below the CCNL's own count.
         WEEKDAYS_SHARE: A whole month accrues a rateo; a month served in
             part the share of its days from Monday to Friday that accrue,
             the hours of a week spread evenly on five days (CCNL Calzaturiero
@@ -53,6 +59,7 @@ class AccrualComparison(StrEnum):
     DAYS_360 = "days_360"
     SERVICE_DAYS_365 = "service_days_365"
     CUMULATED_FRACTIONS = "cumulated_fractions"
+    WORKING_DAYS_26_OR_CUMULATED = "working_days_26_or_cumulated"
     WEEKDAYS_SHARE = "weekdays_share"
     WHOLE_MONTH = "whole_month"
 

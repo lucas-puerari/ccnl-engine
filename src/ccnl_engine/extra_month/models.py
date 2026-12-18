@@ -34,6 +34,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.models import AccrualComparison
+from ccnl_engine.extra_month.cumulated.rules import cumulated_rateos
 from ccnl_engine.extra_month.days import week_days
 
 if TYPE_CHECKING:
@@ -53,7 +54,6 @@ __all__ = [
     "DEFAULT_MONTH_ACCRUAL_RULE",
     "ExtraMonthAccrual",
     "MonthAccrualRule",
-    "cumulated_rateos",
     "partial_months",
 ]
 
@@ -62,6 +62,10 @@ _SHORTEST_MONTH_DAYS = 28
 _WORKING_DAYS = Decimal(26)
 _MONTH_DAYS_360 = Decimal(30)
 _YEAR_DAYS = Decimal(365)
+_TWENTY_SIXTHS = frozenset({
+    AccrualComparison.WORKING_DAYS_26,
+    AccrualComparison.WORKING_DAYS_26_OR_CUMULATED,
+})
 _DEFAULT_MIN_DAYS = 15
 #: Rule identifier of the engine default threshold.
 DEFAULT_ACCRUAL_RULE_ID = "engine:default_month_accrual_rule"
@@ -72,12 +76,6 @@ _DEFAULT_SOURCE = (
     "quattordicesima ratei; CCNLs differ (some count only fractions above "
     "15 days), so a CCNL whose clause is in the bundle uses that clause."
 )
-
-
-#: Days of a rateo and of the remainder that accrues one more, when the
-#: fractions of month are cumulated.
-_CUMULATED_MONTH_DAYS = 30
-_CUMULATED_HALF = 15
 
 
 @dataclass(frozen=True)
@@ -212,20 +210,30 @@ class MonthAccrualRule:
 
         Returns:
             Zero for a threshold rule; for a day-based rule the sum over
-            the months of their share (:meth:`_month_units`), at most 12.
+            the months of their share (:meth:`_month_units`), the days of a
+            cumulating rule summed, the higher of the two sums under
+            ``working_days_26_or_cumulated``; at most 12.
         """
-        total = Decimal(0)
-        cumulated = 0
+        total, either = Decimal(0), Decimal(0)
+        cumulated, either_days = 0, 0
         for first, last, length in _month_spans(window, ended_on):
             rule = self.at(_month_start(first))
             if not rule.by_working_days:
                 continue
+            days = _accruing_days(first, last, non_accruing_days)
+            part = days if 0 < days < length else 0
             if rule.comparison is AccrualComparison.CUMULATED_FRACTIONS:
-                days = _accruing_days(first, last, non_accruing_days)
-                cumulated += days if 0 < days < length else 0
+                cumulated += part
                 continue
-            total += rule._month_units(first, last, length, non_accruing_days)  # noqa: SLF001
-        return min(total + cumulated_rateos(cumulated), Decimal(_MONTHS_PER_WINDOW))
+            units = rule._month_units(first, last, length, non_accruing_days)  # noqa: SLF001
+            if rule.comparison is AccrualComparison.WORKING_DAYS_26_OR_CUMULATED:
+                either, either_days = either + units, either_days + part
+                continue
+            total += units
+        total += max(either, cumulated_rateos(either_days)) + cumulated_rateos(
+            cumulated
+        )
+        return min(total, Decimal(_MONTHS_PER_WINDOW))
 
     def _month_units(
         self, first: date, last: date, length: int, excluded: frozenset[date]
@@ -245,7 +253,7 @@ class MonthAccrualRule:
             return days * Decimal(_MONTHS_PER_WINDOW) / _YEAR_DAYS
         if not 0 < days < length or mode is AccrualComparison.WHOLE_MONTH:
             return Decimal(0)
-        if mode is AccrualComparison.WORKING_DAYS_26:
+        if mode in _TWENTY_SIXTHS:
             worked = week_days(first, last, excluded)
             return min(Decimal(worked) / _WORKING_DAYS, Decimal(1))
         if mode is AccrualComparison.WEEKDAYS_SHARE:
@@ -255,17 +263,6 @@ class MonthAccrualRule:
         if mode is AccrualComparison.DAYS_365:
             return days * Decimal(_MONTHS_PER_WINDOW) / _YEAR_DAYS
         return min(days / _MONTH_DAYS_360, Decimal(1))
-
-
-def cumulated_rateos(days: int) -> Decimal:
-    """Return the rateos the summed days of the partial months accrue.
-
-    Returns:
-        One rateo for each 30 days and one for a remainder of 15 days or
-        more.
-    """
-    whole, rest = divmod(days, _CUMULATED_MONTH_DAYS)
-    return Decimal(whole + (1 if rest >= _CUMULATED_HALF else 0))
 
 
 def _month_start(first: date) -> date:

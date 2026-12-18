@@ -4567,7 +4567,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "648db7e4b8f6f1a768fe7cbbbe9fde2c58962b82ac6f445aa81de831827ff279",
+    "source_hash": "b9af24593cb12292dd13c0e63f246cd45fb58694db69d0da91af2faeedc57cb1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4986,7 +4986,7 @@
           "section": "Titolo V, Capo III, Art. 127 cc. 3-4 - Riposi compensativi lavoratori stagionali in aziende di stagione",
           "quote": "(3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto."
         },
-        "transformation": "A fixed term whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week), in place of the cumulated fractions of arts. 135 c. 9 and 183-184; the permits keep their rule. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
+        "transformation": "A fixed term whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week). Read for the worker (general criterion of 2026-12-06), the clause never pays less than the cumulated fractions of arts. 135 c. 9 and 183-184 that apply to the other workers: the 13th and the 14th take the higher of the two counts over their window, the ferie the higher credit month by month (the balance keeps only the days summed); the permits keep their rule. The engine is not told why the contract ran past its term: any fixed term ended after term_ends_on is read as extended, which pays no less than the CCNL's own count. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

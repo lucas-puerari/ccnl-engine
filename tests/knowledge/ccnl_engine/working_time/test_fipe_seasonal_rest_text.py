@@ -36,6 +36,17 @@ comunque escluso da tale criterio di computo il trattamento di fine rapporto":
 read for the worker, the TFR keeps its own rule and accrues on the pay of the
 extension: (195.31 + 580.51 + 439.45 + 16.28) / 13.5 = 1,231.55 / 13.5 =
 91.226, EUR 91.23.
+
+Read for the worker, the clause never pays less than the cumulated count the
+CCNL sets for the other workers: each item takes the higher of the two.  A
+worker hired on Monday 15 June has 16 days in June (14 working days, Monday
+to Saturday) and 3 in October: for the 13th the 26ths give (14 + 3) / 26 =
+0.654 of a rateo, the cumulated days 16 + 3 = 19 one rateo (art. 183 c. 2:
+"per la eventuale frazione residua pari o superiore a quindici giorni"), so
+1,692.69 x (3 + 1) / 12 = 564.23, not 1,692.69 x (3 + 17/26) / 12 =
+515.40.  The 14th (from July) has only the 3 October days: 3/26 against
+nothing, 439.45.  The ferie of October take the 3/26, 16.28.  The TFR base is
+195.31 + 564.23 + 439.45 + 16.28 = 1,215.27, / 13.5 = 90.020, EUR 90.02.
 """
 
 from __future__ import annotations
@@ -112,7 +123,7 @@ def _overtime_pay(contract: FixedTerm | Permanent, *, banked: bool) -> Decimal:
     )
 
 
-def _october(term: date) -> PeriodResult:
+def _october(term: date, hired: date = _HIRED) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 10),
@@ -120,7 +131,7 @@ def _october(term: date) -> PeriodResult:
             employment=_employment(
                 _seasonal(term),
                 EmploymentPeriod(
-                    _HIRED, date(2026, 10, 3), TerminationCause.MUTUAL_AGREEMENT
+                    hired, date(2026, 10, 3), TerminationCause.MUTUAL_AGREEMENT
                 ),
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -181,3 +192,20 @@ def test_a_contract_ended_at_its_term_cumulates_the_fractions() -> None:
         Decimal("564.23"),
         Decimal("423.17"),
     ]
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_the_extension_never_pays_less_than_the_cumulated_days() -> None:
+    """Art. 127 c. 3 read for the worker: the higher of 26ths and cumulated days."""
+    result = _october(date(2026, 9, 30), hired=date(2026, 6, 15))
+
+    assert _paid(result, "extra_month_earning") == [
+        Decimal("564.23"),
+        Decimal("439.45"),
+    ]
+    assert Decimal("16.28") in _paid(result, "leave_settlement_item")
+    (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
+    assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
+        Decimal("1215.27"),
+        Decimal("90.02"),
+    )

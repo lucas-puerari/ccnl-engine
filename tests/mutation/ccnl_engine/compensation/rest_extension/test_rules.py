@@ -45,20 +45,20 @@ def test_extended(
 
 
 def test_an_extended_term_accrues_in_26ths() -> None:
-    """Art. 127 c. 3: ratei and ferie of the extended term go by 26ths."""
+    """Art. 127 c. 3: ratei and ferie by 26ths, never below the cumulated days."""
     ccnl = with_rest_extension(
         _FIPE, _term(), EmploymentPeriod(_HIRED, date(2026, 10, 3))
     )
 
     rule = ccnl.parameters.accrual_rule
     assert rule is not None
-    assert rule.comparison is AccrualComparison.WORKING_DAYS_26
+    assert rule.comparison is AccrualComparison.WORKING_DAYS_26_OR_CUMULATED
     assert rule.min_days is None
     assert rule.provenance == _FIPE.work_rules.time_supplements.rest_extension_26ths  # type: ignore[union-attr]
     assert ccnl.parameters.accrual_rule_by_category == {}
     ferie = ccnl.work_rules.leave_rules.ferie_accrual  # type: ignore[union-attr]
     assert ferie is not None
-    assert ferie.month_credit is MonthCredit.TWENTY_SIXTHS
+    assert ferie.month_credit is MonthCredit.TWENTY_SIXTHS_OR_CUMULATED
     permits = ccnl.work_rules.leave_rules.permits  # type: ignore[union-attr]
     assert permits == _FIPE.work_rules.leave_rules.permits  # type: ignore[union-attr]
 
@@ -109,4 +109,7 @@ def test_without_a_ferie_rule_only_the_ratei_change(*, ferie: bool) -> None:
 
     assert ccnl.work_rules == bare.work_rules
     assert ccnl.parameters.accrual_rule is not None
-    assert ccnl.parameters.accrual_rule.comparison is AccrualComparison.WORKING_DAYS_26
+    assert (
+        ccnl.parameters.accrual_rule.comparison
+        is AccrualComparison.WORKING_DAYS_26_OR_CUMULATED
+    )

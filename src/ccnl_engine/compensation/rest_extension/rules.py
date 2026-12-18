@@ -10,9 +10,16 @@ quante sono le giornate risultanti."
 
 A fixed-term contract whose last day (``EmploymentPeriod.ended_on``) is past
 its agreed term (``FixedTerm.term_ends_on``) is so extended: its 13th, 14th
-and ferie count a fraction of a month in twenty-sixths, in place of the rule
+and ferie count a fraction of a month in twenty-sixths.  Read for the worker
+(general criterion of 2026-12-06), the clause never pays less than the rule
 the CCNL sets for the other workers (cumulated fractions, arts. 135 and
-183-184).  The permits and the TFR keep their own rules (c. 4).
+183-184): each item takes the higher of the two counts, the 13th and the
+14th over their window, the ferie month by month (the balance keeps only the
+days summed).  The permits and the TFR keep their own rules (c. 4).
+
+The engine is not told why the contract ran past its term: any fixed term
+ended after ``term_ends_on`` is read as extended by the rest, which pays no
+less than the CCNL's own count.
 """
 
 from __future__ import annotations
@@ -52,7 +59,8 @@ def with_rest_extension(
     Returns:
         ``ccnl`` unchanged unless its time supplements carry the clause of
         the extension and the contract is extended; then a copy whose 13th
-        and 14th and ferie count a fraction of a month in twenty-sixths.
+        and 14th and ferie count a fraction of a month by the higher of its
+        twenty-sixths and of the days cumulated.
     """
     rules = ccnl.work_rules
     supplements = None if rules is None else rules.time_supplements
@@ -60,7 +68,8 @@ def with_rest_extension(
     if rules is None or source is None or not extended(contract, period):
         return ccnl
     accrual = ExtraMonthAccrualRule(
-        comparison=AccrualComparison.WORKING_DAYS_26, provenance=source
+        comparison=AccrualComparison.WORKING_DAYS_26_OR_CUMULATED,
+        provenance=source,
     )
     parameters = ccnl.parameters.model_copy(
         update={"accrual_rule": accrual, "accrual_rule_by_category": {}}
@@ -68,7 +77,7 @@ def with_rest_extension(
     leave = rules.leave_rules
     if leave is not None and leave.ferie_accrual is not None:
         ferie = leave.ferie_accrual.model_copy(
-            update={"month_credit": MonthCredit.TWENTY_SIXTHS}
+            update={"month_credit": MonthCredit.TWENTY_SIXTHS_OR_CUMULATED}
         )
         rules = rules.model_copy(
             update={"leave_rules": leave.model_copy(update={"ferie_accrual": ferie})}
