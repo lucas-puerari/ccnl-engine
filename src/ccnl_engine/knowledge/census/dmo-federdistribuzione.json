@@ -287,9 +287,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/dmo-federdistribuzione:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher level while assigned higher duties; make permanent after 3–6 months by level."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[dmo-federdistribuzione]"
+      ],
+      "remediation": "Recheck art. 100 (the pay of the duties done, definitive after 3 to 6 months by level); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "base_salary_minimum_levels_2026_2027",

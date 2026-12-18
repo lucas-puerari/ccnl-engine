@@ -1099,9 +1099,11 @@
       "discriminant": "operai",
       "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/operai per Art. 68 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-operaio]"
+      ],
+      "remediation": "Recheck art. 68 (the pay of the higher category for the time of the duties) at the next renewal"
     },
     {
       "id": "higher_duties_operai_40_days",
@@ -3777,9 +3779,11 @@
       "discriminant": "higher_duty",
       "rule": "ccnl/legno-arredamento-federlegno:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/higher_duty per Art. 17 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-impiegato]"
+      ],
+      "remediation": "Recheck art. 17 (the pay of the duties done); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "worker_category_level_mapping",

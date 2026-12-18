@@ -193,9 +193,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/metalmeccanico-confapi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher-duty temporary pay and classification threshold; collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[metalmeccanico-confapi]"
+      ],
+      "remediation": "Recheck art. 12 (a sum not below the difference from the higher category, definitive after the days the clause sets); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "base_salary_hourly_divisor_173",

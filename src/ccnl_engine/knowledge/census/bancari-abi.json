@@ -376,9 +376,11 @@
       "discriminant": "temporary_higher_area",
       "rule": "ccnl/bancari-abi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay difference for temporary higher-area duties. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[bancari-abi]"
+      ],
+      "remediation": "Recheck art. 99 c. 5 (the difference for the period of the higher duties) at the next renewal"
     },
     {
       "id": "base_salary_transition_ad_personam",

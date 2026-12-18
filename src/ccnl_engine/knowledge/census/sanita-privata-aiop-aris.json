@@ -920,9 +920,11 @@
       "discriminant": "temporary",
       "rule": "ccnl/sanita-privata-aiop-aris:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/temporary from Art. 15 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[sanita-privata-aiop-aris]"
+      ],
+      "remediation": "Recheck art. 15 (the pay of the higher position for the whole assignment); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "home_care_allowance_a_b_initial_2_58",

@@ -853,9 +853,11 @@
       "discriminant": "higher_band",
       "rule": "ccnl/telecomunicazioni-asstel:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher band pay for assignment including six-month consolidation. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[telecomunicazioni-asstel]"
+      ],
+      "remediation": "Recheck art. 24 c. 4 (the pay of the higher band from 1 July 2026, consolidated on confirmation after six months); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "legacy_bonus_crm_225_twice_2021",
