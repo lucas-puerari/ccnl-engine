@@ -1,0 +1,70 @@
+"""Alimentari arts. 31 and 51, the hourly quota over 173, PDF pp. 85 and 117.
+
+Art. 31: the premiums "debbono essere applicate sulla quota oraria di
+retribuzione ottenuta dividendo per 173 la retribuzione mensile di fatto (e
+cioè minimo tabellare, ex indennità di contingenza, eventuali scatti di
+anzianità, eventuale superminimo, eventuale aumento individuale)".  Art. 51
+lettera A b): the unpaid normal hours "saranno calcolate dividendo per 173
+la retribuzione mensile e da questa detratte".  The E.D.R. and the I.A.R.
+(which "incide esclusivamente su tredicesima, quattordicesima e T.F.R.")
+stay out.  Level 3, March 2026, no step: (1566.16 + 522.32) / 173
+= 12.0721 an hour.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.results import PeriodResult
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
+from ccnl_engine.working_time.event_kinds import OvertimeKind
+from ccnl_engine.working_time.inputs import OvertimeEvent
+
+
+def _event_item(event: OvertimeEvent | AbsenceEvent) -> tuple[str, Decimal]:
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50), subsector="carni"),
+            period_id=PeriodId(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="alimentari-federalimentare",
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            opening_state=PeriodState.zero(),
+            events=(event,),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    (item,) = [i for i in result.pay_items if i.item_id.endswith("_evt0")]
+    return item.kind, item.amount
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_overtime_takes_the_quota_over_173() -> None:
+    """Two day overtime hours at 45%: 2 x 12.0721 x 1.45 = 35.01."""
+    event = OvertimeEvent(
+        date(2026, 3, 10), hours=Decimal(2), kind=OvertimeKind.WEEKDAY
+    )
+
+    assert _event_item(event)[1] == Decimal("35.01")
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_unpaid_hours_are_deducted_over_173() -> None:
+    """Three unpaid hours: 3 x 12.0721 = 36.22 deducted."""
+    event = AbsenceEvent(date(2026, 3, 11), hours=Decimal(3))
+
+    assert _event_item(event) == ("absence_deduction", Decimal("36.22"))

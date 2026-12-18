@@ -26,6 +26,7 @@ def _track(slug: str, name: str) -> list[tuple[int, Decimal]]:
     return [(p.months_from, p.percentage) for p in periods]
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 @pytest.mark.parametrize(
     ("name", "expected"),
     [

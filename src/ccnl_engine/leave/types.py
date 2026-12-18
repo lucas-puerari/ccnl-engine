@@ -60,12 +60,18 @@ class MonthCredit(StrEnum):
             one twelfth for every thirty, and one for a residue of fifteen or
             more (FIPE art. 114 c. 13 and art. 135 c. 9: "le frazioni di mese
             saranno cumulate"); the balance keeps the days summed.
+        TWENTY_SIXTHS: A month fraction accrues the share of a twelfth its
+            working days served make in twenty-sixths, six a week (Turismo
+            art. 225: "i giorni lavorati - determinati in ventiseiesimi -
+            ... daranno diritto alla maturazione di un ugual numero di
+            ventiseiesimi di un rateo di ... ferie e permessi").
     """
 
     WHOLE_MONTH = "whole_month"
     MORE_THAN_HALF = "more_than_half"
     HALF_OR_MORE = "half_or_more"
     CUMULATED = "cumulated"
+    TWENTY_SIXTHS = "twenty_sixths"
 
     def credits(self, served_days: int, month_days: int) -> bool:
         """Return whether a month served ``served_days`` days accrues.
@@ -77,6 +83,6 @@ class MonthCredit(StrEnum):
             return served_days >= month_days
         if self is MonthCredit.HALF_OR_MORE:
             return served_days >= HALF_MONTH_DAYS
-        if self is MonthCredit.CUMULATED:
+        if self in {MonthCredit.CUMULATED, MonthCredit.TWENTY_SIXTHS}:
             return False
         return served_days > HALF_MONTH_DAYS
