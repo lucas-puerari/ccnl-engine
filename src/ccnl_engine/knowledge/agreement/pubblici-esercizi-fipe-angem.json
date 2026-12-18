@@ -4492,7 +4492,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3d9455b92cf3245198a554e669cf3b5f9fc3b98e65065a50cd9f507bdc611daa",
+    "source_hash": "8a03c751a5febca23686a7282278000648f6bed51e93fbe5b7262f90761a3692",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5505,6 +5505,7 @@
           "days": 20
         }
       ],
+      "apprentice_end_days": 30,
       "provenance": {
         "status": "verified",
         "location": {
@@ -5520,7 +5521,7 @@
           "section": "Titolo VII, Capo II, Art. 208 - Preavviso; Art. 209 - Indennità sostitutiva del preavviso",
           "quote": "(1) Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni b) oltre i 5 anni e fino a 10 anni di servizio compiuti: livelli preavviso A e B cinque mesi 1 tre mesi 2 e 3 45 giorni 4 e 5 30 giorni 6S, 6 e 7 20 giorni c) oltre i 10 anni di servizio compiuti: livelli preavviso A e B sei mesi 1 quattro mesi 2 e 3 due mesi 4 e 5 45 giorni 6S, 6 e 7 20 giorni [...] (1) Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione salvo quanto diversamente previsto per i pubblici esercizi all'articolo 179."
         },
-        "transformation": "Art. 208 (OCR of the signed scan, checked on the page image): 'fino a 5 anni' is up to 60 months of service, 'oltre i 5 anni e fino a 10' up to 120, 'oltre i 10 anni' any longer; levels A and B are the quadri Qa and Qb of this file: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; the same for dismissal and resignation. Art. 209 pays 'la normale retribuzione' of the whole notice: a notice of months is that many monthly pays; a notice of days is the pay of those days.",
+        "transformation": "Art. 208 (OCR of the signed scan, checked on the page image): 'fino a 5 anni' is up to 60 months of service, 'oltre i 5 anni e fino a 10' up to 120, 'oltre i 10 anni' any longer; levels A and B are the quadri Qa and Qb of this file: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; the same for dismissal and resignation. Art. 209 pays 'la normale retribuzione' of the whole notice: a notice of months is that many monthly pays; a notice of days is the pay of those days. Art. 60 c. 4 (PDF p. 70, read on the page image): at the end of the apprenticeship either party may withdraw 'con un preavviso di trenta giorni decorrente dal medesimo termine' (apprentice_end_days 30), the band of the level aside; a notice not given is paid by art. 209.",
         "note": "Art. 179 c. 2 measures the indemnity of the staff paid by a service percentage (percentualisti) on art. 2121 c.c.; the engine does not model the percentage pay. The renewal of 5 June 2024 cited by this file does not amend Art. 208.",
         "extraction": {
           "method": "ai",
@@ -6629,6 +6630,27 @@
         ],
         "findings": [
           "Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-apprentice-end-notice",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of a withdrawal at the end of an apprenticeship",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.apprentice_end_days"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal."
         ]
       }
     ],

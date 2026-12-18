@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.workdays import period_of
 
@@ -48,6 +49,11 @@ def resignation_period(
         The period, ``None`` when the CCNL or the seniority does not give
         the band.
     """
+    special = apprentice_end_period(
+        event, terms, TerminationCause.RESIGNATION, terms.ended_on
+    )
+    if special is not None:
+        return special
     rules, seniority = terms.rules, terms.seniority
     if rules is None or seniority is None:
         return None

@@ -1,0 +1,88 @@
+"""The notice of a withdrawal at the end of an apprenticeship, on stub terms."""
+
+from __future__ import annotations
+
+from datetime import date
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.events import NoticeIndemnityEvent
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
+
+if TYPE_CHECKING:
+    from ccnl_engine.termination.notice.services import NoticeTerms
+
+_END = date(2026, 3, 31)
+_D = TerminationCause.DISMISSAL
+
+
+def _terms(
+    *, days: int | None = 30, end: date | None = _END, rules: bool = True
+) -> NoticeTerms:
+    return cast(
+        "NoticeTerms",
+        SimpleNamespace(
+            rules=SimpleNamespace(apprentice_end_days=days) if rules else None,
+            training_ended_on=end,
+            level="4",
+            holidays=None,
+            absences=(),
+        ),
+    )
+
+
+def test_the_days_run_from_the_day_after_the_end_of_training() -> None:
+    """30 days from 1 April, of the band of the level and the cause."""
+    period = apprentice_end_period(
+        NoticeIndemnityEvent(date(2026, 3, 10)), _terms(), _D, _END
+    )
+
+    assert period is not None
+    assert (period.first_day, period.last_day) == (date(2026, 4, 1), date(2026, 4, 30))
+    assert period.band.levels == ("4",)
+    assert period.band.causes == (_D,)
+    assert period.band.days == 30
+
+
+@pytest.mark.parametrize(
+    ("received", "ended"),
+    [(_END, _END), (date(2026, 3, 10), None), (date(2026, 3, 10), date(2026, 5, 15))],
+    ids=["act-on-the-last-day", "end-not-stated", "ends-after-the-term"],
+)
+def test_an_act_by_the_term_and_an_end_from_it_withdraw_at_the_term(
+    received: date, ended: date | None
+) -> None:
+    """The act on the last day of training still counts."""
+    period = apprentice_end_period(NoticeIndemnityEvent(received), _terms(), _D, ended)
+
+    assert period is not None
+    assert period.first_day == date(2026, 4, 1)
+
+
+@pytest.mark.parametrize(
+    ("terms", "received", "ended"),
+    [
+        (_terms(rules=False), date(2026, 3, 10), _END),
+        (_terms(days=None), date(2026, 3, 10), _END),
+        (_terms(end=None), date(2026, 3, 10), _END),
+        (_terms(), date(2026, 4, 1), date(2026, 5, 1)),
+        (_terms(), date(2026, 2, 1), date(2026, 3, 30)),
+    ],
+    ids=[
+        "no-ccnl-notice",
+        "no-days-in-the-ccnl",
+        "no-training-end",
+        "act-after-the-term",
+        "ends-before-the-term",
+    ],
+)
+def test_no_notice_of_the_term(
+    terms: NoticeTerms, received: date, ended: date | None
+) -> None:
+    """The bands of the level then apply."""
+    assert (
+        apprentice_end_period(NoticeIndemnityEvent(received), terms, _D, ended) is None
+    )

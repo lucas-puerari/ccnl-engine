@@ -33,16 +33,15 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
-from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.inputs import employer_owes
 from ccnl_engine.termination.notice.selection import (
     NOTICE,
-    _band,
+    _employer_period,
     _issue,
     _unstated,
     _week_issues,
 )
-from ccnl_engine.termination.notice.workdays import period_months, period_of
+from ccnl_engine.termination.notice.workdays import period_months
 from ccnl_engine.termination.notice.worker import in_probation, resignation_period
 from ccnl_engine.types import present
 
@@ -217,19 +216,11 @@ def _handle_notice_indemnity(
         )
     if not employer_owes(cause, just_cause):
         return _resignation(event, terms, inputs, ended, cause)
-    found = _band(event, terms)
+    found = _employer_period(event, terms, cause, ended)
     if isinstance(found, EventEffect):
         return found
-    band, months = found
-    rules = present(terms.rules)  # a band comes from the CCNL notice
-    starts = rules.start_of(band, event.received_on)
-    period = deferred(
-        lambda day: period_of(
-            band, day, starts, terms.week_days, terms.holidays, terms.absences
-        ),
-        event.received_on,
-        terms.deferral if cause is TerminationCause.DISMISSAL else (),
-    )
+    period, months = found
+    rules, band = present(terms.rules), period.band  # a period has a CCNL notice
     unworked = period.unworked_days(ended)
     pays = period_months(period, terms.week_days)
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
