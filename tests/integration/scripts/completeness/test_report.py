@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """44 CCNLs have a survey; every census is still open: none is complete."""
+    """45 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 92
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 91
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "alimentari-federalimentare",
         "autoferrotranvieri-internavigatori",
@@ -400,6 +400,7 @@ def test_the_complete_ccnls() -> None:
         "turismo-confesercenti",
         "turismo-federalberghi",
         "uneba-uneba",
+        "universita-aran",
         "vigilanza-privata-assiv",
     ]
 
