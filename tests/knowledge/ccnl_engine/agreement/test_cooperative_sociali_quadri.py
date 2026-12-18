@@ -45,6 +45,7 @@ def _allowances(level: str, roles: frozenset[str]) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("cooperative-sociali")
 @pytest.mark.parametrize(
     ("level", "role", "function", "professional"),
     [

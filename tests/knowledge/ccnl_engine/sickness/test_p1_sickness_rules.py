@@ -17,6 +17,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
@@ -29,6 +31,7 @@ def _rules(slug: str) -> CCNLWorkRules:
     return rules
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 def test_sanita_privata_sickness_is_paid_in_full_for_a_year_in_four() -> None:
     """100% net from the first day, 365 days in four years, comporto 540."""
     sickness = _rules("sanita-privata-aiop-aris").sickness_rules
@@ -44,6 +47,7 @@ def test_sanita_privata_sickness_is_paid_in_full_for_a_year_in_four() -> None:
     assert sickness.cumulation.reduced_integration_rate == Decimal(0)
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 def test_sanita_privata_ferie_include_the_festivita_soppresse() -> None:
     """30 working days plus 4."""
     leave = _rules("sanita-privata-aiop-aris").leave_rules

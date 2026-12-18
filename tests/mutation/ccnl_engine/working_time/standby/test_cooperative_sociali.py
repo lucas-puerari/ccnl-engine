@@ -45,6 +45,7 @@ def _standby(result: PeriodResult) -> list[Decimal | None]:
     return [d.amount for d in result.decisions if d.capability == "standby"]
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_turns_and_nights_pay_the_ccnl_amounts() -> None:
     """A 4-hour turn 6.20, a 12-hour turn 18.60, three nights 60.00."""
     result = _run(
