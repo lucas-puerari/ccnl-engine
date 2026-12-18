@@ -27,6 +27,7 @@ from ccnl_engine.sickness.cumulation.year.cap import year_capped
 from ccnl_engine.sickness.cumulation.year.count import count_day
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
 from ccnl_engine.sickness.cumulation.year.serious import serious_rate
+from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
 from ccnl_engine.sickness.day.episode_extension import (
     disability_limit,
     disability_window,
@@ -271,8 +272,9 @@ class YearTreatment:
             window
         )
         serious = serious_rate(self, day, count)
+        vertical = vertical_beyond(self, day)
         treatment = CcnlDay(
-            beyond_comporto=count > limit or summed,
+            beyond_comporto=count > limit or summed if vertical is None else vertical,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
         )

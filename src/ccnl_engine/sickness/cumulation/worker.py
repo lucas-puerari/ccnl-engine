@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
+    from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.seniority.inputs import SeniorityFact
 
@@ -36,6 +37,8 @@ class SicknessWorker:
         contract_months: Planned length in months of a fixed-term contract
             (``FixedTerm.planned_months``) or of an apprenticeship
             (``Apprentice.programme_months``); ``None`` when not stated.
+        work_pattern: Days and months of a vertical or mixed part time;
+            ``None`` for a horizontal part time or a full time.
     """
 
     seniority: SeniorityFact | None = None
@@ -49,6 +52,7 @@ class SicknessWorker:
     holidays: NationalHolidays | None = None
     disabled: bool | None = None
     contract_months: int | None = None
+    work_pattern: WorkPattern | None = None
 
 
 @dataclass(frozen=True)
@@ -102,4 +106,5 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
         contract_months=getattr(
             contract, "planned_months", getattr(contract, "programme_months", None)
         ),
+        work_pattern=request.work_pattern,
     )
