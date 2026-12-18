@@ -993,7 +993,7 @@
       "calculation": "src/ccnl_engine: pension_fund",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds: match all amounts, scope and dates against text 0 p. 63; collect a variant-specific test."
+      "remediation": "Art. 50 lists the elements of the monthly base; the engine uses the TFR base of the twelve monthly payments (tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py), which also holds the EDRs of 2011 and 2021. Implement when a fund base of listed monthly elements exists."
     },
     {
       "id": "relocation_allowance_worker_family_rent",
