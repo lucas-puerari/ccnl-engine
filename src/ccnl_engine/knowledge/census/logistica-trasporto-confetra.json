@@ -1,5 +1,1385 @@
 {
   "schema_version": 1,
   "ccnl_id": "logistica-trasporto-confetra",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_day_week",
+      "institute": "annual_leave",
+      "variant": "five_day_week",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24"
+      },
+      "discriminant": "five_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days: match all amounts, scope and dates against text 0 p. 45; collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_legacy_warehouse",
+      "institute": "annual_leave",
+      "variant": "legacy_warehouse",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 norma transitoria"
+      },
+      "discriminant": "legacy_warehouse",
+      "rule": "ccnl/logistica-trasporto-confetra:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/legacy_warehouse per Art. 24 norma transitoria (text 0 p. 46), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "annual_leave_six_day_week",
+      "institute": "annual_leave",
+      "variant": "six_day_week",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24"
+      },
+      "discriminant": "six_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days: match all amounts, scope and dates against text 0 p. 45; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_artisan_profiles",
+      "institute": "base_salary",
+      "variant": "apprentice_artisan_profiles",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 57 tabella B"
+      },
+      "discriminant": "apprentice_artisan_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[profili_artigiani]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_p1_tracks.py::test_logistica_tabella_b"
+      ],
+      "remediation": "Recheck the linked collected node against this clause when source changes."
+    },
+    {
+      "id": "base_salary_apprentice_general",
+      "institute": "base_salary",
+      "variant": "apprentice_general",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 57 tabella A"
+      },
+      "discriminant": "apprentice_general",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[standard]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#apprenticeship[standard]: match all amounts, scope and dates against text 0 p. 75; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_artisan_over_29_rehire",
+      "institute": "base_salary",
+      "variant": "artisan_over_29_rehire",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione artigiana art. 5"
+      },
+      "discriminant": "artisan_over_29_rehire",
+      "rule": "ccnl/logistica-trasporto-confetra:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/artisan_over_29_rehire per Sezione artigiana art. 5 (text 0 p. 108), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "base_salary_daily_divisor_five_days",
+      "institute": "base_salary",
+      "variant": "daily_divisor_five_days",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61"
+      },
+      "discriminant": "daily_divisor_five_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_daily_divisor_six_days",
+      "institute": "base_salary",
+      "variant": "daily_divisor_six_days",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61"
+      },
+      "discriminant": "daily_divisor_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_general_2026_2027",
+      "institute": "base_salary",
+      "variant": "general_2026_2027",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Minimi/EPA"
+      },
+      "discriminant": "general_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary: match all amounts, scope and dates against text 0 p. 80; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 7"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/logistica-trasporto-confetra:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/higher_duties per Art. 7 (text 0 p. 27), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_junior_cutoff",
+      "institute": "base_salary",
+      "variant": "junior_cutoff",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 6"
+      },
+      "discriminant": "junior_cutoff",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[6J].transition_to",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_level_transition.py::test_junior_pay_and_cutoff"
+      ],
+      "remediation": "Recheck the linked collected node against this clause when source changes."
+    },
+    {
+      "id": "base_salary_third_element_pre_1981",
+      "institute": "base_salary",
+      "variant": "third_element_pre_1981",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 nota"
+      },
+      "discriminant": "third_element_pre_1981",
+      "rule": "ccnl/logistica-trasporto-confetra:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/third_element_pre_1981 per Art. 61 nota (text 0 p. 86), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_artisan_ebna_fsba",
+      "institute": "bilateral_funds",
+      "variant": "artisan_ebna_fsba",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione artigiana art. 1"
+      },
+      "discriminant": "artisan_ebna_fsba",
+      "rule": "ccnl/logistica-trasporto-confetra:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/artisan_ebna_fsba per Sezione artigiana art. 1 (text 0 p. 106), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_ebilog",
+      "institute": "bilateral_funds",
+      "variant": "ebilog",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 52"
+      },
+      "discriminant": "ebilog",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the actual Ebilog contributions (employer €3.50 and worker €0.50 monthly) in engine output, not merely a health-fund record; collect an exact contribution test."
+    },
+    {
+      "id": "board_lodging_free_employer_required",
+      "institute": "board_lodging",
+      "variant": "free_employer_required",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "free_employer_required",
+      "rule": "ccnl/logistica-trasporto-confetra:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/free_employer_required per Art. 28 (text 0 p. 47), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_cooperative_optional",
+      "institute": "bonus_pdr",
+      "variant": "cooperative_optional",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Accordo cooperazione"
+      },
+      "discriminant": "cooperative_optional",
+      "rule": "ccnl/logistica-trasporto-confetra:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/cooperative_optional per Accordo cooperazione (text 0 p. 120), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_local_results",
+      "institute": "bonus_pdr",
+      "variant": "local_results",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 38"
+      },
+      "discriminant": "local_results",
+      "rule": "ccnl/logistica-trasporto-confetra:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/local_results per Art. 38 (text 0 p. 56), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "cash_handling_cassiere_and_others",
+      "institute": "cash_handling",
+      "variant": "cassiere_and_others",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 15"
+      },
+      "discriminant": "cassiere_and_others",
+      "rule": "ccnl/logistica-trasporto-confetra:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling/cassiere_and_others per Art. 15 (text 0 p. 40), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_damage_caps_and_fifths",
+      "institute": "disciplinary_deduction",
+      "variant": "damage_caps_and_fifths",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 32"
+      },
+      "discriminant": "damage_caps_and_fifths",
+      "rule": "ccnl/logistica-trasporto-confetra:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/damage_caps_and_fifths per Art. 32 (text 0 p. 50), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "equalisation_element_without_territorial_agreement",
+      "institute": "equalisation_element",
+      "variant": "without_territorial_agreement",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 38"
+      },
+      "discriminant": "without_territorial_agreement",
+      "rule": "ccnl/logistica-trasporto-confetra:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/without_territorial_agreement per Art. 38 (text 0 p. 56), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_artisan_non_bilateral",
+      "institute": "fixed_allowance",
+      "variant": "artisan_non_bilateral",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione artigiana art. 1"
+      },
+      "discriminant": "artisan_non_bilateral",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/artisan_non_bilateral per Sezione artigiana art. 1 (text 0 p. 106), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_artisan_sanarti_failure",
+      "institute": "fixed_allowance",
+      "variant": "artisan_sanarti_failure",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione artigiana art. 2"
+      },
+      "discriminant": "artisan_sanarti_failure",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/artisan_sanarti_failure per Sezione artigiana art. 2 (text 0 p. 107), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_changed_schedule_week",
+      "institute": "fixed_allowance",
+      "variant": "changed_schedule_week",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9"
+      },
+      "discriminant": "changed_schedule_week",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/changed_schedule_week per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_ear_non_bilateral",
+      "institute": "fixed_allowance",
+      "variant": "ear_non_bilateral",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 52"
+      },
+      "discriminant": "ear_non_bilateral",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules: match all amounts, scope and dates against text 0 p. 65; collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_edr_2011_cohort",
+      "institute": "fixed_allowance",
+      "variant": "edr_2011_cohort",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 60"
+      },
+      "discriminant": "edr_2011_cohort",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2011]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only selected levels/tenure cells have a collected test: compare all levels, tenure bands and cohorts to the cited page, then collect variant-wide tests."
+    },
+    {
+      "id": "fixed_allowance_edr_2021_non_travelling",
+      "institute": "fixed_allowance",
+      "variant": "edr_2021_non_travelling",
+      "source": {
+        "document_id": "confetra-accordo-2021-05-18",
+        "section": "AUMENTI, punto 3"
+      },
+      "discriminant": "non-travelling level and monthly payment; 13 months, excludes other contractual institutes",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2021]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[3S-10.00-10.00]",
+        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[Q-12.80-12.89]",
+        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[6-8.26-8.26]"
+      ],
+      "remediation": "Only 3S amount (10 EUR) is directly established by the read 2021 agreement; other level amounts and thirteen-month/exclusion behavior require comparison with consolidated tables, so downgrade to unverified pending that reading."
+    },
+    {
+      "id": "fixed_allowance_fixed_term_overrun",
+      "institute": "fixed_allowance",
+      "variant": "fixed_term_overrun",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 55"
+      },
+      "discriminant": "fixed_term_overrun",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/fixed_term_overrun per Art. 55 (text 0 p. 68), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_flexibility_day",
+      "institute": "fixed_allowance",
+      "variant": "flexibility_day",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9"
+      },
+      "discriminant": "flexibility_day",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/flexibility_day per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_legacy_warehouse_ad_personam",
+      "institute": "fixed_allowance",
+      "variant": "legacy_warehouse_ad_personam",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato ex fondo"
+      },
+      "discriminant": "legacy_warehouse_ad_personam",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/legacy_warehouse_ad_personam per Allegato ex fondo (text 0 p. 123), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_quadri_function",
+      "institute": "fixed_allowance",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 6"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[Q].fixed_allowances[IND_FUN]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_logistica_hourly_base.py::test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr"
+      ],
+      "remediation": "Recheck the linked collected node against this clause when source changes."
+    },
+    {
+      "id": "fixed_allowance_special_transport",
+      "institute": "fixed_allowance",
+      "variant": "special_transport",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 45"
+      },
+      "discriminant": "special_transport",
+      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/special_transport per Art. 45 (text 0 p. 61), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "fourteenth_month_june_and_prorated",
+      "institute": "fourteenth_month",
+      "variant": "june_and_prorated",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 19"
+      },
+      "discriminant": "june_and_prorated",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months: match all amounts, scope and dates against text 0 p. 42; collect a variant-specific test."
+    },
+    {
+      "id": "healthcare_fund_artisan_sanarti",
+      "institute": "healthcare_fund",
+      "variant": "artisan_sanarti",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione artigiana art. 2"
+      },
+      "discriminant": "artisan_sanarti",
+      "rule": "ccnl/logistica-trasporto-confetra:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement healthcare_fund/artisan_sanarti per Sezione artigiana art. 2 (text 0 p. 107), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "healthcare_fund_sanilog",
+      "institute": "healthcare_fund",
+      "variant": "sanilog",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 51"
+      },
+      "discriminant": "sanilog",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: healthcare_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds needs an exact collected node testing the actual contribution/notice amount and eligibility against text, not just a declared limitation or the absence of an impiegato rule."
+    },
+    {
+      "id": "maternity_section_one",
+      "institute": "maternity",
+      "variant": "section_one",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 64"
+      },
+      "discriminant": "section_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity: match all amounts, scope and dates against text 0 p. 90; collect a variant-specific test."
+    },
+    {
+      "id": "meal_allowance_warehouse_six_cents",
+      "institute": "meal_allowance",
+      "variant": "warehouse_six_cents",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 75"
+      },
+      "discriminant": "warehouse_six_cents",
+      "rule": "ccnl/logistica-trasporto-confetra:meal_allowance",
+      "calculation": "meal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_allowance/warehouse_six_cents per Art. 75 (text 0 p. 94), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "night_work_guard_shift_and_other",
+      "institute": "night_work",
+      "variant": "guard_shift_and_other",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 12"
+      },
+      "discriminant": "guard_shift_and_other",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 38; collect a variant-specific test."
+    },
+    {
+      "id": "night_work_port_warehouse_hours",
+      "institute": "night_work",
+      "variant": "port_warehouse_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 12"
+      },
+      "discriminant": "port_warehouse_hours",
+      "rule": "ccnl/logistica-trasporto-confetra:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/port_warehouse_hours per Art. 12 (text 0 p. 38), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "on_call_section_one_company_rate",
+      "institute": "on_call",
+      "variant": "section_one_company_rate",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 67"
+      },
+      "discriminant": "section_one_company_rate",
+      "rule": "ccnl/logistica-trasporto-confetra:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/section_one_company_rate per Art. 67 (text 0 p. 91), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "on_call_warehouse_monthly_and_callout",
+      "institute": "on_call",
+      "variant": "warehouse_monthly_and_callout",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 76"
+      },
+      "discriminant": "warehouse_monthly_and_callout",
+      "rule": "ccnl/logistica-trasporto-confetra:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/warehouse_monthly_and_callout per Art. 76 (text 0 p. 95), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "overtime_cooperative_quarter",
+      "institute": "overtime",
+      "variant": "cooperative_quarter",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Cooperazione art. 9"
+      },
+      "discriminant": "cooperative_quarter",
+      "rule": "ccnl/logistica-trasporto-confetra:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/cooperative_quarter per Cooperazione art. 9 (text 0 p. 98), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "overtime_flexible_hours",
+      "institute": "overtime",
+      "variant": "flexible_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9"
+      },
+      "discriminant": "flexible_hours",
+      "rule": "ccnl/logistica-trasporto-confetra:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/flexible_hours per Art. 9 (text 0 p. 29), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "overtime_legacy_warehouse_flex",
+      "institute": "overtime",
+      "variant": "legacy_warehouse_flex",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 69"
+      },
+      "discriminant": "legacy_warehouse_flex",
+      "rule": "ccnl/logistica-trasporto-confetra:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/legacy_warehouse_flex per Art. 69 (text 0 p. 92), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "overtime_normal_bands",
+      "institute": "overtime",
+      "variant": "normal_bands",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13"
+      },
+      "discriminant": "normal_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands: match all amounts, scope and dates against text 0 p. 39; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_section_one_flex",
+      "institute": "overtime",
+      "variant": "section_one_flex",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 59"
+      },
+      "discriminant": "section_one_flex",
+      "rule": "ccnl/logistica-trasporto-confetra:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/section_one_flex per Art. 59 (text 0 p. 84), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "overtime_sixth_day",
+      "institute": "overtime",
+      "variant": "sixth_day",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13"
+      },
+      "discriminant": "sixth_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands: match all amounts, scope and dates against text 0 p. 39; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_tenth_hour",
+      "institute": "overtime",
+      "variant": "tenth_hour",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9"
+      },
+      "discriminant": "tenth_hour",
+      "rule": "ccnl/logistica-trasporto-confetra:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/tenth_hour per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 14"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/abolished_holidays per Art. 14 (text 0 p. 40), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_birth_and_marriage",
+      "institute": "paid_leave",
+      "variant": "birth_and_marriage",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 20"
+      },
+      "discriminant": "birth_and_marriage",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/birth_and_marriage per Art. 20 (text 0 p. 43), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 48"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/gender_violence per Art. 48 (text 0 p. 63), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_medical_bereavement_care",
+      "institute": "paid_leave",
+      "variant": "medical_bereavement_care",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 20"
+      },
+      "discriminant": "medical_bereavement_care",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/medical_bereavement_care per Art. 20 (text 0 p. 42), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_new_hire_cohort",
+      "institute": "paid_leave",
+      "variant": "new_hire_cohort",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 4 bis"
+      },
+      "discriminant": "new_hire_cohort",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/new_hire_cohort per Art. 4 bis (text 0 p. 16), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_rol_annual",
+      "institute": "paid_leave",
+      "variant": "rol_annual",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9"
+      },
+      "discriminant": "rol_annual",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/rol_annual per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_study_and_training",
+      "institute": "paid_leave",
+      "variant": "study_and_training",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 22"
+      },
+      "discriminant": "study_and_training",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/study_and_training per Art. 22 (text 0 p. 44), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_union_meeting_small_employer",
+      "institute": "paid_leave",
+      "variant": "union_meeting_small_employer",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 41"
+      },
+      "discriminant": "union_meeting_small_employer",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_meeting_small_employer per Art. 41 (text 0 p. 58), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 41"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_officers per Art. 41 (text 0 p. 57), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "part_time_elastic",
+      "institute": "part_time",
+      "variant": "elastic",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56"
+      },
+      "discriminant": "elastic",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 70; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_prorated_months",
+      "institute": "part_time",
+      "variant": "prorated_months",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56"
+      },
+      "discriminant": "prorated_months",
+      "rule": "ccnl/logistica-trasporto-confetra:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/prorated_months per Art. 56 (text 0 p. 71), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "part_time_supplementary",
+      "institute": "part_time",
+      "variant": "supplementary",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56"
+      },
+      "discriminant": "supplementary",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 71; collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_cooperative",
+      "institute": "pension_fund",
+      "variant": "cooperative",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Dichiarazione congiunta associazioni cooperative/organizzazioni sindacali; articolo 50"
+      },
+      "discriminant": "employer cooperative status and worker enrollment",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model cooperative employer selection of Fondo Pensione Previdenza Cooperativa rather than PRIAMO, confirm contribution amounts under article 50 and collect a cooperative-specific pytest node. The collected tests/mutation/ccnl_engine/fund/test_p1_funds.py::test_logistica_priamo covers only PRIAMO, not cooperatives."
+    },
+    {
+      "id": "pension_fund_fasc_tertiary_staff",
+      "institute": "pension_fund",
+      "variant": "fasc_tertiary_staff",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 66"
+      },
+      "discriminant": "fasc_tertiary_staff",
+      "rule": "ccnl/logistica-trasporto-confetra:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/fasc_tertiary_staff per Art. 66 (text 0 p. 91), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "pension_fund_priamo_non_fasc",
+      "institute": "pension_fund",
+      "variant": "priamo_non_fasc",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 50"
+      },
+      "discriminant": "priamo_non_fasc",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.employer_funds: match all amounts, scope and dates against text 0 p. 63; collect a variant-specific test."
+    },
+    {
+      "id": "relocation_allowance_worker_family_rent",
+      "institute": "relocation_allowance",
+      "variant": "worker_family_rent",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 33"
+      },
+      "discriminant": "worker_family_rent",
+      "rule": "ccnl/logistica-trasporto-confetra:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement relocation_allowance/worker_family_rent per Art. 33 (text 0 p. 52), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "seniority_five_biennia",
+      "institute": "seniority",
+      "variant": "five_biennia",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 17"
+      },
+      "discriminant": "five_biennia",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments: match all amounts, scope and dates against text 0 p. 41; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_legacy_warehouse_pre_1980",
+      "institute": "seniority",
+      "variant": "legacy_warehouse_pre_1980",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 17 norma transitoria"
+      },
+      "discriminant": "legacy_warehouse_pre_1980",
+      "rule": "ccnl/logistica-trasporto-confetra:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/legacy_warehouse_pre_1980 per Art. 17 norma transitoria (text 0 p. 41), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "seniority_pre_2000_eight_biennia",
+      "institute": "seniority",
+      "variant": "pre_2000_eight_biennia",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 17 norma transitoria"
+      },
+      "discriminant": "pre_2000_eight_biennia",
+      "rule": "ccnl/logistica-trasporto-confetra:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/pre_2000_eight_biennia per Art. 17 norma transitoria (text 0 p. 41), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sickness_cooperative_events",
+      "institute": "sickness",
+      "variant": "cooperative_events",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Cooperazione art. 63"
+      },
+      "discriminant": "cooperative_events",
+      "rule": "ccnl/logistica-trasporto-confetra:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/cooperative_events per Cooperazione art. 63 (text 0 p. 101), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sickness_legacy_warehouse_six_plus_six",
+      "institute": "sickness",
+      "variant": "legacy_warehouse_six_plus_six",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 77"
+      },
+      "discriminant": "legacy_warehouse_six_plus_six",
+      "rule": "ccnl/logistica-trasporto-confetra:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/legacy_warehouse_six_plus_six per Art. 77 (text 0 p. 95), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sickness_repeated_adjacent_events",
+      "institute": "sickness",
+      "variant": "repeated_adjacent_events",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 54 bis"
+      },
+      "discriminant": "repeated_adjacent_events",
+      "rule": "ccnl/logistica-trasporto-confetra:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/repeated_adjacent_events per Art. 54 bis (text 0 p. 66), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sickness_section_one_tenure",
+      "institute": "sickness",
+      "variant": "section_one_tenure",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63"
+      },
+      "discriminant": "section_one_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence: match all amounts, scope and dates against text 0 p. 88; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_thermal_cures",
+      "institute": "sickness",
+      "variant": "thermal_cures",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63"
+      },
+      "discriminant": "thermal_cures",
+      "rule": "ccnl/logistica-trasporto-confetra:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/thermal_cures per Art. 63 (text 0 p. 89), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_changed_rest_no_notice",
+      "institute": "sunday_holiday",
+      "variant": "changed_rest_no_notice",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 10"
+      },
+      "discriminant": "changed_rest_no_notice",
+      "rule": "ccnl/logistica-trasporto-confetra:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/changed_rest_no_notice per Art. 10 (text 0 p. 30), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_coincident_holiday",
+      "institute": "sunday_holiday",
+      "variant": "coincident_holiday",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 60"
+      },
+      "discriminant": "coincident_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-6-monthly0-sunday-2027-12-25,2027-12-26-quota0]"
+      ],
+      "remediation": "Recheck the linked collected node against this clause when source changes."
+    },
+    {
+      "id": "sunday_holiday_compensatory_sunday",
+      "institute": "sunday_holiday",
+      "variant": "compensatory_sunday",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 12"
+      },
+      "discriminant": "compensatory_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]"
+      ],
+      "remediation": "Recheck the linked collected node against this clause when source changes."
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 12"
+      },
+      "discriminant": "holiday_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 38; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_six_day_saturday_and_sunday",
+      "institute": "sunday_holiday",
+      "variant": "six_day_saturday_and_sunday",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9"
+      },
+      "discriminant": "six_day_saturday_and_sunday",
+      "rule": "ccnl/logistica-trasporto-confetra:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/six_day_saturday_and_sunday per Art. 9 (text 0 p. 27), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_warehouse_sickness_holiday",
+      "institute": "sunday_holiday",
+      "variant": "warehouse_sickness_holiday",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 71"
+      },
+      "discriminant": "warehouse_sickness_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.holiday",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.holiday: match all amounts, scope and dates against text 0 p. 93; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_artisan_fixed_term",
+      "institute": "termination_notice",
+      "variant": "artisan_fixed_term",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione artigiana art. 6"
+      },
+      "discriminant": "artisan_fixed_term",
+      "rule": "ccnl/logistica-trasporto-confetra:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/artisan_fixed_term per Sezione artigiana art. 6 (text 0 p. 110), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "termination_notice_impiegati_tenure",
+      "institute": "termination_notice",
+      "variant": "impiegati_tenure",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36"
+      },
+      "discriminant": "impiegati_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only selected levels/tenure cells have a collected test: compare all levels, tenure bands and cohorts to the cited page, then collect variant-wide tests."
+    },
+    {
+      "id": "termination_notice_operai_six_days",
+      "institute": "termination_notice",
+      "variant": "operai_six_days",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36"
+      },
+      "discriminant": "operai_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands needs an exact collected node testing the actual contribution/notice amount and eligibility against text, not just a declared limitation or the absence of an impiegato rule."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 37"
+      },
+      "discriminant": "included_elements",
+      "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/included_elements per Art. 37 (text 0 p. 54), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "termination_tfr_pre_1982_legacy",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_legacy",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 37 norma transitoria"
+      },
+      "discriminant": "pre_1982_legacy",
+      "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/pre_1982_legacy per Art. 37 norma transitoria (text 0 p. 54), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "termination_tfr_warehouse_pre_1990",
+      "institute": "termination_tfr",
+      "variant": "warehouse_pre_1990",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato indennità"
+      },
+      "discriminant": "warehouse_pre_1990",
+      "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/warehouse_pre_1990 per Allegato indennità (text 0 p. 129), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_november_and_prorated",
+      "institute": "thirteenth_month",
+      "variant": "november_and_prorated",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 18"
+      },
+      "discriminant": "november_and_prorated",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.additional_months: match all amounts, scope and dates against text 0 p. 41; collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_mission_meal_lodging",
+      "institute": "travel_expenses",
+      "variant": "mission_meal_lodging",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 62"
+      },
+      "discriminant": "mission_meal_lodging",
+      "rule": "ccnl/logistica-trasporto-confetra:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/mission_meal_lodging per Art. 62 (text 0 p. 86), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "travel_expenses_warehouse_mission_per_diem",
+      "institute": "travel_expenses",
+      "variant": "warehouse_mission_per_diem",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 79"
+      },
+      "discriminant": "warehouse_mission_per_diem",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section",
+      "calculation": "src/ccnl_engine: travel_expenses",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section: match all amounts, scope and dates against text 0 p. 96; collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_one_percent_extra_months",
+      "institute": "union_dues",
+      "variant": "one_percent_extra_months",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 41"
+      },
+      "discriminant": "one_percent_extra_months",
+      "rule": "ccnl/logistica-trasporto-confetra:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/one_percent_extra_months per Art. 41 (text 0 p. 58), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "workplace_injury_cooperative",
+      "institute": "workplace_injury",
+      "variant": "cooperative",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Cooperazione art. 63"
+      },
+      "discriminant": "cooperative",
+      "rule": "ccnl/logistica-trasporto-confetra:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/cooperative per Cooperazione art. 63 (text 0 p. 101), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "workplace_injury_legacy_warehouse",
+      "institute": "workplace_injury",
+      "variant": "legacy_warehouse",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 77"
+      },
+      "discriminant": "legacy_warehouse",
+      "rule": "ccnl/logistica-trasporto-confetra:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/legacy_warehouse per Art. 77 (text 0 p. 95), including eligibility, formula and a collected variant-specific test."
+    },
+    {
+      "id": "workplace_injury_section_one",
+      "institute": "workplace_injury",
+      "variant": "section_one",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63"
+      },
+      "discriminant": "section_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence: match all amounts, scope and dates against text 0 p. 89; collect a variant-specific test."
+    }
+  ]
 }

@@ -1,0 +1,1712 @@
+{
+  "ccnl_id": "chimica-farmaceutica-federchimica",
+  "texts": [
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+      "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee",
+      "version": "Rinnovo 15 aprile 2025",
+      "signed_on": "2025-04-15"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+      "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383",
+      "version": "Intesa 8 gennaio 2024",
+      "signed_on": "2024-01-08"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+      "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6",
+      "version": "Testo definitivo 10 maggio 2006 (DOC)",
+      "signed_on": "2006-05-10"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf",
+      "sha256": "8f6f3e6a461bf49d66fed093750c2830ecca6d6efc26b929191fce0d267b2c9c",
+      "version": "Rinnovo 19 luglio 2018",
+      "signed_on": "2018-07-19"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/091218_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202010-2012.pdf",
+      "sha256": "a0b24f309c05253dc46e57cba8b0635766270d5be4c28379d2525f0643d330be",
+      "version": "Rinnovo 18 dicembre 2009",
+      "signed_on": "2009-12-18"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783",
+      "version": "Rinnovo sottoscritto 15 ottobre 2015",
+      "signed_on": "2015-10-15"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/468",
+      "sha256": "8b39b932916762ab7a1b65bc40784bf30b530cf43096003aec3f566912e80f99",
+      "version": "Accordo 22 settembre 2012 (CNEL 468, sottoscrittori UGL/FAILC/FIALC)",
+      "signed_on": "2012-09-22"
+    },
+    {
+      "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+      "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+      "version": "Testo ufficiale coordinato CCNL 19 luglio 2018",
+      "signed_on": "2018-07-19"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "cycle_3x7_28_5_rest_days",
+      "clause": "Art.8 B(3)",
+      "text": 7,
+      "page": 42,
+      "quote": "La collocazione dei 28,5 giorni conseguenti",
+      "requirement_ids": [
+        "annual_leave_cycle_3x7_28_5_rest_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "donated_leave",
+      "clause": "Art.60(7)",
+      "text": 3,
+      "page": 30,
+      "quote": "ll lavoratore può concedere a titolo gratuito i riposi e le ferie maturati ai colleghi dipendenti",
+      "requirement_ids": [
+        "annual_leave_donated_leave"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "four_weeks_to_ten_five_after_ten",
+      "clause": "Art.13(2)",
+      "text": 7,
+      "page": 57,
+      "quote": "ﬁno a 10 anni: 4 settimane",
+      "requirement_ids": [
+        "annual_leave_four_weeks_to_ten_five_after_ten"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "grandfather_quadri_impiegati_qs_1990",
+      "clause": "Art.13(3)",
+      "text": 7,
+      "page": 57,
+      "quote": "dopo il 18° anno di anzianità di servizio",
+      "requirement_ids": [
+        "annual_leave_grandfather_quadri_impiegati_qs_1990"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "lub_gpl_pre_2002_extra_cycle",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 261",
+      "text": 7,
+      "page": 261,
+      "quote": "le disposizioni in materia di ferie aggiuntive",
+      "requirement_ids": [
+        "annual_leave_lub_gpl_pre_2002_extra_cycle"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "lubricants_gpl_ten_eighteen_bands",
+      "clause": "Art.13, settori Lubrificanti/GPL",
+      "text": 7,
+      "page": 58,
+      "quote": "oltre i 10 anni e ﬁno ai 18: 4 settimane e tre giorni",
+      "requirement_ids": [
+        "annual_leave_lubricants_gpl_ten_eighteen_bands"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_vertical_prorated",
+      "clause": "Art.3 D(15)",
+      "text": 7,
+      "page": 24,
+      "quote": "part-time orizzontale: il periodo di ferie previsto dal CCNL resta invariato",
+      "requirement_ids": [
+        "annual_leave_part_time_vertical_prorated"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "residual_indemnity_global_pay",
+      "clause": "Art.13(10)",
+      "text": 7,
+      "page": 58,
+      "quote": "retribuzione globale di fatto in atto al momento della liquidazione.",
+      "requirement_ids": [
+        "annual_leave_residual_indemnity_global_pay"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sales_operator_variable_pay_12_month_average",
+      "clause": "Appendice 3 art.31 operatori di vendita",
+      "text": 7,
+      "page": 364,
+      "quote": "la media mensile di tali elementi percepiti nei 12 mesi precedenti",
+      "requirement_ids": [
+        "annual_leave_sales_operator_variable_pay_12_month_average"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_fraction_15_days",
+      "clause": "Art.13(11)",
+      "text": 7,
+      "page": 58,
+      "quote": "Le frazioni superiori a 15 giorni saranno",
+      "requirement_ids": [
+        "annual_leave_termination_fraction_15_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "absence_eight_hours_daily",
+      "clause": "Art.8 E",
+      "text": 7,
+      "page": 44,
+      "quote": "sarà considerata pari ad otto ore in caso di ferie",
+      "requirement_ids": [
+        "base_salary_absence_eight_hours_daily"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_lubricants_gpl_two_periods",
+      "clause": "Art.3 A(7)",
+      "text": 7,
+      "page": 17,
+      "quote": "Due livelli inferiori a",
+      "requirement_ids": [
+        "base_salary_apprentice_lubricants_gpl_two_periods"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_two_periods_no_ipo",
+      "clause": "Art.3 A(7)",
+      "text": 7,
+      "page": 16,
+      "quote": "Minimo contrattuale",
+      "requirement_ids": [
+        "base_salary_apprentice_two_periods_no_ipo"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "category_transition_absorption",
+      "clause": "Art.15(A)(3)",
+      "text": 3,
+      "page": 11,
+      "quote": "Nel caso di passaggio di categoria la differenza esistente tra TEM",
+      "requirement_ids": [
+        "base_salary_category_transition_absorption"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "chemical_levels",
+      "clause": "Trattamento Economico Minimo mensile",
+      "text": 0,
+      "page": 48,
+      "quote": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze",
+      "requirement_ids": [
+        "base_salary_chemical_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "crisis_area_new_hires_24_32_hours",
+      "clause": "Art.8 N",
+      "text": 7,
+      "page": 48,
+      "quote": "orari di lavoro ridotti in una fascia",
+      "requirement_ids": [
+        "base_salary_crisis_area_new_hires_24_32_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_six_month_promotion",
+      "clause": "Art.6 A",
+      "text": 7,
+      "page": 39,
+      "quote": "passa deﬁnitivamente nella categoria",
+      "requirement_ids": [
+        "base_salary_higher_duties_six_month_promotion"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor_175_daily_25_restricted",
+      "clause": "Art.16(2)",
+      "text": 7,
+      "page": 72,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor_175_daily_25_restricted"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "interruption_first_60_minutes_pay",
+      "clause": "Art.24",
+      "text": 7,
+      "page": 82,
+      "quote": "quando queste, nella giornata, non superino i 60 minuti.",
+      "requirement_ids": [
+        "base_salary_interruption_first_60_minutes_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "lub_gpl_overtime_divisor_175",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 259",
+      "text": 7,
+      "page": 259,
+      "quote": "dividendo l’importo mensile della retribuzione stessa per 175.",
+      "requirement_ids": [
+        "base_salary_lub_gpl_overtime_divisor_175"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "nonabsorbable_increase",
+      "clause": "Art. 15 dichiarazione",
+      "text": 0,
+      "page": 44,
+      "quote": "gli incrementi del TEM definiti con il presente rinnovo non",
+      "requirement_ids": [
+        "base_salary_nonabsorbable_increase"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_monthly_hourly_formula",
+      "clause": "Art.3 D(5)",
+      "text": 7,
+      "page": 22,
+      "quote": "(R.O. x hs)/40",
+      "requirement_ids": [
+        "base_salary_part_time_monthly_hourly_formula"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation_termination_month_half",
+      "clause": "Art.2",
+      "text": 7,
+      "page": 12,
+      "quote": "spondere la retribuzione ﬁno alla metà o alla ﬁne del mese in corso",
+      "requirement_ids": [
+        "base_salary_probation_termination_month_half"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "young_nonapprentice_company_agreement",
+      "clause": "Art.47(C)(2)",
+      "text": 3,
+      "page": 22,
+      "quote": "dovranno garantire, al momento dell'assunzione, un minimo contrattuale non inferiore al",
+      "requirement_ids": [
+        "base_salary_young_nonapprentice_company_agreement"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "agency_worker_company",
+      "clause": "Art.3 C(4)",
+      "text": 7,
+      "page": 21,
+      "quote": "lo stesso verrà applicato ai prestatori di lavoro in",
+      "requirement_ids": [
+        "bonus_pdr_agency_worker_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company_result",
+      "clause": "Art.18(B)",
+      "text": 4,
+      "page": 38,
+      "quote": "premi di partecipazione di cui all'art. 19 del CCNL",
+      "requirement_ids": [
+        "bonus_pdr_company_result"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "paid_absences",
+      "clause": "Art.18(B)",
+      "text": 4,
+      "page": 39,
+      "quote": "Ove non diversamente previsto, i premi matureranno anche nel caso di assenze con diritto alla",
+      "requirement_ids": [
+        "bonus_pdr_paid_absences"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "pmi_absence_turnover_table",
+      "clause": "Art.19 Tabelle 2 e 3",
+      "text": 4,
+      "page": 44,
+      "quote": "Tabella 2 - SCALA ASSENTEISMO MEDIO",
+      "requirement_ids": [
+        "bonus_pdr_pmi_absence_turnover_table"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "pmi_presence_multiplier",
+      "clause": "Art.19 Tabella 4",
+      "text": 4,
+      "page": 45,
+      "quote": "TABELLA PER LA RIVALUTAZIONE DEGLI IMPORTI RISULTANTI DALLE",
+      "requirement_ids": [
+        "bonus_pdr_pmi_presence_multiplier"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "small_company_pmi",
+      "clause": "Art.19",
+      "text": 4,
+      "page": 43,
+      "quote": "Il premio annuale variabile viene definito in relazione all'andamento di due parametri:",
+      "requirement_ids": [
+        "bonus_pdr_small_company_pmi"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "pre_2016_frozen_8_percent_cohort",
+      "clause": "Appendice 4 art.20 transitional p.366",
+      "text": 7,
+      "page": 366,
+      "quote": "indennità mensile pari all’8% del minimo contrattuale",
+      "requirement_ids": [
+        "cash_handling_pre_2016_frozen_8_percent_cohort"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "sales_operator_6_percent",
+      "clause": "Appendice 3 art.31 operatori di vendita",
+      "text": 7,
+      "page": 364,
+      "quote": "indennità pari al 6% dei rispettivi minimi tabellari mensili",
+      "requirement_ids": [
+        "cash_handling_sales_operator_6_percent"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "without_pdp",
+      "clause": "Art.15(B)(4)",
+      "text": 3,
+      "page": 14,
+      "quote": "4)Elemento perequativo in assenza di PdP (art.50)",
+      "requirement_ids": [
+        "equalisation_element_without_pdp"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "sales_operator_vehicle_damage_80_percent",
+      "clause": "Appendice 3 art.31 operatori di vendita",
+      "text": 7,
+      "page": 364,
+      "quote": "saranno sostenute dalle Aziende nella misura dell’80%",
+      "requirement_ids": [
+        "expense_reimbursement_sales_operator_vehicle_damage_80_percent"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "abrasivi_edr_excluded_tfr",
+      "clause": "Art.15(B1)",
+      "text": 7,
+      "page": 219,
+      "quote": "ivi compreso il Trattamento di ﬁne rapporto.",
+      "requirement_ids": [
+        "fixed_allowance_abrasivi_edr_excluded_tfr"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "ear_quadri_b",
+      "clause": "Art.15(B)(3)",
+      "text": 3,
+      "page": 14,
+      "quote": "L'Elemento Aggiuntivo delia Retribuzione dei lavoratori con qualifica di quadro",
+      "requirement_ids": [
+        "fixed_allowance_ear_quadri_b"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "edr_levels_2027",
+      "clause": "EDR mensile",
+      "text": 0,
+      "page": 49,
+      "quote": "Importi mensili dell'Elemento Distinto della Retribuzione (EDR)",
+      "requirement_ids": [
+        "fixed_allowance_edr_levels_2027"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "edr_non_tfr",
+      "clause": "Art.15(B)(2)",
+      "text": 3,
+      "page": 14,
+      "quote": "L'Elemento Distinto della Retribuzione (EDR), è erogato per il numero di",
+      "requirement_ids": [
+        "fixed_allowance_edr_non_tfr"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "ipo_temporary_higher_position",
+      "clause": "Art.5(4)",
+      "text": 7,
+      "page": 38,
+      "quote": "riconoscimento della differenza fra le relative",
+      "requirement_ids": [
+        "fixed_allowance_ipo_temporary_higher_position"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "lub_gpl_edr_excluded_tfr",
+      "clause": "Settori Lubrificanti e GPL artt. 15/17/41, p. 268",
+      "text": 7,
+      "page": 268,
+      "quote": "ivi compreso il Trattamento di ﬁne rapporto.",
+      "requirement_ids": [
+        "fixed_allowance_lub_gpl_edr_excluded_tfr"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "lub_gpl_quadro_ear_180_158",
+      "clause": "Settori Lubrificanti e GPL artt. 15/17/41, p. 269",
+      "text": 7,
+      "page": 269,
+      "quote": "Q.1 : 180,00 euro",
+      "requirement_ids": [
+        "fixed_allowance_lub_gpl_quadro_ear_180_158"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "lub_gpl_shift_exit_retention_age_service",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 260",
+      "text": 7,
+      "page": 260,
+      "quote": "oltre 55 anni                25 anni effettivi               100%",
+      "requirement_ids": [
+        "fixed_allowance_lub_gpl_shift_exit_retention_age_service"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "polyvalence_company_agreement",
+      "clause": "Art.25 B(5)",
+      "text": 6,
+      "page": 35,
+      "quote": "il riconoscimento economico collegato al possesso di tali",
+      "requirement_ids": [
+        "fixed_allowance_polyvalence_company_agreement"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "pre_2016_special_allowance_frozen",
+      "clause": "Appendice 4 art.20 transitional p.365",
+      "text": 7,
+      "page": 365,
+      "quote": "L’ammontare corrispondente sarà riconosciuto nell’importo già erogato,",
+      "requirement_ids": [
+        "fixed_allowance_pre_2016_special_allowance_frozen"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "shift_exit_55_or_28_contribution_years",
+      "clause": "Art.10",
+      "text": 7,
+      "page": 54,
+      "quote": "tanti quindicesimi dell’indennità di turno media",
+      "requirement_ids": [
+        "fixed_allowance_shift_exit_55_or_28_contribution_years"
+      ]
+    },
+    {
+      "id": "holiday_bonus",
+      "variant": "abrasivi_22_percent_tem_july",
+      "clause": "Gratifica feriale",
+      "text": 7,
+      "page": 220,
+      "quote": "nella misura del 22% del TEM.",
+      "requirement_ids": [
+        "holiday_bonus_abrasivi_22_percent_tem_july"
+      ]
+    },
+    {
+      "id": "late_payment_interest",
+      "variant": "five_points_over_official",
+      "clause": "Art.16(1)(a)",
+      "text": 7,
+      "page": 71,
+      "quote": "interessi nella misura del 5% in più del",
+      "requirement_ids": [
+        "late_payment_interest_five_points_over_official"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "gender_violence_extended_unpaid",
+      "clause": "Congedo per le donne vittime di violenza di genere",
+      "text": 0,
+      "page": 33,
+      "quote": "ha diritto di astenersi dal lavoro per motivi connessi al Percorso di protezione per ulteriori",
+      "requirement_ids": [
+        "leave_gender_violence_extended_unpaid"
+      ]
+    },
+    {
+      "id": "legal_expenses",
+      "variant": "managers_litigation",
+      "clause": "Art.28(7)",
+      "text": 4,
+      "page": 46,
+      "quote": "Ai quadri e ai lavoratori con funzioni direttive si riconosce la copertura delle spese",
+      "requirement_ids": [
+        "legal_expenses_managers_litigation"
+      ]
+    },
+    {
+      "id": "legal_expenses",
+      "variant": "sales_operator_duty_related_claims",
+      "clause": "Appendice 3 art.31 operatori di vendita",
+      "text": 7,
+      "page": 364,
+      "quote": "si riconosce la copertura delle spese e",
+      "requirement_ids": [
+        "legal_expenses_sales_operator_duty_related_claims"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "five_month_topup",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 38,
+      "quote": "fino a raggiungere il 100% della normale retribuzione globale",
+      "requirement_ids": [
+        "maternity_leave_five_month_topup"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "parental_accrual_nine_months_first_two_years",
+      "clause": "Art.32",
+      "text": 7,
+      "page": 91,
+      "quote": "entro il limite massimo di nove mesi.",
+      "requirement_ids": [
+        "maternity_leave_parental_accrual_nine_months_first_two_years"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift_2027",
+      "clause": "Art. 9(H)",
+      "text": 0,
+      "page": 47,
+      "quote": "Indennità turno notturno (art.9 H): da 1/7/2027 pari a 15,50 Euro",
+      "requirement_ids": [
+        "night_work_night_shift_2027"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift_fibre",
+      "clause": "Art.9(H)",
+      "text": 3,
+      "page": 16,
+      "quote": "5 euro con decorrenza 1/4/2019",
+      "requirement_ids": [
+        "night_work_night_shift_fibre"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_watchman_10_percent",
+      "clause": "Art.22 B",
+      "text": 7,
+      "page": 79,
+      "quote": "una",
+      "requirement_ids": [
+        "night_work_night_watchman_10_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_34_46_day_4",
+      "clause": "Art.9 A(5)",
+      "text": 7,
+      "page": 49,
+      "quote": "turno notturno in lavorazioni a ciclo continuo",
+      "requirement_ids": [
+        "night_work_shift_34_46_day_4"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_average_in_leave_sickness_thirteenth",
+      "clause": "Art.10",
+      "text": 7,
+      "page": 54,
+      "quote": "sulla base della maggiorazione media relativa al ciclo completo",
+      "requirement_ids": [
+        "night_work_shift_average_in_leave_sickness_thirteenth"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "abrasivi_impiegati_41_44_26_then_30",
+      "clause": "Art.9(B)",
+      "text": 7,
+      "page": 212,
+      "quote": "lavoro straordinario da 41 a 44 ore settimanali ....................... 26%",
+      "requirement_ids": [
+        "overtime_abrasivi_impiegati_41_44_26_then_30"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "abrasivi_operai_over_48_hours_30_percent",
+      "clause": "Art.9(A)",
+      "text": 7,
+      "page": 211,
+      "quote": "lavoro straordinario oltre le 48 ore settimanali....................... 30%",
+      "requirement_ids": [
+        "overtime_abrasivi_operai_over_48_hours_30_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "continuous_cycle_10_25_35",
+      "clause": "Art.9 F",
+      "text": 7,
+      "page": 50,
+      "quote": "10% per le prime 4 ore settimanali",
+      "requirement_ids": [
+        "overtime_continuous_cycle_10_25_35"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "continuous_cycle_extra_day",
+      "clause": "Art.8 B(3)",
+      "text": 7,
+      "page": 43,
+      "quote": "ra prestazione straordinaria quella aggiuntiva",
+      "requirement_ids": [
+        "overtime_continuous_cycle_extra_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_10_35_percent",
+      "clause": "Art.22 B",
+      "text": 7,
+      "page": 78,
+      "quote": "quote orarie maggiorate del 10%.",
+      "requirement_ids": [
+        "overtime_discontinuous_10_35_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "excess_hours_payment_rest_options",
+      "clause": "Art.8 F(2)",
+      "text": 7,
+      "page": 44,
+      "quote": "50% di quote orarie retributive e 50% di riposi compensativi",
+      "requirement_ids": [
+        "overtime_excess_hours_payment_rest_options"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "lub_gpl_excess_5_overtime_30",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 258",
+      "text": 7,
+      "page": 258,
+      "quote": "da 37h e 45 minuti a 40 ore settimanali",
+      "requirement_ids": [
+        "overtime_lub_gpl_excess_5_overtime_30"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "lub_gpl_holiday_night_tiers",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 258",
+      "text": 7,
+      "page": 258,
+      "quote": "Le percentuali di cui sopra non sono cumulabili",
+      "requirement_ids": [
+        "overtime_lub_gpl_holiday_night_tiers"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "lub_gpl_multiperiod_extra_10",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 261",
+      "text": 7,
+      "page": 261,
+      "quote": "e 40h sarà pari al 10%.",
+      "requirement_ids": [
+        "overtime_lub_gpl_multiperiod_extra_10"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "lubricants_gpl_discontinuous_30_percent",
+      "clause": "Art.22, settori Lubrificanti/GPL",
+      "text": 7,
+      "page": 79,
+      "quote": "saranno",
+      "requirement_ids": [
+        "overtime_lubricants_gpl_discontinuous_30_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "managers_night_rest_day_half_full_day",
+      "clause": "Art.21(9)",
+      "text": 7,
+      "page": 78,
+      "quote": "trattamento economico pari a 1/50 o ad 1/25",
+      "requirement_ids": [
+        "overtime_managers_night_rest_day_half_full_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_50_60_75",
+      "clause": "Art.9 A(8)",
+      "text": 7,
+      "page": 49,
+      "quote": "Lavoro straordinario notturno:",
+      "requirement_ids": [
+        "overtime_night_50_60_75"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "noncumulative_except_shift_holiday",
+      "clause": "Art.9 D",
+      "text": 7,
+      "page": 50,
+      "quote": "la maggiore assorbe la minore.",
+      "requirement_ids": [
+        "overtime_noncumulative_except_shift_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_5_10_25_35",
+      "clause": "Art.9 A(1)-(2)",
+      "text": 7,
+      "page": 49,
+      "quote": "dalla 45a alla 48a ora settimanale",
+      "requirement_ids": [
+        "overtime_weekday_5_10_25_35"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bone_marrow_donor",
+      "clause": "Art. 27(C)",
+      "text": 0,
+      "page": 34,
+      "quote": "I lavoratori donatori di midollo osseo hanno diritto a permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_bone_marrow_donor"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disciplinary_precautionary_suspension_pay",
+      "clause": "Art.38",
+      "text": 7,
+      "page": 94,
+      "quote": "fermo restando per il periodo considerato il diritto alla retribuzione.",
+      "requirement_ids": [
+        "paid_leave_disciplinary_precautionary_suspension_pay"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "ex_holidays_five_days",
+      "clause": "Art.12 A",
+      "text": 7,
+      "page": 56,
+      "quote": "5 giornate di riposo",
+      "requirement_ids": [
+        "paid_leave_ex_holidays_five_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_disability_30_percent_three_days",
+      "clause": "Art.27 B",
+      "text": 7,
+      "page": 83,
+      "quote": "retribuire tali permessi in ragione del 30%",
+      "requirement_ids": [
+        "paid_leave_family_disability_30_percent_three_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "fonchim_assembly_extra_hour",
+      "clause": "Parte VIII, punto 2",
+      "text": 6,
+      "page": 8,
+      "quote": "una assemblea retribuita della durata di un'ora",
+      "requirement_ids": [
+        "paid_leave_fonchim_assembly_extra_hour"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "fonchim_delegate_meeting",
+      "clause": "Parte VIII, punto 2",
+      "text": 6,
+      "page": 8,
+      "quote": "permessi retribuiti fino ad un giorno per ogni assemblea.",
+      "requirement_ids": [
+        "paid_leave_fonchim_delegate_meeting"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "lub_gpl_ex_holidays_rol_by_shift",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 263",
+      "text": 7,
+      "page": 263,
+      "quote": "— 12 ore ex CCNL 3/8/90 per i lavoratori turnisti 3x5 e 3x6.",
+      "requirement_ids": [
+        "paid_leave_lub_gpl_ex_holidays_rol_by_shift"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_fifteen_days",
+      "clause": "Art.30",
+      "text": 7,
+      "page": 85,
+      "quote": "un",
+      "requirement_ids": [
+        "paid_leave_marriage_fifteen_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marrow_donor_three_days_topup",
+      "clause": "Art.27 C",
+      "text": 7,
+      "page": 84,
+      "quote": "ﬁno a raggiungere il",
+      "requirement_ids": [
+        "paid_leave_marrow_donor_three_days_topup"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rlssa_annual_bank",
+      "clause": "Art.65(A)(2)",
+      "text": 3,
+      "page": 44,
+      "quote": "Per l'esercizio delle proprie funzioni, 'RLSSA, oltre ai permessi retribuiti spettanti se",
+      "requirement_ids": [
+        "paid_leave_rlssa_annual_bank"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rlssa_flexible_hours",
+      "clause": "Art. 65(2)",
+      "text": 0,
+      "page": 42,
+      "quote": "Il monte ore annuo complessivo come sopra individuato sarà utilizzato dai",
+      "requirement_ids": [
+        "paid_leave_rlssa_flexible_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rol_dayworker_68_shift_76",
+      "clause": "Art.12 A",
+      "text": 7,
+      "page": 56,
+      "quote": "20 ore ex CCNL 6/12/86",
+      "requirement_ids": [
+        "paid_leave_rol_dayworker_68_shift_76"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_assembly_extra_hour",
+      "clause": "Art.66(B)",
+      "text": 3,
+      "page": 48,
+      "quote": "Nel caso in cui tale monte ore fosse già stato esaurito sarà possibile l'utilizzo di una",
+      "requirement_ids": [
+        "paid_leave_safety_assembly_extra_hour"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "training_company_match_1_5_days",
+      "clause": "Art.63(4)",
+      "text": 3,
+      "page": 38,
+      "quote": "Le imprese concorreranno, in modo paritetico, con uiteriori 1,5 giornate",
+      "requirement_ids": [
+        "paid_leave_training_company_match_1_5_days"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_10_20_percent",
+      "clause": "Art.3 D(8)",
+      "text": 7,
+      "page": 23,
+      "quote": "maggiorazione del 20% comprensiva",
+      "requirement_ids": [
+        "part_time_elastic_10_20_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "rol_ipt_annual",
+      "clause": "Art.3 D(20)",
+      "text": 7,
+      "page": 25,
+      "quote": "hs x ROL x Rh / 40",
+      "requirement_ids": [
+        "part_time_rol_ipt_annual"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_10_50_percent",
+      "clause": "Art.3 D(11)",
+      "text": 7,
+      "page": 23,
+      "quote": "saranno retribuite con la maggiorazione del 10%",
+      "requirement_ids": [
+        "part_time_supplemental_10_50_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "weekend_35_50_night_30_extra_35_100_holiday",
+      "clause": "Art.3 D(17)",
+      "text": 7,
+      "page": 25,
+      "quote": "Nel caso di prestazione in orario di lavoro notturno",
+      "requirement_ids": [
+        "part_time_weekend_35_50_night_30_extra_35_100_holiday"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "two_extra_days",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 38,
+      "quote": "Il padre lavoratore ha diritto di usufruire del congedo di paternità",
+      "requirement_ids": [
+        "paternity_leave_two_extra_days"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "fonchim_2027",
+      "clause": "Art. 61(3)",
+      "text": 0,
+      "page": 47,
+      "quote": "Fonchim (art.61 punto 3): da 1/1/2027 aliquota contributiva a carico",
+      "requirement_ids": [
+        "pension_contribution_fonchim_2027"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "tfr_transfer_cohort",
+      "clause": "Parte VIII, punto 3",
+      "text": 6,
+      "page": 8,
+      "quote": "33% per tutti gli altri lavoratori.",
+      "requirement_ids": [
+        "pension_contribution_tfr_transfer_cohort"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "allowance_individual_half_family_full",
+      "clause": "Art.20",
+      "text": 7,
+      "page": 75,
+      "quote": "un’indennità di trasferimento commisurata alla metà della normale retribuzione mensile",
+      "requirement_ids": [
+        "relocation_allowance_individual_half_family_full"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "frozen_2009_cohort",
+      "clause": "Art.17",
+      "text": 4,
+      "page": 37,
+      "quote": "La voce retributiva Scatti di anzianità resta fissata definitivamente negli importi individualmente",
+      "requirement_ids": [
+        "seniority_frozen_2009_cohort"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "qualification_transfer_actual_service",
+      "clause": "Art.6 B",
+      "text": 7,
+      "page": 40,
+      "quote": "si farà riferimento alla effettiva anzianità",
+      "requirement_ids": [
+        "seniority_qualification_transfer_actual_service"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "lub_gpl_continuous_18_5",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 260",
+      "text": 7,
+      "page": 260,
+      "quote": "una maggiorazione unica del 18,50%",
+      "requirement_ids": [
+        "shift_work_lub_gpl_continuous_18_5"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "lub_gpl_day_2_night_6_excluded_tfr",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 259",
+      "text": 7,
+      "page": 259,
+      "quote": "per ogni ora effettivamente lavorata nel turno notturno.",
+      "requirement_ids": [
+        "shift_work_lub_gpl_day_2_night_6_excluded_tfr"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "lub_gpl_ordinary_shift_11_5_10_5_4_5",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 259",
+      "text": 7,
+      "page": 259,
+      "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%",
+      "requirement_ids": [
+        "shift_work_lub_gpl_ordinary_shift_11_5_10_5_4_5"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "lub_gpl_three_shift_2_2_15",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 261",
+      "text": 7,
+      "page": 261,
+      "quote": "— 3° turno (notturno) : 15%",
+      "requirement_ids": [
+        "shift_work_lub_gpl_three_shift_2_2_15"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_apprentice_30_45_60_75_days",
+      "clause": "Art.31 C",
+      "text": 7,
+      "page": 89,
+      "quote": "intera retribuzione netta per 75 giorni",
+      "requirement_ids": [
+        "sickness_fixed_term_apprentice_30_45_60_75_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_apprentice_comporto",
+      "clause": "Art.31 B",
+      "text": 7,
+      "page": 87,
+      "quote": "150 giorni per contratti superiori a 2 e ﬁno a 3 anni",
+      "requirement_ids": [
+        "sickness_fixed_term_apprentice_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_reset",
+      "clause": "Art. 31(C)",
+      "text": 0,
+      "page": 37,
+      "quote": "Per il lavoratore assente per malattia o infortunio, il trattamento economico",
+      "requirement_ids": [
+        "sickness_hospital_reset"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "part_time_comporto",
+      "clause": "Art.3 D(16)",
+      "text": 7,
+      "page": 24,
+      "quote": "mesi 8 per gli aventi anzianità di servizio ﬁno a 3 anni",
+      "requirement_ids": [
+        "sickness_part_time_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_3_5_4_6_5_7_months_pay",
+      "clause": "Art.31 C",
+      "text": 7,
+      "page": 89,
+      "quote": "intera retribuzione netta per tre mesi",
+      "requirement_ids": [
+        "sickness_seniority_3_5_4_6_5_7_months_pay"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "university_exam",
+      "clause": "Art. 63, 7(a)",
+      "text": 0,
+      "page": 24,
+      "quote": "Ai lavoratori studenti iscritti agli ITS Academy sarà concesso un giorno di permesso",
+      "requirement_ids": [
+        "study_leave_university_exam"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_50_sunday_33",
+      "clause": "Art.9 A(3),(6)",
+      "text": 7,
+      "page": 49,
+      "quote": "Lavoro domenicale per gli addetti a lavorazioni a ciclo continuo",
+      "requirement_ids": [
+        "sunday_holiday_holiday_50_sunday_33"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "lub_gpl_dec_24_31_after_four_hours",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 263",
+      "text": 7,
+      "page": 263,
+      "quote": "tante quote orarie di paga di fatto senza alcuna",
+      "requirement_ids": [
+        "sunday_holiday_lub_gpl_dec_24_31_after_four_hours"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "lub_gpl_sunday_holiday_daily_pay",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 262",
+      "text": 7,
+      "page": 262,
+      "quote": "una giornata di retribuzione calcolata secondo le norme di cui all’art.16.",
+      "requirement_ids": [
+        "sunday_holiday_lub_gpl_sunday_holiday_daily_pay"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_coincident_holiday_daily",
+      "clause": "Art.11",
+      "text": 7,
+      "page": 55,
+      "quote": "è dovuta al lavoratore giornaliero",
+      "requirement_ids": [
+        "sunday_holiday_sunday_coincident_holiday_daily"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "weekly_rest_shift_short_notice",
+      "clause": "Art.8 I",
+      "text": 7,
+      "page": 47,
+      "quote": "trattamento stabilito per lavoro",
+      "requirement_ids": [
+        "sunday_holiday_weekly_rest_shift_short_notice"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "worked_holiday_hours_50",
+      "clause": "Art.11",
+      "text": 7,
+      "page": 55,
+      "quote": "tante quote orarie di retribuzione globale quante sono le ore",
+      "requirement_ids": [
+        "sunday_holiday_worked_holiday_hours_50"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_15_days",
+      "clause": "Art.3 A(10)",
+      "text": 7,
+      "page": 17,
+      "quote": "riodo di preavviso di 15 giorni, decorrente dal medesimo termine.",
+      "requirement_ids": [
+        "termination_notice_apprentice_15_days"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "lub_gpl_impiegati_qs_tenure_levels",
+      "clause": "Settori Lubrificanti e GPL artt. 15/17/41, p. 270",
+      "text": 7,
+      "page": 270,
+      "quote": "a) ﬁno a 5 anni compiuti:",
+      "requirement_ids": [
+        "termination_notice_lub_gpl_impiegati_qs_tenure_levels"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "lub_gpl_operai_3_2_months",
+      "clause": "Settori Lubrificanti e GPL artt. 15/17/41, p. 270",
+      "text": 7,
+      "page": 270,
+      "quote": "mesi 2 per gli operai di livello I.",
+      "requirement_ids": [
+        "termination_notice_lub_gpl_operai_3_2_months"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "lub_gpl_resignation_half_and_13_14",
+      "clause": "Settori Lubrificanti e GPL artt. 15/17/41, p. 271",
+      "text": 7,
+      "page": 271,
+      "quote": "Per il caso di dimissioni i termini anzidetti sono ridotti della metà.",
+      "requirement_ids": [
+        "termination_notice_lub_gpl_resignation_half_and_13_14"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_fifteen_days",
+      "clause": "Art.41 a",
+      "text": 7,
+      "page": 97,
+      "quote": "il termine di preavviso di 15",
+      "requirement_ids": [
+        "termination_notice_operai_fifteen_days"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "quadri_impiegati_category_service_bands",
+      "clause": "Art.41 c",
+      "text": 7,
+      "page": 98,
+      "quote": "CAT. C-D",
+      "requirement_ids": [
+        "termination_notice_quadri_impiegati_category_service_bands"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "qualifica_speciale_d_e_service_bands",
+      "clause": "Art.41 b",
+      "text": 7,
+      "page": 97,
+      "quote": "1 mese e mezzo",
+      "requirement_ids": [
+        "termination_notice_qualifica_speciale_d_e_service_bands"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "enumerated_components",
+      "clause": "Art.42",
+      "text": 7,
+      "page": 98,
+      "quote": "indennità di turno",
+      "requirement_ids": [
+        "termination_tfr_enumerated_components"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "quadri_ownership_change_one_third_notice",
+      "clause": "Art.21(2)",
+      "text": 7,
+      "page": 76,
+      "quote": "un terzo dell’indennità",
+      "requirement_ids": [
+        "termination_tfr_quadri_ownership_change_one_third_notice"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "second_advance",
+      "clause": "Art.42",
+      "text": 7,
+      "page": 98,
+      "quote": "per una seconda volta un’anticipazione",
+      "requirement_ids": [
+        "termination_tfr_second_advance"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "abrasivi_continuous_cycle_one_third_shift",
+      "clause": "Art.9",
+      "text": 7,
+      "page": 213,
+      "quote": "nella\nmisura di un terzo del suo ammontare",
+      "requirement_ids": [
+        "thirteenth_month_abrasivi_continuous_cycle_one_third_shift"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "accrual_15_day_fraction",
+      "clause": "Art.17",
+      "text": 7,
+      "page": 73,
+      "quote": "",
+      "requirement_ids": [
+        "thirteenth_month_accrual_15_day_fraction"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "global_actual_pay",
+      "clause": "Art.17",
+      "text": 7,
+      "page": 72,
+      "quote": "pari alla retribuzione globale",
+      "requirement_ids": [
+        "thirteenth_month_global_actual_pay"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "lub_gpl_fourteenth_and_thirteenth",
+      "clause": "Settori Lubrificanti e GPL artt. 15/17/41, p. 269",
+      "text": 7,
+      "page": 269,
+      "quote": "una tredicesima mensilità ed alla ﬁne del mese di giugno una",
+      "requirement_ids": [
+        "thirteenth_month_lub_gpl_fourteenth_and_thirteenth"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "lub_gpl_shift_allowance_13th_14th",
+      "clause": "Settori Lubrificanti e GPL artt. 9-12, p. 260",
+      "text": 7,
+      "page": 260,
+      "quote": "nella 13a e 14a mensilità in proporzione ai dodicesimi interi",
+      "requirement_ids": [
+        "thirteenth_month_lub_gpl_shift_allowance_13th_14th"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sales_operator_variable_pay_12_month_average",
+      "clause": "Appendice 3 art.31 operatori di vendita",
+      "text": 7,
+      "page": 364,
+      "quote": "la media mensile di tali elementi percepiti nei 12 mesi precedenti",
+      "requirement_ids": [
+        "thirteenth_month_sales_operator_variable_pay_12_month_average"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "long_stay_35_20_percent",
+      "clause": "Art.19(1)",
+      "text": 7,
+      "page": 74,
+      "quote": "nella misura del 35% e, dopo il secondo mese, nella misura",
+      "requirement_ids": [
+        "travel_allowance_long_stay_35_20_percent"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "per_diem_50_20_percent",
+      "clause": "Art.19(1)(d)",
+      "text": 7,
+      "page": 73,
+      "quote": "pari al 50% della retribuzione giornaliera (1/25)",
+      "requirement_ids": [
+        "travel_allowance_per_diem_50_20_percent"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "sales_diaria_2_5_not_travelled",
+      "clause": "Art.19(2)",
+      "text": 7,
+      "page": 74,
+      "quote": "nella misura di 2/5 della diaria",
+      "requirement_ids": [
+        "travel_allowance_sales_diaria_2_5_not_travelled"
+      ]
+    },
+    {
+      "id": "wage_withholding",
+      "variant": "damages_max_10_percent",
+      "clause": "Art.18",
+      "text": 7,
+      "page": 73,
+      "quote": "riduzioni superiori al 10% del suo importo.",
+      "requirement_ids": [
+        "wage_withholding_damages_max_10_percent"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "abrasivi_d3_impiegati_promotion_after_12_months",
+      "clause": "Art.4",
+      "text": 7,
+      "page": 208,
+      "quote": "passeranno alla P.O. 2 (normativa impiegati) dopo 12 mesi",
+      "requirement_ids": [
+        "worker_category_abrasivi_d3_impiegati_promotion_after_12_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "pmi_f_max_two_years",
+      "clause": "Appendice 1 art.45, PMI categoria F",
+      "text": 7,
+      "page": 352,
+      "quote": "La permanenza in questa categoria non potrà essere superiore a due anni",
+      "requirement_ids": [
+        "worker_category_pmi_f_max_two_years"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "pmi_optional_70_employee",
+      "clause": "Art.45",
+      "text": 7,
+      "page": 101,
+      "quote": "non superiore a",
+      "requirement_ids": [
+        "worker_category_pmi_optional_70_employee"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sales_operator_death_disability_insurance",
+      "clause": "Appendice 3 art.31 operatori di vendita",
+      "text": 7,
+      "page": 364,
+      "quote": "le Aziende garantiranno con polizze assicurative o forme",
+      "requirement_ids": [
+        "workplace_injury_sales_operator_death_disability_insurance"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "ai_guidelines",
+      "clause": "Capitolo II",
+      "text": 0,
+      "page": 10,
+      "quote": "Confermando la validità di un sistema dil relazioni industriali settoriale",
+      "reason": "Guidance on artificial intelligence and consultation; no wage or allowance."
+    },
+    {
+      "institute": "classification_glossary",
+      "clause": "Art.4 D",
+      "text": 7,
+      "page": 30,
+      "quote": "I. Conoscenza: complesso di nozioni necessarie nella",
+      "reason": "Classification glossary, not economic formula."
+    },
+    {
+      "institute": "disciplinary_fines",
+      "clause": "Art.51",
+      "text": 6,
+      "page": 43,
+      "quote": "La multa non può superare l'importo di 3 ore di retribuzione.",
+      "reason": "Disciplinary sanction, not ordinary wage entitlement."
+    },
+    {
+      "institute": "disciplinary_procedure",
+      "clause": "Art. 40",
+      "text": 3,
+      "page": 17,
+      "quote": "Il licenziamento con immediata rescissione del rapporto di lavoro può essere inflitto",
+      "reason": "Disciplinary grounds, not an ordinary wage calculation; notice forfeiture is separate."
+    },
+    {
+      "institute": "fixed_term_headcount",
+      "clause": "Art.3 B",
+      "text": 7,
+      "page": 20,
+      "quote": "20% dei lavoratori a tempo indeterminato",
+      "reason": "Hiring headcount ceiling, not payroll."
+    },
+    {
+      "institute": "historical_2010_minima",
+      "clause": "Minimi contrattuali",
+      "text": 4,
+      "page": 64,
+      "quote": "Minimi contrattuali",
+      "reason": "2010-2012 tables no longer fix 2026-27 minima."
+    },
+    {
+      "institute": "historical_2019_minima",
+      "clause": "TEM mensile",
+      "text": 3,
+      "page": 53,
+      "quote": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze",
+      "reason": "2019-2022 tables no longer fix 2026-27 minima."
+    },
+    {
+      "institute": "historical_2024_minima",
+      "clause": "Intesa 8 gennaio 2024",
+      "text": 1,
+      "page": 2,
+      "quote": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR",
+      "reason": "2024 effective-date minima were replaced by subsequent 2025 renewal for 2026-27."
+    },
+    {
+      "institute": "historical_easter_payment",
+      "clause": "Art.12",
+      "text": 5,
+      "page": 12,
+      "quote": "abolizione del trattamento",
+      "reason": "Easter allowance abolished March 2017, not due in 2026–2027."
+    },
+    {
+      "institute": "historical_edr_2015",
+      "clause": "Parte economica",
+      "text": 5,
+      "page": 19,
+      "quote": "fino al 31 dicembre 2016",
+      "reason": "2015 EDR ceases definitively in 2016, separate from 2027 EDR."
+    },
+    {
+      "institute": "nonmember_renewal_deduction",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 45,
+      "quote": "una trattenuta a titolo di contributo straordinario per il rinnovo del contratto fissata in Euro",
+      "reason": "One-off July 2025 deduction is not owed in 2026-27."
+    },
+    {
+      "institute": "observatory",
+      "clause": "Capitolo X",
+      "text": 0,
+      "page": 7,
+      "quote": "Nell'ambito dell'Osservatorio Nazionale sono costituite le seguenti sezioni:",
+      "reason": "Consultation and committee organisation only."
+    },
+    {
+      "institute": "optional_dei_initiatives",
+      "clause": "Linee guida DEI",
+      "text": 0,
+      "page": 29,
+      "quote": "Esempi di possibili ed eventuali iniziative",
+      "reason": "Optional examples are not universally owed."
+    },
+    {
+      "institute": "safety_strike_procedure",
+      "clause": "Art.45",
+      "text": 5,
+      "page": 11,
+      "quote": "gli assetti degli impianti per la durata dello sciopero;",
+      "reason": "Strike safety staffing procedure, not pay."
+    },
+    {
+      "institute": "skills_curriculum",
+      "clause": "Allegato XY",
+      "text": 0,
+      "page": 18,
+      "quote": "ELEMENTI UTILI PER PROGRAMMI E PROGETTI FORMATIVI",
+      "reason": "Skills and training descriptions do not set a payroll amount."
+    },
+    {
+      "institute": "training_certification",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 25,
+      "quote": "ART. 64 - CERTIFICAZIONE DELLE ATTIVITÀ FORMATIVE E",
+      "reason": "Certificate and recordkeeping only."
+    },
+    {
+      "institute": "training_curriculum",
+      "clause": "Art.3 A",
+      "text": 6,
+      "page": 20,
+      "quote": "Acquisire tecniche per:",
+      "reason": "Apprenticeship curriculum, not additional pay."
+    },
+    {
+      "institute": "isf_c1_c2_new_hire_36_months_2018",
+      "clause": "Appendice 1 art. 4, B figure ISF",
+      "text": 7,
+      "page": 299,
+      "quote": "La permanenza in C dei lavoratori assunti quali ISF senza esperienza speciﬁca nella mansione, sarà di",
+      "reason": "2018 contract-cohort temporary classification lasts 36 months from hires during the 2018–2022 validity; expired for all hires by 2026; later renewal requires independent review."
+    },
+    {
+      "institute": "premio_presenza_abolished",
+      "clause": "Appendice 5, norma transitoria",
+      "text": 7,
+      "page": 367,
+      "quote": "Il premio presenza di cui agli articoli 8 e 28 del CCNL 22.09.2012 (di seguito",
+      "reason": "Abolished 31 December 2016, not payable as separate CCNL allowance in 2026–2027; any incorporated company bonus requires actual agreement."
+    },
+    {
+      "institute": "fonchim_2018_promotional_example",
+      "clause": "Fonchim promotional leaflet 2018",
+      "text": 7,
+      "page": 377,
+      "quote": "Quanto ha oggi, 31/12/2018, il nostro primo iscritto?",
+      "reason": "Promotional illustration, historical 2018 member account, not a binding 2026 payroll rate; current contractual rates surveyed elsewhere."
+    },
+    {
+      "institute": "faschim_2018_promotional_rates",
+      "clause": "Faschim promotional leaflet",
+      "text": 7,
+      "page": 378,
+      "quote": "contributo a carico del dipendente = € 3 al mese",
+      "reason": "Promotional leaflet rates and reimbursements not established as current 2026 contractual contribution; independently verify with current fund documents."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 640 PDF pages of the seven paginated texts read and decided by hand. Not certified: the 2006 text is a DOC without page boundaries, the 2022 renewal was not read a second time, and the later sector tables are not all compared with the bundle."
+}

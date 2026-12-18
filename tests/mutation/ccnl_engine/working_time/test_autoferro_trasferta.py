@@ -85,6 +85,7 @@ def _notices(result: PeriodResult) -> list[bool]:
     return [n.blocks for n in result.notices if n.code == "travel_subsector_default"]
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(
     ("subsector", "hours", "overnight", "share"),
     [
@@ -126,6 +127,7 @@ def test_no_subsector_is_priced_with_a_notice_that_does_not_block() -> None:
     assert _notices(_run(_event(daily="10.00"))) == []
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(
     ("hours", "amount"),
     [("5", "0"), ("10", "13.27"), ("15", "26.55"), ("22", "39.82")],
@@ -135,6 +137,7 @@ def test_anav_fractions_of_the_travelling_staff(hours: str, amount: str) -> None
     assert _amount(_run(_event(hours), "anav")) == Decimal(amount)
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(("mission", "amount"), [("20", "0"), ("30", "39.82")])
 def test_anav_impiegati_past_21_hours_of_mission(mission: str, amount: str) -> None:
     """39.82 a day once the mission passes 21 hours, nothing below."""

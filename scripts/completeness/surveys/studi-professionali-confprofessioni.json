@@ -1,0 +1,1899 @@
+{
+  "ccnl_id": "studi-professionali-confprofessioni",
+  "texts": [
+    {
+      "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+      "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544",
+      "version": "CCNL 16 febbraio 2024, testo integrale",
+      "signed_on": "2024-02-16"
+    },
+    {
+      "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+      "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477",
+      "version": "Testo ufficiale 10 aprile 2026 con allegati",
+      "signed_on": "2026-04-10"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "abolished_festivities_32",
+      "clause": "Articolo 98",
+      "text": 0,
+      "page": 51,
+      "quote": "In sostituzione delle quattro festività abolite i lavoratori matureranno 32 ore di permessi retribuiti ogni\nanno da fruire in periodi da concordare con il datore di lavoro.",
+      "requirement_ids": [
+        "annual_leave_abolished_festivities_32"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "days_26_or_22",
+      "clause": "Articolo 99",
+      "text": 0,
+      "page": 51,
+      "quote": "il personale di cui al presente contratto avrà diritto ad un periodo di\nferie annue nella misura di 26 (ventisei) giorni lavorativi, comprensivi delle giornate di sabato se l’orario\nè distribuito su 6 (sei) giorni.",
+      "requirement_ids": [
+        "annual_leave_days_26_or_22"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "flexible_hours_30_60",
+      "clause": "Articolo 92",
+      "text": 0,
+      "page": 48,
+      "quote": "un incremento\npari a 30 (trenta) minuti per ciascuna settimana di superamento dell’orario normale;",
+      "requirement_ids": [
+        "annual_leave_flexible_hours_30_60"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "new_hire_ramp",
+      "clause": "Articolo 91",
+      "text": 0,
+      "page": 47,
+      "quote": "i permessi di cui alle lettere A e B maturano nella misura del 50%\na partire dal dodicesimo mese successivo all’assunzione e nella misura del 75% a partire dal\nventiquattresimo mese dalla data di assunzione fino al trentaseiesimo mese",
+      "requirement_ids": [
+        "annual_leave_new_hire_ramp"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "paid_permits_five_and_six_days",
+      "clause": "Articolo 91",
+      "text": 0,
+      "page": 47,
+      "quote": "In questo caso la riduzione dell’orario di lavoro sarà pari a 66 (sessantasei) ore annue,\n                  usufruibili dai lavoratori mediante permessi retribuiti",
+      "requirement_ids": [
+        "annual_leave_paid_permits_five_and_six_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time",
+      "clause": "Articolo 49",
+      "text": 0,
+      "page": 37,
+      "quote": "i lavoratori a tempo\nparziale hanno diritto a un periodo di ferie annuali nella misura di 26 giorni lavorativi (22 giorni in caso\ndi “settimana corta”)",
+      "requirement_ids": [
+        "annual_leave_part_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "prevention_paid_day",
+      "clause": "Articolo 16 bis",
+      "text": 0,
+      "page": 11,
+      "quote": "È riconosciuto ai lavoratori dipendenti, a cui si applica il presente CCNL, un permesso retribuito della\ndurata di una giornata lavorativa per ogni anno di vigenza contrattuale, da fruire nell’anno di\nmaturazione, per effettuare le attività di prevenzione previste dal piano sanitario di CADIPROF.",
+      "requirement_ids": [
+        "annual_leave_prevention_paid_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_reimbursement",
+      "clause": "Articolo 101",
+      "text": 0,
+      "page": 51,
+      "quote": "il diritto\nal rimborso delle spese necessarie sia per l’anticipato rientro, sia per tornare eventualmente al luogo dal\nquale il dipendente sia stato richiamato",
+      "requirement_ids": [
+        "annual_leave_recall_reimbursement"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "absence_extension",
+      "clause": "Articolo 28",
+      "text": 0,
+      "page": 30,
+      "quote": "il periodo di apprendistato è prolungato per una durata pari al\nperiodo dell’evento.",
+      "requirement_ids": [
+        "apprenticeship_absence_extension"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "alta_formazione_40_50_60",
+      "clause": "Allegato B tabella 4",
+      "text": 1,
+      "page": 144,
+      "quote": "Per i primi 12 mesi            40%",
+      "requirement_ids": [
+        "apprenticeship_alta_formazione_40_50_60"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "part_time_minimum_60",
+      "clause": "Articolo 28",
+      "text": 0,
+      "page": 28,
+      "quote": "È possibile la stipulazione di un contratto di apprendistato a tempo parziale purché la percentuale di part\ntime non sia inferiore al 60% (sessanta) e senza diminuzione delle ore di formazione previste.",
+      "requirement_ids": [
+        "apprenticeship_part_time_minimum_60"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "professionalizzante_30_36",
+      "clause": "Articolo 30",
+      "text": 0,
+      "page": 31,
+      "quote": "L’apprendistato\nprofessionalizzante non è ammesso per le qualifiche del livello V. La durata massima del contratto di\napprendistato professionalizzante è di trenta mesi oppure di trentasei mesi in ragione del livello di\ninquadramento come previsto dall’allegato B.",
+      "requirement_ids": [
+        "apprenticeship_professionalizzante_30_36"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "professionalizzante_70_85_93",
+      "clause": "Allegato B tabella 3",
+      "text": 1,
+      "page": 143,
+      "quote": "Per i primi 12 mesi            70%",
+      "requirement_ids": [
+        "apprenticeship_professionalizzante_70_85_93"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "proportional_pay",
+      "clause": "Articolo 28",
+      "text": 0,
+      "page": 29,
+      "quote": "Per tutte le tipologie di apprendistato la retribuzione\ndell’apprendista è stabilita in misura percentualizzata rispetto ai parametri retributivi previsti al Titolo\nXXVIII, art. 140, così come indicata nell’allegato B del presente CCNL,",
+      "requirement_ids": [
+        "apprenticeship_proportional_pay"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "qualification_track_45_55_65",
+      "clause": "Allegato B tabella 1",
+      "text": 1,
+      "page": 143,
+      "quote": "Per i primi 12 mesi            45%",
+      "requirement_ids": [
+        "apprenticeship_qualification_track_45_55_65"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "accrual_fraction_15_day",
+      "clause": "Articoli 130 e 137",
+      "text": 1,
+      "page": 123,
+      "quote": "Le frazioni di anno saranno computate, a tutti gli effetti contrattuali per\ndodicesimi, computandosi come mese intero le frazioni di mese pari o supe-\nriori a quindici giorni.",
+      "requirement_ids": [
+        "base_salary_accrual_fraction_15_day"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "agile_equal_pay",
+      "clause": "Articolo 83",
+      "text": 0,
+      "page": 46,
+      "quote": "Il lavoratore agile ha diritto ad un trattamento economico non inferiore a quello che gli è ordinariamente\napplicato, derivante anche da contrattazione collettiva nazionale e di secondo livello.",
+      "requirement_ids": [
+        "base_salary_agile_equal_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "aso_progression",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 24,
+      "quote": "Assistente di studio odontoiatrico (ASO) con esperienza lavorativa effettiva di almeno 24 mesi nello\nsvolgimento delle mansioni di cui al livello IV super",
+      "requirement_ids": [
+        "base_salary_aso_progression"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "classification_areas_and_levels",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 16,
+      "quote": "convenuto di inquadrare i lavoratori cui si applica il presente CCNL in una classificazione articolata su\ncinque Aree – Area economica/amministrativa, Area giuridica, Area tecnica, Area medico-sanitaria ed\nodontoiatrica, Altre attività professionali intellettuali – e su otto livelli classificatori",
+      "requirement_ids": [
+        "base_salary_classification_areas_and_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "consolidated_contingency",
+      "clause": "Articolo 138",
+      "text": 0,
+      "page": 70,
+      "quote": "la retribuzione minima tabellare congloberà anche quanto\nmaturato a titolo di indennità di contingenza fino alla data del 1° Maggio 1992",
+      "requirement_ids": [
+        "base_salary_consolidated_contingency"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "criminal_case_unpaid_suspension",
+      "clause": "Articolo 157",
+      "text": 1,
+      "page": 134,
+      "quote": "Ove il dipendente sia privato della libertà personale in conseguenza di\nprocedimento penale, il datore di lavoro lo sospenderà dal servizio e dalla\npaga e da ogni altro emolumento e compenso fino al giudicato definitivo.",
+      "requirement_ids": [
+        "base_salary_criminal_case_unpaid_suspension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "cso_level_iv",
+      "clause": "Allegato F",
+      "text": 1,
+      "page": 159,
+      "quote": "è stata istituita la figura del collabora-\ntore di studio odontoiatrico (CSO) quale operatore di supporto all’odon-\ntoiatra nello svolgimento dell’attività professionale.",
+      "requirement_ids": [
+        "base_salary_cso_level_iv"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "divisors_26_170",
+      "clause": "Articolo 137",
+      "text": 0,
+      "page": 70,
+      "quote": "La quota oraria della retribuzione si ottiene dividendo l’importo mensile per il divisore convenzionale 170\n(centosettanta).",
+      "requirement_ids": [
+        "base_salary_divisors_26_170"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "employer_suspension",
+      "clause": "Articolo 128",
+      "text": 0,
+      "page": 67,
+      "quote": "In caso di sospensione del lavoro per fatto dipendente dal datore di lavoro e indipendente dalla volontà\ndel lavoratore, questi ha diritto alla ordinaria retribuzione per tutto il periodo della sospensione.",
+      "requirement_ids": [
+        "base_salary_employer_suspension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "fixed_term_pro_rata",
+      "clause": "Articolo 52",
+      "text": 0,
+      "page": 38,
+      "quote": "in proporzione al periodo lavorativo\nprestato.",
+      "requirement_ids": [
+        "base_salary_fixed_term_pro_rata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duty_and_ad_personam",
+      "clause": "Articolo 133",
+      "text": 0,
+      "page": 68,
+      "quote": "una retribuzione superiore al minimo tabellare del\nnuovo livello, manterrà la relativa eccedenza residua come assegno \"ad personam\"",
+      "requirement_ids": [
+        "base_salary_higher_duty_and_ad_personam"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "intermittent_hourly",
+      "clause": "Articolo 58",
+      "text": 0,
+      "page": 40,
+      "quote": "La retribuzione corrisposta al\n          lavoratore intermittente per la prestazione effettuata è su base oraria e si ottiene dividendo per\n          170 la retribuzione base di cui al Titolo XXVIII del presente CCNL.",
+      "requirement_ids": [
+        "base_salary_intermittent_hourly"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "medical_assistant_progression",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 24,
+      "quote": "Il lavoratore inquadrato al quarto livello dovrà essere riqualificato al livello IV super come assistente di\nstudio medico di famiglia qualora abbia iniziato il percorso formativo specifico previsto dal Verbale di\nAccordo sul Percorso Formativo Specifico dell’Assistente di Studio Medico di Famiglia",
+      "requirement_ids": [
+        "base_salary_medical_assistant_progression"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_divisors",
+      "clause": "Articoli 44-45",
+      "text": 0,
+      "page": 37,
+      "quote": "Per i lavoratori a tempo parziale la quota oraria della retribuzione si ottiene dividendo la retribuzione\nmensile che sarebbe spettata in caso di svolgimento del rapporto a tempo pieno per il divisore\nconvenzionale orario fissato in 170.",
+      "requirement_ids": [
+        "base_salary_part_time_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_pro_rata",
+      "clause": "Articolo 36",
+      "text": 0,
+      "page": 34,
+      "quote": "II trattamento economico e normativo del lavoratore assunto a tempo parziale, si determina sulla base\ndel rapporto fra orario settimanale o mensile ridotto ed il corrispondente orario intero previsto dal\npresente contratto, secondo i criteri di proporzionalità",
+      "requirement_ids": [
+        "base_salary_part_time_pro_rata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation_minimum",
+      "clause": "Articolo 26",
+      "text": 0,
+      "page": 28,
+      "quote": "Durante il periodo di prova la retribuzione del lavoratore non potrà essere inferiore al minimo\ncontrattuale stabilito per la qualifica ed il livello attribuiti al lavoratore stesso.",
+      "requirement_ids": [
+        "base_salary_probation_minimum"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "telework_equal_pay",
+      "clause": "Articolo 62",
+      "text": 0,
+      "page": 42,
+      "quote": "Le Parti convengono che la retribuzione per il Telelavoratore è quella prevista dal presente CCNL.",
+      "requirement_ids": [
+        "base_salary_telework_equal_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranche_2025_10",
+      "clause": "Articolo 140",
+      "text": 0,
+      "page": 72,
+      "quote": "2.408,53",
+      "requirement_ids": [
+        "base_salary_tranche_2025_10"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranche_2026_12",
+      "clause": "Articolo 140",
+      "text": 0,
+      "page": 73,
+      "quote": "2.436,76",
+      "requirement_ids": [
+        "base_salary_tranche_2026_12"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "unjustified_absence_deduction",
+      "clause": "Articolo 108",
+      "text": 0,
+      "page": 54,
+      "quote": "Nel caso di assenze non giustificate sarà operata la trattenuta di tante quote giornaliere della retribuzione\ndi cui al Titolo XXVIII (Trattamento Economico), quante sono le giornate di assenza",
+      "requirement_ids": [
+        "base_salary_unjustified_absence_deduction"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "cadiprof_enrolment",
+      "clause": "Articolo 16",
+      "text": 0,
+      "page": 11,
+      "quote": "Le quote a carico dei datori di lavoro per l’iscrizione dei soggetti beneficiari alla CADIPROF sono\nquelle indicate dal precedente art. 13 a cui devono essere aggiunte 24 (ventiquattro) Euro “Una Tantum”",
+      "requirement_ids": [
+        "bilateral_funds_cadiprof_enrolment"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "full_part_time",
+      "clause": "Articolo 13",
+      "text": 0,
+      "page": 8,
+      "quote": "Per i lavoratori assunti a tempo parziale i versamenti di cui sopra saranno comunque dovuti in misura\nintera.",
+      "requirement_ids": [
+        "bilateral_funds_full_part_time"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "monthly_contribution",
+      "clause": "Articolo 13",
+      "text": 0,
+      "page": 8,
+      "quote": "un contributo unificato mensile, per dodici mensilità, di 29 euro, di cui 2 euro a carico del lavoratore",
+      "requirement_ids": [
+        "bilateral_funds_monthly_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_adherent_compensation",
+      "clause": "Articolo 13",
+      "text": 0,
+      "page": 8,
+      "quote": "In caso di mancata adesione al sistema della bilateralità e di omesso versamento del relativo\ncontributo, il datore di lavoro è tenuto a corrispondere al lavoratore un importo pari ad euro 43\n(quarantatre) corrisposto per 14 mensilità.",
+      "requirement_ids": [
+        "bilateral_funds_non_adherent_compensation"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "parental_inps_hours_days_and_extension",
+      "clause": "Articolo 104",
+      "text": 1,
+      "page": 97,
+      "quote": "Se\nl’orario di lavoro è inferiore a 6 (Sei) ore, le ore saranno ridotte a una.",
+      "requirement_ids": [
+        "disability_leave_parental_inps_hours_days_and_extension"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "late_and_fine",
+      "clause": "Articoli 155-157",
+      "text": 0,
+      "page": 77,
+      "quote": "Nei confronti dei ritardatari sarà operata una\ntrattenuta pari all'importo delle spettanze corrispondenti al ritardo, maggiorato di una multa pari\nall'ammontare della trattenuta previa procedimento disciplinare.",
+      "requirement_ids": [
+        "disciplinary_deduction_late_and_fine"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "employer_extended_90_days",
+      "clause": "Articolo 19 ter",
+      "text": 0,
+      "page": 13,
+      "quote": "il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con il pagamento a carico del datore di\nlavoro di una indennità pari alla normale retribuzione secondo le modalità di cui al comma 3.",
+      "requirement_ids": [
+        "domestic_violence_leave_employer_extended_90_days"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "statutory_90_days",
+      "clause": "Articolo 19 ter",
+      "text": 0,
+      "page": 13,
+      "quote": "Durante il periodo di congedo, la lavoratrice, posto quanto previsto dal comma 3, ha diritto a percepire\nun'indennità corrispondente all'ultima retribuzione e il periodo medesimo è coperto da contribuzione\nfigurativa.",
+      "requirement_ids": [
+        "domestic_violence_leave_statutory_90_days"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "reemployment_over_50",
+      "clause": "Articolo 56",
+      "text": 0,
+      "page": 40,
+      "quote": "un\nsalario di ingresso pari alla retribuzione fino a due livelli immediatamente inferiori per i primi 9 mesi dalla\ndata di assunzione, e di un livello per i successivi 6 mesi rispetto a quello di inquadramento.",
+      "requirement_ids": [
+        "entry_pay_reemployment_over_50"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "confedertecnica_legacy",
+      "clause": "Articolo 141",
+      "text": 0,
+      "page": 74,
+      "quote": "pari a euro 42,35 per il I livello, euro 102,53 per il II livello, euro 110,40 per il\nIIIS livello.",
+      "requirement_ids": [
+        "fixed_allowance_confedertecnica_legacy"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "annual",
+      "clause": "Articolo 143",
+      "text": 0,
+      "page": 74,
+      "quote": "In coincidenza con il periodo delle ferie e non oltre il 30 giugno di ogni anno verrà corrisposto a tutti i\nlavoratori una quattordicesima mensilità di importo pari a una mensilità della retribuzione globale\nmensile di fatto in atto allo stesso 30 giugno.",
+      "requirement_ids": [
+        "fourteenth_month_annual"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "part_time",
+      "clause": "Articolo 46",
+      "text": 0,
+      "page": 37,
+      "quote": "Per i lavoratori a tempo parziale, in caso di trasformazione del rapporto nel corso dell’anno l’importo\ndella tredicesima e del premio ferie è determinato per dodicesimi, riproporzionando ciascuno di essi sulla\nbase dei criteri previsti dai precedenti articoli 43 e 44",
+      "requirement_ids": [
+        "fourteenth_month_part_time"
+      ]
+    },
+    {
+      "id": "intermittent_availability",
+      "variant": "cancellation_day",
+      "clause": "Articolo 58",
+      "text": 0,
+      "page": 41,
+      "quote": "Diversamente\n        il datore di lavoro è tenuto a riconoscere al lavoratore la retribuzione inizialmente prevista per\n        la prestazione pattuita dal contratto collettivo per almeno una giornata lavorativa",
+      "requirement_ids": [
+        "intermittent_availability_cancellation_day"
+      ]
+    },
+    {
+      "id": "intermittent_availability",
+      "variant": "minimum_30",
+      "clause": "Articolo 58",
+      "text": 0,
+      "page": 41,
+      "quote": "Il valore minimo dell’indennità di\ndisponibilità viene determinata nella misura del 30% della retribuzione. La base di calcolo è costituita\ndalla normale retribuzione di cui all’art. 135 del presente CCNL e dai ratei di mensilità aggiuntive.",
+      "requirement_ids": [
+        "intermittent_availability_minimum_30"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "holiday_top_up",
+      "clause": "Articolo 110",
+      "text": 0,
+      "page": 56,
+      "quote": "la lavoratrice o il\nlavoratore padre hanno diritto ad una indennità integrativa, da corrispondersi a carico del datore di\nlavoro, in modo da raggiungere complessivamente il 100%",
+      "requirement_ids": [
+        "maternity_holiday_top_up"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "statutory_80_percent",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 57,
+      "quote": "all’80%           della",
+      "requirement_ids": [
+        "maternity_statutory_80_percent"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "top_up_90_percent_2025",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 57,
+      "quote": "Per      gli    eventi\n                                                         verificatisi a partire\n                                                         dal 1° gennaio 2025",
+      "requirement_ids": [
+        "maternity_top_up_90_percent_2025"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "regular_night_30",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 49,
+      "quote": "- 30% (trenta per cento) per le ore di lavoro prestate la notte, intendendosi per tali quelle effettuato dalle\nore 22 alle ore 6 del mattino.",
+      "requirement_ids": [
+        "night_work_regular_night_30"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "festive_night_50",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 49,
+      "quote": "- 50% (cinquanta per cento) nel caso di lavoro straordinario notturno festivo.",
+      "requirement_ids": [
+        "overtime_festive_night_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_time_10",
+      "clause": "Articolo 40",
+      "text": 0,
+      "page": 36,
+      "quote": "Lo svolgimento delle ore lavorative richieste in regime di clausola elastica con diversa collocazione della\nprestazione lavorativa, comportano a favore del lavoratore, il diritto ad una maggiorazione della\nretribuzione oraria globale di fatto dell’intera prestazione, nella misura del 10 per cento",
+      "requirement_ids": [
+        "overtime_flexible_time_10"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_30",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 49,
+      "quote": "- 30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi.",
+      "requirement_ids": [
+        "overtime_holiday_30"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_15",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 49,
+      "quote": "- 15% (quindici per cento) per le ore di lavoro eccedenti gli orari di lavoro settimanali",
+      "requirement_ids": [
+        "overtime_ordinary_15"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "supplementary_40",
+      "clause": "Articolo 42",
+      "text": 0,
+      "page": 36,
+      "quote": "Le ore di lavoro supplementare verranno retribuite con la quota oraria della retribuzione di fatto e la\nmaggiorazione forfetaria convenzionalmente determinata nella misura del 40%",
+      "requirement_ids": [
+        "overtime_supplementary_40"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth_bereavement_3",
+      "clause": "Articolo 102",
+      "text": 0,
+      "page": 52,
+      "quote": "Giorni 3 (tre) lavorativi per natalità e giorni 3 lavorativi per lutti famigliari fino al terzo grado di parentela\ne di affinità.",
+      "requirement_ids": [
+        "paid_leave_birth_bereavement_3"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "blood_donation_24h",
+      "clause": "Articolo 105",
+      "text": 0,
+      "page": 53,
+      "quote": "hanno diritto ad un riposo\ndi 24 (ventiquattro) ore decorrente dal momento in cui si sono assentati dal lavoro",
+      "requirement_ids": [
+        "paid_leave_blood_donation_24h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_illness_3",
+      "clause": "Articolo 103",
+      "text": 0,
+      "page": 52,
+      "quote": "Giorni 3 (tre) lavorativi all’anno;",
+      "requirement_ids": [
+        "paid_leave_family_illness_3"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_15",
+      "clause": "Articolo 102",
+      "text": 0,
+      "page": 52,
+      "quote": "Giorni 15 (quindici) di calendario per contrarre matrimonio e/o unione civile",
+      "requirement_ids": [
+        "paid_leave_marriage_15"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "medical_training_40",
+      "clause": "Articolo 109",
+      "text": 0,
+      "page": 55,
+      "quote": "Per quanto riguarda le ore di congedo retribuito, queste saranno riconosciute nella misura massima\nindividuale pari a 40 (quaranta) ore annue.",
+      "requirement_ids": [
+        "paid_leave_medical_training_40"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "prenatal_visits",
+      "clause": "Articolo 110",
+      "text": 0,
+      "page": 55,
+      "quote": "Le lavoratrici gestanti hanno diritto a permessi retribuiti a carico del datore di lavoro per l’effettuazione\ndi esami prenatali, accertamenti clinici o visite mediche specialistiche",
+      "requirement_ids": [
+        "paid_leave_prenatal_visits"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_training_32_and_refresh",
+      "clause": "Allegato E paragrafo 4b",
+      "text": 1,
+      "page": 155,
+      "quote": "la formazione avrà una durata di almeno 32 ore iniziali, di\ncui 12 (dodici) sui rischi specifici presenti nel settore",
+      "requirement_ids": [
+        "paid_leave_rls_training_32_and_refresh"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rsa_hours",
+      "clause": "Allegato C articolo 3",
+      "text": 1,
+      "page": 146,
+      "quote": "I permessi di cui al presente articolo saranno complessivamente pari a 12\nore mensili nelle aziende",
+      "requirement_ids": [
+        "paid_leave_rsa_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rsu_hours",
+      "clause": "Allegato C articolo 7",
+      "text": 1,
+      "page": 148,
+      "quote": "i componenti delle R.S.U. hanno diritto, per l'e-\nspletamento del loro mandato, a permessi retribuiti.",
+      "requirement_ids": [
+        "paid_leave_rsu_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_40_and_exams",
+      "clause": "Articolo 109",
+      "text": 0,
+      "page": 54,
+      "quote": "concedere permessi retribuiti nella misura massima individuale pari a 40 (quaranta) ore annue.",
+      "requirement_ids": [
+        "paid_leave_study_40_and_exams"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly_12",
+      "clause": "Allegato C articolo 10",
+      "text": 1,
+      "page": 149,
+      "quote": "entro il limite di 12 ore\nannue pro-capite dipendente, per le quali verrà corrisposta la normale",
+      "requirement_ids": [
+        "paid_leave_union_assembly_12"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_general_8",
+      "clause": "Allegato C articolo 1",
+      "text": 1,
+      "page": 145,
+      "quote": "sono con-\ncessi permessi retribuiti per un massimo di 8 (otto) ore pro-capite annue",
+      "requirement_ids": [
+        "paid_leave_union_general_8"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officer_75_130",
+      "clause": "Allegato C articolo 2",
+      "text": 1,
+      "page": 145,
+      "quote": "nella misura massima di 75 ore annue.",
+      "requirement_ids": [
+        "paid_leave_union_officer_75_130"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly_divisor_174",
+      "clause": "Articolo 114",
+      "text": 0,
+      "page": 63,
+      "quote": "- per ogni mese di congedo parentale, al genitore lavoratore saranno riconosciute, a richiesta, 174 ore di\ncongedo;",
+      "requirement_ids": [
+        "parental_leave_hourly_divisor_174"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "statutory_bands",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 59,
+      "quote": "L'indennità del 30% della",
+      "requirement_ids": [
+        "parental_leave_statutory_bands"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "mandatory_10_or_20",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 58,
+      "quote": "Padre           10 giorni (20 nel",
+      "requirement_ids": [
+        "paternity_leave_mandatory_10_or_20"
+      ]
+    },
+    {
+      "id": "safety_fund",
+      "variant": "not_applicable_with_internal_rls",
+      "clause": "Allegato E paragrafo 7",
+      "text": 1,
+      "page": 157,
+      "quote": "Le imprese di servizi e/o studi professionali nel cui ambito non è eletto l'RLS\npartecipano al Fondo di cui all’articolo 52 del D.lgs. n. 811/2008.",
+      "requirement_ids": [
+        "safety_fund_not_applicable_with_internal_rls"
+      ]
+    },
+    {
+      "id": "safety_fund",
+      "variant": "rlst_2_work_hours_per_year",
+      "clause": "Allegato E paragrafo 7",
+      "text": 1,
+      "page": 157,
+      "quote": "in misura pari a 2 ore lavorative\nannue per ogni lavoratore occupato presso lo studio professionale",
+      "requirement_ids": [
+        "safety_fund_rlst_2_work_hours_per_year"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "eight_triennial",
+      "clause": "Articolo 134",
+      "text": 0,
+      "page": 69,
+      "quote": "Per l'anzianità di servizio maturata presso lo stesso studio professionale, il lavoratore avrà diritto, a 8\n(otto) scatti triennali.",
+      "requirement_ids": [
+        "seniority_eight_triennial"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "veteran_credit",
+      "clause": "Articolo 131",
+      "text": 0,
+      "page": 68,
+      "quote": "Le predette anzianità sono cumulabili fino al limite di 36 (trentasei) mesi.",
+      "requirement_ids": [
+        "seniority_veteran_credit"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_equal_treatment",
+      "clause": "Articolo 28",
+      "text": 0,
+      "page": 30,
+      "quote": "Il relativo trattamento economico e normativo per gli apprendisti è lo stesso previsto per tutti i lavoratori\ndipendenti non apprendisti",
+      "requirement_ids": [
+        "sickness_apprentice_equal_treatment"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "bands_100_75_100",
+      "clause": "Articolo 121",
+      "text": 0,
+      "page": 66,
+      "quote": "100% (cento per cento) della retribuzione di fatto per i primi tre giorni (periodi di carenza);\n75% (settantacinque per cento) della retribuzione di fatto dal 4º al 20º giorno;\n100% (cento per cento) della retribuzione di fatto dal 21º giorno in poi.",
+      "requirement_ids": [
+        "sickness_bands_100_75_100"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "holiday_100",
+      "clause": "Articolo 124",
+      "text": 0,
+      "page": 67,
+      "quote": "da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento\nper cento) della retribuzione di cui al Titolo XXVIII (Trattamento Economico).",
+      "requirement_ids": [
+        "sickness_holiday_100"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "rolling_comporto_180_and_270",
+      "clause": "Articolo 120",
+      "text": 0,
+      "page": 65,
+      "quote": "per anno solare si intende un periodo di 365 giorni partendo a\nritroso dell’ultimo evento morboso.",
+      "requirement_ids": [
+        "sickness_rolling_comporto_180_and_270"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_100_70",
+      "clause": "Articolo 121",
+      "text": 0,
+      "page": 66,
+      "quote": "-per il 7°e 8° mese: 100% della retribuzione,\n-per il 9° mese: 70% della retribuzione.",
+      "requirement_ids": [
+        "sickness_severe_100_70"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_work",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 50,
+      "quote": "Le ore di lavoro, a qualsiasi titolo richieste, prestate nei giorni festivi indicati nel presente articolo,\ndovranno essere compensate come lavoro straordinario festivo",
+      "requirement_ids": [
+        "sunday_holiday_holiday_work"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "part_time_sunday",
+      "clause": "Articolo 47",
+      "text": 0,
+      "page": 37,
+      "quote": "con la domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori occupati a tempo parziale\nun ulteriore importo pari alla quota giornaliera della retribuzione di cui al precedente articolo 44.",
+      "requirement_ids": [
+        "sunday_holiday_part_time_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 50,
+      "quote": "in\naggiunta alla normale retribuzione sarà corrisposta ai lavoratori un ulteriore importo pari alla retribuzione\ngiornaliera comprensiva di ogni elemento accessorio.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_coincidence"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "fonte",
+      "clause": "Articolo 18",
+      "text": 0,
+      "page": 12,
+      "quote": "pari all’1,55% sulla retribuzione utile per il calcolo del TFR, per la quota a carico del datore di lavoro,\n      e dello 0,55% sulla retribuzione utile per il calcolo del TFR come contribuzione minima a carico del\n      lavoratore.",
+      "requirement_ids": [
+        "supplementary_pension_fonte"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "dismissal_and_resignation",
+      "clause": "Articolo 146",
+      "text": 0,
+      "page": 75,
+      "quote": "I termini di preavviso di cui sopra hanno inizio dal 1° o dal 16° giorno di ciascun mese.",
+      "requirement_ids": [
+        "termination_notice_dismissal_and_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "parental_resignation",
+      "clause": "Articolo 110",
+      "text": 0,
+      "page": 56,
+      "quote": "hanno diritto al TFR e ad\nuna indennità pari a quella spettante in caso di preavviso",
+      "requirement_ids": [
+        "termination_notice_parental_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "part_time",
+      "clause": "Articolo 50",
+      "text": 0,
+      "page": 37,
+      "quote": "Il periodo di prova, di comporto ed i termini di preavviso per i lavoratori occupati a tempo parziale, hanno\nla stessa durata di quelli previsti per i lavoratori a tempo pieno e si calcolano in giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_part_time"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_components",
+      "clause": "Articolo 148",
+      "text": 0,
+      "page": 75,
+      "quote": "- tredicesima mensilità e quattordicesima mensilità;\n- eventuali indennità erogate con continuità;",
+      "requirement_ids": [
+        "termination_tfr_included_components"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "military_service_credit",
+      "clause": "Articolo 148",
+      "text": 1,
+      "page": 131,
+      "quote": "Non saranno invece, computati ad alcun effetto nell'anzianità i periodi di\nferma volontaria eccedenti la durata normale del servizio di leva.",
+      "requirement_ids": [
+        "termination_tfr_military_service_credit"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "payment_deadline_interest_and_advance",
+      "clause": "Articoli 149-150",
+      "text": 0,
+      "page": 76,
+      "quote": "I lavoratori con anzianità di servizio di almeno 8 (otto) anni possono chiedere al datore di lavoro una\nanticipazione non superiore al 70% (settanta per cento)",
+      "requirement_ids": [
+        "termination_tfr_payment_deadline_interest_and_advance"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation_accrual",
+      "clause": "Articolo 26",
+      "text": 0,
+      "page": 28,
+      "quote": "Nel corso del periodo di prova il rapporto di lavoro potrà essere risolto in qualsiasi momento da una\nparte e dall’altra senza preavviso, con diritto al trattamento di fine rapporto ed ai ratei delle mensilità\nsupplementari e delle ferie",
+      "requirement_ids": [
+        "termination_tfr_probation_accrual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "annual",
+      "clause": "Articolo 142",
+      "text": 0,
+      "page": 74,
+      "quote": "In coincidenza con la Vigilia di Natale di ogni anno i datori di lavoro dovranno corrispondere al personale\ndipendente un importo pari a una mensilità della retribuzione in atto.",
+      "requirement_ids": [
+        "thirteenth_month_annual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "part_time",
+      "clause": "Articolo 46",
+      "text": 0,
+      "page": 37,
+      "quote": "Ogni dodicesimo è calcolato sulla base della retribuzione mensile, di cui ai “Minimi Tabellari e Scatti di\nAnzianità” così come previsti dal presente CCNL e spettante all’atto della corresponsione.",
+      "requirement_ids": [
+        "thirteenth_month_part_time"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "family_and_nonfamily",
+      "clause": "Articolo 116",
+      "text": 0,
+      "page": 64,
+      "quote": "Per i figli conviventi a carico, la diaria è ridotta a tre quinti.",
+      "requirement_ids": [
+        "transfer_allowance_family_and_nonfamily"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "diaria_15_30",
+      "clause": "Articolo 115",
+      "text": 0,
+      "page": 64,
+      "quote": "Una diaria di euro 15 (quindici) giornaliere per missioni eccedenti le 8 (otto) ore e fino alle 24\n(ventiquattro) ore e di euro 30 (trenta) giornaliere per missioni eccedenti la giornata.",
+      "requirement_ids": [
+        "travel_allowance_diaria_15_30"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "holiday_100",
+      "clause": "Articolo 124",
+      "text": 0,
+      "page": 67,
+      "quote": "per le festività cadenti nel periodo di malattia o infortunio, il\nlavoratore ha diritto ad una indennità integrativa",
+      "requirement_ids": [
+        "workplace_injury_holiday_100"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "initial_60_then_75",
+      "clause": "Articolo 123",
+      "text": 0,
+      "page": 66,
+      "quote": "il datore di lavoro è tenuto a corrispondere\nl'intera retribuzione per la giornata in cui avviene l'infortunio e una indennità pari al 60% (sessanta per\ncento) della normale retribuzione giornaliera per i tre giorni successivi",
+      "requirement_ids": [
+        "workplace_injury_initial_60_then_75"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "dual_to_professional_conversion",
+      "clause": "Articolo 29",
+      "text": 0,
+      "page": 31,
+      "quote": "In tale caso la durata massima complessiva dei due rapporti e periodi di\napprendistato non può essere superiore a cinque anni.",
+      "requirement_ids": [
+        "apprenticeship_dual_to_professional_conversion"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "alta_formazione_eligibility",
+      "clause": "Articolo 31",
+      "text": 0,
+      "page": 32,
+      "quote": "L’apprendistato di alta formazione e di ricerca non è ammesso per le qualifiche del\nlivello III, IV, IV/S e V.",
+      "requirement_ids": [
+        "apprenticeship_alta_formazione_eligibility"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "praticantato",
+      "clause": "Articolo 32",
+      "text": 0,
+      "page": 33,
+      "quote": "La durata del rapporto di apprendistato è pari al periodo di praticantato previsto per la\nsingola professione ordinistica per l’ammissione all’esame di Stato e non può essere inferiore a sei mesi.",
+      "requirement_ids": [
+        "apprenticeship_praticantato"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_headcount",
+      "clause": "Articolo 37",
+      "text": 0,
+      "page": 35,
+      "quote": "i lavoratori a tempo parziale\nsono computati nel numero complessivo dei dipendenti in proporzione all’orario svolto, rapportato al\ntempo pieno",
+      "requirement_ids": [
+        "base_salary_part_time_headcount"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "fixed_term_probation_half",
+      "clause": "Articolo 52",
+      "text": 0,
+      "page": 38,
+      "quote": "Per i contratti di lavoro a termine con una durata inferiore a sei mesi e che sono stipulati per la prima\nvolta tra le parti, il periodo di prova previsto dall’articolo 26 del presente CCNL è ridotto alla metà.",
+      "requirement_ids": [
+        "base_salary_fixed_term_probation_half"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "single_parent_duration",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 61,
+      "quote": "La durata di 10 (dieci) mesi, nel caso di un solo genitore",
+      "requirement_ids": [
+        "parental_leave_single_parent_duration"
+      ]
+    },
+    {
+      "id": "nursing_break",
+      "variant": "two_hours_inps",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 61,
+      "quote": "una indennità pari",
+      "requirement_ids": [
+        "nursing_break_two_hours_inps"
+      ]
+    },
+    {
+      "id": "nursing_break",
+      "variant": "father_two_hours_inps",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 62,
+      "quote": "Per detti riposi,",
+      "requirement_ids": [
+        "nursing_break_father_two_hours_inps"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "documented_reimbursement",
+      "clause": "Articolo 115",
+      "text": 0,
+      "page": 63,
+      "quote": "Il rimborso delle spese effettive documentate di viaggio.",
+      "requirement_ids": [
+        "travel_allowance_documented_reimbursement"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_start",
+      "clause": "Articolo 129",
+      "text": 0,
+      "page": 68,
+      "quote": "la decorrenza di\nquesti istituti è quella della data di assunzione.",
+      "requirement_ids": [
+        "seniority_apprentice_start"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "normal_wage_components",
+      "clause": "Articolo 135",
+      "text": 0,
+      "page": 69,
+      "quote": "La normale retribuzione del lavoratore è costituita dalle voci sottoindicate alle lettere a), b), c) e d), nonché",
+      "requirement_ids": [
+        "base_salary_normal_wage_components"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "fourteen_salary_installments",
+      "clause": "Articolo 135",
+      "text": 0,
+      "page": 69,
+      "quote": "La retribuzione globale annua di cui al presente articolo viene erogata in 14 (quattordici) mensilità",
+      "requirement_ids": [
+        "base_salary_fourteen_salary_installments"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranche_2024_03",
+      "clause": "Articolo 140",
+      "text": 0,
+      "page": 71,
+      "quote": "Minimi tabellari in vigore dal 1° marzo 2024",
+      "requirement_ids": [
+        "base_salary_tranche_2024_03"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranche_2024_10",
+      "clause": "Articolo 140",
+      "text": 0,
+      "page": 72,
+      "quote": "1.807,55         102,53         1.910,14",
+      "requirement_ids": [
+        "base_salary_tranche_2024_10"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "resignation",
+      "clause": "Articolo 151",
+      "text": 0,
+      "page": 76,
+      "quote": "In caso di dimissioni, sarà corrisposto al lavoratore dimissionario il trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "apprentice_trial",
+      "clause": "Articolo 28",
+      "text": 1,
+      "page": 61,
+      "quote": "compreso il trattamento di\nfine rapporto, in base ai criteri di maturazione previsti dal presente CCNL.",
+      "requirement_ids": [
+        "termination_tfr_apprentice_trial"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "alta_formazione_ricerca",
+      "clause": "Articolo 31",
+      "text": 1,
+      "page": 68,
+      "quote": "La retribuzione dell’apprendista è individuata in modo percentualizzato",
+      "requirement_ids": [
+        "apprenticeship_alta_formazione_ricerca"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "forty_hour_week",
+      "clause": "Articolo 90",
+      "text": 1,
+      "page": 89,
+      "quote": "La durata normale dell’orario di lavoro è fissata in 40 ore settimanali.",
+      "requirement_ids": [
+        "base_salary_40_hour_week"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_hours_cashout",
+      "clause": "Articolo 92",
+      "text": 1,
+      "page": 91,
+      "quote": "le ore\nrisultanti maturate saranno pagate con la maggiorazione prevista per le ore di\nstraordinario",
+      "requirement_ids": [
+        "overtime_flexible_hours_cashout"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "adoption_equal_treatment",
+      "clause": "Articolo 111",
+      "text": 1,
+      "page": 103,
+      "quote": "Potranno usufruire della astensione obbligatoria e del relativo tratta-\nmento economico",
+      "requirement_ids": [
+        "maternity_adoption_equal_treatment"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "adoption_equal_treatment",
+      "clause": "Articolo 111",
+      "text": 1,
+      "page": 103,
+      "quote": "alle medesime condi-\nzioni e con le stesse modalità previste per i genitori naturali.",
+      "requirement_ids": [
+        "paternity_leave_adoption_equal_treatment"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "paternal_substitute",
+      "clause": "Articolo 113",
+      "text": 1,
+      "page": 105,
+      "quote": "stesse modalità e\n                                                         integrazioni sopra",
+      "requirement_ids": [
+        "maternity_paternal_substitute"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "statutory_allowances",
+      "clause": "Articolo 104",
+      "text": 1,
+      "page": 97,
+      "quote": "tre giorni di\npermesso ogni mese",
+      "requirement_ids": [
+        "disability_leave_statutory_allowances"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "interrupts_holiday",
+      "clause": "Articolo 99, comma 2",
+      "text": 0,
+      "page": 51,
+      "quote": "Il decorso delle ferie resta interrotto nel caso di sopravvenienza, durante il periodo stesso, di malattia\nregolarmente denunciata e riconosciuta dalle strutture sanitarie pubbliche competenti per territorio.",
+      "requirement_ids": [
+        "sickness_interrupts_holiday"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "union_representation_reference",
+      "clause": "Articoli 8-9",
+      "text": 0,
+      "page": 6,
+      "quote": "Le parti rimandano la disciplina dei permessi per attività sindacali allo specifico allegato C al presente\nCCNL.",
+      "reason": "These articles refer to Annex C; the paid union permits are inventoried under that annex, while the representation referral itself specifies no payroll amount."
+    },
+    {
+      "institute": "bilateral_institutional_framework",
+      "clause": "Parte II, Titolo IV",
+      "text": 0,
+      "page": 7,
+      "quote": "Le parti hanno concordato di istituire i sottoelencati strumenti bilaterali con gli scopi, i ruoli, la\ncomposizione, la sede di lavoro e le procedure di costituzione e di funzionamento",
+      "reason": "Institutional organization of bilateral bodies; the separately quantified employer contributions are inventoried under Article 13."
+    },
+    {
+      "institute": "welfare_extension_policy",
+      "clause": "Articolo 13 bis",
+      "text": 0,
+      "page": 8,
+      "quote": "La contribuzione alla bilateralità prevista dal presente CCNL è destinata a rafforzare le prestazioni di\nwelfare e ad estendere le coperture sanitarie anche ai familiari dei lavoratori iscritti.",
+      "reason": "Describes the intended use of the already inventoried bilateral contribution, not a separate fixed employer payment."
+    },
+    {
+      "institute": "professional_employer_welfare",
+      "clause": "Articolo 14",
+      "text": 0,
+      "page": 9,
+      "quote": "L’Ente bilaterale EBIPRO garantisce ai liberi professionisti, datori di lavoro e non, forme di assistenza\nintegrativa attraverso una gestione autonoma e separata",
+      "reason": "Benefits for self-employed professionals are not employee payroll entitlements."
+    },
+    {
+      "institute": "bilateral_active_labour_policies",
+      "clause": "Articolo 15 bis",
+      "text": 0,
+      "page": 11,
+      "quote": "Le Parti intendono pertanto adottare in via sperimentale una serie di iniziative nell’ambito della\nbilateralità di settore",
+      "reason": "Experimental bilateral policy initiatives specify no individual employer payroll amount."
+    },
+    {
+      "institute": "cadiprof_benefits_administration",
+      "clause": "Articolo 16",
+      "text": 0,
+      "page": 11,
+      "quote": "Il versamento delle quote è una delle condizioni per esercitare il diritto alle prestazioni previste\ndal Piano Sanitario per i dipendenti degli Studi Professionali.",
+      "reason": "Health-fund benefit administration is governed by CADIPROF; the separate enrollment charge is included in the bilateral funds inventory."
+    },
+    {
+      "institute": "bilateral_governance_agreement",
+      "clause": "Articolo 17",
+      "text": 0,
+      "page": 12,
+      "quote": "Il sistema di governance della bilateralità è articolato secondo le modalità definite da un apposito accordo\ntra le parti firmatarie del presente contratto collettivo.",
+      "reason": "Refers governance arrangements to a separate agreement without specifying an additional employee wage obligation."
+    },
+    {
+      "institute": "dignity_and_harassment_policy",
+      "clause": "Articoli 19-19 bis",
+      "text": 0,
+      "page": 12,
+      "quote": "le parti elaboreranno un “Codice di condotta per la tutela della dignità della persona” entro 6\nmesi dalla sottoscrizione",
+      "reason": "Future code of conduct and anti-harassment initiatives are workplace protections, not fixed national pay entitlements."
+    },
+    {
+      "institute": "classification_revision_policy",
+      "clause": "Premessa al Titolo VII",
+      "text": 0,
+      "page": 15,
+      "quote": "le parti si impegnano ad investire nella formazione\ne nella crescita professionale dei lavoratori",
+      "reason": "An organizational commitment to future training; the actual current classification rules are inventoried as base salary."
+    },
+    {
+      "institute": "hiring_documentation",
+      "clause": "Articolo 25",
+      "text": 0,
+      "page": 27,
+      "quote": "L’assunzione dovrà risultare da atto scritto contenente, oltre il riferimento specifico all’applicazione del\npresente contratto",
+      "reason": "Written hiring particulars are procedural; the pay elements named in the document are inventoried under their own articles."
+    },
+    {
+      "institute": "probation_duration_and_termination_procedure",
+      "clause": "Articolo 26",
+      "text": 0,
+      "page": 28,
+      "quote": "In caso di rinnovo del contratto a termine per le stesse mansioni svolte nel primo contratto non è\nconsentita la stipulazione di un patto di prova",
+      "reason": "Trial-period eligibility and notice procedure are not independent pay rates; probation pay and accrued TFR remain inventoried."
+    },
+    {
+      "institute": "apprentice_confirmation_quota",
+      "clause": "Articolo 28, lettera F",
+      "text": 0,
+      "page": 29,
+      "quote": "Per poter assumere lavoratori apprendisti con il contratto di apprendistato professionalizzante e di\nmestiere il datore di lavoro deve aver mantenuto in servizio almeno il 20%",
+      "reason": "A hiring eligibility threshold, not a compensation entitlement."
+    },
+    {
+      "institute": "elastic_clause_revocation",
+      "clause": "Articolo 41",
+      "text": 0,
+      "page": 36,
+      "quote": "il lavoratore potrà revocare il\nconsenso per il patto di cui al punto 2) del precedente articolo 40",
+      "reason": "Consent and revocation procedure; the 10% elastic-hours premium and supplementary pay are separately inventoried."
+    },
+    {
+      "institute": "telework_formation_and_scheduling",
+      "clause": "Articoli 59-61",
+      "text": 0,
+      "page": 41,
+      "quote": "I rapporti di Telelavoro saranno disciplinati secondo i seguenti principi:\n1. Volontarietà delle parti;",
+      "reason": "Definition, scheduling and voluntary conversion of telework do not set a separate wage rate; Article 62 preserves CCNL pay."
+    },
+    {
+      "institute": "telework_administration_and_monitoring",
+      "clause": "Articoli 63-72",
+      "text": 0,
+      "page": 42,
+      "quote": "Il datore di lavoro è tenuto ad illustrare preventivamente al telelavoratore le modalità di funzionamento\ne le eventuali variazioni di software di valutazione del lavoro svolto",
+      "reason": "Communications, controls and equipment installation are operational rules; individualized equipment costs are not a fixed national payroll rate."
+    },
+    {
+      "institute": "telework_safety_and_agile_eligibility",
+      "clause": "Articoli 73-76",
+      "text": 0,
+      "page": 44,
+      "quote": "La possibilità di svolgere la prestazione in modalità agile è subordinata alla stipulazione di un accordo\nindividuale tra le parti.",
+      "reason": "Workplace safety and individual agreement eligibility rather than a quantified wage obligation."
+    },
+    {
+      "institute": "agile_work_priority_and_scheduling",
+      "clause": "Articoli 77-82",
+      "text": 0,
+      "page": 45,
+      "quote": "Le giornate di lavoro agile devono essere preventivamente concordate tra datore di lavoro e lavoratore",
+      "reason": "Individual scheduling and priority rules; equipment provision is not a fixed payroll sum."
+    },
+    {
+      "institute": "individually_negotiated_agile_costs",
+      "clause": "Articolo 83",
+      "text": 0,
+      "page": 46,
+      "quote": "All’interno dell’accordo individuale potranno essere riconosciuti anche in modo forfettario il rimborso\nspese riferito all’espletamento del lavoro in modalità agile",
+      "reason": "Any reimbursement is optional and determined by individual agreement, without a national fixed amount."
+    },
+    {
+      "institute": "night_work_protections_and_overtime_authorization",
+      "clause": "Articoli 93-94",
+      "text": 0,
+      "page": 49,
+      "quote": "Il lavoratore non può compiere lavoro straordinario ove non sia autorizzato dal datore di lavoro o da chi\nne fa le veci.",
+      "reason": "Authorization and protected-worker eligibility do not specify an additional payment; the actual night and overtime premiums are inventoried."
+    },
+    {
+      "institute": "maternity_job_protection",
+      "clause": "Articolo 112",
+      "text": 0,
+      "page": 56,
+      "quote": "La lavoratrice ha diritto alla conservazione del posto per tutto il periodo di gestazione attestato da\nregolare certificato medico",
+      "reason": "Protection against dismissal rather than a distinct wage rate; maternity indemnities and holiday top-up are inventoried."
+    },
+    {
+      "institute": "locally_negotiated_hour_bank",
+      "clause": "Articolo 92, dichiarazione a verbale",
+      "text": 1,
+      "page": 92,
+      "quote": "Accordi territoriali e/o di studio professionale e/o aziendale attraverso le\nrappresentanze sindacali aziendali (RSA), se costituite, oppure con le organiz-\nzazioni sindacali firmatarie del presente CCNL, possono prevedere diverse mo-\ndalità in materia di flessibilità di orario di lavoro",
+      "reason": "A bank of hours depends on a later local agreement; no nationally fixed additional payroll rate is provided here."
+    },
+    {
+      "institute": "apprenticeship_agreement_template",
+      "clause": "Allegato A, facsimile contratto e piano formativo",
+      "text": 1,
+      "page": 138,
+      "quote": "CONTRATTO DI APPRENDISTATO E PIANO FORMATIVO\n                     (FACSIMILE)",
+      "reason": "Blank individual contract and training-plan template; percentage pay rates are separately inventoried from Annex B."
+    },
+    {
+      "institute": "union_representative_elections",
+      "clause": "Allegato C, articoli 4-7",
+      "text": 1,
+      "page": 146,
+      "quote": "Le sole Organizzazioni Sindacali stipulanti il C.C.N.L., potranno indire le\nelezioni delle R.S.U.",
+      "reason": "Representative election and voting procedure, distinct from the inventoried paid mandate hours."
+    },
+    {
+      "institute": "unpaid_union_officer_leave",
+      "clause": "Allegato C, articolo 8",
+      "text": 1,
+      "page": 149,
+      "quote": "I dirigenti sindacali aziendali di cui al precedente art. 2, hanno diritto a\npermessi non retribuiti per la partecipazione a trattative sindacali o a congressi",
+      "reason": "Expressly unpaid union leave, without an additional wage entitlement; paid union hours are inventoried separately."
+    },
+    {
+      "institute": "union_assembly_logistics",
+      "clause": "Allegato C, articolo 10",
+      "text": 1,
+      "page": 150,
+      "quote": "Lo svolgimento delle riunioni durante l'orario di lavoro dovrà avere luogo,\ncomunque, con modalità che tengano conto dell'esigenza di garantire la sicu-\nrezza delle persone",
+      "reason": "Meeting organization rather than additional compensation; the 12 paid assembly hours are inventoried."
+    },
+    {
+      "institute": "safety_representative_elections",
+      "clause": "Allegato E, sezioni 1-4a",
+      "text": 1,
+      "page": 153,
+      "quote": "Alla costituzione della rappresentanza dei lavoratori si procede mediante ele-\nzione diretta da parte dei lavoratori",
+      "reason": "Election and consultation rules for workplace safety representatives, not a distinct national pay rate."
+    },
+    {
+      "institute": "safety_training_curriculum",
+      "clause": "Allegato E, sezione 4b",
+      "text": 1,
+      "page": 155,
+      "quote": "a) principi giuridici comunitari nazionali;\nb) legislazione generale e speciale in materia di salute e sicurezza sul lavoro;",
+      "reason": "Curriculum subjects are not a separate payment; the paid training-hour entitlement is inventoried."
+    },
+    {
+      "institute": "safety_fund_training_purpose",
+      "clause": "Allegato E, sezione 7",
+      "text": 1,
+      "page": 157,
+      "quote": "finanziamento della formazione dei datori di lavoro delle piccole e medie\nimprese, dei piccoli imprenditori",
+      "reason": "Use of the fund for training, not another employer payroll contribution; the two-work-hours funding basis is inventoried."
+    },
+    {
+      "institute": "workplace_safety_training_policy",
+      "clause": "Allegato E, sezioni 8-10",
+      "text": 1,
+      "page": 158,
+      "quote": "Per la durata e i contenuti minimi della formazione si rinvia a quanto disposto\ndall'Accordo in Conferenza permanente Stato - Regioni attuativo dell’articolo\n37, comma 2, del D.lgs. n. 81/2008, nel testo modificato dalla legge n.\n215/2021.",
+      "reason": "References statutory training content and safety information; no separate fixed wage or premium is specified."
+    },
+    {
+      "institute": "training_leave_application_procedure",
+      "clause": "Articolo 109, comma 2",
+      "text": 1,
+      "page": 101,
+      "quote": "Per usufruire dei\ncongedi, i lavoratori interessati dovranno farne domanda al datore di lavoro\ncon 30 (trenta) giorni di anticipo.",
+      "reason": "Application documentation and advance notice, not an additional wage rate; paid study and medical training hours are inventoried."
+    },
+    {
+      "institute": "injury_notification_procedure",
+      "clause": "Articolo 122",
+      "text": 1,
+      "page": 117,
+      "quote": "Il lavoratore deve dare immediata notizia di qualsiasi infortunio, anche di\nlieve entità, al proprio datore di lavoro",
+      "reason": "INAIL insurance and injury notice procedure, not an additional fixed employer payroll payment."
+    },
+    {
+      "institute": "veteran_service_documentation",
+      "clause": "Articolo 131",
+      "text": 1,
+      "page": 120,
+      "quote": "Il lavoratore di nuova assunzione dovrà, a pena di decadenza, comunicare\nal datore di lavoro i propri titoli validi ad ottenere il diritto alle predette anzia-\nnità all'atto dell'assunzione stessa",
+      "reason": "Documentation procedure for the separately inventoried conventional seniority credit."
+    },
+    {
+      "institute": "marriage_resignation_confirmation",
+      "clause": "Articolo 152",
+      "text": 1,
+      "page": 132,
+      "quote": "sono nulle se non risultino confermate entro un mese all’Ispetto-\nrato territoriale del lavoro.",
+      "reason": "Administrative confirmation of resignation for marriage; the separately stated TFR remains inventoried."
+    },
+    {
+      "institute": "grandfathered_better_conditions",
+      "clause": "Articolo 158",
+      "text": 1,
+      "page": 134,
+      "quote": "Sono fatte salve, in ogni caso e per tutti gli istituti contrattuali, le condi-\nzioni di miglior favore di fatto acquisite dal singolo lavoratore",
+      "reason": "Protects individual pre-existing better terms without specifying a nationally calculable amount."
+    },
+    {
+      "institute": "unpaid_addiction_rehabilitation_leave",
+      "clause": "Articolo 106",
+      "text": 0,
+      "page": 53,
+      "quote": "Tale periodo è considerato di aspettativa non retribuita.",
+      "reason": "Rehabilitation absence expressly carries no salary; the contract provides job preservation rather than a new wage entitlement."
+    },
+    {
+      "institute": "safety_agreement_statutory_recitals",
+      "clause": "Allegato E, premesse",
+      "text": 1,
+      "page": 152,
+      "quote": "sono state razionalizzate e coordinate le disposizioni in materia\n     di tutela della salute e sicurezza sui luoghi di lavoro",
+      "reason": "Background on statutory health-and-safety duties; Annex E's quantified safety-fund contribution and paid training are inventoried separately."
+    },
+    {
+      "institute": "additional_night_work_bargaining",
+      "clause": "Articolo 93",
+      "text": 0,
+      "page": 48,
+      "quote": "potranno essere definiti specifici accordi in\nmateria di lavoro notturno",
+      "reason": "Future territorial or category agreements are not attached, so no additional national rate beyond Art. 95 is specified."
+    },
+    {
+      "institute": "cso_training_curriculum",
+      "clause": "Allegato F",
+      "text": 1,
+      "page": 160,
+      "quote": "Competenza n. 2: attività di preparazione degli ambienti odontoiatrici",
+      "reason": "Course content and contact hours, no separately owed wage rate or premium."
+    },
+    {
+      "institute": "ebipro_governance",
+      "clause": "Articolo 15",
+      "text": 0,
+      "page": 9,
+      "quote": "L’Ente Bilaterale Nazionale di settore costituisce lo Strumento/Struttura al quale le parti intendono\nassegnare ruoli, compiti e funzioni finalizzati ad offrire un sistema plurimo di servizi qualitativi rivolto a\ntutti gli addetti del Settore (Titolari e Lavoratori)",
+      "reason": "Governance and potential bilateral benefits are not a specified employer payroll calculation."
+    },
+    {
+      "institute": "expired_one_time_payment",
+      "clause": "Articolo 140, una tantum",
+      "text": 0,
+      "page": 73,
+      "quote": "• 200 euro 1° maggio 2024\n                                • 200 euro 1° maggio 2025",
+      "reason": "Both stipulated payment dates precede 2026; no 2026–2027 obligation."
+    },
+    {
+      "institute": "expired_parental_enhancement",
+      "clause": "Articolo 113",
+      "text": 0,
+      "page": 59,
+      "quote": "mese quest'ultima elevata\n                                                    all'80 per cento per il solo\n                                                    anno 2024.",
+      "reason": "The second month 80% provision specifically ends in 2024; post-2024 statutory changes must be checked separately."
+    },
+    {
+      "institute": "scope_and_industrial_relations",
+      "clause": "Preambolo; articoli 1-7, 11-12",
+      "text": 0,
+      "page": 3,
+      "quote": "La contrattazione collettiva decentrata si esercita, a livello prevalentemente regionale o aziendale\nsulle materie e sugli istituti demandati dal presente contratto collettivo e dalla legge.",
+      "reason": "Scope, bargaining and dispute resolution procedures do not specify an individual payroll amount."
+    },
+    {
+      "institute": "second_level_bargaining_commission",
+      "clause": "Allegato D",
+      "text": 1,
+      "page": 151,
+      "quote": "Di costituire la commissione di cui all’art. 3 presso l’ente bilaterale EBIPRO",
+      "reason": "Only a committee for procedural review of future regional agreements, not an individual pay amount."
+    },
+    {
+      "institute": "trade_union_deduction",
+      "clause": "Articolo 10",
+      "text": 0,
+      "page": 7,
+      "quote": "Il datore di lavoro provvederà al servizio di esazione dei contributi che i lavoratori addetti al settore\nintendono versare ai loro rispettivi sindacati di categoria che hanno stipulato il presente CCNL.",
+      "reason": "Discretionary third-party union dues depend on the employee's individual authorization and union amount, not a CCNL-calculated employer debt."
+    },
+    {
+      "institute": "unpaid_family_leave",
+      "clause": "Articolo 107",
+      "text": 0,
+      "page": 54,
+      "quote": "resta esclusa la maturazione della retribuzione, di tutti gli\nistituti contrattuali e di legge, ivi compresa l’anzianità di servizio.",
+      "reason": "Expressly unpaid; the payroll suspension effect is captured as absence rather than an owed benefit."
+    },
+    {
+      "institute": "solidarity_fund_reference",
+      "clause": "Articolo 18 bis",
+      "reason": "Reference to a separate statutory solidarity fund, with no specified CCNL payroll rate.",
+      "text": 0,
+      "page": 12,
+      "quote": "le parti hanno istituito il\nFondo di solidarietà per la attività professionali per garantire ai lavoratori del settore tutele in costanza\ndi rapporto di lavoro."
+    },
+    {
+      "institute": "safety_and_training_policy",
+      "clause": "Articoli 20-23",
+      "reason": "Policy objectives and program administration, not a separately specified individual payroll entitlement.",
+      "text": 0,
+      "page": 14,
+      "quote": "Le parti hanno convenuto sulla necessità di realizzare una politica attiva della formazione, finalizzata al\nconseguimento dei seguenti obiettivi:"
+    },
+    {
+      "institute": "future_classification_aepa",
+      "clause": "Articolo 24, impegno a verbale",
+      "reason": "AEPA classification is a future negotiation commitment, not an agreed pay grade.",
+      "text": 0,
+      "page": 17,
+      "quote": "Le parti riconoscono la necessità di disciplnare la figura professionale dell’addetto alla elaborazione\npaghe (AEPA)."
+    },
+    {
+      "institute": "future_legal_profiles",
+      "clause": "Articolo 24, dichiarazione a verbale",
+      "reason": "Future legal and notarial job profiles are not yet agreed or separately payable.",
+      "text": 0,
+      "page": 19,
+      "quote": "le Parti hanno\nconvenuto di avviare i necessari confronti, così come previsto dall’art. 2, punto 5, del presente CCNL allo\nscopo di addivenire entro 6 (sei) mesi dalla stipula del presente CCNL alla definizione di idonei profili\nprofessionali"
+    },
+    {
+      "institute": "apprenticeship_training_admin",
+      "clause": "Articoli 28-33",
+      "reason": "Tutor, training plans and recording are administrative requirements, not additional specified payroll payments.",
+      "text": 0,
+      "page": 31,
+      "quote": "Il Piano Formativo Individuale, redatto dall’istituzione formativa con il coinvolgimento del datore di\nlavoro, e sottoscritto dall’apprendista"
+    },
+    {
+      "institute": "part_time_conversion_procedure",
+      "clause": "Articoli 35-40",
+      "reason": "Conversion priority and employee consent do not independently set pay; proportional pay is inventoried.",
+      "text": 0,
+      "page": 35,
+      "quote": "Il rifiuto di un lavoratore di trasformare il proprio rapporto di lavoro a tempo pieno in rapporto a tempo\nparziale"
+    },
+    {
+      "institute": "fixed_term_hiring_limits",
+      "clause": "Articoli 52-55",
+      "reason": "Hiring caps, causals and precedence concern eligibility rather than a distinct payable rate.",
+      "text": 0,
+      "page": 38,
+      "quote": "In relazione al numero di contratti a termine attivabili, i datori di lavoro devono attenersi ai seguenti\ncriteri:"
+    },
+    {
+      "institute": "agency_worker_staffing_limits",
+      "clause": "Articolo 57",
+      "reason": "Agency worker headcount limits are staffing constraints, not a payroll entitlement.",
+      "text": 0,
+      "page": 40,
+      "quote": "Il numero dei lavoratori somministrati con contratto di somministrazione di lavoro a tempo indeterminato\nnon può eccedere il 20 per cento del numero dei lavoratori a tempo indeterminato"
+    },
+    {
+      "institute": "child_illness_unpaid",
+      "clause": "Articolo 113",
+      "reason": "Child-sickness absence carries no contractual wage; the table specifies no pay.",
+      "text": 0,
+      "page": 62,
+      "quote": "Nessuna."
+    },
+    {
+      "institute": "sickness_reporting_and_checks",
+      "clause": "Articoli 118-119",
+      "reason": "Medical certification, reporting and inspection duties are procedural, not a separate fixed payment.",
+      "text": 0,
+      "page": 65,
+      "quote": "È fatto obbligo al lavoratore di fornire, qualora espressamente richiesto dal proprio datore di lavoro, il"
+    },
+    {
+      "institute": "unpaid_sickness_extension",
+      "clause": "Articoli 125-126",
+      "reason": "Extended job protection is explicitly unpaid, not an additional wage entitlement.",
+      "text": 0,
+      "page": 67,
+      "quote": "ulteriore periodo di aspettativa non\nretribuita e non superiore a 120 giorni"
+    },
+    {
+      "institute": "dismissal_formalities",
+      "clause": "Articolo 144",
+      "reason": "Written notice and delivery are procedures; statutory termination amounts are surveyed separately.",
+      "text": 0,
+      "page": 74,
+      "quote": "La comunicazione del recesso intimato ai sensi dell’art. 2119 Codice civile deve essere effettuata per"
+    },
+    {
+      "institute": "resignation_formalities",
+      "clause": "Articolo 151",
+      "reason": "Submission formalities do not set a separate payroll sum; TFR and notice are surveyed separately.",
+      "text": 0,
+      "page": 76,
+      "quote": "Le dimissioni devono essere rassegnate in ogni caso per iscritto"
+    },
+    {
+      "institute": "disciplinary_misconduct_procedure",
+      "clause": "Articolo 157",
+      "reason": "Conduct and sanction process are not fixed economic entitlements; late deductions and fines have a separate row.",
+      "text": 0,
+      "page": 77,
+      "quote": "Fermo restando quanto previsto dall'articolo 108 del presente contratto sulle assenze ingiustificate e del"
+    },
+    {
+      "institute": "worker_duties_and_contract_archive",
+      "clause": "Articoli 158-159",
+      "reason": "Archival filing and preservation of individually more favourable conditions establish no new nationally fixed payroll amount.",
+      "text": 0,
+      "page": 78,
+      "quote": "le parti contraenti il presente contratto si impegnano\na inviare al CNEL"
+    },
+    {
+      "institute": "prospective_parental_leave_redraft",
+      "clause": "Articolo 113, nota nella tabella congedo parentale",
+      "text": 0,
+      "page": 60,
+      "quote": "le parti si impegnano a\n                                                 modificare      il   presente\n                                                 articolato in sede di stesura\n                                                 definitiva.",
+      "reason": "The parties pledge to revise this article in a later definitive drafting; this pledge does not itself specify a currently payable amount or supersede statutory parental-leave rates."
+    },
+    {
+      "institute": "editorial_statutory_update_notice",
+      "clause": "Nota editoriale alla stampa aprile 2026",
+      "text": 1,
+      "page": 5,
+      "quote": "Il presente CCNL è stato sottoscritto in data 16 febbraio 2024. Pertanto, non tiene conto\n         delle successive modifiche normative intervenute su alcuni Istituti contrattuali al suo\n         interno (in particolare in materia di congedo obbligatorio di paternità, congedo parentale\n         e malattia del bambino).",
+      "reason": "The publisher warns that the reprint does not incorporate subsequent statutory amendments; this editorial note is not an independent CCNL payroll entitlement."
+    },
+    {
+      "institute": "family_leave_request_formality",
+      "clause": "Articolo 103",
+      "text": 1,
+      "page": 96,
+      "quote": "La richiesta dovrà essere fatta con lettera scritta indicando: l’evento che\ndà titolo al congedo e i giorni in cui si intende usufruirne",
+      "reason": "The written request and agreement procedure administers a paid leave already inventoried as family_illness_3; it establishes no separate pay amount."
+    },
+    {
+      "institute": "disability_workplace_transfer_protection",
+      "clause": "Articolo 104",
+      "text": 1,
+      "page": 97,
+      "quote": "ha diritto a scegliere, ove possibile, la sede di lavoro più vicina e non può essere trasferito senza il proprio consenso",
+      "reason": "The protected choice of workplace and prohibition on transfer without consent concern job placement, not an additional monetary allowance; paid disability leave is inventoried separately."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The signed CCNL of February 2024 (78 pages) and the official printing of April 2026 with Annexes A-F (162 pages) read and decided by hand, page by page, every decision reconciled with a census row or a quoted exclusion. Not certified: in both texts the printed totals of the Confedertecnica table differ from the sum of their components."
+}
