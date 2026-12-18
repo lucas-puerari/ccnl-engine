@@ -56,6 +56,7 @@ from ccnl_engine.event.facade import (
     SicknessEpisode,
     StandbyEvent,
     TerminationTFREvent,
+    TrainingHoursEvent,
     TravelAllowanceEvent,
     WelfareEvent,
     WorkInjuryEvent,
@@ -83,6 +84,7 @@ from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from ccnl_engine.working_time.availability.handlers import _handle_availability
 from ccnl_engine.working_time.handlers import _handle_standard
 from ccnl_engine.working_time.standby.handlers import _handle_standby
+from ccnl_engine.working_time.training.handlers import _handle_training_hours
 
 __all__ = ["_HANDLER_REGISTRY", "EventEffect", "_EventHandlerCtx", "_EventHandlerFn"]
 
@@ -120,4 +122,5 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     BoardTakenEvent: _handle_board_taken,
     MealIndennityEvent: _handle_meal_indennity,
     HardshipWorkEvent: _handle_hardship_work,
+    TrainingHoursEvent: _handle_training_hours,
 }

@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.elastic_allowance.rules import with_elastic_allowance
 from ccnl_engine.compensation.individual.rules import with_individual_elements
 from ccnl_engine.compensation.option_element.rules import with_option_elements
 from ccnl_engine.compensation.provincial_element.services import (
@@ -71,7 +72,9 @@ def with_pay_elements(
     """Return ``ccnl`` with the pay elements of the run's employer and worker.
 
     A fixed term extended by the rest of its overtime counts its ratei by
-    the clause of the extension (:func:`with_rest_extension`).
+    the clause of the extension (:func:`with_rest_extension`); an allowance
+    agreed in place of the clause premiums is paid and takes them out
+    (:func:`with_elastic_allowance`).
 
     Returns:
         The CCNL, with the facts its elements leave open.
@@ -79,6 +82,7 @@ def with_pay_elements(
     employer = request.employer
     level_code = request.level_code
     ccnl = with_rest_extension(ccnl, request.contract_type, request.employment_period)
+    ccnl = with_elastic_allowance(ccnl, request.elastic_clause_allowance)
     ccnl, provincial_unknown = without_replaced_elements(
         ccnl,
         level_code,
