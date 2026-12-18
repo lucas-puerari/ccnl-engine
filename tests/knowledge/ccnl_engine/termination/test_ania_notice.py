@@ -12,6 +12,9 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import TerminationCause
 
+pytestmark = pytest.mark.census("assicurazioni-ania")
+
+
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 
 

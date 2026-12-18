@@ -1,5 +1,2897 @@
 {
   "schema_version": 1,
   "ccnl_id": "assicurazioni-ania",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_absence_reduction_and_illness_interruption",
+      "institute": "annual_leave",
+      "variant": "absence_reduction_and_illness_interruption",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 36"
+      },
+      "discriminant": "absence_reduction_and_illness_interruption",
+      "rule": "ccnl/assicurazioni-ania:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "annual_leave_accrual_and_cash_out",
+      "institute": "annual_leave",
+      "variant": "accrual_and_cash_out",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 33"
+      },
+      "discriminant": "accrual_and_cash_out",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only flat 25 annual days are bundled. Add accrual, illness interruption and cash-out and collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "annual_leave_admin_5_or_6_days_and_production_contact",
+      "institute": "annual_leave",
+      "variant": "admin_5_or_6_days_and_production_contact",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 33"
+      },
+      "discriminant": "admin_5_or_6_days_and_production_contact",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Flat 25 days does not encode the five- versus six-day schedule or production/contact-center entitlements. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "annual_leave_admin_and_production",
+      "institute": "annual_leave",
+      "variant": "admin_and_production",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 33"
+      },
+      "discriminant": "admin_and_production",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only a flat 25 days is present: missing 20/24/30-day schedule/role/seniority tiers. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "annual_leave_contact_sales_prior_year_commissions_280",
+      "institute": "annual_leave",
+      "variant": "contact_sales_prior_year_commissions_280",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 33"
+      },
+      "discriminant": "contact_sales_prior_year_commissions_280",
+      "rule": "ccnl/assicurazioni-ania:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contact sales paid leave and cash-out using prior-year commissions divided by 280, adjusted for hours."
+    },
+    {
+      "id": "annual_leave_donated_leave_company_agreement",
+      "institute": "annual_leave",
+      "variant": "donated_leave_company_agreement",
+      "source": {
+        "document_id": "ania-2022-cnel",
+        "section": "art. 15"
+      },
+      "discriminant": "donated_leave_company_agreement",
+      "rule": "ccnl/assicurazioni-ania:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "annual_leave_functionary_recall_expenses",
+      "institute": "annual_leave",
+      "variant": "functionary_recall_expenses",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 136"
+      },
+      "discriminant": "functionary_recall_expenses",
+      "rule": "ccnl/assicurazioni-ania:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reimbursement of travel and expenses due to recall from functionary leave."
+    },
+    {
+      "id": "annual_leave_producer_prior_year_commissions_360",
+      "institute": "annual_leave",
+      "variant": "producer_prior_year_commissions_360",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 33"
+      },
+      "discriminant": "producer_prior_year_commissions_360",
+      "rule": "ccnl/assicurazioni-ania:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement producer leave and vacation cash-out using 1/360 of prior year salary-share commissions per leave day."
+    },
+    {
+      "id": "base_salary_admin_post_1999",
+      "institute": "base_salary",
+      "variant": "admin_post_1999",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 2/B"
+      },
+      "discriminant": "admin_post_1999",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[*].class_tables",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "base_salary_admin_pre_1999",
+      "institute": "base_salary",
+      "variant": "admin_pre_1999",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 2/A"
+      },
+      "discriminant": "admin_pre_1999",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[*].class_tables",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "base_salary_area_c_d_e_19_year_automatic_upgrade",
+      "institute": "base_salary",
+      "variant": "area_c_d_e_19_year_automatic_upgrade",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 115"
+      },
+      "discriminant": "area_c_d_e_19_year_automatic_upgrade",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement automatic higher-area wage for C/D/E on 19 years in area, preserving original duties and step seniority."
+    },
+    {
+      "id": "base_salary_contact_mixed_activity_pro_rata",
+      "institute": "base_salary",
+      "variant": "contact_mixed_activity_pro_rata",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 165"
+      },
+      "discriminant": "contact_mixed_activity_pro_rata",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportionate blended contact operations/sales pay by hours/activity."
+    },
+    {
+      "id": "base_salary_contact_operations",
+      "institute": "base_salary",
+      "variant": "contact_operations",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 4/A"
+      },
+      "discriminant": "contact_operations",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contact operations salary by class and tranche."
+    },
+    {
+      "id": "base_salary_contact_sales",
+      "institute": "base_salary",
+      "variant": "contact_sales",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 4/B"
+      },
+      "discriminant": "contact_sales",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contact sales salary by class and tranche."
+    },
+    {
+      "id": "base_salary_contact_team_leader",
+      "institute": "base_salary",
+      "variant": "contact_team_leader",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 4/C"
+      },
+      "discriminant": "contact_team_leader",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contact team leader salary by class and tranche."
+    },
+    {
+      "id": "base_salary_paid_probation",
+      "institute": "base_salary",
+      "variant": "paid_probation",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 21"
+      },
+      "discriminant": "paid_probation",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_part_time_area_d_e",
+      "institute": "base_salary",
+      "variant": "part_time_area_d_e",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 116"
+      },
+      "discriminant": "part_time_area_d_e",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportional salary for part-time area D/E."
+    },
+    {
+      "id": "base_salary_prison_work_case_substitution",
+      "institute": "base_salary",
+      "variant": "prison_work_case_substitution",
+      "source": {
+        "document_id": "ania-2022-rinnovo",
+        "section": "Art. 143-bis"
+      },
+      "discriminant": "prison_work_case_substitution",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Pay current salary substitute during custody for qualifying work-related criminal proceedings, excluding proven wilful or gross fault; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_producer_l2_l3_19_year_automatic_upgrade",
+      "institute": "base_salary",
+      "variant": "producer_l2_l3_19_year_automatic_upgrade",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 150"
+      },
+      "discriminant": "producer_l2_l3_19_year_automatic_upgrade",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement automatic L2/L3 producer 19-year higher-level pay with minimum three-step increase and same duties."
+    },
+    {
+      "id": "base_salary_production",
+      "institute": "base_salary",
+      "variant": "production",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 3/A"
+      },
+      "discriminant": "production",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add separate producer salary tables from Allegato 3/A (2026 and 2027); ordinary administrative levels are not production salary."
+    },
+    {
+      "id": "base_salary_spin_off_total_pay_preserved",
+      "institute": "base_salary",
+      "variant": "spin_off_total_pay_preserved",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 15"
+      },
+      "discriminant": "spin_off_total_pay_preserved",
+      "rule": "ccnl/assicurazioni-ania:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Preserve total current pay for consenting workers transferred to spun-off company; collect a specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_agency_worker_company_bonus",
+      "institute": "bonus_pdr",
+      "variant": "agency_worker_company_bonus",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Allegato 18, cap. 2 art. 3"
+      },
+      "discriminant": "agency_worker_company_bonus",
+      "rule": "ccnl/assicurazioni-ania:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply user's company productivity premium to agency workers subject to user-company agreement; verify payroll employer agency boundary."
+    },
+    {
+      "id": "bonus_pdr_company_results",
+      "institute": "bonus_pdr",
+      "variant": "company_results",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 85"
+      },
+      "discriminant": "company_results",
+      "rule": "ccnl/assicurazioni-ania:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-specific negotiated bonus formulas and results inputs."
+    },
+    {
+      "id": "commission_pay_additional_production",
+      "institute": "commission_pay",
+      "variant": "additional_production",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 6"
+      },
+      "discriminant": "additional_production",
+      "rule": "ccnl/assicurazioni-ania:commission_pay",
+      "calculation": "commission_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional production commission amounts per level."
+    },
+    {
+      "id": "commission_pay_contact_sales_company_formula",
+      "institute": "commission_pay",
+      "variant": "contact_sales_company_formula",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 174"
+      },
+      "discriminant": "contact_sales_company_formula",
+      "rule": "ccnl/assicurazioni-ania:commission_pay",
+      "calculation": "commission_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support company commission formula for contact sales."
+    },
+    {
+      "id": "commission_pay_individual_sales_commission",
+      "institute": "commission_pay",
+      "variant": "individual_sales_commission",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 20"
+      },
+      "discriminant": "individual_sales_commission",
+      "rule": "ccnl/assicurazioni-ania:commission_pay",
+      "calculation": "commission_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "commission_pay_maternity_months_excluded_from_average",
+      "institute": "commission_pay",
+      "variant": "maternity_months_excluded_from_average",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 175 nota 2"
+      },
+      "discriminant": "maternity_months_excluded_from_average",
+      "rule": "ccnl/assicurazioni-ania:commission_pay",
+      "calculation": "commission_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude statutory maternity leave months from contact sales average commission denominator."
+    },
+    {
+      "id": "commission_pay_producer_seventy_five_percent_wage_basis",
+      "institute": "commission_pay",
+      "variant": "producer_seventy_five_percent_wage_basis",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 153"
+      },
+      "discriminant": "producer_seventy_five_percent_wage_basis",
+      "rule": "ccnl/assicurazioni-ania:commission_pay",
+      "calculation": "commission_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement producer commission 75% pay / 25% expense basis for applicable institutes."
+    },
+    {
+      "id": "commission_pay_producer_training_daily_mean",
+      "institute": "commission_pay",
+      "variant": "producer_training_daily_mean",
+      "source": {
+        "document_id": "ania-2022-rinnovo",
+        "section": "Nota a verbale Art. 145"
+      },
+      "discriminant": "producer_training_daily_mean",
+      "rule": "ccnl/assicurazioni-ania:commission_pay",
+      "calculation": "commission_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Pay average commissions for producer actual training days, with company calculation input; collect a specific pytest node."
+    },
+    {
+      "id": "detention_allowance_non_employer_crime_50_percent",
+      "institute": "detention_allowance",
+      "variant": "non_employer_crime_50_percent",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 29"
+      },
+      "discriminant": "non_employer_crime_50_percent",
+      "rule": "ccnl/assicurazioni-ania:detention_allowance",
+      "calculation": "detention_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50% salary allowance after day 30 during detention for offenses not against employer, reclaim on definitive conviction."
+    },
+    {
+      "id": "disciplinary_pay_precautionary_suspension_full_pay",
+      "institute": "disciplinary_pay",
+      "variant": "precautionary_suspension_full_pay",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 27"
+      },
+      "discriminant": "precautionary_suspension_full_pay",
+      "rule": "ccnl/assicurazioni-ania:disciplinary_pay",
+      "calculation": "disciplinary_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_dependent_family_60_percent",
+      "institute": "disciplinary_suspension",
+      "variant": "dependent_family_60_percent",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 26"
+      },
+      "discriminant": "dependent_family_60_percent",
+      "rule": "ccnl/assicurazioni-ania:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional 60% food allowance during disciplinary unpaid suspension where dependants or hardship; producer/contact wage basis."
+    },
+    {
+      "id": "evening_work_contact_20_to_21_nine_percent",
+      "institute": "evening_work",
+      "variant": "contact_20_to_21_nine_percent",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 169"
+      },
+      "discriminant": "contact_20_to_21_nine_percent",
+      "rule": "ccnl/assicurazioni-ania:evening_work",
+      "calculation": "evening_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 9% wage premium for ordinary contact-center 20–21 hour."
+    },
+    {
+      "id": "expense_reimbursement_group_union_negotiation_travel",
+      "institute": "expense_reimbursement",
+      "variant": "group_union_negotiation_travel",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Allegato 12, sez. terza (E)"
+      },
+      "discriminant": "group_union_negotiation_travel",
+      "rule": "ccnl/assicurazioni-ania:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-specific reimbursable union travel costs for group negotiations."
+    },
+    {
+      "id": "fixed_allowance_functionary_post_1999",
+      "institute": "fixed_allowance",
+      "variant": "functionary_post_1999",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 2/D"
+      },
+      "discriminant": "functionary_post_1999",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[0].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "fixed_allowance_functionary_pre_1999",
+      "institute": "fixed_allowance",
+      "variant": "functionary_pre_1999",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 2/C"
+      },
+      "discriminant": "functionary_pre_1999",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[0].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "fixed_allowance_functionary_roles_and_legacy_ex_f2",
+      "institute": "fixed_allowance",
+      "variant": "functionary_roles_and_legacy_ex_f2",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 92"
+      },
+      "discriminant": "functionary_roles_and_legacy_ex_f2",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "fixed_allowance_functionary_senior_promotion",
+      "institute": "fixed_allowance",
+      "variant": "functionary_senior_promotion",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 128"
+      },
+      "discriminant": "functionary_senior_promotion",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Senior allowance transition including preexisting F1/F2 protections."
+    },
+    {
+      "id": "fixed_allowance_legacy_2003_four_replacement_types",
+      "institute": "fixed_allowance",
+      "variant": "legacy_2003_four_replacement_types",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 143"
+      },
+      "discriminant": "legacy_2003_four_replacement_types",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four distinct legacy allowance replacements, 2019 annual amounts EUR 844.61/1143.55/1231.36/1407.68 subject to subsequent renewal."
+    },
+    {
+      "id": "fixed_allowance_legacy_replacement",
+      "institute": "fixed_allowance",
+      "variant": "legacy_replacement",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 5"
+      },
+      "discriminant": "legacy_replacement",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_producer_1987_personal_annual",
+      "institute": "fixed_allowance",
+      "variant": "producer_1987_personal_annual",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Allegato 3/C"
+      },
+      "discriminant": "producer_1987_personal_annual",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement surviving producer 1987 personal allowance for qualifying transferred employees, check 2026 updated amount against current annex."
+    },
+    {
+      "id": "fixed_allowance_production_pre_1987",
+      "institute": "fixed_allowance",
+      "variant": "production_pre_1987",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 3/B"
+      },
+      "discriminant": "production_pre_1987",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_production_pre_1987_third_element",
+      "institute": "fixed_allowance",
+      "variant": "production_pre_1987_third_element",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 164"
+      },
+      "discriminant": "production_pre_1987_third_element",
+      "rule": "ccnl/assicurazioni-ania:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement producer pre-1987 third element and verify prior annex terms."
+    },
+    {
+      "id": "fixed_allowance_profile_j",
+      "institute": "fixed_allowance",
+      "variant": "profile_j",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 2/E"
+      },
+      "discriminant": "profile_j",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[3].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "fixed_allowance_quadro_6",
+      "institute": "fixed_allowance",
+      "variant": "quadro_6",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "Allegato 2/F"
+      },
+      "discriminant": "quadro_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[1].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "fourteenth_month_june_pro_rata",
+      "institute": "fourteenth_month",
+      "variant": "june_pro_rata",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 118"
+      },
+      "discriminant": "june_pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "14 monthly payments are stored, but not the June payment date or clause-specific pro-ration. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "fourteenth_month_producer_fixed_component",
+      "institute": "fourteenth_month",
+      "variant": "producer_fixed_component",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 156"
+      },
+      "discriminant": "producer_fixed_component",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "14 monthly payments are stored; verify producer fixed-only calculation and June date. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "healthcare_employer_contribution",
+      "institute": "healthcare",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 87"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/assicurazioni-ania:healthcare",
+      "calculation": "healthcare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 0.50% employer health contribution, excluding functionaries, on supplementary pension base."
+    },
+    {
+      "id": "healthcare_functionary_separate_agreement",
+      "institute": "healthcare",
+      "variant": "functionary_separate_agreement",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 133"
+      },
+      "discriminant": "functionary_separate_agreement",
+      "rule": "ccnl/assicurazioni-ania:healthcare",
+      "calculation": "healthcare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Identify referenced separate healthcare agreement and model its functionary benefits if payroll paid."
+    },
+    {
+      "id": "hourly_base_contact_sales_commission_and_160",
+      "institute": "hourly_base",
+      "variant": "contact_sales_commission_and_160",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 173"
+      },
+      "discriminant": "contact_sales_commission_and_160",
+      "rule": "ccnl/assicurazioni-ania:hourly_base",
+      "calculation": "hourly_base",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement /160 hourly basis inclusive of average contact sales commissions."
+    },
+    {
+      "id": "hourly_base_profile_weekly_hours",
+      "institute": "hourly_base",
+      "variant": "profile_weekly_hours",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 100-101"
+      },
+      "discriminant": "profile_weekly_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
+      "calculation": "hourly_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only divisor 160 is stored, not all profile-specific weekly hours. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "hourly_base_schedule_divisors",
+      "institute": "hourly_base",
+      "variant": "schedule_divisors",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 110"
+      },
+      "discriminant": "schedule_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
+      "calculation": "hourly_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only 160 is stored; add 162/186/193/195 schedule-specific divisors. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "hourly_base_working_hours_by_profile",
+      "institute": "hourly_base",
+      "variant": "working_hours_by_profile",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 98"
+      },
+      "discriminant": "working_hours_by_profile",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.hourly_divisor",
+      "calculation": "hourly_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only divisor 160 is stored, not all profile-specific weekly hours. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "legacy_producer_pay_third_group_1975",
+      "institute": "legacy_producer_pay",
+      "variant": "third_group_1975",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 163"
+      },
+      "discriminant": "third_group_1975",
+      "rule": "ccnl/assicurazioni-ania:legacy_producer_pay",
+      "calculation": "legacy_producer_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Inspect 1975 appendix D and implement surviving third-group producer pay if applicable."
+    },
+    {
+      "id": "legal_costs_contact_center_defense_and_detention_pay",
+      "institute": "legal_costs",
+      "variant": "contact_center_defense_and_detention_pay",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 167"
+      },
+      "discriminant": "contact_center_defense_and_detention_pay",
+      "rule": "ccnl/assicurazioni-ania:legal_costs",
+      "calculation": "legal_costs",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contact center legal defense expenses and wage replacement during detention, excluding final grave misconduct."
+    },
+    {
+      "id": "legal_costs_employer_defense_and_detention_pay",
+      "institute": "legal_costs",
+      "variant": "employer_defense_and_detention_pay",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 95"
+      },
+      "discriminant": "employer_defense_and_detention_pay",
+      "rule": "ccnl/assicurazioni-ania:legal_costs",
+      "calculation": "legal_costs",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "legal_expenses_criminal_defence_work_duties",
+      "institute": "legal_expenses",
+      "variant": "criminal_defence_work_duties",
+      "source": {
+        "document_id": "ania-2022-rinnovo",
+        "section": "Art. 143-bis / Art. 145"
+      },
+      "discriminant": "criminal_defence_work_duties",
+      "rule": "ccnl/assicurazioni-ania:legal_expenses",
+      "calculation": "legal_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer reimbursement of criminal defence expenses for non-wilful work-duty prosecution; collect a specific pytest node."
+    },
+    {
+      "id": "long_term_care_employer_contribution",
+      "institute": "long_term_care",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 88"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/assicurazioni-ania:long_term_care",
+      "calculation": "long_term_care",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer LTC contribution at 0.50% tabular annual salary."
+    },
+    {
+      "id": "maternity_employer_20_percent_supplement",
+      "institute": "maternity",
+      "variant": "employer_20_percent_supplement",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 48"
+      },
+      "discriminant": "employer_20_percent_supplement",
+      "rule": "ccnl/assicurazioni-ania:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20% statutory maternity supplement on qualifying pay, including contact-sales commission."
+    },
+    {
+      "id": "meal_voucher_contact_center_workday",
+      "institute": "meal_voucher",
+      "variant": "contact_center_workday",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 170"
+      },
+      "discriminant": "contact_center_workday",
+      "rule": "ccnl/assicurazioni-ania:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 3.80 voucher for attended contact center shift with break, check 2026 changes."
+    },
+    {
+      "id": "meal_voucher_friday_afternoon",
+      "institute": "meal_voucher",
+      "variant": "friday_afternoon",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 95"
+      },
+      "discriminant": "friday_afternoon",
+      "rule": "ccnl/assicurazioni-ania:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "meal_voucher_standard_workday_2017",
+      "institute": "meal_voucher",
+      "variant": "standard_workday_2017",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 102"
+      },
+      "discriminant": "standard_workday_2017",
+      "rule": "ccnl/assicurazioni-ania:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement daily EUR 3.80 voucher for full attendance Monday–Thursday with afternoon return, subject to later renewals."
+    },
+    {
+      "id": "military_leave_recall_statutory_allowance",
+      "institute": "military_leave",
+      "variant": "recall_statutory_allowance",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 59"
+      },
+      "discriminant": "recall_statutory_allowance",
+      "rule": "ccnl/assicurazioni-ania:military_leave",
+      "calculation": "military_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "minimum_wage_contact_mixed_incumbent_protection",
+      "institute": "minimum_wage",
+      "variant": "contact_mixed_incumbent_protection",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 165 dichiarazione"
+      },
+      "discriminant": "contact_mixed_incumbent_protection",
+      "rule": "ccnl/assicurazioni-ania:minimum_wage",
+      "calculation": "minimum_wage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement incumbent former earnings floor in mixed activities and four-month average commission guarantee for sales-to-operations."
+    },
+    {
+      "id": "minimum_wage_contact_sales_inbound_to_outbound_four_months",
+      "institute": "minimum_wage",
+      "variant": "contact_sales_inbound_to_outbound_four_months",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 165"
+      },
+      "discriminant": "contact_sales_inbound_to_outbound_four_months",
+      "rule": "ccnl/assicurazioni-ania:minimum_wage",
+      "calculation": "minimum_wage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four-month prior higher inbound wage protection for incumbents transferred to outbound sales."
+    },
+    {
+      "id": "minimum_wage_transferred_admin_to_production_floor",
+      "institute": "minimum_wage",
+      "variant": "transferred_admin_to_production_floor",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 159"
+      },
+      "discriminant": "transferred_admin_to_production_floor",
+      "rule": "ccnl/assicurazioni-ania:minimum_wage",
+      "calculation": "minimum_wage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed+variable annual pay floor at administrative continuing salary on transfer to production."
+    },
+    {
+      "id": "night_work_contact_other_hours_company_rate",
+      "institute": "night_work",
+      "variant": "contact_other_hours_company_rate",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 169"
+      },
+      "discriminant": "contact_other_hours_company_rate",
+      "rule": "ccnl/assicurazioni-ania:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-negotiated premium for contact center overnight, Sundays and holidays."
+    },
+    {
+      "id": "night_work_emergency_overtime_45_percent",
+      "institute": "night_work",
+      "variant": "emergency_overtime_45_percent",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 110"
+      },
+      "discriminant": "emergency_overtime_45_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands[1]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "on_call_allowance_ced_structural_or_occasional_company_agreement",
+      "institute": "on_call_allowance",
+      "variant": "ced_structural_or_occasional_company_agreement",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 108"
+      },
+      "discriminant": "ced_structural_or_occasional_company_agreement",
+      "rule": "ccnl/assicurazioni-ania:on_call_allowance",
+      "calculation": "on_call_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-negotiated on-call compensation."
+    },
+    {
+      "id": "one_time_cash_2026",
+      "institute": "one_time",
+      "variant": "cash_2026",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Parte economica e Allegato 1"
+      },
+      "discriminant": "cash_2026",
+      "rule": "ccnl/assicurazioni-ania:one_time",
+      "calculation": "one_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement July 2026 cash lump sum by classification and 2025 service."
+    },
+    {
+      "id": "one_time_pension_contribution_2026",
+      "institute": "one_time",
+      "variant": "pension_contribution_2026",
+      "source": {
+        "document_id": "ania-fna-tabelle-2026",
+        "section": "Allegato 1, pension one-time pre-1999"
+      },
+      "discriminant": "pension_contribution_2026",
+      "rule": "ccnl/assicurazioni-ania:one_time",
+      "calculation": "one_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement distinct 2026 one-time supplementary pension deposit: EUR 638 at L4 class 7; vary by class, grade, cohort, profile and service; no conversion to ordinary cash."
+    },
+    {
+      "id": "overtime_contact_center_exceptional_night_holiday",
+      "institute": "overtime",
+      "variant": "contact_center_exceptional_night_holiday",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 172"
+      },
+      "discriminant": "contact_center_exceptional_night_holiday",
+      "rule": "ccnl/assicurazioni-ania:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Distinguish ordinary shift night/holiday from overtime contact premiums under arts 110–112."
+    },
+    {
+      "id": "overtime_friday_afternoon",
+      "institute": "overtime",
+      "variant": "friday_afternoon",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 95"
+      },
+      "discriminant": "friday_afternoon",
+      "rule": "ccnl/assicurazioni-ania:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash-out of unused Friday afternoon recovery."
+    },
+    {
+      "id": "overtime_higher_company_rate_grandfathered",
+      "institute": "overtime",
+      "variant": "higher_company_rate_grandfathered",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 114"
+      },
+      "discriminant": "higher_company_rate_grandfathered",
+      "rule": "ccnl/assicurazioni-ania:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve locally contracted higher overtime premiums."
+    },
+    {
+      "id": "overtime_ordinary_25_percent",
+      "institute": "overtime",
+      "variant": "ordinary_25_percent",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 110"
+      },
+      "discriminant": "ordinary_25_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.overtime_bands[0]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_and_semiholidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_and_semiholidays",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 30-32"
+      },
+      "discriminant": "abolished_holidays_and_semiholidays",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_annual_days",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_annual_days",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 7 arts. 2-4"
+      },
+      "discriminant": "abolished_holidays_annual_days",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid leave equal to qualifying ex-holidays, including maternity/strike exception and joining/exit proration."
+    },
+    {
+      "id": "paid_leave_annual_hours_2026",
+      "institute": "paid_leave",
+      "variant": "annual_hours_2026",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 39"
+      },
+      "discriminant": "annual_hours_2026",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 14 paid hours yearly, proportional for reduced hours and partial year."
+    },
+    {
+      "id": "paid_leave_bereavement_and_prenatal",
+      "institute": "paid_leave",
+      "variant": "bereavement_and_prenatal",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 39"
+      },
+      "discriminant": "bereavement_and_prenatal",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_caregiver_2026",
+      "institute": "paid_leave",
+      "variant": "caregiver_2026",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 53"
+      },
+      "discriminant": "caregiver_2026",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_contact_sales_commission_average",
+      "institute": "paid_leave",
+      "variant": "contact_sales_commission_average",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 177"
+      },
+      "discriminant": "contact_sales_commission_average",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement mean sales commissions on all paid contact-center absences, union leave based on center-wide annual average."
+    },
+    {
+      "id": "paid_leave_historical_8_hours_superseded_2026",
+      "institute": "paid_leave",
+      "variant": "historical_8_hours_superseded_2026",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 39"
+      },
+      "discriminant": "historical_8_hours_superseded_2026",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The historical eight-hour entitlement was replaced by the signed 2026 fourteen-hour entitlement; do not accrue eight hours in 2026–2027."
+    },
+    {
+      "id": "paid_leave_hydrothermal_treatment",
+      "institute": "paid_leave",
+      "variant": "hydrothermal_treatment",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 40"
+      },
+      "discriminant": "hydrothermal_treatment",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_ina_assitalia_pre_1980_day",
+      "institute": "paid_leave",
+      "variant": "ina_assitalia_pre_1980_day",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 144"
+      },
+      "discriminant": "ina_assitalia_pre_1980_day",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement legacy INA/Assitalia one paid day per year for personnel in service 1 July 1980."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 42"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid marriage leave including commissions."
+    },
+    {
+      "id": "paid_leave_safety_representative_fifty_hours",
+      "institute": "paid_leave",
+      "variant": "safety_representative_fifty_hours",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 14 E"
+      },
+      "discriminant": "safety_representative_fifty_hours",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual 50 paid hours per safety representative plus statutorily excluded tasks; collect test."
+    },
+    {
+      "id": "paid_leave_statutory_disability_hours",
+      "institute": "paid_leave",
+      "variant": "statutory_disability_hours",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 54-55"
+      },
+      "discriminant": "statutory_disability_hours",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_assembly_ten_hours",
+      "institute": "paid_leave",
+      "variant": "union_assembly_ten_hours",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 sec. III A-B art. 1"
+      },
+      "discriminant": "union_assembly_ten_hours",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ten annual paid workplace assembly hours; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_congress_delegates",
+      "institute": "paid_leave",
+      "variant": "union_congress_delegates",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 congress"
+      },
+      "discriminant": "union_congress_delegates",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Paid congress leave for non-officer delegates with vouchers; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_external_hours_pool",
+      "institute": "paid_leave",
+      "variant": "union_external_hours_pool",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 arts. 4-5"
+      },
+      "discriminant": "union_external_hours_pool",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union external paid leave hours pool at 4h15 per registered member, with biennial allocation."
+    },
+    {
+      "id": "paid_leave_union_external_negotiation_hours",
+      "institute": "paid_leave",
+      "variant": "union_external_negotiation_hours",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 sec. I arts. 7-9"
+      },
+      "discriminant": "union_external_negotiation_hours",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid negotiation leave outside pooled hours and 40 group consultation hours; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_external_officers",
+      "institute": "paid_leave",
+      "variant": "union_external_officers",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 art. 2"
+      },
+      "discriminant": "union_external_officers",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union leave for five designated external officers per union; confirm treatment in subsequent articles."
+    },
+    {
+      "id": "paid_leave_union_external_tiered_pool",
+      "institute": "paid_leave",
+      "variant": "union_external_tiered_pool",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 sec. I art. 6"
+      },
+      "discriminant": "union_external_tiered_pool",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement tiered annual hours per registered union member; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_normal_pay",
+      "institute": "paid_leave",
+      "variant": "union_normal_pay",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 sec. I arts. 13-15"
+      },
+      "discriminant": "union_normal_pay",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement normal pay for qualifying union absence; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_rsa_extra_pool",
+      "institute": "paid_leave",
+      "variant": "union_rsa_extra_pool",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 sec. II arts. 3-6"
+      },
+      "discriminant": "union_rsa_extra_pool",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extra RSA hours and excluded-from-pool meeting leave; collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_rsa_pool",
+      "institute": "paid_leave",
+      "variant": "union_rsa_pool",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 sec. II arts. 1-2"
+      },
+      "discriminant": "union_rsa_pool",
+      "rule": "ccnl/assicurazioni-ania:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSA leave pool by headcount and coordination hours; collect a specific pytest node."
+    },
+    {
+      "id": "paid_training_contact_sales_commission",
+      "institute": "paid_training",
+      "variant": "contact_sales_commission",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 66"
+      },
+      "discriminant": "contact_sales_commission",
+      "rule": "ccnl/assicurazioni-ania:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay average commissions during scheduled contact sales training hours."
+    },
+    {
+      "id": "parental_leave_extra_paternity_days",
+      "institute": "parental_leave",
+      "variant": "extra_paternity_days",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 48 bis"
+      },
+      "discriminant": "extra_paternity_days",
+      "rule": "ccnl/assicurazioni-ania:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_contribution_basis_producer_contact",
+      "institute": "pension_fund",
+      "variant": "contribution_basis_producer_contact",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 13 regulation § 7"
+      },
+      "discriminant": "contribution_basis_producer_contact",
+      "rule": "ccnl/assicurazioni-ania:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Producer/contact commission basis and hiring/exiting proration; collect a specific pytest node."
+    },
+    {
+      "id": "pension_fund_employer_and_employee_contribution",
+      "institute": "pension_fund",
+      "variant": "employer_and_employee_contribution",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 13 regulation § 6"
+      },
+      "discriminant": "employer_and_employee_contribution",
+      "rule": "ccnl/assicurazioni-ania:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Company 2% and worker contribution election 0.75%, half employer or full TFR; collect a specific pytest node."
+    },
+    {
+      "id": "risk_allowance_cashier_profile_j",
+      "institute": "risk_allowance",
+      "variant": "cashier_profile_j",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 117"
+      },
+      "discriminant": "cashier_profile_j",
+      "rule": "ccnl/assicurazioni-ania:risk_allowance",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify amount and applicability of cashier risk allowance; collect test."
+    },
+    {
+      "id": "seniority_anniversary_award_part_time_history",
+      "institute": "seniority",
+      "variant": "anniversary_award_part_time_history",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 32 nota a verbale n. 1"
+      },
+      "discriminant": "anniversary_award_part_time_history",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical full-time/part-time weighted 25th and 35th year award with year-fraction rounding."
+    },
+    {
+      "id": "seniority_anniversary_awards",
+      "institute": "seniority",
+      "variant": "anniversary_awards",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 32"
+      },
+      "discriminant": "anniversary_awards",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_cohort_step_date",
+      "institute": "seniority",
+      "variant": "cohort_step_date",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 119"
+      },
+      "discriminant": "cohort_step_date",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the 1st/16th hiring-day anchor (and applicable cohort exceptions); the bundle only stores increment cadence and amounts, not this anchor."
+    },
+    {
+      "id": "seniority_contact_center_step_dates",
+      "institute": "seniority",
+      "variant": "contact_center_step_dates",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 176"
+      },
+      "discriminant": "contact_center_step_dates",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the 1st/16th hiring-day anchor (and applicable cohort exceptions); the bundle only stores increment cadence and amounts, not this anchor."
+    },
+    {
+      "id": "seniority_disability_credit",
+      "institute": "seniority",
+      "variant": "disability_credit",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 30-32"
+      },
+      "discriminant": "disability_credit",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_ina_assitalia_legacy_award",
+      "institute": "seniority",
+      "variant": "ina_assitalia_legacy_award",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 144"
+      },
+      "discriminant": "ina_assitalia_legacy_award",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement special INA/Assitalia service-credit and anniversary award preservation."
+    },
+    {
+      "id": "seniority_producer_step_dates",
+      "institute": "seniority",
+      "variant": "producer_step_dates",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 157"
+      },
+      "discriminant": "producer_step_dates",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the 1st/16th hiring-day anchor (and applicable cohort exceptions); the bundle only stores increment cadence and amounts, not this anchor."
+    },
+    {
+      "id": "seniority_proportional_award_30_to_35",
+      "institute": "seniority",
+      "variant": "proportional_award_30_to_35",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 32"
+      },
+      "discriminant": "proportional_award_30_to_35",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_prorated_exit_and_part_time_awards",
+      "institute": "seniority",
+      "variant": "prorated_exit_and_part_time_awards",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 32"
+      },
+      "discriminant": "prorated_exit_and_part_time_awards",
+      "rule": "ccnl/assicurazioni-ania:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "shift_allowance_ced_fourth_shift_company_agreement",
+      "institute": "shift_allowance",
+      "variant": "ced_fourth_shift_company_agreement",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 107"
+      },
+      "discriminant": "ced_fourth_shift_company_agreement",
+      "rule": "ccnl/assicurazioni-ania:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-negotiated fourth-shift allowance; no national fixed amount."
+    },
+    {
+      "id": "sickness_commission_and_rolling_window",
+      "institute": "sickness",
+      "variant": "commission_and_rolling_window",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 44"
+      },
+      "discriminant": "commission_and_rolling_window",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has comporto limits but no commission-averaging calculation; reconcile 40 months vs window_years=4. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "sickness_commission_contact_sales",
+      "institute": "sickness",
+      "variant": "commission_contact_sales",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 44"
+      },
+      "discriminant": "commission_contact_sales",
+      "rule": "ccnl/assicurazioni-ania:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contact-sales average commission with the quoted 280-day divisor; the sickness bundle has no commission averaging."
+    },
+    {
+      "id": "sickness_inail_offset_and_40_month_reset",
+      "institute": "sickness",
+      "variant": "inail_offset_and_40_month_reset",
+      "source": {
+        "document_id": "ania-2022-cnel",
+        "section": "art. 44"
+      },
+      "discriminant": "inail_offset_and_40_month_reset",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Comporto limits and 120-day reset are bundled, but not the INAIL offset; reconcile 40 months against window_years=4, and collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "sickness_inail_offset_and_contact_commission",
+      "institute": "sickness",
+      "variant": "inail_offset_and_contact_commission",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 44"
+      },
+      "discriminant": "inail_offset_and_contact_commission",
+      "rule": "ccnl/assicurazioni-ania:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "sickness_ordinary_and_serious_2026",
+      "institute": "sickness",
+      "variant": "ordinary_and_serious_2026",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 44"
+      },
+      "discriminant": "ordinary_and_serious_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "sickness_ordinary_comporto_2022",
+      "institute": "sickness",
+      "variant": "ordinary_comporto_2022",
+      "source": {
+        "document_id": "ania-2022-cnel",
+        "section": "art. 15"
+      },
+      "discriminant": "ordinary_comporto_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "sickness_paid_comporto_and_commissions",
+      "institute": "sickness",
+      "variant": "paid_comporto_and_commissions",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 44"
+      },
+      "discriminant": "paid_comporto_and_commissions",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundled comporto days are read, but the quoted commissions and offset basis are not; implement these subclauses and collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "sickness_production_commission_crystallisation",
+      "institute": "sickness",
+      "variant": "production_commission_crystallisation",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 145"
+      },
+      "discriminant": "production_commission_crystallisation",
+      "rule": "ccnl/assicurazioni-ania:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "sickness_rolling_window",
+      "institute": "sickness",
+      "variant": "rolling_window",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Art. 46"
+      },
+      "discriminant": "rolling_window",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has window_days=1200 and reset_after_days=120 but window_years=4 (48, not 40 months); reconcile. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "sickness_service_credit",
+      "institute": "sickness",
+      "variant": "service_credit",
+      "source": {
+        "document_id": "ania-2022-cnel",
+        "section": "art. 46"
+      },
+      "discriminant": "service_credit",
+      "rule": "ccnl/assicurazioni-ania:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness service-credit accrual; the bundled comporto limits do not encode seniority credit during sickness."
+    },
+    {
+      "id": "sickness_tuberculosis_excess",
+      "institute": "sickness",
+      "variant": "tuberculosis_excess",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 45"
+      },
+      "discriminant": "tuberculosis_excess",
+      "rule": "ccnl/assicurazioni-ania:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify this exact variant and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_tuberculosis_excess_50_percent",
+      "institute": "sickness",
+      "variant": "tuberculosis_excess_50_percent",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 45"
+      },
+      "discriminant": "tuberculosis_excess_50_percent",
+      "rule": "ccnl/assicurazioni-ania:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "solidarity_fund_contribution_employer_additional_crisis",
+      "institute": "solidarity_fund_contribution",
+      "variant": "employer_additional_crisis",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 10 art. 7"
+      },
+      "discriminant": "employer_additional_crisis",
+      "rule": "ccnl/assicurazioni-ania:solidarity_fund_contribution",
+      "calculation": "solidarity_fund_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer additional contribution at least 1.50% on lost pensionable pay when fund benefits used."
+    },
+    {
+      "id": "solidarity_fund_contribution_ordinary_two_thirds_one_third",
+      "institute": "solidarity_fund_contribution",
+      "variant": "ordinary_two_thirds_one_third",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 10 art. 7"
+      },
+      "discriminant": "ordinary_two_thirds_one_third",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.solidarity_fund",
+      "calculation": "solidarity_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_ania_solidarity.py::test_permanent_worker_pays_the_fund"
+      ],
+      "remediation": "Exact CCNL-specific pytest nodes collected; values match the cited provision."
+    },
+    {
+      "id": "sunday_holiday_holiday_calendar",
+      "institute": "sunday_holiday",
+      "variant": "holiday_calendar",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 29"
+      },
+      "discriminant": "holiday_calendar",
+      "rule": "ccnl/assicurazioni-ania:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the complete CCNL holiday calendar (including local holidays) and an engine consumer; the bundle lists only three statutory Sunday holidays."
+    },
+    {
+      "id": "sunday_holiday_holiday_not_rest_30_percent",
+      "institute": "sunday_holiday",
+      "variant": "holiday_not_rest_30_percent",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 111"
+      },
+      "discriminant": "holiday_not_rest_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "sunday_holiday_rome_peter_paul_holiday",
+      "institute": "sunday_holiday",
+      "variant": "rome_peter_paul_holiday",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 7 art. 1"
+      },
+      "discriminant": "rome_peter_paul_holiday",
+      "rule": "ccnl/assicurazioni-ania:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Rome-specific June 29 holiday calendar and linked holiday pay."
+    },
+    {
+      "id": "sunday_holiday_weekly_rest_30_percent_and_recovery",
+      "institute": "sunday_holiday",
+      "variant": "weekly_rest_30_percent_and_recovery",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 112"
+      },
+      "discriminant": "weekly_rest_30_percent_and_recovery",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "supplementary_pension_alternative_lump_sum",
+      "institute": "supplementary_pension",
+      "variant": "alternative_lump_sum",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "all. 12 art. 6"
+      },
+      "discriminant": "alternative_lump_sum",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_contact_center_option",
+      "institute": "supplementary_pension",
+      "variant": "contact_center_option",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1"
+      },
+      "discriminant": "contact_center_option",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_employer_and_employee_contribution",
+      "institute": "supplementary_pension",
+      "variant": "employer_and_employee_contribution",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 86"
+      },
+      "discriminant": "employer_and_employee_contribution",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Review annex 13 for rates, eligibility, TFR choice; implement contributions."
+    },
+    {
+      "id": "supplementary_pension_employer_minimum_two_percent",
+      "institute": "supplementary_pension",
+      "variant": "employer_minimum_two_percent",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Allegato 13, regolamento punto 6"
+      },
+      "discriminant": "employer_minimum_two_percent",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement minimum employer 2% contribution, with company-specific higher negotiated rates."
+    },
+    {
+      "id": "supplementary_pension_post_1999_admin_option",
+      "institute": "supplementary_pension",
+      "variant": "post_1999_admin_option",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1"
+      },
+      "discriminant": "post_1999_admin_option",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_pre_1999_admin_option",
+      "institute": "supplementary_pension",
+      "variant": "pre_1999_admin_option",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1"
+      },
+      "discriminant": "pre_1999_admin_option",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_production_option",
+      "institute": "supplementary_pension",
+      "variant": "production_option",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1"
+      },
+      "discriminant": "production_option",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_worker_partial_tfr_minimum",
+      "institute": "supplementary_pension",
+      "variant": "worker_partial_tfr_minimum",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Allegato 13, regolamento punti 6–7"
+      },
+      "discriminant": "worker_partial_tfr_minimum",
+      "rule": "ccnl/assicurazioni-ania:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement partial TFR contributor employee 0.75%, 50% employer contribution for TFR kept, full TFR contribution offset; annual compensation basis and prorating."
+    },
+    {
+      "id": "termination_notice_apprentice_end_one_month",
+      "institute": "termination_notice",
+      "variant": "apprentice_end_one_month",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 18 ch. 3 arts. 7-8"
+      },
+      "discriminant": "apprentice_end_one_month",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Pay one month in lieu of notice if ending apprenticeship; collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_crisis_fund_notice_shortfall",
+      "institute": "termination_notice",
+      "variant": "crisis_fund_notice_shortfall",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 10 art. 12"
+      },
+      "discriminant": "crisis_fund_notice_shortfall",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer notice indemnity minus total INPS extraordinary fund allowances when waiver and shortfall arise."
+    },
+    {
+      "id": "termination_notice_death_survivors",
+      "institute": "termination_notice",
+      "variant": "death_survivors",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 78-79"
+      },
+      "discriminant": "death_survivors",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_effective_start_day",
+      "institute": "termination_notice",
+      "variant": "effective_start_day",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 80"
+      },
+      "discriminant": "effective_start_day",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement notice period commencing on next first or sixteenth."
+    },
+    {
+      "id": "termination_notice_functionary_seven_ten_months",
+      "institute": "termination_notice",
+      "variant": "functionary_seven_ten_months",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 140"
+      },
+      "discriminant": "functionary_seven_ten_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L7-299-dismissal-7]",
+        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L7-300-dismissal-10]"
+      ],
+      "remediation": "Exact CCNL-specific pytest nodes collected; values match the cited provision."
+    },
+    {
+      "id": "termination_notice_justified_reason",
+      "institute": "termination_notice",
+      "variant": "justified_reason",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 76-77"
+      },
+      "discriminant": "justified_reason",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_ordinary_25_plus",
+      "institute": "termination_notice",
+      "variant": "ordinary_25_plus",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 71"
+      },
+      "discriminant": "ordinary_25_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-300-dismissal-9]"
+      ],
+      "remediation": "Recheck 9 months non-functionary, 10 months functionary. against the renewal and functionary clause."
+    },
+    {
+      "id": "termination_notice_ordinary_under_25",
+      "institute": "termination_notice",
+      "variant": "ordinary_under_25",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 71"
+      },
+      "discriminant": "ordinary_under_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-299-dismissal-6]"
+      ],
+      "remediation": "Recheck 6 months non-functionary, 7 months functionary. against the renewal and functionary clause."
+    },
+    {
+      "id": "termination_notice_protected_parent_resignation",
+      "institute": "termination_notice",
+      "variant": "protected_parent_resignation",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 72"
+      },
+      "discriminant": "protected_parent_resignation",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 71"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ania_notice.py::test_the_months_of_notice[L4-300-resignation-1]"
+      ],
+      "remediation": "Recheck One month on resignation. against the renewal and functionary clause."
+    },
+    {
+      "id": "termination_notice_sickness_expiry_and_just_cause",
+      "institute": "termination_notice",
+      "variant": "sickness_expiry_and_just_cause",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 73-75"
+      },
+      "discriminant": "sickness_expiry_and_just_cause",
+      "rule": "ccnl/assicurazioni-ania:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_commission_full_basis",
+      "institute": "termination_tfr",
+      "variant": "commission_full_basis",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 79"
+      },
+      "discriminant": "commission_full_basis",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include 100% of production commission and 40% of flat per diems in TFR and notice."
+    },
+    {
+      "id": "termination_tfr_commission_settlement_90_day_deadline",
+      "institute": "termination_tfr",
+      "variant": "commission_settlement_90_day_deadline",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 81"
+      },
+      "discriminant": "commission_settlement_90_day_deadline",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_first_four_months_unpaid_leave",
+      "institute": "termination_tfr",
+      "variant": "first_four_months_unpaid_leave",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 38"
+      },
+      "discriminant": "first_four_months_unpaid_leave",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement imputed TFR basis during first four months of family leave."
+    },
+    {
+      "id": "termination_tfr_military_service_credit",
+      "institute": "termination_tfr",
+      "variant": "military_service_credit",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 58"
+      },
+      "discriminant": "military_service_credit",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_non_eu_military_exit",
+      "institute": "termination_tfr",
+      "variant": "non_eu_military_exit",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 60"
+      },
+      "discriminant": "non_eu_military_exit",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_parental_leave_imputed_basis",
+      "institute": "termination_tfr",
+      "variant": "parental_leave_imputed_basis",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 48"
+      },
+      "discriminant": "parental_leave_imputed_basis",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include notional pay during statutory parental absence in TFR basis."
+    },
+    {
+      "id": "termination_tfr_rehabilitation_first_four_months",
+      "institute": "termination_tfr",
+      "variant": "rehabilitation_first_four_months",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 57"
+      },
+      "discriminant": "rehabilitation_first_four_months",
+      "rule": "ccnl/assicurazioni-ania:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include first four months of rehabilitation in TFR with imputed earnings."
+    },
+    {
+      "id": "thirteenth_month_contact_sales_full_commission",
+      "institute": "thirteenth_month",
+      "variant": "contact_sales_full_commission",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 175"
+      },
+      "discriminant": "contact_sales_full_commission",
+      "rule": "ccnl/assicurazioni-ania:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional December month inclusive of 1/12 prior October–September contact-sales commissions."
+    },
+    {
+      "id": "thirteenth_month_december_pro_rata",
+      "institute": "thirteenth_month",
+      "variant": "december_pro_rata",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 118"
+      },
+      "discriminant": "december_pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "14 monthly payments are stored; verify December date and pro-ration. Collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "thirteenth_month_producer_commission_oct_sept",
+      "institute": "thirteenth_month",
+      "variant": "producer_commission_oct_sept",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 156"
+      },
+      "discriminant": "producer_commission_oct_sept",
+      "rule": "ccnl/assicurazioni-ania:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1/12 of 75% of prior October–September production commissions in December additional pay."
+    },
+    {
+      "id": "time_bank_first_fifty_hours_and_exit_cash",
+      "institute": "time_bank",
+      "variant": "first_fifty_hours_and_exit_cash",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 115"
+      },
+      "discriminant": "first_fifty_hours_and_exit_cash",
+      "rule": "ccnl/assicurazioni-ania:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement first 50 hours as 1:1 paid time off, unused hours cashed at ordinary hourly rate on termination."
+    },
+    {
+      "id": "time_bank_part_time_pro_rata",
+      "institute": "time_bank",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 115 nota a verbale"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "ccnl/assicurazioni-ania:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Proportion 50-hour annual time bank threshold to contracted part-time hours."
+    },
+    {
+      "id": "transfer_allowance_employer_initiated_relocation",
+      "institute": "transfer_allowance",
+      "variant": "employer_initiated_relocation",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 65"
+      },
+      "discriminant": "employer_initiated_relocation",
+      "rule": "ccnl/assicurazioni-ania:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement moving expense reimbursement plus 2 or 3 salary months by cohabitation."
+    },
+    {
+      "id": "transfer_allowance_functionary_employer_initiated",
+      "institute": "transfer_allowance",
+      "variant": "functionary_employer_initiated",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 135"
+      },
+      "discriminant": "functionary_employer_initiated",
+      "rule": "ccnl/assicurazioni-ania:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement functionary employer-initiated transfer expense categories, 2/3 salary months and exclusions; compare general transfer allowance."
+    },
+    {
+      "id": "travel_expenses_domestic_mission",
+      "institute": "travel_expenses",
+      "variant": "domestic_mission",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 62"
+      },
+      "discriminant": "domestic_mission",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement documented travel, luggage and postal reimbursements and agreed per diem."
+    },
+    {
+      "id": "travel_expenses_functionary_weekly_family_return",
+      "institute": "travel_expenses",
+      "variant": "functionary_weekly_family_return",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 134"
+      },
+      "discriminant": "functionary_weekly_family_return",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement weekly round-trip travel reimbursement for functionary mission of at least two weeks."
+    },
+    {
+      "id": "travel_expenses_producer_documented_company_limits",
+      "institute": "travel_expenses",
+      "variant": "producer_documented_company_limits",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 155"
+      },
+      "discriminant": "producer_documented_company_limits",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement documented producer travel reimbursement per company-level limits."
+    },
+    {
+      "id": "travel_expenses_recalled_from_vacation",
+      "institute": "travel_expenses",
+      "variant": "recalled_from_vacation",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 35"
+      },
+      "discriminant": "recalled_from_vacation",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_expenses_union_group_negotiator",
+      "institute": "travel_expenses",
+      "variant": "union_group_negotiator",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 12 III D-E"
+      },
+      "discriminant": "union_group_negotiator",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Reimburse union negotiator for offsite group talks; collect a specific pytest node."
+    },
+    {
+      "id": "travel_expenses_weekly_return_long_mission",
+      "institute": "travel_expenses",
+      "variant": "weekly_return_long_mission",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 61"
+      },
+      "discriminant": "weekly_return_long_mission",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement weekly return travel reimbursement after three consecutive weeks on assignment."
+    },
+    {
+      "id": "travel_expenses_weekly_return_mission",
+      "institute": "travel_expenses",
+      "variant": "weekly_return_mission",
+      "source": {
+        "document_id": "ania-2022-cnel",
+        "section": "art. 53"
+      },
+      "discriminant": "weekly_return_mission",
+      "rule": "ccnl/assicurazioni-ania:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "wage_arrears_retroactive_january_july_2026",
+      "institute": "wage_arrears",
+      "variant": "retroactive_january_july_2026",
+      "source": {
+        "document_id": "ania-fna-tabelle-2026",
+        "section": "Allegato 7, arrears illustration 2026"
+      },
+      "discriminant": "retroactive_january_july_2026",
+      "rule": "ccnl/assicurazioni-ania:wage_arrears",
+      "calculation": "wage_arrears",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement retroactive 2026 salary difference for January–July plus June extra monthly installment by classification and attendance; illustration L4 class 7 EUR 800."
+    },
+    {
+      "id": "welfare_credit_contact_center_profiles",
+      "institute": "welfare_credit",
+      "variant": "contact_center_profiles",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1a"
+      },
+      "discriminant": "contact_center_profiles",
+      "rule": "ccnl/assicurazioni-ania:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "welfare_credit_july_2026",
+      "institute": "welfare_credit",
+      "variant": "july_2026",
+      "source": {
+        "document_id": "ania-ipotesi-intesa-2026-05-13",
+        "section": "Parte economica e Allegato 1a"
+      },
+      "discriminant": "july_2026",
+      "rule": "ccnl/assicurazioni-ania:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement July 2026 welfare by classification and residual transfer to pension."
+    },
+    {
+      "id": "welfare_credit_post_1999",
+      "institute": "welfare_credit",
+      "variant": "post_1999",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1a"
+      },
+      "discriminant": "post_1999",
+      "rule": "ccnl/assicurazioni-ania:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "welfare_credit_pre_1999",
+      "institute": "welfare_credit",
+      "variant": "pre_1999",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1a"
+      },
+      "discriminant": "pre_1999",
+      "rule": "ccnl/assicurazioni-ania:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "welfare_credit_production_by_level_and_commission",
+      "institute": "welfare_credit",
+      "variant": "production_by_level_and_commission",
+      "source": {
+        "document_id": "ania-tabelle-stipendiali-2026",
+        "section": "allegato 1a"
+      },
+      "discriminant": "production_by_level_and_commission",
+      "rule": "ccnl/assicurazioni-ania:welfare_credit",
+      "calculation": "welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "worker_category_adjuster_l4_to_l5_after_three_years",
+      "institute": "worker_category",
+      "variant": "adjuster_l4_to_l5_after_three_years",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 92"
+      },
+      "discriminant": "adjuster_l4_to_l5_after_three_years",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "worker_category_appointment_functionary_business",
+      "institute": "worker_category",
+      "variant": "appointment_functionary_business",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 127"
+      },
+      "discriminant": "appointment_functionary_business",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Business functionary salary-class promotion, next-step increment and retained seniority."
+    },
+    {
+      "id": "worker_category_apprentice_admin_undergrade",
+      "institute": "worker_category",
+      "variant": "apprentice_admin_undergrade",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Annex 18 ch. 3 art. 5"
+      },
+      "discriminant": "apprentice_admin_undergrade",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Pay admin apprentices two grades lower in year one and one later; producer at first level; collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_apprentice_production_first_level",
+      "institute": "worker_category",
+      "variant": "apprentice_production_first_level",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Allegato 18, cap. 3 art. 5"
+      },
+      "discriminant": "apprentice_production_first_level",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement producer apprenticeship L1 for entire duration and final L2 from fourth year; collect test."
+    },
+    {
+      "id": "worker_category_contact_to_admin_level_three",
+      "institute": "worker_category",
+      "variant": "contact_to_admin_level_three",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 144 bis"
+      },
+      "discriminant": "contact_to_admin_level_three",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay administrative level 3 on permitted reassignment from contact center."
+    },
+    {
+      "id": "worker_category_functionary_business_senior_quadro",
+      "institute": "worker_category",
+      "variant": "functionary_business_senior_quadro",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 92"
+      },
+      "discriminant": "functionary_business_senior_quadro",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "worker_category_higher_duties_eight_months_2022",
+      "institute": "worker_category",
+      "variant": "higher_duties_eight_months_2022",
+      "source": {
+        "document_id": "ania-2022-cnel",
+        "section": "art. 87-88"
+      },
+      "discriminant": "higher_duties_eight_months_2022",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "worker_category_higher_duties_promotion",
+      "institute": "worker_category",
+      "variant": "higher_duties_promotion",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 89"
+      },
+      "discriminant": "higher_duties_promotion",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "worker_category_nineteen_years_area_c_d_e",
+      "institute": "worker_category",
+      "variant": "nineteen_years_area_c_d_e",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 121"
+      },
+      "discriminant": "nineteen_years_area_c_d_e",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement automatic pay of next area after 19 years in C/D/E."
+    },
+    {
+      "id": "worker_category_producer_l1_to_l2_after_five_years",
+      "institute": "worker_category",
+      "variant": "producer_l1_to_l2_after_five_years",
+      "source": {
+        "document_id": "ania-2017-cnel",
+        "section": "Art. 138"
+      },
+      "discriminant": "producer_l1_to_l2_after_five_years",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement producer L1 to L2 promotion after five years, contingent on worker consent."
+    },
+    {
+      "id": "worker_category_producer_level_one_to_two_five_years",
+      "institute": "worker_category",
+      "variant": "producer_level_one_to_two_five_years",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 146"
+      },
+      "discriminant": "producer_level_one_to_two_five_years",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement consent-dependent producer level 1 to 2 after five years."
+    },
+    {
+      "id": "worker_category_producer_nineteen_years_three_steps",
+      "institute": "worker_category",
+      "variant": "producer_nineteen_years_three_steps",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 158"
+      },
+      "discriminant": "producer_nineteen_years_three_steps",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 19-year producer 2nd/3rd-level automatic upgrade with 3-step pay guarantee."
+    },
+    {
+      "id": "worker_category_producer_promotion_two_step_guarantee",
+      "institute": "worker_category",
+      "variant": "producer_promotion_two_step_guarantee",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 150"
+      },
+      "discriminant": "producer_promotion_two_step_guarantee",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement producer promotion to first higher class and at least two old-level steps."
+    },
+    {
+      "id": "worker_category_promotion_class_mapping",
+      "institute": "worker_category",
+      "variant": "promotion_class_mapping",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "Art. 120"
+      },
+      "discriminant": "promotion_class_mapping",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map promotion to same salary class for next level and first higher pay for skipped levels."
+    },
+    {
+      "id": "worker_category_temporary_higher_duties",
+      "institute": "worker_category",
+      "variant": "temporary_higher_duties",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 87-89"
+      },
+      "discriminant": "temporary_higher_duties",
+      "rule": "ccnl/assicurazioni-ania:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_ordinary_serious_and_hospital",
+      "institute": "workplace_injury",
+      "variant": "ordinary_serious_and_hospital",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 44"
+      },
+      "discriminant": "ordinary_serious_and_hospital",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+    },
+    {
+      "id": "workplace_injury_paid_comporto_and_commissions",
+      "institute": "workplace_injury",
+      "variant": "paid_comporto_and_commissions",
+      "source": {
+        "document_id": "ania-2017-coordinato",
+        "section": "art. 44"
+      },
+      "discriminant": "paid_comporto_and_commissions",
+      "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundled comporto days are read, but the quoted commissions and offset basis are not; implement these subclauses and collect an exact CCNL-specific pytest node."
+    }
+  ]
 }

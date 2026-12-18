@@ -12,6 +12,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -22,6 +24,9 @@ from ccnl_engine import (
 )
 from ccnl_engine.inputs import Permanent
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+pytestmark = pytest.mark.census("assicurazioni-ania")
+
 
 _ENGINE = PayrollEngine.bundled()
 
