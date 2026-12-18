@@ -10,7 +10,12 @@ agenti immobiliari (Protocollo FIMAA art. 2, PDF p. 525) are refunded
 same diaria, on the levels of art. 1 (quadri, 1° to 5°).  March 2026, a
 day with a night away is twice the monthly retribuzione di fatto over 26:
 level 4 (1257.46 + 524.22) x 2 / 26 = 137.05; level 2 (1701.04 + 532.54)
-x 2 / 26 = 171.81.
+x 2 / 26 = 171.81.  Art. 183 c. 2-3 lowers it: "qualora non vi sia
+pernottamento fuori sede la diaria verrà ridotta di un terzo" (137.05 x 2 / 3
+= 91.37), and "Per le missioni di durata superiore al mese verrà corrisposta
+una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni
+del lavoratore comportino viaggi abituali" (137.05 x 0.9 = 123.35; a long
+mission without the night 91.37 x 0.9 = 82.23).
 """
 
 from __future__ import annotations
@@ -73,3 +78,23 @@ def test_the_operatori_di_vendita_take_their_agreed_diaria(level: str) -> None:
     assert "travel_diaria_agreed" in codes
     assert priced == Decimal(60)
     assert "travel_diaria_agreed" not in priced_codes
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("changes", "daily"),
+    [
+        ({}, "137.05"),
+        ({"overnight": False}, "91.37"),
+        ({"habitual_travel": True}, "123.35"),
+        ({"mission_over_month": True, "overnight": False}, "82.23"),
+    ],
+    ids=["night-away", "no-night", "habitual", "long-no-night"],
+)
+def test_the_diaria_of_art_183_and_its_discounts(
+    changes: dict[str, object], daily: str
+) -> None:
+    """Twice the daily pay; a third less without the night, 10% less if long."""
+    amount, _ = _daily("4", **changes)
+
+    assert amount == Decimal(daily)
