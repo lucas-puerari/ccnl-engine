@@ -2349,7 +2349,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "200d032953acab6dba573b4d865f65016b68ea88e2ab1063ba11089a5c0ab575",
+    "source_hash": "a78c9ac44e77d4d71e7b3b5e7142439787ee6780d74b9fe56779060e6ad598ac",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3218,6 +3218,94 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-2013.pdf",
+            "title": "Art. 139",
+            "kind": "associazione",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          "page": "96",
+          "section": "Art. 139 Preavviso (CCNL 8 aprile 2013, p. 95 of the text)",
+          "quote": "Il preavviso deve essere dato per iscritto rispettando i seguenti termini: a) fino a cinque anni di servizio compiuti: - mesi due per il Quadro e il primo livello; - mesi uno per il secondo livello; - giorni quindici per gli altri livelli; b) oltre i cinque anni e fino a dieci anni di servizio compiuti: - mesi tre per il Quadro e il primo livello; - mesi uno per il secondo livello; - giorni quindici per gli altri livelli; - oltre i dieci anni di servizio: mesi quattro per il Quadro e il primo livello. I termini di preavviso decorrono dalla metà o dalla fine del mese. Ai sensi dell'art. 2118 del Codice Civile, in caso di mancato preavviso il recedente, datore di lavoro o lavoratore, dovrà corrispondere all'altra parte una indennità equivalente all'importo della retribuzione che sarebbe spettata per il relativo periodo."
+        },
+        "transformation": "Art. 139 read on the page image. Bands for both causes (art. 2118 c.c. binds either party). The second level keeps one month and the other levels fifteen days after ten years too: the clause raises only the Quadro and the first level beyond ten years. \"Decorrono dalla metà o dalla fine del mese\" is read as a start on the first 1st or 16th after the act. The 2023 and 2024 renewals do not amend art. 139.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-18T17:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-18T17:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-18-ai-assiv-notice"
         }
       }
     }

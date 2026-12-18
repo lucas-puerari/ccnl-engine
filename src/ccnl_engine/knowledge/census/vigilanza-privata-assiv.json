@@ -1475,11 +1475,13 @@
         "section": "Art. 129"
       },
       "discriminant": "mother_resignation",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay employer notice indemnity on resignation in protected maternity/adoption period.",
+      "rule": "work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_protected_resignation_is_paid_the_notice"
+      ],
+      "remediation": "Recheck the protected-period resignation (EmploymentPeriod.naspi_case protected_maternity, D.Lgs. 151/2001 art. 55) at the next renewal",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1495,11 +1497,13 @@
         "section": "Art. 139"
       },
       "discriminant": "other_levels",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15-day notice plus mid/end month effective start.",
+      "rule": "work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[fourth]"
+      ],
+      "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1515,11 +1519,15 @@
         "section": "Art. 139"
       },
       "discriminant": "quadri_first_level",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2/3/4 monthly notice by service <=5, 5–10, >10 years; verify substitutes.",
+      "rule": "work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[quadro-over-ten]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[first-five-to-ten]",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[first-up-to-five]"
+      ],
+      "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1535,11 +1543,13 @@
         "section": "Art. 139"
       },
       "discriminant": "second_level",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one-month notice plus mid/end month effective start.",
+      "rule": "work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[second]"
+      ],
+      "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
       "origin": "text",
       "links": {
         "limitations": [],
