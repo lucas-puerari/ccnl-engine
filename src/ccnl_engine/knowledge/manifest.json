@@ -2761,7 +2761,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5c537deabec66ddcffcec8e2c1a90a82b4f25406674fe3ec225c4e74e342d316",
+      "source_hash": "5c413c3a68ec55bdd67c470fd1fea79941c42c206ebbb6629f953e79e3cb31e1",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/bcc-credito-cooperativo.json.gz",

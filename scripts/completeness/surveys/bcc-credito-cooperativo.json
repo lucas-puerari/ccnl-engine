@@ -1,0 +1,1707 @@
+{
+  "ccnl_id": "bcc-credito-cooperativo",
+  "texts": [
+    {
+      "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+      "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429",
+      "version": "CCNL 9 luglio 2024, testo coordinato sottoscritto 19 dicembre 2024",
+      "signed_on": "2024-12-19"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "area_one_reduced_hours",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 72,
+      "quote": "con oltre 15 anni di anzianità                                                     25 giorni;",
+      "requirement_ids": [
+        "annual_leave_area_one_reduced_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_under_five_days",
+      "clause": "Allegato E, Art. 10",
+      "text": 0,
+      "page": 156,
+      "quote": "dividendo per 5 i periodi\ndi ferie e i permessi anzidetti",
+      "requirement_ids": [
+        "annual_leave_part_time_under_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "professional_areas",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 72,
+      "quote": "dall’anno successivo a quello in cui è avvenuta l’assunzione                       25 giorni;",
+      "requirement_ids": [
+        "annual_leave_professional_areas"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "quadri",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 72,
+      "quote": "il periodo annuale di\nferie è fissato in 26 giorni.",
+      "requirement_ids": [
+        "annual_leave_quadri"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sickness_accrual",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 74,
+      "quote": "la riduzione ordinata dal comma precedente\nnon si applica per i primi sei mesi",
+      "requirement_ids": [
+        "annual_leave_sickness_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_unused",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 74,
+      "quote": "compete una\nindennità corrispondente alla retribuzione dei giorni di ferie perduti.",
+      "requirement_ids": [
+        "annual_leave_termination_unused"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_complementary",
+      "clause": "Art. 30.1",
+      "text": 0,
+      "page": 43,
+      "quote": "per i primi diciotto mesi di\napprendistato, nel primo livello retributivo della 2a area professionale",
+      "requirement_ids": [
+        "base_salary_apprentice_complementary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_general",
+      "clause": "Art. 30.1",
+      "text": 0,
+      "page": 43,
+      "quote": "durante il rapporto di apprendistato la\nlavoratrice e/o il lavoratore è inquadrato, i primi diciotto mesi, al livello retributivo",
+      "requirement_ids": [
+        "base_salary_apprentice_general"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_1",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "2.241,53",
+      "requirement_ids": [
+        "base_salary_area_1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_2_level_1",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "2.406,80",
+      "requirement_ids": [
+        "base_salary_area_2_level_1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_2_level_2",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "2.572,11",
+      "requirement_ids": [
+        "base_salary_area_2_level_2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_3_level_1",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "2.742,34",
+      "requirement_ids": [
+        "base_salary_area_3_level_1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_3_level_2",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "2.890,41",
+      "requirement_ids": [
+        "base_salary_area_3_level_2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_3_level_3",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "3.059,49",
+      "requirement_ids": [
+        "base_salary_area_3_level_3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "area_3_level_4",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "3.341,90",
+      "requirement_ids": [
+        "base_salary_area_3_level_4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "branch_head_area_minimum",
+      "clause": "Art. 110",
+      "text": 0,
+      "page": 125,
+      "quote": "1               3ªA – 2° liv",
+      "requirement_ids": [
+        "base_salary_branch_head_area_minimum"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "branch_head_quadri_minimum",
+      "clause": "Art. 95",
+      "text": 0,
+      "page": 109,
+      "quote": "il 1°\n    livello retributivo per i preposti a succursale da 5 a 6 addetti",
+      "requirement_ids": [
+        "base_salary_branch_head_quadri_minimum"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "branch_manager",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 66,
+      "quote": "Al personale preposto a succursali che opera ad orario intero per tutto il mese compete\nassegno mensile",
+      "requirement_ids": [
+        "base_salary_branch_manager"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "complementary_hires_2023",
+      "clause": "Art. 4, Contratti complementari",
+      "text": 0,
+      "page": 16,
+      "quote": "tabelle retributive, per le quali dovrà prevedersi una riduzione in misura pari al 18% nei\n    confronti del personale assunto successivamente al 1° gennaio 2023.",
+      "requirement_ids": [
+        "base_salary_complementary_hires_2023"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "deputy_branch_manager",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 66,
+      "quote": "allo stesso sarà riconosciuto un assegno mensile pari al 60% della\nindennità di preposto.",
+      "requirement_ids": [
+        "base_salary_deputy_branch_manager"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_areas",
+      "clause": "Art. 106",
+      "text": 0,
+      "page": 119,
+      "quote": "l’interessato ha diritto per il periodo\ndi utilizzo in tali compiti alla corresponsione della relativa differenza di retribuzione.",
+      "requirement_ids": [
+        "base_salary_higher_duties_areas"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_quadri",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 113,
+      "quote": "L’unità di tempo di lavoro minima perché siano dovute differenze retributive per svolgimento\ndi mansioni superiori",
+      "requirement_ids": [
+        "base_salary_higher_duties_quadri"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "key_role_revoked",
+      "clause": "Art. 104",
+      "text": 0,
+      "page": 117,
+      "quote": "verrà assicurato, in caso di revoca dell’incarico, un importo corrispondente",
+      "requirement_ids": [
+        "base_salary_key_role_revoked"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "multiperiod_exit",
+      "clause": "Art. 125",
+      "text": 0,
+      "page": 136,
+      "quote": "un compenso pari alla\npaga oraria per il numero delle ore eccedenti",
+      "requirement_ids": [
+        "base_salary_multiperiod_exit"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_proportional",
+      "clause": "Allegato E, Art. 7",
+      "text": 0,
+      "page": 155,
+      "quote": "Il trattamento economico va commisurato alle minori prestazioni di lavoro",
+      "requirement_ids": [
+        "base_salary_part_time_proportional"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pre_2001_ex_step_difference",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 65,
+      "quote": "l’“assegno ex differenza valore scatto” e l’“assegno\nex differenza tabelle”.",
+      "requirement_ids": [
+        "base_salary_pre_2001_ex_step_difference"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pre_2001_ex_yield",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 65,
+      "quote": "Le quote eccedenti, per effetto di accordi di secondo livello, vengono conservate",
+      "requirement_ids": [
+        "base_salary_pre_2001_ex_yield"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation_employee_termination",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 58,
+      "quote": "Nel caso di risoluzione del rapporto ad iniziativa della lavoratrice e/o del lavoratore devono\nessere corrisposte le competenze",
+      "requirement_ids": [
+        "base_salary_probation_employee_termination"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation_employer_termination",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 58,
+      "quote": "nel caso di risoluzione del rapporto ad iniziativa dell’Azienda devono essere corrisposte le\ncompetenze (compresi i ratei degli emolumenti annuali per i mesi di servizio prestati, computando come mese intero la eventuale frazione residua) fino alla fine del mese in corso.",
+      "requirement_ids": [
+        "base_salary_probation_employer_termination"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_1",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "3.743,21",
+      "requirement_ids": [
+        "base_salary_quadri_1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_2",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "3.965,48",
+      "requirement_ids": [
+        "base_salary_quadri_2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_3",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "4.396,88",
+      "requirement_ids": [
+        "base_salary_quadri_3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_4",
+      "clause": "Allegato A, 1",
+      "text": 0,
+      "page": 144,
+      "quote": "5.160,06",
+      "requirement_ids": [
+        "base_salary_quadri_4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_promotion_2007_guarantee",
+      "clause": "Art. 101",
+      "text": 0,
+      "page": 115,
+      "quote": "un incremento\nannuo inferiore a euro 3.000,00",
+      "requirement_ids": [
+        "base_salary_quadri_promotion_2007_guarantee"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "renewal_delay_element",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 21,
+      "quote": "L’importo di tale elemento sarà pari al 30% del tasso di inflazione previsto, applicato sul\n90,66% della voce stipendio.",
+      "requirement_ids": [
+        "base_salary_renewal_delay_element"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "thirteen_month_structure",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 65,
+      "quote": "una struttura articolata per tutte le categorie di personale su 13 mensilità",
+      "requirement_ids": [
+        "base_salary_thirteen_month_structure"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company_vpa",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 67,
+      "quote": "In sede di contrattazione di secondo livello va istituito un Valore di Produttività Aziendale",
+      "requirement_ids": [
+        "bonus_pdr_company_vpa"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "vpa_bcc_bands",
+      "clause": "Allegato F, Arts. 1-3",
+      "text": 0,
+      "page": 159,
+      "quote": "4,65 % del Risultato Lordo di Gestione (RLG)",
+      "requirement_ids": [
+        "bonus_pdr_vpa_bcc_bands"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "vpa_part_time",
+      "clause": "Allegato F, Art. 4",
+      "text": 0,
+      "page": 161,
+      "quote": "in proporzione alla minore prestazione effettuata.",
+      "requirement_ids": [
+        "bonus_pdr_vpa_part_time"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "vpa_proration",
+      "clause": "Allegato F, Art. 4",
+      "text": 0,
+      "page": 160,
+      "quote": "verrà erogato in proporzione ai mesi di servizio prestato",
+      "requirement_ids": [
+        "bonus_pdr_vpa_proration"
+      ]
+    },
+    {
+      "id": "daily_pay",
+      "variant": "professional_areas",
+      "clause": "Art. 114",
+      "text": 0,
+      "page": 126,
+      "quote": "calcolando il 90,66% di un dodicesimo dell’ammontare annuo",
+      "requirement_ids": [
+        "daily_pay_professional_areas"
+      ]
+    },
+    {
+      "id": "daily_pay",
+      "variant": "quadri",
+      "clause": "Art. 103",
+      "text": 0,
+      "page": 116,
+      "quote": "calcolando il 90,66% di un dodicesimo dell’ammontare annuo",
+      "requirement_ids": [
+        "daily_pay_quadri"
+      ]
+    },
+    {
+      "id": "disability_allowance",
+      "variant": "dependent",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 104,
+      "quote": "un contributo annuale di\neuro 1.500,00",
+      "requirement_ids": [
+        "disability_allowance_dependent"
+      ]
+    },
+    {
+      "id": "education_bonus",
+      "variant": "qualification_degree",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 93,
+      "quote": "di euro 250,00 per la laurea.",
+      "requirement_ids": [
+        "education_bonus_qualification_degree"
+      ]
+    },
+    {
+      "id": "education_bonus",
+      "variant": "qualification_diploma",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 93,
+      "quote": "un premio di euro\n150,00 per il diploma",
+      "requirement_ids": [
+        "education_bonus_qualification_diploma"
+      ]
+    },
+    {
+      "id": "education_bonus",
+      "variant": "student_lower_secondary",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 93,
+      "quote": "a studente di scuola media inferiore euro 89,35;",
+      "requirement_ids": [
+        "education_bonus_student_lower_secondary"
+      ]
+    },
+    {
+      "id": "education_bonus",
+      "variant": "student_university",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 93,
+      "quote": "a studente universitario euro 258,23.",
+      "requirement_ids": [
+        "education_bonus_student_university"
+      ]
+    },
+    {
+      "id": "education_bonus",
+      "variant": "student_upper_secondary",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 93,
+      "quote": "a studente di scuola media superiore euro 126,02;",
+      "requirement_ids": [
+        "education_bonus_student_upper_secondary"
+      ]
+    },
+    {
+      "id": "health_insurance",
+      "variant": "long_term_care_contribution",
+      "clause": "Art. 72 bis",
+      "text": 0,
+      "page": 96,
+      "quote": "un contributo pari allo 0,15% a carico\ndell’Azienda per ciascuna lavoratrice e/o ciascun lavoratore dipendente e iscritto alla Cassa\nMutua e allo 0,05% a carico del lavoratore stesso.",
+      "requirement_ids": [
+        "health_insurance_long_term_care_contribution"
+      ]
+    },
+    {
+      "id": "housing_allowance",
+      "variant": "transfer_rent_difference",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 83,
+      "quote": "spetta inoltre un contributo pari alla differenza tra\nl'ultimo canone di locazione",
+      "requirement_ids": [
+        "housing_allowance_transfer_rent_difference"
+      ]
+    },
+    {
+      "id": "loyalty_premium",
+      "variant": "quadri_twenty_five_years",
+      "clause": "Art. 102",
+      "text": 0,
+      "page": 116,
+      "quote": "Al compimento dei 25 anni di anzianità di servizio complessivamente maturati nel movimento,",
+      "requirement_ids": [
+        "loyalty_premium_quadri_twenty_five_years"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "five_months_full_pay",
+      "clause": "Art. 54 bis",
+      "text": 0,
+      "page": 76,
+      "quote": "per un periodo di 5 mesi con il normale trattamento\neconomico, integrando l’Azienda l’indennità corrisposta dall’INPS.",
+      "requirement_ids": [
+        "maternity_five_months_full_pay"
+      ]
+    },
+    {
+      "id": "meeting_allowance",
+      "variant": "quadri",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 113,
+      "quote": "nella misura minima di euro 1.394,43",
+      "requirement_ids": [
+        "meeting_allowance_quadri"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift",
+      "clause": "Art. 121",
+      "text": 0,
+      "page": 133,
+      "quote": "l’indennità di turno notturno è pari a Euro 30,68.",
+      "requirement_ids": [
+        "night_work_night_shift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "overtime_holiday_night_65_percent",
+      "clause": "Art. 128",
+      "text": 0,
+      "page": 138,
+      "quote": "65% se il lavoro straordinario è prestato (non in turni) nelle ore notturne",
+      "requirement_ids": [
+        "night_work_overtime_holiday_night_65_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "overtime_night_55_percent",
+      "clause": "Art. 128",
+      "text": 0,
+      "page": 138,
+      "quote": "55% se il lavoro straordinario è prestato (non in turni) nelle ore notturne",
+      "requirement_ids": [
+        "night_work_overtime_night_55_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "quadri_night_shift",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 113,
+      "quote": "Ai quadri direttivi utilizzati nei turni notturni (compresi fra le ore 22.00 e le ore 6.00)",
+      "requirement_ids": [
+        "night_work_quadri_night_shift"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "professional_areas",
+      "clause": "Art. 124",
+      "text": 0,
+      "page": 135,
+      "quote": "indennizzo di euro 30,68, ragguagliate ad una reperibilità per 24 ore, con un minimo di\n    euro 13,95;",
+      "requirement_ids": [
+        "on_call_professional_areas"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "quadri_levels_one_two",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 114,
+      "quote": "euro 30,68 per i quadri direttivi di 1° e 2° livello;",
+      "requirement_ids": [
+        "on_call_quadri_levels_one_two"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "quadri_levels_three_four",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 114,
+      "quote": "euro 30,73 per i quadri direttivi di 3° e 4° livello;",
+      "requirement_ids": [
+        "on_call_quadri_levels_three_four"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_of_hours",
+      "clause": "Art. 127",
+      "text": 0,
+      "page": 136,
+      "quote": "Le prestazioni aggiuntive, fino a 50 ore, rappresentano uno strumento di flessibilità",
+      "requirement_ids": [
+        "overtime_bank_of_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "quadri_significant_time",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 113,
+      "quote": "un’apposita erogazione a fronte di un impegno temporale particolarmente significativo",
+      "requirement_ids": [
+        "overtime_quadri_significant_time"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "saturday_monday_30_percent",
+      "clause": "Art. 128",
+      "text": 0,
+      "page": 138,
+      "quote": "30% se il lavoro straordinario è prestato il sabato o il lunedì",
+      "requirement_ids": [
+        "overtime_saturday_monday_30_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_25_percent",
+      "clause": "Art. 128",
+      "text": 0,
+      "page": 138,
+      "quote": "25% se il lavoro straordinario è prestato in giorno feriale;",
+      "requirement_ids": [
+        "overtime_weekday_25_percent"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "former_holidays_areas",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 74,
+      "quote": "con oltre 5 e fino a 10 anni di anzianità, giorni 3 di ferie",
+      "requirement_ids": [
+        "paid_leave_former_holidays_areas"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "former_holidays_quadri",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 74,
+      "quote": "Ai quadri direttivi sono attribuiti 5 giorni di permesso retribuito.",
+      "requirement_ids": [
+        "paid_leave_former_holidays_quadri"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "gender_violence_protection",
+      "clause": "Allegato I, dichiarazione congiunta",
+      "text": 0,
+      "page": 182,
+      "quote": "previsto per un massimo di tre\n  mesi, per i casi di percorsi di protezione derivanti da violenza di genere e debitamente\n  certificati, è elevato a dodici mesi.",
+      "requirement_ids": [
+        "paid_leave_gender_violence_protection"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "learning_disability_parent",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 76,
+      "quote": "nella misura massima di 5 giorni, fruibili anche ad ore",
+      "requirement_ids": [
+        "paid_leave_learning_disability_parent"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 76,
+      "quote": "ad un congedo\nstraordinario di 15 giorni consecutivi",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "notice_job_search",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 103,
+      "quote": "non inferiori a 2 ore giornaliere",
+      "requirement_ids": [
+        "paid_leave_notice_job_search"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "part_time_study",
+      "clause": "Allegato E, Art. 11",
+      "text": 0,
+      "page": 156,
+      "quote": "vanno proporzionati alla\nridotta prestazione lavorativa.",
+      "requirement_ids": [
+        "paid_leave_part_time_study"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_delegate",
+      "clause": "Allegato G, Art. 4",
+      "text": 0,
+      "page": 168,
+      "quote": "permessi retribuiti nel limite di 50 ore\nannue ovvero 15 ore",
+      "requirement_ids": [
+        "paid_leave_safety_delegate"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "solidarity_bank",
+      "clause": "Art. 94 bis",
+      "text": 0,
+      "page": 106,
+      "quote": "attraverso la fruizione di permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_solidarity_bank"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exams",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 92,
+      "quote": "spettano permessi\nretribuiti, oltre che per le giornate in cui devono sostenere prove di esame",
+      "requirement_ids": [
+        "paid_leave_student_exams"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_graduation_eight_days",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 92,
+      "quote": "un\npermesso retribuito di 8 giorni lavorativi",
+      "requirement_ids": [
+        "paid_leave_student_graduation_eight_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_twenty_hours",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 92,
+      "quote": "spetta un permesso retribuito di 20 ore all'anno",
+      "requirement_ids": [
+        "paid_leave_student_twenty_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "ten_hours_annual",
+      "clause": "Art. 118",
+      "text": 0,
+      "page": 130,
+      "quote": "10 ore individuali da utilizzarsi inderogabilmente",
+      "requirement_ids": [
+        "paid_leave_ten_hours_annual"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "thermal_treatment",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 79,
+      "quote": "Vanno retribuiti i periodi di cure termali, non superiori a quindici giorni",
+      "requirement_ids": [
+        "paid_leave_thermal_treatment"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "training_ten_hours",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 86,
+      "quote": "un ulteriore “pacchetto” di 30 ore annuali, di cui 10 retribuite",
+      "requirement_ids": [
+        "paid_leave_training_ten_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Art. 54 bis",
+      "text": 0,
+      "page": 77,
+      "quote": "può essere fruito in modo frazionato per\nperiodi minimi consecutivi di un’ora giornaliera o multipli di mezz’ora",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "automated_branch",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 69,
+      "quote": "è riconosciuta\nl’indennità di cui alla lettera d) della tabella allegata (Allegato A)",
+      "requirement_ids": [
+        "risk_allowance_automated_branch"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "cash_transport",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 69,
+      "quote": "Compete indennità per trasporto di valori, nelle misure indicate nella tabella",
+      "requirement_ids": [
+        "risk_allowance_cash_transport"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "cashier",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 68,
+      "quote": "Ai cassieri, agli addetti a sportelli per l'incasso di effetti, bollette e similari ed agli aiuti cassieri",
+      "requirement_ids": [
+        "risk_allowance_cashier"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "underground_premises",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 69,
+      "quote": "Al personale adibito in via continuativa e prevalente a lavori in locali ubicati prevalentemente",
+      "requirement_ids": [
+        "risk_allowance_underground_premises"
+      ]
+    },
+    {
+      "id": "saturday_work",
+      "variant": "quadri_tourism_sales",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 114,
+      "quote": "spetta il compenso di € 18,08 per ogni sabato",
+      "requirement_ids": [
+        "saturday_work_quadri_tourism_sales"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_half_credit",
+      "clause": "Art. 30.4",
+      "text": 0,
+      "page": 44,
+      "quote": "il periodo di apprendistato è computato\nintegralmente nella maturazione dell’anzianità di servizio e, limitatamente alla metà, per la\nmaturazione degli scatti di anzianità e degli automatismi.",
+      "requirement_ids": [
+        "seniority_apprentice_half_credit"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "automatic_progression_post_2001",
+      "clause": "Art. 115",
+      "text": 0,
+      "page": 127,
+      "quote": "verrà riconosciuto un unico\n   assegno mensile",
+      "requirement_ids": [
+        "seniority_automatic_progression_post_2001"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "automatic_progression_pre_2001",
+      "clause": "Art. 115",
+      "text": 0,
+      "page": 127,
+      "quote": "vengono riconosciuti due passaggi di livello\n   retributivo",
+      "requirement_ids": [
+        "seniority_automatic_progression_pre_2001"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "part_time_accrual",
+      "clause": "Allegato E, Art. 8",
+      "text": 0,
+      "page": 155,
+      "quote": "i periodi di lavoro a tempo\nparziale sono equiparati a quelli a tempo pieno",
+      "requirement_ids": [
+        "seniority_part_time_accrual"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "professional_areas",
+      "clause": "Art. 113",
+      "text": 0,
+      "page": 126,
+      "quote": "gli scatti di anzianità spettano nel numero massimo di 8.",
+      "requirement_ids": [
+        "seniority_professional_areas"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "professional_areas_1997",
+      "clause": "Art. 113",
+      "text": 0,
+      "page": 126,
+      "quote": "gli scatti di anzianità competono nel numero massimo di 12",
+      "requirement_ids": [
+        "seniority_professional_areas_1997"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "quadri_1997_cohort",
+      "clause": "Art. 101",
+      "text": 0,
+      "page": 115,
+      "quote": "al personale in servizio alla data del 31.12.1997,\ngli scatti di anzianità competono nel numero massimo di 12",
+      "requirement_ids": [
+        "seniority_quadri_1997_cohort"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "quadri_levels_one_two",
+      "clause": "Art. 101",
+      "text": 0,
+      "page": 115,
+      "quote": "gli scatti di anzianità spettano nel numero complessivo massimo di 8.",
+      "requirement_ids": [
+        "seniority_quadri_levels_one_two"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "quadri_levels_three_four",
+      "clause": "Art. 101",
+      "text": 0,
+      "page": 115,
+      "quote": "spettano nel numero complessivo massimo di 7",
+      "requirement_ids": [
+        "seniority_quadri_levels_three_four"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "after_1915",
+      "clause": "Art. 118",
+      "text": 0,
+      "page": 130,
+      "quote": "l’indennità di turno di euro 4,08",
+      "requirement_ids": [
+        "shift_allowance_after_1915"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "day_shift",
+      "clause": "Art. 121",
+      "text": 0,
+      "page": 133,
+      "quote": "L’indennità di turno diurno è pari a euro 4,30",
+      "requirement_ids": [
+        "shift_allowance_day_shift"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "late_to_1915",
+      "clause": "Art. 118",
+      "text": 0,
+      "page": 130,
+      "quote": "l'indennità giornaliera di euro 3,49",
+      "requirement_ids": [
+        "shift_allowance_late_to_1915"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_six_months",
+      "clause": "Art. 30.5",
+      "text": 0,
+      "page": 44,
+      "quote": "integra il trattamento\neconomico per la relativa differenza, fino alla misura intera",
+      "requirement_ids": [
+        "sickness_apprentice_six_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary_comporto",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 78,
+      "quote": "l'Azienda conserva il posto e l'intero\ntrattamento economico",
+      "requirement_ids": [
+        "sickness_ordinary_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "precautionary_suspension",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 62,
+      "quote": "conserva, per il periodo relativo, il diritto all’intero trattamento economico",
+      "requirement_ids": [
+        "sickness_precautionary_suspension"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_disease_comporto",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 78,
+      "quote": "I periodi suindicati sono aumentati dell’80%",
+      "requirement_ids": [
+        "sickness_severe_disease_comporto"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "focc_permanent_employee",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 38,
+      "quote": "un contributo ordinario dello 0,50%, di cui lo 0,375% a carico del datore di lavoro e lo 0,125% a\ncarico della lavoratrice e/o del lavoratore,",
+      "requirement_ids": [
+        "solidarity_fund_focc_permanent_employee"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_weekly_rest",
+      "clause": "Art. 126",
+      "text": 0,
+      "page": 136,
+      "quote": "una somma equivalente alla retribuzione giornaliera",
+      "requirement_ids": [
+        "sunday_holiday_holiday_weekly_rest"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "non_overtime_25_percent",
+      "clause": "Art. 128",
+      "text": 0,
+      "page": 138,
+      "quote": "25% se il lavoro (non straordinario) è prestato nei giorni festivi",
+      "requirement_ids": [
+        "sunday_holiday_non_overtime_25_percent"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "quadri_holiday_on_rest",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 114,
+      "quote": "una somma equivalente alla retribuzione giornaliera",
+      "requirement_ids": [
+        "sunday_holiday_quadri_holiday_on_rest"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 30.7",
+      "text": 0,
+      "page": 46,
+      "quote": "spetta alla lavoratrice e/o al lavoratore un preavviso di un\nmese, da riconoscersi tramite la corrispondente indennità sostitutiva.",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death",
+      "clause": "Art. 82",
+      "text": 0,
+      "page": 100,
+      "quote": "deve essere corrisposta l’indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "dismissal_just_cause",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 98,
+      "quote": "In caso di licenziamento in tronco non spetta al dipendente alcun preavviso.",
+      "requirement_ids": [
+        "termination_notice_dismissal_just_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_area_one",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 102,
+      "quote": "1/4 di mese per ogni anno compiuto di effettivo servizio",
+      "requirement_ids": [
+        "termination_notice_employer_area_one"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_areas_two_three",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 102,
+      "quote": "se hanno oltre 10 e fino a 16 anni di effettivo servizio                     mesi 7",
+      "requirement_ids": [
+        "termination_notice_employer_areas_two_three"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_quadri",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 101,
+      "quote": "se hanno fino a 6 anni di effettivo servizio                                 mesi 5",
+      "requirement_ids": [
+        "termination_notice_employer_quadri"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "invalidity",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 97,
+      "quote": "In caso di licenziamento spetta al dipendente l’indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_invalidity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_none",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 58,
+      "quote": "Durante il periodo di prova il rapporto può essere risolto, ad iniziativa di una delle parti, senza\npreavviso o indennità sostitutiva.",
+      "requirement_ids": [
+        "termination_notice_probation_none"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 85",
+      "text": 0,
+      "page": 103,
+      "quote": "da quadri direttivi                                                                 mesi 2",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "retirement",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 102,
+      "quote": "In caso di licenziamento per collocamento a riposo",
+      "requirement_ids": [
+        "termination_notice_retirement"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance",
+      "clause": "Allegato D, Art. 3",
+      "text": 0,
+      "page": 150,
+      "quote": "non\npuò essere superiore all’80 per cento",
+      "requirement_ids": [
+        "termination_tfr_advance"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_overtime_excluded_holiday",
+      "clause": "Art. 83",
+      "text": 0,
+      "page": 101,
+      "quote": "vanno computati anche i compensi per lavoro straordinario.",
+      "requirement_ids": [
+        "termination_tfr_included_overtime_excluded_holiday"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_pay_components",
+      "clause": "Art. 83",
+      "text": 0,
+      "page": 100,
+      "quote": "la retribuzione annua comprende le seguenti voci\nretributive, con esclusione di quanto altro corrisposto:",
+      "requirement_ids": [
+        "termination_tfr_included_pay_components"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "annual_prorated",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 66,
+      "quote": "Nel caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno, la gratificazione\nspetta in misura proporzionale ai mesi di servizio prestati",
+      "requirement_ids": [
+        "thirteenth_month_annual_prorated"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "quadri_relocation",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 84,
+      "quote": "una mensilità e mezza, qualora l’effettivo cambio di residenza concerna il solo interessato;",
+      "requirement_ids": [
+        "transfer_allowance_quadri_relocation"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "five_days_domestic",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 81,
+      "quote": "Oltre il predetto limite temporale compete una diaria e relativa integrazione per ogni giorno di\nviaggio o di permanenza fuori sede",
+      "requirement_ids": [
+        "travel_allowance_five_days_domestic"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "foreign_quadri",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 82,
+      "quote": "ai quadri direttivi spettano, nel caso di superamento\ndei 4 giorni di missione nel mese",
+      "requirement_ids": [
+        "travel_allowance_foreign_quadri"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "training_residential",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 82,
+      "quote": "una indennità giornaliera di euro 7,75.",
+      "requirement_ids": [
+        "travel_allowance_training_residential"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "transfer_family",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 83,
+      "quote": "con un minimo di giorni 20 ed un\nmassimo normalmente di 40 giorni",
+      "requirement_ids": [
+        "travel_allowance_transfer_family"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "transfer_single",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 83,
+      "quote": "diaria e relativa integrazione previste dallo stesso art. 60 per il tempo strettamente\n        necessario al trasloco con un minimo di 5 giorni",
+      "requirement_ids": [
+        "travel_allowance_transfer_single"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_offset",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 79,
+      "quote": "con deduzione di tutte le somme che la\nlavoratrice e/o il lavoratore ha diritto di riscuotere da parte di detti Istituti.",
+      "requirement_ids": [
+        "workplace_injury_inail_offset"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-10",
+      "text": 0,
+      "page": 1,
+      "quote": "Per i quadri direttivi e per il personale delle aree",
+      "reason": "Cover, contents and signatures identify the text and its parties, but do not prescribe a payable amount."
+    },
+    {
+      "institute": "scope_and_contracting",
+      "clause": "pp. 11-15",
+      "text": 0,
+      "page": 13,
+      "quote": "Il presente contratto contiene una disciplina unitaria ed inscindibile dei rapporti di lavoro del",
+      "reason": "Scope, coverage and definitions only; no individual computable monetary entitlement."
+    },
+    {
+      "institute": "procurement_and_individual_terms",
+      "clause": "pp. 17-20",
+      "text": 0,
+      "page": 17,
+      "quote": "Gli appalti di servizi ad Aziende terze che non applicano il presente contratto vanno comunicati:",
+      "reason": "Procurement consultation, pre-existing individual conditions and bargaining machinery; amounts depend on external agreements, not a determinate CCNL amount."
+    },
+    {
+      "institute": "union_relations",
+      "clause": "pp. 21-30 (except Art. 10 economic element)",
+      "text": 0,
+      "page": 22,
+      "quote": "Il numero dei componenti la Delegazione sindacale di Gruppo è così determinato:",
+      "reason": "Collective consultation, observatories, arbitration, disclosure and equality commissions; no determinate payroll benefit."
+    },
+    {
+      "institute": "union_and_redundancy_procedures",
+      "clause": "pp. 31-37",
+      "text": 0,
+      "page": 32,
+      "quote": "Nel comune intento di prevenire situazioni che, all’interno del Sistema del Credito Cooperativo,",
+      "reason": "Union rights and crisis/redundancy procedures leave individual amounts subject to separate negotiated agreements."
+    },
+    {
+      "institute": "focc_employer_subsidy",
+      "clause": "Art. 24, pp. 38-39",
+      "text": 0,
+      "page": 38,
+      "quote": "Il Fondo provvederà ad erogare alle Aziende di cui sopra, per un periodo di 3 anni",
+      "reason": "The €2,500 hiring subsidy is paid to the employer, not employee payroll."
+    },
+    {
+      "institute": "work_hours_negotiation",
+      "clause": "pp. 39-40",
+      "text": 0,
+      "page": 39,
+      "quote": "Nel corso di un apposito incontro vanno comunicate e, su richiesta, discusse con gli Organismi",
+      "reason": "Hours consultation and future verification of parental leave do not create an additional calculable wage entitlement."
+    },
+    {
+      "institute": "second_level_bargaining",
+      "clause": "pp. 41-42",
+      "text": 0,
+      "page": 41,
+      "quote": "Le materie demandate alla contrattazione integrativa di secondo livello sono le seguenti:",
+      "reason": "Negotiation and delegated subjects; individual entitlements depend on further agreements. VPA reviewed separately at Art. 48."
+    },
+    {
+      "institute": "apprentice_training_and_staffing",
+      "clause": "pp. 45-49 (excluding Art. 30.7)",
+      "text": 0,
+      "page": 45,
+      "quote": "La formazione relativa alla disciplina del rapporto di lavoro ed alla sicurezza sul lavoro",
+      "reason": "Training obligations, staffing and detachment procedures do not prescribe a calculable employee payment."
+    },
+    {
+      "institute": "telework_arrangements",
+      "clause": "pp. 49-50",
+      "text": 0,
+      "page": 49,
+      "quote": "Il telelavoro costituisce una diversa modalità di esecuzione della prestazione lavorativa",
+      "reason": "Telework logistics, existing equal-pay principle and provision of equipment are not an incremental payroll amount."
+    },
+    {
+      "institute": "agile_work_and_hiring",
+      "clause": "pp. 51-57",
+      "text": 0,
+      "page": 53,
+      "quote": "Il numero delle giornate in lavoro agile è stabilito nel limite massimo di dieci giornate mensili,",
+      "reason": "Work-from-home arrangements and hiring formalities; equal treatment preserves existing allowances but does not introduce a new amount."
+    },
+    {
+      "institute": "discipline",
+      "clause": "pp. 59-60",
+      "text": 0,
+      "page": 60,
+      "quote": "Il personale delle Banche di Credito Cooperativo/Casse Rurali ed Artigiane e degli altri",
+      "reason": "Personnel duties and conduct rules only."
+    },
+    {
+      "institute": "discipline_and_legal_defense",
+      "clause": "pp. 61-64 (except paid suspension)",
+      "text": 0,
+      "page": 63,
+      "quote": "Le Parti stipulanti convengono che in relazione a quanto previsto dall'art. 5 della L. 190/1985,",
+      "reason": "Liability coverage, defence expenses and discipline procedures are case-specific expenses rather than salary calculation."
+    },
+    {
+      "institute": "company_incentive_optional",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 70,
+      "quote": "L’Azienda può prevedere l’istituzione di premi incentivanti, comunque definiti,",
+      "reason": "Optional company-specific incentive, no nationally defined individual amount."
+    },
+    {
+      "institute": "discretionary_personal_leave",
+      "clause": "Art. 54, pp. 75-76",
+      "text": 0,
+      "page": 75,
+      "quote": "Per gravi motivi personali o familiari della lavoratrice e/o del lavoratore, l'Azienda può",
+      "reason": "Discretionary duration and employer-paid portion; no deterministic national payroll value."
+    },
+    {
+      "institute": "conscription",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 80,
+      "quote": "Al dipendente chiamato alle armi per obblighi di leva, oltre alle competenze maturate fino al",
+      "reason": "Compulsory military conscription is suspended; the one-off payment is not owed under ordinary 2026-27 hiring conditions."
+    },
+    {
+      "institute": "travel_reimbursements",
+      "clause": "Art. 60-61, pp. 81-84",
+      "text": 0,
+      "page": 81,
+      "quote": "il rimborso delle spese effettive di viaggio, in prima classe;",
+      "reason": "Actual documented tickets, baggage and lodging reimbursed at cost; not a predetermined payroll rate, distinct from travel per diem."
+    },
+    {
+      "institute": "mobility_and_training_procedures",
+      "clause": "pp. 85-90 (except paid training hours)",
+      "text": 0,
+      "page": 85,
+      "quote": "È prevista la mobilità del personale, nell'ambito e tra le Aziende destinatarie del presente",
+      "reason": "Mobility safeguards and training/career assessment procedures do not prescribe a calculable extra payment."
+    },
+    {
+      "institute": "insurance_policy_capital",
+      "clause": "Art. 71",
+      "text": 0,
+      "page": 95,
+      "quote": "Il personale deve essere assicurato contro i rischi di morte ed invalidità permanente per",
+      "reason": "€43,602.17/65,403.22 and €92,176.19/135,191.89 are policy insured capitals, not wages payable to all workers."
+    },
+    {
+      "institute": "safety_and_social_benefits",
+      "clause": "pp. 94-96 (except LTC contribution)",
+      "text": 0,
+      "page": 94,
+      "quote": "Le Parti stipulanti del presente contratto si impegnano a coordinare, occorrendo, a livello",
+      "reason": "Safety, disconnection, health-fund and pension arrangements reference external plans rather than determining individual payroll benefit."
+    },
+    {
+      "institute": "social_policies",
+      "clause": "pp. 104-106 (except Art. 88 and solidarity leave)",
+      "text": 0,
+      "page": 104,
+      "quote": "Le Parti riconoscono il valore dell’inclusione delle diversità",
+      "reason": "Social initiatives, civil union protections and volunteering schedules do not establish an incremental fixed salary amount."
+    },
+    {
+      "institute": "professional_declarations",
+      "clause": "pp. 108-110 (except Art. 95 branch minimum)",
+      "text": 0,
+      "page": 109,
+      "quote": "Sono quadri direttivi le lavoratrici e/o i lavoratori che, pur non appartenendo alla categoria dei",
+      "reason": "Professional descriptors/classifications do not themselves specify a distinct amount beyond the level wage table."
+    },
+    {
+      "institute": "classification_profiles",
+      "clause": "pp. 111-112, 120",
+      "text": 0,
+      "page": 111,
+      "quote": "Sono compresi in questo livello retributivo:",
+      "reason": "Job classification descriptions; wage rates are set in Annex A, not on this page."
+    },
+    {
+      "institute": "career_negotiation",
+      "clause": "pp. 117-118 (except key role pay)",
+      "text": 0,
+      "page": 116,
+      "quote": "Lo sviluppo professionale nell’area dei quadri direttivi è finalizzato alla individuazione di figure",
+      "reason": "Career, training and consultation rather than quantified wage obligations."
+    },
+    {
+      "institute": "classification_profiles",
+      "clause": "pp. 121-124",
+      "text": 0,
+      "page": 121,
+      "quote": "In via esemplificativa rientrano fra le attività riconducibili al presente livello retributivo",
+      "reason": "Examples of job functions, not standalone wage additions."
+    },
+    {
+      "institute": "career_rotation",
+      "clause": "pp. 129-130 (except Art. 118)",
+      "text": 0,
+      "page": 129,
+      "quote": "Viene riconosciuta la opportunità di avvicendamenti del personale in mansioni equivalenti.",
+      "reason": "Career progression/rotation procedure, no separately computed payroll rate."
+    },
+    {
+      "institute": "work_schedules_and_safety",
+      "clause": "pp. 131-134 (excluding Art. 121 shift premiums)",
+      "text": 0,
+      "page": 131,
+      "quote": "L'Azienda ha facoltà di fissare l’orario giornaliero di lavoro",
+      "reason": "Roster, branch hours, breaks and display safety standards without additional pay."
+    },
+    {
+      "institute": "commissions_and_monitoring",
+      "clause": "pp. 139-140",
+      "text": 0,
+      "page": 139,
+      "quote": "Le Parti confermano il ruolo della Commissione nazionale di studio per la sicurezza come",
+      "reason": "Overtime authorization/control and study commissions are procedural, not individual pay amounts."
+    },
+    {
+      "institute": "commissions",
+      "clause": "pp. 141-142",
+      "text": 0,
+      "page": 141,
+      "quote": "Le Parti convengono di incontrarsi entro il 31 gennaio 2006",
+      "reason": "Historic commission commitments and social project fund, not employee wages."
+    },
+    {
+      "institute": "covered_employer_lists",
+      "clause": "Allegati B-C, pp. 148-149",
+      "text": 0,
+      "page": 148,
+      "quote": "ELENCO DEGLI ALTRI ORGANISMI DESTINATARI DEL PRESENTE CONTRATTO",
+      "reason": "Lists of employers and organizations only, no payment provisions."
+    },
+    {
+      "institute": "tfr_advance_application",
+      "clause": "Allegato D, pp. 151-152",
+      "text": 0,
+      "page": 151,
+      "quote": "Nell’accoglimento delle richieste di anticipazione, va data priorità a quelle giustificate da",
+      "reason": "Document submission, application ordering and validation procedures; the amount and eligibility are surveyed in the TFR advance row."
+    },
+    {
+      "institute": "part_time_employment_procedures",
+      "clause": "Allegato E, pp. 153-154, 157",
+      "text": 0,
+      "page": 153,
+      "quote": "Contratti di lavoro a tempo parziale possono essere stipulati, sia per trasformazioni",
+      "reason": "Part-time conversion, prioritization and headcount formulas, not distinct monetary entitlements."
+    },
+    {
+      "institute": "vpa_accounting_indicators",
+      "clause": "Allegato F, pp. 162-164",
+      "text": 0,
+      "page": 163,
+      "quote": "Allegato A",
+      "reason": "Accounting data definitions and parametric scale for VPA already inventoried as bonus_pdr, not separately owed amounts."
+    },
+    {
+      "institute": "workplace_safety_committees",
+      "clause": "Allegato G, pp. 165-170 (except Art. 4)",
+      "text": 0,
+      "page": 165,
+      "quote": "CONSULTAZIONE E PARTECIPAZIONE DEI LAVORATORI ALLA",
+      "reason": "Safety delegate elections, operations and training procedures without a separate wage, except paid delegate hours."
+    },
+    {
+      "institute": "safety_disputes",
+      "clause": "Allegato G, p. 171",
+      "text": 0,
+      "page": 171,
+      "quote": "Il presente accordo, che sostituisce integralmente l’accordo 18.12.1996",
+      "reason": "Safety disputes and duration of annex are procedural."
+    },
+    {
+      "institute": "apprenticeship_training_profiles",
+      "clause": "Allegato H, pp. 172-177",
+      "text": 0,
+      "page": 172,
+      "quote": "PROFILI FORMATIVI E STANDARD PROFESSIONALI PER L’APPRENDISTATO",
+      "reason": "Lists apprentice professional competencies and tutor qualifications, not payable amounts."
+    },
+    {
+      "institute": "gender_equality_declaration",
+      "clause": "Allegato I, pp. 178-180",
+      "text": 0,
+      "page": 178,
+      "quote": "Parità di genere, discriminazioni, molestie e violenze sui luoghi di lavoro",
+      "reason": "Equality and anti-harassment policy declarations, no fixed payroll amount on these pages."
+    },
+    {
+      "institute": "gender_equality_declaration",
+      "clause": "Allegato I, pp. 181-183 (except protection leave)",
+      "text": 0,
+      "page": 181,
+      "quote": "tutte le aziende aderenti a Federcasse vengono richiamate all’adozione, alla diffusione ed",
+      "reason": "Policies and duties to prevent workplace violence and harassment, not a separately specified monetary entitlement."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 183 pages of the signed coordinated text of 9 July 2024 read page by page; the other renewal the bundle cites could not be retrieved, so the perimeter is not certified."
+}

@@ -1,5 +1,1924 @@
 {
   "schema_version": 1,
   "ccnl_id": "bcc-credito-cooperativo",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_area_one_reduced_hours",
+      "institute": "annual_leave",
+      "variant": "area_one_reduced_hours",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 52"
+      },
+      "discriminant": "area_one_reduced_hours",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/leave_rules/default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/leave_rules/default_annual_days: Bundle says 24 days, unlike Art. 52 (20/25/26); correct tier/eligibility and add a BCC-specific test."
+    },
+    {
+      "id": "annual_leave_part_time_under_five_days",
+      "institute": "annual_leave",
+      "variant": "part_time_under_five_days",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato E, Art. 10"
+      },
+      "discriminant": "part_time_under_five_days",
+      "rule": "ccnl/bcc-credito-cooperativo:annual_leave (no matching bundle value and reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement under-five-day leave conversion. Collect exact pytest node."
+    },
+    {
+      "id": "annual_leave_professional_areas",
+      "institute": "annual_leave",
+      "variant": "professional_areas",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 52"
+      },
+      "discriminant": "professional_areas",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/leave_rules/entitlement_tiers/0/annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/leave_rules/entitlement_tiers/0/annual_days: Bundle says 24 days, unlike Art. 52 (20/25/26); correct tier/eligibility and add a BCC-specific test."
+    },
+    {
+      "id": "annual_leave_quadri",
+      "institute": "annual_leave",
+      "variant": "quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 52"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/leave_rules/default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/leave_rules/default_annual_days: Bundle says 24 days, unlike Art. 52 (20/25/26); correct tier/eligibility and add a BCC-specific test."
+    },
+    {
+      "id": "annual_leave_sickness_accrual",
+      "institute": "annual_leave",
+      "variant": "sickness_accrual",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 52"
+      },
+      "discriminant": "sickness_accrual",
+      "rule": "ccnl/bcc-credito-cooperativo:annual_leave (no matching bundle value and reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 6-month sickness/injury leave accrual exception. Collect exact pytest node."
+    },
+    {
+      "id": "annual_leave_termination_unused",
+      "institute": "annual_leave",
+      "variant": "termination_unused",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 52"
+      },
+      "discriminant": "termination_unused",
+      "rule": "ccnl/bcc-credito-cooperativo:annual_leave (no matching bundle value and reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Compute untaken leave indemnity/overused leave recovery at last annual remuneration. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_complementary",
+      "institute": "base_salary",
+      "variant": "apprentice_complementary",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 30.1"
+      },
+      "discriminant": "apprentice_complementary",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement complementary apprentice 2nd area 1st/2nd levels by 18-month period. Collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_general",
+      "institute": "base_salary",
+      "variant": "apprentice_general",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 30.1"
+      },
+      "discriminant": "apprentice_general",
+      "rule": "ccnl/bcc-credito-cooperativo:/apprenticeship/0/periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /apprenticeship/0/periods: Only lower-classification periods are represented; add net equalisation and a BCC-specific test."
+    },
+    {
+      "id": "base_salary_area_1",
+      "institute": "base_salary",
+      "variant": "area_1",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_1",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[1AP-amounts10]"
+      ],
+      "remediation": "Recheck /levels/10/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_area_2_level_1",
+      "institute": "base_salary",
+      "variant": "area_2_level_1",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_2_level_1",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP1-amounts9]"
+      ],
+      "remediation": "Recheck /levels/9/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_area_2_level_2",
+      "institute": "base_salary",
+      "variant": "area_2_level_2",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_2_level_2",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP2-amounts8]"
+      ],
+      "remediation": "Recheck /levels/8/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_area_3_level_1",
+      "institute": "base_salary",
+      "variant": "area_3_level_1",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_3_level_1",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP1-amounts7]"
+      ],
+      "remediation": "Recheck /levels/7/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_area_3_level_2",
+      "institute": "base_salary",
+      "variant": "area_3_level_2",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_3_level_2",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP2-amounts6]"
+      ],
+      "remediation": "Recheck /levels/6/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_area_3_level_3",
+      "institute": "base_salary",
+      "variant": "area_3_level_3",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_3_level_3",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP3-amounts5]"
+      ],
+      "remediation": "Recheck /levels/5/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_area_3_level_4",
+      "institute": "base_salary",
+      "variant": "area_3_level_4",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "area_3_level_4",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP4-amounts4]"
+      ],
+      "remediation": "Recheck /levels/4/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_branch_head_area_minimum",
+      "institute": "base_salary",
+      "variant": "branch_head_area_minimum",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 110"
+      },
+      "discriminant": "branch_head_area_minimum",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement headcount-based minimum area three levels 2/3/4. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_branch_head_quadri_minimum",
+      "institute": "base_salary",
+      "variant": "branch_head_quadri_minimum",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 95"
+      },
+      "discriminant": "branch_head_quadri_minimum",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement headcount-based quadri minimum levels 1-4. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_branch_manager",
+      "institute": "base_salary",
+      "variant": "branch_manager",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 47"
+      },
+      "discriminant": "branch_manager",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement annex A branch head allowance, pro rata. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_complementary_hires_2023",
+      "institute": "base_salary",
+      "variant": "complementary_hires_2023",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 4"
+      },
+      "discriminant": "complementary_hires_2023",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement eligibility and exact calculation under Art. 4; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_deputy_branch_manager",
+      "institute": "base_salary",
+      "variant": "deputy_branch_manager",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 47"
+      },
+      "discriminant": "deputy_branch_manager",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 60% deputy allowance, substitutes days at full rate. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_higher_duties_areas",
+      "institute": "base_salary",
+      "variant": "higher_duties_areas",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 106"
+      },
+      "discriminant": "higher_duties_areas",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement higher duties temporary wage differential by level. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_higher_duties_quadri",
+      "institute": "base_salary",
+      "variant": "higher_duties_quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 97"
+      },
+      "discriminant": "higher_duties_quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement daily pay differentials for higher duties. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_key_role_revoked",
+      "institute": "base_salary",
+      "variant": "key_role_revoked",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 104"
+      },
+      "discriminant": "key_role_revoked",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement preserved absorbable allowance following 12 months in key role. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_multiperiod_exit",
+      "institute": "base_salary",
+      "variant": "multiperiod_exit",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 125"
+      },
+      "discriminant": "multiperiod_exit",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Pay excess hours on exit from multiperiod roster. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_part_time_proportional",
+      "institute": "base_salary",
+      "variant": "part_time_proportional",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato E, Art. 7"
+      },
+      "discriminant": "part_time_proportional",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement prorated PT pay by hours and cashier risk allowance minimum 2/5 daily. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_pre_2001_ex_step_difference",
+      "institute": "base_salary",
+      "variant": "pre_2001_ex_step_difference",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 45"
+      },
+      "discriminant": "pre_2001_ex_step_difference",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 2000 cohort differential allowances. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_pre_2001_ex_yield",
+      "institute": "base_salary",
+      "variant": "pre_2001_ex_yield",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 45"
+      },
+      "discriminant": "pre_2001_ex_yield",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement grandfathered personal ex-performance allowance if local values provided. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_probation_employee_termination",
+      "institute": "base_salary",
+      "variant": "probation_employee_termination",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 36"
+      },
+      "discriminant": "probation_employee_termination",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Pay salary/accruals to actual exit date for employee probation termination. Collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_probation_employer_termination",
+      "institute": "base_salary",
+      "variant": "probation_employer_termination",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 36"
+      },
+      "discriminant": "probation_employer_termination",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Pay salary and annual accruals to month end if employer terminates during probation. Collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_quadri_1",
+      "institute": "base_salary",
+      "variant": "quadri_1",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "quadri_1",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD1-amounts3]"
+      ],
+      "remediation": "Recheck /levels/3/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_quadri_2",
+      "institute": "base_salary",
+      "variant": "quadri_2",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "quadri_2",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD2-amounts2]"
+      ],
+      "remediation": "Recheck /levels/2/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_quadri_3",
+      "institute": "base_salary",
+      "variant": "quadri_3",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "quadri_3",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD3-amounts1]"
+      ],
+      "remediation": "Recheck /levels/1/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_quadri_4",
+      "institute": "base_salary",
+      "variant": "quadri_4",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato A, 1"
+      },
+      "discriminant": "quadri_4",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD4-amounts0]"
+      ],
+      "remediation": "Recheck /levels/0/base_salary/periods/2 against cited text and test when terms change."
+    },
+    {
+      "id": "base_salary_quadri_promotion_2007_guarantee",
+      "institute": "base_salary",
+      "variant": "quadri_promotion_2007_guarantee",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 101"
+      },
+      "discriminant": "quadri_promotion_2007_guarantee",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement annual 3000 euros minimum promotion improvement, absorbable. Collect exact pytest node."
+    },
+    {
+      "id": "base_salary_renewal_delay_element",
+      "institute": "base_salary",
+      "variant": "renewal_delay_element",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 10"
+      },
+      "discriminant": "renewal_delay_element",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary (no matching bundle value and reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement eligibility and exact calculation under Art. 10; collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_thirteen_month_structure",
+      "institute": "base_salary",
+      "variant": "thirteen_month_structure",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 45"
+      },
+      "discriminant": "thirteen_month_structure",
+      "rule": "ccnl/bcc-credito-cooperativo:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_bcc_stipendio.py::test_thirteen_monthly_payments"
+      ],
+      "remediation": "Recheck /parameters/additional_months against cited text and test when terms change."
+    },
+    {
+      "id": "bonus_pdr_company_vpa",
+      "institute": "bonus_pdr",
+      "variant": "company_vpa",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 48"
+      },
+      "discriminant": "company_vpa",
+      "rule": "ccnl/bcc-credito-cooperativo:bonus_pdr (no matching bundle value and reader)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement actual second-level VPA contract conditions and profit precondition. Collect exact pytest node."
+    },
+    {
+      "id": "bonus_pdr_vpa_bcc_bands",
+      "institute": "bonus_pdr",
+      "variant": "vpa_bcc_bands",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato F, Arts. 1-3"
+      },
+      "discriminant": "vpa_bcc_bands",
+      "rule": "ccnl/bcc-credito-cooperativo:bonus_pdr (no matching bundle value and reader)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement actual RLG indexed band 1/2/3/4, local group component and group bargaining. Collect exact pytest node."
+    },
+    {
+      "id": "bonus_pdr_vpa_part_time",
+      "institute": "bonus_pdr",
+      "variant": "vpa_part_time",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato F, Art. 4"
+      },
+      "discriminant": "vpa_part_time",
+      "rule": "ccnl/bcc-credito-cooperativo:bonus_pdr (no matching bundle value and reader)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Prorate VPA for part time and intra-group movers. Collect exact pytest node."
+    },
+    {
+      "id": "bonus_pdr_vpa_proration",
+      "institute": "bonus_pdr",
+      "variant": "vpa_proration",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato F, Art. 4"
+      },
+      "discriminant": "vpa_proration",
+      "rule": "ccnl/bcc-credito-cooperativo:bonus_pdr (no matching bundle value and reader)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement service, sickness and leave proration of VPA. Collect exact pytest node."
+    },
+    {
+      "id": "daily_pay_professional_areas",
+      "institute": "daily_pay",
+      "variant": "professional_areas",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 114"
+      },
+      "discriminant": "professional_areas",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/absence_rules/daily_divisor_method",
+      "calculation": "daily_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/absence_rules/daily_divisor_method: Bundle by_26 disagrees with Art. 103/114 daily divisor; fix formula and add a BCC-specific test."
+    },
+    {
+      "id": "daily_pay_quadri",
+      "institute": "daily_pay",
+      "variant": "quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 103"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/absence_rules/daily_divisor_method",
+      "calculation": "daily_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/absence_rules/daily_divisor_method: Bundle by_26 disagrees with Art. 103/114 daily divisor; fix formula and add a BCC-specific test."
+    },
+    {
+      "id": "disability_allowance_dependent",
+      "institute": "disability_allowance",
+      "variant": "dependent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 88"
+      },
+      "discriminant": "dependent",
+      "rule": "ccnl/bcc-credito-cooperativo:disability_allowance (no matching bundle value and reader)",
+      "calculation": "disability_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 1500 euros each eligible dependent by June, offset overlapping benefits. Collect exact pytest node."
+    },
+    {
+      "id": "education_bonus_qualification_degree",
+      "institute": "education_bonus",
+      "variant": "qualification_degree",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 68"
+      },
+      "discriminant": "qualification_degree",
+      "rule": "ccnl/bcc-credito-cooperativo:education_bonus (no matching bundle value and reader)",
+      "calculation": "education_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement one-time 250 euros graduation payment. Collect exact pytest node."
+    },
+    {
+      "id": "education_bonus_qualification_diploma",
+      "institute": "education_bonus",
+      "variant": "qualification_diploma",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 68"
+      },
+      "discriminant": "qualification_diploma",
+      "rule": "ccnl/bcc-credito-cooperativo:education_bonus (no matching bundle value and reader)",
+      "calculation": "education_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement one-time 150 euros school diploma payment. Collect exact pytest node."
+    },
+    {
+      "id": "education_bonus_student_lower_secondary",
+      "institute": "education_bonus",
+      "variant": "student_lower_secondary",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 69"
+      },
+      "discriminant": "student_lower_secondary",
+      "rule": "ccnl/bcc-credito-cooperativo:education_bonus (no matching bundle value and reader)",
+      "calculation": "education_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 89.35 euros annually plus distance supplement if eligible. Collect exact pytest node."
+    },
+    {
+      "id": "education_bonus_student_university",
+      "institute": "education_bonus",
+      "variant": "student_university",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 69"
+      },
+      "discriminant": "student_university",
+      "rule": "ccnl/bcc-credito-cooperativo:education_bonus (no matching bundle value and reader)",
+      "calculation": "education_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 258.23 euros annually plus 89.35 distance supplement and three-exam condition. Collect exact pytest node."
+    },
+    {
+      "id": "education_bonus_student_upper_secondary",
+      "institute": "education_bonus",
+      "variant": "student_upper_secondary",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 69"
+      },
+      "discriminant": "student_upper_secondary",
+      "rule": "ccnl/bcc-credito-cooperativo:education_bonus (no matching bundle value and reader)",
+      "calculation": "education_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 126.02 euros annually plus distance supplement if eligible. Collect exact pytest node."
+    },
+    {
+      "id": "health_insurance_long_term_care_contribution",
+      "institute": "health_insurance",
+      "variant": "long_term_care_contribution",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 72 bis"
+      },
+      "discriminant": "long_term_care_contribution",
+      "rule": "ccnl/bcc-credito-cooperativo:health_insurance (no matching bundle value and reader)",
+      "calculation": "health_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement LTC employer 0.15% employee 0.05% on TFR base. Collect exact pytest node."
+    },
+    {
+      "id": "housing_allowance_transfer_rent_difference",
+      "institute": "housing_allowance",
+      "variant": "transfer_rent_difference",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 61"
+      },
+      "discriminant": "transfer_rent_difference",
+      "rule": "ccnl/bcc-credito-cooperativo:housing_allowance (no matching bundle value and reader)",
+      "calculation": "housing_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement documented rent difference over eight years, reduced from fourth. Collect exact pytest node."
+    },
+    {
+      "id": "loyalty_premium_quadri_twenty_five_years",
+      "institute": "loyalty_premium",
+      "variant": "quadri_twenty_five_years",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 102"
+      },
+      "discriminant": "quadri_twenty_five_years",
+      "rule": "ccnl/bcc-credito-cooperativo:/parameters/loyalty_premium",
+      "calculation": "loyalty_premium",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /parameters/loyalty_premium. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "maternity_five_months_full_pay",
+      "institute": "maternity",
+      "variant": "five_months_full_pay",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 54 bis"
+      },
+      "discriminant": "five_months_full_pay",
+      "rule": "ccnl/bcc-credito-cooperativo:maternity (no matching bundle value and reader)",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement five-month full pay by integrating INPS allowance. Collect exact pytest node."
+    },
+    {
+      "id": "meeting_allowance_quadri",
+      "institute": "meeting_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 98"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:meeting_allowance (no matching bundle value and reader)",
+      "calculation": "meeting_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement annual quadri after-hours meetings pay 1394.43-2788.87 by frequency. Collect exact pytest node."
+    },
+    {
+      "id": "night_work_night_shift",
+      "institute": "night_work",
+      "variant": "night_shift",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 121"
+      },
+      "discriminant": "night_shift",
+      "rule": "ccnl/bcc-credito-cooperativo:night_work (no matching bundle value and reader)",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 30.68 full/half by duration 22-06. Collect exact pytest node."
+    },
+    {
+      "id": "night_work_overtime_holiday_night_65_percent",
+      "institute": "night_work",
+      "variant": "overtime_holiday_night_65_percent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 128"
+      },
+      "discriminant": "overtime_holiday_night_65_percent",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/3/rate/periods/0/value",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/3/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+    },
+    {
+      "id": "night_work_overtime_night_55_percent",
+      "institute": "night_work",
+      "variant": "overtime_night_55_percent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 128"
+      },
+      "discriminant": "overtime_night_55_percent",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/1",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/1 partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "night_work_quadri_night_shift",
+      "institute": "night_work",
+      "variant": "quadri_night_shift",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 98"
+      },
+      "discriminant": "quadri_night_shift",
+      "rule": "ccnl/bcc-credito-cooperativo:night_work (no matching bundle value and reader)",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement Annex A night shift flat rate full/half by duration. Collect exact pytest node."
+    },
+    {
+      "id": "on_call_professional_areas",
+      "institute": "on_call",
+      "variant": "professional_areas",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 124"
+      },
+      "discriminant": "professional_areas",
+      "rule": "ccnl/bcc-credito-cooperativo:on_call (no matching bundle value and reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 30.68 per 24h minimum 13.95, intervention minimum 18.42. Collect exact pytest node."
+    },
+    {
+      "id": "on_call_quadri_levels_one_two",
+      "institute": "on_call",
+      "variant": "quadri_levels_one_two",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 99"
+      },
+      "discriminant": "quadri_levels_one_two",
+      "rule": "ccnl/bcc-credito-cooperativo:on_call (no matching bundle value and reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 30.68/24h with 13.95 floor and 61.45 per intervention. Collect exact pytest node."
+    },
+    {
+      "id": "on_call_quadri_levels_three_four",
+      "institute": "on_call",
+      "variant": "quadri_levels_three_four",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 99"
+      },
+      "discriminant": "quadri_levels_three_four",
+      "rule": "ccnl/bcc-credito-cooperativo:on_call (no matching bundle value and reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 30.73/24h with 15.36 floor and 61.45 per intervention. Collect exact pytest node."
+    },
+    {
+      "id": "overtime_bank_of_hours",
+      "institute": "overtime",
+      "variant": "bank_of_hours",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 127"
+      },
+      "discriminant": "bank_of_hours",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/overtime_bands: Overtime bands exist but bank-of-hours choices are not modelled; implement choices and add a BCC-specific test."
+    },
+    {
+      "id": "overtime_quadri_significant_time",
+      "institute": "overtime",
+      "variant": "quadri_significant_time",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 98"
+      },
+      "discriminant": "quadri_significant_time",
+      "rule": "ccnl/bcc-credito-cooperativo:overtime (no matching bundle value and reader)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement agreed significant-time quadri compensatory payment where quantified. Collect exact pytest node."
+    },
+    {
+      "id": "overtime_saturday_monday_30_percent",
+      "institute": "overtime",
+      "variant": "saturday_monday_30_percent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 128"
+      },
+      "discriminant": "saturday_monday_30_percent",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/2/rate/periods/0/value",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/2/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+    },
+    {
+      "id": "overtime_weekday_25_percent",
+      "institute": "overtime",
+      "variant": "weekday_25_percent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 128"
+      },
+      "discriminant": "weekday_25_percent",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/overtime_bands/0",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/overtime_bands/0 partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "paid_leave_former_holidays_areas",
+      "institute": "paid_leave",
+      "variant": "former_holidays_areas",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 53"
+      },
+      "discriminant": "former_holidays_areas",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 0/2/5 days paid leave according to area seniority, payout unused. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_former_holidays_quadri",
+      "institute": "paid_leave",
+      "variant": "former_holidays_quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 53"
+      },
+      "discriminant": "former_holidays_quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 5 paid days and unused-day settlement. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_gender_violence_protection",
+      "institute": "paid_leave",
+      "variant": "gender_violence_protection",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato I"
+      },
+      "discriminant": "gender_violence_protection",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement extension of certified gender-violence protection leave to 12 months and employer pension/health contribution obligations; collect exact test."
+    },
+    {
+      "id": "paid_leave_learning_disability_parent",
+      "institute": "paid_leave",
+      "variant": "learning_disability_parent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 54"
+      },
+      "discriminant": "learning_disability_parent",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement up to five paid days for certified learning disorders. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 54"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 15 consecutive paid marriage leave days. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_notice_job_search",
+      "institute": "paid_leave",
+      "variant": "notice_job_search",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 86"
+      },
+      "discriminant": "notice_job_search",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement minimum two paid job search hours daily on working notice. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_part_time_study",
+      "institute": "paid_leave",
+      "variant": "part_time_study",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato E, Art. 11"
+      },
+      "discriminant": "part_time_study",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Prorate paid student leave for part time. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_safety_delegate",
+      "institute": "paid_leave",
+      "variant": "safety_delegate",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato G, Art. 4"
+      },
+      "discriminant": "safety_delegate",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement paid safety representative 50h annual or 15h under 16 staff. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_solidarity_bank",
+      "institute": "paid_leave",
+      "variant": "solidarity_bank",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 94 bis"
+      },
+      "discriminant": "solidarity_bank",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement banked paid leave grants and donated hour accounting. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_student_exams",
+      "institute": "paid_leave",
+      "variant": "student_exams",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 68"
+      },
+      "discriminant": "student_exams",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement paid exam days/travel and preceding university exam day. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_student_graduation_eight_days",
+      "institute": "paid_leave",
+      "variant": "student_graduation_eight_days",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 68"
+      },
+      "discriminant": "student_graduation_eight_days",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement eight days paid diploma/degree examination leave. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_student_twenty_hours",
+      "institute": "paid_leave",
+      "variant": "student_twenty_hours",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 68"
+      },
+      "discriminant": "student_twenty_hours",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 20 hours per year study leave. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_ten_hours_annual",
+      "institute": "paid_leave",
+      "variant": "ten_hours_annual",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 118"
+      },
+      "discriminant": "ten_hours_annual",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement annual ten paid hours for professional areas. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_thermal_treatment",
+      "institute": "paid_leave",
+      "variant": "thermal_treatment",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 57"
+      },
+      "discriminant": "thermal_treatment",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement certified eligible invalid thermal treatment up to 15 paid days. Collect exact pytest node."
+    },
+    {
+      "id": "paid_leave_training_ten_hours",
+      "institute": "paid_leave",
+      "variant": "training_ten_hours",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 63"
+      },
+      "discriminant": "training_ten_hours",
+      "rule": "ccnl/bcc-credito-cooperativo:paid_leave (no matching bundle value and reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement ten paid hours outside standard training package if applicable. Collect exact pytest node."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 54 bis"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/parental_hourly partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "risk_allowance_automated_branch",
+      "institute": "risk_allowance",
+      "variant": "automated_branch",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 49"
+      },
+      "discriminant": "automated_branch",
+      "rule": "ccnl/bcc-credito-cooperativo:risk_allowance (no matching bundle value and reader)",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement automated cash support daily pro rata. Collect exact pytest node."
+    },
+    {
+      "id": "risk_allowance_cash_transport",
+      "institute": "risk_allowance",
+      "variant": "cash_transport",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 49"
+      },
+      "discriminant": "cash_transport",
+      "rule": "ccnl/bcc-credito-cooperativo:risk_allowance (no matching bundle value and reader)",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement Annex A transport allowance for 12 months and eligibility. Collect exact pytest node."
+    },
+    {
+      "id": "risk_allowance_cashier",
+      "institute": "risk_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 49"
+      },
+      "discriminant": "cashier",
+      "rule": "ccnl/bcc-credito-cooperativo:risk_allowance (no matching bundle value and reader)",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement Annex A risk tables and 5/6 hour modifiers, absence rules. Collect exact pytest node."
+    },
+    {
+      "id": "risk_allowance_underground_premises",
+      "institute": "risk_allowance",
+      "variant": "underground_premises",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 49"
+      },
+      "discriminant": "underground_premises",
+      "rule": "ccnl/bcc-credito-cooperativo:risk_allowance (no matching bundle value and reader)",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement Annex A basement allowance. Collect exact pytest node."
+    },
+    {
+      "id": "saturday_work_quadri_tourism_sales",
+      "institute": "saturday_work",
+      "variant": "quadri_tourism_sales",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 98"
+      },
+      "discriminant": "quadri_tourism_sales",
+      "rule": "ccnl/bcc-credito-cooperativo:saturday_work (no matching bundle value and reader)",
+      "calculation": "saturday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 18.08 per qualifying Saturday for quadri 1/2. Collect exact pytest node."
+    },
+    {
+      "id": "seniority_apprentice_half_credit",
+      "institute": "seniority",
+      "variant": "apprentice_half_credit",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 30.4"
+      },
+      "discriminant": "apprentice_half_credit",
+      "rule": "ccnl/bcc-credito-cooperativo:seniority (no matching bundle value and reader)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement half-credit towards increments and automatismi. Collect a specific pytest node."
+    },
+    {
+      "id": "seniority_automatic_progression_post_2001",
+      "institute": "seniority",
+      "variant": "automatic_progression_post_2001",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 115"
+      },
+      "discriminant": "automatic_progression_post_2001",
+      "rule": "ccnl/bcc-credito-cooperativo:seniority (no matching bundle value and reader)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement seven-year qualification-specific automatic monthly allowance. Collect exact pytest node."
+    },
+    {
+      "id": "seniority_automatic_progression_pre_2001",
+      "institute": "seniority",
+      "variant": "automatic_progression_pre_2001",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 115"
+      },
+      "discriminant": "automatic_progression_pre_2001",
+      "rule": "ccnl/bcc-credito-cooperativo:seniority (no matching bundle value and reader)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement pre-2001 two automatic progressions according to historic cohort. Collect exact pytest node."
+    },
+    {
+      "id": "seniority_part_time_accrual",
+      "institute": "seniority",
+      "variant": "part_time_accrual",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato E, Art. 8"
+      },
+      "discriminant": "part_time_accrual",
+      "rule": "ccnl/bcc-credito-cooperativo:seniority (no matching bundle value and reader)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement full-time-equivalent service for vacation/sickness/steps/notice, prorate automatismi. Collect exact pytest node."
+    },
+    {
+      "id": "seniority_professional_areas",
+      "institute": "seniority",
+      "variant": "professional_areas",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 113"
+      },
+      "discriminant": "professional_areas",
+      "rule": "ccnl/bcc-credito-cooperativo:/parameters/seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /parameters/seniority_increments. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "seniority_professional_areas_1997",
+      "institute": "seniority",
+      "variant": "professional_areas_1997",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 113"
+      },
+      "discriminant": "professional_areas_1997",
+      "rule": "ccnl/bcc-credito-cooperativo:/parameters/seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /parameters/seniority_increments. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "seniority_quadri_1997_cohort",
+      "institute": "seniority",
+      "variant": "quadri_1997_cohort",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 101"
+      },
+      "discriminant": "quadri_1997_cohort",
+      "rule": "ccnl/bcc-credito-cooperativo:seniority",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_bcc_1997_cohort.py::test_the_cohort_maximum[qd4-nine]"
+      ],
+      "remediation": "Recheck /parameters/seniority_increments against cited text and test when terms change."
+    },
+    {
+      "id": "seniority_quadri_levels_one_two",
+      "institute": "seniority",
+      "variant": "quadri_levels_one_two",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 101"
+      },
+      "discriminant": "quadri_levels_one_two",
+      "rule": "ccnl/bcc-credito-cooperativo:/parameters/seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /parameters/seniority_increments. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "seniority_quadri_levels_three_four",
+      "institute": "seniority",
+      "variant": "quadri_levels_three_four",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 101"
+      },
+      "discriminant": "quadri_levels_three_four",
+      "rule": "ccnl/bcc-credito-cooperativo:/parameters/seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /parameters/seniority_increments. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "shift_allowance_after_1915",
+      "institute": "shift_allowance",
+      "variant": "after_1915",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 118"
+      },
+      "discriminant": "after_1915",
+      "rule": "ccnl/bcc-credito-cooperativo:shift_allowance (no matching bundle value and reader)",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 4.08 daily shift allowance plus weekly hour reduction. Collect exact pytest node."
+    },
+    {
+      "id": "shift_allowance_day_shift",
+      "institute": "shift_allowance",
+      "variant": "day_shift",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 121"
+      },
+      "discriminant": "day_shift",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/supplement_bands/2/rate/periods/0/value",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/supplement_bands/2/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+    },
+    {
+      "id": "shift_allowance_late_to_1915",
+      "institute": "shift_allowance",
+      "variant": "late_to_1915",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 118"
+      },
+      "discriminant": "late_to_1915",
+      "rule": "ccnl/bcc-credito-cooperativo:shift_allowance (no matching bundle value and reader)",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 3.49 per shift ending after 18:15 through 19:15. Collect exact pytest node."
+    },
+    {
+      "id": "sickness_apprentice_six_months",
+      "institute": "sickness",
+      "variant": "apprentice_six_months",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 30.5"
+      },
+      "discriminant": "apprentice_six_months",
+      "rule": "ccnl/bcc-credito-cooperativo:sickness (no matching bundle value and reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement apprentice sick/injury pay integration to 100%, up to six months. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_ordinary_comporto",
+      "institute": "sickness",
+      "variant": "ordinary_comporto",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 55"
+      },
+      "discriminant": "ordinary_comporto",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/sickness_rules. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "sickness_precautionary_suspension",
+      "institute": "sickness",
+      "variant": "precautionary_suspension",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 41"
+      },
+      "discriminant": "precautionary_suspension",
+      "rule": "ccnl/bcc-credito-cooperativo:sickness (no matching bundle value and reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Preserve full pay on precautionary suspension. Collect exact pytest node."
+    },
+    {
+      "id": "sickness_severe_disease_comporto",
+      "institute": "sickness",
+      "variant": "severe_disease_comporto",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 55"
+      },
+      "discriminant": "severe_disease_comporto",
+      "rule": "ccnl/bcc-credito-cooperativo:sickness (no matching bundle value and reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 80% extended term, min 12 max 40 months, qualifying diagnoses. Collect exact pytest node."
+    },
+    {
+      "id": "solidarity_fund_focc_permanent_employee",
+      "institute": "solidarity_fund",
+      "variant": "focc_permanent_employee",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 24"
+      },
+      "discriminant": "focc_permanent_employee",
+      "rule": "ccnl/bcc-credito-cooperativo:solidarity_fund (no matching bundle value and reader)",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Determine whether conditional FOCC funding is operative in 2026; implement employer/employee shares, nonduplication and base, then test."
+    },
+    {
+      "id": "sunday_holiday_holiday_weekly_rest",
+      "institute": "sunday_holiday",
+      "variant": "holiday_weekly_rest",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 126"
+      },
+      "discriminant": "holiday_weekly_rest",
+      "rule": "ccnl/bcc-credito-cooperativo:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_bcc_pays_the_art_114_daily_pay[ognissanti]"
+      ],
+      "remediation": "Recheck /work_rules/sunday_holidays against cited text and test when terms change."
+    },
+    {
+      "id": "sunday_holiday_non_overtime_25_percent",
+      "institute": "sunday_holiday",
+      "variant": "non_overtime_25_percent",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 128"
+      },
+      "discriminant": "non_overtime_25_percent",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/time_supplements/supplement_bands/0/rate/periods/0/value",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/time_supplements/supplement_bands/0/rate/periods/0/value: No collected BCC-specific test proves this exact clause; add one."
+    },
+    {
+      "id": "sunday_holiday_quadri_holiday_on_rest",
+      "institute": "sunday_holiday",
+      "variant": "quadri_holiday_on_rest",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 98"
+      },
+      "discriminant": "quadri_holiday_on_rest",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/sunday_holidays. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 30.7"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_notice (no matching bundle value and reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement one-month substitute notice pay on termination at apprenticeship end. Collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 82"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_notice (no matching bundle value and reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement notice indemnity payable to heirs at justified-dismissal rate. Collect exact pytest node."
+    },
+    {
+      "id": "termination_notice_dismissal_just_cause",
+      "institute": "termination_notice",
+      "variant": "dismissal_just_cause",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 77"
+      },
+      "discriminant": "dismissal_just_cause",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_notice (no matching bundle value and reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Apply zero notice pay on just cause dismissal. Collect exact pytest node."
+    },
+    {
+      "id": "termination_notice_employer_area_one",
+      "institute": "termination_notice",
+      "variant": "employer_area_one",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 84"
+      },
+      "discriminant": "employer_area_one",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/notice partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "termination_notice_employer_areas_two_three",
+      "institute": "termination_notice",
+      "variant": "employer_areas_two_three",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 84"
+      },
+      "discriminant": "employer_areas_two_three",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/notice partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "termination_notice_employer_quadri",
+      "institute": "termination_notice",
+      "variant": "employer_quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 84"
+      },
+      "discriminant": "employer_quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/notice partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "termination_notice_invalidity",
+      "institute": "termination_notice",
+      "variant": "invalidity",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 75"
+      },
+      "discriminant": "invalidity",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/notice/bands: Incapacity notice bands exist; verify eligibility for permanent invalidity and add a BCC-specific test."
+    },
+    {
+      "id": "termination_notice_probation_none",
+      "institute": "termination_notice",
+      "variant": "probation_none",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 36"
+      },
+      "discriminant": "probation_none",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_notice (no matching bundle value and reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Apply zero notice indemnity during probation. Collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 85"
+      },
+      "discriminant": "resignation",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/notice/bands/54",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/notice/bands/54: No collected BCC-specific test proves this exact clause; add one."
+    },
+    {
+      "id": "termination_notice_retirement",
+      "institute": "termination_notice",
+      "variant": "retirement",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 84"
+      },
+      "discriminant": "retirement",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/notice/bands: No collected BCC-specific test proves this exact clause; add one."
+    },
+    {
+      "id": "termination_tfr_advance",
+      "institute": "termination_tfr",
+      "variant": "advance",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Allegato D, Art. 3"
+      },
+      "discriminant": "advance",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_tfr (no matching bundle value and reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement TFR advances up to 80% after eight years and annual quota/qualifying cost. Compare bundle values and collect exact pytest node."
+    },
+    {
+      "id": "termination_tfr_included_overtime_excluded_holiday",
+      "institute": "termination_tfr",
+      "variant": "included_overtime_excluded_holiday",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 83"
+      },
+      "discriminant": "included_overtime_excluded_holiday",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_tfr (no matching bundle value and reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement overtime inclusion while excluding holidays/night/VPA/travel/notice from TFR base. Collect exact pytest node."
+    },
+    {
+      "id": "termination_tfr_included_pay_components",
+      "institute": "termination_tfr",
+      "variant": "included_pay_components",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 83"
+      },
+      "discriminant": "included_pay_components",
+      "rule": "ccnl/bcc-credito-cooperativo:termination_tfr (no matching bundle value and reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement contractual TFR base inclusion/exclusion and statutory accrual. Collect exact pytest node."
+    },
+    {
+      "id": "thirteenth_month_annual_prorated",
+      "institute": "thirteenth_month",
+      "variant": "annual_prorated",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 46"
+      },
+      "discriminant": "annual_prorated",
+      "rule": "ccnl/bcc-credito-cooperativo:/parameters/additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /parameters/additional_months: 13 payments exist, but included components and prorated accrual are not proved; add a BCC-specific test."
+    },
+    {
+      "id": "transfer_allowance_quadri_relocation",
+      "institute": "transfer_allowance",
+      "variant": "quadri_relocation",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 61"
+      },
+      "discriminant": "quadri_relocation",
+      "rule": "ccnl/bcc-credito-cooperativo:transfer_allowance (no matching bundle value and reader)",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement quadri 1.5/2 or 4/5 monthly pay by family and distance. Collect exact pytest node."
+    },
+    {
+      "id": "travel_allowance_five_days_domestic",
+      "institute": "travel_allowance",
+      "variant": "five_days_domestic",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 60"
+      },
+      "discriminant": "five_days_domestic",
+      "rule": "ccnl/bcc-credito-cooperativo:/work_rules/travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle /work_rules/travel_allowance partly models this clause, but no variant-specific collected pytest node confirms all values/eligibility; add missing dimensions and test."
+    },
+    {
+      "id": "travel_allowance_foreign_quadri",
+      "institute": "travel_allowance",
+      "variant": "foreign_quadri",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 60"
+      },
+      "discriminant": "foreign_quadri",
+      "rule": "ccnl/bcc-credito-cooperativo:travel_allowance (no matching bundle value and reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement half national per diem for qualifying nonrecurring overseas quadri travel. Collect exact pytest node."
+    },
+    {
+      "id": "travel_allowance_training_residential",
+      "institute": "travel_allowance",
+      "variant": "training_residential",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 60"
+      },
+      "discriminant": "training_residential",
+      "rule": "ccnl/bcc-credito-cooperativo:travel_allowance (no matching bundle value and reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement 7.75 euros daily for residential training. Collect exact pytest node."
+    },
+    {
+      "id": "travel_allowance_transfer_family",
+      "institute": "travel_allowance",
+      "variant": "transfer_family",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 61"
+      },
+      "discriminant": "transfer_family",
+      "rule": "ccnl/bcc-credito-cooperativo:travel_allowance (no matching bundle value and reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement family-based transfer per diem 20-40 days, plus 60% per family member. Collect exact pytest node."
+    },
+    {
+      "id": "travel_allowance_transfer_single",
+      "institute": "travel_allowance",
+      "variant": "transfer_single",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 61"
+      },
+      "discriminant": "transfer_single",
+      "rule": "ccnl/bcc-credito-cooperativo:travel_allowance (no matching bundle value and reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Implement minimum five days transfer per diem for single employee. Collect exact pytest node."
+    },
+    {
+      "id": "workplace_injury_inail_offset",
+      "institute": "workplace_injury",
+      "variant": "inail_offset",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Art. 55"
+      },
+      "discriminant": "inail_offset",
+      "rule": "ccnl/bcc-credito-cooperativo:workplace_injury (no matching bundle value and reader)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine reader for this clause. Deduct statutory INAIL/INPS benefits from contractual full-pay entitlement. Collect exact pytest node."
+    }
+  ]
 }

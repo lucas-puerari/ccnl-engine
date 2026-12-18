@@ -229,6 +229,7 @@ def test_pulizia_keeps_the_fourth_of_november_on_sunday() -> None:
     assert not _limited(result)
 
 
+@pytest.mark.census("bcc-credito-cooperativo")
 @pytest.mark.parametrize(
     ("month", "rest", "days"),
     [
