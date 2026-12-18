@@ -14,6 +14,7 @@ from ccnl_engine.compensation.change.rules import (
     MonthSegment,
     _by_the_hour,
     blended,
+    blended_segments,
     month_change,
     segment_shares,
 )
@@ -77,6 +78,45 @@ def test_each_component_takes_its_share_of_each_level() -> None:
     }
     assert chain.limitations == ("after",)
     assert chain.seniority_excluded_from == frozenset({14})
+
+
+def _chain(base: str, **allowances: str) -> MonthlyPayChain:
+    return MonthlyPayChain(
+        base=Decimal(base),
+        seniority=Decimal(0),
+        allowances=tuple((_allowance(k), Decimal(v)) for k, v in allowances.items()),
+    )
+
+
+def test_an_amount_equal_on_both_levels_is_not_split() -> None:
+    """Half a month each: 0.01 apart is 0.005 + 0.005, rounded 0.01 + 0.01."""
+    half = Decimal("0.5")
+    chain = blended(
+        _chain("0.01", E="0.01", ONE="0.01"), _chain("0.01", E="0.01", ONE="0.03"), half
+    )
+
+    assert chain.base == Decimal("0.01")
+    assert {a.code: v for a, v in chain.allowances} == {
+        "E": Decimal("0.01"),
+        "ONE": Decimal("0.01") + Decimal("0.02"),
+    }
+
+
+def test_the_stretches_keep_an_amount_equal_on_every_one() -> None:
+    """At 6/22, 9/22 and 7/22 apart 31.00 is 8.45 + 12.68 + 9.86 = 30.99."""
+    shares = (Decimal(6) / 22, Decimal(9) / 22, Decimal(7) / 22)
+    chains = (
+        _chain("31.00", E="31.00", PART="31.00"),
+        _chain("31.00", E="31.00"),
+        _chain("62.00", E="31.00", PART="31.00"),
+    )
+    chain = blended_segments(tuple(zip(chains, shares, strict=True)))
+
+    assert chain.base == Decimal("8.45") + Decimal("12.68") + Decimal("19.73")
+    assert {a.code: v for a, v in chain.allowances} == {
+        "E": Decimal("31.00"),
+        "PART": Decimal("8.45") + Decimal("9.86"),
+    }
 
 
 def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:

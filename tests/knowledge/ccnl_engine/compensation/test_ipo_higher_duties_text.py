@@ -20,7 +20,9 @@ to the cent.  Ceramica at 1/26 (7, 10 and 9 days):
 - D2 to D1: base 1875.08 throughout; IPO 60.13 and 154.67, 16.19 + 59.49 +
   20.81 = 96.49.
 Chimica at 1/22 of the weekdays (6, 9 and 7): D2 to D1, base with the IPO
-614.94 + 965.56 + 717.43 = 2297.93.
+614.94 + 965.56 + 717.43 = 2297.93.  The elemento perequativo of 31.00 is
+the same on both levels, so the month keeps it whole: split by 6/22, 9/22
+and 7/22 and rounded apart it would be 8.45 + 12.68 + 9.86 = 30.99.
 """
 
 from datetime import date
@@ -112,3 +114,14 @@ def test_the_month_pays_the_ipo_of_the_higher_level(
     assert tuple(m["BASE"] for m in months) == tuple(Decimal(v) for v in base)
     if ipo is not None:
         assert tuple(m["IPO"] for m in months) == tuple(Decimal(v) for v in ipo)
+
+
+def test_an_element_equal_on_both_levels_is_not_split() -> None:
+    """The Chimica elemento perequativo stays 31.00 in the split month."""
+    split = (
+        MonthSegment(date(2026, 3, 1), "D2"),
+        MonthSegment(date(2026, 3, 10), "D1"),
+        MonthSegment(date(2026, 3, 21), "D2"),
+    )
+
+    assert _pay(_CHIMICA, "D2", split)["ELEMENTO_PEREQUATIVO"] == Decimal("31.00")
