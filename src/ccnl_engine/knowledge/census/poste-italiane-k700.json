@@ -1,5 +1,2365 @@
 {
   "schema_version": 1,
   "ccnl_id": "poste-italiane-k700",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "addiction_allowance_hardship_thirty_percent",
+      "institute": "addiction_allowance",
+      "variant": "hardship_thirty_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 45 V"
+      },
+      "discriminant": "hardship_thirty_percent",
+      "rule": "ccnl/poste-italiane-k700:addiction_allowance",
+      "calculation": "addiction_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement addiction_allowance/hardship_thirty_percent per Art. 45 V, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_donated_credit_allocation",
+      "institute": "annual_leave",
+      "variant": "donated_credit_allocation",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 2 §6.2"
+      },
+      "discriminant": "donated_credit_allocation",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donated_credit_allocation under Allegato 2 §6.2 (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "annual_leave_donated_credit_and_debit",
+      "institute": "annual_leave",
+      "variant": "donated_credit_and_debit",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 2 §6.1"
+      },
+      "discriminant": "donated_credit_and_debit",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donated_credit_and_debit under Allegato 2 §6.1 (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "annual_leave_donated_expiry_and_return",
+      "institute": "annual_leave",
+      "variant": "donated_expiry_and_return",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 2 §7"
+      },
+      "discriminant": "donated_expiry_and_return",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donated_expiry_and_return per Allegato 2 §7, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_donated_leave_eligibility",
+      "institute": "annual_leave",
+      "variant": "donated_leave_eligibility",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 2 §1"
+      },
+      "discriminant": "donated_leave_eligibility",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donated_leave_eligibility per Allegato 2 §1, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_donor_caps_and_pir",
+      "institute": "annual_leave",
+      "variant": "donor_caps_and_pir",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 2 §2"
+      },
+      "discriminant": "donor_caps_and_pir",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donor_caps_and_pir per Allegato 2 §2, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_entry_exit_proration",
+      "institute": "annual_leave",
+      "variant": "entry_exit_proration",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 36"
+      },
+      "discriminant": "entry_exit_proration",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue monthly leave for >15 days of service and pay accrued leave at exit; collect test."
+    },
+    {
+      "id": "annual_leave_interrupted_by_illness",
+      "institute": "annual_leave",
+      "variant": "interrupted_by_illness",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 36"
+      },
+      "discriminant": "interrupted_by_illness",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Stop leave for qualifying hospitalisation or illness >=6 days; collect test."
+    },
+    {
+      "id": "annual_leave_parental_and_maternity_accrual",
+      "institute": "annual_leave",
+      "variant": "parental_and_maternity_accrual",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 43 V-VIII"
+      },
+      "discriminant": "parental_and_maternity_accrual",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue leave and extra months during maternity, paternity and parental leave; collect test."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 XIII"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate vertical leave days by work days per year; collect test."
+    },
+    {
+      "id": "annual_leave_post_2003_five_ten_years",
+      "institute": "annual_leave",
+      "variant": "post_2003_five_ten_years",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 36"
+      },
+      "discriminant": "post_2003_five_ten_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers holds relevant values; collect an exact poste-italiane-k700 test for annual_leave_post_2003_five_ten_years asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "annual_leave_post_2003_six_day",
+      "institute": "annual_leave",
+      "variant": "post_2003_six_day",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 36"
+      },
+      "discriminant": "post_2003_six_day",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 28 days on six-day weeks, prorate on five/fewer; collect test."
+    },
+    {
+      "id": "annual_leave_pre_2003",
+      "institute": "annual_leave",
+      "variant": "pre_2003",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 36"
+      },
+      "discriminant": "pre_2003",
+      "rule": "ccnl/poste-italiane-k700:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue pre-11 July 2003 cohort 30 six-day/25 five-day annual leave; collect test."
+    },
+    {
+      "id": "base_salary_annual_contingency_2026_2027",
+      "institute": "base_salary",
+      "variant": "annual_contingency_2026_2027",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 9"
+      },
+      "discriminant": "annual_contingency_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare contingency A1 6545.25 A2 6453.67 B-E 6298.34 F 6204.32 annually with actual monthly bundle and collect level-specific tests."
+    },
+    {
+      "id": "base_salary_annual_minima_2026_2027",
+      "institute": "base_salary",
+      "variant": "annual_minima_2026_2027",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 9"
+      },
+      "discriminant": "annual_minima_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Seven levels and dates agree with 1/12 of annual Allegato 9 minima, rounded to cent; collect 2026 and 2027 all-level exact tests."
+    },
+    {
+      "id": "base_salary_composition",
+      "institute": "base_salary",
+      "variant": "composition",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 63"
+      },
+      "discriminant": "composition",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary;levels[*].fixed_allowances;parameters.additional_months",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#levels[*].base_salary;levels[*].fixed_allowances;parameters.additional_months has a partial value/engine calculation; implement remaining eligibility and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 65"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.hourly_divisor;work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle gives 156 hourly and /26 daily but full pay-component basis not established; collect exact test."
+    },
+    {
+      "id": "base_salary_multiperiod_final_balance",
+      "institute": "base_salary",
+      "variant": "multiperiod_final_balance",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 30 III 6"
+      },
+      "discriminant": "multiperiod_final_balance",
+      "rule": "ccnl/poste-italiane-k700:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Settle uncompensated excess multiperiod hours at termination/transfer; collect test."
+    },
+    {
+      "id": "base_salary_probation_employer_termination",
+      "institute": "base_salary",
+      "variant": "probation_employer_termination",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 19 VIII"
+      },
+      "discriminant": "probation_employer_termination",
+      "rule": "ccnl/poste-italiane-k700:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half/end-of-month employer-initiated termination pay after first month of probation; collect test."
+    },
+    {
+      "id": "base_salary_quadri_higher_duties",
+      "institute": "base_salary",
+      "variant": "quadri_higher_duties",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 21 X"
+      },
+      "discriminant": "quadri_higher_duties",
+      "rule": "ccnl/poste-italiane-k700:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay A/A1 duties immediately; promote after >6 months except replacement; collect test."
+    },
+    {
+      "id": "base_salary_temporary_higher_duties",
+      "institute": "base_salary",
+      "variant": "temporary_higher_duties",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 20"
+      },
+      "discriminant": "temporary_higher_duties",
+      "rule": "ccnl/poste-italiane-k700:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher-duties rate, automatically promote after three months except replacement, and collect test."
+    },
+    {
+      "id": "base_salary_weekly_36_hours",
+      "institute": "base_salary",
+      "variant": "weekly_36_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 29 II"
+      },
+      "discriminant": "weekly_36_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the 36-hour/156-hour divisor and collect a collected test."
+    },
+    {
+      "id": "bonus_pdr_company_regional",
+      "institute": "bonus_pdr",
+      "variant": "company_regional",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 69"
+      },
+      "discriminant": "company_regional",
+      "rule": "ccnl/poste-italiane-k700:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company_regional per Art. 69, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "commercial_bonus_plan_dependent",
+      "institute": "commercial_bonus",
+      "variant": "plan_dependent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 70"
+      },
+      "discriminant": "plan_dependent",
+      "rule": "ccnl/poste-italiane-k700:commercial_bonus",
+      "calculation": "commercial_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement commercial_bonus/plan_dependent per Art. 70, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "company_car_quadri_mixed_use",
+      "institute": "company_car",
+      "variant": "quadri_mixed_use",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 5"
+      },
+      "discriminant": "quadri_mixed_use",
+      "rule": "ccnl/poste-italiane-k700:company_car",
+      "calculation": "company_car",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company_car/quadri_mixed_use per Allegato 5, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "compensatory_rest_assembly_travelling_staff",
+      "institute": "compensatory_rest",
+      "variant": "assembly_travelling_staff",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 8"
+      },
+      "discriminant": "assembly_travelling_staff",
+      "rule": "ccnl/poste-italiane-k700:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model equivalent compensatory rest for off-shift assembly by travelling staff and eligible small offices; collect a test."
+    },
+    {
+      "id": "compensatory_rest_holiday_four_hours",
+      "institute": "compensatory_rest",
+      "variant": "holiday_four_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 31 Festivo III"
+      },
+      "discriminant": "holiday_four_hours",
+      "rule": "ccnl/poste-italiane-k700:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow day of rest for >=4 holiday overtime hours in place of premium; collect test."
+    },
+    {
+      "id": "compensatory_rest_weekly_rest_four_hours",
+      "institute": "compensatory_rest",
+      "variant": "weekly_rest_four_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 IV"
+      },
+      "discriminant": "weekly_rest_four_hours",
+      "rule": "ccnl/poste-italiane-k700:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant full day compensatory rest for >=4 weekly rest-day hours plus pay; collect test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 54 II"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "ccnl/poste-italiane-k700:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/fine_four_hours under Art. 54 II (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_four_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_four_days",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 54 III"
+      },
+      "discriminant": "suspension_four_days",
+      "rule": "ccnl/poste-italiane-k700:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/suspension_four_days under Art. 54 III (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "disciplinary_suspension_paid_cautionary",
+      "institute": "disciplinary_suspension",
+      "variant": "paid_cautionary",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 56 I"
+      },
+      "discriminant": "paid_cautionary",
+      "rule": "ccnl/poste-italiane-k700:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_suspension/paid_cautionary per Art. 56 I, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_suspension_unpaid_court_restraint",
+      "institute": "disciplinary_suspension",
+      "variant": "unpaid_court_restraint",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 57"
+      },
+      "discriminant": "unpaid_court_restraint",
+      "rule": "ccnl/poste-italiane-k700:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_suspension/unpaid_court_restraint per Art. 57, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_airport_ramp",
+      "institute": "fixed_allowances",
+      "variant": "airport_ramp",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 75 V"
+      },
+      "discriminant": "airport_ramp",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/airport_ramp per Art. 75 V, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_cash_counter",
+      "institute": "fixed_allowances",
+      "variant": "cash_counter",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 76"
+      },
+      "discriminant": "cash_counter",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/cash_counter per Art. 76, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_cash_delivery_reduced",
+      "institute": "fixed_allowances",
+      "variant": "cash_delivery_reduced",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 76 II"
+      },
+      "discriminant": "cash_delivery_reduced",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/cash_delivery_reduced per Art. 76 II, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_cash_profiles",
+      "institute": "fixed_allowances",
+      "variant": "cash_profiles",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 12"
+      },
+      "discriminant": "cash_profiles",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/cash_profiles under Allegato 12 (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "fixed_allowances_funzione_a1_produzione",
+      "institute": "fixed_allowances",
+      "variant": "funzione_a1_produzione",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 21 VIII"
+      },
+      "discriminant": "funzione_a1_produzione",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+    },
+    {
+      "id": "fixed_allowances_funzione_a1_staff",
+      "institute": "fixed_allowances",
+      "variant": "funzione_a1_staff",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 21 VIII"
+      },
+      "discriminant": "funzione_a1_staff",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+    },
+    {
+      "id": "fixed_allowances_funzione_a2_produzione",
+      "institute": "fixed_allowances",
+      "variant": "funzione_a2_produzione",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 21 VIII"
+      },
+      "discriminant": "funzione_a2_produzione",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+    },
+    {
+      "id": "fixed_allowances_funzione_a2_staff",
+      "institute": "fixed_allowances",
+      "variant": "funzione_a2_staff",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 21 VIII"
+      },
+      "discriminant": "funzione_a2_staff",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+    },
+    {
+      "id": "fixed_allowances_monoperatore",
+      "institute": "fixed_allowances",
+      "variant": "monoperatore",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 73"
+      },
+      "discriminant": "monoperatore",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/monoperatore per Art. 73, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_portalettere",
+      "institute": "fixed_allowances",
+      "variant": "portalettere",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 72"
+      },
+      "discriminant": "portalettere",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/portalettere per Art. 72, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowances_position_a1",
+      "institute": "fixed_allowances",
+      "variant": "position_a1",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 71"
+      },
+      "discriminant": "position_a1",
+      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances/position_a1 per Art. 71, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "fourteenth_month_march_and_proration",
+      "institute": "fourteenth_month",
+      "variant": "march_and_proration",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 68"
+      },
+      "discriminant": "march_and_proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 68 March 25 payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
+    },
+    {
+      "id": "health_fund_company_base",
+      "institute": "health_fund",
+      "variant": "company_base",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 79 VI"
+      },
+      "discriminant": "company_base",
+      "rule": "ccnl/poste-italiane-k700:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/company_base per Art. 79 VI, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_eligible_employees",
+      "institute": "health_fund",
+      "variant": "eligible_employees",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 21 Assistiti"
+      },
+      "discriminant": "eligible_employees",
+      "rule": "ccnl/poste-italiane-k700:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/eligible_employees per Allegato 21 Assistiti, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_employee_plus_family_contributions",
+      "institute": "health_fund",
+      "variant": "employee_plus_family_contributions",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 21"
+      },
+      "discriminant": "employee_plus_family_contributions",
+      "rule": "ccnl/poste-italiane-k700:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/employee_plus_family_contributions per Allegato 21, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_uninterrupted_contributions_during_absence",
+      "institute": "health_fund",
+      "variant": "uninterrupted_contributions_during_absence",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 21 Assenze"
+      },
+      "discriminant": "uninterrupted_contributions_during_absence",
+      "rule": "ccnl/poste-italiane-k700:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/uninterrupted_contributions_during_absence per Allegato 21 Assenze, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_maternity_and_paternity_full",
+      "institute": "maternity",
+      "variant": "maternity_and_paternity_full",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 43 IX"
+      },
+      "discriminant": "maternity_and_paternity_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_maternity_is_integrated_to_the_whole_pay",
+        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_maternity_includes_only_unit_productivity_variable_pay"
+      ],
+      "remediation": "Recheck 100% fixed and eligible unit productivity variable on amendment."
+    },
+    {
+      "id": "meal_voucher_h24",
+      "institute": "meal_voucher",
+      "variant": "h24",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 85 II"
+      },
+      "discriminant": "h24",
+      "rule": "ccnl/poste-italiane-k700:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_voucher/h24 per Art. 85 II, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "meal_voucher_long_shift",
+      "institute": "meal_voucher",
+      "variant": "long_shift",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 85 I"
+      },
+      "discriminant": "long_shift",
+      "rule": "ccnl/poste-italiane-k700:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_voucher/long_shift per Art. 85 I, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "meal_voucher_other_shift",
+      "institute": "meal_voucher",
+      "variant": "other_shift",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 85 III"
+      },
+      "discriminant": "other_shift",
+      "rule": "ccnl/poste-italiane-k700:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_voucher/other_shift per Art. 85 III, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "meal_voucher_travelling_over_eighteen_hours",
+      "institute": "meal_voucher",
+      "variant": "travelling_over_eighteen_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 75 II"
+      },
+      "discriminant": "travelling_over_eighteen_hours",
+      "rule": "ccnl/poste-italiane-k700:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_voucher/travelling_over_eighteen_hours per Art. 75 II, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "night_work_level_percentages",
+      "institute": "night_work",
+      "variant": "level_percentages",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 11"
+      },
+      "discriminant": "level_percentages",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*] holds relevant values; collect an exact poste-italiane-k700 test for night_work_level_percentages asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "night_work_pay_window_21_07",
+      "institute": "night_work",
+      "variant": "pay_window_21_07",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 31 Lavoro notturno"
+      },
+      "discriminant": "pay_window_21_07",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_NIGHT_*] holds relevant values; collect an exact poste-italiane-k700 test for night_work_pay_window_21_07 asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "on_call_eligible_functions",
+      "institute": "on_call",
+      "variant": "eligible_functions",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 3"
+      },
+      "discriminant": "eligible_functions",
+      "rule": "ccnl/poste-italiane-k700:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/eligible_functions per Allegato 3, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "on_call_intervention_minimum_hour",
+      "institute": "on_call",
+      "variant": "intervention_minimum_hour",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 33 IV b"
+      },
+      "discriminant": "intervention_minimum_hour",
+      "rule": "ccnl/poste-italiane-k700:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add on-call daily allowance and intervention calculation with eligibility, then collect test."
+    },
+    {
+      "id": "on_call_weekday",
+      "institute": "on_call",
+      "variant": "weekday",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 33 IV a"
+      },
+      "discriminant": "weekday",
+      "rule": "ccnl/poste-italiane-k700:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add on-call daily allowance and intervention calculation with eligibility, then collect test."
+    },
+    {
+      "id": "on_call_weekend_holiday",
+      "institute": "on_call",
+      "variant": "weekend_holiday",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 33 IV a"
+      },
+      "discriminant": "weekend_holiday",
+      "rule": "ccnl/poste-italiane-k700:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add on-call daily allowance and intervention calculation with eligibility, then collect test."
+    },
+    {
+      "id": "overtime_authorization",
+      "institute": "overtime",
+      "variant": "authorization",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 31 Straordinario I"
+      },
+      "discriminant": "authorization",
+      "rule": "ccnl/poste-italiane-k700:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/authorization under Art. 31 Straordinario I (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "overtime_counter_hours_front_office",
+      "institute": "overtime",
+      "variant": "counter_hours_front_office",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 16"
+      },
+      "discriminant": "counter_hours_front_office",
+      "rule": "ccnl/poste-italiane-k700:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/counter_hours_front_office per Allegato 16, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_four_rates",
+      "institute": "overtime",
+      "variant": "four_rates",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 74 II"
+      },
+      "discriminant": "four_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "15/30/30/50 rates match Art. 74; verify inclusion of 13th and 14th accrual and ex-category wage in hourly base and collect exact test."
+    },
+    {
+      "id": "overtime_minimum_callout_hour",
+      "institute": "overtime",
+      "variant": "minimum_callout_hour",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 31 Straordinario V"
+      },
+      "discriminant": "minimum_callout_hour",
+      "rule": "ccnl/poste-italiane-k700:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Minimum one paid hour for non-contiguous overtime; collect test."
+    },
+    {
+      "id": "overtime_monthly_average_shifts",
+      "institute": "overtime",
+      "variant": "monthly_average_shifts",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 30 II d"
+      },
+      "discriminant": "monthly_average_shifts",
+      "rule": "ccnl/poste-italiane-k700:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Average 36 weekly hours over shift month before recognizing overtime; collect test."
+    },
+    {
+      "id": "overtime_multiperiod_ten_percent",
+      "institute": "overtime",
+      "variant": "multiperiod_ten_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 30 III 3"
+      },
+      "discriminant": "multiperiod_ten_percent",
+      "rule": "ccnl/poste-italiane-k700:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% on above-contract multiperiod hours without ordinary overtime double count; collect test."
+    },
+    {
+      "id": "overtime_time_bank_unrecovered",
+      "institute": "overtime",
+      "variant": "time_bank_unrecovered",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 32 II"
+      },
+      "discriminant": "time_bank_unrecovered",
+      "rule": "ccnl/poste-italiane-k700:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model first 20 banked hours, elective 100, four-month rest and 15% payout if not recovered; collect test."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_four_days",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_four_days",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 IX"
+      },
+      "discriminant": "abolished_holidays_four_days",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant four days annually for abolished holidays, account for substitution with annual leave if unused; collect test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 VII-IX"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay three days of bereavement/severe disease with per-event repeats; collect test."
+    },
+    {
+      "id": "paid_leave_civil_protection",
+      "institute": "paid_leave",
+      "variant": "civil_protection",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 XIV"
+      },
+      "discriminant": "civil_protection",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eligible civil protection absences per statute; collect test."
+    },
+    {
+      "id": "paid_leave_disabled_family_care",
+      "institute": "paid_leave",
+      "variant": "disabled_family_care",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 35 B"
+      },
+      "discriminant": "disabled_family_care",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay last wage for qualifying disability family care statutory leave; collect test."
+    },
+    {
+      "id": "paid_leave_disabled_statutory",
+      "institute": "paid_leave",
+      "variant": "disabled_statutory",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 44"
+      },
+      "discriminant": "disabled_statutory",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/disabled_statutory per Art. 44, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_first_sunday_holiday",
+      "institute": "paid_leave",
+      "variant": "first_sunday_holiday",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 VI"
+      },
+      "discriminant": "first_sunday_holiday",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace first Sunday holiday 1/26 pay with one paid day plus two paid hours, expiring year-end; collect test."
+    },
+    {
+      "id": "paid_leave_military_recall",
+      "institute": "paid_leave",
+      "variant": "military_recall",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 35 C V"
+      },
+      "discriminant": "military_recall",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay salary and personal allowances first 60 military recall days, then wage differential; collect test."
+    },
+    {
+      "id": "paid_leave_organ_donation",
+      "institute": "paid_leave",
+      "variant": "organ_donation",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 XIII"
+      },
+      "discriminant": "organ_donation",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay statutory donation leave; collect test."
+    },
+    {
+      "id": "paid_leave_other_sunday_holidays",
+      "institute": "paid_leave",
+      "variant": "other_sunday_holidays",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 VII-VIII"
+      },
+      "discriminant": "other_sunday_holidays",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow elective days for other coinciding holidays with one extra hour, and extra hour for patron coincidence; collect test."
+    },
+    {
+      "id": "paid_leave_pre_2003_pir",
+      "institute": "paid_leave",
+      "variant": "pre_2003_pir",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 36 III"
+      },
+      "discriminant": "pre_2003_pir",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant pre-2003 paid individual leave 12h six-day or 14h24 five-day, expires March 31; collect test."
+    },
+    {
+      "id": "paid_leave_prenatal",
+      "institute": "paid_leave",
+      "variant": "prenatal",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 V"
+      },
+      "discriminant": "prenatal",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay documented prenatal appointment hours; collect test."
+    },
+    {
+      "id": "paid_leave_recoverable_disaster",
+      "institute": "paid_leave",
+      "variant": "recoverable_disaster",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 III"
+      },
+      "discriminant": "recoverable_disaster",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track disaster leave 72 hours and 12-month recovery; collect test."
+    },
+    {
+      "id": "paid_leave_recoverable_medical",
+      "institute": "paid_leave",
+      "variant": "recoverable_medical",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 II"
+      },
+      "discriminant": "recoverable_medical",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track medical recoverable leave 24 hours or four days annual; collect test."
+    },
+    {
+      "id": "paid_leave_recoverable_personal",
+      "institute": "paid_leave",
+      "variant": "recoverable_personal",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 I"
+      },
+      "discriminant": "recoverable_personal",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track recoverable 30 h annual personal leave and expiry/offset; collect test."
+    },
+    {
+      "id": "paid_leave_relocation_three_days",
+      "institute": "paid_leave",
+      "variant": "relocation_three_days",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38 A XIII"
+      },
+      "discriminant": "relocation_three_days",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to three relocation days for F-B; collect test."
+    },
+    {
+      "id": "paid_leave_study_150_hours_biennial",
+      "institute": "paid_leave",
+      "variant": "study_150_hours_biennial",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 42 II-III"
+      },
+      "discriminant": "study_150_hours_biennial",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant up to 150 paid study hours per biennium at fixed wage only; collect test."
+    },
+    {
+      "id": "paid_leave_violence_additional_two_months",
+      "institute": "paid_leave",
+      "variant": "violence_additional_two_months",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 35 F II"
+      },
+      "discriminant": "violence_additional_two_months",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional two months gender-violence leave at 50% previous global wage; collect test."
+    },
+    {
+      "id": "paid_leave_wedding",
+      "institute": "paid_leave",
+      "variant": "wedding",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 VI"
+      },
+      "discriminant": "wedding",
+      "rule": "ccnl/poste-italiane-k700:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 calendar days wedding/civil union leave; collect test."
+    },
+    {
+      "id": "paid_union_assembly_annual_ten_hours",
+      "institute": "paid_union_assembly",
+      "variant": "annual_ten_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 8"
+      },
+      "discriminant": "annual_ten_hours",
+      "rule": "ccnl/poste-italiane-k700:paid_union_assembly",
+      "calculation": "paid_union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the 10 paid annual assembly hours and absence recording; collect an exact test."
+    },
+    {
+      "id": "paid_union_assembly_renewal_extra_hour",
+      "institute": "paid_union_assembly",
+      "variant": "renewal_extra_hour",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 20 §3"
+      },
+      "discriminant": "renewal_extra_hour",
+      "rule": "ccnl/poste-italiane-k700:paid_union_assembly",
+      "calculation": "paid_union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_union_assembly/renewal_extra_hour per Allegato 20 §3, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "parental_leave_company_eighty_percent_two_months",
+      "institute": "parental_leave",
+      "variant": "company_eighty_percent_two_months",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 43 IX B.1"
+      },
+      "discriminant": "company_eighty_percent_two_months",
+      "rule": "ccnl/poste-italiane-k700:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay company 80% supplement for two months by parent up to child six years after statutory enhanced months; collect test."
+    },
+    {
+      "id": "parental_leave_company_thirty_percent_two_months",
+      "institute": "parental_leave",
+      "variant": "company_thirty_percent_two_months",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 43 IX B.2"
+      },
+      "discriminant": "company_thirty_percent_two_months",
+      "rule": "ccnl/poste-italiane-k700:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30% for two additional otherwise unindemnified months; collect test."
+    },
+    {
+      "id": "parental_leave_statutory_thirty_percent",
+      "institute": "parental_leave",
+      "variant": "statutory_thirty_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 43 IX A"
+      },
+      "discriminant": "statutory_thirty_percent",
+      "rule": "ccnl/poste-italiane-k700:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 30% statutory parental leave across parents with income and age rules; collect test."
+    },
+    {
+      "id": "part_time_elastic_fifteen_percent",
+      "institute": "part_time",
+      "variant": "elastic_fifteen_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 IX"
+      },
+      "discriminant": "elastic_fifteen_percent",
+      "rule": "ccnl/poste-italiane-k700:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15% for employer-initiated elastic variation inclusive of deferred pay; exclude employee-requested changes; collect test."
+    },
+    {
+      "id": "part_time_minimum_hours",
+      "institute": "part_time",
+      "variant": "minimum_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 V"
+      },
+      "discriminant": "minimum_hours",
+      "rule": "ccnl/poste-italiane-k700:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 50% minimum, 47% exceptional schedule, optional negotiated lower minimum; collect test."
+    },
+    {
+      "id": "part_time_monthly_percentage",
+      "institute": "part_time",
+      "variant": "monthly_percentage",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 XIII"
+      },
+      "discriminant": "monthly_percentage",
+      "rule": "ccnl/poste-italiane-k700:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate monthly rate from agreed annual percentage per Annex 4, not days in individual month; collect test."
+    },
+    {
+      "id": "part_time_special_elastic_eight_percent",
+      "institute": "part_time",
+      "variant": "special_elastic_eight_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 X"
+      },
+      "discriminant": "special_elastic_eight_percent",
+      "rule": "ccnl/poste-italiane-k700:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 8% plus hourly pay only for worked special-elastic days; account for already included indirect and TFR effects; collect test."
+    },
+    {
+      "id": "part_time_supplementary_fifteen_percent",
+      "institute": "part_time",
+      "variant": "supplementary_fifteen_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 XI"
+      },
+      "discriminant": "supplementary_fifteen_percent",
+      "rule": "ccnl/poste-italiane-k700:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay supplementary work through full-time limit with 15% all-in premium; collect test."
+    },
+    {
+      "id": "part_time_weekly_vertical_annual_mixed",
+      "institute": "part_time",
+      "variant": "weekly_vertical_annual_mixed",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 4"
+      },
+      "discriminant": "weekly_vertical_annual_mixed",
+      "rule": "ccnl/poste-italiane-k700:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/weekly_vertical_annual_mixed per Allegato 4, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_employer_2026",
+      "institute": "pension_fund",
+      "variant": "employer_2026",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 14"
+      },
+      "discriminant": "employer_2026",
+      "rule": "ccnl/poste-italiane-k700:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/employer_2026 per Allegato 14, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "probation_absence_pay",
+      "institute": "probation",
+      "variant": "absence_pay",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 19 V"
+      },
+      "discriminant": "absence_pay",
+      "rule": "ccnl/poste-italiane-k700:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model probation suspensions and their normal absence pay; collect test."
+    },
+    {
+      "id": "relocation_collective",
+      "institute": "relocation",
+      "variant": "collective",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 39 III"
+      },
+      "discriminant": "collective",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply individual F-B relocation allowances to collective transfers; collect test."
+    },
+    {
+      "id": "relocation_f_to_b_30_50_km",
+      "institute": "relocation",
+      "variant": "f_to_b_30_50_km",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38"
+      },
+      "discriminant": "f_to_b_30_50_km",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay four monthly wages for F-B relocation 30-50 km on family relocation, 85% if employee alone; collect test."
+    },
+    {
+      "id": "relocation_f_to_b_50_100_km",
+      "institute": "relocation",
+      "variant": "f_to_b_50_100_km",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38"
+      },
+      "discriminant": "f_to_b_50_100_km",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eight monthly wages for F-B relocation 50-100 km on family relocation; collect test."
+    },
+    {
+      "id": "relocation_quadri_100_200_km",
+      "institute": "relocation",
+      "variant": "quadri_100_200_km",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38"
+      },
+      "discriminant": "quadri_100_200_km",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eight monthly wages for quadri 100-200 km move; collect test."
+    },
+    {
+      "id": "relocation_quadri_200_300_km",
+      "institute": "relocation",
+      "variant": "quadri_200_300_km",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38"
+      },
+      "discriminant": "quadri_200_300_km",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay twelve monthly wages for quadri 200-300 km move and recover prorata if 12-month residency condition ceases; collect test."
+    },
+    {
+      "id": "relocation_quadri_30_100_km",
+      "institute": "relocation",
+      "variant": "quadri_30_100_km",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38"
+      },
+      "discriminant": "quadri_30_100_km",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay four monthly wages for quadri 30-100 km move; collect test."
+    },
+    {
+      "id": "relocation_quadri_recovery",
+      "institute": "relocation",
+      "variant": "quadri_recovery",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 38 B Dichiarazione a verbale"
+      },
+      "discriminant": "quadri_recovery",
+      "rule": "ccnl/poste-italiane-k700:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement relocation/quadri_recovery under Art. 38 B Dichiarazione a verbale (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "sickness_apprentice_one_third",
+      "institute": "sickness",
+      "variant": "apprentice_one_third",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 24 Trattamento normativo II"
+      },
+      "discriminant": "apprentice_one_third",
+      "rule": "ccnl/poste-italiane-k700:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply apprentice full fixed pay/retention 1/3 original term, 2/3 serious disease; collect test."
+    },
+    {
+      "id": "sickness_disabled_treatment_thirty_days",
+      "institute": "sickness",
+      "variant": "disabled_treatment_thirty_days",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 41 Nota a verbale"
+      },
+      "discriminant": "disabled_treatment_thirty_days",
+      "rule": "ccnl/poste-italiane-k700:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to thirty days annual disabled treatment leave under sickness rules, outside comporto; collect test."
+    },
+    {
+      "id": "sickness_fixed_term_one_fifth",
+      "institute": "sickness",
+      "variant": "fixed_term_one_fifth",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 22 XIII"
+      },
+      "discriminant": "fixed_term_one_fifth",
+      "rule": "ccnl/poste-italiane-k700:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply one-fifth contract duration for illness pay and retention, two-fifths serious disease, capped by contract expiry; collect test."
+    },
+    {
+      "id": "sickness_ordinary_609_502",
+      "institute": "sickness",
+      "variant": "ordinary_609_502",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 41 I"
+      },
+      "discriminant": "ordinary_609_502",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_ordinary_609_502 asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "sickness_part_time_vertical_comporto",
+      "institute": "sickness",
+      "variant": "part_time_vertical_comporto",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 23 XIII"
+      },
+      "discriminant": "part_time_vertical_comporto",
+      "rule": "ccnl/poste-italiane-k700:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate part-time vertical/mixed sickness retention by agreed work days; collect test."
+    },
+    {
+      "id": "sickness_special_730_full_pay",
+      "institute": "sickness",
+      "variant": "special_730_full_pay",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 41 II"
+      },
+      "discriminant": "special_730_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_special_730_full_pay asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "sunday_holiday_coincident_holiday_one_26th",
+      "institute": "sunday_holiday",
+      "variant": "coincident_holiday_one_26th",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 V"
+      },
+      "discriminant": "coincident_holiday_one_26th",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_coincident_holiday_one_26th asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "sunday_holiday_festive_special_turnist",
+      "institute": "sunday_holiday",
+      "variant": "festive_special_turnist",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 74; Allegato 11"
+      },
+      "discriminant": "festive_special_turnist",
+      "rule": "ccnl/poste-italiane-k700:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/festive_special_turnist under Art. 74; Allegato 11 (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "sunday_holiday_level_percentages",
+      "institute": "sunday_holiday",
+      "variant": "level_percentages",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 11"
+      },
+      "discriminant": "level_percentages",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*] holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_level_percentages asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "sunday_holiday_part_time",
+      "institute": "sunday_holiday",
+      "variant": "part_time",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 Dichiarazione a verbale"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/poste-italiane-k700:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/part_time under Art. 37 Dichiarazione a verbale (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "sunday_holiday_patron_transfer",
+      "institute": "sunday_holiday",
+      "variant": "patron_transfer",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 37 I"
+      },
+      "discriminant": "patron_transfer",
+      "rule": "ccnl/poste-italiane-k700:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant patron-day compensatory leave on transfer or coincidence; collect test."
+    },
+    {
+      "id": "termination_notice_apprentice_fifteen_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_fifteen_days",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 24 Preavviso I"
+      },
+      "discriminant": "apprentice_fifteen_days",
+      "rule": "ccnl/poste-italiane-k700:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 15-day notice at training end and subsequent conversion if not terminated; collect test."
+    },
+    {
+      "id": "termination_notice_death_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_indemnity",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 83 VII"
+      },
+      "discriminant": "death_indemnity",
+      "rule": "ccnl/poste-italiane-k700:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/death_indemnity per Art. 83 VII, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_dismissal_with_without_notice",
+      "institute": "termination_notice",
+      "variant": "dismissal_with_without_notice",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 54 V-VI"
+      },
+      "discriminant": "dismissal_with_without_notice",
+      "rule": "ccnl/poste-italiane-k700:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/dismissal_with_without_notice under Art. 54 V-VI (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "termination_notice_employee_half",
+      "institute": "termination_notice",
+      "variant": "employee_half",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 83 II"
+      },
+      "discriminant": "employee_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[1-1-0]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[60-1-0]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[61-1-15]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[120-1-15]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[121-2-0]"
+      ],
+      "remediation": "No additional implementation required for the tested clause."
+    },
+    {
+      "id": "termination_notice_employer_service_bands",
+      "institute": "termination_notice",
+      "variant": "employer_service_bands",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 83"
+      },
+      "discriminant": "employer_service_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-poste-italiane-k700-D]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-poste-italiane-k700-D]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-poste-italiane-k700-D]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-poste-italiane-k700-D]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-poste-italiane-k700-D]"
+      ],
+      "remediation": "No additional implementation required for the tested clause."
+    },
+    {
+      "id": "termination_notice_physical_incapacity",
+      "institute": "termination_notice",
+      "variant": "physical_incapacity",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 81 I"
+      },
+      "discriminant": "physical_incapacity",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.bands has a partial value/engine calculation; implement remaining eligibility and collect a poste-italiane-k700 clause-specific test."
+    },
+    {
+      "id": "termination_notice_post_comporto_indemnity",
+      "institute": "termination_notice",
+      "variant": "post_comporto_indemnity",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 41 IV"
+      },
+      "discriminant": "post_comporto_indemnity",
+      "rule": "ccnl/poste-italiane-k700:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice indemnity when employment ends on exhausting sickness retention; collect test."
+    },
+    {
+      "id": "termination_notice_probation_no_notice",
+      "institute": "termination_notice",
+      "variant": "probation_no_notice",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 19 VII"
+      },
+      "discriminant": "probation_no_notice",
+      "rule": "ccnl/poste-italiane-k700:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model probation termination with no notice, final TFR and accrued pay; collect test."
+    },
+    {
+      "id": "termination_notice_start_dates",
+      "institute": "termination_notice",
+      "variant": "start_dates",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 83 III"
+      },
+      "discriminant": "start_dates",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.starts",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.notice.starts holds relevant values; collect an exact poste-italiane-k700 test for termination_notice_start_dates asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "termination_tfr_included_components",
+      "institute": "termination_tfr",
+      "variant": "included_components",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 78"
+      },
+      "discriminant": "included_components",
+      "rule": "ccnl/poste-italiane-k700:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/included_components per Art. 78, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_december_and_proration",
+      "institute": "thirteenth_month",
+      "variant": "december_and_proration",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 67"
+      },
+      "discriminant": "december_and_proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 67 December payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
+    },
+    {
+      "id": "training_pay_normal_salary",
+      "institute": "training_pay",
+      "variant": "normal_salary",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 59"
+      },
+      "discriminant": "normal_salary",
+      "rule": "ccnl/poste-italiane-k700:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training_pay/normal_salary per Art. 59, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_e_to_b_hourly_day",
+      "institute": "travel_allowance",
+      "variant": "e_to_b_hourly_day",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40"
+      },
+      "discriminant": "e_to_b_hourly_day",
+      "rule": "ccnl/poste-italiane-k700:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay E-B travel 0.96 day, 1.41 night, 27.46/day; collect test."
+    },
+    {
+      "id": "travel_allowance_f_hourly_day",
+      "institute": "travel_allowance",
+      "variant": "f_hourly_day",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40"
+      },
+      "discriminant": "f_hourly_day",
+      "rule": "ccnl/poste-italiane-k700:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay level F travel 0.71 day, 1.05 night, 20.26/day; collect test."
+    },
+    {
+      "id": "travel_allowance_long_domestic_flat",
+      "institute": "travel_allowance",
+      "variant": "long_domestic_flat",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40"
+      },
+      "discriminant": "long_domestic_flat",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from holds relevant values; collect an exact poste-italiane-k700 test for travel_allowance_long_domestic_flat asserting the source value and eligibility, and implement any missing condition."
+    },
+    {
+      "id": "travel_allowance_quadri_four_ten_hours",
+      "institute": "travel_allowance",
+      "variant": "quadri_four_ten_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40"
+      },
+      "discriminant": "quadri_four_ten_hours",
+      "rule": "ccnl/poste-italiane-k700:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay A 4-10h travel at 1.32/day 1.97/night; collect test."
+    },
+    {
+      "id": "travel_allowance_quadri_ten_hours",
+      "institute": "travel_allowance",
+      "variant": "quadri_ten_hours",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40"
+      },
+      "discriminant": "quadri_ten_hours",
+      "rule": "ccnl/poste-italiane-k700:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay A 2% of minimo+contingenza per travel >=10 h, 4% foreign; collect test."
+    },
+    {
+      "id": "travel_allowance_seventh_day_uplift",
+      "institute": "travel_allowance",
+      "variant": "seventh_day_uplift",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40"
+      },
+      "discriminant": "seventh_day_uplift",
+      "rule": "ccnl/poste-italiane-k700:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay +95% after sixth >4h no-overnight journey in month except Art. 75 workers; collect test."
+    },
+    {
+      "id": "travel_allowance_travelling_staff",
+      "institute": "travel_allowance",
+      "variant": "travelling_staff",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 75 I"
+      },
+      "discriminant": "travelling_staff",
+      "rule": "ccnl/poste-italiane-k700:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/travelling_staff per Art. 75 I, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "travel_reimbursement_lodging",
+      "institute": "travel_reimbursement",
+      "variant": "lodging",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40 C"
+      },
+      "discriminant": "lodging",
+      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented lodging up to 125 or 150 exceptional; collect test."
+    },
+    {
+      "id": "travel_reimbursement_lunch_dinner",
+      "institute": "travel_reimbursement",
+      "variant": "lunch_dinner",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40 C"
+      },
+      "discriminant": "lunch_dinner",
+      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented meals 20 lunch, 35 dinner or 40 without lunch including ticket; collect test."
+    },
+    {
+      "id": "travel_reimbursement_own_vehicle",
+      "institute": "travel_reimbursement",
+      "variant": "own_vehicle",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 40 C"
+      },
+      "discriminant": "own_vehicle",
+      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse car 0.40, electric 0.23, hybrid 0.40, two-wheeler 0.15 per km; collect test."
+    },
+    {
+      "id": "travel_reimbursement_travelling_hotel",
+      "institute": "travel_reimbursement",
+      "variant": "travelling_hotel",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 75 IV"
+      },
+      "discriminant": "travelling_hotel",
+      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/travelling_hotel per Art. 75 IV, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_delegated_one_percent",
+      "institute": "union_dues",
+      "variant": "delegated_one_percent",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 11"
+      },
+      "discriminant": "delegated_one_percent",
+      "rule": "ccnl/poste-italiane-k700:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model delegated deductions at >= 1% in 2026 on minimo plus contingenza times 13; collect a test."
+    },
+    {
+      "id": "unpaid_leave_addiction_therapy_three_years",
+      "institute": "unpaid_leave",
+      "variant": "addiction_therapy_three_years",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 45 II"
+      },
+      "discriminant": "addiction_therapy_three_years",
+      "rule": "ccnl/poste-italiane-k700:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/addiction_therapy_three_years per Art. 45 II, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_family_two_years",
+      "institute": "unpaid_leave",
+      "variant": "family_two_years",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 35 A"
+      },
+      "discriminant": "family_two_years",
+      "rule": "ccnl/poste-italiane-k700:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude up to two years from pay, pensionable time and service seniority; collect test."
+    },
+    {
+      "id": "unpaid_leave_personal_ten_fifteen_days",
+      "institute": "unpaid_leave",
+      "variant": "personal_ten_fifteen_days",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 34 XV"
+      },
+      "discriminant": "personal_ten_fifteen_days",
+      "rule": "ccnl/poste-italiane-k700:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude 10/15 personal unpaid days from wages while retaining service seniority; collect test."
+    },
+    {
+      "id": "unpaid_leave_post_sickness_16_months",
+      "institute": "unpaid_leave",
+      "variant": "post_sickness_16_months",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 41 III"
+      },
+      "discriminant": "post_sickness_16_months",
+      "rule": "ccnl/poste-italiane-k700:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track once-only post-comporto 16-month unpaid leave; collect test."
+    },
+    {
+      "id": "unpaid_leave_study_eleven_months",
+      "institute": "unpaid_leave",
+      "variant": "study_eleven_months",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 42 IV-V"
+      },
+      "discriminant": "study_eleven_months",
+      "rule": "ccnl/poste-italiane-k700:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude up to eleven months training leave from wage and seniority; collect test."
+    },
+    {
+      "id": "worker_category_a1_a2_profiles",
+      "institute": "worker_category",
+      "variant": "a1_a2_profiles",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 1"
+      },
+      "discriminant": "a1_a2_profiles",
+      "rule": "ccnl/poste-italiane-k700:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/a1_a2_profiles per Allegato 1, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_lower_level",
+      "institute": "worker_category",
+      "variant": "apprentice_lower_level",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 24 Inquadramento I"
+      },
+      "discriminant": "apprentice_lower_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check lower-level pay for D/C/B destination and exclusion of A and F; collect test."
+    },
+    {
+      "id": "worker_category_b_c_profiles",
+      "institute": "worker_category",
+      "variant": "b_c_profiles",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 1"
+      },
+      "discriminant": "b_c_profiles",
+      "rule": "ccnl/poste-italiane-k700:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/b_c_profiles per Allegato 1, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_d_e_f_profiles",
+      "institute": "worker_category",
+      "variant": "d_e_f_profiles",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Allegato 1"
+      },
+      "discriminant": "d_e_f_profiles",
+      "rule": "ccnl/poste-italiane-k700:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/d_e_f_profiles per Allegato 1, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_junior_to_senior",
+      "institute": "worker_category",
+      "variant": "junior_to_senior",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 20"
+      },
+      "discriminant": "junior_to_senior",
+      "rule": "ccnl/poste-italiane-k700:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 22 months of effective junior activity to paid senior classification, reduced to six months for eligible permanent staff, with absence pauses and part-time proration; collect test."
+    },
+    {
+      "id": "worker_category_level_roles",
+      "institute": "worker_category",
+      "variant": "level_roles",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 20"
+      },
+      "discriminant": "level_roles",
+      "rule": "ccnl/poste-italiane-k700:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map Art. 20 roles to levels and collect specific test; bundle lists levels but does not calculate role classification."
+    },
+    {
+      "id": "worker_category_quadri_a1_a2",
+      "institute": "worker_category",
+      "variant": "quadri_a1_a2",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 20"
+      },
+      "discriminant": "quadri_a1_a2",
+      "rule": "ccnl/poste-italiane-k700:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map quadri A1/A2 profiles to paid positions and collect specific test."
+    },
+    {
+      "id": "workplace_injury_apprentice_half_term",
+      "institute": "workplace_injury",
+      "variant": "apprentice_half_term",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 24 Trattamento normativo II"
+      },
+      "discriminant": "apprentice_half_term",
+      "rule": "ccnl/poste-italiane-k700:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply apprentice injury paid leave and retention half original term; collect test."
+    },
+    {
+      "id": "workplace_injury_first_sixteen_months_excluded",
+      "institute": "workplace_injury",
+      "variant": "first_sixteen_months_excluded",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 50 VI"
+      },
+      "discriminant": "first_sixteen_months_excluded",
+      "rule": "ccnl/poste-italiane-k700:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/first_sixteen_months_excluded per Art. 50 VI, including eligibility and amount, and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_fixed_term_retention",
+      "institute": "workplace_injury",
+      "variant": "fixed_term_retention",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 22 XIV"
+      },
+      "discriminant": "fixed_term_retention",
+      "rule": "ccnl/poste-italiane-k700:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply injury job retention capped by contract expiry; collect test."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 50 V"
+      },
+      "discriminant": "full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_injury_pays_the_carenza_and_tops_inail_up"
+      ],
+      "remediation": "Recheck the linked 100% injury calculation on contract changes."
+    },
+    {
+      "id": "workplace_injury_inail_top_up",
+      "institute": "workplace_injury",
+      "variant": "inail_top_up",
+      "source": {
+        "document_id": "poste-italiane-k700-personal-ccnl",
+        "section": "Art. 50 V"
+      },
+      "discriminant": "inail_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_poste_insured.py::test_injury_pays_the_carenza_and_tops_inail_up"
+      ],
+      "remediation": "Recheck the linked 100% injury calculation on contract changes."
+    }
+  ]
 }
