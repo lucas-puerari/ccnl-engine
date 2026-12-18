@@ -13,6 +13,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
@@ -58,6 +60,7 @@ def _items(result: PeriodResult) -> dict[str, Decimal]:
     return {item.item_id: item.amount for item in result.pay_items}
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 def test_the_edr_is_paid_whole_in_a_month_of_sickness() -> None:
     """Five sick days, 9 to 13 March 2026: the quota is the tabellare's.
 
@@ -86,6 +89,7 @@ def test_a_holiday_on_sunday_pays_the_quota_without_the_edr() -> None:
     )
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 def test_the_edr_stays_in_the_extra_months_and_out_of_the_tfr() -> None:
     """14 mensilità: no cut for the 13th and 14th; no TFR, no absence quota."""
     ccnl = load_ccnl(_SLUG)

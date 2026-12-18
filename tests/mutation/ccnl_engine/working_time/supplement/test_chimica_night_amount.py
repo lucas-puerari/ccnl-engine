@@ -53,6 +53,7 @@ def _bands(result: PeriodResult) -> dict[str, Decimal | None]:
     }
 
 
+@pytest.mark.census("chimica-farmaceutica-federchimica")
 @pytest.mark.parametrize(
     ("month", "hours", "amount"),
     [
