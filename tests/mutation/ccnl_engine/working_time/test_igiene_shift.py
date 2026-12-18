@@ -25,6 +25,9 @@ from ccnl_engine.working_time.supplement.models import SupplementBand
 from ccnl_engine.working_time.supplement.turn import shift_pay
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
+pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")
+
+
 _DAY = date(2026, 3, 10)
 _CCNL = ("igiene-ambientale-utilitalia", "C1")
 

@@ -32,7 +32,10 @@ from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.pay.handlers import EpisodePay
 from tests.knowledge.ccnl_engine.support import regular_period
 
-pytestmark = pytest.mark.legal_scenario
+pytestmark = [
+    pytest.mark.legal_scenario,
+    pytest.mark.census("igiene-ambientale-utilitalia"),
+]
 
 _HIRED = date(2026, 1, 1)
 _ONE = Decimal(1)
