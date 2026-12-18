@@ -813,9 +813,12 @@
       "discriminant": "the lavoratori discontinui clauses of the text",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 150 for lavoratori discontinui and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_discontinuous_overtime_text.py::test_the_overtime_of_a_45_hour_week[past-the-45th-hour]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_discontinuous_overtime_text.py::test_the_overtime_of_a_45_hour_week[past-the-48th-hour]"
+      ],
+      "remediation": "Art. 150: the 45-hour normal week is stated as full_time_weekly_hours 45, which chooses the divisor 195 of art. 211 c); the overtime bands of art. 152 follow the weekly hours"
     },
     {
       "id": "overtime_lavoro_agile",
