@@ -18,6 +18,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -43,6 +45,8 @@ from ccnl_engine.inputs import (
 
 if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
+
+pytestmark = pytest.mark.census("poste-italiane-k700")
 
 _HIRED = date(2025, 1, 1)
 
