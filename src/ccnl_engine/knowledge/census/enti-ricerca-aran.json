@@ -1,5 +1,1958 @@
 {
   "schema_version": 1,
   "ccnl_id": "enti-ricerca-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_donated_days",
+      "institute": "annual_leave",
+      "variant": "donated_days",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 126, comma 1"
+      },
+      "discriminant": "donated_days",
+      "rule": "ccnl/enti-ricerca-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track donated leave above 4 weeks, transferred to eligible colleague; verify no extra monetary benefit; test."
+    },
+    {
+      "id": "annual_leave_first_three_years",
+      "institute": "annual_leave",
+      "variant": "first_three_years",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 6, commi 3-5"
+      },
+      "discriminant": "first_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has 30 days through month 35, but lacks the five-day 26-day conversion and cites the school agreement; add research-CCNL 30/26 and service-history tests."
+    },
+    {
+      "id": "annual_leave_fixed_term_prorated",
+      "institute": "annual_leave",
+      "variant": "fixed_term_prorated",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 1(a)"
+      },
+      "discriminant": "fixed_term_prorated",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Annual entitlement exists but the fixed-term proportional-accrual condition is not established by this branch; add CCNL fixed-term prorating tests."
+    },
+    {
+      "id": "annual_leave_fixed_term_three_years",
+      "institute": "annual_leave",
+      "variant": "fixed_term_three_years",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 1(a)"
+      },
+      "discriminant": "fixed_term_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 32-day tier exists, but prior-service and five-day 28-day cases for fixed-term staff are not evidenced; add exact CCNL tests."
+    },
+    {
+      "id": "annual_leave_payout_at_termination",
+      "institute": "annual_leave",
+      "variant": "payout_at_termination",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 125, comma 1"
+      },
+      "discriminant": "payout_at_termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Accrual exists; test the service-prevented-only payout at termination for this CCNL and statutory limits."
+    },
+    {
+      "id": "annual_leave_probation_exit",
+      "institute": "annual_leave",
+      "variant": "probation_exit",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 4, comma 9"
+      },
+      "discriminant": "probation_exit",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Accrual exists; verify the probation termination settlement and legal restrictions in an exact CCNL test."
+    },
+    {
+      "id": "annual_leave_radiation_recovery",
+      "institute": "annual_leave",
+      "variant": "radiation_recovery",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 6, comma 16"
+      },
+      "discriminant": "radiation_recovery",
+      "rule": "ccnl/enti-ricerca-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant 15 extra non-fractionable days to radiation-eligible workers; test."
+    },
+    {
+      "id": "annual_leave_sickness_preserves",
+      "institute": "annual_leave",
+      "variant": "sickness_preserves",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 6, comma 14"
+      },
+      "discriminant": "sickness_preserves",
+      "rule": "ccnl/enti-ricerca-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Do not reduce leave accrual for sickness and injury; test."
+    },
+    {
+      "id": "annual_leave_standard_five_six_days",
+      "institute": "annual_leave",
+      "variant": "standard_five_six_days",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 6, commi 2 e 5"
+      },
+      "discriminant": "standard_five_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/services.py",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has 32 days from month 36, but lacks the five-day 28-day conversion and cites the school agreement; add research-CCNL 32/28 tests."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 19, comma 10"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/enti-ricerca-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Scale leave days for vertical part-time, horizontal leave days unchanged but pay prorated; test."
+    },
+    {
+      "id": "back_pay_criminal_acquittal",
+      "institute": "back_pay",
+      "variant": "criminal_acquittal",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 27, comma 8"
+      },
+      "discriminant": "criminal_acquittal",
+      "rule": "ccnl/enti-ricerca-aran:back_pay",
+      "calculation": "back_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement acquittal salary reconciliation excluding presence-based payments and overtime; test."
+    },
+    {
+      "id": "back_pay_reinstatement",
+      "institute": "back_pay",
+      "variant": "reinstatement",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 28, comma 4"
+      },
+      "discriminant": "reinstatement",
+      "rule": "ccnl/enti-ricerca-aran:back_pay",
+      "calculation": "back_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement back pay following reinstatement on acquittal, excluding presence-linked pay and overtime; test."
+    },
+    {
+      "id": "base_salary_enea_historical_2009",
+      "institute": "base_salary",
+      "variant": "enea_historical_2009",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Tabelle F-G"
+      },
+      "discriminant": "enea_historical_2009",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2008–2009 ENEA grid; not a current 2026–2027 pay table. Verify a signed 2009 source before using historical back-pay amounts."
+    },
+    {
+      "id": "base_salary_historical_1999",
+      "institute": "base_salary",
+      "variant": "historical_1999",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 69-71"
+      },
+      "discriminant": "historical_1999",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "1999 base pay grid (IV–VIII), a superseded historical schedule."
+    },
+    {
+      "id": "base_salary_historical_2009",
+      "institute": "base_salary",
+      "variant": "historical_2009",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Tabelle A-B"
+      },
+      "discriminant": "historical_2009",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2008–2009 base grid IV–VIII; later salary tables supersede these rates. Verify a signed 2009 source before using historical back-pay amounts."
+    },
+    {
+      "id": "base_salary_historical_2022",
+      "institute": "base_salary",
+      "variant": "historical_2022",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 145"
+      },
+      "discriminant": "historical_2022",
+      "rule": "ccnl/enti-ricerca-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify carried-forward 2022 amounts against annex and 2026 base; test."
+    },
+    {
+      "id": "base_salary_increases_historical_2009",
+      "institute": "base_salary",
+      "variant": "increases_historical_2009",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 2"
+      },
+      "discriminant": "increases_historical_2009",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2009 historical salary increases and absorption of contractual-vacancy allowance; superseded by later tables. Verify a signed 2009 source before using historical back-pay amounts."
+    },
+    {
+      "id": "base_salary_levels_iv_viii",
+      "institute": "base_salary",
+      "variant": "levels_iv_viii",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 12; Tabelle C1, C3"
+      },
+      "discriminant": "levels_iv_viii",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare every level and date against C3; collect exact test node. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+    },
+    {
+      "id": "base_salary_researcher_historical_1999",
+      "institute": "base_salary",
+      "variant": "researcher_historical_1999",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 71-73"
+      },
+      "discriminant": "researcher_historical_1999",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "1999 researcher base grid, a superseded historical schedule."
+    },
+    {
+      "id": "base_salary_researcher_historical_2009",
+      "institute": "base_salary",
+      "variant": "researcher_historical_2009",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Tabelle D-E"
+      },
+      "discriminant": "researcher_historical_2009",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2008–2009 researcher pay grid; later tabellare supersedes these rates. Verify a signed 2009 source before using historical back-pay amounts."
+    },
+    {
+      "id": "base_salary_researchers_i_iii",
+      "institute": "base_salary",
+      "variant": "researchers_i_iii",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 12; Tabelle C2, C4"
+      },
+      "discriminant": "researchers_i_iii",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check every service band and date against C4; collect exact test node. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+    },
+    {
+      "id": "contractual_gap_statutory_advance",
+      "institute": "contractual_gap",
+      "variant": "statutory_advance",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 2, comma 6"
+      },
+      "discriminant": "statutory_advance",
+      "rule": "ccnl/enti-ricerca-aran:contractual_gap",
+      "calculation": "contractual_gap",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Establish if contractual vacancy advance remains owed in 2026-27 after the 2025-27 anticipatory agreement; if so implement 30/50% IPCA advance net of already paid tabellare and test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 24, comma 1(c)"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sanctioned fine ceiling based on four hours of remuneration; test."
+    },
+    {
+      "id": "disciplinary_deduction_four_hour_ceiling",
+      "institute": "disciplinary_deduction",
+      "variant": "four_hour_ceiling",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 27, comma 1(c)"
+      },
+      "discriminant": "four_hour_ceiling",
+      "rule": "ccnl/enti-ricerca-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify later Art. 25 supersession and calculate fine ceiling; test."
+    },
+    {
+      "id": "disciplinary_suspension_unpaid",
+      "institute": "disciplinary_suspension",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 24, comma 1(d-e)"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/enti-ricerca-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sanctioned unpaid suspension according to period imposed, up to 6 months; test."
+    },
+    {
+      "id": "disciplinary_suspension_withheld_pay",
+      "institute": "disciplinary_suspension",
+      "variant": "withheld_pay",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 27, comma 1(d)"
+      },
+      "discriminant": "withheld_pay",
+      "rule": "ccnl/enti-ricerca-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay during ordered suspension, noting supersession by Art. 25 of 2019–21; test."
+    },
+    {
+      "id": "fixed_allowance_ente",
+      "institute": "fixed_allowance",
+      "variant": "ente",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 14; Tabella C5"
+      },
+      "discriminant": "ente",
+      "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entity allowance by level including C5 increase; test."
+    },
+    {
+      "id": "fixed_allowance_entity_historical_1999",
+      "institute": "fixed_allowance",
+      "variant": "entity_historical_1999",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 69-71"
+      },
+      "discriminant": "entity_historical_1999",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "fixed_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historical 1999 entity allowance values, superseded by subsequent entity-pay tables."
+    },
+    {
+      "id": "fixed_allowance_entity_historical_2009",
+      "institute": "fixed_allowance",
+      "variant": "entity_historical_2009",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 6; Tabella C"
+      },
+      "discriminant": "entity_historical_2009",
+      "rule": "historical rates not in src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels",
+      "calculation": "fixed_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2009 national entity allowance increments, superseded by later tables. Verify a signed 2009 source before using historical back-pay amounts."
+    },
+    {
+      "id": "fixed_allowance_entity_legacy_differential",
+      "institute": "fixed_allowance",
+      "variant": "entity_legacy_differential",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 44, comma 3"
+      },
+      "discriminant": "entity_legacy_differential",
+      "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pre-1996 individually higher entity allowance differential not absorbed by later national increases; test."
+    },
+    {
+      "id": "fixed_allowance_entity_legacy_june",
+      "institute": "fixed_allowance",
+      "variant": "entity_legacy_june",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 44, commi 1-2"
+      },
+      "discriminant": "entity_legacy_june",
+      "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify survival and schedule of annual entity allowance in June plus 12 monthly component under later signed clauses; test."
+    },
+    {
+      "id": "fixed_allowance_historical_2022",
+      "institute": "fixed_allowance",
+      "variant": "historical_2022",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 147"
+      },
+      "discriminant": "historical_2022",
+      "rule": "ccnl/enti-ricerca-aran:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry 2022 entity and valorization allowances into 2026 calculations; test."
+    },
+    {
+      "id": "fixed_allowance_valorizzazione",
+      "institute": "fixed_allowance",
+      "variant": "valorizzazione",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 14; Tabella C6"
+      },
+      "discriminant": "valorizzazione",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances[IND_VALORIZZAZIONE].monthly",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare monthly amount by level and 2027 start against C6; collect test. Add a collected exact-CCNL test comparing the complete 2026–2027 text matrix."
+    },
+    {
+      "id": "meal_benefit_agile_eligibility",
+      "institute": "meal_benefit",
+      "variant": "agile_eligibility",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 3, comma 3-bis"
+      },
+      "discriminant": "agile_eligibility",
+      "rule": "ccnl/enti-ricerca-aran:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal-voucher eligibility on agile days using conventional ordinary hours; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "meal_benefit_ordinary_six_hours",
+      "institute": "meal_benefit",
+      "variant": "ordinary_six_hours",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 5, comma 2"
+      },
+      "discriminant": "ordinary_six_hours",
+      "rule": "ccnl/enti-ricerca-aran:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Eligibility for meal voucher on ordinary workday over six hours with break; test."
+    },
+    {
+      "id": "meal_benefit_overtime_three_hours",
+      "institute": "meal_benefit",
+      "variant": "overtime_three_hours",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 5, comma 3"
+      },
+      "discriminant": "overtime_three_hours",
+      "rule": "ccnl/enti-ricerca-aran:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add eligibility for >=3 immediate overtime hours with break; test."
+    },
+    {
+      "id": "night_premium_local_rate",
+      "institute": "night_premium",
+      "variant": "local_rate",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 25"
+      },
+      "discriminant": "local_rate",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "night_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed source and negotiated local night rate; compute only when applicable and test exact CCNL."
+    },
+    {
+      "id": "overtime_agile_no_overtime",
+      "institute": "overtime",
+      "variant": "agile_no_overtime",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 14"
+      },
+      "discriminant": "agile_no_overtime",
+      "rule": "no computing bundle path; signed clause",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the prohibition of overtime on agile-work days; add exact CCNL tests."
+    },
+    {
+      "id": "overtime_compensatory_bank",
+      "institute": "overtime",
+      "variant": "compensatory_bank",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 49, commi 1-3"
+      },
+      "discriminant": "compensatory_bank",
+      "rule": "ccnl/enti-ricerca-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bank authorized overtime on request and pay if service prevents compensatory rest by next quarter; test."
+    },
+    {
+      "id": "overtime_individual_200_hour_ceiling",
+      "institute": "overtime",
+      "variant": "individual_200_hour_ceiling",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 34, comma 3(o)"
+      },
+      "discriminant": "individual_200_hour_ceiling",
+      "rule": "ccnl/enti-ricerca-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce 200-hour annual overtime ceiling except individually bargained exceptional derogations; test."
+    },
+    {
+      "id": "overtime_supplemental_part_time",
+      "institute": "overtime",
+      "variant": "supplemental_part_time",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 19, comma 15"
+      },
+      "discriminant": "supplemental_part_time",
+      "rule": "ccnl/enti-ricerca-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply overtime rate for supplementary hours of horizontal part-time, subject to later terms; test."
+    },
+    {
+      "id": "overtime_vertical_part_time",
+      "institute": "overtime",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 19, comma 14"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/enti-ricerca-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow eligible vertical part-time overtime; test."
+    },
+    {
+      "id": "paid_leave_bereavement_three_days",
+      "institute": "paid_leave",
+      "variant": "bereavement_three_days",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 127, comma 1(b)"
+      },
+      "discriminant": "bereavement_three_days",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three paid bereavement days per death within 7 working days; test."
+    },
+    {
+      "id": "paid_leave_birth_three_days",
+      "institute": "paid_leave",
+      "variant": "birth_three_days",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 8, comma 1"
+      },
+      "discriminant": "birth_three_days",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check supersession of 3 days for birth/personal grounds by Art. 128 18 hours; test applicable branch."
+    },
+    {
+      "id": "paid_leave_disability_18_hours_month",
+      "institute": "paid_leave",
+      "variant": "disability_18_hours_month",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 129, comma 1"
+      },
+      "discriminant": "disability_18_hours_month",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disability caregiving leave 3 days or 18 monthly hours; test."
+    },
+    {
+      "id": "paid_leave_exams_eight_days",
+      "institute": "paid_leave",
+      "variant": "exams_eight_days",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 127, comma 1(a)"
+      },
+      "discriminant": "exams_eight_days",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eight paid exam/competition days annually; test."
+    },
+    {
+      "id": "paid_leave_fixed_term_six_months",
+      "institute": "paid_leave",
+      "variant": "fixed_term_six_months",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 1(e-f)"
+      },
+      "discriminant": "fixed_term_six_months",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate eligible paid leave for >=6 month term contracts, round >=0.5 upwards; test."
+    },
+    {
+      "id": "paid_leave_grave_illness_three_days",
+      "institute": "paid_leave",
+      "variant": "grave_illness_three_days",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 8, comma 1"
+      },
+      "discriminant": "grave_illness_three_days",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant three paid days per year for documented serious family illness; test."
+    },
+    {
+      "id": "paid_leave_marriage_fifteen_days",
+      "institute": "paid_leave",
+      "variant": "marriage_fifteen_days",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 127, comma 2"
+      },
+      "discriminant": "marriage_fifteen_days",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 consecutive paid marriage leave days, eligibility timing; test."
+    },
+    {
+      "id": "paid_leave_medical_visits_18_hours",
+      "institute": "paid_leave",
+      "variant": "medical_visits_18_hours",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 130, commi 1-7"
+      },
+      "discriminant": "medical_visits_18_hours",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 18 annual medical visit hours pro rata part time, daily/hourly modes; test."
+    },
+    {
+      "id": "paid_leave_personal_18_hours",
+      "institute": "paid_leave",
+      "variant": "personal_18_hours",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 128, commi 1-4"
+      },
+      "discriminant": "personal_18_hours",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 18 annual paid personal/family leave hours prorated for part time, excluding overtime; test."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 16, comma 1"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/enti-ricerca-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 150 paid study hours per worker and eligibility; test."
+    },
+    {
+      "id": "parental_leave_child_sickness_thirty_days",
+      "institute": "parental_leave",
+      "variant": "child_sickness_thirty_days",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 9, comma 5"
+      },
+      "discriminant": "child_sickness_thirty_days",
+      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 30 days per child-year before third birthday; test."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 132, commi 3-4"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay first 30 parental days in full shared across parents, and 30 paid child sickness days per year until age three; test."
+    },
+    {
+      "id": "parental_leave_hourly_six_hours",
+      "institute": "parental_leave",
+      "variant": "hourly_six_hours",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 132, comma 8"
+      },
+      "discriminant": "hourly_six_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.parental_hourly; engine: src/ccnl_engine/absence/insured/parental/hourly/handlers.py",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Six hours and part-time scaling are recorded; add exact research-CCNL parental-hour tests including minimum one hour and leave accrual."
+    },
+    {
+      "id": "parental_leave_maternity_full_pay",
+      "institute": "parental_leave",
+      "variant": "maternity_full_pay",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 132, comma 2"
+      },
+      "discriminant": "maternity_full_pay",
+      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full monthly fixed salary, thirteenth and recurring accessory pay on maternity/paternity; exclude overtime and hardship; test."
+    },
+    {
+      "id": "parental_leave_multiple_birth_rest",
+      "institute": "parental_leave",
+      "variant": "multiple_birth_rest",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 9, comma 9"
+      },
+      "discriminant": "multiple_birth_rest",
+      "rule": "ccnl/enti-ricerca-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Double statutory nursing breaks for multiple births; test."
+    },
+    {
+      "id": "part_time_prorated_pay",
+      "institute": "part_time",
+      "variant": "prorated_pay",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 19, comma 9"
+      },
+      "discriminant": "prorated_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#levels.base_salary.periods; engine: src/ccnl_engine/employment/fact/services.py",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Base salary is consumed; add an exact CCNL test of horizontal/vertical part-time proration and each relevant pay component."
+    },
+    {
+      "id": "pay_components_fundamental_accessory",
+      "institute": "pay_components",
+      "variant": "fundamental_accessory",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 38"
+      },
+      "discriminant": "fundamental_accessory",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "pay_components",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed source; represent fundamental and accessory remuneration distinctly and test payroll/TFR treatment."
+    },
+    {
+      "id": "pension_fund_perseo_sirio",
+      "institute": "pension_fund",
+      "variant": "perseo_sirio",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 22"
+      },
+      "discriminant": "perseo_sirio",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#parameters.employer_funds[PERSEO_SIRIO]; engine: src/ccnl_engine/pension_fund/rules.py",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
+      ],
+      "remediation": "1% employee and 1% employer on TFR base match Art. 22. Exact CCNL pytest node collected (not run)."
+    },
+    {
+      "id": "performance_bonus_historic_local_distribution",
+      "institute": "performance_bonus",
+      "variant": "historic_local_distribution",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 45, commi 1-4"
+      },
+      "discriminant": "historic_local_distribution",
+      "rule": "ccnl/enti-ricerca-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm supersession of old local productivity ratios; pay only according to actual current entity agreement; test."
+    },
+    {
+      "id": "performance_bonus_top_rating_minimum",
+      "institute": "performance_bonus",
+      "variant": "top_rating_minimum",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 19, commi 1-4"
+      },
+      "discriminant": "top_rating_minimum",
+      "rule": "ccnl/enti-ricerca-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement floor 30% of average award conditional on local bargain and top rating, excluding researchers and technologists under comma 4; test."
+    },
+    {
+      "id": "personal_allowance_preserved_1989",
+      "institute": "personal_allowance",
+      "variant": "preserved_1989",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 57 bis, comma 1"
+      },
+      "discriminant": "preserved_1989",
+      "rule": "ccnl/enti-ricerca-aran:personal_allowance",
+      "calculation": "personal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Resolve preserved personal allowance, qualifying cohort and employer-specific increases; test."
+    },
+    {
+      "id": "personal_allowance_preserved_historical_directors",
+      "institute": "personal_allowance",
+      "variant": "preserved_historical_directors",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 40, comma 4"
+      },
+      "discriminant": "preserved_historical_directors",
+      "rule": "ccnl/enti-ricerca-aran:personal_allowance",
+      "calculation": "personal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track individually preserved ad-personam salary for former director/inspector cohort; test."
+    },
+    {
+      "id": "position_allowance_legacy_iv_v",
+      "institute": "position_allowance",
+      "variant": "legacy_iv_v",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 46"
+      },
+      "discriminant": "legacy_iv_v",
+      "rule": "ccnl/enti-ricerca-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify still applicable 1996 IV/V position allowance and later revisions, require actual individual appointment; test."
+    },
+    {
+      "id": "precautionary_allowance_criminal_half_salary",
+      "institute": "precautionary_allowance",
+      "variant": "criminal_half_salary",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 27, comma 7"
+      },
+      "discriminant": "criminal_half_salary",
+      "rule": "ccnl/enti-ricerca-aran:precautionary_allowance",
+      "calculation": "precautionary_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% tabellare plus eligible family allowances and RIA during criminal suspension; test."
+    },
+    {
+      "id": "precautionary_suspension_paid",
+      "institute": "precautionary_suspension",
+      "variant": "paid",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 26, comma 1"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/enti-ricerca-aran:precautionary_suspension",
+      "calculation": "precautionary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve full salary during precautionary disciplinary removal (up to 30 days), reconcile any later penalty; test."
+    },
+    {
+      "id": "project_bonus_external_project",
+      "institute": "project_bonus",
+      "variant": "external_project",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 19"
+      },
+      "discriminant": "external_project",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "project_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify a signed source and local project fund net of expenses; implement eligible worker distribution and exact CCNL tests."
+    },
+    {
+      "id": "protected_leave_violence_paid",
+      "institute": "protected_leave",
+      "variant": "violence_paid",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 17, comma 3"
+      },
+      "discriminant": "violence_paid",
+      "rule": "ccnl/enti-ricerca-aran:protected_leave",
+      "calculation": "protected_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 120 working days of violence-protection leave at maternity-leave rate; implement hourly and daily use; test."
+    },
+    {
+      "id": "radiation_allowance_eligible",
+      "institute": "radiation_allowance",
+      "variant": "eligible",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 47"
+      },
+      "discriminant": "eligible",
+      "rule": "ccnl/enti-ricerca-aran:radiation_allowance",
+      "calculation": "radiation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Resolve referenced radiation allowance rates and eligibility in DPR 171/1991; test."
+    },
+    {
+      "id": "rehabilitation_leave_recovery",
+      "institute": "rehabilitation_leave",
+      "variant": "recovery",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 18 bis, comma 1"
+      },
+      "discriminant": "recovery",
+      "rule": "ccnl/enti-ricerca-aran:rehabilitation_leave",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant paid rehabilitation up to two hours/day; apply sickness pay staging if applicable; test."
+    },
+    {
+      "id": "research_leave_foreign_institution",
+      "institute": "research_leave",
+      "variant": "foreign_institution",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 139, comma 1"
+      },
+      "discriminant": "foreign_institution",
+      "rule": "ccnl/enti-ricerca-aran:research_leave",
+      "calculation": "research_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve fixed salary if host pays below 75% of mission lump sum for research leave up to 5 years per 10; test."
+    },
+    {
+      "id": "researcher_allowance_special",
+      "institute": "researcher_allowance",
+      "variant": "special",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 9"
+      },
+      "discriminant": "special",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "researcher_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm surviving signed provision and entity-specific measure; implement eligible researcher responsibility pay and test."
+    },
+    {
+      "id": "researcher_ivp_historical_2009",
+      "institute": "researcher_ivp",
+      "variant": "historical_2009",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 15; Tabelle N e G"
+      },
+      "discriminant": "historical_2009",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "researcher_ivp",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify the signed 2009 IVP clause and survival of the 119.30/99.16/85.22 monthly x13 rates and later additions; implement any preserved entitlement and test exact CCNL, without conflating IVP with the 2027 valorization allowance."
+    },
+    {
+      "id": "researcher_progression_accelerated",
+      "institute": "researcher_progression",
+      "variant": "accelerated",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 16 / Art. 8"
+      },
+      "discriminant": "accelerated",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "researcher_progression",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm continued application with signed 2009 source; implement researcher accelerated progression and exact CCNL tests."
+    },
+    {
+      "id": "responsibility_allowance_local",
+      "institute": "responsibility_allowance",
+      "variant": "local",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 10"
+      },
+      "discriminant": "local",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "responsibility_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed source and employer-specific allowance value; implement eligible positions and exact CCNL tests."
+    },
+    {
+      "id": "seniority_fixed_term_prior_service",
+      "institute": "seniority",
+      "variant": "fixed_term_prior_service",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 7"
+      },
+      "discriminant": "fixed_term_prior_service",
+      "rule": "ccnl/enti-ricerca-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count earlier same-entity fixed-term service towards contractual seniority; test."
+    },
+    {
+      "id": "seniority_iv_ix_progression",
+      "institute": "seniority",
+      "variant": "iv_ix_progression",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 53, commi 1-2"
+      },
+      "discriminant": "iv_ix_progression",
+      "rule": "ccnl/enti-ricerca-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify residual level IV–VIII progression criteria and amounts against later reclassification; test."
+    },
+    {
+      "id": "seniority_preserved_ria",
+      "institute": "seniority",
+      "variant": "preserved_ria",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 38, comma 1(A)(2)"
+      },
+      "discriminant": "preserved_ria",
+      "rule": "ccnl/enti-ricerca-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve individual pre-1996 RIA and applicable historical additions for eligible cohort; test."
+    },
+    {
+      "id": "shift_premium_holiday_fifty",
+      "institute": "shift_premium",
+      "variant": "holiday_fifty",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 47, comma 2"
+      },
+      "discriminant": "holiday_fifty",
+      "rule": "ccnl/enti-ricerca-aran:shift_premium",
+      "calculation": "shift_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% of overtime hourly measure on holiday shifts; test."
+    },
+    {
+      "id": "shift_premium_night_holiday_eighty",
+      "institute": "shift_premium",
+      "variant": "night_holiday_eighty",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 47, commi 2-3"
+      },
+      "discriminant": "night_holiday_eighty",
+      "rule": "ccnl/enti-ricerca-aran:shift_premium",
+      "calculation": "shift_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 80% of overtime hourly measure on night+holiday shifts, night 22:00–06:00, cap ten night shifts/month; test."
+    },
+    {
+      "id": "shift_premium_weekday_twenty",
+      "institute": "shift_premium",
+      "variant": "weekday_twenty",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 47, comma 2"
+      },
+      "discriminant": "weekday_twenty",
+      "rule": "ccnl/enti-ricerca-aran:shift_premium",
+      "calculation": "shift_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 20% of overtime hourly measure for ordinary shift; test."
+    },
+    {
+      "id": "sickness_day_hospital_equivalent",
+      "institute": "sickness",
+      "variant": "day_hospital_equivalent",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 131"
+      },
+      "discriminant": "day_hospital_equivalent",
+      "rule": "ccnl/enti-ricerca-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Treat day hospital, approved domiciliary admission, day surgery and preadmission as hospital admission for sickness pay; test."
+    },
+    {
+      "id": "sickness_eighteen_month_comporto",
+      "institute": "sickness",
+      "variant": "eighteen_month_comporto",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 17, comma 1"
+      },
+      "discriminant": "eighteen_month_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands; engine: src/ccnl_engine/sickness/services.py",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "540 days are present, but provenance is for school and 3-year aggregation/contract-specific handling are unproven; add exact research-CCNL tests."
+    },
+    {
+      "id": "sickness_fixed_term_proportional",
+      "institute": "sickness",
+      "variant": "fixed_term_proportional",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 1(b)"
+      },
+      "discriminant": "fixed_term_proportional",
+      "rule": "ccnl/enti-ricerca-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate term-worker illness/injury paid durations and full pay for under two months; test."
+    },
+    {
+      "id": "sickness_medical_visits_hourly_exception",
+      "institute": "sickness",
+      "variant": "medical_visits_hourly_exception",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 130, comma 3(b)"
+      },
+      "discriminant": "medical_visits_hourly_exception",
+      "rule": "ccnl/enti-ricerca-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Hourly medical visits exempt from initial 10-day sickness accessory pay deduction; daily visits are not; test."
+    },
+    {
+      "id": "sickness_severe_pathology_full",
+      "institute": "sickness",
+      "variant": "severe_pathology_full",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 17, comma 3"
+      },
+      "discriminant": "severe_pathology_full",
+      "rule": "ccnl/enti-ricerca-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full pay for severe-pathology treatment/hospital stay outside ordinary sickness count; test."
+    },
+    {
+      "id": "sickness_staged_pay",
+      "institute": "sickness",
+      "variant": "staged_pay",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 17, comma 9"
+      },
+      "discriminant": "staged_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands[0].steps; engine: src/ccnl_engine/sickness/services.py",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "270 full, 90 at 90%, 180 at 50% are modeled from school provenance; verify boundaries and research-specific entitlement in exact CCNL tests."
+    },
+    {
+      "id": "termination_notice_accrued_increases",
+      "institute": "termination_notice",
+      "variant": "accrued_increases",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 13, comma 2"
+      },
+      "discriminant": "accrued_increases",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify notice indemnity basis includes only increases accrued by termination; test boundaries."
+    },
+    {
+      "id": "termination_notice_death_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_indemnity",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 24, comma 3"
+      },
+      "discriminant": "death_indemnity",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay beneficiaries notice indemnity on death; test."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 4"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate term-worker notice one per 15 days, cap 30, half for resignations; test."
+    },
+    {
+      "id": "termination_notice_fixed_term_expiry",
+      "institute": "termination_notice",
+      "variant": "fixed_term_expiry",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 141, comma 11"
+      },
+      "discriminant": "fixed_term_expiry",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exempt expiry or replacement-return from notice pay; test."
+    },
+    {
+      "id": "termination_notice_ill_health",
+      "institute": "termination_notice",
+      "variant": "ill_health",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 17, comma 5"
+      },
+      "discriminant": "ill_health",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice indemnity on eligible medical inability discharge; test."
+    },
+    {
+      "id": "termination_notice_leave_restriction",
+      "institute": "termination_notice",
+      "variant": "leave_restriction",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 25"
+      },
+      "discriminant": "leave_restriction",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed Art. 25; enforce restrictions on taking leave during notice and test."
+    },
+    {
+      "id": "termination_notice_no_return_from_leave",
+      "institute": "termination_notice",
+      "variant": "no_return_from_leave",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 15, comma 3"
+      },
+      "discriminant": "no_return_from_leave",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No employer notice indemnity when employee fails to return from leave; test."
+    },
+    {
+      "id": "termination_notice_probation_waiver",
+      "institute": "termination_notice",
+      "variant": "probation_waiver",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 124, comma 6"
+      },
+      "discriminant": "probation_waiver",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude substitute notice for probation-period exit after half of probation; test."
+    },
+    {
+      "id": "termination_notice_retirement_exemption",
+      "institute": "termination_notice",
+      "variant": "retirement_exemption",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 24, comma 3"
+      },
+      "discriminant": "retirement_exemption",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exempt automatic retirement from employer notice indemnity; test."
+    },
+    {
+      "id": "termination_notice_two_three_four_months",
+      "institute": "termination_notice",
+      "variant": "two_three_four_months",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 25, commi 1-4"
+      },
+      "discriminant": "two_three_four_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.notice.bands; engine: src/ccnl_engine/termination/notice/band/rules.py",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Exact collected node tests only dismissal after 10 years: tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[enti-ricerca-aran-VII-121-dismissal-4-0-None]. Add exact CCNL tests for 5/10-year boundaries, half-length resignations and first/16th start; resignation is not bundled."
+    },
+    {
+      "id": "termination_tfr_accrued_increases",
+      "institute": "termination_tfr",
+      "variant": "accrued_increases",
+      "source": {
+        "document_id": "ccnl-ir-2025-2027",
+        "section": "Art. 13, comma 2"
+      },
+      "discriminant": "accrued_increases",
+      "rule": "ccnl/enti-ricerca-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate TFR using only salary increases accrued by termination date; test boundaries."
+    },
+    {
+      "id": "thirteenth_month_disability_leave",
+      "institute": "thirteenth_month",
+      "variant": "disability_leave",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 129, comma 1"
+      },
+      "discriminant": "disability_leave",
+      "rule": "ccnl/enti-ricerca-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ensure disability leave counts towards thirteenth and annual leave; test."
+    },
+    {
+      "id": "thirteenth_month_probation_exit",
+      "institute": "thirteenth_month",
+      "variant": "probation_exit",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 124, comma 9"
+      },
+      "discriminant": "probation_exit",
+      "rule": "ccnl/enti-ricerca-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay accrued thirteenth at probation exit; test."
+    },
+    {
+      "id": "thirteenth_month_violence_leave",
+      "institute": "thirteenth_month",
+      "variant": "violence_leave",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 17, comma 4"
+      },
+      "discriminant": "violence_leave",
+      "rule": "ccnl/enti-ricerca-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count violence-protection leave towards thirteenth month and annual leave; test."
+    },
+    {
+      "id": "training_pay_course_instructor",
+      "institute": "training_pay",
+      "variant": "course_instructor",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 51, comma 13"
+      },
+      "discriminant": "course_instructor",
+      "rule": "ccnl/enti-ricerca-aran:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify post-euro conversion/current local revisions; calculate outside-hour teaching compensation and 40% during hours; test."
+    },
+    {
+      "id": "training_pay_researcher_instructor",
+      "institute": "training_pay",
+      "variant": "researcher_instructor",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 61, comma 8"
+      },
+      "discriminant": "researcher_instructor",
+      "rule": "ccnl/enti-ricerca-aran:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify post-euro applicable rates and employer-specific adjustment for researcher instructor pay; test."
+    },
+    {
+      "id": "transfer_pay",
+      "institute": "transfer",
+      "variant": "pay",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 6"
+      },
+      "discriminant": "pay",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "transfer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed transfer clause, preserve applicable pay on transfer and add exact CCNL tests."
+    },
+    {
+      "id": "transfer_personal_differential",
+      "institute": "transfer",
+      "variant": "personal_differential",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 6"
+      },
+      "discriminant": "personal_differential",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "transfer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed source and transfer-specific absorbable preserved pay; add exact CCNL tests."
+    },
+    {
+      "id": "travel_reimbursement_inspection_km",
+      "institute": "travel_reimbursement",
+      "variant": "inspection_km",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 47, comma 5"
+      },
+      "discriminant": "inspection_km",
+      "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply DPR 171/1991 per-km allowance to qualifying inspection locations within 30km; test."
+    },
+    {
+      "id": "travel_reimbursement_interrupted_leave",
+      "institute": "travel_reimbursement",
+      "variant": "interrupted_leave",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 6, comma 11"
+      },
+      "discriminant": "interrupted_leave",
+      "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented travel and prepaid vacation after service recall; test."
+    },
+    {
+      "id": "travel_reimbursement_remote_shift_km",
+      "institute": "travel_reimbursement",
+      "variant": "remote_shift_km",
+      "source": {
+        "document_id": "ccnl-ricerca-1994-1997",
+        "section": "Art. 47, comma 4"
+      },
+      "discriminant": "remote_shift_km",
+      "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply referenced DPR 171/1991 per-km allowance for non-public-transport remote shift locations; test."
+    },
+    {
+      "id": "travel_reimbursement_researcher_training",
+      "institute": "travel_reimbursement",
+      "variant": "researcher_training",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 61, comma 5"
+      },
+      "discriminant": "researcher_training",
+      "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply mission compensation and approved stay contribution during research training away from headquarters; test."
+    },
+    {
+      "id": "travel_reimbursement_training_trip",
+      "institute": "travel_reimbursement",
+      "variant": "training_trip",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 51, comma 9"
+      },
+      "discriminant": "training_trip",
+      "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay authorized training travel and mission entitlements on applicable conditions; test."
+    },
+    {
+      "id": "union_detachment_pay_continued",
+      "institute": "union_detachment_pay",
+      "variant": "continued",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 40"
+      },
+      "discriminant": "continued",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "union_detachment_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm signed source; implement continued fixed pay during union detachment and test."
+    },
+    {
+      "id": "union_dues_voluntary_payroll_deduction",
+      "institute": "union_dues",
+      "variant": "voluntary_payroll_deduction",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 44, commi 1-4"
+      },
+      "discriminant": "voluntary_payroll_deduction",
+      "rule": "ccnl/enti-ricerca-aran:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct consented union contributions at the individually delegated rate; test."
+    },
+    {
+      "id": "union_leave_fixed_pay",
+      "institute": "union_leave",
+      "variant": "fixed_pay",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 47 bis, comma 1"
+      },
+      "discriminant": "fixed_pay",
+      "rule": "ccnl/enti-ricerca-aran:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain fixed and recurring pay on qualifying union leave; test."
+    },
+    {
+      "id": "unpaid_leave_family_recovery",
+      "institute": "unpaid_leave",
+      "variant": "family_recovery",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 18 bis, comma 2"
+      },
+      "discriminant": "family_recovery",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay during family-member recovery leave; test."
+    },
+    {
+      "id": "unpaid_leave_fixed_term_ten_days",
+      "institute": "unpaid_leave",
+      "variant": "fixed_term_ten_days",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 1(d)"
+      },
+      "discriminant": "fixed_term_ten_days",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify the signed fixed-term leave provision; implement 10-day unpaid entitlement and test."
+    },
+    {
+      "id": "unpaid_leave_personal_twelve_months",
+      "institute": "unpaid_leave",
+      "variant": "personal_twelve_months",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 12, comma 1"
+      },
+      "discriminant": "personal_twelve_months",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay and seniority for approved personal leave max 12 months in three years; test."
+    },
+    {
+      "id": "unpaid_leave_phd_scholarship",
+      "institute": "unpaid_leave",
+      "variant": "phd_scholarship",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 13"
+      },
+      "discriminant": "phd_scholarship",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay on PhD/scholarship leave, subject to statutory changes; test."
+    },
+    {
+      "id": "unpaid_leave_spouse_abroad",
+      "institute": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 14, comma 2"
+      },
+      "discriminant": "spouse_abroad",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay for spouse-abroad leave; test."
+    },
+    {
+      "id": "unpaid_leave_study_or_other_work",
+      "institute": "unpaid_leave",
+      "variant": "study_or_other_work",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 133"
+      },
+      "discriminant": "study_or_other_work",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold salary during approved doctoral study or alternative work unpaid leave; test."
+    },
+    {
+      "id": "unpaid_leave_unrecouped_short_permits",
+      "institute": "unpaid_leave",
+      "variant": "unrecouped_short_permits",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 50, comma 3"
+      },
+      "discriminant": "unrecouped_short_permits",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct unrecouped short leaves, subject to later Art. 135; test."
+    },
+    {
+      "id": "unpaid_leave_unrecovered_hours_iv_viii",
+      "institute": "unpaid_leave",
+      "variant": "unrecovered_hours_iv_viii",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 135, comma 3"
+      },
+      "discriminant": "unrecovered_hours_iv_viii",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold proportionate pay for unrecouped hourly leave up to 36h/year for levels IV–VIII; test."
+    },
+    {
+      "id": "weekly_rest_ordinary",
+      "institute": "weekly_rest",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aran-ricerca-2017-unsigned",
+        "section": "Art. 48"
+      },
+      "discriminant": "ordinary",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "weekly_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify signed clause and implement weekly rest/scheduling effect on payroll; add exact CCNL tests."
+    },
+    {
+      "id": "working_time_authorized_travel_iv_viii",
+      "institute": "working_time",
+      "variant": "authorized_travel_iv_viii",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 136"
+      },
+      "discriminant": "authorized_travel_iv_viii",
+      "rule": "ccnl/enti-ricerca-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count authorized travel from workplace to external work location as worked time, affecting overtime; test."
+    },
+    {
+      "id": "working_time_hours_36_iv_ix",
+      "institute": "working_time",
+      "variant": "hours_36_iv_ix",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 48, comma 1"
+      },
+      "discriminant": "hours_36_iv_ix",
+      "rule": "ccnl/enti-ricerca-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Set ordinary IV–VIII weekly hours to 36; test."
+    },
+    {
+      "id": "working_time_researcher_compensatory_22days",
+      "institute": "working_time",
+      "variant": "researcher_compensatory_22days",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 58, comma 5"
+      },
+      "discriminant": "researcher_compensatory_22days",
+      "rule": "ccnl/enti-ricerca-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow up to 22 compensatory days from researchers excess hours, with 20-hour negative balance ceiling; test."
+    },
+    {
+      "id": "working_time_researcher_negative_20_hours",
+      "institute": "working_time",
+      "variant": "researcher_negative_20_hours",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 58, comma 5"
+      },
+      "discriminant": "researcher_negative_20_hours",
+      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed 20-hour negative balance and recovery in the next reference period; add exact CCNL tests."
+    },
+    {
+      "id": "working_time_researcher_quarter_average",
+      "institute": "working_time",
+      "variant": "researcher_quarter_average",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 58, comma 1"
+      },
+      "discriminant": "researcher_quarter_average",
+      "rule": "ccnl/enti-ricerca-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 36h/week averaged quarterly for researchers and technologists; test."
+    },
+    {
+      "id": "working_time_shift_35_hours",
+      "institute": "working_time",
+      "variant": "shift_35_hours",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 48, comma 5"
+      },
+      "discriminant": "shift_35_hours",
+      "rule": "ccnl/enti-ricerca-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 35 weekly hours for approved multi-shift arrangements subject to collective integration; test."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 18, comma 1"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/enti-ricerca-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full fixed sickness-referenced pay until injury recovery; test."
+    }
+  ]
 }

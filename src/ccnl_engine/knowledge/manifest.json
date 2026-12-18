@@ -3421,7 +3421,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "369e6c1325dc19a3aaebd5cba34712c52a9187799ebcef29cf2a0cdcde579e5d",
+      "source_hash": "a78f497b09e4a9466e7231c90bdbfee3f46a21cad21c65a68a4da8c162769243",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/enti-ricerca-aran.json.gz",

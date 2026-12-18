@@ -371,6 +371,7 @@ def test_the_complete_ccnls() -> None:
         "edilizia-ance",
         "edilizia-ance-impiegati",
         "elettrico-elettricita-futura",
+        "enti-ricerca-aran",
         "farmacie-private-h121",
         "funzioni-centrali-aran",
         "funzioni-locali-aran",
