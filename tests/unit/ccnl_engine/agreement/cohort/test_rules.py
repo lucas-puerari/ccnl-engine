@@ -14,6 +14,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -34,12 +35,14 @@ def _request(
     subsector: str | None = None,
     province: str | None = None,
     level_code: str = "5",
+    *,
+    seniority: SeniorityFact | None = None,
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
             employment_period=None if hired is None else EmploymentPeriod(hired, None),
-            seniority=None,
+            seniority=seniority,
             employer=SimpleNamespace(subsector=subsector),
             work_province=province,
             level_code=level_code,
@@ -97,6 +100,24 @@ def test_a_level_the_cohort_does_not_price_keeps_the_increments() -> None:
     assert ccnl.parameters.seniority_increments == _CCNL.parameters.seniority_increments
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.sickness_rules is _BETTING.sickness_rules
+
+
+@pytest.mark.parametrize(
+    ("level_code", "own"), [("5", True), ("1", False)], ids=["level-5", "level-1"]
+)
+def test_the_cohort_increments_only_when_they_pay_more(
+    level_code: str, *, own: bool
+) -> None:
+    """26 years: level 5 6 x 43.90 > 8 x 20.30; level 1 6 x 30.99 < 8 x 24.84."""
+    hired = date(1999, 12, 31)
+    fact = SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS)
+    request = _request(hired, "agenzie_scommesse", level_code, seniority=fact)
+    ccnl = with_cohorts(_CCNL, request, PeriodId(2026, 1))
+
+    expected = (
+        _BETTING.seniority_increments if own else _CCNL.parameters.seniority_increments
+    )
+    assert ccnl.parameters.seniority_increments == expected
 
 
 def test_a_cohort_keeps_the_rules_it_does_not_set() -> None:

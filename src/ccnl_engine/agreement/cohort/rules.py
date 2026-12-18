@@ -2,20 +2,73 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.cohort.rules import hire_date, with_hire_cohort
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.leave.models import LeaveEntitlementTier
+from ccnl_engine.seniority.rules import _resolve_seniority_count, _seniority_amount
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.agreement.cohort.models import HireCohort
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.types import PeriodId
+    from ccnl_engine.seniority.models import SeniorityIncrements
 
 __all__ = ["cohort_issue", "cohort_of", "with_cohorts"]
+
+
+def _increments(
+    rules: SeniorityIncrements, level_code: str, months: int, day: date
+) -> Decimal:
+    """Return the monthly increments ``rules`` pay a level after ``months``.
+
+    Returns:
+        The amount of the increments matured by ``months`` of service.
+    """
+    count = _resolve_seniority_count(rules, level_code, None, months)
+    return _seniority_amount(
+        rules,
+        level_code,
+        count,
+        day,
+        worker_category=None,
+        is_apprentice=False,
+        seniority_months=months,
+    )
+
+
+def _cohort_increments_better(
+    own: SeniorityIncrements,
+    ccnl: CCNL,
+    request: PeriodCalculationRequest,
+    period_id: PeriodId,
+) -> bool:
+    """Return whether the cohort increments pay at least the CCNL's this month.
+
+    A cohort keeps an acquired treatment: no clause lowers it below the
+    general CCNL, so the worker takes the better of the two each month
+    (general criterion: worker-favourable reading).  Without the months of
+    service the cohort increments apply.
+
+    Returns:
+        Whether the cohort increments are the better ones.
+    """
+    seniority = request.seniority
+    if seniority is None:
+        return True
+    months = seniority.months_in_month(period_id.year, period_id.month)
+    day = date(period_id.year, period_id.month, 1)
+    code = request.level_code
+    general = ccnl.parameters.seniority_increments
+    mine = _increments(own, code, months, day)
+    theirs = _increments(general, code, months, day)
+    return mine >= theirs
 
 
 def cohort_of(ccnl: CCNL, request: PeriodCalculationRequest) -> HireCohort | None:
@@ -43,8 +96,9 @@ def with_cohorts(
 
     The sickness rules and days of ferie of the cohort
     (:class:`~ccnl_engine.agreement.cohort.models.HireCohort`) replace the
-    CCNL's, and its increments for a level they price (a level the cohort
-    has no amount for keeps the CCNL's); then the base salaries of the hire cohort
+    CCNL's, and its increments for a level they price when they pay at
+    least the CCNL's in the month (a level the cohort has no amount for
+    keeps the CCNL's); then the base salaries of the hire cohort
     (:func:`~ccnl_engine.compensation.cohort.rules.with_hire_cohort`).
 
     Returns:
@@ -64,7 +118,11 @@ def with_cohorts(
             )
         changed: dict[str, object] = {"work_rules": work.model_copy(update=update)}
         own = cohort.seniority_increments
-        if own is not None and request.level_code in own.amount_by_level:
+        if (
+            own is not None
+            and request.level_code in own.amount_by_level
+            and _cohort_increments_better(own, ccnl, request, period_id)
+        ):
             changed["parameters"] = ccnl.parameters.model_copy(
                 update={"seniority_increments": own}
             )
