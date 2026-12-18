@@ -10,6 +10,8 @@ months pay the Area unificata whole.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.balance.models import PeriodState
@@ -40,11 +42,13 @@ def _chain(months: int) -> tuple[Decimal, Decimal | None, str | None]:
     return chain.base, share, level
 
 
+@pytest.mark.census("bancari-abi")
 def test_the_first_18_months_pay_the_level_below_whole() -> None:
     """Month 17: Area unificata 2,479.45, no share."""
     assert _chain(17) == (Decimal("2479.45"), None, "1e2A")
 
 
+@pytest.mark.census("bancari-abi")
 def test_from_the_19th_month_the_share_gives_the_qualified_net() -> None:
     """Month 18 onward: the 3A1 tabellare at the share 0.964397."""
     assert _chain(18) == (Decimal("2742.34"), _SHARE, "3A1")
