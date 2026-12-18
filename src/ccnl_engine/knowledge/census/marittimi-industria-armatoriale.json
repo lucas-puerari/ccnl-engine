@@ -1,5 +1,1227 @@
 {
   "schema_version": 1,
   "ccnl_id": "marittimi-industria-armatoriale",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_abolished_holidays",
+      "institute": "annual_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 13, comma 3"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/marittimi-industria-armatoriale:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/abolished_holidays including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punti 13-14"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/marittimi-industria-armatoriale:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/part_time_vertical including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "annual_leave_tenure",
+      "institute": "annual_leave",
+      "variant": "tenure",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 19, comma 1"
+      },
+      "discriminant": "tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle entitlement_tiers is read by leave accrual but incorrectly fixes every tenure at 26 days. Correct to 22.5/26/27.5 days by tenure and six-day x1.2; collect this CCNL's tenure-specific accrual tests."
+    },
+    {
+      "id": "annual_leave_termination_payment",
+      "institute": "annual_leave",
+      "variant": "termination_payment",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 19, comma 3 bis"
+      },
+      "discriminant": "termination_payment",
+      "rule": "ccnl/marittimi-industria-armatoriale:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/termination_payment including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_part_time_and_tenure",
+      "institute": "apprenticeship",
+      "variant": "part_time_and_tenure",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 4, punto 3"
+      },
+      "discriminant": "part_time_and_tenure",
+      "rule": "ccnl/marittimi-industria-armatoriale:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/part_time_and_tenure including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_professional",
+      "institute": "base_salary",
+      "variant": "apprentice_professional",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 4, lett. a, punto 2"
+      },
+      "discriminant": "apprentice_professional",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "base_salary_apprentice_school_training",
+      "institute": "base_salary",
+      "variant": "apprentice_school_training",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 4, lett. b, punto 2"
+      },
+      "discriminant": "apprentice_school_training",
+      "rule": "ccnl/marittimi-industria-armatoriale:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/apprentice_school_training including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "base_salary_july_2026_levels",
+      "institute": "base_salary",
+      "variant": "july_2026_levels",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 1, tabella"
+      },
+      "discriminant": "july_2026_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 14, comma 3"
+      },
+      "discriminant": "late_payment_interest",
+      "rule": "ccnl/marittimi-industria-armatoriale:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/late_payment_interest including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "base_salary_levels",
+      "institute": "base_salary",
+      "variant": "levels",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 14, comma 1"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 4"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine compensation/element/services.py scales the bundle level salary by weekly-hours ratio; bundle parameters.hourly_divisor is 173. Collect a CCNL-specific part-time hourly-pay and proportional salary test against Allegato 2."
+    },
+    {
+      "id": "base_salary_protected_earnings",
+      "institute": "base_salary",
+      "variant": "protected_earnings",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 41"
+      },
+      "discriminant": "protected_earnings",
+      "rule": "ccnl/marittimi-industria-armatoriale:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/protected_earnings including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "board_lodging_meal_cash",
+      "institute": "board_lodging",
+      "variant": "meal_cash",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 15, comma 1"
+      },
+      "discriminant": "meal_cash",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 1.50 per actual attendance, 50% offset and EUR 33 monthly reflection, and test."
+    },
+    {
+      "id": "board_lodging_meal_tickets",
+      "institute": "board_lodging",
+      "variant": "meal_tickets",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 15, comma 4"
+      },
+      "discriminant": "meal_tickets",
+      "rule": "ccnl/marittimi-industria-armatoriale:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/meal_tickets including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 29, comma 2, lett. a"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/marittimi-industria-armatoriale:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "complementary_pension_admission_cost",
+      "institute": "complementary_pension",
+      "variant": "admission_cost",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 5, accordo 30 maggio 2007"
+      },
+      "discriminant": "admission_cost",
+      "rule": "ccnl/marittimi-industria-armatoriale:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement complementary_pension/admission_cost including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "complementary_pension_employer_2024",
+      "institute": "complementary_pension",
+      "variant": "employer_2024",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 5, accordo 11 luglio 2024"
+      },
+      "discriminant": "employer_2024",
+      "rule": "ccnl/marittimi-industria-armatoriale:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement complementary_pension/employer_2024 including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "complementary_pension_tfr_conferment",
+      "institute": "complementary_pension",
+      "variant": "tfr_conferment",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 5, accordo 30 maggio 2007"
+      },
+      "discriminant": "tfr_conferment",
+      "rule": "ccnl/marittimi-industria-armatoriale:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement complementary_pension/tfr_conferment including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "complementary_pension_worker",
+      "institute": "complementary_pension",
+      "variant": "worker",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 5, accordo 11 luglio 2024"
+      },
+      "discriminant": "worker",
+      "rule": "ccnl/marittimi-industria-armatoriale:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement complementary_pension/worker including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_fine_and_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_and_suspension",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 31, comma 1"
+      },
+      "discriminant": "fine_and_suspension",
+      "rule": "ccnl/marittimi-industria-armatoriale:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/fine_and_suspension including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_precautionary_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "precautionary_suspension",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 31, comma 11"
+      },
+      "discriminant": "precautionary_suspension",
+      "rule": "ccnl/marittimi-industria-armatoriale:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/precautionary_suspension including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 29, comma 6"
+      },
+      "discriminant": "no_second_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3% of minimum monthly if no second-level agreement; exclude deferred pay and overtime base; test."
+    },
+    {
+      "id": "fixed_allowance_cash_handling",
+      "institute": "fixed_allowance",
+      "variant": "cash_handling",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 16, comma 1"
+      },
+      "discriminant": "cash_handling",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 6% of minimum monthly for eligible cash-handling roles; test."
+    },
+    {
+      "id": "fixed_allowance_ear",
+      "institute": "fixed_allowance",
+      "variant": "ear",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 14, comma 6"
+      },
+      "discriminant": "ear",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "fixed_allowance_ear_levels",
+      "institute": "fixed_allowance",
+      "variant": "ear_levels",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 1 bis"
+      },
+      "discriminant": "ear_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "fixed_allowance_level_tenure_superminima",
+      "institute": "fixed_allowance",
+      "variant": "level_tenure_superminima",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 1, nn. 2-5"
+      },
+      "discriminant": "level_tenure_superminima",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances[SUPERMINIMO_LIVELLO|SUPERMINIMO_LIVELLO_DIPLOMA]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iv-8-years]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iv-short]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iii-diploma-4-years]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[iii-other-8-years]",
+        "tests/knowledge/ccnl_engine/compensation/test_marittimi_superminimi.py::test_the_superminimo_of_the_years_in_the_level[ii-no-promotion]"
+      ],
+      "remediation": "Recheck Allegato 1, nn. 2-5, on renewal."
+    },
+    {
+      "id": "fixed_allowance_quadri_function",
+      "institute": "fixed_allowance",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 1"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "fourteenth_month_general",
+      "institute": "fourteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 17, commi 2 e 3"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "healthcare_contribution_fanimar",
+      "institute": "healthcare_contribution",
+      "variant": "fanimar",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 6"
+      },
+      "discriminant": "fanimar",
+      "rule": "ccnl/marittimi-industria-armatoriale:healthcare_contribution",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement healthcare_contribution/fanimar including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "maternity_indefinite_term_top_up",
+      "institute": "maternity",
+      "variant": "indefinite_term_top_up",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 28, comma 4"
+      },
+      "discriminant": "indefinite_term_top_up",
+      "rule": "ccnl/marittimi-industria-armatoriale:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/indefinite_term_top_up including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "military_callup_pay",
+      "institute": "military_callup",
+      "variant": "pay",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 23, comma 5"
+      },
+      "discriminant": "pay",
+      "rule": "ccnl/marittimi-industria-armatoriale:military_callup",
+      "calculation": "military_callup",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement military_callup/pay including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "overtime_hourly_divisor",
+      "institute": "overtime",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 10, comma 8"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "overtime_part_time_supplemental",
+      "institute": "overtime",
+      "variant": "part_time_supplemental",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 10"
+      },
+      "discriminant": "part_time_supplemental",
+      "rule": "ccnl/marittimi-industria-armatoriale:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/part_time_supplemental including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "overtime_quadri",
+      "institute": "overtime",
+      "variant": "quadri",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 10, commi 13-15"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/marittimi-industria-armatoriale:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/quadri including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "overtime_saturday",
+      "institute": "overtime",
+      "variant": "saturday",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 10, comma 4"
+      },
+      "discriminant": "saturday",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "overtime_weekday_and_night",
+      "institute": "overtime",
+      "variant": "weekday_and_night",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 10, comma 7"
+      },
+      "discriminant": "weekday_and_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "paid_leave_family_and_medical",
+      "institute": "paid_leave",
+      "variant": "family_and_medical",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 20, A comma 6"
+      },
+      "discriminant": "family_and_medical",
+      "rule": "ccnl/marittimi-industria-armatoriale:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/family_and_medical including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/marittimi-industria-armatoriale:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/marriage including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "paid_leave_parent_child",
+      "institute": "paid_leave",
+      "variant": "parent_child",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 20, A comma 4"
+      },
+      "discriminant": "parent_child",
+      "rule": "ccnl/marittimi-industria-armatoriale:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/parent_child including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "paid_leave_part_time_fixed_term",
+      "institute": "paid_leave",
+      "variant": "part_time_fixed_term",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 20, A comma 6"
+      },
+      "discriminant": "part_time_fixed_term",
+      "rule": "ccnl/marittimi-industria-armatoriale:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/part_time_fixed_term including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "paid_leave_student",
+      "institute": "paid_leave",
+      "variant": "student",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 20, A comma 3"
+      },
+      "discriminant": "student",
+      "rule": "ccnl/marittimi-industria-armatoriale:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/student including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_representative",
+      "institute": "paid_leave",
+      "variant": "union_representative",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Appendice, permessi sindacali"
+      },
+      "discriminant": "union_representative",
+      "rule": "ccnl/marittimi-industria-armatoriale:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_representative including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "seniority_biennial_levels",
+      "institute": "seniority",
+      "variant": "biennial_levels",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 18, comma 1"
+      },
+      "discriminant": "biennial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "seniority_level_change",
+      "institute": "seniority",
+      "variant": "level_change",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 18, comma 4"
+      },
+      "discriminant": "level_change",
+      "rule": "ccnl/marittimi-industria-armatoriale:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/level_change including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "seniority_part_time",
+      "institute": "seniority",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 16"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine compensation/element/services.py scales the bundle seniority increment by weekly-hours ratio. Collect a CCNL-specific proportional seniority increment test for Allegato 2."
+    },
+    {
+      "id": "seniority_part_time_example",
+      "institute": "seniority",
+      "variant": "part_time_example",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, esempio"
+      },
+      "discriminant": "part_time_example",
+      "rule": "ccnl/marittimi-industria-armatoriale:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/part_time_example including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "seniority_pre_1981_cohort",
+      "institute": "seniority",
+      "variant": "pre_1981_cohort",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 3"
+      },
+      "discriminant": "pre_1981_cohort",
+      "rule": "ccnl/marittimi-industria-armatoriale:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/pre_1981_cohort including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "seniority_pre_1989_cohort",
+      "institute": "seniority",
+      "variant": "pre_1989_cohort",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 18, comma 3"
+      },
+      "discriminant": "pre_1989_cohort",
+      "rule": "ccnl/marittimi-industria-armatoriale:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/pre_1989_cohort including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 26, C"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine sickness rules read the bundle's 330-day/36-month window and 304-day single-event maximum, but the latter does not model ten calendar months and there is no 540-day serious-illness limit. Correct these differences and collect CCNL-specific tests for both limits."
+    },
+    {
+      "id": "sickness_recurrent_events",
+      "institute": "sickness",
+      "variant": "recurrent_events",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 26, B"
+      },
+      "discriminant": "recurrent_events",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "sickness_severe_disease",
+      "institute": "sickness",
+      "variant": "severe_disease",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 26, D"
+      },
+      "discriminant": "severe_disease",
+      "rule": "ccnl/marittimi-industria-armatoriale:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/severe_disease including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "sickness_termination",
+      "institute": "sickness",
+      "variant": "termination",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 26, G"
+      },
+      "discriminant": "termination",
+      "rule": "ccnl/marittimi-industria-armatoriale:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/termination including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_calendar",
+      "institute": "sunday_holiday",
+      "variant": "calendar",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 12, comma 1"
+      },
+      "discriminant": "calendar",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "sunday_holiday_part_time_supplemental",
+      "institute": "sunday_holiday",
+      "variant": "part_time_supplemental",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 10"
+      },
+      "discriminant": "part_time_supplemental",
+      "rule": "ccnl/marittimi-industria-armatoriale:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/part_time_supplemental including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_saturday_semifestive",
+      "institute": "sunday_holiday",
+      "variant": "saturday_semifestive",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 12, commi 4-6"
+      },
+      "discriminant": "saturday_semifestive",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "sunday_holiday_sunday_festivity",
+      "institute": "sunday_holiday",
+      "variant": "sunday_festivity",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 12, comma 3"
+      },
+      "discriminant": "sunday_festivity",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "sunday_holiday_worked",
+      "institute": "sunday_holiday",
+      "variant": "worked",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 10, comma 11"
+      },
+      "discriminant": "worked",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 4, punti 3 e 6"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/marittimi-industria-armatoriale:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "termination_notice_constructive_dismissal",
+      "institute": "termination_notice",
+      "variant": "constructive_dismissal",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 34, comma 3"
+      },
+      "discriminant": "constructive_dismissal",
+      "rule": "ccnl/marittimi-industria-armatoriale:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/constructive_dismissal including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 32, comma 2"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/marittimi-industria-armatoriale:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/death including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 15"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine notice selection uses the bundle's tenure/level bands and calendar service for part-time workers. Collect a CCNL-specific test proving part-time tenure counts in full for notice."
+    },
+    {
+      "id": "termination_notice_pay_base",
+      "institute": "termination_notice",
+      "variant": "pay_base",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 32, commi 4-7"
+      },
+      "discriminant": "pay_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 3, commi 4-5"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine termination/notice/handlers.py waives notice in probation before selecting the bundle notice bands. Collect a CCNL-specific test for zero notice indemnity during probation and pay for actual service."
+    },
+    {
+      "id": "termination_notice_tenure_level",
+      "institute": "termination_notice",
+      "variant": "tenure_level",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 32, comma 1"
+      },
+      "discriminant": "tenure_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "termination_tfr_commissions",
+      "institute": "termination_tfr",
+      "variant": "commissions",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 33, commi 3-5"
+      },
+      "discriminant": "commissions",
+      "rule": "ccnl/marittimi-industria-armatoriale:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/commissions including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 33, comma 2"
+      },
+      "discriminant": "included_elements",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.absence_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CCNL-specific TFR base including continuing commissions and meal contribution, function allowance and EAR only where required; test."
+    },
+    {
+      "id": "termination_tfr_part_time",
+      "institute": "termination_tfr",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 17"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/marittimi-industria-armatoriale:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/part_time including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 17, commi 1 e 3"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "transfer_allowance_employer_transfer",
+      "institute": "transfer_allowance",
+      "variant": "employer_transfer",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 25, comma 3"
+      },
+      "discriminant": "employer_transfer",
+      "rule": "ccnl/marittimi-industria-armatoriale:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/employer_transfer including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "travel_expenses_actual",
+      "institute": "travel_expenses",
+      "variant": "actual",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 24, comma 1"
+      },
+      "discriminant": "actual",
+      "rule": "ccnl/marittimi-industria-armatoriale:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/actual including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "travel_expenses_flat_rate",
+      "institute": "travel_expenses",
+      "variant": "flat_rate",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 24, comma 3"
+      },
+      "discriminant": "flat_rate",
+      "rule": "ccnl/marittimi-industria-armatoriale:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_expenses/flat_rate including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "travel_expenses_per_diem",
+      "institute": "travel_expenses",
+      "variant": "per_diem",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 24, comma 4"
+      },
+      "discriminant": "per_diem",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.travel_allowance.bands",
+      "calculation": "travel_expenses",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine working_time/travel/share/rules.py reads the bundle's EUR 15 daily allowance after four hours. Collect a CCNL-specific test for eligibility and the EUR 15 payment."
+    },
+    {
+      "id": "union_dues_one_percent",
+      "institute": "union_dues",
+      "variant": "one_percent",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Appendice, deleghe sindacali"
+      },
+      "discriminant": "one_percent",
+      "rule": "ccnl/marittimi-industria-armatoriale:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/one_percent including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_personal",
+      "institute": "unpaid_leave",
+      "variant": "personal",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 21"
+      },
+      "discriminant": "personal",
+      "rule": "ccnl/marittimi-industria-armatoriale:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/personal including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "worker_category_apprentice_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_levels",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 4, lett. a"
+      },
+      "discriminant": "apprentice_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    },
+    {
+      "id": "worker_category_automatic_promotions",
+      "institute": "worker_category",
+      "variant": "automatic_promotions",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 4, commi 4-6"
+      },
+      "discriminant": "automatic_promotions",
+      "rule": "ccnl/marittimi-industria-armatoriale:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement tenure-dependent 1st-to-2nd and 2nd-to-3rd level automatic promotions, with job category inputs and tests."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 8"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels[*].base_salary",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine compensation pays the selected higher level's bundle minimum on a stated level change, but does not infer a promotion from duties. Collect a CCNL-specific temporary higher-duties pay differential test and verify eligibility."
+    },
+    {
+      "id": "worker_category_part_time",
+      "institute": "worker_category",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 4"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine compensation/element/services.py scales bundle level pay by part-time hours, but the CCNL meal contribution has no bundle value. Collect a CCNL-specific pay-proration test and implement/test the missing meal component."
+    },
+    {
+      "id": "worker_category_part_time_promotions",
+      "institute": "worker_category",
+      "variant": "part_time_promotions",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Allegato 2, punto 12"
+      },
+      "discriminant": "part_time_promotions",
+      "rule": "ccnl/marittimi-industria-armatoriale:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/part_time_promotions including eligibility and amount, and collect a text-specific pytest node."
+    },
+    {
+      "id": "worker_category_passenger_booking",
+      "institute": "worker_category",
+      "variant": "passenger_booking",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 4, 2° livello, nota (1)"
+      },
+      "discriminant": "passenger_booking",
+      "rule": "ccnl/marittimi-industria-armatoriale:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement passenger-booking promotion after twelve months or second seasonal contract; test both branches."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+        "section": "Art. 27"
+      },
+      "discriminant": "full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.sickness_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+    }
+  ]
 }

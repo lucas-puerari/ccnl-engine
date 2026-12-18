@@ -214,9 +214,11 @@
       "discriminant": "hourly_divisor (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.hourly_divisor but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_hourly_divisor_is_168[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_interruption",
@@ -792,9 +794,13 @@
       "discriminant": "night_holiday (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-viaggiante-OT_NOTTURNO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-viaggiante-OT_FESTIVO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-viaggiante-OT_NOTTURNO_FESTIVO]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "overtime_saturday_sunday_driver",
@@ -807,9 +813,12 @@
       "discriminant": "saturday_sunday_driver (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-viaggiante-OT_RIPOSO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-viaggiante-VIAG_DOMENICA]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "overtime_weekday_day",
@@ -822,9 +831,11 @@
       "discriminant": "weekday_day (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-viaggiante-OT_DIURNO]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -1248,9 +1259,12 @@
       "discriminant": "drivers (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_five_biennial_scatti[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_the_amount_of_each_level[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck the art. 17 table at the next renewal"
     },
     {
       "id": "seniority_fixed_term_conversion",
@@ -1582,9 +1596,11 @@
       "discriminant": "travelling_q1 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_travelling_staff_by_qualification[dismissal-G1-6-True]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_notice_travelling_q2",
@@ -1597,9 +1613,11 @@
       "discriminant": "travelling_q2 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_travelling_staff_by_qualification[dismissal-D2-15-False]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_notice_travelling_q3",
@@ -1612,9 +1630,11 @@
       "discriminant": "travelling_q3 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_travelling_staff_by_qualification[dismissal-A3-20-False]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_tfr_included_items",

@@ -18,6 +18,8 @@ from ccnl_engine import Employment
 from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
 from tests.knowledge.ccnl_engine.support import regular_period
 
+pytestmark = pytest.mark.census("marittimi-industria-armatoriale")
+
 
 def _superminimi(
     level: str, career: int, roles: frozenset[str] | None = None
