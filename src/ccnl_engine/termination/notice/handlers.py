@@ -119,6 +119,10 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
     Returns:
         The cause and the just cause, or the ``missing_fact`` issue of
         ``ended_by``, or of ``just_cause`` on a dismissal or a resignation.
+        A resignation in the protected period of a parent counts as one for
+        just cause: "la lavoratrice ha diritto alle indennità previste [...]
+        per il caso di licenziamento" and "non sono tenuti al preavviso"
+        (D.Lgs. 151/2001 art. 55 cc. 1 and 5).
     """
     cause = terms.ended_by
     if cause is None:
@@ -128,6 +132,8 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
             "(EmploymentPeriod.ended_by), which is not stated",
             fact="ended_by",
         )
+    if cause is TerminationCause.RESIGNATION and terms.protected_parent:
+        return cause, True
     if cause in _WITH_JUST_CAUSE and terms.just_cause is None:
         return _issue(
             "notice_just_cause_unknown",
@@ -210,6 +216,8 @@ def _handle_notice_indemnity(
         "received_on": event.received_on.isoformat(),
         "ended_on": ended.isoformat(),
     }
+    if terms.protected_parent and cause is TerminationCause.RESIGNATION:
+        inputs["protected_period"] = "true"
     if in_probation(event, terms):
         return EventEffect(
             decisions=[_decision(terms, "notice_not_owed_in_probation", _ZERO, inputs)]
