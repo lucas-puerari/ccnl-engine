@@ -1,0 +1,116 @@
+"""Alimentari arts. 74, 74 ter and 74 quater, PDF pp. 154-157.
+
+Art. 74: "l'1,50%, a decorrere dal 1° gennaio 2025, a carico dell'azienda e
+l'1% a carico del lavoratore da commisurare alla retribuzione assunta a base
+per la determinazione del T.F.R."; "il 100% del T.F.R. del lavoratore
+aderente di prima occupazione successiva al 28 aprile 1993".  Level 3
+operaio, January 2026, TFR base 2184.22: employer 32.76, worker 21.84,
+solidarity 10% of 32.76 = 3.28, TFR 2184.22 / 13.5 = 161.79 less the 0.50%
+IVS of 2184 (10.92) = 150.87.
+
+Art. 74 ter: "l'onere annuo complessivo a carico dell'azienda ... per
+ciascun lavoratore a tempo indeterminato, in euro 30".
+
+Art. 74 quater: workers "a tempo indeterminato e a tempo determinato con
+durata del rapporto pari o superiore a nove mesi nell'arco dell'anno
+solare"; "12 euro al mese per 12 mensilità ... incrementato di 4 euro/mese a
+partire dal 1° gennaio 2025"; "A far data dal 1° giugno 2029 ... ulteriori 2
+euro mensili ... a carico del lavoratore dipendente, dietro espressa volontà
+dello stesso".
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.fund.health.models import ContractualFund
+from ccnl_engine.inputs import EmploymentPeriod
+from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.results import PeriodResult
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
+
+_CCNL = "alimentari-federalimentare"
+
+
+def _fund(code: str) -> ContractualFund:
+    return next(f for f in load_ccnl(_CCNL).parameters.health_funds if f.code == code)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_alifond_contributions_and_the_whole_tfr() -> None:
+    """1.50% of the employer, 1% of the worker, the TFR to the fund."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50), subsector="carni"),
+            period_id=PeriodId(year=2026, month=1),
+            payment_date=date(2026, 1, 27),
+            ccnl_id=_CCNL,
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            pension_fund=PensionFundEnrolment(
+                "ALIFOND", Decimal("0.01"), tfr_to_fund=True
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+
+    assert {
+        i.item_id.removesuffix("_2026-01-regular"): i.amount
+        for i in result.pay_items
+        if i.item_id.startswith(("pension_", "tfr_"))
+    } == {
+        "pension_fund_employee": Decimal("21.84"),
+        "pension_fund_employer": Decimal("32.76"),
+        "pension_solidarity": Decimal("3.28"),
+        "tfr": Decimal("150.87"),
+    }
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_life_insurance_costs_30_euro_a_year() -> None:
+    """30 EUR a year of the employer, for the permanent workers alone."""
+    fund = _fund("rischio_vita")
+    annual = fund.employer.annual
+    assert annual is not None
+
+    assert annual.value_at(date(2026, 1, 1)) == Decimal(30)
+    assert fund.permanent_only
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("on", "employer", "employee"),
+    [
+        (date(2024, 6, 1), Decimal(12), Decimal(0)),
+        (date(2026, 1, 1), Decimal(16), Decimal(0)),
+        (date(2029, 6, 1), Decimal(16), Decimal(2)),
+    ],
+    ids=["2024", "from-2025", "from-june-2029"],
+)
+def test_the_fasa_contributions(on: date, employer: Decimal, employee: Decimal) -> None:
+    """12 EUR, 16 EUR from 2025, the worker's 2 EUR by choice from June 2029."""
+    fund = _fund("fasa")
+    assert fund.employer.monthly is not None
+    assert fund.employee is not None
+    assert fund.employee.monthly is not None
+
+    assert fund.employer.monthly.value_at(on) == employer
+    assert fund.employee.monthly.value_at(on) == employee
+    assert fund.opt_in_from == date(2029, 6, 1)
+    assert not fund.permanent_only
+    assert (fund.minimum_fixed_term_months, fund.fixed_term_months_in_year) == (9, True)

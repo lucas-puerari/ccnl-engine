@@ -2521,7 +2521,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "fc84c79a5557d2381695df0856b77652d1f1bdf3213ae1356d2dcadbcf674bd9",
+      "source_hash": "d2df21af8ba633dac67b478c28150cc3a9829db647f3dd6f9911cab6e88aac6b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/alimentari-federalimentare.json.gz",
