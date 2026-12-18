@@ -55,6 +55,7 @@ _DECISION_FEATURES: dict[str, TraceState] = {
     "withholding_shortfall": TraceState.NOT_APPLICABLE,
     "shortfall_deferral": TraceState.NOT_APPLICABLE,
     "personal_withholdings": TraceState.NOT_APPLICABLE,
+    "union_dues": TraceState.NOT_APPLICABLE,
     "foreign_tax_credit": TraceState.NOT_APPLICABLE,
     "additional_irpef_base": TraceState.NOT_APPLICABLE,
     "art15_deductions": TraceState.NOT_APPLICABLE,

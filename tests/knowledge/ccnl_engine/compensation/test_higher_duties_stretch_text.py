@@ -1,4 +1,4 @@
-"""Higher duties paid for their days in twelve more CCNLs.
+"""Higher duties paid for their days in fifteen more CCNLs.
 
 Each clause gives the worker the pay of the higher level for the time of
 the higher duties, from the first day:
@@ -12,13 +12,23 @@ the higher duties, from the first day:
   the higher category "per il tempo" of the duties;
 - Sanità privata art. 15: the pay "per tutta la durata dell'adibizione";
 - Asstel art. 24 c. 4 (from 1 July 2026): "il relativo trattamento
-  economico".
+  economico"; art. 24 c. 3, the higher area: "un compenso non inferiore
+  alla differenza tra la sua normale retribuzione e la retribuzione minima
+  contrattuale dell'Area Professionale superiore";
+- Elettrico art. 8 c. 3: "un'indennità temporanea pari alla differenza tra
+  i minimi contrattuali integrati delle due categorie", from the first day;
+- Logistica art. 7 c. 2, for both of its bundles: "un compenso non
+  inferiore alla differenza tra le retribuzioni contrattuali dei due
+  livelli, composte dai minimi conglobati".
+The month paid by level gives the difference between the two base
+salaries, the minimum each clause sets.
 
 The worker does the higher duties from the 10th to the 20th of the month.
 The month is paid in three stretches (``month_segments``), each at the CCNL
 daily quota and rounded to the cent. The quota is 1/26 per day from Monday
-to Saturday, and 1/22 per weekday in Chimica. For March 2026 that is 7, 10
-and 9 days (6, 9 and 7 in Chimica); for September 2026 (Asstel) 8, 9 and 9.
+to Saturday, and 1/22 per weekday in Chimica and Logistica. For March 2026
+that is 7, 10 and 9 days (6, 9 and 7 by weekday); for September 2026
+(Asstel) 8, 9 and 9.
 Bancari: 2479.45 x 7/26 + 2742.34 x 10/26 + 2479.45 x 9/26 = 667.54 +
 1054.75 + 858.27 = 2580.56.
 A promotion after the months each clause sets is a new level the caller
@@ -154,6 +164,38 @@ def _base(
             ("1399.68", "1560.50", "1455.34"),
         ),
         (
+            "telecomunicazioni-asstel",
+            _IMP,
+            "A2",
+            "B1",
+            9,
+            ("1560.50", "1702.98", "1609.81"),
+        ),
+        (
+            "elettrico-elettricita-futura",
+            _IMP,
+            "B2",
+            "B2S",
+            3,
+            ("2010.61", "2160.86", "2068.40"),
+        ),
+        (
+            "logistica-trasporto-confetra",
+            _IMP,
+            "5",
+            "4",
+            3,
+            ("1761.64", "1850.23", "1797.88"),
+        ),
+        (
+            "logistica-trasporto-confetra-viaggiante",
+            _OP,
+            "L110",
+            "L116",
+            3,
+            ("1646.32", "1735.19", "1682.68"),
+        ),
+        (
             "terziario-confesercenti",
             _IMP,
             "VI",
@@ -175,6 +217,10 @@ def _base(
         "metalmeccanico-confapi",
         "sanita-privata-aiop-aris",
         "telecomunicazioni-asstel",
+        "telecomunicazioni-asstel-area",
+        "elettrico-elettricita-futura",
+        "logistica-trasporto-confetra",
+        "logistica-trasporto-confetra-viaggiante",
         "terziario-confesercenti",
     ],
 )

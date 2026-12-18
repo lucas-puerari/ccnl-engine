@@ -973,9 +973,11 @@
       "discriminant": "temporary_difference",
       "rule": "not yet compared with bundle",
       "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay day-one difference between integrated minima."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[elettrico-elettricita-futura]"
+      ],
+      "remediation": "Recheck art. 8 c. 3 (from the first day the difference between the minimi contrattuali integrati of the two categories) at the next renewal"
     },
     {
       "id": "holiday_leave_abolished_holidays",

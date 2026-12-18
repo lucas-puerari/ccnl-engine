@@ -54,7 +54,7 @@ _CONFESERCENTI = ("turismo-confesercenti", "4")
 _PULIZIA = ("pulizia-artigianato-confartigianato", "3")
 _BCC = ("bcc-credito-cooperativo", "3AP1")
 _SAME_CLAUSE = [_FIPE, _FIPE_COLLETTIVA, _FEDERTURISMO, _CONFESERCENTI]
-_SAME_IDS = ["fipe", "collettiva", "federturismo", "confesercenti"]
+_SAME_IDS = [c for c, _ in _SAME_CLAUSE]
 _CENT = Decimal("0.01")
 
 

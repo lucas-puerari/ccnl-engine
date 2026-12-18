@@ -1880,9 +1880,11 @@
       "discriminant": "signed employee deduction mandate",
       "rule": "ccnl/turismo-federalberghi:union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Collect signed mandate; deduct 1% of base plus contingency across fourteen instalments; verify historical scope."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck work_rules.union_dues against art. 47 c. 1 (2010 text, p. 82: 1% of paga base and contingenza on 1 January, 14 payments) at the next renewal"
     },
     {
       "id": "violence_protection_leave_paid_extension",
