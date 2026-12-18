@@ -2439,8 +2439,13 @@
         },
         {
           "months_from": 24,
-          "months_until": null,
+          "months_until": 36,
           "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
         }
       ]
     }
@@ -2495,7 +2500,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "9a21875f5f1265403b9473ff4323037b2f03dae5af1a299a18bc7b8496e17754",
+    "source_hash": "1582db2491dc51830c0add0e9dedd2bb45f9af604cfa11dc9013501b50d893a5",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3375,6 +3380,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.notice"
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-apprentice-fourth-year",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the professionalising apprentices, art. 64 of the signed FIAVET CCNL of 24 July 2019 (p. 33).",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship[standard].periods"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The third year at 90% ran without end. Art. 64: 'primo anno: 80%; secondo anno: 85%; terzo anno: 90%; dal quarto anno: 95%', the 95% applying to apprenticeships longer than 36 months and to the fourth annuity of seasonal cycles. Month 36 on is now paid at 95%."
         ]
       }
     ]

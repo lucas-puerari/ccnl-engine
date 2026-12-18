@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-26 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi from July 2024 to December 2027 against the signed ipotesi of 26 July 2024 (CNEL 194646), art. 147, read on the page image. | confirmed | 50 minimi equal to the table of art. 147 (p. 29).<br>The signatories read on p. 1 and p. 42 are FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs: Federviaggio does not sign this CCNL.<br>The 11 rules citing the 2019 CNEL PDF (now 404) are not rewritten by the 2024 text and stay as they were. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note said the supplements on ordinary night and holiday hours were left to the caller; U_HOLIDAY_0 and U_SUNDAY_1 now pay holiday and Sunday work, only ordinary night hours stay with the caller. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice of art. 189-190, proposed by a separate model from the deposited CCNL of 2019 and checked against it and the renewal of 2024. | corrected | Art. 189 (PDF pp. 73-74) read; the 2024 renewal (OCR of the signed scan) amends no notice term. Encoded: 15 bands over 10 levels. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay of the professionalising apprentices, art. 64 of the signed FIAVET CCNL of 24 July 2019 (p. 33). | corrected | The third year at 90% ran without end. Art. 64: 'primo anno: 80%; secondo anno: 85%; terzo anno: 90%; dal quarto anno: 95%', the 95% applying to apprenticeships longer than 36 months and to the fourth annuity of seasonal cycles. Month 36 on is now paid at 95%. |
 
 ## Salary table
 
@@ -108,7 +109,7 @@ Latest effective values per level (monthly gross, EUR).
 
 **standard** (type: `percentage`)  
 Destination levels: `1`, `2`, `3`, `4`, `5`, `6S`, `6`, `7`  
-percentage: 0.90
+percentage: 0.95
 
 ## Known simplifications
 
