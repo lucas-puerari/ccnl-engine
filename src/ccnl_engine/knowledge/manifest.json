@@ -4941,7 +4941,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d42c2b76dc4e9b387963441d0a0aded8fdd14ecb0e3f0a358ce3e2fd24c35680",
+      "source_hash": "6f6a1d7bebcd4f29386e3f49dc4d251d2cad71c8f61a373b2485865273003ffa",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/turismo-confesercenti.json.gz",

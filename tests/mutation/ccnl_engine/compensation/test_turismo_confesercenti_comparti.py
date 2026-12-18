@@ -30,6 +30,9 @@ from ccnl_engine.working_time.models import WorkKind
 from ccnl_engine.working_time.subsector.rules import with_subsector
 from tests.knowledge.ccnl_engine.support import regular_period
 
+pytestmark = pytest.mark.census("turismo-confesercenti")
+
+
 _CCNL = load_ccnl("turismo-confesercenti")
 
 
