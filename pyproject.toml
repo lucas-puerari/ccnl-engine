@@ -293,7 +293,6 @@ source_paths = [
     "src/ccnl_engine/personal_withholding/rules.py",
     "src/ccnl_engine/personal_withholding/limit/rules.py",
     "src/ccnl_engine/personal_withholding/services.py",
-    "src/ccnl_engine/personal_withholding/union/services.py",
     # Leave: the accrual of ferie, ROL and ex festività, the leave taken and
     # the indemnity of the residual at the end of the employment.
     "src/ccnl_engine/leave/accrual/rules.py",

@@ -2438,9 +2438,11 @@
       "discriminant": "one_percent_twelve_months",
       "rule": "ccnl/sanita-privata-aiop-aris:union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement union_dues/one_percent_twelve_months from Art. 80 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
+      ],
+      "remediation": "Recheck work_rules.union_dues against art. 80 (p. 102: 1% of paga base and contingenza, 12 payments; the delegation takes effect the month after it is signed, which the caller states as union_dues_from)"
     },
     {
       "id": "unpaid_leave_unrecovered_hours_deduction",

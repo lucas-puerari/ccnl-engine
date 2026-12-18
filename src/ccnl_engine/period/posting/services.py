@@ -23,6 +23,7 @@ from ccnl_engine.personal_withholding.services import (
     PersonalWithholdingPostings,
     post_personal_withholdings,
 )
+from ccnl_engine.personal_withholding.union.services import post_union_dues
 from ccnl_engine.tax_credit.recovery.services import (
     CarriedRecoveries,
     post_carried_recoveries,
@@ -234,8 +235,8 @@ def post_run(
     year, and the IRPEF an earlier conguaglio deferred is withheld from the
     pay left after every other line.  The personal withholdings come last,
     on the net pay of the run, and after them the notice indemnity a
-    resigning worker owes (``worker_debt``) and the price of the board the
-    worker took (``board``).
+    resigning worker owes (``worker_debt``), the price of the board the
+    worker took (``board``) and the union dues of a signed delegation.
 
     Returns:
         The capped amounts, the base pay items and every ledger entry.
@@ -269,11 +270,15 @@ def post_run(
     board_items, board_entries, board_issues = withhold_board(
         ctx, all_entries + personal.entries + debt_entries, board
     )
+    union_items, union_entries, union_issues, union_decisions = post_union_dues(
+        ctx, pay_items, all_entries + personal.entries + debt_entries + board_entries
+    )
     personal = replace(
         personal,
-        items=personal.items + debt_items + board_items,
-        entries=personal.entries + debt_entries + board_entries,
-        issues=personal.issues + debt_issues + board_issues,
+        items=personal.items + debt_items + board_items + union_items,
+        entries=personal.entries + debt_entries + board_entries + union_entries,
+        issues=personal.issues + debt_issues + board_issues + union_issues,
+        decisions=personal.decisions + union_decisions,
     )
     return RunPostings(
         amounts,
