@@ -16,6 +16,7 @@ from ccnl_engine.working_time.overtime.policies import (
 )
 
 
+@pytest.mark.census("concia-unic")
 @pytest.mark.parametrize(
     ("hours_before", "hours", "expected"),
     [
