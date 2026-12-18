@@ -1,0 +1,4238 @@
+{
+  "ccnl_id": "istruzione-ricerca-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
+      "sha256": "8bced4eb922070bfc30ee5ec9aaa3f4644a6b251b1b48da492843be2a4758904",
+      "version": "CCNL 2025-2027 sui principali aspetti del trattamento economico, signed definitively on 1 July 2026 by ARAN and every union of the comparto",
+      "signed_on": "2026-07-01"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+      "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a",
+      "version": "CCNL 2022-2024 (FLC CGIL did not sign)",
+      "signed_on": "2025-12-23"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+      "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d",
+      "version": "CCNL 2019-2021",
+      "signed_on": "2024-01-18"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+      "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d",
+      "version": "CCNL Scuola 2006-2009, signed 29 November 2007; surviving provisions cited by the bundle",
+      "signed_on": "2007-11-29"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "additional_work",
+      "variant": "educator_collaboration",
+      "clause": "Art. 132",
+      "text": 3,
+      "page": 110,
+      "quote": "Tali collaborazioni sono riferibili a due\nunità di personale educativo retribuibili",
+      "requirement_ids": [
+        "additional_work_educator_collaboration"
+      ]
+    },
+    {
+      "id": "additional_work",
+      "variant": "educator_compensation",
+      "clause": "Art. 133",
+      "text": 3,
+      "page": 110,
+      "quote": "Il compenso per le attività aggiuntive è determinato secondo quanto previsto",
+      "requirement_ids": [
+        "additional_work_educator_compensation"
+      ]
+    },
+    {
+      "id": "additional_work",
+      "variant": "educator_projects",
+      "clause": "Art. 130",
+      "text": 3,
+      "page": 108,
+      "quote": "Le risorse utilizzabili, per le attività aggiuntive di cui al presente articolo",
+      "requirement_ids": [
+        "additional_work_educator_projects"
+      ]
+    },
+    {
+      "id": "additional_work",
+      "variant": "overseas_projects",
+      "clause": "Art. 104",
+      "text": 3,
+      "page": 95,
+      "quote": "Gli oneri derivanti dal presente articolo sono determinati nella misura annua",
+      "requirement_ids": [
+        "additional_work_overseas_projects"
+      ]
+    },
+    {
+      "id": "allowance",
+      "variant": "ata_cia",
+      "clause": "table",
+      "text": 3,
+      "page": 125,
+      "quote": "Tabella 3",
+      "requirement_ids": [
+        "allowance_ata_cia"
+      ]
+    },
+    {
+      "id": "allowance",
+      "variant": "ata_cia_fixed_term_proration",
+      "clause": "Art. 82",
+      "text": 3,
+      "page": 75,
+      "quote": "1/30 per ciascun giorno di\nservizio prestato",
+      "requirement_ids": [
+        "allowance_ata_cia_fixed_term_proration"
+      ]
+    },
+    {
+      "id": "allowance",
+      "variant": "overseas_fixed_term_nonresident_site",
+      "clause": "Art. 106",
+      "text": 3,
+      "page": 96,
+      "quote": "un assegno di sede\naggiuntivo, rapportato alla durata del contratto stipulato",
+      "requirement_ids": [
+        "allowance_overseas_fixed_term_nonresident_site"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "afam_accompanists",
+      "clause": "Art. 164",
+      "text": 2,
+      "page": 196,
+      "quote": "Le ferie, proporzionali all’orario di lavoro",
+      "requirement_ids": [
+        "annual_leave_afam_accompanists"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "afam_lab_technicians",
+      "clause": "Art. 163",
+      "text": 2,
+      "page": 195,
+      "quote": "Le ferie, proporzionali all’orario di lavoro",
+      "requirement_ids": [
+        "annual_leave_afam_lab_technicians"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "afam_life_models",
+      "clause": "Art. 162",
+      "text": 2,
+      "page": 194,
+      "quote": "I giorni di ferie, proporzionali all’orario di lavoro",
+      "requirement_ids": [
+        "annual_leave_afam_life_models"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "donated_research",
+      "clause": "Art. 126",
+      "text": 2,
+      "page": 152,
+      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere",
+      "requirement_ids": [
+        "annual_leave_donated_research"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "donated_university",
+      "clause": "Art. 96",
+      "text": 2,
+      "page": 115,
+      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere",
+      "requirement_ids": [
+        "annual_leave_donated_university"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 56,
+      "quote": "Le ferie del personale assunto a tempo determinato sono proporzionali al servizio",
+      "requirement_ids": [
+        "annual_leave_fixed_term"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "overseas_48_days",
+      "clause": "Art. 105",
+      "text": 3,
+      "page": 95,
+      "quote": "la durata delle ferie è determinata in 48 giorni",
+      "requirement_ids": [
+        "annual_leave_overseas_48_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "research_fixed_term",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 169,
+      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
+      "requirement_ids": [
+        "annual_leave_research_fixed_term"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "research_termination_cashout",
+      "clause": "Art. 125",
+      "text": 2,
+      "page": 151,
+      "quote": "monetizzabili\n      solo all’atto della cessazione del rapporto di lavoro",
+      "requirement_ids": [
+        "annual_leave_research_termination_cashout"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "school_32_days",
+      "clause": "Art. 13",
+      "text": 3,
+      "page": 23,
+      "quote": "La durata delle ferie è di 32 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_school_32_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "school_ata_probation_exit",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 50,
+      "quote": "giornate di ferie maturate e non godute.",
+      "requirement_ids": [
+        "annual_leave_school_ata_probation_exit"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "school_prorated",
+      "clause": "Art. 13",
+      "text": 3,
+      "page": 24,
+      "quote": "in proporzione dei dodicesimi di servizio prestato",
+      "requirement_ids": [
+        "annual_leave_school_prorated"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "school_termination_cashout",
+      "clause": "ART.14",
+      "text": 3,
+      "page": 25,
+      "quote": "L'Amministrazione deve essere posta in grado, attraverso una tempestiva",
+      "requirement_ids": [
+        "annual_leave_school_termination_cashout"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "school_vertical_part_time",
+      "clause": "Art. 39",
+      "text": 3,
+      "page": 44,
+      "quote": "numero di giorni proporzionato alle\ngiornate di lavoro",
+      "requirement_ids": [
+        "annual_leave_school_vertical_part_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_payout",
+      "clause": "Art. 38",
+      "text": 2,
+      "page": 61,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
+      "requirement_ids": [
+        "annual_leave_termination_payout"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_five_day",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "ridotti, rispettivamente, a 28 e 26",
+      "requirement_ids": [
+        "annual_leave_university_five_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_fixed_term",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 126,
+      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
+      "requirement_ids": [
+        "annual_leave_university_fixed_term"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_part_time",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 133,
+      "quote": "un numero di giorni di ferie proporzionato alle giornate di\n   lavoro",
+      "requirement_ids": [
+        "annual_leave_university_part_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_prorated",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "determinata in proporzione dei dodicesimi di servizio prestato",
+      "requirement_ids": [
+        "annual_leave_university_prorated"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_six_day",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "La durata delle ferie è di 32 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_university_six_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "university_termination_cashout",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 114,
+      "quote": "monetizzabili solo\n   all’atto della cessazione del rapporto di lavoro",
+      "requirement_ids": [
+        "annual_leave_university_termination_cashout"
+      ]
+    },
+    {
+      "id": "ata_allowance",
+      "variant": "afam",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "il compenso individuale accessorio per il personale amministrativo",
+      "requirement_ids": [
+        "ata_allowance_afam"
+      ]
+    },
+    {
+      "id": "ata_allowance",
+      "variant": "functionaries_98",
+      "clause": "Art. 74",
+      "text": 2,
+      "page": 92,
+      "quote": "98 Euro/mese per dodici",
+      "requirement_ids": [
+        "ata_allowance_functionaries_98"
+      ]
+    },
+    {
+      "id": "ata_allowance",
+      "variant": "school",
+      "clause": "Art. 73",
+      "text": 2,
+      "page": 91,
+      "quote": "il compenso individuale accessorio per il personale ATA",
+      "requirement_ids": [
+        "ata_allowance_school"
+      ]
+    },
+    {
+      "id": "ata_allowance",
+      "variant": "school_2024_area",
+      "clause": "Tabella E1.4",
+      "text": 2,
+      "page": 255,
+      "quote": "Funzionari                                            98,00",
+      "requirement_ids": [
+        "ata_allowance_school_2024_area"
+      ]
+    },
+    {
+      "id": "back_pay",
+      "variant": "reinstated_acquittal",
+      "clause": "Art. 28",
+      "text": 2,
+      "page": 43,
+      "quote": "dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti",
+      "requirement_ids": [
+        "back_pay_reinstated_acquittal"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 14,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_afam"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_2024",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 45,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_afam_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_accompanists",
+      "clause": "Art. 164",
+      "text": 2,
+      "page": 195,
+      "quote": "lo stesso trattamento giuridico ed\n   economico del",
+      "requirement_ids": [
+        "base_salary_afam_accompanists"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_lab_technicians",
+      "clause": "Art. 163",
+      "text": 2,
+      "page": 195,
+      "quote": "lo stesso trattamento giuridico ed\n   economico del",
+      "requirement_ids": [
+        "base_salary_afam_lab_technicians"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_life_models",
+      "clause": "Art. 162",
+      "text": 2,
+      "page": 194,
+      "quote": "lo stesso trattamento giuridico ed economico del",
+      "requirement_ids": [
+        "base_salary_afam_life_models"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_researchers",
+      "clause": "Art. 175",
+      "text": 2,
+      "page": 205,
+      "quote": "stipendi tabellari dei ricercatori",
+      "requirement_ids": [
+        "base_salary_afam_researchers"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff",
+      "clause": "Tabella D2",
+      "text": 0,
+      "page": 32,
+      "quote": "                            0-2                                    17.908,35      18.285,99      18.620,19",
+      "requirement_ids": [
+        "base_salary_afam_staff"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_2021",
+      "clause": "Tabella B4",
+      "text": 2,
+      "page": 243,
+      "quote": "16.209,75",
+      "requirement_ids": [
+        "base_salary_afam_staff_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_2024",
+      "clause": "Tabella D2",
+      "text": 1,
+      "page": 63,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_afam_staff_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_2024_increment",
+      "clause": "Tabella D1",
+      "text": 1,
+      "page": 61,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_afam_staff_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_equalisation_embedded",
+      "clause": "Tabella C4",
+      "text": 2,
+      "page": 249,
+      "quote": "16.507,23",
+      "requirement_ids": [
+        "base_salary_afam_staff_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_historical",
+      "clause": "Tabella A4",
+      "text": 2,
+      "page": 236,
+      "quote": "15.609,75                  17,10",
+      "requirement_ids": [
+        "base_salary_afam_staff_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_increment",
+      "clause": "Tabella D1",
+      "text": 0,
+      "page": 30,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_afam_staff_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_staff_new_areas",
+      "clause": "Tabella E3.1",
+      "text": 2,
+      "page": 261,
+      "quote": "16.507,23",
+      "requirement_ids": [
+        "base_salary_afam_staff_new_areas"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teacher_2024",
+      "clause": "Tabella D2",
+      "text": 1,
+      "page": 64,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_afam_teacher_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers",
+      "clause": "Tabella D2",
+      "text": 0,
+      "page": 33,
+      "quote": "                  0-2                                                    29.655,48       30.280,92      30.834,36",
+      "requirement_ids": [
+        "base_salary_afam_teachers"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_2021",
+      "clause": "Tabella B4",
+      "text": 2,
+      "page": 244,
+      "quote": "27.335,40",
+      "requirement_ids": [
+        "base_salary_afam_teachers_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_2024_increment",
+      "clause": "Tabella D1",
+      "text": 1,
+      "page": 62,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_afam_teachers_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_equalisation_embedded",
+      "clause": "Tabella C4",
+      "text": 2,
+      "page": 250,
+      "quote": "24.062,32",
+      "requirement_ids": [
+        "base_salary_afam_teachers_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_historical",
+      "clause": "Tabella A4",
+      "text": 2,
+      "page": 237,
+      "quote": "26.327,40           28,80",
+      "requirement_ids": [
+        "base_salary_afam_teachers_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_researchers",
+      "clause": "Tabella D2",
+      "text": 0,
+      "page": 33,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_afam_teachers_researchers"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_teachers_researchers_increment",
+      "clause": "Tabella D1",
+      "text": 0,
+      "page": 31,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_afam_teachers_researchers_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ata_part_time",
+      "clause": "Art. 58",
+      "text": 3,
+      "page": 59,
+      "quote": "è proporzionale alla prestazione lavorativa",
+      "requirement_ids": [
+        "base_salary_ata_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ata_reverted",
+      "clause": "Art. 61",
+      "text": 3,
+      "page": 61,
+      "quote": "trattamento\ngiuridico ed economico che gli sarebbe spettato",
+      "requirement_ids": [
+        "base_salary_ata_reverted"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "overseas_fixed_term_resident",
+      "clause": "Art. 106",
+      "text": 3,
+      "page": 96,
+      "quote": "ovvero - solo per i residenti - a\nquella locale, qualora più favorevole.",
+      "requirement_ids": [
+        "base_salary_overseas_fixed_term_resident"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "precautionary_suspension",
+      "clause": "Art. 26",
+      "text": 2,
+      "page": 40,
+      "quote": "con conservazione della retribuzione.",
+      "requirement_ids": [
+        "base_salary_precautionary_suspension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "remote_equal_pay",
+      "clause": "Art. 11",
+      "text": 2,
+      "page": 23,
+      "quote": "il dipendente conserva i medesimi diritti e gli obblighi\n   nascenti dal rapporto di lavoro in presenza, ivi incluso il diritto ad un trattamento\n   economico non inferiore a quello complessivamente applicato nei confronti dei\n   lavoratori che svolgono le medesime mansioni esclusivamente",
+      "requirement_ids": [
+        "base_salary_remote_equal_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_research"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_2024",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 38,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_research_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_equalisation_embedded",
+      "clause": "Tabella C3",
+      "text": 2,
+      "page": 248,
+      "quote": "21.322,74",
+      "requirement_ids": [
+        "base_salary_research_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_history",
+      "clause": "Art. 145",
+      "text": 2,
+      "page": 175,
+      "quote": "Titolo V",
+      "requirement_ids": [
+        "base_salary_research_history"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_i_iii",
+      "clause": "Tabella C4",
+      "text": 0,
+      "page": 28,
+      "quote": "                        da 0 a 2                                   55.651,85      56.695,61      57.647,93",
+      "requirement_ids": [
+        "base_salary_research_i_iii"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_i_iii_2021",
+      "clause": "Tabella B3.2",
+      "text": 2,
+      "page": 242,
+      "quote": "51.523,85",
+      "requirement_ids": [
+        "base_salary_research_i_iii_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_i_iii_2024",
+      "clause": "Tabella C4",
+      "text": 1,
+      "page": 59,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_research_i_iii_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_i_iii_2024_increment",
+      "clause": "Tabella C2",
+      "text": 1,
+      "page": 57,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_research_i_iii_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_i_iii_historical",
+      "clause": "Tabella A3.2",
+      "text": 2,
+      "page": 235,
+      "quote": "49.639,85                  58,20",
+      "requirement_ids": [
+        "base_salary_research_i_iii_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_iv_viii",
+      "clause": "Tabella C3",
+      "text": 0,
+      "page": 27,
+      "quote": "               IV                            30.370,65             31.148,85      31.646,97",
+      "requirement_ids": [
+        "base_salary_research_iv_viii"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_iv_viii_2021",
+      "clause": "Tabella B3.1",
+      "text": 2,
+      "page": 241,
+      "quote": "27.844,05",
+      "requirement_ids": [
+        "base_salary_research_iv_viii_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_iv_viii_2024",
+      "clause": "Tabella C3",
+      "text": 1,
+      "page": 58,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_research_iv_viii_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_iv_viii_2024_increment",
+      "clause": "Tabella C1",
+      "text": 1,
+      "page": 56,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_research_iv_viii_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_iv_viii_historical",
+      "clause": "Tabella A3.1",
+      "text": 2,
+      "page": 234,
+      "quote": "IV                           37,60",
+      "requirement_ids": [
+        "base_salary_research_iv_viii_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_levels_i_iii_increment",
+      "clause": "Tabella C2",
+      "text": 0,
+      "page": 26,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_research_levels_i_iii_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_levels_iv_viii_increment",
+      "clause": "Tabella C1",
+      "text": 0,
+      "page": 25,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_research_levels_iv_viii_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 7,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_school"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_2007_historical",
+      "clause": "ART.77",
+      "text": 3,
+      "page": 72,
+      "quote": "CAPO VIII - ASPETTI ECONOMICO-RETRIBUTIVI GENERALI",
+      "requirement_ids": [
+        "base_salary_school_2007_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_2024",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 24,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_school_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_assistants",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 18,
+      "quote": "ASSISTENTI\n                        0-8                                       19.859,44    20.260,00      20.606,44",
+      "requirement_ids": [
+        "base_salary_school_assistants"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 18,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_school_ata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata_2021",
+      "clause": "Tabella B1",
+      "text": 2,
+      "page": 238,
+      "quote": "Tabella B1 – SCUOLA",
+      "requirement_ids": [
+        "base_salary_school_ata_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata_2024",
+      "clause": "Tabella E1.5",
+      "text": 2,
+      "page": 256,
+      "quote": "16.427,76",
+      "requirement_ids": [
+        "base_salary_school_ata_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata_2024_increment",
+      "clause": "Tabella A1",
+      "text": 1,
+      "page": 48,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_school_ata_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata_equalisation_embedded",
+      "clause": "Tabella C1",
+      "text": 2,
+      "page": 245,
+      "quote": "16.427,76",
+      "requirement_ids": [
+        "base_salary_school_ata_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata_historical",
+      "clause": "Tabella A1",
+      "text": 2,
+      "page": 231,
+      "quote": "0 -8                       12,00",
+      "requirement_ids": [
+        "base_salary_school_ata_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ata_increment",
+      "clause": "Tabella A1",
+      "text": 0,
+      "page": 16,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_school_ata_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_collaborators",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 18,
+      "quote": "COLLABORATORI\n                        0-8                                       17.815,80    18.175,08      18.485,88",
+      "requirement_ids": [
+        "base_salary_school_collaborators"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_functionaries",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 18,
+      "quote": "FUNZIONARI ED ELEVATA QUALIFICAZIONE\n                        0-8                                       26.012,77    26.537,29      26.991,13",
+      "requirement_ids": [
+        "base_salary_school_functionaries"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_historical_2007",
+      "clause": "table",
+      "text": 3,
+      "page": 124,
+      "quote": "Tabella 2",
+      "requirement_ids": [
+        "base_salary_school_historical_2007"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_history",
+      "clause": "Art. 71",
+      "text": 2,
+      "page": 90,
+      "quote": "Titolo V",
+      "requirement_ids": [
+        "base_salary_school_history"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_operators",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 18,
+      "quote": "OPERATORI\n                        0-8                                       18.247,85    18.615,77      19.384,86",
+      "requirement_ids": [
+        "base_salary_school_operators"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_part_time",
+      "clause": "Art. 39",
+      "text": 3,
+      "page": 44,
+      "quote": "è\nproporzionale alla prestazione lavorativa.",
+      "requirement_ids": [
+        "base_salary_school_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teacher_increment",
+      "clause": "Tabella A1",
+      "text": 0,
+      "page": 17,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_school_teacher_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teachers",
+      "clause": "Tabella A2",
+      "text": 0,
+      "page": 19,
+      "quote": "Docente scuola dell'infanzia ed elementare\n                        0-8                                       22.881,76    23.343,16      23.742,40",
+      "requirement_ids": [
+        "base_salary_school_teachers"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teachers_2021",
+      "clause": "Tabella B1",
+      "text": 2,
+      "page": 239,
+      "quote": "Tabella B1 – SCUOLA",
+      "requirement_ids": [
+        "base_salary_school_teachers_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teachers_2024",
+      "clause": "Tabella A2",
+      "text": 1,
+      "page": 51,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_school_teachers_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teachers_2024_increment",
+      "clause": "Tabella A1",
+      "text": 1,
+      "page": 49,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_school_teachers_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teachers_equalisation_embedded",
+      "clause": "Tabella C1",
+      "text": 2,
+      "page": 246,
+      "quote": "21.099,04",
+      "requirement_ids": [
+        "base_salary_school_teachers_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_teachers_historical",
+      "clause": "Tabella A1",
+      "text": 2,
+      "page": 232,
+      "quote": "0 -8                       15,60",
+      "requirement_ids": [
+        "base_salary_school_teachers_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "teacher_external_ep2",
+      "clause": "Art. 113",
+      "text": 2,
+      "page": 137,
+      "quote": "Al personale docente incaricato esterno",
+      "requirement_ids": [
+        "base_salary_teacher_external_ep2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "teacher_higher_post_temp",
+      "clause": "Art. 10",
+      "text": 3,
+      "page": 20,
+      "quote": "La maggiore\nretribuzione è corrisposta per il periodo di utilizzazione",
+      "requirement_ids": [
+        "base_salary_teacher_higher_post_temp"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_university"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2021",
+      "clause": "Tabella B2",
+      "text": 2,
+      "page": 240,
+      "quote": "37.908,32",
+      "requirement_ids": [
+        "base_salary_university_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2024",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 31,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_university_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2024_increment",
+      "clause": "Tabella B1",
+      "text": 1,
+      "page": 53,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_university_2024_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_2024_levels",
+      "clause": "Tabella B2",
+      "text": 1,
+      "page": 54,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "base_salary_university_2024_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_areas",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 22,
+      "quote": "ELEVATE PROFESSIONALITA'                                           29.362,17       30.030,69      30.589,89",
+      "requirement_ids": [
+        "base_salary_university_areas"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_areas_cel_technologists",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 22,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_university_areas_cel_technologists"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_cel",
+      "clause": "Tabella B2",
+      "text": 0,
+      "page": 22,
+      "quote": "Collaboratori ed esperti linguistici                               18.562,88       18.985,52      19.423,04",
+      "requirement_ids": [
+        "base_salary_university_cel"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_equalisation_embedded",
+      "clause": "Tabella C2",
+      "text": 2,
+      "page": 247,
+      "quote": "20.566,60",
+      "requirement_ids": [
+        "base_salary_university_equalisation_embedded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_historical",
+      "clause": "Tabella A2",
+      "text": 2,
+      "page": 233,
+      "quote": "EP8                            23,10",
+      "requirement_ids": [
+        "base_salary_university_historical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_increment",
+      "clause": "Tabella B1",
+      "text": 0,
+      "page": 21,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "base_salary_university_increment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_levels",
+      "clause": "Art. 113",
+      "text": 2,
+      "page": 137,
+      "quote": "Gli importi annui lordi degli stipendi tabellari",
+      "requirement_ids": [
+        "base_salary_university_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_new_areas",
+      "clause": "Art. 118",
+      "text": 2,
+      "page": 139,
+      "quote": "lo stipendio\n   tabellare e l’indennità di Ateneo delle nuove Aree",
+      "requirement_ids": [
+        "base_salary_university_new_areas"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "university_part_time",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 134,
+      "quote": "proporzionale alla prestazione lavorativa, con riferimento a tutte le competenze",
+      "requirement_ids": [
+        "base_salary_university_part_time"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "fixed_term",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 56,
+      "quote": "tre giorni di permesso retribuito",
+      "requirement_ids": [
+        "bereavement_leave_fixed_term"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "research",
+      "clause": "Art. 127",
+      "text": 2,
+      "page": 153,
+      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi",
+      "requirement_ids": [
+        "bereavement_leave_research"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "school",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 25,
+      "quote": "gg.\n3 per evento",
+      "requirement_ids": [
+        "bereavement_leave_school"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "university",
+      "clause": "Art. 97",
+      "text": 2,
+      "page": 116,
+      "quote": "giorni tre per evento da fruire entro 7 giorni lavorativi",
+      "requirement_ids": [
+        "bereavement_leave_university"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "school_ata_meals",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 33,
+      "quote": "Il personale ATA di servizio alla mensa usufruisce anch’esso della mensa gratuita.",
+      "requirement_ids": [
+        "board_lodging_school_ata_meals"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "school_teacher_meals",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 32,
+      "quote": "Il diritto alla fruizione del servizio di mensa gratuita",
+      "requirement_ids": [
+        "board_lodging_school_teacher_meals"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "university_remote_meal",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 6,
+      "quote": "le ore di lavoro convenzionali della giornata di lavoro\n  resa in modalità agile sono pari alle ore di lavoro ordinarie che il dipendente avrebbe\n  svolto per la medesima giornata se avesse reso la prestazione in presenza.",
+      "requirement_ids": [
+        "board_lodging_university_remote_meal"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "afam_local",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 178,
+      "quote": "compensi accessori finanziati",
+      "requirement_ids": [
+        "bonus_afam_local"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "research_agency_workers",
+      "clause": "Art. 143",
+      "text": 2,
+      "page": 172,
+      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
+      "requirement_ids": [
+        "bonus_research_agency_workers"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "school_functional_roles",
+      "clause": "Art. 33",
+      "text": 3,
+      "page": 40,
+      "quote": "i relativi compensi sono definiti dalla contrattazione d’istituto.",
+      "requirement_ids": [
+        "bonus_school_functional_roles"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "school_high_risk_projects",
+      "clause": "Art. 9",
+      "text": 3,
+      "page": 18,
+      "quote": "I compensi per il personale coinvolto nelle attività",
+      "requirement_ids": [
+        "bonus_school_high_risk_projects"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "school_local",
+      "clause": "Art. 30",
+      "text": 2,
+      "page": 48,
+      "quote": "i criteri per l’attribuzione e la determinazione di compensi accessori",
+      "requirement_ids": [
+        "bonus_school_local"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "tutor_research",
+      "clause": "Art. 46",
+      "text": 2,
+      "page": 68,
+      "quote": "finanziamenti aggiuntivi destinati al\n   personale impegnato nelle attività di tutor",
+      "requirement_ids": [
+        "bonus_tutor_research"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_agency_workers",
+      "clause": "Art. 106",
+      "text": 2,
+      "page": 129,
+      "quote": "hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori",
+      "requirement_ids": [
+        "bonus_university_agency_workers"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_areas",
+      "clause": "Art. 120",
+      "text": 2,
+      "page": 142,
+      "quote": "trattamenti economici correlati alla performance organizzativa",
+      "requirement_ids": [
+        "bonus_university_areas"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_ep_interim",
+      "clause": "Art. 88",
+      "text": 2,
+      "page": 107,
+      "quote": "non superiore al 20% del\n   valore economico di posizione",
+      "requirement_ids": [
+        "bonus_university_ep_interim"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_ep_results",
+      "clause": "Art. 88",
+      "text": 2,
+      "page": 107,
+      "quote": "è inoltre attribuita la retribuzione di risultato",
+      "requirement_ids": [
+        "bonus_university_ep_results"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_performance",
+      "clause": "Art. 81",
+      "text": 2,
+      "page": 98,
+      "quote": "i criteri per l'attribuzione dei trattamenti economici correlati alla valutazione",
+      "requirement_ids": [
+        "bonus_university_performance"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "university_project_cap",
+      "clause": "Art. 81",
+      "text": 2,
+      "page": 99,
+      "quote": "nel limite\n        massimo pro capite del 15% del trattamento tabellare annuo lordo.",
+      "requirement_ids": [
+        "bonus_university_project_cap"
+      ]
+    },
+    {
+      "id": "bonus_lump_sum",
+      "variant": "school_2024_cohort",
+      "clause": "art.14",
+      "text": 1,
+      "page": 26,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "bonus_lump_sum_school_2024_cohort"
+      ]
+    },
+    {
+      "id": "bonus_lump_sum",
+      "variant": "school_ata_2027",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 8,
+      "quote": "mese di gennaio del 2027, un emolumento una tantum – non computato agli effetti di\ncui all’art. 5 (Effetti dei nuovi stipendi) - di Euro 110,00.",
+      "requirement_ids": [
+        "bonus_lump_sum_school_ata_2027"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "afam_under_three",
+      "clause": "Art. 150",
+      "text": 2,
+      "page": 181,
+      "quote": "trenta giorni per ciascun anno di età del bambino",
+      "requirement_ids": [
+        "child_sickness_afam_under_three"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "research_under_three",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 158,
+      "quote": "trenta\n   giorni per ciascun anno computati complessivamente",
+      "requirement_ids": [
+        "child_sickness_research_under_three"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "under_three",
+      "clause": "Art. 34",
+      "text": 2,
+      "page": 55,
+      "quote": "trenta\n   giorni per ciascun anno di età del bambino",
+      "requirement_ids": [
+        "child_sickness_under_three"
+      ]
+    },
+    {
+      "id": "direction_allowance",
+      "variant": "dsga_school",
+      "clause": "Table 9",
+      "text": 3,
+      "page": 131,
+      "quote": "€ 1.750,00",
+      "requirement_ids": [
+        "direction_allowance_dsga_school"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "afam_staff",
+      "clause": "Art. 169",
+      "text": 2,
+      "page": 200,
+      "quote": "Tali permessi sono utili ai fini delle ferie e della tredicesima",
+      "requirement_ids": [
+        "disability_leave_afam_staff"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "ata",
+      "clause": "Art. 68",
+      "text": 2,
+      "page": 86,
+      "quote": "tre giorni\n   di permesso di cui all' art. 33",
+      "requirement_ids": [
+        "disability_leave_ata"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "research",
+      "clause": "Art. 129",
+      "text": 2,
+      "page": 155,
+      "quote": "Tali\n   permessi sono utili ai fini delle ferie e della tredicesima mensilità",
+      "requirement_ids": [
+        "disability_leave_research"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "school",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 26,
+      "quote": "I permessi di cui all'art. 33",
+      "requirement_ids": [
+        "disability_leave_school"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "university",
+      "clause": "Art. 99",
+      "text": 2,
+      "page": 118,
+      "quote": "Tali\n   permessi sono utili ai fini delle ferie e della tredicesima mensilità",
+      "requirement_ids": [
+        "disability_leave_university"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "ata_four_hour_fine",
+      "clause": "Art. 93",
+      "text": 3,
+      "page": 84,
+      "quote": "multa di importo variabile fino ad un massimo di quattro ore di\n         retribuzione",
+      "requirement_ids": [
+        "disciplinary_deduction_ata_four_hour_fine"
+      ]
+    },
+    {
+      "id": "exam_leave",
+      "variant": "research",
+      "clause": "Art. 127",
+      "text": 2,
+      "page": 153,
+      "quote": "giorni otto all'anno",
+      "requirement_ids": [
+        "exam_leave_research"
+      ]
+    },
+    {
+      "id": "exam_leave",
+      "variant": "school",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 25,
+      "quote": "gg. 8 complessivi per anno scolastico",
+      "requirement_ids": [
+        "exam_leave_school"
+      ]
+    },
+    {
+      "id": "exam_leave",
+      "variant": "university",
+      "clause": "Art. 97",
+      "text": 2,
+      "page": 116,
+      "quote": "giorni otto all'anno",
+      "requirement_ids": [
+        "exam_leave_university"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "offsite_training",
+      "clause": "Art. 36",
+      "text": 2,
+      "page": 58,
+      "quote": "la partecipazione ad essi\n   comporta il rimborso delle spese di viaggio.",
+      "requirement_ids": [
+        "expense_reimbursement_offsite_training"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "recalled_from_leave",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 114,
+      "quote": "il dipendente ha diritto al rimborso delle",
+      "requirement_ids": [
+        "expense_reimbursement_recalled_from_leave"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "recalled_school",
+      "clause": "Art. 13",
+      "text": 3,
+      "page": 24,
+      "quote": "diritto al rimborso delle spese documentate",
+      "requirement_ids": [
+        "expense_reimbursement_recalled_school"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "retraining_mobility",
+      "clause": "Art. 10",
+      "text": 3,
+      "page": 19,
+      "quote": "rimborso spese, da erogare anche in misura forfetaria",
+      "requirement_ids": [
+        "expense_reimbursement_retraining_mobility"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "school_telework_utilities",
+      "clause": "Art. 139",
+      "text": 3,
+      "page": 115,
+      "quote": "rimborsi, anche in forma forfetaria, delle spese sostenute dal lavoratore per consumi",
+      "requirement_ids": [
+        "expense_reimbursement_school_telework_utilities"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "school_training",
+      "clause": "Art. 64",
+      "text": 3,
+      "page": 63,
+      "quote": "rimborso delle spese di viaggio.",
+      "requirement_ids": [
+        "expense_reimbursement_school_training"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_2025",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 46,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_afam_2025"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_cia",
+      "clause": "Tabella D6",
+      "text": 0,
+      "page": 34,
+      "quote": "     Assistenti / Funzionari                                 8,30            135,28",
+      "requirement_ids": [
+        "fixed_allowance_afam_cia"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_cia_2025",
+      "clause": "Tabella D6",
+      "text": 1,
+      "page": 66,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_afam_cia_2025"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_eq_position",
+      "clause": "Tabella D5",
+      "text": 0,
+      "page": 34,
+      "quote": "      Elevate Qualificazioni                                 206,50          5.368,53",
+      "requirement_ids": [
+        "fixed_allowance_afam_eq_position"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_rpd",
+      "clause": "Tabella D3",
+      "text": 0,
+      "page": 33,
+      "quote": "           Da 0 a 14 anni                                        8,60                  239,88",
+      "requirement_ids": [
+        "fixed_allowance_afam_rpd"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_rpd_2025",
+      "clause": "Tabella D2",
+      "text": 1,
+      "page": 64,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_afam_rpd_2025"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_rpr",
+      "clause": "Tabella D4",
+      "text": 0,
+      "page": 34,
+      "quote": "            Da 0 a 14 anni                                     8,60            156,32",
+      "requirement_ids": [
+        "fixed_allowance_afam_rpr"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_rpr_position_2025",
+      "clause": "Tabella D4",
+      "text": 1,
+      "page": 65,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_afam_rpr_position_2025"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "afam_rpr_position_cia",
+      "clause": "Tabella D4",
+      "text": 0,
+      "page": 34,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "fixed_allowance_afam_rpr_position_cia"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_2024",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 39,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_research_2024"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_ente",
+      "clause": "Tabella C5",
+      "text": 0,
+      "page": 29,
+      "quote": "                                      IV                                 313,80",
+      "requirement_ids": [
+        "fixed_allowance_research_ente"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_ente_valorizzazione",
+      "clause": "Tabella C5",
+      "text": 0,
+      "page": 29,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "fixed_allowance_research_ente_valorizzazione"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_ente_valorizzazione_2024",
+      "clause": "Tabella C5",
+      "text": 1,
+      "page": 60,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_research_ente_valorizzazione_2024"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "research_valorizzazione",
+      "clause": "Tabella C6",
+      "text": 0,
+      "page": 29,
+      "quote": "                                      I                                       8,20",
+      "requirement_ids": [
+        "fixed_allowance_research_valorizzazione"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 8,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "fixed_allowance_school"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_2025",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 25,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_school_2025"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_cia",
+      "clause": "Tabella A5",
+      "text": 0,
+      "page": 20,
+      "quote": "                  Funzionari                                   7,10           116,60",
+      "requirement_ids": [
+        "fixed_allowance_school_cia"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_dsga",
+      "clause": "Tabella A4",
+      "text": 0,
+      "page": 20,
+      "quote": "                       DSGA                                  197,10         3.229,00",
+      "requirement_ids": [
+        "fixed_allowance_school_dsga"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_rpd",
+      "clause": "Tabella A3",
+      "text": 0,
+      "page": 20,
+      "quote": "                Da 0 a 14 anni                                 5,30          210,40",
+      "requirement_ids": [
+        "fixed_allowance_school_rpd"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_rpd_dsga_cia",
+      "clause": "Tabella A3",
+      "text": 0,
+      "page": 20,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "fixed_allowance_school_rpd_dsga_cia"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_rpd_dsga_cia_2025",
+      "clause": "Tabella A3",
+      "text": 1,
+      "page": 52,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_school_rpd_dsga_cia_2025"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "university_ateneo",
+      "clause": "Tabella B3",
+      "text": 0,
+      "page": 23,
+      "quote": "ELEVATE PROFESSIONALITA'                                   129,00               3.706,20",
+      "requirement_ids": [
+        "fixed_allowance_university_ateneo"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "university_ateneo_2024",
+      "clause": "art. 2122",
+      "text": 1,
+      "page": 32,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "fixed_allowance_university_ateneo_2024"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "technical_assistants",
+      "clause": "Art. 30",
+      "text": 2,
+      "page": 47,
+      "quote": "l’importo dell’indennità di disagio di cui all’art. 77",
+      "requirement_ids": [
+        "hardship_allowance_technical_assistants"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "university",
+      "clause": "Art. 81",
+      "text": 2,
+      "page": 98,
+      "quote": "indennità correlate all'effettivo svolgimento di\n        attività disagiate",
+      "requirement_ids": [
+        "hardship_allowance_university"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "university_shift",
+      "clause": "Art. 120",
+      "text": 2,
+      "page": 142,
+      "quote": "al lavoro in turno, a particolari o gravose articolazioni",
+      "requirement_ids": [
+        "hardship_allowance_university_shift"
+      ]
+    },
+    {
+      "id": "language_allowance",
+      "variant": "bilingual_school",
+      "clause": "Art. 80",
+      "text": 2,
+      "page": 96,
+      "quote": "Le indennità di bilinguismo e trilinguismo",
+      "requirement_ids": [
+        "language_allowance_bilingual_school"
+      ]
+    },
+    {
+      "id": "language_allowance",
+      "variant": "slovenian_ata",
+      "clause": "Tabella E1.7 bis",
+      "text": 2,
+      "page": 258,
+      "quote": "€ 214,50",
+      "requirement_ids": [
+        "language_allowance_slovenian_ata"
+      ]
+    },
+    {
+      "id": "language_allowance",
+      "variant": "slovenian_teacher",
+      "clause": "Tabella E1.7 bis",
+      "text": 2,
+      "page": 258,
+      "quote": "€ 343,75",
+      "requirement_ids": [
+        "language_allowance_slovenian_teacher"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fixed_term",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 57,
+      "quote": "un permesso retribuito di 15 giorni consecutivi",
+      "requirement_ids": [
+        "marriage_leave_fixed_term"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "research",
+      "clause": "Art. 127",
+      "text": 2,
+      "page": 153,
+      "quote": "un permesso di 15 giorni consecutivi in occasione",
+      "requirement_ids": [
+        "marriage_leave_research"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "school",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 26,
+      "quote": "permesso retribuito di quindici giorni",
+      "requirement_ids": [
+        "marriage_leave_school"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "university",
+      "clause": "Art. 97",
+      "text": 2,
+      "page": 116,
+      "quote": "un permesso di 15 giorni consecutivi in occasione",
+      "requirement_ids": [
+        "marriage_leave_university"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "afam",
+      "clause": "Art. 150",
+      "text": 2,
+      "page": 181,
+      "quote": "spetta l'intera retribuzione",
+      "requirement_ids": [
+        "maternity_leave_afam"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "research",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 158,
+      "quote": "spettano l’intera\n   retribuzione fissa mensile",
+      "requirement_ids": [
+        "maternity_leave_research"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "school",
+      "clause": "Art. 34",
+      "text": 2,
+      "page": 54,
+      "quote": "alla lavoratrice o al lavoratore spetta l'intera\n   retribuzione fissa mensile",
+      "requirement_ids": [
+        "maternity_leave_school"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "university_vertical",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 134,
+      "quote": "è comunque riconosciuto per intero il periodo di congedo di maternità",
+      "requirement_ids": [
+        "maternity_leave_university_vertical"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "afam_staff_daily",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 201,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "requirement_ids": [
+        "medical_leave_afam_staff_daily"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "afam_staff_hourly",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 201,
+      "quote": "ore nell’anno accademico, comprensive anche dei tempi di percorrenza",
+      "requirement_ids": [
+        "medical_leave_afam_staff_hourly"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "afam_staff_treatment",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 202,
+      "quote": "la\n   relativa assenza è imputata alla malattia",
+      "requirement_ids": [
+        "medical_leave_afam_staff_treatment"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "ata_daily",
+      "clause": "Art. 69",
+      "text": 2,
+      "page": 87,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "requirement_ids": [
+        "medical_leave_ata_daily"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "ata_hourly",
+      "clause": "Art. 69",
+      "text": 2,
+      "page": 87,
+      "quote": "nella misura massima di 18 ore per anno scolastico",
+      "requirement_ids": [
+        "medical_leave_ata_hourly"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "illness_treatment",
+      "clause": "Art. 69",
+      "text": 2,
+      "page": 88,
+      "quote": "la relativa assenza è imputata\n   alla malattia",
+      "requirement_ids": [
+        "medical_leave_illness_treatment"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "research_daily",
+      "clause": "Art. 130",
+      "text": 2,
+      "page": 156,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "requirement_ids": [
+        "medical_leave_research_daily"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "research_hourly",
+      "clause": "Art. 130",
+      "text": 2,
+      "page": 156,
+      "quote": "nella misura massima di 18 ore annuali",
+      "requirement_ids": [
+        "medical_leave_research_hourly"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "research_treatment",
+      "clause": "Art. 130",
+      "text": 2,
+      "page": 157,
+      "quote": "la relativa assenza è imputata\n   alla malattia",
+      "requirement_ids": [
+        "medical_leave_research_treatment"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "university_daily",
+      "clause": "Art. 101",
+      "text": 2,
+      "page": 120,
+      "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
+      "requirement_ids": [
+        "medical_leave_university_daily"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "university_hourly",
+      "clause": "Art. 101",
+      "text": 2,
+      "page": 119,
+      "quote": "nella misura massima di 18 ore annuali",
+      "requirement_ids": [
+        "medical_leave_university_hourly"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "educational_shift",
+      "clause": "Tabella E1.8",
+      "text": 2,
+      "page": 258,
+      "quote": "€ 20,90",
+      "requirement_ids": [
+        "night_work_educational_shift"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "school",
+      "clause": "Art. 80",
+      "text": 2,
+      "page": 96,
+      "quote": "Le indennità di lavoro notturno e/o festivo",
+      "requirement_ids": [
+        "night_work_school"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ata_rates",
+      "clause": "Art. 80",
+      "text": 2,
+      "page": 96,
+      "quote": "nuovi valori orari di cui all’allegata tabella E1.7",
+      "requirement_ids": [
+        "overtime_ata_rates"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "dsga_cap_100",
+      "clause": "Art. 89",
+      "text": 3,
+      "page": 80,
+      "quote": "lavoro straordinario per un massimo di 100 ore annue",
+      "requirement_ids": [
+        "overtime_dsga_cap_100"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "overseas_teaching",
+      "clause": "Art. 107",
+      "text": 3,
+      "page": 97,
+      "quote": "le ore eccedenti saranno distribuite tra il personale a tempo indeterminato",
+      "requirement_ids": [
+        "overtime_overseas_teaching"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "physical_education_sports",
+      "clause": "Art. 87",
+      "text": 3,
+      "page": 78,
+      "quote": "compenso in parola può essere corrisposto, nella misura oraria, maggiorata del\n   10%",
+      "requirement_ids": [
+        "overtime_physical_education_sports"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "remote_excluded",
+      "clause": "Art. 14",
+      "text": 2,
+      "page": 25,
+      "quote": "Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è\n   possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in\n   condizioni di rischio.",
+      "requirement_ids": [
+        "overtime_remote_excluded"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "research_offsite_travel_time",
+      "clause": "Art. 136",
+      "text": 2,
+      "page": 162,
+      "quote": "il tempo di andata e ritorno per recarsi dalla sede al",
+      "requirement_ids": [
+        "overtime_research_offsite_travel_time"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "school_ata_approved",
+      "clause": "Art. 51",
+      "text": 3,
+      "page": 53,
+      "quote": "le\nprestazioni eccedenti l'orario di servizio sono retribuite",
+      "requirement_ids": [
+        "overtime_school_ata_approved"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "school_ata_area_rates",
+      "clause": "Tabella E1.7",
+      "text": 2,
+      "page": 257,
+      "quote": "€ 13,75",
+      "requirement_ids": [
+        "overtime_school_ata_area_rates"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "school_ata_recovery_cashout",
+      "clause": "Art. 54",
+      "text": 3,
+      "page": 56,
+      "quote": "le stesse devono comunque essere retribuite.",
+      "requirement_ids": [
+        "overtime_school_ata_recovery_cashout"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "school_teacher_activity_rates",
+      "clause": "Tabella E1.6",
+      "text": 2,
+      "page": 257,
+      "quote": "€ 55,00",
+      "requirement_ids": [
+        "overtime_school_teacher_activity_rates"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_excess_hours",
+      "clause": "Art. 45",
+      "text": 2,
+      "page": 67,
+      "quote": "Le attività aggiuntive e le ore eccedenti d’insegnamento restano disciplinate",
+      "requirement_ids": [
+        "overtime_teacher_excess_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_extra_activities",
+      "clause": "Art. 43",
+      "text": 2,
+      "page": 66,
+      "quote": "Le predette attività sono retribuite, purché autorizzate, quando",
+      "requirement_ids": [
+        "overtime_teacher_extra_activities"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_rates",
+      "clause": "Art. 80",
+      "text": 2,
+      "page": 96,
+      "quote": "nuovi valori orari di cui all’allegata tabella E1.6",
+      "requirement_ids": [
+        "overtime_teacher_rates"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_sports",
+      "clause": "Art. 78",
+      "text": 2,
+      "page": 94,
+      "quote": "compensi per le ore eccedenti del personale insegnante di educazione fisica",
+      "requirement_ids": [
+        "overtime_teacher_sports"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_substitute",
+      "clause": "Art. 78",
+      "text": 2,
+      "page": 94,
+      "quote": "compensi ore eccedenti per la sostituzione dei colleghi assenti",
+      "requirement_ids": [
+        "overtime_teacher_substitute"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_tutor_training",
+      "clause": "Art. 43",
+      "text": 3,
+      "page": 46,
+      "quote": "Al docente tutor, sono riconosciute le ore di lavoro aggiuntivo",
+      "requirement_ids": [
+        "overtime_teacher_tutor_training"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "university",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 11,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "overtime_university"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "university_2024",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 33,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "overtime_university_2024"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "university_2026_2027",
+      "clause": "Tabella B4",
+      "text": 0,
+      "page": 24,
+      "quote": "FUNZIONARI                                        19,04            21,52          24,83",
+      "requirement_ids": [
+        "overtime_university_2026_2027"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "university_supplemental_15",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 133,
+      "quote": "maggiorata di una\n   percentuale pari al 15%.",
+      "requirement_ids": [
+        "overtime_university_supplemental_15"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "university_supplemental_25",
+      "clause": "Art. 109",
+      "text": 2,
+      "page": 133,
+      "quote": "è elevata al\n   25%.",
+      "requirement_ids": [
+        "overtime_university_supplemental_25"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "overseas_bereavement_site_full",
+      "clause": "Art. 124",
+      "text": 3,
+      "page": 105,
+      "quote": "l’indennità personale è corrisposta per intero",
+      "requirement_ids": [
+        "paid_leave_overseas_bereavement_site_full"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "overseas_personal_site_half",
+      "clause": "Art. 124",
+      "text": 3,
+      "page": 105,
+      "quote": "l’indennità personale è corrisposta nella misura del 50%.",
+      "requirement_ids": [
+        "paid_leave_overseas_personal_site_half"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "school_abroad_site_allowance",
+      "clause": "Art. 101",
+      "text": 3,
+      "page": 93,
+      "quote": "assegno di sede, fermo restando che questo spetta comunque per i sei giorni di\nferie",
+      "requirement_ids": [
+        "paid_leave_school_abroad_site_allowance"
+      ]
+    },
+    {
+      "id": "paid_public_holidays",
+      "variant": "ata_fixed_term_weekends",
+      "clause": "Art. 60",
+      "text": 3,
+      "page": 60,
+      "quote": "Le domeniche e le festività infrasettimanali",
+      "requirement_ids": [
+        "paid_public_holidays_ata_fixed_term_weekends"
+      ]
+    },
+    {
+      "id": "paid_public_holidays",
+      "variant": "school",
+      "clause": "Art. 14",
+      "text": 3,
+      "page": 25,
+      "quote": "4 giornate di riposo",
+      "requirement_ids": [
+        "paid_public_holidays_school"
+      ]
+    },
+    {
+      "id": "paid_public_holidays",
+      "variant": "school_fixed_term_weekends",
+      "clause": "Art. 40",
+      "text": 3,
+      "page": 45,
+      "quote": "Le domeniche, le festività infrasettimanali e il giorno libero",
+      "requirement_ids": [
+        "paid_public_holidays_school_fixed_term_weekends"
+      ]
+    },
+    {
+      "id": "paid_public_holidays",
+      "variant": "university",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 113,
+      "quote": "4 giornate di riposo da fruire nell’anno\n   solare",
+      "requirement_ids": [
+        "paid_public_holidays_university"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "school_150_hours",
+      "clause": "Art. 37",
+      "text": 2,
+      "page": 60,
+      "quote": "permessi retribuiti, nella misura massima di centocinquanta",
+      "requirement_ids": [
+        "paid_study_leave_school_150_hours"
+      ]
+    },
+    {
+      "id": "paid_training_leave",
+      "variant": "teachers_five_days",
+      "clause": "Art. 36",
+      "text": 2,
+      "page": 59,
+      "quote": "Il personale docente ha diritto alla fruizione di cinque giorni",
+      "requirement_ids": [
+        "paid_training_leave_teachers_five_days"
+      ]
+    },
+    {
+      "id": "paid_union_assembly",
+      "variant": "school",
+      "clause": "Art. 31",
+      "text": 2,
+      "page": 51,
+      "quote": "dieci ore pro capite in ciascun anno scolastico, senza decurtazione della\n   retribuzione",
+      "requirement_ids": [
+        "paid_union_assembly_school"
+      ]
+    },
+    {
+      "id": "paid_union_assembly",
+      "variant": "university_12_hours",
+      "clause": "Art. 82",
+      "text": 2,
+      "page": 100,
+      "quote": "numero 12 ore annue retribuite",
+      "requirement_ids": [
+        "paid_union_assembly_university_12_hours"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "safety_representative_40_hours",
+      "clause": "Art. 73",
+      "text": 3,
+      "page": 70,
+      "quote": "permessi retribuiti orari pari a 40\nore annue",
+      "requirement_ids": [
+        "paid_union_leave_safety_representative_40_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "afam_first_thirty",
+      "clause": "Art. 150",
+      "text": 2,
+      "page": 181,
+      "quote": "i primi trenta giorni, computati complessivamente",
+      "requirement_ids": [
+        "parental_leave_afam_first_thirty"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_thirty",
+      "clause": "Art. 34",
+      "text": 2,
+      "page": 55,
+      "quote": "sono retribuiti per intero, con esclusione dei compensi per lavoro straordinario",
+      "requirement_ids": [
+        "parental_leave_first_thirty"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "research_first_thirty",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 158,
+      "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
+      "requirement_ids": [
+        "parental_leave_research_first_thirty"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "research_hourly",
+      "clause": "Art. 132",
+      "text": 2,
+      "page": 159,
+      "quote": "6 ore di congedo parentale sono",
+      "requirement_ids": [
+        "parental_leave_research_hourly"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "university_first_thirty",
+      "clause": "Art. 102",
+      "text": 2,
+      "page": 121,
+      "quote": "i primi trenta giorni,",
+      "requirement_ids": [
+        "parental_leave_university_first_thirty"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "university_hourly",
+      "clause": "Art. 102",
+      "text": 2,
+      "page": 122,
+      "quote": "6 ore di congedo\n   parentale sono convenzionalmente equiparate ad un giorno.",
+      "requirement_ids": [
+        "parental_leave_university_hourly"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "top_rated",
+      "clause": "Art. 19",
+      "text": 2,
+      "page": 29,
+      "quote": "La misura di detta maggiorazione, definita in sede di contrattazione collettiva\n   integrativa, non potrà comunque essere inferiore al 30% del valore medio pro-capite\n   dei premi attribuiti al personale valutato positivamente ai sensi del comma 1.",
+      "requirement_ids": [
+        "performance_bonus_top_rated"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "afam_staff_18_hours",
+      "clause": "Art. 168",
+      "text": 2,
+      "page": 199,
+      "quote": "18 ore di permesso retribuito nell'anno\n   accademico",
+      "requirement_ids": [
+        "personal_leave_afam_staff_18_hours"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "ata_18_hours",
+      "clause": "Art. 67",
+      "text": 2,
+      "page": 85,
+      "quote": "18 ore di permesso retribuito nell'anno",
+      "requirement_ids": [
+        "personal_leave_ata_18_hours"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "ata_part_time",
+      "clause": "Art. 67",
+      "text": 2,
+      "page": 85,
+      "quote": "si procede al riproporzionamento\n   delle ore di permesso",
+      "requirement_ids": [
+        "personal_leave_ata_part_time"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "fixed_term_long",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 57,
+      "quote": "tre giorni\n   di permesso retribuito nell’anno scolastico",
+      "requirement_ids": [
+        "personal_leave_fixed_term_long"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "research_18_hours",
+      "clause": "Art. 128",
+      "text": 2,
+      "page": 154,
+      "quote": "18 ore di permesso retribuito nell'anno",
+      "requirement_ids": [
+        "personal_leave_research_18_hours"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "research_fixed_term_long",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 170,
+      "quote": "permessi retribuiti per motivi personali o familiari",
+      "requirement_ids": [
+        "personal_leave_research_fixed_term_long"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "school_three_days",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 25,
+      "quote": "tre giorni di\npermesso retribuito",
+      "requirement_ids": [
+        "personal_leave_school_three_days"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "university_18_hours",
+      "clause": "Art. 98",
+      "text": 2,
+      "page": 117,
+      "quote": "18 ore di permesso retribuito nell'anno",
+      "requirement_ids": [
+        "personal_leave_university_18_hours"
+      ]
+    },
+    {
+      "id": "personal_leave",
+      "variant": "university_fixed_term_long",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 127,
+      "quote": "permessi retribuiti per motivi personali o familiari",
+      "requirement_ids": [
+        "personal_leave_university_fixed_term_long"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "afam_eq",
+      "clause": "Art. 159",
+      "text": 2,
+      "page": 192,
+      "quote": "minimo di 5.000 Euro",
+      "requirement_ids": [
+        "position_allowance_afam_eq"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "ata",
+      "clause": "Art. 52",
+      "text": 2,
+      "page": 71,
+      "quote": "Il numero e gli importi delle posizioni economiche è indicato nell’allegata tabella",
+      "requirement_ids": [
+        "position_allowance_ata"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "ata_annual",
+      "clause": "Tabella E1.9",
+      "text": 2,
+      "page": 259,
+      "quote": "2.000",
+      "requirement_ids": [
+        "position_allowance_ata_annual"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "ata_personal_protection",
+      "clause": "Art. 52",
+      "text": 2,
+      "page": 72,
+      "quote": "il dipendente conserva ad personam",
+      "requirement_ids": [
+        "position_allowance_ata_personal_protection"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "ata_revalued",
+      "clause": "Art. 79",
+      "text": 2,
+      "page": 96,
+      "quote": "Le posizioni economiche eventualmente in godimento del personale",
+      "requirement_ids": [
+        "position_allowance_ata_revalued"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "legacy_incarichi",
+      "clause": "Art. 92",
+      "text": 2,
+      "page": 111,
+      "quote": "continuano ad essere\n   retribuiti sulla base delle indennità definite",
+      "requirement_ids": [
+        "position_allowance_legacy_incarichi"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "university_ep",
+      "clause": "Art. 88",
+      "text": 2,
+      "page": 107,
+      "quote": "minimo di 3.099 Euro ed un massimo di 18.000 Euro.",
+      "requirement_ids": [
+        "position_allowance_university_ep"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "university_ep_hospital_transfer",
+      "clause": "Art. 122",
+      "text": 2,
+      "page": 145,
+      "quote": "conserva le posizioni economiche\n   acquisite",
+      "requirement_ids": [
+        "position_allowance_university_ep_hospital_transfer"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "university_functionaries",
+      "clause": "Art. 87",
+      "text": 2,
+      "page": 105,
+      "quote": "minimo di Euro 1.033 ed un massimo di Euro 7.000 annui lordi",
+      "requirement_ids": [
+        "position_allowance_university_functionaries"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "afam_technicians_accompanists",
+      "clause": "Art. 177",
+      "text": 2,
+      "page": 206,
+      "quote": "indennità\n   professionale avente natura accessoria",
+      "requirement_ids": [
+        "professional_allowance_afam_technicians_accompanists"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "mobility",
+      "clause": "Art. 10",
+      "text": 3,
+      "page": 19,
+      "quote": "indennità forfetaria di prima sistemazione",
+      "requirement_ids": [
+        "relocation_allowance_mobility"
+      ]
+    },
+    {
+      "id": "research_allowance",
+      "variant": "afam",
+      "clause": "Art. 175",
+      "text": 2,
+      "page": 205,
+      "quote": "retribuzione professionale ricercatori",
+      "requirement_ids": [
+        "research_allowance_afam"
+      ]
+    },
+    {
+      "id": "research_entity_allowance",
+      "variant": "general",
+      "clause": "Art. 147",
+      "text": 2,
+      "page": 176,
+      "quote": "L’indennità di ente di cui all’art. 44",
+      "requirement_ids": [
+        "research_entity_allowance_general"
+      ]
+    },
+    {
+      "id": "research_leave",
+      "variant": "abroad_paid",
+      "clause": "Art. 139",
+      "text": 2,
+      "page": 165,
+      "quote": "mantiene la retribuzione fissa mensile qualora l’Istituzione\n   ricevente",
+      "requirement_ids": [
+        "research_leave_abroad_paid"
+      ]
+    },
+    {
+      "id": "research_professional_allowance",
+      "variant": "general",
+      "clause": "Art. 147",
+      "text": 2,
+      "page": 176,
+      "quote": "L’indennità di Valorizzazione professionale",
+      "requirement_ids": [
+        "research_professional_allowance_general"
+      ]
+    },
+    {
+      "id": "responsibility_allowance",
+      "variant": "afam",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 179,
+      "quote": "gli importi dell’indennità di specifiche responsabilità",
+      "requirement_ids": [
+        "responsibility_allowance_afam"
+      ]
+    },
+    {
+      "id": "responsibility_allowance",
+      "variant": "university_workers",
+      "clause": "Art. 117",
+      "text": 2,
+      "page": 139,
+      "quote": "non superiore a € 3.000 annui lordi",
+      "requirement_ids": [
+        "responsibility_allowance_university_workers"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "afam_admin",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "l’indennità di amministrazione dei direttori amministrativi",
+      "requirement_ids": [
+        "role_allowance_afam_admin"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "ata_specific",
+      "clause": "Art. 30",
+      "text": 2,
+      "page": 48,
+      "quote": "l’importo dell’indennità di cui all’art. 54 comma 4",
+      "requirement_ids": [
+        "role_allowance_ata_specific"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "ata_student_assistance",
+      "clause": "Art. 54",
+      "text": 2,
+      "page": 73,
+      "quote": "Lo\n   specifico incarico di cui al presente comma è retribuito",
+      "requirement_ids": [
+        "role_allowance_ata_student_assistance"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "dsga_fixed",
+      "clause": "Art. 56",
+      "text": 2,
+      "page": 75,
+      "quote": "pari ad Euro\n   2.764,20 annui lordi",
+      "requirement_ids": [
+        "role_allowance_dsga_fixed"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "dsga_interim",
+      "clause": "Art. 57",
+      "text": 2,
+      "page": 77,
+      "quote": "retribuito con una indennità pari al 100% dell’indennità di direzione",
+      "requirement_ids": [
+        "role_allowance_dsga_interim"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "dsga_substitute",
+      "clause": "Art. 57",
+      "text": 2,
+      "page": 76,
+      "quote": "per ogni giorno di effettivo servizio e con risorse a carico del fondo",
+      "requirement_ids": [
+        "role_allowance_dsga_substitute"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "dsga_variable",
+      "clause": "Art. 30",
+      "text": 2,
+      "page": 48,
+      "quote": "l’incremento dell’indennità di direzione parte variabile",
+      "requirement_ids": [
+        "role_allowance_dsga_variable"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "dsga_variable_school_type",
+      "clause": "Allegato C",
+      "text": 2,
+      "page": 216,
+      "quote": "€ 1.220,00",
+      "requirement_ids": [
+        "role_allowance_dsga_variable_school_type"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "dsga_variable_staff_count",
+      "clause": "Allegato C",
+      "text": 2,
+      "page": 216,
+      "quote": "€ 30,00",
+      "requirement_ids": [
+        "role_allowance_dsga_variable_staff_count"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "school_ata_extra_tasks",
+      "clause": "Art. 47",
+      "text": 3,
+      "page": 51,
+      "quote": "i\ncriteri e i compensi definiti dalla contrattazione d’istituto",
+      "requirement_ids": [
+        "role_allowance_school_ata_extra_tasks"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "teacher_deputy",
+      "clause": "Art. 34",
+      "text": 3,
+      "page": 41,
+      "quote": "due\nunità di personale docente retribuibili",
+      "requirement_ids": [
+        "role_allowance_teacher_deputy"
+      ]
+    },
+    {
+      "id": "salary_reinstatement",
+      "variant": "school_precautionary_adjustment",
+      "clause": "Art. 97",
+      "text": 3,
+      "page": 90,
+      "quote": "sarà conguagliato con quanto dovuto al lavoratore se fosse rimasto in\nservizio",
+      "requirement_ids": [
+        "salary_reinstatement_school_precautionary_adjustment"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "afam_ep2_protection",
+      "clause": "Art. 176",
+      "text": 2,
+      "page": 205,
+      "quote": "assegno personale\n   non riassorbibile",
+      "requirement_ids": [
+        "seniority_afam_ep2_protection"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "afam_staff_steps",
+      "clause": "Art. 157",
+      "text": 2,
+      "page": 191,
+      "quote": "incrementi stabili dello stipendio tabellare.",
+      "requirement_ids": [
+        "seniority_afam_staff_steps"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ata_steps",
+      "clause": "Art. 51",
+      "text": 2,
+      "page": 71,
+      "quote": "incrementi stabili dello stipendio tabellare.",
+      "requirement_ids": [
+        "seniority_ata_steps"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "research_fixed_term_service",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 171,
+      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
+      "requirement_ids": [
+        "seniority_research_fixed_term_service"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_differentials",
+      "clause": "Art. 86",
+      "text": 2,
+      "page": 103,
+      "quote": "La misura annua\n   lorda di ciascun “differenziale stipendiale”",
+      "requirement_ids": [
+        "seniority_university_differentials"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_differentials_table",
+      "clause": "Allegato G",
+      "text": 2,
+      "page": 223,
+      "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
+      "requirement_ids": [
+        "seniority_university_differentials_table"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_fixed_term_service",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 128,
+      "quote": "concorrono a\n   determinare l’anzianità lavorativa",
+      "requirement_ids": [
+        "seniority_university_fixed_term_service"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_hospital_transfer",
+      "clause": "Art. 120",
+      "text": 2,
+      "page": 142,
+      "quote": "conserva i differenziali",
+      "requirement_ids": [
+        "seniority_university_hospital_transfer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_preserved_differential",
+      "clause": "Art. 118",
+      "text": 2,
+      "page": 139,
+      "quote": "sono mantenuti a titolo di differenziale stipendiale",
+      "requirement_ids": [
+        "seniority_university_preserved_differential"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_ria",
+      "clause": "Art. 111",
+      "text": 2,
+      "page": 136,
+      "quote": "Titolo VI",
+      "requirement_ids": [
+        "seniority_university_ria"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "university_ria_transfer",
+      "clause": "Art. 89",
+      "text": 2,
+      "page": 108,
+      "quote": "Conserva, inoltre, la retribuzione\n   individuale di anzianità",
+      "requirement_ids": [
+        "seniority_university_ria_transfer"
+      ]
+    },
+    {
+      "id": "seniority_progression",
+      "variant": "disciplinary_delay",
+      "clause": "Art. 79",
+      "text": 3,
+      "page": 73,
+      "quote": "due anni di ritardo in caso di sospensione dal servizio",
+      "requirement_ids": [
+        "seniority_progression_disciplinary_delay"
+      ]
+    },
+    {
+      "id": "seniority_progression",
+      "variant": "school_union_secondment",
+      "clause": "Art. 145",
+      "text": 3,
+      "page": 118,
+      "quote": "Il periodo di distacco o di aspettativa sindacale è considerato servizio effettivo",
+      "requirement_ids": [
+        "seniority_progression_school_union_secondment"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "afam_probation",
+      "clause": "Art. 167",
+      "text": 2,
+      "page": 198,
+      "quote": "stesso trattamento economico previsto per i dipendenti non in prova.",
+      "requirement_ids": [
+        "sickness_afam_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_long",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 56,
+      "quote": "per intero nel primo mese di\n   assenza, nella misura del 50% nel secondo e terzo mese",
+      "requirement_ids": [
+        "sickness_fixed_term_long"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_short",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 56,
+      "quote": "30\n   giorni annuali per ciascun anno scolastico, retribuiti al 50%",
+      "requirement_ids": [
+        "sickness_fixed_term_short"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "overseas_site_allowance_45_days",
+      "clause": "Art. 119",
+      "text": 3,
+      "page": 104,
+      "quote": "conserva\nl’intero assegno di sede per i primi 45 giorni",
+      "requirement_ids": [
+        "sickness_overseas_site_allowance_45_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation",
+      "clause": "Art. 62",
+      "text": 2,
+      "page": 81,
+      "quote": "Le assenze riconosciute come causa di sospensione ai sensi del comma 4,",
+      "requirement_ids": [
+        "sickness_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "research_day_hospital",
+      "clause": "Art. 131",
+      "text": 2,
+      "page": 158,
+      "quote": "sono equiparate a quelle dovute al ricovero",
+      "requirement_ids": [
+        "sickness_research_day_hospital"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "research_fixed_term",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 170,
+      "quote": "il trattamento economico è\n     corrisposto comunque in misura intera",
+      "requirement_ids": [
+        "sickness_research_fixed_term"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "research_probation",
+      "clause": "Art. 124",
+      "text": 2,
+      "page": 150,
+      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
+      "requirement_ids": [
+        "sickness_research_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "school_ata_probation",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 49,
+      "quote": "stesso trattamento economico previsto per i dipendenti non in prova.",
+      "requirement_ids": [
+        "sickness_school_ata_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "school_nine_three_six",
+      "clause": "Art. 17",
+      "text": 3,
+      "page": 28,
+      "quote": "90% della retribuzione di cui alla lett. a) per i successivi 3 mesi",
+      "requirement_ids": [
+        "sickness_school_nine_three_six"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "school_severe_pathology",
+      "clause": "Art. 17",
+      "text": 3,
+      "page": 28,
+      "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
+      "requirement_ids": [
+        "sickness_school_severe_pathology"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "service_cause",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 32,
+      "quote": "al lavoratore spetta l'intera retribuzione per tutto il\nperiodo",
+      "requirement_ids": [
+        "sickness_service_cause"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "university_fixed_term",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 127,
+      "quote": "il\n       trattamento economico è corrisposto comunque in misura intera",
+      "requirement_ids": [
+        "sickness_university_fixed_term"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "university_probation",
+      "clause": "Art. 94",
+      "text": 2,
+      "page": 112,
+      "quote": "stesso trattamento economico previsto per le corrispondenti assenze",
+      "requirement_ids": [
+        "sickness_university_probation"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "educational_shift",
+      "clause": "Tabella E1.8",
+      "text": 2,
+      "page": 258,
+      "quote": "€ 41,25",
+      "requirement_ids": [
+        "sunday_holiday_educational_shift"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "school",
+      "clause": "Art. 80",
+      "text": 2,
+      "page": 96,
+      "quote": "Le indennità di lavoro notturno e/o festivo",
+      "requirement_ids": [
+        "sunday_holiday_school"
+      ]
+    },
+    {
+      "id": "suspension_allowance",
+      "variant": "criminal_case",
+      "clause": "Art. 27",
+      "text": 2,
+      "page": 42,
+      "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti",
+      "requirement_ids": [
+        "suspension_allowance_criminal_case"
+      ]
+    },
+    {
+      "id": "suspension_allowance",
+      "variant": "school_precautionary_50_percent",
+      "clause": "Art. 97",
+      "text": 3,
+      "page": 90,
+      "quote": "indennità\npari al 50% della retribuzione fondamentale",
+      "requirement_ids": [
+        "suspension_allowance_school_precautionary_50_percent"
+      ]
+    },
+    {
+      "id": "teacher_allowance",
+      "variant": "afam",
+      "clause": "Art. 173",
+      "text": 2,
+      "page": 204,
+      "quote": "la retribuzione professionale docenti",
+      "requirement_ids": [
+        "teacher_allowance_afam"
+      ]
+    },
+    {
+      "id": "teacher_allowance",
+      "variant": "school",
+      "clause": "Art. 73",
+      "text": 2,
+      "page": 91,
+      "quote": "la retribuzione professionale docenti",
+      "requirement_ids": [
+        "teacher_allowance_school"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "research_fixed_term",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 171,
+      "quote": "un giorno per ogni periodo di lavoro di 15 giorni",
+      "requirement_ids": [
+        "termination_notice_research_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "school",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 7,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_notice_school"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "school_indefinite",
+      "clause": "Art. 23",
+      "text": 3,
+      "page": 34,
+      "quote": "2 mesi per dipendenti con anzianità di servizio fino a 5 anni",
+      "requirement_ids": [
+        "termination_notice_school_indefinite"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "university",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_notice_university"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "university_fixed_term",
+      "clause": "Art. 105",
+      "text": 2,
+      "page": 128,
+      "quote": "un giorno per ogni periodo di lavoro di 15 giorni",
+      "requirement_ids": [
+        "termination_notice_university_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "afam",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 14,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_tfr_afam"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "afam_2024",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 45,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_afam_2024"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "ata_cia",
+      "clause": "Art. 82",
+      "text": 3,
+      "page": 74,
+      "quote": "è incluso nella\n   base di calcolo utile ai fini del trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_ata_cia"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "dsga_fixed",
+      "clause": "Art. 56",
+      "text": 2,
+      "page": 75,
+      "quote": "continua ad essere inclusa nel calcolo della quota utile ai fini",
+      "requirement_ids": [
+        "termination_tfr_dsga_fixed"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "research",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 12,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_tfr_research"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "research_2024",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 38,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_research_2024"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "research_exit_salary",
+      "clause": "Art. 146",
+      "text": 2,
+      "page": 175,
+      "quote": "Agli effetti dell’indennità\n   di anzianità",
+      "requirement_ids": [
+        "termination_tfr_research_exit_salary"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "school_2024",
+      "clause": "Art. 12",
+      "text": 1,
+      "page": 24,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_school_2024"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "school_salary_increases",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 7,
+      "quote": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_tfr_school_salary_increases"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "teacher_rpd",
+      "clause": "Art. 83",
+      "text": 3,
+      "page": 76,
+      "quote": "è inclusa nella\n   base di calcolo utile ai fini del trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_teacher_rpd"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "university",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 10,
+      "quote": "CCNL anticipazione economica comparto Istruzione e Ricerca 2025-2027",
+      "requirement_ids": [
+        "termination_tfr_university"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "university_2024",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 31,
+      "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
+      "requirement_ids": [
+        "termination_tfr_university_2024"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "university_exit_salary",
+      "clause": "Art. 114",
+      "text": 2,
+      "page": 138,
+      "quote": "si considerano solo gli aumenti maturati alla data di cessazione",
+      "requirement_ids": [
+        "termination_tfr_university_exit_salary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "afam_probation_exit",
+      "clause": "Art. 167",
+      "text": 2,
+      "page": 198,
+      "quote": "compresi i ratei della tredicesima mensilità ove maturati.",
+      "requirement_ids": [
+        "thirteenth_month_afam_probation_exit"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation_exit",
+      "clause": "Art. 62",
+      "text": 2,
+      "page": 81,
+      "quote": "compresi i ratei della tredicesima mensilità ove maturati.",
+      "requirement_ids": [
+        "thirteenth_month_probation_exit"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "reduced_pay",
+      "clause": "Art. 80",
+      "text": 3,
+      "page": 74,
+      "quote": "è ridotto nella\n   stessa proporzione della riduzione del trattamento economico.",
+      "requirement_ids": [
+        "thirteenth_month_reduced_pay"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "research_probation_exit",
+      "clause": "Art. 124",
+      "text": 2,
+      "page": 151,
+      "quote": "compresi i ratei della tredicesima mensilità.",
+      "requirement_ids": [
+        "thirteenth_month_research_probation_exit"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "school_accrual",
+      "clause": "Art. 80",
+      "text": 3,
+      "page": 73,
+      "quote": "un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15",
+      "requirement_ids": [
+        "thirteenth_month_school_accrual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "school_ata_probation_exit",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 50,
+      "quote": "compresi i ratei della tredicesima mensilità ove maturati",
+      "requirement_ids": [
+        "thirteenth_month_school_ata_probation_exit"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "university_probation_exit",
+      "clause": "Art. 94",
+      "text": 2,
+      "page": 112,
+      "quote": "compresi i ratei della tredicesima mensilità.",
+      "requirement_ids": [
+        "thirteenth_month_university_probation_exit"
+      ]
+    },
+    {
+      "id": "training_pay",
+      "variant": "extra_teacher",
+      "clause": "Art. 36",
+      "text": 2,
+      "page": 58,
+      "quote": "Le ore\n   di formazione ulteriori rispetto a quelle di cui all’art. 44",
+      "requirement_ids": [
+        "training_pay_extra_teacher"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "annual_by_area",
+      "clause": "Tabella E2.3",
+      "text": 2,
+      "page": 260,
+      "quote": "3.359,40",
+      "requirement_ids": [
+        "university_ateneo_allowance_annual_by_area"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "ep_personal",
+      "clause": "Art. 118",
+      "text": 2,
+      "page": 139,
+      "quote": "Sono inoltre conservati ad personam gli eventuali\n   maggiori valori",
+      "requirement_ids": [
+        "university_ateneo_allowance_ep_personal"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "general",
+      "clause": "Art. 110",
+      "text": 2,
+      "page": 135,
+      "quote": "È confermata la disciplina dell’indennità di ateneo",
+      "requirement_ids": [
+        "university_ateneo_allowance_general"
+      ]
+    },
+    {
+      "id": "university_ateneo_allowance",
+      "variant": "increments",
+      "clause": "Art. 116",
+      "text": 2,
+      "page": 138,
+      "quote": "ulteriormente incrementa con la\n   decorrenza",
+      "requirement_ids": [
+        "university_ateneo_allowance_increments"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "paid_maternity",
+      "clause": "Art. 17",
+      "text": 2,
+      "page": 28,
+      "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo\n   di maternità, secondo la disciplina di riferimento.",
+      "requirement_ids": [
+        "violence_leave_paid_maternity"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "research",
+      "clause": "Art. 144",
+      "text": 2,
+      "page": 174,
+      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
+      "requirement_ids": [
+        "welfare_research"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "university",
+      "clause": "Art. 110",
+      "text": 2,
+      "page": 135,
+      "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
+      "requirement_ids": [
+        "welfare_university"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "school_ata_35_hours",
+      "clause": "Art. 55",
+      "text": 3,
+      "page": 57,
+      "quote": "riduzione d’orario a 35 ore settimanali",
+      "requirement_ids": [
+        "working_time_school_ata_35_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "research_fixed_term",
+      "clause": "Art. 142",
+      "text": 2,
+      "page": 170,
+      "quote": "in caso di assenza per malattia o per infortunio sul lavoro",
+      "requirement_ids": [
+        "workplace_injury_research_fixed_term"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "school",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 32,
+      "quote": "In tale periodo al\ndipendente spetta l'intera retribuzione",
+      "requirement_ids": [
+        "workplace_injury_school"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "negotiation",
+      "clause": "Declaration / fund",
+      "text": 0,
+      "page": 35,
+      "quote": "Le parti si danno atto che con la firma del presente CCNL, che si configura come",
+      "reason": "Future bargaining, no specific payment."
+    },
+    {
+      "institute": "fund_ceiling",
+      "clause": "Declaration / fund",
+      "text": 1,
+      "page": 32,
+      "quote": "ciascuna amministrazione può ulteriormente incrementare la parte variabile del presente",
+      "reason": "Discretionary employer fund, not employee entitlement."
+    },
+    {
+      "institute": "future_research_increments",
+      "clause": "Declaration / fund",
+      "text": 1,
+      "page": 67,
+      "quote": "concordano che sia possibile definire, nell’ambito di una nuova sequenza contrattuale",
+      "reason": "Prospective agreement, no 2026-27 payable amount."
+    },
+    {
+      "institute": "historical_school_lump_sum",
+      "clause": "Art. 16",
+      "text": 1,
+      "page": 26,
+      "quote": "in servizio nell’anno scolastico 2023-2024 è",
+      "reason": "Historical 2023-24 eligibility; no 2026-27 payment date fixed here."
+    },
+    {
+      "institute": "vacancy_advance",
+      "clause": "Art. 2",
+      "text": 2,
+      "page": 14,
+      "quote": "A decorrere dal mese di aprile dell’anno successivo alla scadenza del contratto",
+      "reason": "Conditional payment upon non-renewal; 2025-27 contract signed July 2026, no independent 2026-27 obligation established by this text."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Arts. 101-102",
+      "text": 3,
+      "page": 94,
+      "quote": "fornisce\ninformazione preventiva e la relativa documentazione",
+      "reason": "Overseas negotiation and participation procedure."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Arts. 109-110",
+      "text": 3,
+      "page": 98,
+      "quote": "superato una prova unica di accertamento della conoscenza",
+      "reason": "Selection and linguistic qualifications, not a payable benefit."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Arts. 111-112",
+      "text": 3,
+      "page": 99,
+      "quote": "L’accertamento di cui al precedente art. 110 è effettuato",
+      "reason": "Testing and rankings, not payroll."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Art. 113",
+      "text": 3,
+      "page": 100,
+      "quote": "Le graduatorie permanenti, distinte per codici funzione",
+      "reason": "Ranking and publication procedure, not pay."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Arts. 113-114",
+      "text": 3,
+      "page": 101,
+      "quote": "Le graduatorie permanenti, sono aggiornate entro il mese di febbraio",
+      "reason": "Ranking procedure, not pay."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Arts. 114-115",
+      "text": 3,
+      "page": 102,
+      "quote": "potranno essere indette prove straordinarie di accertamento linguistico",
+      "reason": "Recruitment procedure, not pay."
+    },
+    {
+      "institute": "overseas_procedure",
+      "clause": "Arts. 116-117",
+      "text": 3,
+      "page": 103,
+      "quote": "Il servizio all’estero può essere interrotto sulla base delle esigenze del sistema",
+      "reason": "Overseas appointment term limits, not an individual pay formula."
+    },
+    {
+      "institute": "nonpay_procedure",
+      "clause": "Arts. 118, 120-122",
+      "text": 3,
+      "page": 104,
+      "quote": "foro competente è\nquello di Roma",
+      "reason": "School year definition, transfers, discipline and jurisdiction are not independent pay rules."
+    },
+    {
+      "institute": "nonpay_procedure",
+      "clause": "Arts. 123, 125",
+      "text": 3,
+      "page": 105,
+      "quote": "Il personale docente fruisce del diritto alla formazione",
+      "reason": "Applicability and training procedure only, apart from Art. 124 leave."
+    },
+    {
+      "institute": "nonpay_procedure",
+      "clause": "Art. 126",
+      "text": 3,
+      "page": 106,
+      "quote": "Le Parti firmatarie del presente CCNL concordano di rinviare",
+      "reason": "Prospective 2007 contractual sequence is not an independent current payable amount."
+    },
+    {
+      "institute": "nonpay_procedure",
+      "clause": "Arts. 127-129",
+      "text": 3,
+      "page": 107,
+      "quote": "Il profilo professionale dei personale educativo è costituito",
+      "reason": "Educational professional responsibilities, not extra remuneration."
+    },
+    {
+      "institute": "nonpay_procedure",
+      "clause": "Arts. 135-137",
+      "text": 3,
+      "page": 113,
+      "quote": "Le parti, possono concordare di deferire la decisione di una controversia di lavoro",
+      "reason": "Arbitration procedure, not a payroll entitlement."
+    },
+    {
+      "institute": "historical_or_procedure",
+      "clause": "Arts. 137-138",
+      "text": 3,
+      "page": 114,
+      "quote": "Si applicano per l'arbitrato le procedure previste",
+      "reason": "Arbitration procedure only."
+    },
+    {
+      "institute": "historical_or_procedure",
+      "clause": "Arts. 140-144",
+      "text": 3,
+      "page": 116,
+      "quote": "non sono configurabili prestazioni supplementari, straordinarie",
+      "reason": "Telework autonomous distribution excludes overtime, supplement, nights and holidays; insurance is employer equipment risk, not payroll."
+    },
+    {
+      "institute": "historical_or_procedure",
+      "clause": "Art. 146",
+      "text": 3,
+      "page": 119,
+      "quote": "E’ espressamente disapplicata la seguente normativa",
+      "reason": "Legislative cross references and repeal schedule, not a standalone payroll rate."
+    },
+    {
+      "institute": "historical_or_procedure",
+      "clause": "Art. 147",
+      "text": 3,
+      "page": 119,
+      "quote": "in servizio nel quadriennio contrattuale 2006-09",
+      "reason": "2006-09 headmaster increments historical, not 2026 payroll table."
+    },
+    {
+      "institute": "historical_or_procedure",
+      "clause": "Table 1",
+      "text": 3,
+      "page": 122,
+      "quote": "Il valore a decorrere dal 1.1.2007 comprende ed assorbe",
+      "reason": "2006-07 salary increments absorbed and superseded in current salary tables."
+    },
+    {
+      "institute": "historical_or_procedure",
+      "clause": "Table 1",
+      "text": 3,
+      "page": 123,
+      "quote": "Il valore a decorrere dal 31.12.2007 comprende ed assorbe",
+      "reason": "2007 salary increments superseded in current salary tables."
+    },
+    {
+      "institute": "historical_or_profile",
+      "clause": "Table 2",
+      "text": 3,
+      "page": 124,
+      "quote": "POSIZIONI STIPENDIALI DAL 31.12.2007",
+      "reason": "2007 school base pay table superseded by current CCNL 2025-27 schedules."
+    },
+    {
+      "institute": "historical_or_profile",
+      "clause": "Table 3",
+      "text": 3,
+      "page": 125,
+      "quote": "AUMENTI COMPENSO INDIVIDUALE ACCESSORIO",
+      "reason": "2006 accessory component amounts require current updates; historical amounts not independent new payable amounts."
+    },
+    {
+      "institute": "historical_or_profile",
+      "clause": "Table 4",
+      "text": 3,
+      "page": 126,
+      "quote": "AUMENTI RETRIBUZIONE PROFESSIONALE DOCENTI",
+      "reason": "2006 teacher RPD increase table not current standalone 2026 base."
+    },
+    {
+      "institute": "historical_or_profile",
+      "clause": "Table A",
+      "text": 3,
+      "page": 132,
+      "quote": "TABELLA A – PROFILI DI AREA DEL PERSONALE ATA",
+      "reason": "ATA duties and profiles classify roles, no independent economic amount."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Table B",
+      "text": 3,
+      "page": 134,
+      "quote": "Requisiti culturali per l’accesso ai profili professionali",
+      "reason": "ATA education prerequisites do not set a payroll amount."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Tables C-C1",
+      "text": 3,
+      "page": 135,
+      "quote": "Corrispondenza tra aree e profili professionali del personale ATA",
+      "reason": "Job-profile crosswalk, not additional pay."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Table D",
+      "text": 3,
+      "page": 136,
+      "quote": "TABELLA DI VALUTAZIONE DEI TITOLI CULTURALI",
+      "reason": "Overseas selection points are recruitment ranking, not salary."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Table D",
+      "text": 3,
+      "page": 137,
+      "quote": "Titoli di servizio (fino ad un massimo di 20 punti)",
+      "reason": "Overseas recruitment merit points, not remuneration."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 1 Arts. 1-2",
+      "text": 3,
+      "page": 138,
+      "quote": "SCHEMA DI CODICE DI CONDOTTA DA ADOTTARE",
+      "reason": "Harassment prevention code and discipline, not payroll."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 1 Arts. 3-5",
+      "text": 3,
+      "page": 139,
+      "quote": "Procedure da adottare in caso di molestie sessuali",
+      "reason": "Harassment complaint procedure, not pay."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 1 Art. 6",
+      "text": 3,
+      "page": 140,
+      "quote": "Attività di sensibilizzazione",
+      "reason": "Harassment training and monitoring only."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 2 Arts. 1-2",
+      "text": 3,
+      "page": 141,
+      "quote": "Codice di comportamento dei dipendenti delle pubbliche amministrazioni",
+      "reason": "Employee ethical duties, not salary entitlements."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 2 Arts. 3-5",
+      "text": 3,
+      "page": 142,
+      "quote": "Regali e altre utilità",
+      "reason": "Gift restrictions and financial disclosure, not pay."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 2 Arts. 6-10",
+      "text": 3,
+      "page": 143,
+      "quote": "Obbligo di astensione",
+      "reason": "Ethical obligations and restrictions, not independent pay."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 2 Arts. 10-12",
+      "text": 3,
+      "page": 144,
+      "quote": "Il dipendente in diretto rapporto con il pubblico presta adeguata attenzione",
+      "reason": "Ethical obligations in public dealings and contracting; no payroll formula."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Annex 2 Art. 12",
+      "text": 3,
+      "page": 145,
+      "quote": "questi informa per iscritto il dirigente",
+      "reason": "Conflict of interest in contracts, no economic entitlement."
+    },
+    {
+      "institute": "nonpay_annex",
+      "clause": "Joint declaration",
+      "text": 3,
+      "page": 146,
+      "quote": "Le Parti concordano che l’istituto arbitrale si inserisce",
+      "reason": "Prospective arbitration reform and funding, not 2026-27 employee payroll."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 513 pages of the four signed texts read page by page; the earlier CCNLs whose clauses stay in force are not yet read and some numeric tables are not fully extracted, so the perimeter is not certified."
+}
