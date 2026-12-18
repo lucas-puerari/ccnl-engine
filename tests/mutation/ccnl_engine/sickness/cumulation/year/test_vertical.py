@@ -17,10 +17,16 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.fact.inputs import WorkPattern
 from ccnl_engine.period.services import bundled_repository
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.cumulation.year.vertical.rules import agreed_days
+from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+from ccnl_engine.sickness.cumulation.year.vertical.rules import (
+    agreed_days,
+    vertical_beyond,
+)
+from ccnl_engine.sickness.models import SicknessEpisode
 
 _EIGHT, _OFF = Decimal(8), Decimal(0)
 _FIRST, _LAST = date(2026, 1, 1), date(2026, 12, 31)
@@ -63,3 +69,35 @@ def test_no_pattern_or_an_empty_range_has_no_days() -> None:
 
     assert agreed_days(_worker(None), _FIRST, _LAST) == frozenset()
     assert agreed_days(_worker(pattern), _LAST, _FIRST) == frozenset()
+
+
+def _treatment(
+    episode: SicknessEpisode, earlier: tuple[SicknessEpisode, ...]
+) -> YearTreatment:
+    work_rules = load_ccnl("commercio-confcommercio").work_rules
+    assert work_rules is not None
+    rules = work_rules.sickness_rules
+    assert rules is not None
+    pattern = WorkPattern(
+        weekday_hours=(_EIGHT, _OFF, _EIGHT, _OFF, _EIGHT, _OFF, _OFF)
+    )
+    return YearTreatment(
+        rules, episode, earlier, _worker(pattern), lambda _: Decimal(1)
+    )
+
+
+def test_an_episode_of_the_year_before_counts_nothing() -> None:
+    """Sick all of 2025, the 2026 count starts at zero: Monday 5 January is in."""
+    before = SicknessEpisode("before", date(2025, 1, 1), date(2025, 12, 31))
+    january = SicknessEpisode("january", date(2026, 1, 5), date(2026, 1, 5))
+
+    assert vertical_beyond(_treatment(january, (before,)), january.started_on) is False
+
+
+def test_a_serious_illness_keeps_the_calendar_count() -> None:
+    """Arts. 196-197: the aspettativa of a serious illness is not converted."""
+    serious = SicknessEpisode(
+        "serious", date(2026, 1, 5), date(2026, 1, 5), serious_illness=True
+    )
+
+    assert vertical_beyond(_treatment(serious, ()), serious.started_on) is None
