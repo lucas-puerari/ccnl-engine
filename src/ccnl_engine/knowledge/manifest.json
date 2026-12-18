@@ -4161,7 +4161,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4a35d3c5de7a6de95429b7752688918fe5cc5b101332389c4f185d548719dbbf",
+      "source_hash": "2c9a676c614344e1f393c9adf0152d8d170b8840695d2d52275172a98e55aa89",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confimi-pmi.json.gz",

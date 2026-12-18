@@ -196,6 +196,7 @@ class TestLoadEdiliziaCooperativeAncpl:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("metalmeccanico-confimi-pmi")
 class TestLoadMetalmeccanicoConfimiPmi:
     """Tests for CCNL Metalmeccanici Piccola Industria CONFIMI (C01A)."""
 
