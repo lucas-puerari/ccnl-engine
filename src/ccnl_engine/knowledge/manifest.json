@@ -2601,7 +2601,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3301572a0be8aef8daf02360a3dee483edc9534a0e524c2485b30587802a8a37",
+      "source_hash": "1f6786b92a7ddc68c6904eeb06abcff94110e74ded812956c5076258109652db",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/assicurazioni-ania.json.gz",
