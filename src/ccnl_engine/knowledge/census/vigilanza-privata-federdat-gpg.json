@@ -1,5 +1,1826 @@
 {
   "schema_version": 1,
   "ccnl_id": "vigilanza-privata-federdat-gpg",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_one",
+      "institute": "annual_leave",
+      "variant": "five_one",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 89"
+      },
+      "discriminant": "five_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+1-25]"
+      ],
+      "remediation": "Recheck the linked test against Art. 89 when the text changes."
+    },
+    {
+      "id": "annual_leave_five_two",
+      "institute": "annual_leave",
+      "variant": "five_two",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 89"
+      },
+      "discriminant": "five_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+2-22]"
+      ],
+      "remediation": "Recheck the linked test against Art. 89 when the text changes."
+    },
+    {
+      "id": "annual_leave_producer_commission",
+      "institute": "annual_leave",
+      "variant": "producer_commission",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 72"
+      },
+      "discriminant": "producer_commission",
+      "rule": "",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the article-specific calculation and add a GPG-specific collected test."
+    },
+    {
+      "id": "annual_leave_six_one_one",
+      "institute": "annual_leave",
+      "variant": "six_one_one",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 89"
+      },
+      "discriminant": "six_one_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.rota_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[6+1+1-23]"
+      ],
+      "remediation": "Recheck the linked test against Art. 89 when the text changes."
+    },
+    {
+      "id": "annual_leave_termination_fraction",
+      "institute": "annual_leave",
+      "variant": "termination_fraction",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 89"
+      },
+      "discriminant": "termination_fraction",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle credits a twelfth for fractions over 15 days via src/ccnl_engine/leave/accrual/credit/rules.py; collect a GPG-specific termination-month test at 15 and 16 days."
+    },
+    {
+      "id": "base_salary_actual_pay_components",
+      "institute": "base_salary",
+      "variant": "actual_pay_components",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 125"
+      },
+      "discriminant": "actual_pay_components",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 125 actual_pay_components and collect variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_parity",
+      "institute": "base_salary",
+      "variant": "apprentice_parity",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 32"
+      },
+      "discriminant": "apprentice_parity",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "base_salary_december_2026",
+      "institute": "base_salary",
+      "variant": "december_2026",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 119"
+      },
+      "discriminant": "december_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "base_salary_divisors",
+      "institute": "base_salary",
+      "variant": "divisors",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 119"
+      },
+      "discriminant": "divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "base_salary_legacy_2023",
+      "institute": "base_salary",
+      "variant": "legacy_2023",
+      "source": {
+        "document_id": "cnel-hv51-167336-ccnl-2023",
+        "section": "Art. 102"
+      },
+      "discriminant": "Historical pay before July 2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "base_salary_legacy_ccnl_guarantee",
+      "institute": "base_salary",
+      "variant": "legacy_ccnl_guarantee",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 5"
+      },
+      "discriminant": "Prior CCNL and preserved gross annual pay",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement saved prior annual gross remuneration floor and compare current annual remuneration; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_levels_2026",
+      "institute": "base_salary",
+      "variant": "levels_2026",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 119"
+      },
+      "discriminant": "levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
+      ],
+      "remediation": "Recheck the linked test against Art. 119 when the text changes."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 42"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine prorates the bundled monthly pay for part time (src/ccnl_engine/compensation/proration/services.py); collect a GPG-specific part-time salary test."
+    },
+    {
+      "id": "base_salary_precautionary_suspension",
+      "institute": "base_salary",
+      "variant": "precautionary_suspension",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 116"
+      },
+      "discriminant": "precautionary_suspension",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 116 precautionary_suspension and collect variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_employee_contribution",
+      "institute": "bilateral_funds",
+      "variant": "employee_contribution",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "employee_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].employee",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "bilateral_funds_employer_contribution",
+      "institute": "bilateral_funds",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].employer",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "bilateral_funds_non_payment_allowance",
+      "institute": "bilateral_funds",
+      "variant": "non_payment_allowance",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "non_payment_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].alternative",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
+      ],
+      "remediation": "Recheck the linked test against Art. 21 when the text changes."
+    },
+    {
+      "id": "bonus_pdr_agile",
+      "institute": "bonus_pdr",
+      "variant": "agile",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "agile",
+      "rule": "",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agile-worker inclusion in company bonus. Collect specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 7"
+      },
+      "discriminant": "company",
+      "rule": "",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-negotiated production bonus eligibility and rate. Collect specific pytest node."
+    },
+    {
+      "id": "cash_handling_company",
+      "institute": "cash_handling",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 7"
+      },
+      "discriminant": "company",
+      "rule": "",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement locally negotiated cash handling indemnity. Collect specific pytest node."
+    },
+    {
+      "id": "cash_handling_locally_negotiated",
+      "institute": "cash_handling",
+      "variant": "locally_negotiated",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 130"
+      },
+      "discriminant": "locally_negotiated",
+      "rule": "",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 130 locally_negotiated and collect variant-specific test."
+    },
+    {
+      "id": "child_sickness_unpaid",
+      "institute": "child_sickness",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 111"
+      },
+      "discriminant": "unpaid",
+      "rule": "",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 111 unpaid and collect variant-specific test."
+    },
+    {
+      "id": "disability_leave_inps",
+      "institute": "disability_leave",
+      "variant": "inps",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 97"
+      },
+      "discriminant": "inps",
+      "rule": "",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 97 inps and collect a variant-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "fine",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 115"
+      },
+      "discriminant": "fine",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 115 fine and collect variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 115"
+      },
+      "discriminant": "suspension",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 115 suspension and collect variant-specific test."
+    },
+    {
+      "id": "expense_reimbursement_home_office_utilities",
+      "institute": "expense_reimbursement",
+      "variant": "home_office_utilities",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "home_office_utilities",
+      "rule": "",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement actual proportionate home-office electricity/internet reimbursement. Collect specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_licence",
+      "institute": "expense_reimbursement",
+      "variant": "licence",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 132"
+      },
+      "discriminant": "licence",
+      "rule": "",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 132 licence and collect variant-specific test."
+    },
+    {
+      "id": "expense_reimbursement_uniform",
+      "institute": "expense_reimbursement",
+      "variant": "uniform",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 131"
+      },
+      "discriminant": "uniform",
+      "rule": "",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 131 uniform and collect variant-specific test."
+    },
+    {
+      "id": "family_leave_bereavement",
+      "institute": "family_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 96"
+      },
+      "discriminant": "bereavement",
+      "rule": "",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 96 bereavement and collect a variant-specific pytest node."
+    },
+    {
+      "id": "flexible_hours_annual_allowance",
+      "institute": "flexible_hours",
+      "variant": "annual_allowance",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 45"
+      },
+      "discriminant": "annual_allowance",
+      "rule": "",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agreed annual alternative of EUR 120 in monthly instalments. Collect specific pytest node."
+    },
+    {
+      "id": "flexible_hours_increased",
+      "institute": "flexible_hours",
+      "variant": "increased",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 45"
+      },
+      "discriminant": "increased",
+      "rule": "",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20% for increased hours. Collect specific pytest node."
+    },
+    {
+      "id": "flexible_hours_shifted",
+      "institute": "flexible_hours",
+      "variant": "shifted",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 45"
+      },
+      "discriminant": "shifted",
+      "rule": "",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% for shifted hours. Collect specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_gpg",
+      "institute": "fourteenth_month",
+      "variant": "gpg",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 129"
+      },
+      "discriminant": "gpg",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "fourteenth_month_part_time_change",
+      "institute": "fourteenth_month",
+      "variant": "part_time_change",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 46"
+      },
+      "discriminant": "part_time_change",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The extra-month balance weights monthly ratei by the work-pattern ratio (src/ccnl_engine/extra_month/balance/services.py); collect a GPG-specific midyear part-time-change fourteenth-month test."
+    },
+    {
+      "id": "fourteenth_month_producer_commission",
+      "institute": "fourteenth_month",
+      "variant": "producer_commission",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 72"
+      },
+      "discriminant": "producer_commission",
+      "rule": "",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for producer_commission and collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_employer",
+      "institute": "health_fund",
+      "variant": "employer",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].employer",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "health_fund_non_payment_allowance",
+      "institute": "health_fund",
+      "variant": "non_payment_allowance",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "non_payment_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].alternative",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
+      ],
+      "remediation": "Recheck the linked test against Art. 64 when the text changes."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 74"
+      },
+      "discriminant": "temporary",
+      "rule": "",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 74 temporary and collect a variant-specific pytest node."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 93"
+      },
+      "discriminant": "all",
+      "rule": "",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 93 all and collect a variant-specific pytest node."
+    },
+    {
+      "id": "maternity_adoption",
+      "institute": "maternity",
+      "variant": "adoption",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 109"
+      },
+      "discriminant": "adoption",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 109 adoption and collect variant-specific test."
+    },
+    {
+      "id": "maternity_mandatory_father",
+      "institute": "maternity",
+      "variant": "mandatory_father",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 110"
+      },
+      "discriminant": "mandatory_father",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 110 mandatory_father and collect variant-specific test."
+    },
+    {
+      "id": "maternity_mandatory_mother",
+      "institute": "maternity",
+      "variant": "mandatory_mother",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 110"
+      },
+      "discriminant": "mandatory_mother",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 110 mandatory_mother and collect variant-specific test."
+    },
+    {
+      "id": "maternity_mandatory_net",
+      "institute": "maternity",
+      "variant": "mandatory_net",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 112"
+      },
+      "discriminant": "mandatory_net",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 112 mandatory_net and collect variant-specific test."
+    },
+    {
+      "id": "maternity_prenatal_exams",
+      "institute": "maternity",
+      "variant": "prenatal_exams",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 108"
+      },
+      "discriminant": "prenatal_exams",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 108 prenatal_exams and collect variant-specific test."
+    },
+    {
+      "id": "meal_voucher_agile",
+      "institute": "meal_voucher",
+      "variant": "agile",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 58"
+      },
+      "discriminant": "agile",
+      "rule": "",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for agile and collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_ordinary_cycle_zero",
+      "institute": "night_work",
+      "variant": "ordinary_cycle_zero",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 79"
+      },
+      "discriminant": "ordinary_cycle_zero",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "nursing_break_daily",
+      "institute": "nursing_break",
+      "variant": "daily",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 114"
+      },
+      "discriminant": "daily",
+      "rule": "",
+      "calculation": "nursing_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 114 daily and collect variant-specific test."
+    },
+    {
+      "id": "nursing_break_father",
+      "institute": "nursing_break",
+      "variant": "father",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 110"
+      },
+      "discriminant": "father",
+      "rule": "",
+      "calculation": "nursing_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 110 father and collect variant-specific test."
+    },
+    {
+      "id": "nursing_break_mother",
+      "institute": "nursing_break",
+      "variant": "mother",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 110"
+      },
+      "discriminant": "mother",
+      "rule": "",
+      "calculation": "nursing_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 110 mother and collect variant-specific test."
+    },
+    {
+      "id": "overtime_administrative",
+      "institute": "overtime",
+      "variant": "administrative",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 83"
+      },
+      "discriminant": "administrative",
+      "rule": "",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 83 administrative and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_missing_union_information",
+      "institute": "overtime",
+      "variant": "missing_union_information",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 84"
+      },
+      "discriminant": "missing_union_information",
+      "rule": "",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 84 missing_union_information and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_rest_day",
+      "institute": "overtime",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 128"
+      },
+      "discriminant": "rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "overtime_shift_replacement",
+      "institute": "overtime",
+      "variant": "shift_replacement",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 75"
+      },
+      "discriminant": "shift_replacement",
+      "rule": "",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 75 shift_replacement and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 128"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "paid_assembly_all",
+      "institute": "paid_assembly",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 14"
+      },
+      "discriminant": "all",
+      "rule": "",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual paid assembly hours. Collect specific pytest node."
+    },
+    {
+      "id": "paid_break_technical",
+      "institute": "paid_break",
+      "variant": "technical",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 78"
+      },
+      "discriminant": "technical",
+      "rule": "",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 78 technical and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_administrative_five_two",
+      "institute": "paid_leave",
+      "variant": "administrative_five_two",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "administrative_five_two",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 88 administrative_five_two and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_conguaglio_five_one",
+      "institute": "paid_leave",
+      "variant": "conguaglio_five_one",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 80"
+      },
+      "discriminant": "conguaglio_five_one",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 80 conguaglio_five_one and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_conguaglio_unused_payout",
+      "institute": "paid_leave",
+      "variant": "conguaglio_unused_payout",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 80"
+      },
+      "discriminant": "conguaglio_unused_payout",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 80 for conguaglio_unused_payout and collect a GPG-specific pytest node."
+    },
+    {
+      "id": "paid_leave_former_holidays",
+      "institute": "paid_leave",
+      "variant": "former_holidays",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "former_holidays",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 88 for former_holidays and collect a GPG-specific pytest node."
+    },
+    {
+      "id": "paid_leave_reduced_week",
+      "institute": "paid_leave",
+      "variant": "reduced_week",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "reduced_week",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 88 for reduced_week and collect a GPG-specific pytest node."
+    },
+    {
+      "id": "paid_leave_six_one_one",
+      "institute": "paid_leave",
+      "variant": "six_one_one",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 81"
+      },
+      "discriminant": "six_one_one",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 81 six_one_one and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_technical_five_one",
+      "institute": "paid_leave",
+      "variant": "technical_five_one",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "technical_five_one",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 88 technical_five_one and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_technical_six_days",
+      "institute": "paid_leave",
+      "variant": "technical_six_days",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "technical_six_days",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 88 for technical_six_days and collect a GPG-specific pytest node."
+    },
+    {
+      "id": "paid_leave_unused_january_payout",
+      "institute": "paid_leave",
+      "variant": "unused_january_payout",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "unused_january_payout",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 88 for unused_january_payout and collect a GPG-specific pytest node."
+    },
+    {
+      "id": "paid_legal_time_witness",
+      "institute": "paid_legal_time",
+      "variant": "witness",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 133"
+      },
+      "discriminant": "witness",
+      "rule": "",
+      "calculation": "paid_legal_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 133 witness and collect variant-specific test."
+    },
+    {
+      "id": "paid_study_leave_apprentice",
+      "institute": "paid_study_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 36"
+      },
+      "discriminant": "apprentice",
+      "rule": "",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice paid exam leave. Collect specific pytest node."
+    },
+    {
+      "id": "paid_union_leave_leaders",
+      "institute": "paid_union_leave",
+      "variant": "leaders",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 12"
+      },
+      "discriminant": "leaders",
+      "rule": "",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union leave and annual cap by office. Collect specific pytest node."
+    },
+    {
+      "id": "parental_leave_father",
+      "institute": "parental_leave",
+      "variant": "father",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 110"
+      },
+      "discriminant": "father",
+      "rule": "",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 110 father and collect variant-specific test."
+    },
+    {
+      "id": "parental_leave_mother",
+      "institute": "parental_leave",
+      "variant": "mother",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 110"
+      },
+      "discriminant": "mother",
+      "rule": "",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 110 mother and collect variant-specific test."
+    },
+    {
+      "id": "parental_leave_thirty_percent",
+      "institute": "parental_leave",
+      "variant": "thirty_percent",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 112"
+      },
+      "discriminant": "thirty_percent",
+      "rule": "",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 112 thirty_percent and collect variant-specific test."
+    },
+    {
+      "id": "rest_day_work_late_recovery",
+      "institute": "rest_day_work",
+      "variant": "late_recovery",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 77"
+      },
+      "discriminant": "late_recovery",
+      "rule": "",
+      "calculation": "rest_day_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 77 late_recovery and collect a variant-specific pytest node."
+    },
+    {
+      "id": "rest_day_work_recovered_week",
+      "institute": "rest_day_work",
+      "variant": "recovered_week",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 77"
+      },
+      "discriminant": "recovered_week",
+      "rule": "",
+      "calculation": "rest_day_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 77 recovered_week and collect a variant-specific pytest node."
+    },
+    {
+      "id": "rest_recovery_late_daily",
+      "institute": "rest_recovery",
+      "variant": "late_daily",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 76"
+      },
+      "discriminant": "late_daily",
+      "rule": "",
+      "calculation": "rest_recovery",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 76 late_daily and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_six_triennial_steps",
+      "institute": "seniority",
+      "variant": "six_triennial_steps",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 124"
+      },
+      "discriminant": "six_triennial_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "service_allowance_administrative_presence",
+      "institute": "service_allowance",
+      "variant": "administrative_presence",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 121"
+      },
+      "discriminant": "administrative_presence",
+      "rule": "",
+      "calculation": "service_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 121 administrative_presence and collect variant-specific test."
+    },
+    {
+      "id": "service_allowance_fixed_watch_count_room",
+      "institute": "service_allowance",
+      "variant": "fixed_watch_count_room",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 121"
+      },
+      "discriminant": "Service profile: fixed_watch_count_room",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
+      ],
+      "remediation": "Recheck the linked test against Art. 121."
+    },
+    {
+      "id": "service_allowance_risk_fixed_watch",
+      "institute": "service_allowance",
+      "variant": "risk_fixed_watch",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 121"
+      },
+      "discriminant": "Service profile: risk_fixed_watch",
+      "rule": "",
+      "calculation": "service_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement daily risk allowance for service profile and collect a GPG-specific test."
+    },
+    {
+      "id": "service_allowance_risk_road_escort",
+      "institute": "service_allowance",
+      "variant": "risk_road_escort",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 121"
+      },
+      "discriminant": "Service profile: risk_road_escort",
+      "rule": "",
+      "calculation": "service_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement daily risk allowance for service profile and collect a GPG-specific test."
+    },
+    {
+      "id": "service_allowance_road_zone_escort",
+      "institute": "service_allowance",
+      "variant": "road_zone_escort",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 121"
+      },
+      "discriminant": "Service profile: road_zone_escort",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
+      ],
+      "remediation": "Recheck the linked test against Art. 121."
+    },
+    {
+      "id": "sickness_after_twenty",
+      "institute": "sickness",
+      "variant": "after_twenty",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 103"
+      },
+      "discriminant": "after_twenty",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules.day_bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "sickness_brief_illness_bonus",
+      "institute": "sickness",
+      "variant": "brief_illness_bonus",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 104"
+      },
+      "discriminant": "brief_illness_bonus",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 104 brief_illness_bonus and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_comporto_240",
+      "institute": "sickness",
+      "variant": "comporto_240",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "comporto_240",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "sickness_day_four_twenty",
+      "institute": "sickness",
+      "variant": "day_four_twenty",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 103"
+      },
+      "discriminant": "day_four_twenty",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules.day_bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "sickness_first_three",
+      "institute": "sickness",
+      "variant": "first_three",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 103"
+      },
+      "discriminant": "first_three",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "sickness_same_illness_300",
+      "institute": "sickness",
+      "variant": "same_illness_300",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "same_illness_300",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 105 same_illness_300 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "study_leave_courses",
+      "institute": "study_leave",
+      "variant": "courses",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 94"
+      },
+      "discriminant": "courses",
+      "rule": "",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 94 courses and collect a variant-specific pytest node."
+    },
+    {
+      "id": "study_leave_examination",
+      "institute": "study_leave",
+      "variant": "examination",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 95"
+      },
+      "discriminant": "examination",
+      "rule": "",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 95 examination and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_coincident_rest",
+      "institute": "sunday_holiday",
+      "variant": "coincident_rest",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 91"
+      },
+      "discriminant": "coincident_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "sunday_holiday_holiday_normal",
+      "institute": "sunday_holiday",
+      "variant": "holiday_normal",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 128"
+      },
+      "discriminant": "holiday_normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
+      ],
+      "remediation": "Recheck the linked test against Art. 128 when the text changes."
+    },
+    {
+      "id": "sunday_holiday_holiday_overtime",
+      "institute": "sunday_holiday",
+      "variant": "holiday_overtime",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 128"
+      },
+      "discriminant": "holiday_overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 91"
+      },
+      "discriminant": "holiday_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_3]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 35% holiday-work supplement is read by src/ccnl_engine/period/decision/override/bundle/services.py; the collected GPG test checks only the supplement, not the additional ordinary-hour quota under Art. 91. Add a GPG-specific combined holiday-work payment test."
+    },
+    {
+      "id": "sunday_holiday_ordinary_cycle_zero",
+      "institute": "sunday_holiday",
+      "variant": "ordinary_cycle_zero",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 79"
+      },
+      "discriminant": "ordinary_cycle_zero",
+      "rule": "",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 79 ordinary_cycle_zero and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_sunday_hourly",
+      "institute": "sunday_holiday",
+      "variant": "sunday_hourly",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 122"
+      },
+      "discriminant": "sunday_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "supplemental_work_above_120_hours",
+      "institute": "supplemental_work",
+      "variant": "above_120_hours",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 44"
+      },
+      "discriminant": "above_120_hours",
+      "rule": "",
+      "calculation": "supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional premium on excess hours; resolve interpretation alongside annual cap. Collect specific pytest node."
+    },
+    {
+      "id": "supplemental_work_first_120_hours",
+      "institute": "supplemental_work",
+      "variant": "first_120_hours",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 44"
+      },
+      "discriminant": "first_120_hours",
+      "rule": "",
+      "calculation": "supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part-time supplement at 38% with annual cap. Collect specific pytest node."
+    },
+    {
+      "id": "termination_notice_five_to_ten",
+      "institute": "termination_notice",
+      "variant": "five_to_ten",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 135"
+      },
+      "discriminant": "five_to_ten",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 135 five_to_ten and collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_over_ten_other_undefined",
+      "institute": "termination_notice",
+      "variant": "over_ten_other_undefined",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 135"
+      },
+      "discriminant": "over_ten_other_undefined",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 135 over_ten_other_undefined and collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_over_ten_quadri_first",
+      "institute": "termination_notice",
+      "variant": "over_ten_quadri_first",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 135"
+      },
+      "discriminant": "over_ten_quadri_first",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 135 over_ten_quadri_first and collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_up_to_five",
+      "institute": "termination_notice",
+      "variant": "up_to_five",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 135"
+      },
+      "discriminant": "up_to_five",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 135 up_to_five and collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_all",
+      "institute": "termination_tfr",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 136"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary; #parameters.additional_months",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic TFR provision and settlement exist in src/ccnl_engine/severance, using bundled remuneration; collect a GPG-specific termination TFR settlement test."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 69"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#levels[*].base_salary; #parameters.additional_months",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic TFR settlement exists in src/ccnl_engine/severance for a terminated employment; collect a GPG-specific probation-termination TFR test."
+    },
+    {
+      "id": "thirteenth_month_gpg",
+      "institute": "thirteenth_month",
+      "variant": "gpg",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 129"
+      },
+      "discriminant": "gpg",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+    },
+    {
+      "id": "thirteenth_month_mandatory_maternity_20",
+      "institute": "thirteenth_month",
+      "variant": "mandatory_maternity_20",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 129"
+      },
+      "discriminant": "mandatory_maternity_20",
+      "rule": "",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 129 mandatory_maternity_20 and collect variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_part_time_change",
+      "institute": "thirteenth_month",
+      "variant": "part_time_change",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 46"
+      },
+      "discriminant": "part_time_change",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The extra-month balance weights monthly ratei by the work-pattern ratio (src/ccnl_engine/extra_month/balance/services.py); collect a GPG-specific midyear part-time-change thirteenth-month test."
+    },
+    {
+      "id": "thirteenth_month_probation",
+      "institute": "thirteenth_month",
+      "variant": "probation",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 69"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.additional_months; #parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The extra-month engine accrues service months during probation (src/ccnl_engine/extra_month/balance/services.py); collect a GPG-specific probation-thirteenth-month test."
+    },
+    {
+      "id": "thirteenth_month_producer_commission",
+      "institute": "thirteenth_month",
+      "variant": "producer_commission",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 72"
+      },
+      "discriminant": "producer_commission",
+      "rule": "",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for producer_commission and collect a variant-specific pytest node."
+    },
+    {
+      "id": "time_bank_overtime_plus_five",
+      "institute": "time_bank",
+      "variant": "overtime_plus_five",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 85"
+      },
+      "discriminant": "overtime_plus_five",
+      "rule": "",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 85 overtime_plus_five and collect a variant-specific pytest node."
+    },
+    {
+      "id": "time_bank_unused_payout",
+      "institute": "time_bank",
+      "variant": "unused_payout",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 86"
+      },
+      "discriminant": "unused_payout",
+      "rule": "",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 86 unused_payout and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_over_daily_hours",
+      "institute": "travel_allowance",
+      "variant": "over_daily_hours",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 100"
+      },
+      "discriminant": "over_daily_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_federdat_gpg.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
+      ],
+      "remediation": "Recheck the linked test against Art. 100 when the text changes."
+    },
+    {
+      "id": "travel_expenses_mission",
+      "institute": "travel_expenses",
+      "variant": "mission",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 100"
+      },
+      "discriminant": "mission",
+      "rule": "",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 100 mission and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_dues_voluntary",
+      "institute": "union_dues",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 17"
+      },
+      "discriminant": "voluntary",
+      "rule": "",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed-delegation deduction by nominated amount. Collect specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_family",
+      "institute": "unpaid_leave",
+      "variant": "family",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 98"
+      },
+      "discriminant": "family",
+      "rule": "",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 98 family and collect a variant-specific pytest node."
+    },
+    {
+      "id": "welfare_annual_250",
+      "institute": "welfare",
+      "variant": "annual_250",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 67"
+      },
+      "discriminant": "annual_250",
+      "rule": "",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for annual_250 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_administrative",
+      "institute": "worker_category",
+      "variant": "administrative",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Classificazione del personale"
+      },
+      "discriminant": "administrative",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for administrative and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_gpg_progression",
+      "institute": "worker_category",
+      "variant": "gpg_progression",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Classificazione del personale"
+      },
+      "discriminant": "gpg_progression",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for gpg_progression and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_promotion",
+      "institute": "worker_category",
+      "variant": "promotion",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 74"
+      },
+      "discriminant": "promotion",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 74 promotion and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_technical",
+      "institute": "worker_category",
+      "variant": "technical",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Classificazione del personale"
+      },
+      "discriminant": "technical",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause for technical and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_inail_excess",
+      "institute": "workplace_injury",
+      "variant": "inail_excess",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 106"
+      },
+      "discriminant": "inail_excess",
+      "rule": "",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 106 inail_excess and collect variant-specific test."
+    },
+    {
+      "id": "workplace_injury_net_salary_advance",
+      "institute": "workplace_injury",
+      "variant": "net_salary_advance",
+      "source": {
+        "document_id": "cnel-hv51-245848-ccnl-2026",
+        "section": "Art. 106"
+      },
+      "discriminant": "net_salary_advance",
+      "rule": "",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the article-specific calculation and add a GPG-specific collected test."
+    }
+  ]
 }

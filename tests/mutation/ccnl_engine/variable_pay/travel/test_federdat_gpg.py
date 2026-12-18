@@ -20,6 +20,9 @@ from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.inputs import NightShiftEvent
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
+pytestmark = pytest.mark.census("vigilanza-privata-federdat-gpg")
+
+
 _DAY = date(2026, 3, 10)
 _LEVEL = ("vigilanza-privata-federdat-gpg", "IV")
 
