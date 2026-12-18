@@ -585,9 +585,11 @@
       "discriminant": "ipo_temporary_higher_position",
       "rule": "ccnl/chimica-farmaceutica-federchimica:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher temporary IPO differential; maintain IPO during lower position. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ipo_higher_duties_text.py::test_the_month_pays_the_ipo_of_the_higher_level[chimica-farmaceutica-federchimica-position]"
+      ],
+      "remediation": "Recheck art. 5 punto 4 (the difference between the IPO of the two positions, for a substitution or at most three months; the base salary holds minimo and IPO) at the next renewal; the passage after thirty days is a new level the caller states"
     },
     {
       "id": "fixed_allowance_lub_gpl_edr_excluded_tfr",

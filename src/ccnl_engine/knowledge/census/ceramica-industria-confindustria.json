@@ -193,9 +193,11 @@
       "discriminant": "temporary_higher_grade",
       "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement temporary higher grade difference and promotion timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ipo_higher_duties_text.py::test_the_month_pays_the_ipo_of_the_higher_level[ceramica-industria-confindustria-category]"
+      ],
+      "remediation": "Recheck art. 27 (the difference between the totals of minimo and IPO of the two categories) at the next renewal; the passage after 45 working days or 3 months is a new level the caller states"
     },
     {
       "id": "base_salary_tiles_and_refractories_levels",
@@ -328,9 +330,11 @@
       "discriminant": "temporary_higher_position",
       "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement temporary position allowance difference."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ipo_higher_duties_text.py::test_the_month_pays_the_ipo_of_the_higher_level[ceramica-industria-confindustria-position]"
+      ],
+      "remediation": "Recheck art. 29 (the difference between the IPO of the two positions, for a substitution or at most four months) at the next renewal; the passage after 45 days is a new level the caller states"
     },
     {
       "id": "health_fund_fasie_annual",
