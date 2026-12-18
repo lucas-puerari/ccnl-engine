@@ -299,12 +299,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_a_bonus_split_in_two_posts_what_it_posts_whole[commercio-confcommercio]",
-        "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_a_larger_bonus_never_lowers_the_gross_taxable_or_cost[commercio-confcommercio]"
+        "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_a_larger_bonus_never_lowers_the_gross_taxable_or_cost[commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_second_level_bonus_text.py::test_a_second_level_bonus_stays_out_of_the_tfr[bonus]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_second_level_bonus_text.py::test_a_second_level_bonus_stays_out_of_the_tfr[productivity_bonus]"
       ],
-      "remediation": "Confirm the reading of Art. 6; Art. 7; Art. 13 against the linked scenarios for all"
+      "remediation": "Art. 6: second-level pay is variable and 'non utili, ai fini di alcun istituto legale e contrattuale, ivi compreso, il trattamento di fine rapporto': a BonusEvent of the caller, out of the TFR base. Art. 7 lists the matters of second-level agreements (no amount); art. 13 paid the elemento economico di garanzia with November 2017, before the window. The productivity tax regime is statutory (L. 208/2015), not of the CCNL"
     },
     {
       "id": "company_supplement_all",
@@ -317,9 +319,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:company_supplement",
       "calculation": "company_supplement",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 12 and confirm the reading for all"
+      "remediation": "Art. 12 (PDF pp. 32-33) lists the matters of company bargaining in firms of more than thirty employees, among them 'erogazioni economiche strettamente correlate ai risultati' (point 11): it owes no amount. A company bonus is a BonusEvent and a fixed company element an IndividualElement of the caller; the tax of a productivity bonus is the bonus_pdr row"
     },
     {
       "id": "company_supplement_operatori_vendita",
@@ -1557,9 +1559,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:territorial_supplement",
       "calculation": "territorial_supplement",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 8 and confirm the reading for all"
+      "remediation": "Art. 8 (PDF pp. 28-29) only allows territorial or company 'intese con effetti derogatori o sospensivi' for crisis, development or emersion, and bars them from the pay of Capi XIII-XIV, the ferie, the paid permits and the fund contributions: it owes no amount. What such an agreement sets is outside the CCNL text and reaches the payslip as the caller's BonusEvent or IndividualElement"
     },
     {
       "id": "territorial_supplement_province",
