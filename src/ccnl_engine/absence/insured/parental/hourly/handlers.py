@@ -33,6 +33,7 @@ from ccnl_engine.absence.insured.parental.handlers import (
     PARENTAL_BASE_UNKNOWN,
     PARENTAL_INCOME_LIMITATION,
     _cohort_issue,
+    _stated,
 )
 from ccnl_engine.absence.insured.parental.hourly.agreement import agreement_issue
 from ccnl_engine.absence.insured.parental.hourly.rules import (
@@ -98,8 +99,9 @@ def _handle_hourly_parental(
     in_span = [day for day in days.pieces if span[0] <= day <= span[1]]
     deduction = _deduction(event, span, terms, ctx)
     rule = None if terms.rules is None else terms.rules.parental
+    stated = _stated(terms, rule)
     issues: list[CalculationIssue] = [
-        *([] if rule is not None else [_not_modelled(PARENTAL)]),
+        *([] if stated else [_not_modelled(PARENTAL)]),
         *base.issues,
     ]
     if isinstance(deduction, CalculationIssue):
@@ -124,7 +126,7 @@ def _handle_hourly_parental(
         terms,
         span,
         pay,
-        modelled=rule is not None and not missing_counter,
+        modelled=stated and not missing_counter,
         advanced=True,
     )
     if any(i.code == HOURS_UNDERIVED for i in issues):

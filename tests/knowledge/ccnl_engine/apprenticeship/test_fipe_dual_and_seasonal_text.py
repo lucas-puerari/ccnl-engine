@@ -25,8 +25,9 @@ level 1 2,053.87, level 4 1,652.69, level 5 1,543.86.  Hours of the month
 - third level, level 1, month 13 (second year, 85%):
   (100 x 0.85 + 20 x 0.10) / 160 = 0.54375; 2,053.87 x 0.54375 = 1,116.79;
 - seasonal, level 5, second season (month 14 from the first hire): 85%,
-  1,312.28; fourth season (month 40): 95%, 1,466.67, where the ordinary
-  36-month track of level 5 would pay 100% from month 36.
+  1,312.28; fourth season (month 40): 95%, 1,466.67.  The months of this
+  track are calendar months of the path, not months of service: the
+  fourth annualità pays 95% whatever the service the seasons added up to.
 """
 
 from __future__ import annotations

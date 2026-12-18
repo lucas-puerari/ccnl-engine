@@ -25,7 +25,9 @@ born 1 June 2025, no leave taken before:
   a day 1,928.14 / 30 = 64.2713;
 - 80% of it, 51.4170, on the 31 days of March: 1,593.93;
 - the month's pay is deducted whole (1,652.69) and no employer
-  integration is posted;
+  integration is posted: the bundle records c. 12 (insured_absence
+  parental_none), so the run applies the CCNL treatment, which is the
+  statutory indemnity alone;
 - the tredicesima of December 2026 is the whole pay then in force,
   1,692.69, as without the leave.
 """
@@ -39,6 +41,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.absence.insured.handlers import NOT_MODELLED
 from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -51,6 +54,7 @@ from ccnl_engine.year.competence.services import calculate_competence_year
 from tests.unit.ccnl_engine.builders import year_plan
 
 if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.year.results import CompetenceYearResult
 
 _FIPE = "pubblici-esercizi-fipe-angem"
@@ -77,10 +81,14 @@ def _year(leave: bool) -> CompetenceYearResult:
     )
 
 
-def _items(leave: bool, run_id: str) -> dict[str, Decimal]:
-    result = next(
+def _result(leave: bool, run_id: str) -> PeriodResult:
+    return next(
         r for r in _year(leave).period_results if r.run and r.run.run_id == run_id
     )
+
+
+def _items(leave: bool, run_id: str) -> dict[str, Decimal]:
+    result = _result(leave, run_id)
     return {
         i.item_id.removesuffix(f"_{run_id}").removeprefix(f"{run_id}_"): i.amount
         for i in result.pay_items
@@ -92,9 +100,14 @@ def test_the_parental_month_takes_the_statutory_indemnity_only() -> None:
     """80% of 64.2713 on 31 days, 1,593.93; the pay deducted; no top-up."""
     march = _items(True, "2026-03-regular")
 
+    result = _result(True, "2026-03-regular")
+    decision = next(d for d in result.decisions if d.capability == "parental_leave")
+
     assert march["evt0_inps"] == Decimal("1593.93")
     assert march["evt0_abs"] == Decimal("1652.69")
     assert "evt0_intg" not in march
+    assert decision.reason_code == "ccnl_treatment_applied"
+    assert NOT_MODELLED not in {i.code for i in result.issues}
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
