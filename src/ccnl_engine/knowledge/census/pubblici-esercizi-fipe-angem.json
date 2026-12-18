@@ -331,9 +331,9 @@
       "discriminant": "third_elements",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/third_elements per Articolo 165, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 165 c. 1 (PDF pp. 120-121) names as trattamento salariale integrativo 'l'eventuale terzo elemento provinciale e/o l'eventuale terzo elemento aziendale in atto' of art. 55 of the CCNL of 19 October 1973: an amount set by provincial or company agreements, none in the national text, and c. 2 leaves out the alberghi diurni and the stabilimenti balneari. The caller states the element in force as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
     },
     {
       "id": "bilateral_funds_nonpayment_indemnity",
@@ -838,9 +838,12 @@
       "discriminant": "november_fourth",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_pay",
       "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test holiday_pay/november_fourth with article 133 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-the-fourth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-another-day]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "holiday_pay_rest_day",
@@ -1760,9 +1763,11 @@
       "discriminant": "tfr",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
       "calculation": "termination_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for termination_pay/tfr; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_fipe_tfr_text.py::test_the_month_accrues_the_tfr_of_law_297"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "thirteenth_month_all",
