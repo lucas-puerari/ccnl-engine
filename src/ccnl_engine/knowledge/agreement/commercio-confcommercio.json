@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "45b92d4da8b0ef09dfe16294f93f53c03e340363c2d69e43e229f56e4239b8f9",
+    "source_hash": "f9b9860301eca9883ec33e434224f4df61d21ced756af871a5fc7eafdf6c59db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7034,7 +7034,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-injury"
           },
-          "transformation": "Art. 189: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, counting the injury day as the first (the INAIL indemnity starts on the 5th): bands from day 4 and day 20 after the injury. For apprentices the measures of points 2) and 3) are 80% and 90% (art. 193 of the 2026 text: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell'80% e nel 90%'): apprentice_bands at the same offsets; the carenza stays at 60%."
+          "transformation": "Art. 189: 60% for the three carenza days, 90% from the 5th to the 20th day and 100% from the 21st, counting the injury day as the first (the INAIL indemnity starts on the 5th): bands from day 4 and day 20 after the injury. For apprentices the measures of points 2) and 3) are 80% and 90% (art. 193 of the 2026 text: 'Per gli apprendisti le misure previste dai punti 2) e 3) del precedente comma sono fissate rispettivamente nell'80% e nel 90%'): apprentice_bands at the same offsets; the carenza stays at 60%. Art. 193 of the 2026 text (PDF p. 211): 'Per il periodo successivo al 180° giorno resta esclusa la maturazione della retribuzione e di tutti gli istituti contrattuali e di legge': the top-up ends after the 180th day of the injury, the injury day the first, so a last band from day 180 at 0 for workers and apprentices; the INAIL indemnity goes on. Art. 192 dichiarazione a verbale: the comporto of the injury is distinct from that of the sickness, 180 days each. Not modelled: the extra-month ratei, leave and seniority the engine still accrues after the 180th day."
         },
         "integration_bands": [
           {
@@ -7044,6 +7044,10 @@
           {
             "day_from": 20,
             "rate": "1"
+          },
+          {
+            "day_from": 180,
+            "rate": "0"
           }
         ],
         "apprentice_bands": [
@@ -7054,6 +7058,10 @@
           {
             "day_from": 20,
             "rate": "0.90"
+          },
+          {
+            "day_from": 180,
+            "rate": "0"
           }
         ],
         "net_basis": true,

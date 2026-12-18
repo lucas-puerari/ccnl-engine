@@ -2014,9 +2014,10 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[True-expected1]",
         "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
-        "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date"
+        "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_no_top_up_after_the_180th_day"
       ],
-      "remediation": "Recheck the linked injury test against art. 193 when the text changes"
+      "remediation": "Recheck the linked injury tests against arts. 192-193 when the text changes; after the 180th day the top-up ends, while the extra-month ratei, leave and seniority the text also stops are still accrued by the engine"
     },
     {
       "id": "workplace_injury_lavoro_agile",
@@ -2074,7 +2075,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
       ],
-      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the injury comporto of 180 days (art. 192, dichiarazione a verbale) is not modelled for any worker"
+      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the ratei and leave after it are still accrued"
     }
   ]
 }

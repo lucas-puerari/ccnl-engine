@@ -67,6 +67,20 @@ def integration_target(
     return target
 
 
+def tops_up(rules: InjuryRules, injury_on: date, day: date) -> bool:
+    """Return whether the top-up runs on ``day``.
+
+    Returns:
+        ``False`` on a day of the band at ``0`` that ends the top-up, whose
+        INAIL indemnity is then not set against the top-up of the days
+        before (Commercio art. 193: none after the 180th day); ``True``
+        otherwise.
+    """
+    offset = (day - injury_on).days
+    held = [b for b in rules.integration_bands if b.day_from <= offset]
+    return not held or held[-1].rate > 0
+
+
 def holiday_extra(
     rules: InjuryRules,
     rates: InjuryRates,

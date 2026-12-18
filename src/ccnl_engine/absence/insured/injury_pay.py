@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
     integration_target,
+    tops_up,
 )
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.pay_item.rounding.policies import money
@@ -71,11 +72,14 @@ def injury_pay(
     carenza = money(carenza_rate * carenza_pay)
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
-    indemnity = _ZERO
+    indemnity = covered = _ZERO
     insured = rules is None or rules.inail_indemnity
     day = indemnified_from
     while insured and day <= last:
-        indemnity += rates.rate_on((day - injury_on).days) * daily
+        share = rates.rate_on((day - injury_on).days) * daily
+        indemnity += share
+        if rules is None or tops_up(rules, injury_on, day):
+            covered += share
         day += timedelta(days=1)
     indemnity = money(indemnity)
     days = _days(indemnified_from, last)
@@ -85,7 +89,7 @@ def injury_pay(
             rules, pay, injury_on, indemnified_from, last, deduction - carenza_pay
         )
         if target is not None:
-            insurer = pay.grossed(indemnity, net_basis=rules.net_basis)
+            insurer = pay.grossed(money(covered), net_basis=rules.net_basis)
             integration = money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None:
         integration += holiday_extra(
