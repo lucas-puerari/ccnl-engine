@@ -154,6 +154,7 @@ def test_the_resignation_is_left_to_the_caller(ccnl_id: str, level: str) -> None
     assert _notice(ccnl_id).band(level, _R, 61) is None
 
 
+@pytest.mark.census("poste-italiane-k700")
 @pytest.mark.parametrize(
     ("service", "months", "days"),
     [(1, 1, 0), (60, 1, 0), (61, 1, 15), (120, 1, 15), (121, 2, 0)],
