@@ -25,6 +25,8 @@ from ccnl_engine.inputs import (
 )
 from tests.knowledge.ccnl_engine.support import regular_period
 
+pytestmark = pytest.mark.census("bcc-credito-cooperativo")
+
 
 def _scatti(level: str, hired: date, ended: date | None = None) -> Decimal:
     employment = Employment(

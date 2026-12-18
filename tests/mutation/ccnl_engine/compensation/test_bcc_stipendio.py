@@ -17,6 +17,9 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 
+pytestmark = pytest.mark.census("bcc-credito-cooperativo")
+
+
 _CCNL = load_ccnl("bcc-credito-cooperativo")
 _TRANCHES = (date(2024, 9, 1), date(2025, 1, 1), date(2026, 1, 1))
 _TABLE = (
