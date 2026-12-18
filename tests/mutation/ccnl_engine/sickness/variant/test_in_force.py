@@ -38,6 +38,7 @@ def _aiop(month: int, *events: object) -> dict[str, Decimal]:
     return _sick(result)
 
 
+@pytest.mark.census("rsa-aiop")
 @pytest.mark.parametrize(
     ("month", "first", "last", "carenza", "integration"),
     [
@@ -55,6 +56,7 @@ def test_the_sickness_rules_of_the_month(
     assert paid["intg"] == Decimal(integration)
 
 
+@pytest.mark.census("rsa-aiop")
 @pytest.mark.parametrize(
     ("month", "event", "amount"),
     [

@@ -16,6 +16,9 @@ import pytest
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.catalog.loaders import load_ccnl
 
+pytestmark = pytest.mark.census("rsa-aiop")
+
+
 _CCNL = load_ccnl("rsa-aiop")
 
 

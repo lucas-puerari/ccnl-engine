@@ -42,6 +42,7 @@ def _pay(event: StandbyEvent, ccnl_id: str = "rsa-aiop") -> Decimal | None:
     return decision.amount
 
 
+@pytest.mark.census("rsa-aiop")
 @pytest.mark.parametrize(
     ("kind", "quantity", "day", "amount"),
     [
