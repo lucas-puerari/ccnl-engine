@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-22 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ fatte salve diverse intese fra le Parti contraenti. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night_early], bands[1:night], bands[4:holiday], bands[5:holiday_compensatory_rest], bands[6:sunday], bands[7:rest_day], bands[8:night_holiday], bands[9:night_holiday_compensatory_rest].<br>Left out: bands[2:night_shift]: more night_shift bands the engine cannot tell apart; bands[3:night_shift]: more night_shift bands the engine cannot tell apart; bands[10:night_holiday_shift]: more night_holiday_shift bands the engine cannot tell apart; bands[11:night_holiday_shift]: more night_holiday_shift bands the engine cannot tell apart; bands[12:night_holiday_shift_compensatory_rest]: more night_holiday_shift_compensatory_rest bands the engine cannot tell apart; bands[13:night_holiday_shift_compensatory_rest]: more night_holiday_shift_compensatory_rest bands the engine cannot tell apart; travel: kind quotas applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The INPS sector of a metalworking cooperative di produzione e lavoro: L. 88/1989 art. 49 and D.Lgs. 148/2015 art. 10, by sha256. | confirmed | The industria rates apply to a manufacturing cooperative: the limitation is resolved. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Notice article and adjacent PDF pages compared against the agreement level codes and dated sources. | confirmed | The cited 2025 coordinated text is relied on for the 2025 renewal. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The forfait trasferta quotas of art. 7 lett. B from June 2025 and June 2026. | corrected | The quotas stopped at June 2024 (49.68 / 12.89 / 23.90). The CCNL of 22 July 2025 (p. 41) sets 50.67 / 13.15 / 24.38 from 1 June 2025; the verbale of 23 June 2026 (p. 2) sets 51.68 / 13.40 / 24.86 from 1 June 2026. The verbale restates the 2025 meal and overnight as 13.14 and 24.37: the signed CCNL values are kept. |
 
 ## Salary table
 

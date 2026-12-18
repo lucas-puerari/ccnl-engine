@@ -1,9 +1,8 @@
 """Hand oracle: the forfait trasferta of the Metalmeccanica cooperative.
 
-Testo coordinato of 16 January 2025 (CNEL 211353), Sez. Quarta, Titolo I,
-art. 7 lett. B (PDF p. 43): from 1 June 2024 the whole trasferta 49.68, a
-meal 12.89, the overnight stay 23.90 (from 1 June 2023: 46.47, 12.41,
-21.65).
+Art. 7 lett. B. Whole trasferta, meal, overnight stay:
+- from 1 June 2025: 50.67, 13.15, 24.38 (CCNL of 22 July 2025, p. 41);
+- from 1 June 2026: 51.68, 13.40, 24.86 (verbale of 23 June 2026, p. 2).
 """
 
 from __future__ import annotations
@@ -13,28 +12,60 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
+
+pytestmark = pytest.mark.census("metalmeccanica-cooperative")
 
 _LEVEL = ("metalmeccanica-cooperative", "C3")
 
 
 @pytest.mark.parametrize(
-    ("meals", "overnight", "daily"),
-    [(2, True, "49.68"), (1, False, "12.89"), (1, True, "36.79"), (0, True, "23.90")],
+    ("day", "meals", "overnight", "daily"),
+    [
+        (date(2026, 3, 10), 2, True, "50.67"),
+        (date(2026, 3, 10), 1, False, "13.15"),
+        (date(2026, 3, 10), 1, True, "37.53"),
+        (date(2026, 3, 10), 0, True, "24.38"),
+        (date(2026, 5, 29), 2, True, "50.67"),
+        (date(2026, 7, 10), 2, True, "51.68"),
+        (date(2026, 7, 10), 1, False, "13.40"),
+        (date(2026, 7, 10), 1, True, "38.26"),
+        (date(2026, 7, 10), 0, True, "24.86"),
+    ],
 )
 def test_the_quotas_of_meals_and_lodging(
-    meals: int, overnight: bool, daily: str
+    day: date, meals: int, overnight: bool, daily: str
 ) -> None:
     """The whole trasferta, else each meal and the overnight stay."""
     event = TravelAllowanceEvent(
-        event_date=date(2026, 3, 10),
+        event_date=day,
         days=1,
         outside_municipality=True,
         meals_lodging="none",
         meals=meals,
         overnight=overnight,
     )
-    result = _run(event, ccnl=_LEVEL)
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50)),
+            period_id=PeriodId(year=day.year, month=day.month),
+            payment_date=day.replace(day=28),
+            ccnl_id=_LEVEL[0],
+            level_code=_LEVEL[1],
+            opening_state=PeriodState.zero(),
+            events=(event,),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
     (decision,) = (d for d in result.decisions if d.capability == "travel_allowance")
     assert decision.inputs["daily_amount"] == Decimal(daily)
