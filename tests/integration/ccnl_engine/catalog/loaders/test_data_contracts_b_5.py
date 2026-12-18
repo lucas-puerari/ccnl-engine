@@ -7,6 +7,8 @@ Formazione Professionale, Concia Unic.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
@@ -218,6 +220,7 @@ class TestLoadFormazioneProfessionale:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("concia-unic")
 class TestLoadConciaUnic:
     """Unit tests for CCNL Industria Conciaria (UNIC) — B101."""
 
