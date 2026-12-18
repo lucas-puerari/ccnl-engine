@@ -209,6 +209,7 @@ class PeriodInput:
             prior_extra_month_amount=employment.prior_extra_month_amount,
             holiday_company_offset=employment.holiday_company_offset,
             una_tantum_reduced_months=employment.una_tantum_reduced_months,
+            elastic_clause_allowance=employment.elastic_clause_allowance,
             public_end_of_service=employment.public_end_of_service,
             personal_withholdings=employment.personal_withholdings,
             union_dues_from=employment.union_dues_from,

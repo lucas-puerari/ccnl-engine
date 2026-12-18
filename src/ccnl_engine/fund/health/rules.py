@@ -14,6 +14,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.fund.contractual.policies import ends_within
+from ccnl_engine.fund.health.fixed_term.rules import opted_in_fixed_term
 from ccnl_engine.fund.health.models import cassa_edile_share
 
 if TYPE_CHECKING:
@@ -88,7 +89,8 @@ def event_cassa_share(ctx: RunContext) -> Decimal:
 def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
     """Return whether the fund leaves the worker of the run out.
 
-    A permanent-only fund leaves out the other contracts, a fund of named
+    A permanent-only fund leaves out the other contracts but a fixed term
+    enrolled on the worker's request (:func:`opted_in_fixed_term`), a fund of named
     ``provinces`` the work elsewhere or unstated; a fixed term
     whose stated end comes before ``minimum_fixed_term_months``, a
     part-timer below ``minimum_weekly_hours`` and, for a fund that
@@ -101,7 +103,9 @@ def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
         True when the worker is not covered.
     """
     request = ctx.request
-    if fund.excludes_contract(request.contract_type):
+    if fund.excludes_contract(request.contract_type) and not opted_in_fixed_term(
+        fund, request.contract_type, request.employment_period, request.fund_opt_ins
+    ):
         return True
     if fund.provinces is not None and request.work_province not in fund.provinces:
         return True

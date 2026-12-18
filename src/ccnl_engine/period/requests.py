@@ -164,6 +164,7 @@ class PeriodCalculationRequest:
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period
             lost to absences, part time and reduced hours; ``None`` unknown.
+        elastic_clause_allowance: Yearly allowance in place of clause premiums.
         prior_extra_month_amount: Extra monthly pay already received beyond
             the thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
@@ -229,6 +230,7 @@ class PeriodCalculationRequest:
     prior_extra_month_amount: Decimal | None = None
     holiday_company_offset: Decimal | None = None
     una_tantum_reduced_months: Decimal | None = None
+    elastic_clause_allowance: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
     union_dues_from: date | None = None
@@ -256,6 +258,7 @@ class PeriodCalculationRequest:
             "hourly_pay_elements",
             "holiday_company_offset",
             "una_tantum_reduced_months",
+            "elastic_clause_allowance",
         ):
             require_decimal(
                 getattr(self, name),
