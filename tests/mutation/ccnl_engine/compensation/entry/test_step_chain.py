@@ -7,7 +7,11 @@ from datetime import date
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.step.rules import chain_entry, step_started_on
+from ccnl_engine.compensation.entry.step.rules import (
+    chain_entry,
+    hired_within_wait,
+    step_started_on,
+)
 from ccnl_engine.compensation.entry.transition import transitioned_level
 from ccnl_engine.inputs import Permanent
 
@@ -69,3 +73,14 @@ def test_only_the_first_step_is_a_chain_entry() -> None:
     assert not chain_entry(ccnl, ccnl.level_by_code("L116"))
     assert not chain_entry(ccnl, ccnl.level_by_code("L119"))
     assert not chain_entry(ccnl, ccnl.level_by_code("C3"))
+
+
+def test_a_recent_hire_cannot_have_reached_the_step() -> None:
+    """L116 waits 9 months: 8 months after the hire it cannot have stepped."""
+    ccnl = load_ccnl(_RIDERS)
+    l116 = ccnl.level_by_code("L116")
+    hired = date(2026, 7, 1)
+    assert hired_within_wait(l116, hired, date(2027, 3, 1))
+    assert not hired_within_wait(l116, hired, date(2027, 4, 1))
+    # A level without a step is never waiting for one.
+    assert not hired_within_wait(ccnl.level_by_code("L119"), hired, date(2026, 8, 1))

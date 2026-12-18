@@ -45,11 +45,8 @@ def step_started_on(
     ):
         return started_on
     level, day = stated, started_on
-    while level.code != effective.code and steps_on_months(level):
-        wait = level.transition_after_months
-        target = level.transition_to
-        if wait is None or target is None:
-            return started_on
+    while level.code != effective.code and (step := _step(level)) is not None:
+        target, wait = step
         day = months_later(day, wait)
         level = ccnl.level_by_code(target)
     return day if level.code == effective.code else started_on
@@ -61,13 +58,25 @@ def steps_on_months(level: Level) -> bool:
     Returns:
         True for a level with a plain months-on-the-level step.
     """
-    return (
-        level.transition_to is not None
-        and level.transition_after_months is not None
-        and not level.transition_hire_bands
-        and level.transition_service_months is None
-        and level.transition_by is None
-    )
+    return _step(level) is not None
+
+
+def _step(level: Level) -> tuple[str, int] | None:
+    """Return the target and the months of a plain months-on-the-level step.
+
+    Returns:
+        ``(target, months)``, ``None`` for a level without such a step.
+    """
+    target, wait = level.transition_to, level.transition_after_months
+    if (
+        target is None
+        or wait is None
+        or level.transition_hire_bands
+        or level.transition_service_months is not None
+        or level.transition_by is not None
+    ):
+        return None
+    return target, wait
 
 
 def months_later(day: date, months: int) -> date:
