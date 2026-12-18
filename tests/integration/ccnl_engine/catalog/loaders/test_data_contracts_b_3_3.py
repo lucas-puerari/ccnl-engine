@@ -7,6 +7,8 @@ Armatoriale, Industria Turistica Federturismo.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
@@ -112,6 +114,7 @@ class TestLoadCementoCalceGessoIndustria:
         assert fn.monthly.value_at(date(2025, 10, 1)) == Decimal("41.32")
 
 
+@pytest.mark.census("lapidei-industria")
 class TestLoadLapideiIndustria:
     """Tests for CCNL Lapidei — Industria (F041)."""
 
