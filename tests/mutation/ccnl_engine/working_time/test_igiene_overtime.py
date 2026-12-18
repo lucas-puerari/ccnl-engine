@@ -21,6 +21,9 @@ from ccnl_engine.event.facade import OvertimeEvent
 from ccnl_engine.working_time.inputs import OvertimeKind
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
+pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")
+
+
 _DAY = date(2026, 3, 10)
 
 

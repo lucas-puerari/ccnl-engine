@@ -147,6 +147,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         if isinstance(request.contract_type, FixedTerm)
         else False,
         apprentice_half=request_half(ctx.contract.ccnl, request),
+        apprenticeship_over=ctx.completed_apprentice is not None,
         patron=patron_permit_day(
             ctx.contract.ccnl.parameters.employer_options,
             request.employer,
