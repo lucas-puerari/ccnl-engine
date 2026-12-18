@@ -1214,9 +1214,13 @@
       "discriminant": "impiegati_tenure",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Only selected levels/tenure cells have a collected test: compare all levels, tenure bands and cohorts to the cited page, then collect variant-wide tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[Q-quadro-60-dismissal0-resignation0]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[2-impiegato-120-dismissal7-resignation7]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_impiegati_table_and_its_half_on_resignation[3-impiegato-121-dismissal18-resignation18]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_notice_operai_six_days",
@@ -1229,9 +1233,12 @@
       "discriminant": "operai_six_days",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.notice.bands needs an exact collected node testing the actual contribution/notice amount and eligibility against text, not just a declared limitation or the absence of an impiegato rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_operai_have_six_working_days[dismissal-6J]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_operai_have_six_working_days[resignation-1]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_tfr_included_elements",
