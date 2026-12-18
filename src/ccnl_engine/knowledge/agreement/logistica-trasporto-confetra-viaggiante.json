@@ -3619,7 +3619,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "8db8be4af88f6b53a59dbfe8d761b11207106be6caaa0fdc1d3000820ad1431b",
+    "source_hash": "c348cec14f2276ccb29f0b986a673d8fad9d95e7b923dea3d69adf95fedb768a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5516,7 +5516,7 @@
         ],
         "findings": [
           "The travelling bundle had no maternity top-up: a travelling worker on maternity leave got the INPS indemnity alone. Art. 64 c. 1 b) gives the whole retribuzione globale for the first five months and half of it for the sixth, as the staff bundle already modelled.",
-          "Open: art. 64 imports the criteria of art. 63 A c. 14, which subtract only the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity. The top-up is a little lower than the text gives."
+          "Open: art. 64 imports the criteria of art. 63 A c. 14, which subtract only the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity, with no gross-up. The monthly top-up differs from the text."
         ]
       }
     ],
