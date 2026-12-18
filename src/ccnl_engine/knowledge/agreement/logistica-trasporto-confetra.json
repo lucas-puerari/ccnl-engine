@@ -539,6 +539,7 @@
           ]
         },
         "contribution_base": "tfr_base",
+        "extra_months": false,
         "provenance": {
           "status": "derived",
           "location": {
@@ -557,11 +558,14 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-15T10:01:33Z",
-            "verification_status": "unverified",
-            "effective_from": "2025-01-01"
+            "extraction_timestamp": "2026-12-18T22:30:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-18T22:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-18-ai-logistica-priamo-monthly"
           },
-          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine computes it on the TFR base, which also holds the extra months: the text names the 'retribuzione mensile' and does not say whether the extra months count, hence derived. The TFR shares (1% of the TFR base for the workers employed by 28 April 1993, the legal share after) follow the enrolment."
+          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine computes it on the TFR base of the twelve monthly payments: no contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The TFR base of the month may hold items the clause does not list (the EDR of art. 60 c. 8): a residual difference of cents."
         }
       }
     ],
@@ -3118,7 +3122,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "099a6099e1cecadaf029b9cdec34311c215b1fe14070d2208a5ae7b54b9d5b8f",
+    "source_hash": "a0e5259680127e601e8df91b9c58c6b983715ccf0f887216dc8d84364faea7c0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
