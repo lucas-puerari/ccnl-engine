@@ -6,7 +6,10 @@ della paga base e contingenza in atto al primo gennaio di ciascun anno e
 per 14 mensilità"; Sanità privata AIOP-ARIS art. 80, "l'1% della paga base
 e contingenza per 12 mensilità"; Gas acqua art. 8, "l'1% sui minimi
 tabellari integrati".  The bundle base salary is the paga base with the
-contingenza (the minimi tabellari integrati in Gas acqua).
+contingenza (the minimi tabellari integrati in Gas acqua).  Where the
+contingenza is a fixed allowance of its own (Multiservizi art. 61, "l'1%
+della retribuzione tabellare e indennità di contingenza per 14
+mensilità"), the rule names it among the allowances of the base.
 """
 
 from __future__ import annotations
@@ -44,6 +47,9 @@ class UnionDues(BaseModel):
         payments: The yearly payments that bear the dues: 12, the monthly
             payslips; 13 and 14 add the tredicesima and the quattordicesima
             the runs pay.
+        allowances: Codes of the fixed allowances the base also counts, at
+            the amount the run pays them (a frozen contingenza has one
+            value at every date).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -51,3 +57,4 @@ class UnionDues(BaseModel):
     rate: TimeSeries
     reference: UnionDuesReference = UnionDuesReference.MONTH
     payments: Literal[12, 13, 14] = 12
+    allowances: tuple[str, ...] = ()

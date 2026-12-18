@@ -2330,9 +2330,11 @@
       "discriminant": "worker written delegation",
       "rule": "ccnl/tessile-smi:union_contributions",
       "calculation": "union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1% ERN withholding including thirteenth and withdrawal, collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[tessile-smi]"
+      ],
+      "remediation": "Recheck work_rules.union_dues against art. 21 (p. 26: 1% of the ERN of each month; 13 payments on the form of p. 27) at the next renewal; at level 8 the function allowance in the ERN is not in the base"
     },
     {
       "id": "union_leave_home_worker_16_hours",
