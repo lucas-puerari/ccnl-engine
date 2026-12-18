@@ -73,9 +73,9 @@
       "discriminant": "artisan_fourth_level_42_months",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Check specific fourth-level artisan-equivalent qualification list and 42-month maximum against subsequent 2014 reductions and current law."
+      "remediation": "The bundle implements it at apprenticeship[4].maximum_months (Matches 42 months for artisan-like level 4.): link a test that checks it against text 3, p. 42 and confirm the reading"
     },
     {
       "id": "apprenticeship_artisan_like_profiles",
@@ -118,9 +118,9 @@
       "discriminant": "historical final-level durations before 2012 apprenticeship agreement",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify 2010 temporal validity and model 48 months levels 2–4, 36 months levels 5/6S, 24 months level 6; territorial overrides possible."
+      "remediation": "Replaced by the clause in force (text 0, p. 89: \"inquadramento finn/e                 dUlnto (mesi)\"): 2012 apprenticeship replaces older duration table. Pointer: Art. 13 2012"
     },
     {
       "id": "apprenticeship_off_shift_training_paid",
@@ -148,9 +148,9 @@
       "discriminant": "pay_progression",
       "rule": "apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect pay progression by apprenticeship year."
+      "remediation": "Replaced by the clause in force (text 0, p. 90: \"Articolo 58 - Retribuzione\n\n(1) La retribuzione degli apprendisti è determinate con riferimento alla /\nno\"): 2012 agreement restates pay progression. Pointer: apprenticeship_professionalising_2012_yearly_pay"
     },
     {
       "id": "apprenticeship_professionalising_2012_yearly_pay",
@@ -163,9 +163,9 @@
       "discriminant": "professionalising_2012_yearly_pay",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Apply apprenticeship pay at 80/85/90/95% of corresponding qualified worker by year, with net cap and early-confirmation rule."
+      "remediation": "The bundle implements it at apprenticeship[0].periods (Matches 80/85/90/95 percent progression.): link a test that checks it against text 3, p. 6 and confirm the reading"
     },
     {
       "id": "apprenticeship_professionalising_level_6",
@@ -193,9 +193,9 @@
       "discriminant": "2010–2013 level and contract increase date",
       "rule": "ccnl/turismo-federalberghi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Transcribe historically effective base-salary table from image; implement staged increases with date/cohort restrictions and non-hotel exclusions; check bundle first."
+      "remediation": "Replaced by the clause in force (text 0, p. 135: \"Articolo 152 — Paga base nazionale\"): 2024 salary table replaces 2010 table. Pointer: base_salary_ordinary_levels"
     },
     {
       "id": "base_salary_historical_2010_small_hotels",
@@ -208,9 +208,9 @@
       "discriminant": "one/two-star hotel, pension or inn under historical 2010 schedule",
       "rule": "ccnl/turismo-federalberghi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Apply level-specific historic reductions from art. 222; exempt level-five cooks, waiters and bartenders; check with bundle's newer small-hotel rates."
+      "remediation": "Replaced by the clause in force (text 0, p. 182: \"Articolo 222 - Paga base aziende alberghiere minorÌ\"): 2024 small-hotel table replaces historical reductions. Pointer: base_salary_small_hotels"
     },
     {
       "id": "base_salary_legacy_2016",
@@ -223,9 +223,9 @@
       "discriminant": "legacy_2016",
       "rule": "parameters.renewals",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect a 2016 scenario; historical table is not exercised by 2026 tests."
+      "remediation": "Replaced by the clause in force (text 1, p. 17: \"PAGA BASE NAZIONALE)\n\nL’articolo 152 del CCNL Turismo 20 febbraio 2010 è sostituito dal seguente\n\nArticol\"): 2024 table supersedes 2016 table. Pointer: base_salary_ordinary_levels"
     },
     {
       "id": "base_salary_legacy_2016_small_hotels",
@@ -238,9 +238,9 @@
       "discriminant": "legacy_2016_small_hotels",
       "rule": "ccnl/turismo-federalberghi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Separate 2014–16 reduced scale for 1–2 star hotels; excludes level-5 cooks, waiters and bartenders and B&B/affittacamere."
+      "remediation": "Replaced by the clause in force (text 1, p. 18: \"Per il personale degli alberghi a una e due stelle\"): 2024 table supersedes 2016 small-hotel table. Pointer: base_salary_small_hotels"
     },
     {
       "id": "base_salary_ordinary_levels",
@@ -283,9 +283,9 @@
       "discriminant": "employer_nonpayment_060_edr",
       "rule": "ccnl/turismo-federalberghi:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Model 0.60% non-absorbable EDR on 14 months including TFR when employer omits bilateral contribution; service-loss liability persists."
+      "remediation": "The bundle implements it at parameters.health_funds[0].alternative (Matches 0.60%, fourteen instalments and TFR.): link a test that checks it against text 2, p. 13 and confirm the reading"
     },
     {
       "id": "bilateral_funds_historical_2010_split",
@@ -298,9 +298,9 @@
       "discriminant": "2010 bilateral-fund contribution on base plus contingency for fourteen instalments",
       "rule": "ccnl/turismo-federalberghi:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle effective periods; implement 0.20% employee and 0.20% employer share on base plus contingency across fourteen instalments if absent."
+      "remediation": "Replaced by the clause in force (text 0, p. 66: \"paga base e contingenza, per quattordici mensilitò, di cui lo 0,20 per cenlo a\ncarico del datore di Im'ol\"): 2024 art. 23 replaces 2010 art. 23. Pointer: bilateral_funds_territorial"
     },
     {
       "id": "bilateral_funds_territorial",
@@ -328,9 +328,9 @@
       "discriminant": "crisis or restructuring suspension, local bilateral regulation, INPS unemployment benefit",
       "rule": "ccnl/turismo-federalberghi:bilateral_income_support",
       "calculation": "bilateral_income_support",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect territorial bilateral fund rules; model minimum 20% INPS unemployment allowance top-up and verify eligibility and historical applicability."
+      "remediation": "Nothing passes through the payslip or the employer cost (text 0, p. 62: \"almeno il l'enti per cento deWindennità di disoccupa::ione\"): Bilateral entity pays support, not employer payroll or its cost. Pointer: Art. 19(3)"
     },
     {
       "id": "classification_pay_higher_duties",
@@ -418,9 +418,9 @@
       "discriminant": "legacy_march_2016",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model historical award, qualification, attendance, part-time and absorption."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 1, p. 10: \"marzo 2016\"): March 2016 only. Pointer: Art. 13(4) 2014"
     },
     {
       "id": "equalisation_element_legacy_march_2016_failed_bargaining",
@@ -433,9 +433,9 @@
       "discriminant": "legacy_march_2016_failed_bargaining",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Historical fallback award when a second-level bargaining proposal failed by 31 January 2016, with its own reduced level-based amounts."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 1, p. 10: \"31\ngennaio 2016\"): Failed bargaining deadline January 2016; March 2016 payout. Pointer: Art. 13(10) 2014"
     },
     {
       "id": "equalisation_element_legacy_october_2012",
@@ -448,9 +448,9 @@
       "discriminant": "2012 qualification, integrative-contract coverage, duration, part-time and absorption",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model October 2012 historical award and fallback: levels A/B €279 or €166, 1–3 €237 or €141, 4–5 €210 or €125, 6S–7 €168 or €100; six-month registration, days worked 2010–2012, part-time and absorption; verify date typo on OCR p.54."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 53: \"ottobre 2012\"): October 2012 only. Pointer: Art. 13(4) 2010"
     },
     {
       "id": "equalisation_element_part_time",
@@ -493,9 +493,9 @@
       "discriminant": "territorial_minimum",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement higher floor linked to applicable territorial agreement."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 1, p. 11: \"1° gennaio 2014 ‐ 29 febbraio 2016\"): Explicit 2014–February 2016 period; new 2024 territorial floor is separate. Pointer: Art. 13(11) 2014"
     },
     {
       "id": "equalisation_element_welfare_140_alternative",
@@ -508,9 +508,9 @@
       "discriminant": "welfare_140_alternative",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Model negotiated €140 welfare alternative to default fallback, pro-rata part-time and Fon.Te option."
+      "remediation": "The bundle implements it at parameters.equalisation_element.welfare_yearly (Matches alternative 140 euros welfare in 2027.): link a test that checks it against text 2, p. 12 and confirm the reading"
     },
     {
       "id": "extra_staff_pay_legacy_2014_2016_daily_table",
@@ -523,9 +523,9 @@
       "discriminant": "legacy_2014_2016_daily_table",
       "rule": "ccnl/turismo-federalberghi:extra_staff_pay",
       "calculation": "extra_staff_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model historical daily extra-staff rates by level and five 2014–16 effective dates."
+      "remediation": "Replaced by the clause in force (text 1, p. 19: \"La tabella contenuta al comma 3 dell’articolo 155\"): 2024 replaces 2014 extra table. Pointer: hourly_pay_extras_table"
     },
     {
       "id": "fourteenth_month_daily_26ths_fraction_2024",
@@ -613,9 +613,9 @@
       "discriminant": "fast_2014_2015_monthly",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model €10 employer plus €1 employee monthly from July 2014, €10 plus €2 from July 2015."
+      "remediation": "Replaced by the clause in force (text 1, p. 19: \"1° luglio 2014\"): 2024 art. 163 replaces 2014 health provision; current rates also in bundle. Pointer: health_funds_hotel"
     },
     {
       "id": "health_funds_fast_2014_joining_fee",
@@ -658,9 +658,9 @@
       "discriminant": "non-quadro hotel staff full or part-time and historical health-fund effective date",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle: historical €10 employer per month from July 2008 for FAST, joining fees €15/€8 and employee-paid nonworking fixed-term periods."
+      "remediation": "Replaced by the clause in force (text 0, p. 145: \"in bre're, FasI\"): 2024 art. 163 replaces historical 2010 provision. Pointer: health_funds_hotel"
     },
     {
       "id": "health_funds_historical_quas_quadro",
@@ -673,9 +673,9 @@
       "discriminant": "quadro health fund registration from 2008 and one-time joining fee from 2009",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify bundle historical dates and QUAS registration: €340 yearly employer and €50 employee, plus €340 joining employer."
+      "remediation": "Replaced by the clause in force (text 0, p. 133: \"euro 340,00 a carico dell’azienda e in euro 50,00 a carica\"): 2024 art. 144 replaces 2010 rates. Pointer: health_funds_quas_2025_2026_quadro"
     },
     {
       "id": "health_funds_hotel",
@@ -703,9 +703,9 @@
       "discriminant": "quas_2025_2026_quadro",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Update QUAS annual employer amounts to €360 in 2025 and €380 in 2026; employee €50."
+      "remediation": "The bundle implements it at parameters.health_funds[2].employer.annual (Matches 360 in 2025 and 380 from January 2026.): link a test that checks it against text 2, p. 48 and confirm the reading"
     },
     {
       "id": "holiday_work_hotel_ordinary",
@@ -898,9 +898,9 @@
       "discriminant": "mandatory maternity leave beginning after August 2003",
       "rule": "ccnl/turismo-federalberghi:maternity",
       "calculation": "maternity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay employer supplement to INPS 80% so net daily ordinary wage reaches 100% for five months; distinguish seasonal direct-INPS payment."
+      "remediation": "The same clause as another row (text 0, p. 153: \"cento per cento della retribuzione giornaliera\"): Same five-month net top-up as insured_absence_maternity. Pointer: insured_absence_maternity"
     },
     {
       "id": "meal_lodging_historical_2014_breakfast",
@@ -913,9 +913,9 @@
       "discriminant": "historical_2014_breakfast",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement €0.16 breakfast deduction from February 2014."
+      "remediation": "Replaced by the clause in force (text 1, p. 23: \"una prima colazione                       euro 0,16\n\n‐ un pernottamento\"): 2024 Annex 1 replaces 2014 breakfast price. Pointer: meal_lodging_hotel_breakfast"
     },
     {
       "id": "meal_lodging_historical_2014_lunch",
@@ -928,9 +928,9 @@
       "discriminant": "historical_2014_lunch",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement €0.90 lunch deduction from February 2014."
+      "remediation": "Replaced by the clause in force (text 1, p. 23: \"un pranzo                                 euro 0,90\n\n‐ una prima colazione\"): 2024 Annex 1 replaces 2014 lunch price. Pointer: meal_lodging_hotel_lunch"
     },
     {
       "id": "meal_lodging_historical_2014_overnight",
@@ -943,9 +943,9 @@
       "discriminant": "historical_2014_overnight",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement €1.00 overnight deduction from February 2014."
+      "remediation": "Replaced by the clause in force (text 1, p. 23: \"un pernottamento                          euro 1,00\n\nNOTA A VERBALE\n\nA decorrere dal 1\"): 2024 Annex 1 replaces 2014 lodging price. Pointer: meal_lodging_hotel_overnight"
     },
     {
       "id": "meal_lodging_historical_2014_provincial_cap",
@@ -958,9 +958,9 @@
       "discriminant": "historical_2014_provincial_cap",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model provincial rates above national rates and maximum 2014 uplift of €0.10 lunch, €0.02 breakfast and €0.15 overnight."
+      "remediation": "Replaced by the clause in force (text 1, p. 23: \"euro 0,10 per un pranzo\"): 2024 Annex 1 replaces provincial adjustment caps. Pointer: meal_lodging_territorial_higher_existing_price"
     },
     {
       "id": "meal_lodging_hotel_breakfast",
@@ -1078,9 +1078,9 @@
       "discriminant": "in service 1 July 2007 and qualifying 2006–2007 gap service",
       "rule": "ccnl/turismo-federalberghi:one_time_award",
       "calculation": "one_time_award",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model level-dependent 2007/2008 lump sums, 18-month pro rata, unpaid periods, part-time and restaurant exclusion; verify OCR values."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 137: \"febbraio\n:010\"): Only 2007-08 entitlement, no 2026-27 accrual. Pointer: Art. 153"
     },
     {
       "id": "outsourced_hotel_cleaning_pay_existing_worker_floor",
@@ -1093,9 +1093,9 @@
       "discriminant": "existing permanent hotel-cleaning/room-preparation employee transferring by agreed outsourcing",
       "rule": "ccnl/turismo-federalberghi:outsourced_hotel_cleaning_pay",
       "calculation": "outsourced_hotel_cleaning_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model preserved aggregate contractual pay and welfare at matching duties/hours upon qualifying transfer and later contractor change; collect transfer agreement."
+      "remediation": "Replaced by the clause in force (text 0, p. 109: \"dal vigente CCNL Turismo\"): 2024 revises Art. 97 floor and continuation. Pointer: outsourced_hotel_cleaning_pay_subsequent_appalto_six_month_floor"
     },
     {
       "id": "outsourced_hotel_cleaning_pay_subsequent_appalto_six_month_floor",
@@ -1783,9 +1783,9 @@
       "discriminant": "insured worker with occupational injury",
       "rule": "ccnl/turismo-federalberghi:work_injury",
       "calculation": "work_injury",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Pay full salary on injury day and 60% of ordinary daily pay for next three waiting days, unless sector rule supersedes."
+      "remediation": "The bundle implements it at work_rules.insured_absence.injury.carenza_rate (Matches injury day in full then 60% for three days.): link a test that checks it against text 0, p. 149 and confirm the reading"
     },
     {
       "id": "working_time_average_flexibility",

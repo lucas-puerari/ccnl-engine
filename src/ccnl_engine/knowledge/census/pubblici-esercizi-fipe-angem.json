@@ -43,9 +43,9 @@
       "discriminant": "collective_catering",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Use the separate catering sibling and verify September tranche dates."
+      "remediation": "The bundle implements it at /levels/*/base_salary/periods (Ordinary collective-catering table matches the general level minima.): link a test that checks it against text 2, p. 3 and confirm the reading"
     },
     {
       "id": "base_salary_contingency",
@@ -58,9 +58,9 @@
       "discriminant": "contingency",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement base_salary/contingency per Articolo 163, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /levels/*/base_salary/periods (Contingenza is included in total minima; values match.): link a test that checks it against text 0, p. 119 and confirm the reading"
     },
     {
       "id": "base_salary_daily_divisor",
@@ -377,9 +377,9 @@
       "discriminant": "crisis",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:bilateral_income_support",
       "calculation": "bilateral_income_support",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "sostegno in crisi/sospensione, almeno 20% dell’indennità di disoccupazione; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Nothing passes through the payslip or the employer cost (text 0, p. 37: \"Articolo 21 — Sostegno al reddito ui (1) Il 30% della quota contrattuale di servizio per il finanziamento dell'Ente Bilaterale Territoriale è destinato al sost\"): Fund disburses income support; employer merely earmarks existing bilateral dues. Pointer: bilateral_income_support_crisis / Articolo 21"
     },
     {
       "id": "bonus_pdr_company",
@@ -460,9 +460,9 @@
       "discriminant": "fallback_2021",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "importo lordo novembre 2021 se nessun accordo entro 31 ottobre 2020; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 29: \"entro il 31 ottobre 2020, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2021, i seguenti importi: livello euro A,B 186,00 1,2,3 158,0\"): Fallback is paid November 2021 only. Pointer: equalisation_element_fallback_2021 / Articolo 13"
     },
     {
       "id": "equalisation_element_renewal_2027",
@@ -516,9 +516,9 @@
       "discriminant": "welfare_2021",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "alternativa concordata di welfare 140 euro; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 29: \"entro il 31 ottobre 2020, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2021, i seguenti importi: livello euro A,B 186,00 1,2,3 158,0\"): Alternative welfare is tied to November 2021 fallback. Pointer: equalisation_element_welfare_2021 / Articolo 13"
     },
     {
       "id": "extraordinary_leave_family",
@@ -730,9 +730,9 @@
       "discriminant": "renewal_parental_leave",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fourteenth_month",
       "calculation": "fourteenth_month",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement fourteenth_month/renewal_parental_leave per Articolo 184, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /parameters/parental_leave_accrual (Parental leave accrues fourteenth from 2027-12-01; values match.): link a test that checks it against text 1, p. 17 and confirm the reading"
     },
     {
       "id": "health_fund_all",
@@ -913,9 +913,9 @@
       "discriminant": "employer_full_wage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:injury",
       "calculation": "injury",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement injury/employer_full_wage per Articolo 191, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /work_rules/insured_absence/injury (INAIL top-up to 100% matches; carenza separately modeled.): link a test that checks it against text 0, p. 135 and confirm the reading"
     },
     {
       "id": "injury_general",
@@ -1040,9 +1040,9 @@
       "discriminant": "renewal_fractional_months",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement leave/renewal_fractional_months per Articolo 135, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /work_rules/leave_rules/ferie_accrual (Cumulative 30-day and >=15-day rules match.): link a test that checks it against text 1, p. 15 and confirm the reading"
     },
     {
       "id": "leave_rol_balneari",
@@ -1098,9 +1098,9 @@
       "discriminant": "2018_topup",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:maternity",
       "calculation": "maternity",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement maternity/2018_topup per Articolo 200, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /work_rules/insured_absence/maternity (Employer net top-up to 100% for five months matches.): link a test that checks it against text 0, p. 140 and confirm the reading"
     },
     {
       "id": "maternity_compulsory",
@@ -1420,9 +1420,9 @@
       "discriminant": "employer_contribution",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:pension_fund",
       "calculation": "pension_fund",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement pension_fund/employer_contribution per Articolo 185, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /parameters/employer_funds/0 (Fon.Te. 0.55% employer/employee rates match the article.): link a test that checks it against text 0, p. 129 and confirm the reading"
     },
     {
       "id": "pension_fund_fonte",
@@ -1484,9 +1484,9 @@
       "discriminant": "catering_historical_supplement",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement seniority_increments/catering_historical_supplement per Allegato F, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 210: \"nel periodo 1 giugno 1986 - 31 maggio 1988 (ventiquattro mensilità) secondo le modalità di seguito specificate nel presente articolo. (2) L'indennità supplemen\"): Historical supplement due only 1 June 1986–31 May 1988. Pointer: seniority_increments_catering_historical_supplement / Allegato F"
     },
     {
       "id": "seniority_increments_quadriennial",
@@ -1499,9 +1499,9 @@
       "discriminant": "quadriennial",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement seniority_increments/quadriennial per Articolo 182, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /parameters/seniority_increments (Four-year cadence and level amounts match OCR table.): link a test that checks it against text 0, p. 127 and confirm the reading"
     },
     {
       "id": "sickness_alberghi_diurni",
@@ -1569,9 +1569,9 @@
       "discriminant": "inps_employer_topup",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:sickness",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement sickness/inps_employer_topup per Articolo 190, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "The bundle implements it at /work_rules/sickness_rules (INPS 80%, employer carenza when >5 days matches.): link a test that checks it against text 0, p. 134 and confirm the reading"
     },
     {
       "id": "sunday_work_rest_elsewhere",
@@ -1723,9 +1723,9 @@
       "discriminant": "seniority_exclusion_2018_2021",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
       "calculation": "termination_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_pay/seniority_exclusion_2018_2021 per Articolo 217, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 149: \"dalla data cel 1° gennaio 2018 - fino al 31 ottobre 2021 (6) Per quant'altro non espressamente previsto in materia di trattamento di fine rapporto si applicano \"): TFR exclusion only accrual 1 January 2018–31 October 2021. Pointer: termination_pay_seniority_exclusion_2018_2021 / Articolo 217"
     },
     {
       "id": "termination_pay_tfr",
@@ -1772,9 +1772,9 @@
       "discriminant": "maternity_2018_20_percent",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement thirteenth_month/maternity_2018_20_percent per Articolo 183, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Replaced by the clause in force (text 0, p. 128: \"Per i periodi di assenza obbligatoria per gravidanza o puerperio, sarà corrisposta alla lavoratrice solamente il 20% della gratifica disciplinata dal presente a\"): 2024 renewal art. 183(4) replaces old maternity 20% treatment. Pointer: thirteenth_month_renewal_parental_leave"
     },
     {
       "id": "thirteenth_month_renewal_parental_leave",
