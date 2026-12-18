@@ -4492,7 +4492,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "78d8fdefcb22b7efea7a8cbe928f57d11f973eaa5a9438859e605ab7542d5a9b",
+    "source_hash": "be2fe46e22db366d8ad9906561ba4e72df9c1c7267aba1e06fbca3a2bc63f820",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4777,6 +4777,94 @@
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-supplementary"
             },
             "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_FLESSIBILE",
+          "description": "Part-time hours moved under an elastic clause: 1.5% of the hourly quota (art. 82 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.015",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "81",
+              "section": "Articolo 82 - Clausole elastiche",
+              "quote": "verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell'1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T00:00:00Z",
+              "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
+            },
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_ELASTICA",
+          "description": "Part-time hours added under an elastic clause: the hour plus 30% and 1.5% (art. 82 c. 7)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.315",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "81",
+              "section": "Articolo 82 - Clausole elastiche",
+              "quote": "variazione in aumento della durata della prestazione verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T00:00:00Z",
+              "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
+            },
+            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi."
           }
         }
       ],
@@ -6341,6 +6429,28 @@
         ],
         "findings": [
           "Art. 79 c. 5 (PDF p. 80) applies a flat 30% to the pay of the supplementary hours for the thirteenth, fourteenth, ferie and TFR; the renewal of 5 June 2024 (p. 14) adds only c. 6 on consolidating continuous supplementary work."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 82-83 elastic clauses of part-time workers",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83."
         ]
       }
     ],

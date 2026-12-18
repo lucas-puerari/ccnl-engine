@@ -7,6 +7,10 @@ supplementare la maggiorazione percentuale del trenta per cento."  The
 renewal of 5 June 2024 (p. 14) adds only c. 6.  Level 4, 20 of 40 hours,
 March 2026: the hour is 1,652.69 / 172 (art. 160) = 9.6087; two
 supplementary hours with 30% = 24.98.
+
+Arts. 82 cc. 6-7 (PDF pp. 81-82): hours moved under an elastic clause take
+"la sola maggiorazione dell'1,5%" (two hours: 0.29); hours added take
+"30% + 1,5%" on the hour they add (two hours: 25.27).
 """
 
 from __future__ import annotations
@@ -38,7 +42,9 @@ from ccnl_engine.inputs import (
 _HIRED = date(2025, 1, 1)
 
 
-def _supplementary_pay(hours: str) -> list[Decimal]:
+def _supplementary_pay(
+    hours: str, kind: OvertimeKind = OvertimeKind.SUPPLEMENTARY
+) -> list[Decimal]:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -60,7 +66,7 @@ def _supplementary_pay(hours: str) -> list[Decimal]:
                     OvertimeEvent(
                         date(2026, 3, 10),
                         Decimal(hours),
-                        kind=OvertimeKind.SUPPLEMENTARY,
+                        kind=kind,
                     ),
                 )
             ),
@@ -76,3 +82,17 @@ def test_supplementary_hours_carry_the_flat_thirty_percent(
 ) -> None:
     """The hour at the full-time hourly pay, plus 30% for the deferred items."""
     assert _supplementary_pay(hours) == [Decimal(amount)]
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize(
+    ("kind", "amount"),
+    [
+        (OvertimeKind.ELASTIC_PLACEMENT, "0.29"),
+        (OvertimeKind.ELASTIC_INCREASE, "25.27"),
+    ],
+    ids=["moved", "added"],
+)
+def test_elastic_clause_hours(kind: OvertimeKind, amount: str) -> None:
+    """Moved hours take the 1.5% alone; added hours the hour plus 31.5%."""
+    assert _supplementary_pay("2", kind) == [Decimal(amount)]

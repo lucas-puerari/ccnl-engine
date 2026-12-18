@@ -1360,9 +1360,9 @@
       "discriminant": "elastic_annual_indemnity",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Alternative to elastic 1.5% premiums: annual indemnity at least €120 in monthly instalments. Implement and collect a variant-specific test."
+      "remediation": "Art. 83 c. 2 (PDF p. 82): 'in alternativa alle maggiorazioni dell'1,5%' the parties 'possono concordare un'indennità annuale in ogni caso pari ad almeno 120 euro', paid in monthly quotas: an amount set by an individual agreement, not by the CCNL. The 1.5% of art. 82 c. 6 is the default the engine pays; where the parties chose the indemnity, the caller states its monthly quota as an IndividualElement and posts no ELASTIC_PLACEMENT hours (maintainer decision of 2026-12-06, general criteria: options pay by default, rare cases through the closest existing input)"
     },
     {
       "id": "part_time_elastic_hours",
@@ -1375,9 +1375,12 @@
       "discriminant": "elastic_hours",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for part_time/elastic_hours; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[moved]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[added]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 82-83 when the text changes"
     },
     {
       "id": "part_time_supplementary_ratei",
