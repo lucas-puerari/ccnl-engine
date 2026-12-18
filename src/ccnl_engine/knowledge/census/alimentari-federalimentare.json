@@ -1529,9 +1529,14 @@
       "discriminant": "five_months_net_100",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[march]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[july-to-day-150]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[august]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_no_top_up_when_the_indemnity_covers_the_net_pay"
+      ],
+      "remediation": "Recheck the linked tests against art. 46 (PDF p. 107) when the text changes"
     },
     {
       "id": "maternity_sugar_full_pay",
