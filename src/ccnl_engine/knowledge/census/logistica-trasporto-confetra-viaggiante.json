@@ -347,11 +347,21 @@
         "section": "Art. 6 Rider"
       },
       "discriminant": "rider_cohorts (contract worker facts)",
-      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[I110,L110,L116].transition_to",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_a_rider_stated_at_116_counts_nine_months_on_it",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_entry_step_starts_on_the_hire",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[bicycle-seventh-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[bicycle-sixth-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[bicycle-stays-at-116]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[moped-ninth-month-on-116]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[moped-seventh-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[moped-sixth-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[moped-tenth-month-on-116]"
+      ],
+      "remediation": "Recheck art. 6 and the tables of p. 82 at the next renewal."
     },
     {
       "id": "base_salary_rider_minimum_hours",
