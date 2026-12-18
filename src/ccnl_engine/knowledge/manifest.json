@@ -3661,7 +3661,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d4372cdd83dc50bf2d24aebd92a9cef0f9fef947046a51800fbdb08e2667f857",
+      "source_hash": "885ba0b97329b6c028c20967b63f5a50426f58e15c86aa8099b769b035948cc6",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/gas-acqua-utilitalia.json.gz",
