@@ -4799,7 +4799,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 148, 151, 216, 220 of the 2010 text): without a caller value the engine derives the hourly base (the art. 148 retribuzione over 172), the 25% on ordinary night hours from 24 to 6 (art. 216 c.1; 12% for the role qualifica_notturna, c.2: Employment.roles must be stated) and the 20% on the hours worked on a festività (art. 220). The night window of the lavoratori notturni (23:30-6:30, art. 218) only changes which hours the caller declares. Art. 220 also pays the festività hours themselves on top of the monthly pay: the engine posts the 20% only and the run is provisional. Not derived: the Sunday allowance of art. 126 (10% of the hourly paga base and contingenza: the bundle does not record that base_salary holds exactly those two voci), holiday overtime (art. 219 sets no rate). The divisors 190 and 192 of the 44- and 45-hour weeks are derived from Employment.full_time_weekly_hours; another week than 40, 44 or 45 is not derived."
+        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 148, 151, 216, 220 of the 2010 text): without a caller value the engine derives the hourly base (the art. 148 retribuzione over 172), the 25% on ordinary night hours from 24 to 6 (art. 216 c.1; 12% for the role qualifica_notturna, c.2: Employment.roles must be stated) and the 20% on the hours worked on a festività (art. 220). The night window of the lavoratori notturni (23:30-6:30, art. 218) only changes which hours the caller declares. Art. 220 also pays the festività hours themselves on top of the monthly pay: the engine posts the 20% only and the run is provisional. The Sunday allowance of art. 126 (10% of the hourly paga base and contingenza, merged in the base_salary since art. 152 of 2024) is derived on the base_salary over 172. Not derived: holiday overtime (art. 219 sets no rate). The divisors 190 and 192 of the 44- and 45-hour weeks are derived from Employment.full_time_weekly_hours; another week than 40, 44 or 45 is not derived."
       },
       {
         "kind": "simplification",
@@ -4848,7 +4848,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f4fa65ef4379c0a9d30ed5caa97021bf810c522504b968134175ba2527766cf5",
+    "source_hash": "a2c3b65caf69ee9395ed44bdaf723933303a876ae3e8b1463189c795d7b9168b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5240,6 +5240,50 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-19T09:00:00Z",
               "review_id": "2026-10-19-ai-hourly-rates"
+            }
+          }
+        },
+        {
+          "code": "TUR_DOMENICA",
+          "description": "Lavoro ordinario domenicale con riposo settimanale in altro giorno (art. 126)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "base": "minimo_tabellare",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-2010",
+                "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+                "kind": "associazione",
+                "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+                "published_on": "2010-02-20",
+                "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+              },
+              "page": "121-122",
+              "section": "Art. 126 c. 1 - Lavoro domenicale",
+              "quote": "ai lavoratori che, ai sensi della legge 22 febbraio 1934, n. 370, godano del riposo settimanale in giornata diversa dalla domenica, verrà corrisposta una indennità in cifra fissa pari al dieci per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
+            },
+            "note": "Quote read on the OCR of the scanned pages, recognition glitches corrected.",
+            "transformation": "Each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day takes 10% of the hourly paga base and contingenza. Art. 152 as replaced on 5 July 2024 (p. 42 of that agreement) sets a 'paga base nazionale conglobata mensile': the contingenza is merged into the base_salary of the level, so the base of the band is the minimo tabellare alone over the divisor 172 of art. 151, without seniority, terzo elemento or other allowances.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T12:00:00Z",
+              "effective_from": "2010-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-turismo-federalberghi-sunday"
             }
           }
         }
@@ -6426,6 +6470,27 @@
         ],
         "findings": [
           "Art. 163 c. 5: 'All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una tantum [...] pari a euro 15,00 per ciascun lavoratore iscritto, a carico del datore di lavoro', from 1 July 2014; the bundle had no fee."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-turismo-federalberghi-sunday",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday allowance of art. 126 of the 2010 text, on the paga base conglobata of art. 152 as replaced in 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 126 c. 1 (2010 scan pp. 121-122): 10% of the hourly paga base and contingenza for each ordinary hour worked on a Sunday by a worker resting on another day. Art. 152 (agreement of 5 July 2024, p. 42): the paga base nazionale is conglobata, the contingenza merged in it. No later renewal read replaces art. 126."
         ]
       }
     ],

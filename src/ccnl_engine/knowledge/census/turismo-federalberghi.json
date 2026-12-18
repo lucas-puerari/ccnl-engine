@@ -1616,9 +1616,12 @@
       "discriminant": "ordinary Sunday work when weekly rest is on another day",
       "rule": "ccnl/turismo-federalberghi:sunday_holidays",
       "calculation": "sunday_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay fixed 10% of hourly base and contingency for actual ordinary Sunday hours; check whether bundle already includes this before upgrading."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_sunday_text.py::test_ordinary_sunday_work_pays_ten_percent_per_hour[march]",
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_sunday_text.py::test_ordinary_sunday_work_pays_ten_percent_per_hour[may]"
+      ],
+      "remediation": "Recheck the linked test against art. 126 when the text changes"
     },
     {
       "id": "supplementary_pension_fonte_contributions",
