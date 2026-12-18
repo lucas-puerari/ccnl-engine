@@ -8,11 +8,14 @@ Industria.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.apprenticeship.models import UnderClassificationPeriod
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
+@pytest.mark.census("metalmeccanica-cooperative")
 class TestLoadMetalmeccanicaCooperative:
     """Tests for CCNL Metalmeccanica - Cooperative (C016)."""
 
@@ -389,6 +392,7 @@ class TestLoadOcchialiOcchialeriaIndustria:
                 assert lv.fixed_allowances == ()
 
 
+@pytest.mark.census("metalmeccanica-cooperative")
 def test_metalmeccanica_cooperative_apprenticeship_durations() -> None:
     """Allegato 10 art. 8: 85/90/95% in thirds of 36, 30 or 24 months."""
     tracks = {t.name: t for t in load_ccnl("metalmeccanica-cooperative").apprenticeship}
