@@ -1,0 +1,1052 @@
+{
+  "ccnl_id": "farmacie-private-h121",
+  "texts": [
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+      "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4",
+      "version": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+      "signed_on": "2021-09-07"
+    },
+    {
+      "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+      "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214",
+      "version": "CCNL 7 settembre 2021, riproduzione MNLF",
+      "signed_on": "2021-09-07"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "entitlement",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 17,
+      "quote": "nella misura di 26 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_entitlement"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "paid_basis",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 17,
+      "quote": "comprensiva di tutte le indennità.",
+      "requirement_ids": [
+        "annual_leave_paid_basis"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_accrual",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 17,
+      "quote": "tanti dodicesimi del periodo di ferie quanti sono i mesi di effettivo servizio",
+      "requirement_ids": [
+        "annual_leave_termination_accrual"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 24,
+      "quote": "divisore convenzionale 173",
+      "requirement_ids": [
+        "base_salary_hourly_daily_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "urban_levels",
+      "clause": "Art. 58, Tabella A",
+      "text": 0,
+      "page": 24,
+      "quote": "farmacie urbane e farmacie rurali",
+      "requirement_ids": [
+        "base_salary_urban_levels"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ebifarm",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 33,
+      "quote": "0,10 per cento di paga base e contingenza, per quattordici mensilità",
+      "requirement_ids": [
+        "bilateral_funds_ebifarm"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "missing_contribution",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 33,
+      "quote": "un elemento distinto della retribuzione non assorbibile di importo",
+      "requirement_ids": [
+        "bilateral_funds_missing_contribution"
+      ]
+    },
+    {
+      "id": "commissions",
+      "variant": "indemnity_average",
+      "clause": "Art. 61",
+      "text": 1,
+      "page": 26,
+      "quote": "si fa riferimento alla media dell’ultimo anno di servizio.",
+      "requirement_ids": [
+        "commissions_indemnity_average"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "lateness",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 30,
+      "quote": "una trattenuta pari all’importo delle spettanze corrispondenti al ritardo",
+      "requirement_ids": [
+        "disciplinary_deduction_lateness"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "sanctions",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 30,
+      "quote": "multa in misura non eccedente l’importo di 4 ore della normale retribuzione",
+      "requirement_ids": [
+        "disciplinary_deduction_sanctions"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "unjustified_absence",
+      "clause": "Art. 33",
+      "text": 1,
+      "page": 18,
+      "quote": "trattenuta della retribuzione giornaliera di fatto e multa",
+      "requirement_ids": [
+        "disciplinary_deduction_unjustified_absence"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "contingency_edr",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 24,
+      "quote": "l’elemento distinto della retribuzione (E.D.R.) di € 10,33",
+      "requirement_ids": [
+        "fixed_allowances_contingency_edr"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "q3_tenure",
+      "clause": "Tabella C",
+      "text": 0,
+      "page": 59,
+      "quote": "Q3 + 12 anni (*)                                                    € 130,00",
+      "requirement_ids": [
+        "fixed_allowances_q3_tenure"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "quadri_isq",
+      "clause": "Art. 3, Tabella C",
+      "text": 0,
+      "page": 8,
+      "quote": "viene corrisposta per 14 mensilità.",
+      "requirement_ids": [
+        "fixed_allowances_quadri_isq"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "commission",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 25,
+      "quote": "media degli elementi fissi e variabili della",
+      "requirement_ids": [
+        "fourteenth_month_commission"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "preexisting_extra",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 25,
+      "quote": "i lavoratori hanno diritto alla differenza",
+      "requirement_ids": [
+        "fourteenth_month_preexisting_extra"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "standard",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 25,
+      "quote": "un importo pari ad una mensilità della retribuzione di fatto al 30 giugno",
+      "requirement_ids": [
+        "fourteenth_month_standard"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "temporary_director",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 8,
+      "quote": "una indennità di funzione pari alla differenza retributiva tra l’Area Q1 ed il primo livello.",
+      "requirement_ids": [
+        "function_allowance_temporary_director"
+      ]
+    },
+    {
+      "id": "healthcare_fund",
+      "variant": "employer_contribution",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 22,
+      "quote": "un contributo pari a 13 euro mensili, per dodici mensilità e non computabile nel TFR",
+      "requirement_ids": [
+        "healthcare_fund_employer_contribution"
+      ]
+    },
+    {
+      "id": "healthcare_fund",
+      "variant": "missing_contribution",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 22,
+      "quote": "un elemento distinto della retribuzione non assorbibile di importo pari ad euro 25 lordi",
+      "requirement_ids": [
+        "healthcare_fund_missing_contribution"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "inps_advance",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 22,
+      "quote": "sono anticipate dal datore di lavoro",
+      "requirement_ids": [
+        "maternity_inps_advance"
+      ]
+    },
+    {
+      "id": "night_availability",
+      "variant": "offsite",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 15,
+      "quote": "un compenso pari al 10% della retribuzione di fatto mensile",
+      "requirement_ids": [
+        "night_availability_offsite"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "closed",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 14,
+      "quote": "con la sola maggiorazione del 16% calcolata sulla quota oraria della retribuzione normale",
+      "requirement_ids": [
+        "night_work_closed"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "holiday",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 15,
+      "quote": "con la maggiorazione del 30% da calcolarsi sulla quota",
+      "requirement_ids": [
+        "night_work_holiday"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "mixed",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 14,
+      "quote": "come al punto a) per le ore in cui la farmacia funziona a porte aperte;",
+      "requirement_ids": [
+        "night_work_mixed"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "open",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 14,
+      "quote": "con la sola maggiorazione del 20% calcolata sulla quota oraria della retribuzione normale",
+      "requirement_ids": [
+        "night_work_open"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 14,
+      "quote": "30% per le ore di lavoro straordinario prestate nei giorni festivi",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 14,
+      "quote": "40% per le ore di lavoro straordinario prestate per la notte",
+      "requirement_ids": [
+        "overtime_night"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 14,
+      "quote": "20% per le prestazioni di lavoro eccedenti la 40° ora settimanale;",
+      "requirement_ids": [
+        "overtime_weekday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 18,
+      "quote": "il lavoratore ha diritto ad un permesso retribuito di 4 giorni lavorativi.",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 18,
+      "quote": "un congedo straordinario di giorni 15 di calendario durante il quale decorre la normale retribuzione.",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 18,
+      "quote": "altri cinque giorni retribuiti (pari a 40 ore lavorative) all’anno",
+      "requirement_ids": [
+        "paid_leave_study"
+      ]
+    },
+    {
+      "id": "paid_permits",
+      "variant": "abolished_holidays",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "Gruppi di 4 o di 8 ore di permesso individuale retribuito verranno fruiti dai lavoratori",
+      "requirement_ids": [
+        "paid_permits_abolished_holidays"
+      ]
+    },
+    {
+      "id": "paid_permits",
+      "variant": "rol_legacy",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "per complessive 40 ore annuali",
+      "requirement_ids": [
+        "paid_permits_rol_legacy"
+      ]
+    },
+    {
+      "id": "paid_permits",
+      "variant": "rol_new_hire_small_pharmacy",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "verranno riconosciute in misura pari al 50%, decorsi tre anni dall’assunzione",
+      "requirement_ids": [
+        "paid_permits_rol_new_hire_small_pharmacy"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 13,
+      "quote": "forfetaria ed omnicomprensiva pari al 10% della",
+      "requirement_ids": [
+        "part_time_elastic"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 12,
+      "quote": "Il trattamento economico e normativo del personale con rapporto di lavoro a tempo parziale sarà riproporzionato,",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "pay_basis",
+      "variant": "nonabsorption",
+      "clause": "Art. 59",
+      "text": 1,
+      "page": 26,
+      "quote": "gli aumenti di merito concessi dalle aziende, nonché gli aumenti derivanti da scatti di anzianità, non possono essere assorbiti.",
+      "requirement_ids": [
+        "pay_basis_nonabsorption"
+      ]
+    },
+    {
+      "id": "pay_basis",
+      "variant": "normal_actual",
+      "clause": "Arts. 54-55",
+      "text": 0,
+      "page": 24,
+      "quote": "La retribuzione di fatto è costituita dalle voci di cui al precedente art. 54",
+      "requirement_ids": [
+        "pay_basis_normal_actual"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "apprentice",
+      "clause": "Allegato II, punto N",
+      "text": 0,
+      "page": 39,
+      "quote": "alle medesime condizioni dei lavoratori qualificati.",
+      "requirement_ids": [
+        "pension_contribution_apprentice"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "fonte",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 29,
+      "quote": "pari al 1,05 % a carico del datore di lavoro ed allo 0,55 % a carico del lavoratore",
+      "requirement_ids": [
+        "pension_contribution_fonte"
+      ]
+    },
+    {
+      "id": "regional_allowances",
+      "variant": "negotiated",
+      "clause": "Art. 100",
+      "text": 0,
+      "page": 34,
+      "quote": "La determinazione di eventuali indennità (camici, inventari, reperibilità, etc...).",
+      "requirement_ids": [
+        "regional_allowances_negotiated"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "biennial",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 23,
+      "quote": "ha diritto a 15 scatti biennali",
+      "requirement_ids": [
+        "seniority_biennial"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "grandfathered",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 24,
+      "quote": "È quindi escluso il ricalcolo",
+      "requirement_ids": [
+        "seniority_grandfathered"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "increments_per_level",
+      "clause": "Tabella D",
+      "text": 0,
+      "page": 60,
+      "quote": "Q2 – Q3 – 1°           £ 49.000        € 25,30",
+      "requirement_ids": [
+        "seniority_increments_per_level"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "month_fraction",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 23,
+      "quote": "computando come mese intero le frazioni di mese superiori a 15 giorni.",
+      "requirement_ids": [
+        "seniority_month_fraction"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 11,
+      "quote": "L’apprendista fruisce dell’integrale trattamento economico-normativo erogato dal datore di lavoro in",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_extension",
+      "clause": "Allegato II, punti J-K",
+      "text": 0,
+      "page": 39,
+      "quote": "superiori a 30 giorni consecutivi",
+      "requirement_ids": [
+        "sickness_apprentice_extension"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "employer_integration",
+      "clause": "Arts. 43-44",
+      "text": 0,
+      "page": 20,
+      "quote": "il 100% della quota giornaliera della retribuzione di fatto per i primi 3 giorni",
+      "requirement_ids": [
+        "sickness_employer_integration"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "extended_comporto",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 21,
+      "quote": "sarà prolungata, a richiesta del lavoratore, per un ulteriore",
+      "requirement_ids": [
+        "sickness_extended_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "part_time_vertical",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 13,
+      "quote": "Per il lavoro a tempo parziale",
+      "requirement_ids": [
+        "sickness_part_time_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "tuberculosis",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 21,
+      "quote": "hanno diritto alla conservazione del posto fino a diciotto mesi",
+      "requirement_ids": [
+        "sickness_tuberculosis"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_calendar",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 15,
+      "quote": "Le festività nazionali e infrasettimanali che dovranno essere retribuite sono quelle appresso indicate:",
+      "requirement_ids": [
+        "sunday_holiday_holiday_calendar"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 16,
+      "quote": "sarà corrisposto al lavoratore un ulteriore importo pari alla retribuzione di fatto giornaliera",
+      "requirement_ids": [
+        "sunday_holiday_holiday_on_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 15,
+      "quote": "al 13% di un 173° della normale retribuzione mensile per ogni ora di lavoro prestata",
+      "requirement_ids": [
+        "sunday_holiday_sunday"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "holiday_night",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 12,
+      "quote": "Le ore di lavoro supplementare svolte nelle giornate festive (compresa anche la domenica) o durante il",
+      "requirement_ids": [
+        "supplementary_work_holiday_night"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "weekday",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 12,
+      "quote": "una maggiorazione pari al 30% della quota oraria della retribuzione di cui al successivo art. 55.",
+      "requirement_ids": [
+        "supplementary_work_weekday"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "employer_cause",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 19,
+      "quote": "ha diritto all’ordinaria retribuzione per tutto il periodo della sospensione.",
+      "requirement_ids": [
+        "suspension_pay_employer_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Allegato II, punto E",
+      "text": 0,
+      "page": 38,
+      "quote": "di 45 giorni.",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "indemnity",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 27,
+      "quote": "comprensiva dei ratei di 13a e 14a mensilità.",
+      "requirement_ids": [
+        "termination_notice_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels",
+      "clause": "Art. 73",
+      "text": 0,
+      "page": 27,
+      "quote": "Quadri (Aree Q1 – Q2 – Q3): 90 giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_levels"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 10,
+      "quote": "Durante il periodo di prova il rapporto di lavoro può essere rescisso da una parte e dall’altra senza preavviso ma",
+      "requirement_ids": [
+        "termination_notice_probation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "public_concours",
+      "clause": "Art. 73",
+      "text": 0,
+      "page": 27,
+      "quote": "la cui durata è ridotta da 90 a 30 giorni.",
+      "requirement_ids": [
+        "termination_notice_public_concours"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_withholding",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 28,
+      "quote": "il datore di lavoro ha facoltà di trattenergli una somma",
+      "requirement_ids": [
+        "termination_notice_resignation_withholding"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sickness_suspension",
+      "clause": "Art. 78",
+      "text": 0,
+      "page": 28,
+      "quote": "sospendono il decorso del termine",
+      "requirement_ids": [
+        "termination_notice_sickness_suspension"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "war_seniority",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 23,
+      "quote": "Le predette anzianità sono cumulabili fino al limite di 36 mesi.",
+      "requirement_ids": [
+        "termination_notice_war_seniority"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_priority",
+      "clause": "Allegato I",
+      "text": 0,
+      "page": 36,
+      "quote": "verrà osservato il seguente ordine di priorità:",
+      "requirement_ids": [
+        "termination_tfr_advance_priority"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_recovery",
+      "clause": "Allegato I",
+      "text": 0,
+      "page": 37,
+      "quote": "un interesse pari al tasso ufficiale di sconto maggiorato di un punto e mezzo",
+      "requirement_ids": [
+        "termination_tfr_advance_recovery"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "base_exclusions",
+      "clause": "Art. 79",
+      "text": 0,
+      "page": 29,
+      "quote": "i compensi per lavoro straordinario e per lavoro festivo;",
+      "requirement_ids": [
+        "termination_tfr_base_exclusions"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "death_bankruptcy",
+      "clause": "Arts. 71–72",
+      "text": 0,
+      "page": 27,
+      "quote": "In caso di decesso del dipendente il trattamento di fine rapporto e l’indennità sostitutiva del preavviso saranno corrisposti agli aventi diritto secondo le norme contenute nel codice civile.",
+      "requirement_ids": [
+        "termination_tfr_death_bankruptcy"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "late_interest",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 29,
+      "quote": "sarà conteggiato interesse legale",
+      "requirement_ids": [
+        "termination_tfr_late_interest"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982",
+      "clause": "Art. 79",
+      "text": 0,
+      "page": 28,
+      "quote": "una mensilità della retribuzione di fatto per ogni anno di servizio prestato",
+      "requirement_ids": [
+        "termination_tfr_pre_1982"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "commission",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 25,
+      "quote": "media delle provvigioni o delle percentuali maturate nell’anno corrente",
+      "requirement_ids": [
+        "thirteenth_month_commission"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "maternity",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 25,
+      "quote": "limitatamente all’aliquota corrispondente al 20% (venti per cento)",
+      "requirement_ids": [
+        "thirteenth_month_maternity"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "standard",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 25,
+      "quote": "un importo pari ad una mensilità della retribuzione di fatto.",
+      "requirement_ids": [
+        "thirteenth_month_standard"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "authorized",
+      "clause": "Art. 94",
+      "text": 0,
+      "page": 32,
+      "quote": "alla trattenuta del contributo associativo sindacale ai dipendenti che ne facciano",
+      "requirement_ids": [
+        "union_dues_authorized"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "delegate",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 31,
+      "quote": "i permessi saranno complessivamente pari a un’ora e mezzo per ciascun dipendente.",
+      "requirement_ids": [
+        "union_leave_delegate"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "officer",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 32,
+      "quote": "permessi retribuiti nella misura massima di 50 ore annue",
+      "requirement_ids": [
+        "union_leave_officer"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "discretionary",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 19,
+      "quote": "un’aspettativa non retribuita e senza decorso dell’anzianità per un periodo massimo di tre mesi",
+      "requirement_ids": [
+        "unpaid_leave_discretionary"
+      ]
+    },
+    {
+      "id": "unpaid_suspension",
+      "variant": "criminal_proceeding",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 31,
+      "quote": "lo sospenderà dal servizio e dalla retribuzione e ogni altro emolumento",
+      "requirement_ids": [
+        "unpaid_suspension_criminal_proceeding"
+      ]
+    },
+    {
+      "id": "vaccination_bonus",
+      "variant": "covid_per_dose_or_annual",
+      "clause": "Allegato III",
+      "text": 0,
+      "page": 45,
+      "quote": "un compenso aggiuntivo non inferiore a 2,00 euro lordi, per ciascuna vaccinazione effettuata",
+      "requirement_ids": [
+        "vaccination_bonus_covid_per_dose_or_annual"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 11,
+      "quote": "La durata massima del rapporto formativo per i livelli professionali soggetti all’apprendistato (II, III e IV",
+      "requirement_ids": [
+        "worker_category_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_progression",
+      "clause": "Allegato II, punto C",
+      "text": 0,
+      "page": 38,
+      "quote": "Commesso                6                            5                                       4",
+      "requirement_ids": [
+        "worker_category_apprentice_progression"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "impiegati_levels",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 9,
+      "quote": "Appartengono a questo livello i lavoratori che svolgono lavori di pulizia ed operazioni semplici che richiedono",
+      "requirement_ids": [
+        "worker_category_impiegati_levels"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadri",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 7,
+      "quote": "Con decorrenza dal 1° novembre 2021 la categoria dei Quadri è articolata in tre aree professionali;",
+      "requirement_ids": [
+        "worker_category_quadri"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "weekly_averaging",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 13,
+      "quote": "La durata normale del lavoro è fissata in 40 ore settimanali",
+      "requirement_ids": [
+        "working_time_weekly_averaging"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_integration",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 20,
+      "quote": "Nel caso di infortunio sul lavoro il trattamento retributivo riconosciuto al dipendente sarà integrato al 100%.",
+      "requirement_ids": [
+        "workplace_injury_inail_integration"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "scope",
+      "clause": "Arts. 1-2",
+      "text": 0,
+      "page": 7,
+      "quote": "Il presente Contratto Collettivo Nazionale di Lavoro disciplina in maniera unitaria, per tutto il territorio",
+      "reason": "Scope and precedence, not an independently calculated payment."
+    },
+    {
+      "institute": "hiring_documents",
+      "clause": "Arts. 4-6",
+      "text": 0,
+      "page": 9,
+      "quote": "All’atto dell’assunzione il lavoratore deve produrre i seguenti documenti:",
+      "reason": "Hiring documentation and administrative procedure only."
+    },
+    {
+      "institute": "labour_market",
+      "clause": "Arts. 8-10",
+      "text": 0,
+      "page": 10,
+      "quote": "Le Parti, dopo un approfondito esame della vigente disciplina legale in tema di occupazione e mercato del",
+      "reason": "Policy and referral to the operative apprenticeship annex; no standalone payroll amount."
+    },
+    {
+      "institute": "training_curriculum",
+      "clause": "Allegato II, pp. 40-44",
+      "text": 0,
+      "page": 40,
+      "quote": "PROGRAMMA FORMATIVO LAUREATI",
+      "reason": "Training syllabus and hours, not a payroll entitlement."
+    },
+    {
+      "institute": "contract_duration",
+      "clause": "Arts. 102-103",
+      "text": 0,
+      "page": 35,
+      "quote": "Il presente CCNL continuerà a produrre i suoi effetti anche dopo la scadenza",
+      "reason": "Duration and negotiation procedure; confirms continued effect but no separate payment."
+    },
+    {
+      "institute": "ebifarm_statute",
+      "clause": "Allegato IV, pp. 46-51",
+      "text": 0,
+      "page": 46,
+      "quote": "EBIFARM, ai sensi dell’art. 36 e ss. del codice civile,",
+      "reason": "Statute governs bilateral entity, not worker pay; contributions governed by Article 97."
+    },
+    {
+      "institute": "rural_subsidised_salary",
+      "clause": "Tabella B",
+      "text": 0,
+      "page": 58,
+      "quote": "FARMACIE RURALI SUSSIDIATE",
+      "reason": "This table belongs to the separate rural subsidised sibling bundle, expressly outside this CCNL-id survey."
+    },
+    {
+      "institute": "fasifar_statute",
+      "clause": "Allegato V, pp. 52-56",
+      "text": 0,
+      "page": 52,
+      "quote": "Il Fondo ha lo scopo di garantire, ai lavoratori iscritti, trattamenti di assistenza sanitaria integrativa",
+      "reason": "Fund benefit governance, not payroll calculation; employer contributions reviewed under Art. 49."
+    },
+    {
+      "institute": "training_curriculum_reproduction",
+      "clause": "Allegato II, pp. 43-48",
+      "text": 1,
+      "page": 43,
+      "quote": "PIANO FORMATIVO APPRENDISTI FIGURA PROFESSIONALE: Farmacista Collaboratore",
+      "reason": "Alternative edition reproduces training syllabi only; not payroll."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "All 60 pages of the signed UILTuCS text and the 67 pages of the MNLF reproduction read page by page; every economic clause is a census row and every clause out of scope is a reasoned exclusion."
+}

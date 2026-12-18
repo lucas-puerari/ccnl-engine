@@ -1,5 +1,1331 @@
 {
   "schema_version": 1,
   "ccnl_id": "farmacie-private-h121",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_entitlement",
+      "institute": "annual_leave",
+      "variant": "entitlement",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 26"
+      },
+      "discriminant": "entitlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 26 days and six-day working week."
+    },
+    {
+      "id": "annual_leave_paid_basis",
+      "institute": "annual_leave",
+      "variant": "paid_basis",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 28"
+      },
+      "discriminant": "paid_basis",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test actual-pay leave basis including allowances."
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 29"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test twelfths accrual and payable residual leave."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 57"
+      },
+      "discriminant": "hourly_daily_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 173 hourly, 26 daily divisors."
+    },
+    {
+      "id": "base_salary_urban_levels",
+      "institute": "base_salary",
+      "variant": "urban_levels",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 58, Tabella A"
+      },
+      "discriminant": "urban_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test each of nine urban levels against Table A as at November 2021."
+    },
+    {
+      "id": "bilateral_funds_ebifarm",
+      "institute": "bilateral_funds",
+      "variant": "ebifarm",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 97"
+      },
+      "discriminant": "ebifarm",
+      "rule": "ccnl/farmacie-private-h121:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 0.05% employer and 0.05% employee on base plus contingency."
+    },
+    {
+      "id": "bilateral_funds_missing_contribution",
+      "institute": "bilateral_funds",
+      "variant": "missing_contribution",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 97"
+      },
+      "discriminant": "missing_contribution",
+      "rule": "ccnl/farmacie-private-h121:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement nonpayment substitute increased by 10% for 14 months."
+    },
+    {
+      "id": "commissions_indemnity_average",
+      "institute": "commissions",
+      "variant": "indemnity_average",
+      "source": {
+        "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+        "section": "Art. 61"
+      },
+      "discriminant": "indemnity_average",
+      "rule": "ccnl/farmacie-private-h121:commissions",
+      "calculation": "commissions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement previous-year average commissions for indemnities."
+    },
+    {
+      "id": "disciplinary_deduction_lateness",
+      "institute": "disciplinary_deduction",
+      "variant": "lateness",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 84"
+      },
+      "discriminant": "lateness",
+      "rule": "ccnl/farmacie-private-h121:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement authorized lateness deduction and fine with repeat rules."
+    },
+    {
+      "id": "disciplinary_deduction_sanctions",
+      "institute": "disciplinary_deduction",
+      "variant": "sanctions",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 86"
+      },
+      "discriminant": "sanctions",
+      "rule": "ccnl/farmacie-private-h121:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary fine ceiling and unpaid suspension of up to 10 days."
+    },
+    {
+      "id": "disciplinary_deduction_unjustified_absence",
+      "institute": "disciplinary_deduction",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "ccnl/farmacie-private-h121:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement deduction of actual daily pay and <=10% normal pay fine for absence <=3 days."
+    },
+    {
+      "id": "fixed_allowances_contingency_edr",
+      "institute": "fixed_allowances",
+      "variant": "contingency_edr",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 54"
+      },
+      "discriminant": "contingency_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test contingency and 10.33 EDR paid 13 months (not 14)."
+    },
+    {
+      "id": "fixed_allowances_q3_tenure",
+      "institute": "fixed_allowances",
+      "variant": "q3_tenure",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Tabella C"
+      },
+      "discriminant": "q3_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired0-isq-100.00]",
+        "tests/mutation/ccnl_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired1-isq_12-130.00]",
+        "tests/mutation/ccnl_engine/compensation/test_farmacie_isq.py::test_the_career_months_decide_the_tier"
+      ],
+      "remediation": "Recheck Q3 career-tenure tier and 14-month frequency."
+    },
+    {
+      "id": "fixed_allowances_quadri_isq",
+      "institute": "fixed_allowances",
+      "variant": "quadri_isq",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 3, Tabella C"
+      },
+      "discriminant": "quadri_isq",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test of Q1/Q2/Q3 ISQ and 14 installments."
+    },
+    {
+      "id": "fourteenth_month_commission",
+      "institute": "fourteenth_month",
+      "variant": "commission",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 63"
+      },
+      "discriminant": "commission",
+      "rule": "ccnl/farmacie-private-h121:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement twelve-month average of commissions."
+    },
+    {
+      "id": "fourteenth_month_preexisting_extra",
+      "institute": "fourteenth_month",
+      "variant": "preexisting_extra",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 63"
+      },
+      "discriminant": "preexisting_extra",
+      "rule": "ccnl/farmacie-private-h121:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement offset for preexisting additional monthly payments."
+    },
+    {
+      "id": "fourteenth_month_standard",
+      "institute": "fourteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 63"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test July 1 amount and accrual July to June."
+    },
+    {
+      "id": "function_allowance_temporary_director",
+      "institute": "function_allowance",
+      "variant": "temporary_director",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 3"
+      },
+      "discriminant": "temporary_director",
+      "rule": "ccnl/farmacie-private-h121:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary director eligibility, duration and difference Q1 minus first level; collect test."
+    },
+    {
+      "id": "healthcare_fund_employer_contribution",
+      "institute": "healthcare_fund",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 49"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/farmacie-private-h121:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer fund payment 13 EUR x 12 for permanent staff."
+    },
+    {
+      "id": "healthcare_fund_missing_contribution",
+      "institute": "healthcare_fund",
+      "variant": "missing_contribution",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 49"
+      },
+      "discriminant": "missing_contribution",
+      "rule": "ccnl/farmacie-private-h121:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 25 EUR x 14 in lieu when omitted, with 13 EUR EDR contingency."
+    },
+    {
+      "id": "maternity_inps_advance",
+      "institute": "maternity",
+      "variant": "inps_advance",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 50"
+      },
+      "discriminant": "inps_advance",
+      "rule": "ccnl/farmacie-private-h121:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory maternity/paternity indemnity advances."
+    },
+    {
+      "id": "night_availability_offsite",
+      "institute": "night_availability",
+      "variant": "offsite",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 20"
+      },
+      "discriminant": "offsite",
+      "rule": "ccnl/farmacie-private-h121:night_availability",
+      "calculation": "night_availability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement offsite 10% monthly or 12% Sunday and call fee."
+    },
+    {
+      "id": "night_work_closed",
+      "institute": "night_work",
+      "variant": "closed",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 19"
+      },
+      "discriminant": "closed",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_2,U_NIGHT_3]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
+        "tests/mutation/ccnl_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
+      ],
+      "remediation": "working_time/supplement; test both first-eight and beyond-eight bases (existing collected test only checks closed first eight and beyond eight with the same hourly base)."
+    },
+    {
+      "id": "night_work_holiday",
+      "institute": "night_work",
+      "variant": "holiday",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 19"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_4]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time/supplement; test holiday-night 30%, actual hours, normal-pay premium and non-cumulation for this CCNL."
+    },
+    {
+      "id": "night_work_mixed",
+      "institute": "night_work",
+      "variant": "mixed",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 19"
+      },
+      "discriminant": "mixed",
+      "rule": "ccnl/farmacie-private-h121:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement mixed-door allocation by hour."
+    },
+    {
+      "id": "night_work_open",
+      "institute": "night_work",
+      "variant": "open",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 19"
+      },
+      "discriminant": "open",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0,U_NIGHT_1]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
+      ],
+      "remediation": "working_time/supplement; test first eight and beyond eight hours with separate normal/factual hourly bases."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 18"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time overtime reads the stored 20%/30%/40% rates, but hourly_base_method=gross_incl_allowances does not establish Art. 18 actual hourly pay plus premium on NORMAL hourly pay. Correct two bases and add an exact holiday CCNL calculation test."
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 18"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time overtime reads the stored 20%/30%/40% rates, but hourly_base_method=gross_incl_allowances does not establish Art. 18 actual hourly pay plus premium on NORMAL hourly pay. Correct two bases and add an exact night CCNL calculation test."
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 18"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time overtime reads the stored 20%/30%/40% rates, but hourly_base_method=gross_incl_allowances does not establish Art. 18 actual hourly pay plus premium on NORMAL hourly pay. Correct two bases and add an exact weekday CCNL calculation test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 35"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/farmacie-private-h121:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four working days paid bereavement leave."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 34"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/farmacie-private-h121:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid 15-calendar-day marriage/civil-union leave."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 36"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/farmacie-private-h121:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement five paid exam-preparation days."
+    },
+    {
+      "id": "paid_permits_abolished_holidays",
+      "institute": "paid_permits",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 24"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "paid_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 32 abolished-holiday hours and payout deadline."
+    },
+    {
+      "id": "paid_permits_rol_legacy",
+      "institute": "paid_permits",
+      "variant": "rol_legacy",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 24"
+      },
+      "discriminant": "rol_legacy",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "paid_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test legacy 40 hours."
+    },
+    {
+      "id": "paid_permits_rol_new_hire_small_pharmacy",
+      "institute": "paid_permits",
+      "variant": "rol_new_hire_small_pharmacy",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 24"
+      },
+      "discriminant": "rol_new_hire_small_pharmacy",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "paid_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 0/50/100% ramp and prior documented service and conversion cohorts."
+    },
+    {
+      "id": "part_time_elastic",
+      "institute": "part_time",
+      "variant": "elastic",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 15"
+      },
+      "discriminant": "elastic",
+      "rule": "ccnl/farmacie-private-h121:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 10% elastic-variation premium for first four months."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 14"
+      },
+      "discriminant": "proportional",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test proportional pay against Article 14."
+    },
+    {
+      "id": "pay_basis_nonabsorption",
+      "institute": "pay_basis",
+      "variant": "nonabsorption",
+      "source": {
+        "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+        "section": "Art. 59"
+      },
+      "discriminant": "nonabsorption",
+      "rule": "ccnl/farmacie-private-h121:pay_basis",
+      "calculation": "pay_basis",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement nonabsorption of merit and scatti against table increases."
+    },
+    {
+      "id": "pay_basis_normal_actual",
+      "institute": "pay_basis",
+      "variant": "normal_actual",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Arts. 54-55"
+      },
+      "discriminant": "normal_actual",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "pay_basis",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test inclusion/exclusion normal versus actual pay."
+    },
+    {
+      "id": "pension_contribution_apprentice",
+      "institute": "pension_contribution",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato II, punto N"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/farmacie-private-h121:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement FON.TE coverage for apprentices."
+    },
+    {
+      "id": "pension_contribution_fonte",
+      "institute": "pension_contribution",
+      "variant": "fonte",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 81"
+      },
+      "discriminant": "fonte",
+      "rule": "ccnl/farmacie-private-h121:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement FON.TE contributions based on TFR wage after six months."
+    },
+    {
+      "id": "regional_allowances_negotiated",
+      "institute": "regional_allowances",
+      "variant": "negotiated",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 100"
+      },
+      "discriminant": "negotiated",
+      "rule": "ccnl/farmacie-private-h121:regional_allowances",
+      "calculation": "regional_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Parameterize signed applicable regional agreement; no national fixed amount."
+    },
+    {
+      "id": "seniority_biennial",
+      "institute": "seniority",
+      "variant": "biennial",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 53"
+      },
+      "discriminant": "biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 15 biennial increments by level and start month."
+    },
+    {
+      "id": "seniority_grandfathered",
+      "institute": "seniority",
+      "variant": "grandfathered",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 53"
+      },
+      "discriminant": "grandfathered",
+      "rule": "ccnl/farmacie-private-h121:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pre-1993 and pre-1996 historical scatti without recalculation."
+    },
+    {
+      "id": "seniority_increments_per_level",
+      "institute": "seniority",
+      "variant": "increments_per_level",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Tabella D"
+      },
+      "discriminant": "increments_per_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all scatto amounts Q1=25.82, Q2/Q3/1=25.30, 2=23.24, 3=22.72, 4=20.65, 5=20.14, 6=19.62."
+    },
+    {
+      "id": "seniority_month_fraction",
+      "institute": "seniority",
+      "variant": "month_fraction",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 51"
+      },
+      "discriminant": "month_fraction",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test strict >15-day fraction rule."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 11"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/farmacie-private-h121:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full apprentice sickness treatment."
+    },
+    {
+      "id": "sickness_apprentice_extension",
+      "institute": "sickness",
+      "variant": "apprentice_extension",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato II, punti J-K"
+      },
+      "discriminant": "apprentice_extension",
+      "rule": "ccnl/farmacie-private-h121:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extension of apprenticeship for >30-day sickness/injury."
+    },
+    {
+      "id": "sickness_employer_integration",
+      "institute": "sickness",
+      "variant": "employer_integration",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Arts. 43-44"
+      },
+      "discriminant": "employer_integration",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 100% first 3, 80% days 4-20, 100% thereafter and 180-day comporto."
+    },
+    {
+      "id": "sickness_extended_comporto",
+      "institute": "sickness",
+      "variant": "extended_comporto",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 45"
+      },
+      "discriminant": "extended_comporto",
+      "rule": "ccnl/farmacie-private-h121:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 120-day unpaid extension at worker request."
+    },
+    {
+      "id": "sickness_part_time_vertical",
+      "institute": "sickness",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 15"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/farmacie-private-h121:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement vertical/mixed part-time comporto pro rata."
+    },
+    {
+      "id": "sickness_tuberculosis",
+      "institute": "sickness",
+      "variant": "tuberculosis",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 46"
+      },
+      "discriminant": "tuberculosis",
+      "rule": "ccnl/farmacie-private-h121:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TBC comporto and service recognition."
+    },
+    {
+      "id": "sunday_holiday_holiday_calendar",
+      "institute": "sunday_holiday",
+      "variant": "holiday_calendar",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 23"
+      },
+      "discriminant": "holiday_calendar",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time/week; correct 4 November observance (bundle has 11-04 and fourth_november_on_sunday=false), then test patronal and statutory holidays in 2026–27."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_sunday",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 23"
+      },
+      "discriminant": "holiday_on_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.sunday_holidays.fourth_november_on_sunday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time/week; correct false 4 November flag, add Sunday-coincidence daily factual pay and test it for this CCNL."
+    },
+    {
+      "id": "sunday_holiday_sunday",
+      "institute": "sunday_holiday",
+      "variant": "sunday",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 22"
+      },
+      "discriminant": "sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_5,U_REST_DAY_6]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "working_time/supplement; test this CCNL at 13% on normal pay for no more than eight hours and compensatory rest."
+    },
+    {
+      "id": "supplementary_work_holiday_night",
+      "institute": "supplementary_work",
+      "variant": "holiday_night",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 15"
+      },
+      "discriminant": "holiday_night",
+      "rule": "ccnl/farmacie-private-h121:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary holiday 30% and night 40%."
+    },
+    {
+      "id": "supplementary_work_weekday",
+      "institute": "supplementary_work",
+      "variant": "weekday",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 15"
+      },
+      "discriminant": "weekday",
+      "rule": "ccnl/farmacie-private-h121:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ordinary supplementary 25% and above-maximum 30% with compensatory rest."
+    },
+    {
+      "id": "suspension_pay_employer_cause",
+      "institute": "suspension_pay",
+      "variant": "employer_cause",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 38"
+      },
+      "discriminant": "employer_cause",
+      "rule": "ccnl/farmacie-private-h121:suspension_pay",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement normal pay on employer-caused suspension and force majeure exception."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato II, punto E"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 45-day notice at apprenticeship end; reconcile with 2021 Art. 11."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 69"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test indemnity includes accrued 13th and 14th."
+    },
+    {
+      "id": "termination_notice_levels",
+      "institute": "termination_notice",
+      "variant": "levels",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 73"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-1-300-90]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-2-60-60]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-4-121-45]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-6-1-15]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-1-300-90]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-2-60-60]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-4-121-45]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]"
+      ],
+      "remediation": "Extend tests to Q1,Q3,3,5; sampled bands and 1st/16th start are exercised."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 7"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement probation exemption from notice with termination indemnities; collect test."
+    },
+    {
+      "id": "termination_notice_public_concours",
+      "institute": "termination_notice",
+      "variant": "public_concours",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 73"
+      },
+      "discriminant": "public_concours",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30-day reduced resignation notice for pharmacist public concours."
+    },
+    {
+      "id": "termination_notice_resignation_withholding",
+      "institute": "termination_notice",
+      "variant": "resignation_withholding",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 75"
+      },
+      "discriminant": "resignation_withholding",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement actual-pay withholding if employee omits notice."
+    },
+    {
+      "id": "termination_notice_sickness_suspension",
+      "institute": "termination_notice",
+      "variant": "sickness_suspension",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 78"
+      },
+      "discriminant": "sickness_suspension",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement illness/injury suspension of notice."
+    },
+    {
+      "id": "termination_notice_war_seniority",
+      "institute": "termination_notice",
+      "variant": "war_seniority",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 52"
+      },
+      "discriminant": "war_seniority",
+      "rule": "ccnl/farmacie-private-h121:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conventional war seniority where relevant."
+    },
+    {
+      "id": "termination_tfr_advance_priority",
+      "institute": "termination_tfr",
+      "variant": "advance_priority",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato I"
+      },
+      "discriminant": "advance_priority",
+      "rule": "ccnl/farmacie-private-h121:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and priority ordering for TFR advances."
+    },
+    {
+      "id": "termination_tfr_advance_recovery",
+      "institute": "termination_tfr",
+      "variant": "advance_recovery",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato I"
+      },
+      "discriminant": "advance_recovery",
+      "rule": "ccnl/farmacie-private-h121:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement recovery and interest for undocumented advances."
+    },
+    {
+      "id": "termination_tfr_base_exclusions",
+      "institute": "termination_tfr",
+      "variant": "base_exclusions",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 79"
+      },
+      "discriminant": "base_exclusions",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test TFR exclusion of overtime, occasional pay, leave cash-out and nonpermanent night."
+    },
+    {
+      "id": "termination_tfr_death_bankruptcy",
+      "institute": "termination_tfr",
+      "variant": "death_bankruptcy",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Arts. 71–72"
+      },
+      "discriminant": "death_bankruptcy",
+      "rule": "ccnl/farmacie-private-h121:termination_tfr.death_bankruptcy",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement insolvency termination and death-beneficiary TFR and notice indemnity settlement; test this CCNL."
+    },
+    {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 80"
+      },
+      "discriminant": "late_interest",
+      "rule": "ccnl/farmacie-private-h121:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement interest on delayed TFR."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 79"
+      },
+      "discriminant": "pre_1982",
+      "rule": "ccnl/farmacie-private-h121:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical pre-31 May 1982 TFR where cohorts survive."
+    },
+    {
+      "id": "thirteenth_month_commission",
+      "institute": "thirteenth_month",
+      "variant": "commission",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 62"
+      },
+      "discriminant": "commission",
+      "rule": "ccnl/farmacie-private-h121:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement variable commission annual average."
+    },
+    {
+      "id": "thirteenth_month_maternity",
+      "institute": "thirteenth_month",
+      "variant": "maternity",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 62"
+      },
+      "discriminant": "maternity",
+      "rule": "ccnl/farmacie-private-h121:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20% employer share during compulsory maternity."
+    },
+    {
+      "id": "thirteenth_month_standard",
+      "institute": "thirteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 62"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 13th amount, twelfths and unpaid absence deductions."
+    },
+    {
+      "id": "union_dues_authorized",
+      "institute": "union_dues",
+      "variant": "authorized",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 94"
+      },
+      "discriminant": "authorized",
+      "rule": "ccnl/farmacie-private-h121:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement authorized union dues deduction."
+    },
+    {
+      "id": "union_leave_delegate",
+      "institute": "union_leave",
+      "variant": "delegate",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 90"
+      },
+      "discriminant": "delegate",
+      "rule": "ccnl/farmacie-private-h121:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid delegate hours proportional to headcount."
+    },
+    {
+      "id": "union_leave_officer",
+      "institute": "union_leave",
+      "variant": "officer",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 93"
+      },
+      "discriminant": "officer",
+      "rule": "ccnl/farmacie-private-h121:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50 paid hours and 8 unpaid days."
+    },
+    {
+      "id": "unpaid_leave_discretionary",
+      "institute": "unpaid_leave",
+      "variant": "discretionary",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 39"
+      },
+      "discriminant": "discretionary",
+      "rule": "ccnl/farmacie-private-h121:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid leave and seniority stop."
+    },
+    {
+      "id": "unpaid_suspension_criminal_proceeding",
+      "institute": "unpaid_suspension",
+      "variant": "criminal_proceeding",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 88"
+      },
+      "discriminant": "criminal_proceeding",
+      "rule": "ccnl/farmacie-private-h121:unpaid_suspension",
+      "calculation": "unpaid_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement suspension from pay and service without seniority accrual."
+    },
+    {
+      "id": "vaccination_bonus_covid_per_dose_or_annual",
+      "institute": "vaccination_bonus",
+      "variant": "covid_per_dose_or_annual",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato III"
+      },
+      "discriminant": "covid_per_dose_or_annual",
+      "rule": "ccnl/farmacie-private-h121:vaccination_bonus",
+      "calculation": "vaccination_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine whether experimental COVID vaccination activity remains owed in 2026-27; if so implement >=2 EUR per dose or 200 EUR annual option."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 11"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "apprenticeship classification; complete eligibility/duration if needed and test this CCNL apprentice levels and pay."
+    },
+    {
+      "id": "worker_category_apprentice_progression",
+      "institute": "worker_category",
+      "variant": "apprentice_progression",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Allegato II, punto C"
+      },
+      "discriminant": "apprentice_progression",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test apprentice first 12 months level 6 and later 5, pharmacist level 1."
+    },
+    {
+      "id": "worker_category_impiegati_levels",
+      "institute": "worker_category",
+      "variant": "impiegati_levels",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 3"
+      },
+      "discriminant": "impiegati_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect level-specific test against job profiles."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 3"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of Q1/Q2/Q3 eligibility and tenure."
+    },
+    {
+      "id": "working_time_weekly_averaging",
+      "institute": "working_time",
+      "variant": "weekly_averaging",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 16"
+      },
+      "discriminant": "weekly_averaging",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 40-hour week and averaging/46-hour cap."
+    },
+    {
+      "id": "workplace_injury_inail_integration",
+      "institute": "workplace_injury",
+      "variant": "inail_integration",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 44"
+      },
+      "discriminant": "inail_integration",
+      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-private-h121.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test INAIL advance and 100% integration, greater INAIL exception."
+    }
+  ]
 }
