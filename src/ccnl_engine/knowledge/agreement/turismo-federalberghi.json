@@ -1634,6 +1634,40 @@
             "review_id": "2026-12-07-ai-turismo-federalberghi-guarantee-element"
           }
         }
+      },
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "179, 199",
+            "section": "Art. 210 (aziende alberghiere) and art. 261 (complessi turistico-ricettivi dell'aria aperta)",
+            "quote": "Il periodo di preavviso per il personale assunto a tempo indeterminato nelle aziende stagionali è di quindici giorni."
+          },
+          "transformation": "A seasonal hotel (art. 210) or open-air tourist complex (art. 261), a business with a closing period in the year (art. 205), takes 15 days for dismissal and resignation in place of the schedule of art. 187; the ordinary schedule is the default. Only those two sections set it: a seasonal business of another section keeps the ordinary schedule and chooses 'ordinary'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-18T18:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-18T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-18-ai-turismo-federalberghi-seasonal-notice",
+            "effective_from": "2010-02-20"
+          }
+        }
       }
     },
     "parental_leave_accrual": {
@@ -4848,7 +4882,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "daf1b11c8677b57834fd68a0124b76c8841061a6f9ab75887a4874d673883213",
+    "source_hash": "0261a6a78be93a42b8a988aca82088f90566f52a5409cf81f6aaa934f2bbb6f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5927,6 +5961,27 @@
           "days": 20
         }
       ],
+      "seasonal_bands": [
+        {
+          "levels": [
+            "A",
+            "B",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6s",
+            "6",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -6921,6 +6976,28 @@
         ],
         "findings": [
           "Art. 225 c. 1 (p. 183): the days worked of a partial month accrue in 26ths for ferie and permessi as for the 13th and 14th; the month credit was missing, so a partial month accrued nothing."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-turismo-federalberghi-seasonal-notice",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of the open-ended staff of a seasonal business, arts. 205, 210 and 261",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "parameters.employer_options.seasonal_business"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 210 (p. 179, aziende alberghiere) and art. 261 (p. 199, complessi turistico-ricettivi dell'aria aperta), read on the page images, set 15 days of notice for the open-ended staff of a seasonal business; art. 205 defines it as a business with a closing period in the year."
         ]
       }
     ],
