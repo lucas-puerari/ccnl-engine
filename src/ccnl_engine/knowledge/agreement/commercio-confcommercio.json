@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "e520dbcdebc169d70f02ef9cbc852c8eec59528a84b021e94fa15a5d02e8a3af",
+    "source_hash": "2f55441b3a9540b8a61f010824148551354e8af4a65563399a3abd885ca28b95",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5618,6 +5618,7 @@
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
+      "hours_at_hourly_quota": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -5642,7 +5643,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
-        }
+        },
+        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'."
       }
     },
     "leave_rules": {
@@ -8815,6 +8817,27 @@
         ],
         "findings": [
           "Art. 6 (PDF pp. 493-494): four days for the abolished holidays and nine more days a year, with no threshold of headcount and no ramp; the week of art. 4 is of five days."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-commercio-confcommercio-late-arrival",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The deduction of a late arrival, arts. 215, 239 and 240 of the 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Art. 240: a late arrival is deducted at the pay of the time lost; art. 215 sets the hourly quota at 1/168 for the 40-hour week; art. 239: an unjustified absence deducts a daily quota (1/26, art. 214) per day."
         ]
       }
     ],
