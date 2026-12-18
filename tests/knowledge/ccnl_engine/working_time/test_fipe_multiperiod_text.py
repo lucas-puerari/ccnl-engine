@@ -45,7 +45,7 @@ from ccnl_engine.inputs import (
 _HIRED = date(2025, 1, 1)
 
 
-def _pay(event: OvertimeEvent) -> dict[str, Decimal]:
+def _pay(*events: OvertimeEvent) -> dict[str, Decimal]:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -60,7 +60,7 @@ def _pay(event: OvertimeEvent) -> dict[str, Decimal]:
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=(event,)),
+            facts=PeriodFacts(events=events),
         )
     )
     return {
@@ -68,7 +68,6 @@ def _pay(event: OvertimeEvent) -> dict[str, Decimal]:
             i.amount
         )
         for i in result.pay_items
-        if i.item_id.startswith(("base_salary", "2026-03-regular_evt0"))
     }
 
 
@@ -81,10 +80,15 @@ def _pay(event: OvertimeEvent) -> dict[str, Decimal]:
 def test_the_programme_hours_are_paid_by_the_contractual_week(
     kind: OvertimeKind,
 ) -> None:
-    """Eight hours above the 40-hour week in the programme: no premium."""
+    """Eight hours above the 40-hour week in the programme: no premium.
+
+    Every item of the month (pay, contributions, IRPEF, TFR) is the one of
+    the month without the hours, which post 0.00.
+    """
     pay = _pay(OvertimeEvent(date(2026, 3, 10), Decimal(8), None, kind=kind))
 
-    assert pay == {"base_salary": Decimal("1652.69"), "evt0": Decimal("0.00")}
+    assert pay["base_salary"] == Decimal("1652.69")
+    assert pay == _pay() | {"evt0": Decimal("0.00")}
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
@@ -92,4 +96,5 @@ def test_the_hours_past_the_programme_are_overtime() -> None:
     """Two hours past the 48-hour programme week at 30%: 24.98."""
     pay = _pay(OvertimeEvent(date(2026, 3, 10), Decimal(2), None))
 
-    assert pay == {"base_salary": Decimal("1652.69"), "evt0": Decimal("24.98")}
+    assert pay["base_salary"] == Decimal("1652.69")
+    assert pay["evt0"] == Decimal("24.98")
