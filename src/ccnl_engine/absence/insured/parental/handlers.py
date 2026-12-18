@@ -86,13 +86,10 @@ def _cohort_issue() -> CalculationIssue:
 
 
 def _stated(terms: InsuredTerms, *found: object) -> bool:
-    """Return whether the bundle records a CCNL treatment of the leave.
-
-    A rule of ``found`` is one; so is the clause by which the CCNL adds
-    nothing to the INPS indemnity (``InsuredAbsenceRules.parental_none``).
+    """Return whether a rule of ``found`` or ``parental_none`` is recorded.
 
     Returns:
-        True when one of ``found`` is set or the CCNL states it adds nothing.
+        True when the bundle records what the CCNL adds, nothing included.
     """
     if any(rule is not None for rule in found):
         return True
