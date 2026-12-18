@@ -15,11 +15,11 @@
       "calculation": "absence",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_a_late_arrival_deducts_the_hourly_quota",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[1-68.61]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]"
       ],
-      "remediation": "Confirm the reading of Art. 181; Art. 182; Art. 206; Art. 232; Art. 239; Art. 240; Art. 242 against the linked scenarios for all"
+      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. Open: the fine of art. 242 point 3 (up to 4 hours of pay), which has no input yet, and the military recall of art. 182 (pay imputed to the TFR base)"
     },
     {
       "id": "absence_operatori_vendita",
@@ -77,11 +77,17 @@
         "section": "Art. 106 (PDF p. 102)"
       },
       "discriminant": "the est clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 106 for est and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[fixed_term]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[quadro]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[march]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[thirteenth]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker"
+      ],
+      "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time, a fact of the employer outside the run: the employer posts it"
     },
     {
       "id": "assistance_contribution_lazio",
@@ -186,11 +192,20 @@
         "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 15; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 16; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 17; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 29 (PDF p. 497"
       },
       "discriminant": "the operatori vendita clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "rule": "ccnl/commercio-confcommercio:levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 15; Prot for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_g]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_h]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_i]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_l]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_m]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_contingenza_of_each_category[OV1-530.04]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_contingenza_of_each_category[OV2-526.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_two_categories_are_commission_levels"
+      ],
+      "remediation": "Recheck the linked tests against the tables of the operatori di vendita and arts. 15 and 29 when the text changes. Art. 16 (commissions on business gone to good end) is the caller's variable pay; art. 17 (twelfths of the extra months during sickness and injury within the comporto): a sickness or injury never suspends the accrual, only an absence stated with suspends_accrual does; the 50% of the diaria of art. 11 is the row travel_allowance_operatori_vendita"
     },
     {
       "id": "base_salary_part_time",
@@ -1509,9 +1524,12 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 9; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 20 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_commercio_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV1]",
+        "tests/knowledge/ccnl_engine/severance/test_commercio_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV2]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 9 and 20 of the protocol when the text changes. Art. 20: the deduction of what an employer policy pays on dismissal rests on facts outside the run, so the employer states the TFR net of it (TerminationTFREvent.amount). Art. 9: compulsory military service is suspended since 1 January 2005 (art. 1929 D.Lgs. 66/2010), no run has it"
     },
     {
       "id": "termination_tfr_pre_1982",
