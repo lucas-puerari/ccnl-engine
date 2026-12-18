@@ -59,6 +59,7 @@ def test_unpaid_funds_owe_the_elements(funds: frozenset[str]) -> None:
     }
 
 
+@pytest.mark.census("vigilanza-privata-federdat-gpg")
 def test_the_guards_owe_the_elements_once_a_month() -> None:
     """GPG pays 14 monthly payments itself: 25 and 15 EUR a month."""
     assert _items(frozenset(), "vigilanza-privata-federdat-gpg", "IV") == {

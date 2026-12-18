@@ -64,6 +64,7 @@ def test_rota_days_exclude_seniority_tiers() -> None:
         leave.model_validate({**leave.model_dump(), "entitlement_tiers": [tier]})
 
 
+@pytest.mark.census("vigilanza-privata-federdat-gpg")
 @pytest.mark.parametrize(
     ("rota", "twelfths"),
     [

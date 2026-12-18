@@ -5121,7 +5121,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b94ae5ecb80ad690b5fb94ea49305360c692d517ea5d0daa0559954f033574e0",
+      "source_hash": "021cdcd9c90d2383becddde93c87e6b42b60f71eb38f2847b1c1fdde70f6f1cb",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/vigilanza-privata-federdat-gpg.json.gz",
