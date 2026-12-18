@@ -15,8 +15,10 @@ Read on the page images:
 The month counts as 30 days.  A worker injured from 9 January 2026 is on
 days 51-81 in March and on days 113-143 in May: in March both seniorities
 get the full pay; in May the junior one gets half, below the 75% of INAIL,
-so no top-up, the senior one still the full pay.  The pay compared is the
-minimum and the scatti (art. 61 c. 1 points 1 and 2).
+so no top-up, the senior one still the full pay.  A c. 14 subtracts only the part
+of the indemnity for the monthly pay, grossed up by the worker's contributions;
+the engine subtracts the whole indemnity: the census rows stay unverified.
+The pay compared is the minimum and the scatti (art. 61 c. 1 points 1 and 2).
 """
 
 from __future__ import annotations
@@ -82,7 +84,6 @@ def _top_up(month: int, hired: date) -> Decimal:
     return _injury_pay(month, hired) - _injury_pay(month, hired, injured=False)
 
 
-@pytest.mark.census("logistica-trasporto-confetra")
 @pytest.mark.parametrize(
     ("month", "hired", "full"),
     [(3, _JUNIOR, True), (3, _SENIOR, True), (5, _SENIOR, True)],
@@ -95,7 +96,6 @@ def test_the_staff_injury_pays_the_full_monthly_pay(
     assert (_top_up(month, hired) == 0) is full
 
 
-@pytest.mark.census("logistica-trasporto-confetra")
 def test_the_junior_staff_injury_after_three_months_is_inail_alone() -> None:
     """May, days 113-143: half the pay is below INAIL's 75%, no top-up."""
     assert _top_up(5, _JUNIOR) < 0

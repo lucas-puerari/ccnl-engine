@@ -1413,11 +1413,9 @@
       "discriminant": "junior_seniority (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra-viaggiante]"
-      ],
-      "remediation": "Recheck art. 63 A and B at the next renewal"
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 63 A c. 14 (p. 88): the top-up is computed against 'unicamente la parte di indennità afferente la normale retribuzione globale mensile [...] aumentata figurativamente dell'incidenza contributiva a carico del dipendente'. The engine subtracts the whole INPS/INAIL indemnity, ratei of the 13th and 14th included, with no gross-up, so it tops up a little less than the text. Bands and durations are tested in tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py; implement when the integration can exclude the ratei share and gross it up."
     },
     {
       "id": "sickness_recurrent_pre_rest",
@@ -1445,11 +1443,9 @@
       "discriminant": "senior_seniority (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra-viaggiante]"
-      ],
-      "remediation": "Recheck art. 63 A and B at the next renewal"
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 63 A c. 14 (p. 88): the top-up is computed against 'unicamente la parte di indennità afferente la normale retribuzione globale mensile [...] aumentata figurativamente dell'incidenza contributiva a carico del dipendente'. The engine subtracts the whole INPS/INAIL indemnity, ratei of the 13th and 14th included, with no gross-up, so it tops up a little less than the text. Bands and durations are tested in tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py; implement when the integration can exclude the ratei share and gross it up."
     },
     {
       "id": "sickness_serious_disease",
@@ -1462,11 +1458,9 @@
       "discriminant": "serious_disease (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra-viaggiante]"
-      ],
-      "remediation": "Recheck art. 63 A and B at the next renewal"
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 63 A c. 14 (p. 88): the top-up is computed against 'unicamente la parte di indennità afferente la normale retribuzione globale mensile [...] aumentata figurativamente dell'incidenza contributiva a carico del dipendente'. The engine subtracts the whole INPS/INAIL indemnity, ratei of the 13th and 14th included, with no gross-up, so it tops up a little less than the text. Bands and durations are tested in tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py; implement when the integration can exclude the ratei share and gross it up."
     },
     {
       "id": "sickness_thermal_cures",
