@@ -30,9 +30,11 @@
       "discriminant": "parental_accrual",
       "rule": "ccnl/turismo-federalberghi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Do not deduct maternity, paternity and parental leave from holiday-service seniority."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_parental_ferie_text.py::test_parental_leave_preserves_monthly_ferie_accrual"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "annual_leave_recall_expenses",
@@ -564,9 +566,11 @@
       "discriminant": "daily_26ths_fraction_2024",
       "rule": "ccnl/turismo-federalberghi:fourteenth_month",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue July 14th for partial months by worked days in 26ths of monthly installment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_fourteenth_daily_text.py::test_partial_june_fourteenth_accrues_worked_twenty_sixths"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "fourteenth_month_maternity_paternity",
@@ -594,9 +598,12 @@
       "discriminant": "service in twelve months before 1 July",
       "rule": "ccnl/turismo-federalberghi:fourteenth_month",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify engine then pay one monthly salary based on 30 June remuneration in July, with pro-rata months and 15-day remainder threshold."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_fourteenth_july_text.py::test_the_fourteenth_is_the_pay_in_force_on_30_june",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_fourteenth_july_text.py::test_the_fourteenth_is_paid_with_the_july_payslip"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "fourteenth_month_parental_before_dec_2027",
@@ -1249,9 +1256,11 @@
       "discriminant": "parental_accrual",
       "rule": "ccnl/turismo-federalberghi:paid_permits",
       "calculation": "paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve accrual of paid leave permits during maternity, paternity and parental leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_parental_permits_text.py::test_parental_leave_preserves_monthly_paid_permits_accrual"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "paid_permits_rol_and_ex_holidays",
@@ -1343,9 +1352,12 @@
       "discriminant": "additional_hours",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model supplementary hours with contractual limits and applicable rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "part_time_elastic_hours_premium",
@@ -1358,9 +1370,11 @@
       "discriminant": "elastic_hours_premium",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply premium and annual 30% ceiling for elastic part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[added]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "part_time_flexible_elastic_annual_indemnity",
@@ -1388,9 +1402,11 @@
       "discriminant": "flexible_hours_premium",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate premium for changed placement of ordinary part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[moved]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "part_time_supplemental_hours_accrual_30pct",
@@ -1403,9 +1419,12 @@
       "discriminant": "supplementary hours whose related leave, bonus and TFR accrual is settled by lump percentage",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model 30% flat supplement on supplemental-hours compensation in settlement of thirteenth, fourteenth, leave and TFR; check double counting and later changes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "paternity_leave_mandatory_ten_days_inps_100pct",
@@ -1589,9 +1608,11 @@
       "discriminant": "hotel_tfr_accrual",
       "rule": "ccnl/turismo-federalberghi:severance",
       "calculation": "severance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute monthly severance accrual with partial-month threshold and historic changes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_turismo_hotel_tfr_text.py::test_hotel_service_accrues_tfr_under_law_297"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "sickness_hotel_disease_bands",
@@ -1653,9 +1674,11 @@
       "discriminant": "work, rest or sick leave on 4 November",
       "rule": "ccnl/turismo-federalberghi:sunday_holidays",
       "calculation": "sunday_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add hours worked with no holiday premium or compensatory rest; pay one day if weekly rest; top up illness/maternity benefits to daily salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_november_fourth_text.py::test_fourth_november_on_weekly_rest_pays_one_day"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "sunday_holidays_sunday_ordinary_ten_percent",
@@ -1718,9 +1741,11 @@
       "discriminant": "pay_in_lieu",
       "rule": "ccnl/turismo-federalberghi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate wage in lieu of notice or deduction on resignation without notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_notice_in_lieu_text.py::test_dismissal_without_twenty_days_notice_pays_normal_remuneration"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "termination_notice_seasonal_hotel_open_ended",
@@ -1748,9 +1773,11 @@
       "discriminant": "daily_26ths_fraction_2024",
       "rule": "ccnl/turismo-federalberghi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 13th for partial months by worked days in 26ths of monthly installment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_thirteenth_daily_text.py::test_partial_december_thirteenth_accrues_worked_twenty_sixths"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "thirteenth_month_ordinary_accrual",
@@ -1763,9 +1790,11 @@
       "discriminant": "Christmas bonus, partial service and unpaid absence",
       "rule": "ccnl/turismo-federalberghi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify engine then model one monthly salary at Christmas, pro rata with 15-day rounding, maternity 20% limitation and unpaid absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_thirteenth_ordinary_text.py::test_christmas_thirteenth_pays_one_current_month"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "thirteenth_month_parental_and_maternity",

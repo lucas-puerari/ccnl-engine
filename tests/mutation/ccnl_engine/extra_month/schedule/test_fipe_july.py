@@ -51,6 +51,6 @@ def test_the_day_follows_the_payslip_day(day: int, paid: date) -> None:
 
 
 def test_a_ccnl_without_the_clause_pays_in_its_month() -> None:
-    """Turismo names no day: the June payslip day."""
-    ccnl = load_ccnl("turismo-federalberghi")
+    """Alimentari names no day: the June payslip day."""
+    ccnl = load_ccnl("alimentari-federalimentare")
     assert extra_payment_date(ccnl, "fourteenth", 2026, 6, 28) == date(2026, 6, 28)
