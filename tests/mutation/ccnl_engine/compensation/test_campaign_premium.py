@@ -52,6 +52,7 @@ def _premium(level: str, roles: frozenset[str]) -> list[Decimal]:
     return [i.amount for i in result.pay_items if "PREMIO_CAMPAGNA" in i.item_id]
 
 
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("level", "amount"), [("2", "102.28"), ("3A", "89.88"), ("6", "61.99")]
 )
