@@ -317,9 +317,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:company_supplement",
       "calculation": "company_supplement",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 12 and confirm the reading for all"
+      "remediation": "Art. 12 (PDF pp. 32-33) lists the matters of company bargaining in firms of more than thirty employees, among them 'erogazioni economiche strettamente correlate ai risultati' (point 11): it owes no amount. A company bonus is a BonusEvent and a fixed company element an IndividualElement of the caller; the tax of a productivity bonus is the bonus_pdr row"
     },
     {
       "id": "company_supplement_operatori_vendita",
@@ -1554,9 +1554,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:territorial_supplement",
       "calculation": "territorial_supplement",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 8 and confirm the reading for all"
+      "remediation": "Art. 8 (PDF pp. 28-29) only allows territorial or company 'intese con effetti derogatori o sospensivi' for crisis, development or emersion, and bars them from the pay of Capi XIII-XIV, the ferie, the paid permits and the fund contributions: it owes no amount. What such an agreement sets is outside the CCNL text and reaches the payslip as the caller's BonusEvent or IndividualElement"
     },
     {
       "id": "territorial_supplement_province",
