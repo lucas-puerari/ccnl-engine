@@ -357,6 +357,7 @@ def test_the_complete_ccnls() -> None:
     assert not built.complete
     assert len([row for row in built.rows if "survey missing" in row.gaps]) == 129
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
+        "alimentari-federalimentare",
         "commercio-confcommercio",
         "edilizia-ance",
         "edilizia-ance-impiegati",
