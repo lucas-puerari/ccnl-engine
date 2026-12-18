@@ -1,0 +1,1735 @@
+{
+  "ccnl_id": "dmo-federdistribuzione",
+  "texts": [
+    {
+      "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+      "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf",
+      "version": "Testo Unico 29 settembre 2025",
+      "signed_on": "2025-09-29"
+    },
+    {
+      "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Nota-FD-Testo-Unico-CCNL-DMO-29-settembre-2025.pdf",
+      "sha256": "f1f98f131ec1e62e6206d0ade270e173f41911fe77813cb95031c3b4d277c758",
+      "version": "Nota Federdistribuzione 28 novembre 2025",
+      "signed_on": "2025-11-28"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "commission",
+      "clause": "Art. 144",
+      "text": 0,
+      "page": 45,
+      "quote": "media delle provvigioni percepite dagli altri colleghi",
+      "requirement_ids": [
+        "annual_leave_commission"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fraction_15_days",
+      "clause": "Art. 187",
+      "text": 0,
+      "page": 56,
+      "quote": "frazioni di mese superiori o uguali a 15 giorni.",
+      "requirement_ids": [
+        "annual_leave_fraction_15_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "general",
+      "clause": "Art. 142",
+      "text": 0,
+      "page": 45,
+      "quote": "ventisei giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_general"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time",
+      "clause": "Art. 83",
+      "text": 0,
+      "page": 30,
+      "quote": "nella misura di 26 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_part_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_travel",
+      "clause": "Art. 146",
+      "text": 0,
+      "page": 46,
+      "quote": "il diritto al rimborso delle spese sostenute",
+      "requirement_ids": [
+        "annual_leave_recall_travel"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sales_operator_week",
+      "clause": "Allegato 3 Art. 4",
+      "text": 0,
+      "page": 72,
+      "quote": "La prestazione lavorativa del singolo Operatore di Vendita si svolgerà su cinque giornate alla",
+      "requirement_ids": [
+        "annual_leave_sales_operator_week"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination",
+      "clause": "Art. 145",
+      "text": 0,
+      "page": 45,
+      "quote": "tanti dodicesimi del periodo",
+      "requirement_ids": [
+        "annual_leave_termination"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "first_level",
+      "clause": "Art. 61 bis",
+      "text": 0,
+      "page": 27,
+      "quote": "Primo e secondo anno: 50%;",
+      "requirement_ids": [
+        "apprentice_pay_first_level"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "ordinary",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 24,
+      "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale",
+      "requirement_ids": [
+        "apprentice_pay_ordinary"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "standard_duration",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 25,
+      "quote": "II                                                 36",
+      "requirement_ids": [
+        "apprentice_pay_standard_duration"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "tabella_b",
+      "clause": "Art. 61 Tabella B",
+      "text": 0,
+      "page": 26,
+      "quote": "una durata fino a 48 mesi.",
+      "requirement_ids": [
+        "apprentice_pay_tabella_b"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "third_level",
+      "clause": "Art. 61 bis",
+      "text": 0,
+      "page": 27,
+      "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale",
+      "requirement_ids": [
+        "apprentice_pay_third_level"
+      ]
+    },
+    {
+      "id": "apprentice_sickness",
+      "variant": "carenza_and_hospital",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 24,
+      "quote": "una indennità pari al 60% della retribuzione lorda",
+      "requirement_ids": [
+        "apprentice_sickness_carenza_and_hospital"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "commission_floor",
+      "clause": "Art. 201",
+      "text": 0,
+      "page": 59,
+      "quote": "superiore almeno del 5% (cinque per cento) alla paga base nazionale",
+      "requirement_ids": [
+        "base_salary_commission_floor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency_and_actual_pay",
+      "clause": "Artt. 189-192",
+      "text": 0,
+      "page": 57,
+      "quote": "altri elementi retributivi aventi carattere continuativo",
+      "requirement_ids": [
+        "base_salary_contingency_and_actual_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_hourly_divisor",
+      "clause": "Artt. 79-80",
+      "text": 0,
+      "page": 30,
+      "quote": "per il divisore convenzionale 26",
+      "requirement_ids": [
+        "base_salary_daily_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "clause": "Artt. 193-194",
+      "text": 0,
+      "page": 58,
+      "quote": "a) 168, per il personale la cui durata normale di lavoro è di 40 ore settimanali;",
+      "requirement_ids": [
+        "base_salary_daily_hourly_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "employer_suspension",
+      "clause": "Art. 185",
+      "text": 0,
+      "page": 56,
+      "quote": "ha diritto alla retribuzione di fatto",
+      "requirement_ids": [
+        "base_salary_employer_suspension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 100",
+      "text": 0,
+      "page": 36,
+      "quote": "il lavoratore ha diritto al trattamento",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "minimum_levels_2026_2027",
+      "clause": "Allegato 11",
+      "text": 0,
+      "page": 98,
+      "quote": "€ 1816,68",
+      "requirement_ids": [
+        "base_salary_minimum_levels_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "national_terzo",
+      "clause": "Art.199",
+      "text": 0,
+      "page": 59,
+      "quote": "Euro 2,07 mensili.",
+      "requirement_ids": [
+        "base_salary_national_terzo"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "personal_excess",
+      "clause": "Art. 102",
+      "text": 0,
+      "page": 36,
+      "quote": "manterrà la relativa eccedenza come assegno ad personam",
+      "requirement_ids": [
+        "base_salary_personal_excess"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadro_function",
+      "clause": "Art. 113",
+      "text": 0,
+      "page": 38,
+      "quote": "di funzione pari a euro 30,99 lordi per 14 mensilità",
+      "requirement_ids": [
+        "base_salary_quadro_function"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 15",
+      "text": 0,
+      "page": 75,
+      "quote": "il fisso mensile degli Operatori di Vendita",
+      "requirement_ids": [
+        "base_salary_sales_operator"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "support_contract",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 29,
+      "quote": "primi sei mesi, di due livelli inferiori e per il restante periodo di un livello inferiore",
+      "requirement_ids": [
+        "base_salary_support_contract"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "table_tranches",
+      "clause": "Art. 196",
+      "text": 0,
+      "page": 58,
+      "quote": "A decorrere dalle scadenze di seguito indicate verranno erogati i seguenti aumenti tabellari.",
+      "requirement_ids": [
+        "base_salary_table_tranches"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "family",
+      "clause": "Art. 151",
+      "text": 0,
+      "page": 46,
+      "quote": "tre giorni complessivi di permesso retribuito all’anno",
+      "requirement_ids": [
+        "bereavement_leave_family"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ebidim",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 15,
+      "quote": "0,10% a carico",
+      "requirement_ids": [
+        "bilateral_funds_ebidim"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "est_non_quadri",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 16,
+      "quote": "euro 3,00 mensili, a carico del datore di lavoro.",
+      "requirement_ids": [
+        "bilateral_funds_est_non_quadri"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "quadrifor",
+      "clause": "Art. 114",
+      "text": 0,
+      "page": 39,
+      "quote": "euro 50,00 (cinquanta/00) a carico azienda e euro 25,00",
+      "requirement_ids": [
+        "bilateral_funds_quadrifor"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "quas_quadri",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 16,
+      "quote": "incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri.",
+      "requirement_ids": [
+        "bilateral_funds_quas_quadri"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "sanimpresa_rome",
+      "clause": "Dichiarazione Cassa SANIMPRESA",
+      "text": 0,
+      "page": 17,
+      "quote": "incrementato di euro 5,00, da corrispondere per quattordici mensilità",
+      "requirement_ids": [
+        "bilateral_funds_sanimpresa_rome"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "combined",
+      "clause": "Art. 213",
+      "text": 0,
+      "page": 61,
+      "quote": "metà della retribuzione di fatto",
+      "requirement_ids": [
+        "board_lodging_combined"
+      ]
+    },
+    {
+      "id": "bonus_commissions",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 17",
+      "text": 0,
+      "page": 75,
+      "quote": "Le provvigioni maturate saranno attribuite e liquidate",
+      "requirement_ids": [
+        "bonus_commissions_sales_operator"
+      ]
+    },
+    {
+      "id": "cashier_allowance",
+      "variant": "cashier",
+      "clause": "Art. 202",
+      "text": 0,
+      "page": 59,
+      "quote": "5% (cinque per cento) della",
+      "requirement_ids": [
+        "cashier_allowance_cashier"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "sales_operators",
+      "clause": "Allegato 3 Art. 28",
+      "text": 0,
+      "page": 77,
+      "quote": "un premio aziendale nella",
+      "requirement_ids": [
+        "company_supplement_sales_operators"
+      ]
+    },
+    {
+      "id": "contractual_assistance",
+      "variant": "unspecified_rate",
+      "clause": "Art. 239",
+      "text": 0,
+      "page": 66,
+      "quote": "Le misure contributive annuali e le relative norme di esazione formeranno oggetto di appositi",
+      "requirement_ids": [
+        "contractual_assistance_unspecified_rate"
+      ]
+    },
+    {
+      "id": "contractual_vacancy",
+      "variant": "after_expiry",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 11,
+      "quote": "sarà corrisposto ai lavoratori dipendenti un elemento provvisorio della",
+      "requirement_ids": [
+        "contractual_vacancy_after_expiry"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "accrual",
+      "clause": "Art. 159",
+      "text": 0,
+      "page": 49,
+      "quote": "non esclusi gli effetti relativi alle ferie e alla tredicesima e quattordicesima mensilità.",
+      "requirement_ids": [
+        "disability_leave_accrual"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "inps",
+      "clause": "Art. 159",
+      "text": 0,
+      "page": 49,
+      "quote": "tre giorni di permesso ogni mese, indennizzati",
+      "requirement_ids": [
+        "disability_leave_inps"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "commission_and_cohort",
+      "clause": "Art. 205",
+      "text": 0,
+      "page": 60,
+      "quote": "dell’importo della quattordicesima mensilità",
+      "requirement_ids": [
+        "fourteenth_month_commission_and_cohort"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "ordinary",
+      "clause": "Art. 205",
+      "text": 0,
+      "page": 59,
+      "quote": "1° luglio di ogni anno",
+      "requirement_ids": [
+        "fourteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "additional_90_days",
+      "clause": "Art. 15 bis",
+      "text": 0,
+      "page": 15,
+      "quote": "pagamento di un’indennità pari al 100% della retribuzione corrente.",
+      "requirement_ids": [
+        "gender_violence_leave_additional_90_days"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "statutory_90_days",
+      "clause": "Art. 15 bis",
+      "text": 0,
+      "page": 15,
+      "quote": "ha diritto a",
+      "requirement_ids": [
+        "gender_violence_leave_statutory_90_days"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "apprentice_ramp",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 24,
+      "quote": "in misura pari al 50% decorso un periodo pari alla metà della durata del contratto",
+      "requirement_ids": [
+        "leave_permits_apprentice_ramp"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "ex_holidays_rol",
+      "clause": "Art. 141",
+      "text": 0,
+      "page": 44,
+      "quote": "per complessive 56 ore annuali",
+      "requirement_ids": [
+        "leave_permits_ex_holidays_rol"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "flexibility",
+      "clause": "Art. 122",
+      "text": 0,
+      "page": 41,
+      "quote": "pari a 70 minuti per ciascuna settimana di superamento",
+      "requirement_ids": [
+        "leave_permits_flexibility"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "maternity_accrual",
+      "clause": "Art. 180",
+      "text": 0,
+      "page": 54,
+      "quote": "alle ferie, ai permessi di cui all’art. 141 con decorrenza dal 1° novembre 2025",
+      "requirement_ids": [
+        "leave_permits_maternity_accrual"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "part_time",
+      "clause": "Art. 82",
+      "text": 0,
+      "page": 30,
+      "quote": "il numero di ore annuo dei permessi retribuiti",
+      "requirement_ids": [
+        "leave_permits_part_time"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "reduced_workweek",
+      "clause": "Artt. 118-119",
+      "text": 0,
+      "page": 40,
+      "quote": "Si realizza attraverso l’assorbimento di 72 ore di permesso retributivo",
+      "requirement_ids": [
+        "leave_permits_reduced_workweek"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "sales_operators",
+      "clause": "Allegato 3 Art. 6",
+      "text": 0,
+      "page": 72,
+      "quote": "9 giornate all’anno",
+      "requirement_ids": [
+        "leave_permits_sales_operators"
+      ]
+    },
+    {
+      "id": "leave_permits",
+      "variant": "tenure_ramp",
+      "clause": "Art. 141",
+      "text": 0,
+      "page": 45,
+      "quote": "misura pari al 50%, decorsi due anni dall’assunzione",
+      "requirement_ids": [
+        "leave_permits_tenure_ramp"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "general",
+      "clause": "Art. 153",
+      "text": 0,
+      "page": 47,
+      "quote": "un congedo",
+      "requirement_ids": [
+        "marriage_leave_general"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "accrual",
+      "clause": "Art. 180",
+      "text": 0,
+      "page": 54,
+      "quote": "compresi quelli relativi alla tredicesima e quattordicesima mensilità",
+      "requirement_ids": [
+        "maternity_leave_accrual"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "net_top_up",
+      "clause": "Art. 180",
+      "text": 0,
+      "page": 54,
+      "quote": "raggiungere 100% della",
+      "requirement_ids": [
+        "maternity_leave_net_top_up"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Art. 134",
+      "text": 0,
+      "page": 43,
+      "quote": "maggiorata del 15%.",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "nursing_breaks",
+      "variant": "inps",
+      "clause": "Art. 182",
+      "text": 0,
+      "page": 55,
+      "quote": "un’indennità pari all’intero ammontare della retribuzione",
+      "requirement_ids": [
+        "nursing_breaks_inps"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "banked_hours",
+      "clause": "Art. 123",
+      "text": 0,
+      "page": 41,
+      "quote": "entro e non oltre il 31 dicembre",
+      "requirement_ids": [
+        "overtime_banked_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "commission",
+      "clause": "Art. 132",
+      "text": 0,
+      "page": 42,
+      "quote": "media dell’ultimo semestre solare",
+      "requirement_ids": [
+        "overtime_commission"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "director_exception",
+      "clause": "Art. 129",
+      "text": 0,
+      "page": 42,
+      "quote": "non è dovuto alcun compenso speciale",
+      "requirement_ids": [
+        "overtime_director_exception"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_45h",
+      "clause": "Art. 130",
+      "text": 0,
+      "page": 42,
+      "quote": "è fissata nella misura di 45 ore settimanali",
+      "requirement_ids": [
+        "overtime_discontinuous_45h"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_workweek",
+      "clause": "Art. 122",
+      "text": 0,
+      "page": 40,
+      "quote": "le ore di lavoro prestate e non recuperate saranno liquidate",
+      "requirement_ids": [
+        "overtime_flexible_workweek"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "fuel_station_workweek",
+      "clause": "Art. 115",
+      "text": 0,
+      "page": 39,
+      "quote": "45 ore settimanali",
+      "requirement_ids": [
+        "overtime_fuel_station_workweek"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night",
+      "clause": "Art. 132",
+      "text": 0,
+      "page": 42,
+      "quote": "del 50% (cinquanta percento)",
+      "requirement_ids": [
+        "overtime_night"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_weekday",
+      "clause": "Art. 132",
+      "text": 0,
+      "page": 42,
+      "quote": "15% (quindici per cento) per le prestazioni di lavoro dalla 41a alla 48a ora settimanale;",
+      "requirement_ids": [
+        "overtime_ordinary_weekday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "reduced_workweek",
+      "clause": "Art. 120",
+      "text": 0,
+      "page": 40,
+      "quote": "verranno retribuite con le maggiorazioni previste dall’art. 132.",
+      "requirement_ids": [
+        "overtime_reduced_workweek"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday_holiday",
+      "clause": "Art. 132",
+      "text": 0,
+      "page": 42,
+      "quote": "maggiorazione del 30% (trenta per cento)",
+      "requirement_ids": [
+        "overtime_sunday_holiday"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "accrual",
+      "clause": "Art. 181",
+      "text": 0,
+      "page": 55,
+      "quote": "I periodi di congedo parentale sono computati",
+      "requirement_ids": [
+        "parental_leave_accrual"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "inps_80_percent",
+      "clause": "Art. 181",
+      "text": 0,
+      "page": 55,
+      "quote": "dell’80 per cento della retribuzione",
+      "requirement_ids": [
+        "parental_leave_inps_80_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_annual_allowance",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 31,
+      "quote": "almeno 155 euro non cumulabili",
+      "requirement_ids": [
+        "part_time_elastic_annual_allowance"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_extension",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 31,
+      "quote": "almeno nella misura del 36,5%",
+      "requirement_ids": [
+        "part_time_elastic_extension"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_placement",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 31,
+      "quote": "sola maggiorazione dell’1,5%",
+      "requirement_ids": [
+        "part_time_elastic_placement"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "minimum_hours",
+      "clause": "Art. 73",
+      "text": 0,
+      "page": 29,
+      "quote": "Con riferimento alle assunzioni decorrenti dal 1° gennaio 2025",
+      "requirement_ids": [
+        "part_time_minimum_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 30,
+      "quote": "sulla base del rapporto fra orario settimanale o",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_hours",
+      "clause": "Art. 85",
+      "text": 0,
+      "page": 31,
+      "quote": "forfettariamente e convenzionalmente determinata nella misura del 35%, comprensiva",
+      "requirement_ids": [
+        "part_time_supplemental_hours"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "apprentice",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 24,
+      "quote": "sarà pari all’1,05%, comprensivo della quota associativa pari a 22,00 euro",
+      "requirement_ids": [
+        "pension_fund_apprentice"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "standard",
+      "clause": "Art. 95",
+      "text": 0,
+      "page": 32,
+      "quote": "pari all’1,55% della retribuzione utile per il computo del TFR",
+      "requirement_ids": [
+        "pension_fund_standard"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "support_contract",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 29,
+      "quote": "pari per tutta la durata del contratto all’1,05%",
+      "requirement_ids": [
+        "pension_fund_support_contract"
+      ]
+    },
+    {
+      "id": "second_level_bonus",
+      "variant": "company",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 11,
+      "quote": "Le erogazioni economiche di secondo livello sono variabili e non predeterminabili",
+      "requirement_ids": [
+        "second_level_bonus_company"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ordinary_levels",
+      "clause": "Art. 188",
+      "text": 0,
+      "page": 56,
+      "quote": "il personale ha diritto a dieci",
+      "requirement_ids": [
+        "seniority_ordinary_levels"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "sales_operators",
+      "clause": "Allegato 3 Art. 14",
+      "text": 0,
+      "page": 74,
+      "quote": "€ 15,50",
+      "requirement_ids": [
+        "seniority_sales_operators"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto",
+      "clause": "Art. 169",
+      "text": 0,
+      "page": 51,
+      "quote": "periodo massimo di 180 giorni in un anno solare",
+      "requirement_ids": [
+        "sickness_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary",
+      "clause": "Art. 170",
+      "text": 0,
+      "page": 52,
+      "quote": "75% (settantacinque per cento) per i giorni dal 4° al 20°;",
+      "requirement_ids": [
+        "sickness_ordinary"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "part_time",
+      "clause": "Art. 78",
+      "text": 0,
+      "page": 30,
+      "quote": "in 180 giorni di calendario",
+      "requirement_ids": [
+        "sickness_part_time"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "sales_operators",
+      "clause": "Allegato 3 Art. 12",
+      "text": 0,
+      "page": 73,
+      "quote": "5                            3",
+      "requirement_ids": [
+        "sickness_sales_operators"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness",
+      "clause": "Art. 176",
+      "text": 0,
+      "page": 53,
+      "quote": "i primi 60 giorni del periodo",
+      "requirement_ids": [
+        "sickness_serious_illness"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "courses",
+      "clause": "Art. 154",
+      "text": 0,
+      "page": 47,
+      "quote": "un massimo di 150 ore pro capite",
+      "requirement_ids": [
+        "study_leave_courses"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "exams",
+      "clause": "Art. 149",
+      "text": 0,
+      "page": 46,
+      "quote": "altri 5 giorni retribuiti, pari a 40 ore lavorative all’anno",
+      "requirement_ids": [
+        "study_leave_exams"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "part_time",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 30,
+      "quote": "il numero di ore di permesso retribuito di cui agli artt.",
+      "requirement_ids": [
+        "study_leave_part_time"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "fuel_station_motorway",
+      "clause": "Art. 140",
+      "text": 0,
+      "page": 44,
+      "quote": "sola maggiorazione del 10% (dieci per cento)",
+      "requirement_ids": [
+        "sunday_holiday_fuel_station_motorway"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "maternity",
+      "clause": "Art. 183",
+      "text": 0,
+      "page": 56,
+      "quote": "il 100% (cento per cento) della quota giornaliera",
+      "requirement_ids": [
+        "sunday_holiday_maternity"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "national_and_local",
+      "clause": "Art. 137",
+      "text": 0,
+      "page": 44,
+      "quote": "La solennità del Patrono del luogo ove si svolge il lavoro.",
+      "requirement_ids": [
+        "sunday_holiday_national_and_local"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "october_four",
+      "clause": "Nota Art. 137",
+      "text": 1,
+      "page": 3,
+      "quote": "nuova festività di San Francesco d’Assisi Patrono d’Italia",
+      "requirement_ids": [
+        "sunday_holiday_october_four"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "part_time",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 30,
+      "quote": "un ulteriore importo pari alla quota giornaliera della retribuzione di fatto",
+      "requirement_ids": [
+        "sunday_holiday_part_time"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sick_or_injured",
+      "clause": "Art. 174",
+      "text": 0,
+      "page": 53,
+      "quote": "complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 191.",
+      "requirement_ids": [
+        "sunday_holiday_sick_or_injured"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday",
+      "clause": "Art. 136",
+      "text": 0,
+      "page": 43,
+      "quote": "sola maggiorazione del 30% sulla quota",
+      "requirement_ids": [
+        "sunday_holiday_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_coincident",
+      "clause": "Art. 137",
+      "text": 0,
+      "page": 44,
+      "quote": "un ulteriore importo pari alla quota giornaliera",
+      "requirement_ids": [
+        "sunday_holiday_sunday_coincident"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 24,
+      "quote": "un preavviso scritto pari a 30 giorni",
+      "requirement_ids": [
+        "termination_notice_apprentice"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer",
+      "clause": "Art. 231",
+      "text": 0,
+      "page": 64,
+      "quote": "60 giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_employer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "just_cause",
+      "clause": "Art. 226",
+      "text": 0,
+      "page": 63,
+      "quote": "al prestatore che recede per giusta causa compete",
+      "requirement_ids": [
+        "termination_notice_just_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "maternity_resignation",
+      "clause": "Art. 183",
+      "text": 0,
+      "page": 56,
+      "quote": "la lavoratrice ha diritto al trattamento di fine rapporto e ad un’indennità pari a quella spettante in",
+      "requirement_ids": [
+        "termination_notice_maternity_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "part_time",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 32,
+      "quote": "si calcolano in giorni di calendario indipendentemente dalla",
+      "requirement_ids": [
+        "termination_notice_part_time"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation",
+      "clause": "Art. 236",
+      "text": 0,
+      "page": 65,
+      "quote": "45 giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sales_operators",
+      "clause": "Allegato 3 Art. 20",
+      "text": 0,
+      "page": 75,
+      "quote": "30 giorni;",
+      "requirement_ids": [
+        "termination_notice_sales_operators"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_repayment",
+      "clause": "Allegato 7",
+      "text": 0,
+      "page": 87,
+      "quote": "queste non potranno eccedere il quinto della medesima.",
+      "requirement_ids": [
+        "termination_tfr_advance_repayment"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "ordinary",
+      "clause": "Art. 233",
+      "text": 0,
+      "page": 64,
+      "quote": "sono escluse dalla quota annua della retribuzione utile",
+      "requirement_ids": [
+        "termination_tfr_ordinary"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "payment_delay",
+      "clause": "Art. 235",
+      "text": 0,
+      "page": 65,
+      "quote": "un interesse del 2% superiore al tasso ufficiale di sconto.",
+      "requirement_ids": [
+        "termination_tfr_payment_delay"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982",
+      "clause": "Allegato 8",
+      "text": 0,
+      "page": 87,
+      "quote": "30/30 della retribuzione mensile in atto",
+      "requirement_ids": [
+        "termination_tfr_pre_1982"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation",
+      "clause": "Art. 105",
+      "text": 0,
+      "page": 37,
+      "quote": "con diritto al trattamento di fine rapporto ed ai ratei",
+      "requirement_ids": [
+        "termination_tfr_probation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 21",
+      "text": 0,
+      "page": 75,
+      "quote": "dedurre dal trattamento di fine rapporto quanto l’Operatore di Vendita percepisca",
+      "requirement_ids": [
+        "termination_tfr_sales_operator"
+      ]
+    },
+    {
+      "id": "territorial_supplement",
+      "variant": "provincial",
+      "clause": "Art. 198",
+      "text": 0,
+      "page": 59,
+      "quote": "rimangono ancora congelati",
+      "requirement_ids": [
+        "territorial_supplement_provincial"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "ordinary",
+      "clause": "Art. 204",
+      "text": 0,
+      "page": 59,
+      "quote": "un importo pari ad una mensilità della retribuzione di fatto",
+      "requirement_ids": [
+        "thirteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "part_time",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 32,
+      "quote": "riproporzionando ciascuno",
+      "requirement_ids": [
+        "thirteenth_month_part_time"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 18",
+      "text": 0,
+      "page": 75,
+      "quote": "competeranno anche i dodicesimi relativi alle assenze anzidette",
+      "requirement_ids": [
+        "thirteenth_month_sales_operator"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "family",
+      "clause": "Art. 165",
+      "text": 0,
+      "page": 51,
+      "quote": "per sé e per ciascun",
+      "requirement_ids": [
+        "transfer_allowance_family"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "quadro",
+      "clause": "Art. 111",
+      "text": 0,
+      "page": 38,
+      "quote": "il rimborso dell’eventuale differenza del canone effettivo",
+      "requirement_ids": [
+        "transfer_allowance_quadro"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "return_after_dismissal",
+      "clause": "Art. 166",
+      "text": 0,
+      "page": 51,
+      "quote": "al rimborso delle spese per il ritorno suo e della sua famiglia",
+      "requirement_ids": [
+        "transfer_allowance_return_after_dismissal"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 10",
+      "text": 0,
+      "page": 73,
+      "quote": "È dovuta inoltre la diaria per giorni 10",
+      "requirement_ids": [
+        "transfer_allowance_sales_operator"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "freight",
+      "clause": "Art. 164",
+      "text": 0,
+      "page": 50,
+      "quote": "50% (cinquanta per cento) della quota giornaliera",
+      "requirement_ids": [
+        "travel_allowance_freight"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "furniture",
+      "clause": "Art. 163",
+      "text": 0,
+      "page": 50,
+      "quote": "nella misura del 70% della quota giornaliera",
+      "requirement_ids": [
+        "travel_allowance_furniture"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "mission",
+      "clause": "Art. 162",
+      "text": 0,
+      "page": 50,
+      "quote": "Una diaria non inferiore al doppio della quota giornaliera",
+      "requirement_ids": [
+        "travel_allowance_mission"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "offsite",
+      "clause": "Art. 126",
+      "text": 0,
+      "page": 41,
+      "quote": "Le spese di trasporto, di vitto e di pernottamento saranno rimborsate",
+      "requirement_ids": [
+        "travel_allowance_offsite"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "sales_operator_diaria",
+      "clause": "Allegato 3 Art. 11",
+      "text": 0,
+      "page": 73,
+      "quote": "La diaria fissa costituirà ad ogni effetto per il 50% parte integrante della retribuzione.",
+      "requirement_ids": [
+        "travel_allowance_sales_operator_diaria"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 19,
+      "quote": "trattenuta del",
+      "requirement_ids": [
+        "union_dues_voluntary"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "assembly",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 19,
+      "quote": "entro il limite massimo di dodici ore annue",
+      "requirement_ids": [
+        "union_paid_leave_assembly"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "representatives",
+      "clause": "Artt. 21-22",
+      "text": 0,
+      "page": 17,
+      "quote": "permessi retribuiti",
+      "requirement_ids": [
+        "union_paid_leave_representatives"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "rsu",
+      "clause": "Allegato 4 Art. 7 bis",
+      "text": 0,
+      "page": 78,
+      "quote": "hanno diritto, per l’espletamento del loro mandato, a permessi retribuiti.",
+      "requirement_ids": [
+        "union_paid_leave_rsu"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "safety_representatives",
+      "clause": "Allegato 5 punto 4 bis",
+      "text": 0,
+      "page": 82,
+      "quote": "30 ore annue nelle aziende o unità produttive da 16 a 30 dipendenti;",
+      "requirement_ids": [
+        "union_paid_leave_safety_representatives"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "safety_small_employers",
+      "clause": "Allegato 5 punto 6 bis",
+      "text": 0,
+      "page": 83,
+      "quote": "12 ore annue in aziende fino a 5 dipendenti;",
+      "requirement_ids": [
+        "union_paid_leave_safety_small_employers"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "safety_training",
+      "clause": "Allegato 5 punto 10",
+      "text": 0,
+      "page": 84,
+      "quote": "permessi retribuiti aggiuntivi rispetto a quelli già previsti",
+      "requirement_ids": [
+        "union_paid_leave_safety_training"
+      ]
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 24",
+      "text": 0,
+      "page": 76,
+      "quote": "quattro giorni all’anno.",
+      "requirement_ids": [
+        "union_paid_leave_sales_operator"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "absence_lateness_fines",
+      "clause": "Artt. 219-222",
+      "text": 0,
+      "page": 62,
+      "quote": "Multa in misura non eccedente l’importo di 4 ore della normale retribuzione",
+      "requirement_ids": [
+        "wage_deduction_absence_lateness_fines"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "collateral_premiums",
+      "clause": "Art. 206",
+      "text": 0,
+      "page": 60,
+      "quote": "rivalendosi sulla retribuzione del prestatore d’opera.",
+      "requirement_ids": [
+        "wage_deduction_collateral_premiums"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "lost_uniforms",
+      "clause": "Art. 214",
+      "text": 0,
+      "page": 61,
+      "quote": "è tenuto alla sostituzione o al rimborso.",
+      "requirement_ids": [
+        "wage_deduction_lost_uniforms"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "sales_operator_absence",
+      "clause": "Allegato 3 Art. 7",
+      "text": 0,
+      "page": 73,
+      "quote": "multa non eccedente un importo pari al",
+      "requirement_ids": [
+        "wage_deduction_sales_operator_absence"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "sales_operator_fines",
+      "clause": "Allegato 3 Art. 23",
+      "text": 0,
+      "page": 76,
+      "quote": "Multa in misura non eccedente l’importo di mezza giornata di retribuzione;",
+      "requirement_ids": [
+        "wage_deduction_sales_operator_fines"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "classifications",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 33,
+      "quote": "la distinzione tra quadri,",
+      "requirement_ids": [
+        "worker_category_classifications"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_ii_and_iii",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 34,
+      "quote": "Appartengono a questo livello i lavoratori di concetto",
+      "requirement_ids": [
+        "worker_category_level_ii_and_iii"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_iii_to_v",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 35,
+      "quote": "Al quarto livello appartengono i lavoratori",
+      "requirement_ids": [
+        "worker_category_level_iii_to_v"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_v_to_vii",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 36,
+      "quote": "A questo livello appartengono i lavoratori che compiono lavori",
+      "requirement_ids": [
+        "worker_category_level_v_to_vii"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sales_operator",
+      "clause": "Allegato 3 Art. 1",
+      "text": 0,
+      "page": 71,
+      "quote": "Operatore di Vendita di 1a categoria l’impiegato di concetto",
+      "requirement_ids": [
+        "worker_category_sales_operator"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice",
+      "clause": "Art. 172",
+      "text": 0,
+      "page": 53,
+      "quote": "nell’80% e nel 90%.",
+      "requirement_ids": [
+        "workplace_injury_apprentice"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ordinary",
+      "clause": "Art. 172",
+      "text": 0,
+      "page": 53,
+      "quote": "90% (novanta per cento), per i giorni dal 5° al 20°;",
+      "requirement_ids": [
+        "workplace_injury_ordinary"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sales_operator_insurance",
+      "clause": "Allegato 3 Art. 12",
+      "text": 0,
+      "page": 74,
+      "quote": "€ 37.500,00 per invalidità permanente.",
+      "requirement_ids": [
+        "workplace_injury_sales_operator_insurance"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "arbitration",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 21,
+      "quote": "Commissione Paritetica di Conciliazione",
+      "reason": "Dispute resolution procedure, not an ordinary wage entitlement."
+    },
+    {
+      "institute": "discipline",
+      "clause": "Art. 224",
+      "text": 0,
+      "page": 63,
+      "quote": "provvedimento disciplinare",
+      "reason": "Sanction adjudication is an employer decision, not a standard payroll institute."
+    },
+    {
+      "institute": "equalisation_element",
+      "clause": "Nota Art. 13",
+      "text": 1,
+      "page": 2,
+      "quote": "la non applicabilità dell’elemento economico di garanzia",
+      "reason": "2019-only clause not renewed; explicitly not due during 2024-2027 agreement."
+    },
+    {
+      "institute": "historic_2023_advance",
+      "clause": "Allegato 11",
+      "text": 0,
+      "page": 98,
+      "quote": "PAGA BASE DAL 01/04/2023",
+      "reason": "Historic table already superseded by November 2026 and February 2027 levels; no separate 2026–27 wage."
+    },
+    {
+      "institute": "historic_health_agreement",
+      "clause": "Allegato 6",
+      "text": 0,
+      "page": 85,
+      "quote": "a decorrere dal 1° gennaio",
+      "reason": "2019 agreement merely confirms the currently covered EST and QuAS contribution rows, not a new fund amount."
+    },
+    {
+      "institute": "old_edr",
+      "clause": "Art. 190",
+      "text": 0,
+      "page": 57,
+      "quote": "è conglobato nella",
+      "reason": "Separate 1992 EDR was incorporated into contingency from 1995; not an additional pay item."
+    },
+    {
+      "institute": "one_off_payment",
+      "clause": "Allegato 10",
+      "text": 0,
+      "page": 97,
+      "quote": "200,00 euro",
+      "reason": "January/March 2023 lump sums historic, not owed in 2026-27."
+    },
+    {
+      "institute": "one_off_payment",
+      "clause": "Art. 197",
+      "text": 0,
+      "page": 58,
+      "quote": "luglio 2024, la seconda rata di 175 euro con la retribuzione di luglio 2025.",
+      "reason": "One-off July 2024 and July 2025, no current 2026-27 liability."
+    },
+    {
+      "institute": "recruitment_and_training",
+      "clause": "Artt. 40-42",
+      "text": 0,
+      "page": 23,
+      "quote": "il numero massimo di apprendisti",
+      "reason": "Hiring quota and training-plan formalities, not a payroll liability."
+    },
+    {
+      "institute": "statute",
+      "clause": "Allegato 2",
+      "text": 0,
+      "page": 68,
+      "quote": "Organi associativi",
+      "reason": "Bilateral entity statute and governance, not employee pay."
+    },
+    {
+      "institute": "tfr_advance_priority",
+      "clause": "Allegato 7",
+      "text": 0,
+      "page": 86,
+      "quote": "priorità:",
+      "reason": "Application ranking and documentation for a statutory TFR advance, not a separate wage rate or amount."
+    },
+    {
+      "institute": "training_plan",
+      "clause": "Allegato 9",
+      "text": 0,
+      "page": 89,
+      "quote": "COMPETENZE A CARATTERE PROFESSIONALIZZANTE",
+      "reason": "Apprentice curriculum/training content, not monetary amount."
+    },
+    {
+      "institute": "tuberculosis_conservation",
+      "clause": "Art. 178",
+      "text": 0,
+      "page": 54,
+      "quote": "diritto alla conservazione del posto",
+      "reason": "Job protection only; does not establish a separate employer-paid allowance."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "Allegato 4",
+      "text": 0,
+      "page": 79,
+      "quote": "DISCIPLINA DELLA ELEZIONE DELLA R.S.U.",
+      "reason": "Election governance, not payroll."
+    },
+    {
+      "institute": "unpaid_family_leave",
+      "clause": "Art. 152",
+      "text": 0,
+      "page": 47,
+      "quote": "non ha diritto alla retribuzione",
+      "reason": "Expressly unpaid; out of employer wage computation."
+    },
+    {
+      "institute": "workplace_safety",
+      "clause": "Allegato 5",
+      "text": 0,
+      "page": 84,
+      "quote": "Organismi Paritetici",
+      "reason": "Safety governance and training procedure, not a payroll calculation."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "All 105 physical pages were read; every logged economic pair is mapped to a requirement or a documented exclusion in report.md."
+}
