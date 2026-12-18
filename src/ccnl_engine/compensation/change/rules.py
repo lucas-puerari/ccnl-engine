@@ -46,7 +46,6 @@ __all__ = [
 
 _FEATURE = "employment_change"
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
-_ONE = Decimal(1)
 
 
 @dataclass(frozen=True)
@@ -113,27 +112,43 @@ def blended_segments(
     """Return the chain of a month paid by stretches, one chain per share.
 
     Each component sums the one of every stretch times its share, rounded
-    to the cent apart; the limitations are those of the last stretch.
+    to the cent apart, as the lines of a payslip; a component of the same
+    amount on every stretch keeps that amount whole (:func:`_shared`).  The
+    limitations are those of the last stretch.
 
     Returns:
         The chain of the month.
     """
     codes: dict[str, Allowance] = {}
-    amounts: dict[str, Decimal] = {}
+    values: dict[str, list[tuple[Decimal, Decimal]]] = {}
     for chain, share in parts:
         for allowance, value in chain.allowances:
             codes[allowance.code] = allowance
-            amounts[allowance.code] = amounts.get(allowance.code, Decimal(0)) + money(
-                value * share
-            )
+            values.setdefault(allowance.code, []).append((value, share))
     last = parts[-1][0]
+    whole = len(parts)
     return MonthlyPayChain(
-        base=sum((money(c.base * s) for c, s in parts), Decimal(0)),
-        seniority=sum((money(c.seniority * s) for c, s in parts), Decimal(0)),
-        allowances=tuple((codes[k], amounts[k]) for k in codes),
+        base=_shared([(c.base, s) for c, s in parts], whole),
+        seniority=_shared([(c.seniority, s) for c, s in parts], whole),
+        allowances=tuple((codes[k], _shared(values[k], whole)) for k in codes),
         limitations=last.limitations,
         seniority_excluded_from=last.seniority_excluded_from,
     )
+
+
+def _shared(pieces: list[tuple[Decimal, Decimal]], whole: int) -> Decimal:
+    """Return a component paid by stretches: each value times its share.
+
+    A value equal on all ``whole`` stretches is kept whole: split and rounded
+    apart it could lose a cent (31.00 at 7/22, 8/22, 7/22 is 30.99).
+
+    Returns:
+        The amount, each piece rounded to the cent apart.
+    """
+    amounts = {value for value, _ in pieces}
+    if len(pieces) == whole and len(amounts) == 1:
+        return amounts.pop()
+    return sum((money(value * share) for value, share in pieces), Decimal(0))
 
 
 def month_change(
@@ -257,25 +272,28 @@ def blended(
 
     Each component is the one of ``before`` times ``1 - share`` plus the one
     of ``after`` times ``share``, rounded to the cent apart; an allowance of
-    one level only counts zero on the other.
+    one level only counts zero on the other, and a component equal on both
+    levels keeps its amount (:func:`_shared`).
 
     Returns:
         The chain of the month.
     """
-    rest = _ONE - share
+    rest = Decimal(1) - share
     old = {a.code: (a, v) for a, v in before.allowances}
     new = {a.code: (a, v) for a, v in after.allowances}
+    zero = (None, Decimal(0))
     allowances = tuple(
         (
             (new.get(code) or old[code])[0],
-            money(old.get(code, (None, Decimal(0)))[1] * rest)
-            + money(new.get(code, (None, Decimal(0)))[1] * share),
+            _shared(
+                [(old.get(code, zero)[1], rest), (new.get(code, zero)[1], share)], 2
+            ),
         )
         for code in {**old, **new}
     )
     return MonthlyPayChain(
-        base=money(before.base * rest) + money(after.base * share),
-        seniority=money(before.seniority * rest) + money(after.seniority * share),
+        base=_shared([(before.base, rest), (after.base, share)], 2),
+        seniority=_shared([(before.seniority, rest), (after.seniority, share)], 2),
         allowances=allowances,
         limitations=after.limitations,
         seniority_excluded_from=after.seniority_excluded_from,

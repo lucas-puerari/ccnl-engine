@@ -1828,9 +1828,11 @@
       "discriminant": "renewal_parental_leave",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement thirteenth_month/renewal_parental_leave per Articolo 183, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/extra_month/parental/test_turismo_fourteenth.py::test_a_month_of_parental_leave_takes_a_twelfth_of_the_fourteenth[pubblici-esercizi-fipe-angem-2026-1692.69-1551.63]"
+      ],
+      "remediation": "Recheck parameters.parental_leave_accrual against arts. 183 c. 4 and 184 c. 6 (tredicesima from the signature, quattordicesima from 1 December 2027) at the next renewal"
     },
     {
       "id": "training_fund_quadrifor",
