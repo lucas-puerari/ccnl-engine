@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-18 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -95,6 +95,7 @@ minimo contrattuale. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 62 c. 8 of the signed consolidated text of 25 September 2025, read on the page image: the first band of the travelling staff's trasferta. | corrected | The first trasferta band paid at exactly six hours away: art. 62 c. 8 pays it only past six hours, so the band now starts after the sixth hour (hours_from_exclusive). |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The travelling bundle had no part-time premium although art. 56 names the parametri I and L (cc. 4, 8 bis, 12, 14): added the 18% supplementary band, the 40% past 30% of the agreed annual hours (cc. 16-17) and the 15% of the elastic clauses (c. 13). |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 64 of the signed consolidated text of 25 September 2025 (p. 90), read on the page image: the maternity top-up of the Sezione prima. | corrected | The travelling bundle had no maternity top-up: a travelling worker on maternity leave got the INPS indemnity alone. Art. 64 c. 1 b) gives the whole retribuzione globale for the first five months and half of it for the sixth, as the staff bundle already modelled.<br>Open: art. 64 imports the criteria of art. 63 A c. 14, which subtract only the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity, with no gross-up. The monthly top-up differs from the text. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 6 (Rider, p. 26) of the signed consolidated text of 25 September 2025, read on the page: the steps of the parametri 110, 116 and 119. | corrected | The rider levels had no step: a rider stated at parametro 110 stayed there. Art. 6: 'Lettera I [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116; Lettera L [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119'. I110 and L110 now pass to 116 after 6 months on the level, L116 to L119 after 9 more. |
 
 ## Salary table
 

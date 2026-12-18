@@ -15,6 +15,7 @@ from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.insured.models import InsuredAbsenceRules
 from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
 from ccnl_engine.absence.models import AbsenceRules
+from ccnl_engine.agreement.cohort.models import HireCohort
 from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
 from ccnl_engine.compensation.board.price.models import BoardPrices
@@ -140,7 +141,9 @@ class CCNLWorkRules(BaseModel):
     lavoro intermittente allowance; ``capability_basis`` the capabilities
     whose amount the CCNL hands to the employer; ``board_prices`` the price
     of the meals and lodging the worker takes; ``union_dues`` the share of
-    the base salary withheld on a signed delegation.
+    the base salary withheld on a signed delegation; ``hire_cohorts`` the
+    rules the workers hired by a day keep (Commercio, agenzie di scommesse
+    protocol arts. 5, 6 and 9).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -160,6 +163,7 @@ class CCNLWorkRules(BaseModel):
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     subsector_rules: dict[str, SubsectorRules] = Field(default_factory=dict)
+    hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
     standby_rules: StandbyRules | None = None
     travel_allowance: CcnlTravelAllowance | None = None
