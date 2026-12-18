@@ -3901,7 +3901,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6ac43f240bd500c5e72c64e6c588ae399966c1841e73c3c4f18e7d63c63bda4d",
+      "source_hash": "0ae59506e8c6a3eacf91e6eec4ac9583879c48fbec8fd93a3db775232805e2c5",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/lavanderie-industriali-assosistema.json.gz",
