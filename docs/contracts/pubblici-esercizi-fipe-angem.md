@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-18 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -84,6 +84,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The guarantee element named the limitation guarantee_premium_2027, removed by the decision of 2026-12-05.<br>A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent check, by a separate model on the OCR of the signed renewal of 5 June 2024, of the parental leave and the extra months (art. 183 c. 4, art. 184 c. 6, art. 199 c. 8, art. 201 c. 5). | confirmed | MATCH: art. 183 c. 4 counts the parental leave for the tredicesima; art. 184 c. 6 counts maternity and paternity for the quattordicesima from the signing and the parental leave from 1 December 2027; art. 199 c. 8 and art. 201 c. 5 agree; nothing sets the ristorazione collettiva apart (its Nota di raccordo concerns the timing of the pay increases).<br>UNVERIFIABLE by the text: the proration of the quattordicesima for a parental leave before 1 December 2027; the engine counts its calendar days as an unpaid absence, as for Turismo. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent check, by a separate model on the OCR of the signed CCNL of 8 February 2018 and the renewal of 5 June 2024, of the day the quattordicesima is paid (art. 184 cc. 1-2). | confirmed | MATCH: art. 184 c. 1 (p. 126) takes the pay 'in atto al 30 giugno'; c. 2 pays the quattordicesima 'con la retribuzione del mese di luglio'; the renewal of 5 June 2024 replaces only c. 6 (p. 17).<br>UNVERIFIABLE by the text: the competence month and the exact day; the engine keeps June as the competence and the base, and pays it on the day of the ordinary July payslip. |
+| 2026-12-18 | claude-opus-5-5 (ai) | The CO.VE.L.CO. worker contribution of arts. 38-42, 2018 text, pp. 51-52. | corrected | Art. 40: 'l'aliquota a carico dei lavoratori [...] è fissata nella misura dello 0,10 per cento' of the 'retribuzioni corrisposte'; art. 41: withheld unless the worker refuses in writing; the bundle had no such fund. |
 
 ## Salary table
 
