@@ -1,5 +1,1527 @@
 {
   "schema_version": 1,
   "ccnl_id": "agenti-immobiliari-fiaip",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 71"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "annual_leave_standard_26_days",
+      "institute": "annual_leave",
+      "variant": "standard_26_days",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 122"
+      },
+      "discriminant": "standard_26_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 125"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_apprentice_level_v",
+      "institute": "base_salary",
+      "variant": "apprentice_level_v",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 40"
+      },
+      "discriminant": "apprentice_level_v",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_apprentice_levels_ii_iv",
+      "institute": "base_salary",
+      "variant": "apprentice_levels_ii_iv",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 40"
+      },
+      "discriminant": "apprentice_levels_ii_iv",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_apprentice_specialist",
+      "institute": "base_salary",
+      "variant": "apprentice_specialist",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 55"
+      },
+      "discriminant": "apprentice_specialist",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_commission_cat_a",
+      "institute": "base_salary",
+      "variant": "commission_cat_a",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 164"
+      },
+      "discriminant": "commission_cat_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_commission_cat_b",
+      "institute": "base_salary",
+      "variant": "commission_cat_b",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 164"
+      },
+      "discriminant": "commission_cat_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 160"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/test_fiaip_daily_quota.py::test_an_unpaid_day_deducts_one_twenty_sixth"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "base_salary_employer_suspension",
+      "institute": "base_salary",
+      "variant": "employer_suspension",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 150"
+      },
+      "discriminant": "employer_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 154"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 161"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_lateness",
+      "institute": "base_salary",
+      "variant": "lateness",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 187"
+      },
+      "discriminant": "lateness",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_levels_q_vi_2026_2027",
+      "institute": "base_salary",
+      "variant": "levels_q_vi_2026_2027",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 163"
+      },
+      "discriminant": "levels_q_vi_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 57"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_part_time_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "part_time_hourly_divisor",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 67"
+      },
+      "discriminant": "part_time_hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_promotion_personal_allowance",
+      "institute": "base_salary",
+      "variant": "promotion_personal_allowance",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 156"
+      },
+      "discriminant": "promotion_personal_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_seasonal_suspension",
+      "institute": "base_salary",
+      "variant": "seasonal_suspension",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 78"
+      },
+      "discriminant": "seasonal_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "base_salary_telework",
+      "institute": "base_salary",
+      "variant": "telework",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 85"
+      },
+      "discriminant": "telework",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "base_salary_unjustified_absence",
+      "institute": "base_salary",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 186"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/test_fiaip_daily_quota.py::test_an_unpaid_day_deducts_one_twenty_sixth"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "bilateral_funds_employer_flat",
+      "institute": "bilateral_funds",
+      "variant": "employer_flat",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 11"
+      },
+      "discriminant": "employer_flat",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.health_funds[ebnaip_quota_forfetaria].employer.monthly",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_agenti_immobiliari.py::test_paid_qsc_is_a_share_of_the_whole_monthly_pay"
+      ],
+      "remediation": "Nessuna: il test FIAIP raccolto verifica €12 mensili nella quota datoriale; la tredicesima esclude la quota forfetaria."
+    },
+    {
+      "id": "bilateral_funds_qsc",
+      "institute": "bilateral_funds",
+      "variant": "qsc",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 11"
+      },
+      "discriminant": "qsc",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_agenti_immobiliari.py::test_paid_qsc_is_a_share_of_the_whole_monthly_pay"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "bonus_pdr_regional",
+      "institute": "bonus_pdr",
+      "variant": "regional",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 23"
+      },
+      "discriminant": "regional",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "cash_allowance_cash_responsibility",
+      "institute": "cash_allowance",
+      "variant": "cash_responsibility",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 166"
+      },
+      "discriminant": "cash_responsibility",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "education_leave_apprentice_exams",
+      "institute": "education_leave",
+      "variant": "apprentice_exams",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 44"
+      },
+      "discriminant": "apprentice_exams",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "education_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "education_leave_continuing",
+      "institute": "education_leave",
+      "variant": "continuing",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 30"
+      },
+      "discriminant": "continuing",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "education_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "education_leave_professional",
+      "institute": "education_leave",
+      "variant": "professional",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 29"
+      },
+      "discriminant": "professional",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "education_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "education_leave_student",
+      "institute": "education_leave",
+      "variant": "student",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 31"
+      },
+      "discriminant": "student",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "education_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "equalisation_element_no_qsc",
+      "institute": "equalisation_element",
+      "variant": "no_qsc",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 11 d"
+      },
+      "discriminant": "no_qsc",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.health_funds",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_agenti_immobiliari.py::test_unpaid_qsc_owes_the_worker_two_point_four_percent"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "flexible_hours_part_time_15_percent",
+      "institute": "flexible_hours",
+      "variant": "part_time_15_percent",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 61"
+      },
+      "discriminant": "part_time_15_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "flexible_hours_part_time_flat",
+      "institute": "flexible_hours",
+      "variant": "part_time_flat",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 61"
+      },
+      "discriminant": "part_time_flat",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "fourteenth_month_commission",
+      "institute": "fourteenth_month",
+      "variant": "commission",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 169"
+      },
+      "discriminant": "commission",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "fourteenth_month_monthly_instalments",
+      "institute": "fourteenth_month",
+      "variant": "monthly_instalments",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 170"
+      },
+      "discriminant": "monthly_instalments",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "fourteenth_month_standard",
+      "institute": "fourteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 169"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "function_allowance_quadri_function",
+      "institute": "function_allowance",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 162"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#levels[Q].fixed_allowances",
+      "calculation": "board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_quadri_function_allowance.py::test_a_quadro_responsible_for_a_unit_is_paid_250_a_month"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "maternity_adoption",
+      "institute": "maternity",
+      "variant": "adoption",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 147"
+      },
+      "discriminant": "adoption",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "maternity_early_leave",
+      "institute": "maternity",
+      "variant": "early_leave",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 146"
+      },
+      "discriminant": "early_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "maternity_ordinary_topup",
+      "institute": "maternity",
+      "variant": "ordinary_topup",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 146"
+      },
+      "discriminant": "ordinary_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "one_off_cohort_2024_2025",
+      "institute": "one_off",
+      "variant": "cohort_2024_2025",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 163"
+      },
+      "discriminant": "cohort_2024_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.una_tantum",
+      "calculation": "one_off",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Riconciliare le finestre di assunzione divergenti tra i due testi firmati e il bundle; aggiungere test pytest FIAIP raccolto per coorte, rateo e importo."
+    },
+    {
+      "id": "one_off_cohort_pre_2024",
+      "institute": "one_off",
+      "variant": "cohort_pre_2024",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 163"
+      },
+      "discriminant": "cohort_pre_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.una_tantum",
+      "calculation": "one_off",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Riconciliare le finestre di assunzione divergenti tra i due testi firmati e il bundle; aggiungere test pytest FIAIP raccolto per coorte, rateo e importo."
+    },
+    {
+      "id": "overtime_holiday_30",
+      "institute": "overtime",
+      "variant": "holiday_30",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 109"
+      },
+      "discriminant": "holiday_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "overtime_night_30",
+      "institute": "overtime",
+      "variant": "night_30",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 109"
+      },
+      "discriminant": "night_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "overtime_night_holiday_50",
+      "institute": "overtime",
+      "variant": "night_holiday_50",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 109"
+      },
+      "discriminant": "night_holiday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "overtime_ordinary_15",
+      "institute": "overtime",
+      "variant": "ordinary_15",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 109"
+      },
+      "discriminant": "ordinary_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_fiaip_overtime.py::test_weekday_overtime_takes_fifteen_percent"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 111"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sunday_holidays.holidays",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 114"
+      },
+      "discriminant": "bereavement",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_birth",
+      "institute": "paid_leave",
+      "variant": "birth",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 114"
+      },
+      "discriminant": "birth",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_blood_donation",
+      "institute": "paid_leave",
+      "variant": "blood_donation",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 117"
+      },
+      "discriminant": "blood_donation",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_electoral",
+      "institute": "paid_leave",
+      "variant": "electoral",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 128"
+      },
+      "discriminant": "electoral",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_family_illness",
+      "institute": "paid_leave",
+      "variant": "family_illness",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 115"
+      },
+      "discriminant": "family_illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_five_day_rol",
+      "institute": "paid_leave",
+      "variant": "five_day_rol",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 105"
+      },
+      "discriminant": "five_day_rol",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.permits[rol]",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "paid_leave_flex_44",
+      "institute": "paid_leave",
+      "variant": "flex_44",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 106"
+      },
+      "discriminant": "flex_44",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.flexibility",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_fiaip_overtime.py::test_the_flexible_week_earns_45_or_70_minutes"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "paid_leave_flex_48",
+      "institute": "paid_leave",
+      "variant": "flex_48",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 106"
+      },
+      "discriminant": "flex_48",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.flexibility",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_fiaip_overtime.py::test_the_flexible_week_earns_45_or_70_minutes"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 114"
+      },
+      "discriminant": "marriage",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_nursing",
+      "institute": "paid_leave",
+      "variant": "nursing",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 146"
+      },
+      "discriminant": "nursing",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "paid_leave_rol_cashout",
+      "institute": "paid_leave",
+      "variant": "rol_cashout",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 105"
+      },
+      "discriminant": "rol_cashout",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_permit_deadline.py::test_fiaip_pays_the_permits_with_the_december_pay"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "paid_leave_six_day_rol",
+      "institute": "paid_leave",
+      "variant": "six_day_rol",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 105"
+      },
+      "discriminant": "six_day_rol",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.leave_rules.permits[rol]",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "parental_leave_statutory_30_80",
+      "institute": "parental_leave",
+      "variant": "statutory_30_80",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 146"
+      },
+      "discriminant": "statutory_30_80",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "pension_fund_contribution_fonte",
+      "institute": "pension_fund_contribution",
+      "variant": "fonte",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 15"
+      },
+      "discriminant": "fonte",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fonte_on_the_agenti_immobiliari"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "sales_commission_agents_10_percent",
+      "institute": "sales_commission",
+      "variant": "agents_10_percent",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 164"
+      },
+      "discriminant": "agents_10_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "sales_commission",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "sales_commission_annual_guarantee",
+      "institute": "sales_commission",
+      "variant": "annual_guarantee",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 164"
+      },
+      "discriminant": "annual_guarantee",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "sales_commission",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "seniority_levels_q_vi",
+      "institute": "seniority",
+      "variant": "levels_q_vi",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 157"
+      },
+      "discriminant": "levels_q_vi",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 41"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "sickness_days_21_plus",
+      "institute": "sickness",
+      "variant": "days_21_plus",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 137"
+      },
+      "discriminant": "days_21_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fiaip_ordinary.py::test_level_ii_ordinary_inps_recognised_day_targets"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "sickness_days_4_20",
+      "institute": "sickness",
+      "variant": "days_4_20",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 137"
+      },
+      "discriminant": "days_4_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fiaip_ordinary.py::test_level_ii_ordinary_inps_recognised_day_targets"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "sickness_disabled_treatment",
+      "institute": "sickness",
+      "variant": "disabled_treatment",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "ART. 143"
+      },
+      "discriminant": "disabled_treatment",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "sickness_holiday",
+      "institute": "sickness",
+      "variant": "holiday",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 141"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "sickness_inps_denial",
+      "institute": "sickness",
+      "variant": "inps_denial",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 137"
+      },
+      "discriminant": "inps_denial",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "La provenienza di sickness_rules descrive il diniego, ma non ne codifica una tariffa dedicata: verificare il ramo INPS negata con test pytest FIAIP raccolto."
+    },
+    {
+      "id": "sickness_waiting_days",
+      "institute": "sickness",
+      "variant": "waiting_days",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 137"
+      },
+      "discriminant": "waiting_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fiaip_ordinary.py::test_level_ii_ordinary_inps_recognised_day_targets"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_sunday",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 110"
+      },
+      "discriminant": "holiday_on_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[agenti-immobiliari-fiaip-IV]"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "sunday_holiday_part_time_sunday_holiday",
+      "institute": "sunday_holiday",
+      "variant": "part_time_sunday_holiday",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 69"
+      },
+      "discriminant": "part_time_sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "sunday_holiday_tourist_sunday",
+      "institute": "sunday_holiday",
+      "variant": "tourist_sunday",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 104"
+      },
+      "discriminant": "tourist_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "supplementary_work_part_time_40_percent",
+      "institute": "supplementary_work",
+      "variant": "part_time_40_percent",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 63"
+      },
+      "discriminant": "part_time_40_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "supplementary_work_part_time_excess_50_percent",
+      "institute": "supplementary_work",
+      "variant": "part_time_excess_50_percent",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 63"
+      },
+      "discriminant": "part_time_excess_50_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 36"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "termination_notice_conventional_seniority",
+      "institute": "termination_notice",
+      "variant": "conventional_seniority",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 153"
+      },
+      "discriminant": "conventional_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "termination_notice_indemnity_14_months",
+      "institute": "termination_notice",
+      "variant": "indemnity_14_months",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 177"
+      },
+      "discriminant": "indemnity_14_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "termination_notice_levels_seniority",
+      "institute": "termination_notice",
+      "variant": "levels_seniority",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 176"
+      },
+      "discriminant": "levels_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-agenti-immobiliari-fiaip-Q-60-60]"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "termination_notice_parent_resignation",
+      "institute": "termination_notice",
+      "variant": "parent_resignation",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 146"
+      },
+      "discriminant": "parent_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "termination_tfr_absence_imputed_pay",
+      "institute": "termination_tfr",
+      "variant": "absence_imputed_pay",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 178"
+      },
+      "discriminant": "absence_imputed_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "termination_tfr_included_and_excluded",
+      "institute": "termination_tfr",
+      "variant": "included_and_excluded",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 178"
+      },
+      "discriminant": "included_and_excluded",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 180"
+      },
+      "discriminant": "late_interest",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "termination_tfr_military_service",
+      "institute": "termination_tfr",
+      "variant": "military_service",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 130"
+      },
+      "discriminant": "military_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "thirteenth_month_commission",
+      "institute": "thirteenth_month",
+      "variant": "commission",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 168"
+      },
+      "discriminant": "commission",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "thirteenth_month_part_time_change",
+      "institute": "thirteenth_month",
+      "variant": "part_time_change",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 68"
+      },
+      "discriminant": "part_time_change",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "thirteenth_month_standard",
+      "institute": "thirteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 168"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Campo presente nel bundle e percorso di calcolo generico; manca test pytest raccolto che eserciti esattamente questo CCNL e questa variante (valore, selettore e risultato)."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 132"
+      },
+      "discriminant": "family",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "transfer_allowance_individual",
+      "institute": "transfer_allowance",
+      "variant": "individual",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 132"
+      },
+      "discriminant": "individual",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "travel_allowance_long_or_habitual",
+      "institute": "travel_allowance",
+      "variant": "long_or_habitual",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 131"
+      },
+      "discriminant": "long_or_habitual",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Il test FIAIP raccolto copre la missione oltre un mese al 10%, non il viaggiatore abituale: aggiungere test pytest FIAIP per entrambe le condizioni."
+    },
+    {
+      "id": "travel_allowance_mission_8_24",
+      "institute": "travel_allowance",
+      "variant": "mission_8_24",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 131"
+      },
+      "discriminant": "mission_8_24",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_travel_batch_bands.py::test_fiaip_reads_the_whole_mission[20-False-13.00]"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "travel_allowance_mission_over_24",
+      "institute": "travel_allowance",
+      "variant": "mission_over_24",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 131"
+      },
+      "discriminant": "mission_over_24",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_travel_batch_bands.py::test_fiaip_reads_the_whole_mission[30-False-26.00]"
+      ],
+      "remediation": "Rivalutare il test al prossimo rinnovo."
+    },
+    {
+      "id": "union_leave_hours",
+      "institute": "union_leave",
+      "variant": "hours",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 17"
+      },
+      "discriminant": "hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "violence_leave_extended",
+      "institute": "violence_leave",
+      "variant": "extended",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 7 ter"
+      },
+      "discriminant": "extended",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "violence_leave_statutory",
+      "institute": "violence_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 7 ter"
+      },
+      "discriminant": "statutory",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    },
+    {
+      "id": "workplace_injury_accident_day",
+      "institute": "workplace_injury",
+      "variant": "accident_day",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 139"
+      },
+      "discriminant": "accident_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "workplace_injury_days_1_3",
+      "institute": "workplace_injury",
+      "variant": "days_1_3",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 139"
+      },
+      "discriminant": "days_1_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "workplace_injury_days_21_plus",
+      "institute": "workplace_injury",
+      "variant": "days_21_plus",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 139"
+      },
+      "discriminant": "days_21_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "workplace_injury_days_5_20",
+      "institute": "workplace_injury",
+      "variant": "days_5_20",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 139"
+      },
+      "discriminant": "days_5_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore e selettore specifici della clausola, collegarli al calcolo nell’engine e raccogliere un test pytest FIAIP con importo atteso."
+    },
+    {
+      "id": "workplace_injury_inail_denial",
+      "institute": "workplace_injury",
+      "variant": "inail_denial",
+      "source": {
+        "document_id": "fiaip-ccnl-2025-05-19",
+        "section": "Art. 139"
+      },
+      "discriminant": "inail_denial",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenti-immobiliari-fiaip.json",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Aggiungere al bundle valore, condizioni e selettore della clausola, implementare il percorso di calcolo nell’engine e raccogliere un test pytest FIAIP con risultato atteso."
+    }
+  ]
 }

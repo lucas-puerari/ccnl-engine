@@ -2461,7 +2461,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8c00ea3573130fcf196f72e7c72a213c78f771198c1533e926aa4e3851b90a0e",
+      "source_hash": "091e5db8cdb5f0b878a7b94a91db14b02b869ce741f2749da3b20b6d967d74bd",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/agenti-immobiliari-fiaip.json.gz",
