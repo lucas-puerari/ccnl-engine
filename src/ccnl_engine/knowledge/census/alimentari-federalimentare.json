@@ -3489,9 +3489,11 @@
       "discriminant": "beer_malt_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.birra_malto.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/beer_malt_impiegati coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_impiegati_tables[birra_malto]"
+      ],
+      "remediation": "Recheck every cell of the linked table test against the birra e malto note, I (PDF pp. 149-150) when the text changes"
     },
     {
       "id": "termination_notice_beer_malt_intermedi",
@@ -3504,9 +3506,12 @@
       "discriminant": "beer_malt_intermedi",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/beer_malt_intermedi coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_intermedi_tables[birra_malto]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_operai_terms[birra_malto]"
+      ],
+      "remediation": "Recheck every cell of the linked table test against the birra e malto note, II-III (PDF p. 150) when the text changes"
     },
     {
       "id": "termination_notice_dismissal_for_cause_zero",
@@ -3549,9 +3554,11 @@
       "discriminant": "impiegati_level_service",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/impiegati_level_service coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_impiegati_tables[general]"
+      ],
+      "remediation": "Recheck every cell of the linked table test against art. 72 I (PDF p. 148) when the text changes"
     },
     {
       "id": "termination_notice_intermedi_and_operai",
@@ -3564,9 +3571,12 @@
       "discriminant": "intermedi_and_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/intermedi_and_operai coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_intermedi_tables[general]",
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_operai_terms[general]"
+      ],
+      "remediation": "Recheck every cell of the linked table test against art. 72 II-III (PDF p. 149) when the text changes"
     },
     {
       "id": "termination_notice_oil_impiegati_level_service",
@@ -3639,9 +3649,11 @@
       "discriminant": "poultry_level_service",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/poultry_level_service coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_alimentari_notice_text.py::test_the_avicoli_table"
+      ],
+      "remediation": "Recheck every cell of the linked table test against the avicoli note (PDF p. 150) when the text changes"
     },
     {
       "id": "termination_notice_probation",
