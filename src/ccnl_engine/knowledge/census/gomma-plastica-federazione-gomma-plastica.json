@@ -73,9 +73,11 @@
       "discriminant": "higher_duties",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 6 c. 2 for base_salary_higher_duties with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[gomma-plastica-federazione-gomma-plastica]"
+      ],
+      "remediation": "Recheck art. 6 c. 2 (the pay of the duties done, definitive after 30 days or six months for quadri); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "base_salary_hourly_divisor",

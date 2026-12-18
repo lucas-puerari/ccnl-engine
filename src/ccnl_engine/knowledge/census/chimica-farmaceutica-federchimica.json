@@ -253,9 +253,11 @@
       "discriminant": "higher_duties_six_month_promotion",
       "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher duties immediately and promote after six months. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[chimica-farmaceutica-federchimica]"
+      ],
+      "remediation": "Recheck art. 6 A (the pay of the new duties for their period, promotion after six months); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "base_salary_hourly_divisor_175_daily_25_restricted",

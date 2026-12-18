@@ -2163,9 +2163,11 @@
       "discriminant": "higher_duties_temporary",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher-category rate during temporary higher duties; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[metalmeccanico-artigianato]"
+      ],
+      "remediation": "Recheck art. 32 (the pay of the higher category for the whole assignment) at the next renewal"
     },
     {
       "id": "worker_category_sixth_to_fifth",
