@@ -584,9 +584,13 @@
       "discriminant": "guard_shift_and_other",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 38; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO_GUARDIANO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO_TURNO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-NOTTURNO]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "night_work_port_warehouse_hours",
@@ -689,9 +693,14 @@
       "discriminant": "normal_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands: match all amounts, scope and dates against text 0 p. 39; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_DIURNO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_NOTTURNO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_FESTIVO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_NOTTURNO_FESTIVO]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "overtime_section_one_flex",
@@ -719,9 +728,11 @@
       "discriminant": "sixth_day",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands: match all amounts, scope and dates against text 0 p. 39; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_overtime_of_art_13[logistica-trasporto-confetra-OT_SESTO_GIORNO]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "overtime_tenth_hour",
@@ -1161,9 +1172,13 @@
       "discriminant": "holiday_work",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements: match all amounts, scope and dates against text 0 p. 38; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-DOMENICALE]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-DOMENICALE_NOTTURNO]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-FESTIVO]"
+      ],
+      "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
     },
     {
       "id": "sunday_holiday_six_day_saturday_and_sunday",
