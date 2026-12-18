@@ -2541,7 +2541,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d60d7fdcc85b8f6ce08312a46a23e02a77a2cb59d2027983318962f44b92b938",
+      "source_hash": "10c0736103b23c1cfd413449749129434a0aa964118f9651af624fd505e1adcd",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/alimentari-pmi-unionalimentari.json.gz",
