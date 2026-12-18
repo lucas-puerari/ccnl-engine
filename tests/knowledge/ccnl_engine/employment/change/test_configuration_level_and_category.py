@@ -26,6 +26,8 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 
+import pytest
+
 from ccnl_engine import CompetenceYearResult, PayrollEngine, PeriodResult
 from ccnl_engine.inputs import EmploymentChange, WorkerCategory
 from tests.knowledge.ccnl_engine.builders_configuration import (
@@ -65,6 +67,7 @@ def _promoted_on_16_march() -> CompetenceYearResult:
     )
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_a_promotion_on_16_march_pays_each_level_for_its_days() -> None:
     """March 2026 has 26 days Monday to Saturday, 14 of them from Monday 16.
 
@@ -88,6 +91,7 @@ def test_a_promotion_on_16_march_pays_each_level_for_its_days() -> None:
     assert march.blockers == ()
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_the_months_around_the_promotion_pay_one_level_each() -> None:
     """February is the whole 4th level, April the whole 3rd."""
     result = _promoted_on_16_march()
