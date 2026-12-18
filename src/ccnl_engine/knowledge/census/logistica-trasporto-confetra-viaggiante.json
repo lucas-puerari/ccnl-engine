@@ -544,9 +544,13 @@
       "discriminant": "all (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-viaggiante-fifteen-days]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-viaggiante-sixteen-days]"
+      ],
+      "remediation": "Recheck the payment day and the over-15-days twelfths of arts. 18-19 at the next renewal"
     },
     {
       "id": "fourteenth_month_artisan_monthly",
@@ -1253,9 +1257,12 @@
       "discriminant": "drivers (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_five_biennial_scatti[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_the_amount_of_each_level[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck the art. 17 table at the next renewal"
     },
     {
       "id": "seniority_fixed_term_conversion",
@@ -1587,9 +1594,11 @@
       "discriminant": "travelling_q1 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_travelling_staff_by_qualification[dismissal-G1-6-True]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_notice_travelling_q2",
@@ -1602,9 +1611,11 @@
       "discriminant": "travelling_q2 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_travelling_staff_by_qualification[dismissal-D2-15-False]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_notice_travelling_q3",
@@ -1617,9 +1628,11 @@
       "discriminant": "travelling_q3 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_notice_text.py::test_the_travelling_staff_by_qualification[dismissal-A3-20-False]"
+      ],
+      "remediation": "Recheck the art. 36 notice cells against the next renewal"
     },
     {
       "id": "termination_tfr_included_items",
@@ -1677,9 +1690,13 @@
       "discriminant": "all (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_payment_days[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-viaggiante-fifteen-days]",
+        "tests/knowledge/ccnl_engine/extra_month/test_logistica_extra_months_text.py::test_the_twelfths_count_a_month_over_fifteen_days[logistica-trasporto-confetra-viaggiante-sixteen-days]"
+      ],
+      "remediation": "Recheck the payment day and the over-15-days twelfths of arts. 18-19 at the next renewal"
     },
     {
       "id": "thirteenth_month_artisan_monthly",
