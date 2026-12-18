@@ -43,9 +43,9 @@
       "discriminant": "employer recalled employee from approved holiday",
       "rule": "ccnl/turismo-federalberghi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse documented costs of early return and later resumption of leave, retaining unused leave balance."
+      "remediation": "Art. 130 c. 13 (p. 125): on a recall from holiday the refund 'delle spese sostenute': a refund of a cost the worker bore, not pay: no run posts it (as Commercio arts. 183 and 187 and FIPE arts. 97 and 110)"
     },
     {
       "id": "apprenticeship_2012_notice_at_training_end",
@@ -1138,9 +1138,9 @@
       "discriminant": "union assembly during work at establishment with over fifteen employees",
       "rule": "ccnl/turismo-federalberghi:paid_assembly",
       "calculation": "paid_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement up to ten paid hours per year for union assemblies and employer-size threshold."
+      "remediation": "Art. 43 c. 3 (p. 81): assemblies 'fino a dieci ore all'anno normalmente retribuite': union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own (as the Commercio survey and FIPE arts. 45-49)"
     },
     {
       "id": "paid_leave_family_emergency",
@@ -1153,9 +1153,9 @@
       "discriminant": "family_emergency",
       "rule": "ccnl/turismo-federalberghi:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid family/emergency leave up to five calendar days."
+      "remediation": "Art. 134 (p. 126): 'congedo straordinario retribuito' sized to the event, up to five calendar days: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as FIPE arts. 138-142)"
     },
     {
       "id": "paid_leave_marriage",
@@ -1168,9 +1168,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/turismo-federalberghi:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model 15 calendar days paid marriage leave; seasonal exception."
+      "remediation": "Art. 133 (2010 text, p. 126): 'congedo straordinario retribuito di quindici giorni di calendario per contrarre matrimonio': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as FIPE arts. 138-142)"
     },
     {
       "id": "paid_permits_election_board",
@@ -1228,9 +1228,9 @@
       "discriminant": "eligible enrolled employee at employer with at least fifty employees",
       "rule": "ccnl/turismo-federalberghi:paid_permits",
       "calculation": "paid_permits",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay up to 150 study-leave hours per employee per three years subject to employer pool, 2% concurrency and course attendance."
+      "remediation": "Art. 136 (p. 127): paid study permits up to 'centocinquanta ore pro capite in un triennio': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as FIPE arts. 138-142)"
     },
     {
       "id": "paid_permits_union_officers",
@@ -1243,9 +1243,9 @@
       "discriminant": "union_officers",
       "rule": "ccnl/turismo-federalberghi:paid_permits",
       "calculation": "paid_permits",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid union representation leave within article limits."
+      "remediation": "Art. 40 (p. 79): 'Permessi sindacali retribuiti' for the members of the union bodies: union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own (as the Commercio survey and FIPE arts. 45-49)"
     },
     {
       "id": "parental_leave_hourly",
@@ -1378,9 +1378,9 @@
       "discriminant": "recruited outside province and dismissed during or at end of trial",
       "rule": "ccnl/turismo-federalberghi:probation_travel",
       "calculation": "probation_travel",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse outbound and return travel to place of origin for qualifying trial-period dismissal."
+      "remediation": "Art. 107 c. 7 (p. 113): the travel 'di andata e ritorno al luogo di provenienza' of a worker hired from another province and dismissed in trial: a refund of a cost the worker bore, not pay: no run posts it (as Commercio arts. 183 and 187 and FIPE arts. 97 and 110)"
     },
     {
       "id": "quadri_allowance_level_a",
@@ -1453,9 +1453,9 @@
       "discriminant": "travel_ticket",
       "rule": "ccnl/turismo-federalberghi:seasonal_hotel",
       "calculation": "seasonal_hotel",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse eligible seasonal travel tickets and conditional return fare."
+      "remediation": "Art. 212 (p. 180): the seasonal worker's ticket 'di andata dal punto di ingaggio' and the conditional return fare: a refund of a cost the worker bore, not pay: no run posts it (as Commercio arts. 183 and 187 and FIPE arts. 97 and 110)"
     },
     {
       "id": "seasonal_hotel_unjustified_early_dismissal",
