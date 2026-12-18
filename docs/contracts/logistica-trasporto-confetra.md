@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 81 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 83 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-18 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -109,6 +109,7 @@ minimo contrattuale.
 | 2026-12-16 | claude-opus-5-5 (ai) | Art. 36 of the signed consolidated text of 25 September 2025: the resignation of the impiegati, the operai and the TFR base, missing from the notice. | corrected | The notice held only the dismissal of quadri and impiegati: the halved resignation (c. 1), the six working days of the operai (c. 1 d) and the TFR count of c. 4 were missing; added from the text layer of the signed PDF, pp. 53-54. |
 | 2026-12-16 | claude-opus-5-5 (ai) | Arts. 9 c. 14, 14, 18, 19, 24, 61 c. 3 and the EDR of 18 May 2021 of the signed consolidated text of 25 September 2025, read for the hand oracle of the 3rd level Super. | corrected | The leave accrual was not encoded: the residual ferie, ROL and ex festività were not paid at a termination. Added from arts. 24, 9 c. 14 and 14, with the 1/22 and 1/168 basis of art. 61 c. 3 and the deadline of April of the next year.<br>The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December.<br>The EDR of 18 May 2021 entered the leave and notice indemnities, against "non avrà incidenza su alcun istituto contrattuale" (pp. 82-83). |
 | 2026-12-16 | gpt-6-sol (ai) | Independent recheck, by a separate model, of every value the same-process reviews of 16 December 2026 checked (notice, payment days of the extra months, leave and permit rules, EDR of 18 May 2021) against the signed consolidated text of 25 September 2025. | confirmed | Art. 36 (pp. 53-54): every dismissal band, the halved resignation of the impiegati, the six working days of the operai, the start on the 1st or the 16th and the TFR count confirmed; the half of 15 days and of a month and 15 days is rounded down to 7 and 22 days, by the decision of 13 December on fractions of a day; the quadri take the rules of the impiegati (L. 190/1985 art. 2 c. 2).<br>Arts. 18 c. 1 and 19 c. 2 (pp. 41-42): the tredicesima on 16 December and the quattordicesima by 10 July confirmed.<br>Arts. 24, 9 c. 14, 14 and 61 c. 3 (pp. 28, 40, 45, 86): 22 days of ferie (26 on six days), the month credited over 15 days, the half-day rounding, 40 hours of ROL, four ex festività, the 1/22, 1/26 and 1/168 bases confirmed. The permits lapse at the end of their year and are paid 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo': the engine pays them with the April pay at its rate, which exceeds the December rate when the minimum rises in January (coverage note).<br>EDR of 18 May 2021 (pp. 82-83): the amount of every level, 13 months and no incidence on the contractual institutes confirmed; it stays in the TFR base (art. 37 c. 2, p. 54). Level 6J ends on 1 January 2026 (art. 10, 'passerà al 6° livello'), so its EDR ends with it. |
+| 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The 15% of the elastic clauses (art. 56 c. 13) was not encoded: an elastic hour had no band and the run asked the caller for the rate. Added for moved hours (premium alone) and added hours (hour plus 15%). |
 
 ## Salary table
 

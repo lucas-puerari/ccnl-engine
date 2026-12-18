@@ -3118,7 +3118,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "099a6099e1cecadaf029b9cdec34311c215b1fe14070d2208a5ae7b54b9d5b8f",
+    "source_hash": "1429b33d27af5c435ca08fec15c409aa5dc1e5b151a655c6f19acfb35f68f73b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3451,6 +3451,94 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-17T10:11:39Z",
               "review_id": "2026-10-17-ai-supplementary"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Ore spostate per clausola elastica (art. 56 c. 13), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "70",
+              "section": "Art. 56 cc. 7, 8, 8 bis and 13, clausole elastiche",
+              "quote": "13. Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 15% comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "Hours moved under an elastic clause (cc. 7 and 8 bis) are already in the monthly pay: they take the 15% premium alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Ore aggiunte per clausola elastica (art. 56 c. 13), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "70",
+              "section": "Art. 56 cc. 7, 8, 8 bis and 13, clausole elastiche",
+              "quote": "13. Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 15% comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "Hours added under an elastic clause (cc. 8 and 8 bis) are paid at the hourly quota of the retribuzione globale plus 15%, the incidence of the other institutes included.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
             }
           }
         }
@@ -5867,6 +5955,28 @@
           "Arts. 18 c. 1 and 19 c. 2 (pp. 41-42): the tredicesima on 16 December and the quattordicesima by 10 July confirmed.",
           "Arts. 24, 9 c. 14, 14 and 61 c. 3 (pp. 28, 40, 45, 86): 22 days of ferie (26 on six days), the month credited over 15 days, the half-day rounding, 40 hours of ROL, four ex festività, the 1/22, 1/26 and 1/168 bases confirmed. The permits lapse at the end of their year and are paid 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo': the engine pays them with the April pay at its rate, which exceeds the December rate when the minimum rises in January (coverage note).",
           "EDR of 18 May 2021 (pp. 82-83): the amount of every level, 13 months and no incidence on the contractual institutes confirmed; it stays in the TFR base (art. 37 c. 2, p. 54). Level 6J ends on 1 January 2026 (art. 10, 'passerà al 6° livello'), so its EDR ends with it."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-part-time",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The 15% of the elastic clauses (art. 56 c. 13) was not encoded: an elastic hour had no band and the run asked the caller for the rate. Added for moved hours (premium alone) and added hours (hour plus 15%)."
         ]
       }
     ],

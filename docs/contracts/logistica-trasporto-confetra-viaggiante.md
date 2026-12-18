@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 62 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 65 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-18 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -91,6 +91,7 @@ minimo contrattuale. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MATCH: global pay/168, individual increases, 50% Sunday/holiday and 0% ordinary night. R2 — MATCH: apprentice increments at level amounts, biennial up to five (historical eight-increment exception outside apprentice scope). R3 — MATCH: conditional section-two reduced-paid-sickness holiday top-up. R4 — MATCH: legacy-section eligibility and conditional sickness holiday. R5 — MISMATCH: unconditional 100%-net injury to recovery incorrectly applies section-two art. 77 to section-one travelling staff; art. 63 gives 3/5 months full then 5/7 months half. R6 — MATCH for section-one art. 60; MISMATCH if unconditional rule is applied to section-two employers (Saturday/1⁄22 not in art. 71). R7 — MATCH: 2021 EDR level amounts and 13-month non-incidence on contractual institutes.<br>Corrected: the work injury of the travelling staff of section one is the total treatment of art. 63 A 12 (100% then 50% of the gross retribuzione globale, 3+5 or 5+7 months), not the 100% net of art. 77 of section two, which stays for an employer of the legacy section (legacy_section_injury). Kept: the Saturday coincidence and 1/22 of art. 60 (section one) for every employer; section two's art. 71, a day on a Sunday only, is not modelled apart. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 36 for the travelling staff, from a proposal by gpt-6-sol on the signed consolidated text. | corrected | The quotes match the text layer of the signed PDF (sha256 recorded), pp. 53-54. The proposal left the TFR base unset: c. 4 counts the notice paid in lieu for the TFR. |
 | 2026-12-16 | claude-opus-5-5 (ai) | Arts. 18 and 19 of the signed consolidated text of 25 September 2025, common to the travelling staff. | corrected | The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December. |
+| 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The travelling bundle had no part-time premium although art. 56 names the parametri I and L (cc. 4, 8 bis, 12, 14): added the 18% supplementary band, the 40% past 30% of the agreed annual hours (cc. 16-17) and the 15% of the elastic clauses (c. 13). |
 
 ## Salary table
 
