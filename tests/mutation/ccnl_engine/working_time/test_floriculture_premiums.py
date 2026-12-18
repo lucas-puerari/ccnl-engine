@@ -35,6 +35,8 @@ from ccnl_engine.working_time.overtime.policies import (
 )
 from ccnl_engine.working_time.subsector.rules import with_subsector
 
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
 
 @pytest.mark.parametrize(
     ("subsector", "overtime", "holiday", "night", "holiday_overtime", "night_holiday"),
