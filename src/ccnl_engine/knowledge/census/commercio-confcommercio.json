@@ -1867,9 +1867,12 @@
       "discriminant": "the fixed term clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 72; Art. 73; Art. 74; Art. 76; Art. 77; Art. 78; Art. 79; Art. 81 for fixed term and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_commercio_fixed_term_text.py::test_a_peak_contract_of_art_77_pays_the_naspi_surcharge[first-contract]",
+        "tests/knowledge/ccnl_engine/employment/test_commercio_fixed_term_text.py::test_a_peak_contract_of_art_77_pays_the_naspi_surcharge[one-renewal]"
+      ],
+      "remediation": "Arts. 72-76 and 78-80 set causali, trial, limits, precedence and monitoring, with no pay effect; the peaks of art. 77 are seasonal for D.Lgs. 81/2015 only and pay the NASpI surcharge (NaspiExclusion.NONE); the support contract of art. 81 is paid at the lowered level the employer states as level_code"
     },
     {
       "id": "worker_category_ict",
