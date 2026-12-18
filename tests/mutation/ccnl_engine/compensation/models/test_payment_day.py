@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.compensation.models import PaymentDay
+from ccnl_engine.compensation.payment_day.models import PaymentDay
 
 _LOCATED: dict[str, Any] = {
     "status": "derived",

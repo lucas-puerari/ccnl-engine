@@ -28,6 +28,7 @@ from ccnl_engine.leave.permit.models import PermitHours
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL, CCNLWorkRules
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.leave.models import LeaveRules, WeekDaysLeave
 
@@ -187,15 +188,26 @@ def _of_days[T: _OfDays](items: tuple[T, ...], days: int) -> T | None:
     return next((item for item in items if item.days == days), None)
 
 
-def with_level_divisor(ccnl: CCNL, level_code: str | None) -> CCNL:
-    """Return ``ccnl`` with the hourly divisor of the worker's level.
+def with_level_divisor(
+    ccnl: CCNL, level_code: str | None, category: WorkerCategory | None = None
+) -> CCNL:
+    """Return ``ccnl`` with the hourly divisor of the worker's level or category.
 
     Returns:
         ``ccnl`` whose ``parameters.hourly_divisor`` is the level's own, when
-        the level sets one; ``ccnl`` unchanged otherwise.
+        the level sets one, else the category's own (Grafica Parte terza
+        art. 3: the impiegati "per 170"), the stated category else the
+        level's; ``ccnl`` unchanged otherwise.
     """
     level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
-    if level is None or level.hourly_divisor is None:
+    params = ccnl.parameters
+    if category is None and level is not None:
+        category = level.category
+    if level is not None and level.hourly_divisor is not None:
+        divisor = level.hourly_divisor
+    elif category is not None and category in params.hourly_divisor_by_category:
+        divisor = params.hourly_divisor_by_category[category]
+    else:
         return ccnl
-    params = ccnl.parameters.model_copy(update={"hourly_divisor": level.hourly_divisor})
+    params = params.model_copy(update={"hourly_divisor": divisor})
     return ccnl.model_copy(update={"parameters": params})

@@ -9,10 +9,13 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.hourly.models import HourlyPay
+from ccnl_engine.compensation.models import CCNLParameters
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.working_time.week.rules import with_level_divisor
 
 _ANCE = load_ccnl("edilizia-ance")
 _DAY = date(2026, 4, 1)
+_GRAFICA = load_ccnl("grafica-editoria-aieg")
 
 
 def test_a_level_with_a_divisor_swaps_it_in() -> None:
@@ -57,3 +60,19 @@ def test_hours_by_level_need_hours_and_must_be_positive(
 
     with pytest.raises(ValueError, match="holiday hours"):
         HourlyPay.model_validate(data)
+
+
+def test_a_category_with_a_divisor_swaps_it_in() -> None:
+    """Grafica impiegati divide by 170, operai and the unstated by 173."""
+    impiegato = with_level_divisor(_GRAFICA, "D2", WorkerCategory.IMPIEGATO)
+    assert impiegato.parameters.hourly_divisor.value_at(_DAY) == Decimal(170)
+    assert with_level_divisor(_GRAFICA, "D2", WorkerCategory.OPERAIO) is _GRAFICA
+    assert with_level_divisor(_GRAFICA, "D2") is _GRAFICA
+
+
+def test_a_category_divisor_must_be_positive() -> None:
+    """A divisor of zero for a category fails like the CCNL's own."""
+    data = _GRAFICA.parameters.model_dump()
+    data["hourly_divisor_by_category"]["impiegato"]["periods"][0]["value"] = "0"
+    with pytest.raises(ValueError, match="hourly_divisor_by_category"):
+        CCNLParameters.model_validate(data)
