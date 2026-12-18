@@ -650,6 +650,52 @@
             ]
           }
         }
+      },
+      {
+        "code": "covelco",
+        "description": "CO.VE.L.CO. - P.E., contributo di assistenza contrattuale, artt. 38-42",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "rate_base": "monthly_pay",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "pe2018",
+              "title": "CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo (FIPE), 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "51",
+            "section": "Artt. 38-41 – CO.VE.L.CO. - P.E.",
+            "quote": "Il contributo di cui all'articolo 38 dovrà essere calcolato mediante l'applicazione sulle retribuzioni corrisposte ai lavoratori dipendenti [...] l'aliquota a carico dei lavoratori e di pertinenza delle Organizzazioni Sindacali dei lavoratori stipulanti è fissata nella misura dello 0,10 per cento."
+          },
+          "transformation": "Art. 40: 0.10% of the pay of each run, the thirteenth and fourteenth included ('retribuzioni corrisposte'), withheld from the worker; the employer share is 'compresa nei contributi integrativi ASCOM', an association due outside the payroll, so 0 here. Art. 41: withheld from every worker who does not refuse in writing within the pay period after hiring: the employer names 'covelco' in EmployerProfile.contractual_funds for a worker who did not refuse (a group of its own, so that it is a choice the employer states and nothing is withheld unless named). Not deductible from the IRPEF base (a contractual assistance contribution, not a health or pension one). Paid to INPS in UniEmens (art. 42).",
+          "note": "Whether the INPS convention of art. 39 is still collected in 2026 was not confirmed by an independent source (search of 2026-12-18); the fund is not paid unless named."
+        },
+        "group": "covelco"
       }
     ],
     "renewals": [
@@ -4446,7 +4492,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c0eb1f67e0e8bc325945b17b9c2b28b6b1b24c725c3c8aad247902777b9221e9",
+    "source_hash": "da6611f1bd7127b494ebe9f202701d6d1b65281318ee0cfc95112b0a7841b38d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6209,6 +6255,27 @@
         "findings": [
           "MATCH: art. 184 c. 1 (p. 126) takes the pay 'in atto al 30 giugno'; c. 2 pays the quattordicesima 'con la retribuzione del mese di luglio'; the renewal of 5 June 2024 replaces only c. 6 (p. 17).",
           "UNVERIFIABLE by the text: the competence month and the exact day; the engine keeps June as the competence and the base, and pays it on the day of the ordinary July payslip."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-covelco",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The CO.VE.L.CO. worker contribution of arts. 38-42, 2018 text, pp. 51-52.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 40: 'l'aliquota a carico dei lavoratori [...] è fissata nella misura dello 0,10 per cento' of the 'retribuzioni corrisposte'; art. 41: withheld unless the worker refuses in writing; the bundle had no such fund."
         ]
       }
     ],
