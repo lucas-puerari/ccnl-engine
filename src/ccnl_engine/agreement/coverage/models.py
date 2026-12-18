@@ -39,6 +39,7 @@ from ccnl_engine.working_time.availability.models import IntermittentAvailabilit
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
+from ccnl_engine.working_time.training.models import PaidTraining
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 
@@ -140,7 +141,8 @@ class CCNLWorkRules(BaseModel):
     lavoro intermittente allowance; ``capability_basis`` the capabilities
     whose amount the CCNL hands to the employer; ``board_prices`` the price
     of the meals and lodging the worker takes; ``union_dues`` the share of
-    the base salary withheld on a signed delegation.
+    the base salary withheld on a signed delegation; ``paid_training`` the
+    training outside the shift paid out of the working time.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -173,6 +175,7 @@ class CCNLWorkRules(BaseModel):
     intermittent_availability: IntermittentAvailability | None = None
     board_prices: BoardPrices | None = None
     union_dues: UnionDues | None = None
+    paid_training: PaidTraining | None = None
 
 
 class CCNLCoverage(BaseModel):

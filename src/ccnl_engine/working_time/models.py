@@ -11,6 +11,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
 from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
 from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
 from ccnl_engine.working_time.overtime.quota import OvertimeExemptQuota
@@ -144,8 +145,7 @@ class TimeSupplements(BaseModel):
     (:class:`HourlyBaseMethod`).  The engine derives an hourly rate from it
     only when ``hourly_base_provenance`` is verified; otherwise the caller
     states the rate.  ``hourly_divisor_weekly_hours``, when set, is the
-    full-time week the divisor belongs to: an employment whose full-time
-    week differs is not derived (the CCNL sets another divisor for it),
+    full-time week of the divisor: another full-time week is not derived,
     unless ``week_divisors`` holds the divisor of its week.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
@@ -173,15 +173,16 @@ class TimeSupplements(BaseModel):
     counts ratei and ferie in 26ths (Pubblici esercizi art. 127 c. 3).
     ``overtime_bands`` is an ordered list of :class:`OvertimeBand` entries.
     All applicable bands accumulate (no "first match wins" truncation) unless
-    a CCNL-specific note says otherwise.  ``supplement_bands`` are the
-    supplements of ordinary night, holiday and shift work.
+    a CCNL note says otherwise; ``supplement_bands`` are the supplements of
+    ordinary night, holiday and shift work.
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
     ``supplementary_excess`` the rate of the part-time supplementary hours
     past a share of the agreed annual hours (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past a
     threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` the
-    yearly limits of the overtime and elastic hours (:class:`AnnualLimits`).
+    yearly limits of the overtime and elastic hours (:class:`AnnualLimits`);
+    ``elastic_allowance`` the allowance agreed in place of clause premiums.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -206,6 +207,7 @@ class TimeSupplements(BaseModel):
     supplementary_excess: SupplementaryExcess | None = None
     multiweek_excess: MultiweekExcess | None = None
     annual_limits: AnnualLimits | None = None
+    elastic_allowance: ElasticAllowance | None = None
 
     @model_validator(mode="after")
     def _distinct_weeks(self) -> Self:

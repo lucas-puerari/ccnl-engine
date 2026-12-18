@@ -145,9 +145,12 @@
       "discriminant": "mandatory apprentice training outside scheduled shift",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay training hours outside shift, without counting them in working-time total; check later agreements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_hours_text.py::test_a_worker_not_an_apprentice_has_no_such_hours",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
+      ],
+      "remediation": "Recheck work_rules.paid_training and the linked tests against the apprenticeship accord of 17 April 2012 art. 6 c. 3 (and art. 59 c. 5 of the 2010 text) when the text changes"
     },
     {
       "id": "apprenticeship_pay_progression",
@@ -420,9 +423,15 @@
       "discriminant": "new permanent hire without industry experience and above apprenticeship age",
       "rule": "ccnl/turismo-federalberghi:entry_level_pay",
       "calculation": "entry_level_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply one lower pay level for first twelve months and then actual classification; determine historical validity and legal constraints."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[first-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[eleventh-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_entry_pay_is_the_level_below_for_twelve_months[after-twelve-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_without_the_entry_pay_the_level_is_paid",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_entry_pay_text.py::test_the_lowest_level_keeps_its_pay"
+      ],
+      "remediation": "Recheck entry_pay (one level below for twelve months, art. 95 c. 1, p. 107) at the next renewal; the caller states Permanent.entry_pay for a permanent hire without specific experience in the comparto and past the apprenticeship age."
     },
     {
       "id": "equalisation_element_integrative_2024_2027_standard_award",
@@ -697,9 +706,16 @@
       "discriminant": "fast_fixed_term_voluntary",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow written enrollment at hiring for fixed-term hires over three months and employee-funded nonworking periods."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[hiring]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[july]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[end]",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_fixed_term_without_the_request_has_no_fast",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_a_term_of_three_months_cannot_join",
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_fixed_term_text.py::test_an_apprentice_is_enrolled"
+      ],
+      "remediation": "Recheck parameters.health_funds.fast.fixed_term_opt_in against art. 163 c. 3 of the ipotesi 5 luglio 2024 (p. 47) at the next renewal; the caller names fast in Employment.fund_opt_ins for the written request at the hiring; 'periodi dell'anno non lavorati' read as the months of the calendar year after the end, to recheck against the FAST regulation."
     },
     {
       "id": "health_funds_historical_fast_2008",
@@ -795,7 +811,7 @@
       "calculation": "hotel_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model special disability/death indemnity for uninsured hotel clerical staff; check OCR amounts."
+      "remediation": "Art. 229 (2010 p. 185, Titolo X aziende alberghiere; amounts read on the page image): clerical staff not insured by INAIL get the same protection, the employer insuring them or bearing the risk itself, with a 'massimale di almeno 7.746,85 euro per l'invalidità permanente e 5.164,57 euro per la morte' (15 and 10 million lire). The engine has no path for a lump-sum indemnity on permanent disability or death paid by the employer (WorkInjuryEvent pays the temporary-incapacity days only), and the indemnity is an insurance sum, not payroll. Needs an employer insurance-indemnity event (disability degree, death) with the CCNL floor and its tax treatment (art. 6 c. 2 TUIR, replacement income), then a test of both floors."
     },
     {
       "id": "hourly_pay_extras_four_hour_minimum",
@@ -1194,7 +1210,7 @@
       "calculation": "outsourced_hotel_cleaning_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply hotel contractor pay/health/board floor on successive contract changes when worker had six months stable assignment; excludes holiday villages/open-air complexes."
+      "remediation": "Art. 97 cc. 6-7 (2024 pp. 37-38): a hotel that contracts out the cleaning of rooms must require the contractor to apply to its former permanent employees a 'trattamento economico e normativo complessivamente non inferiore' to the CCNL Turismo, health fund and board and lodging included; c. 7 extends it to later changes of contractor for workers stably assigned for six months; c. 11 excludes holiday villages and open-air complexes. The duty binds the hotel and is checked in the contractor's payroll under another CCNL by an overall comparison, which a single-CCNL payroll run cannot make. Needs a cross-CCNL comparison of two runs (contractor CCNL vs Turismo level of the worker), out of the engine's scope today; the run of the contractor is already computable under its own CCNL."
     },
     {
       "id": "overtime_hotel_ordinary",
@@ -1418,9 +1434,18 @@
       "discriminant": "flexible_elastic_annual_indemnity",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model elected alternative annual indemnity to hourly premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[120]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_is_paid_by_monthly_quotas[150]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-allowance]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[moved-premium]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-allowance]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_allowance_replaces_the_one_and_a_half_percent[added-premium]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_the_thirteenth_pays_no_quota",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_elastic_allowance_text.py::test_an_allowance_below_120_euro_is_refused"
+      ],
+      "remediation": "Recheck work_rules.time_supplements.elastic_allowance against art. 76 c. 2 (p. 99) at the next renewal; the caller states the yearly amount agreed in Employment.elastic_clause_allowance; only the 1.5% leaves the bands (flexible 0, elastic 30%), the quota enters the TFR base and stays out of the hourly base (readings to confirm)."
     },
     {
       "id": "part_time_flexible_hours_premium",
@@ -1961,7 +1986,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model flex-bank weekly compensation and corresponding additional leave."
+      "remediation": "Art. 114 bis (2014 renewal pp. 15-17, untouched by the 2024 renewal; hotels, open-air complexes, ports and mountain huts; not permanent part-timers; 'in via sperimentale'): hours over 40 a week are compensated within 8 weeks, otherwise added to the permit pool of art. 111 and paid with the overtime premium; hours under 40 are recovered within 13 weeks, otherwise debited from the permits (at most 64 h a year from 2016); a 26-week programme adds 30 minutes of permit for each week beyond 13; a 52-week programme by company agreement up to 128 h. The engine has no multi-week ledger of a Turismo flexibility programme: FlexibilityWeekEvent credits a permit per week by band (LeaveRules.flexibility) but cannot settle the excess left after 8 weeks as permit plus overtime premium, nor debit the shortfall after 13 weeks. Needs a programme ledger carried in the opening balance (weeks, hours over and under, settlement deadlines), then a knowledge test with an 8-week window ending in an uncompensated excess."
     },
     {
       "id": "working_time_historical_2010_annual_bank_leave",
@@ -1974,9 +1999,9 @@
       "discriminant": "signed annual work-hour bank agreement",
       "rule": "ccnl/turismo-federalberghi:working_time",
       "calculation": "working_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect local agreement; model 128 annual permit hours and overtime premium/compensatory rest for hours exceeding annual average."
+      "remediation": "Abrogated by the renewal of 18 January 2014, art. 114 bis c. 12 (text 1, p. 17: \"Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati, fatti salvi gli accordi di secondo livello raggiunti in materia\"): the annual bank of hours and its 128 permit hours of art. 115 cc. 5-9 survive only in a company or inter-company agreement signed before that date, a second-level fact of the employer. Pointer: working_time_average_flexibility"
     },
     {
       "id": "working_time_historical_2010_extended_flex_leave",
@@ -1991,7 +2016,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute 116 annual paid-permit hours in extended schedule or one extra hour per qualifying fortnight; check overlap with 2014 reform."
+      "remediation": "Art. 114 c. 8 (2010) is abrogated by art. 114 bis c. 12 of the 2014 renewal ('Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati'): only c. 5 is left, the paid permits raised to 116 h a year for a worker on the extended 12/24-week flexibility. Needs a per-worker fact that the worker is on the extended programme (none exists: the permit pool of art. 111 is taken from the bundle for all workers) and the 116 h entitlement in LeaveRules keyed on it; then a test of the yearly permit accrual (116 / 12 a month)."
     }
   ]
 }
