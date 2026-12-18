@@ -55,6 +55,7 @@ def _run(category: WorkerCategory, subsector: str, month: int) -> PeriodResult:
     )
 
 
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("category", "expected"),
     [
@@ -118,6 +119,7 @@ def _bonus(result: PeriodResult) -> list[Decimal]:
     return [i.amount for i in result.pay_items if i.kind == "bonus_earning"]
 
 
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("category", "expected"),
     [
