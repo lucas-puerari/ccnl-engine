@@ -3981,7 +3981,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9e75923782b47f90ec850485388e4f41ce2309aac3b185c96bfc266d5bb94eac",
+      "source_hash": "b5eca6e77a6cfc92196b07fa5974c43c4ac3c2619c852fc8b28cdc05b5de19df",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/legno-arredamento-federlegno.json.gz",

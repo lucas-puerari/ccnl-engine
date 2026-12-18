@@ -1069,9 +1069,11 @@
       "discriminant": "impiegati_three_months",
       "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/impiegati_three_months per Art. 102 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_legno_higher_duties_text.py::test_the_month_pays_base_and_contingenza_of_the_higher_level[legno-arredamento-federlegno-impiegato]"
+      ],
+      "remediation": "Recheck art. 102 (at least the difference between the minimo tabellare plus contingenza of the two categories; passing after three months) at the next renewal; the passage is a new level the caller states"
     },
     {
       "id": "higher_duties_intermedi_three_months",
@@ -1084,9 +1086,11 @@
       "discriminant": "intermedi_three_months",
       "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/intermedi_three_months per Art. 86 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_legno_higher_duties_text.py::test_the_month_pays_base_and_contingenza_of_the_higher_level[legno-arredamento-federlegno-intermedio]"
+      ],
+      "remediation": "Recheck art. 86 (at least the difference between the minimo tabellare plus contingenza of the two categories; passing after three months) at the next renewal; the passage is a new level the caller states"
     },
     {
       "id": "higher_duties_operai",
