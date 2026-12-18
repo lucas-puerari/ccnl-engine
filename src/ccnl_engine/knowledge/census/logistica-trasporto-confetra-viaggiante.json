@@ -1645,9 +1645,11 @@
       "discriminant": "included_items (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.tfr_base",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.tfr_base but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_part_above_the_exemption_enters_the_tfr[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
     {
       "id": "termination_tfr_late_interest",
@@ -1739,9 +1741,14 @@
       "discriminant": "domestic (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_trasferta_of_art_62[6-None-None-logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_trasferta_of_art_62[6.5-23.80-31.94-logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_trasferta_of_art_62[18-43.16-62.49-logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_night_allowance_of_the_travelling_staff"
+      ],
+      "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
     {
       "id": "travel_allowance_flat_hours",
@@ -1784,9 +1791,12 @@
       "discriminant": "foreign (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_trasferta_of_art_62[12-35.02-45.05-logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_trasferta_of_art_62[24-43.16-62.49-logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
     {
       "id": "travel_allowance_g_outside_municipality",
