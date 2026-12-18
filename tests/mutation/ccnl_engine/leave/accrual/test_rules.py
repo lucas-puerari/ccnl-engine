@@ -323,6 +323,22 @@ def test_apprentice_shares_replace_the_ramp(half: bool | None, hours: Decimal) -
     assert (balance.accrued_twelfths, balance.exact) == (hours, True)
 
 
+@pytest.mark.parametrize(
+    ("shares", "hours"), [(True, Decimal(72)), (False, Decimal(0))]
+)
+def test_the_hours_are_whole_once_the_apprenticeship_is_over(
+    shares: bool, hours: Decimal
+) -> None:
+    """Commercio art. 53: 100% from the end, not the 2011 ramp again."""
+    update = {"apprentice_shares": (Decimal(0), Decimal("0.5"))} if shares else {}
+    rules = _RULES.model_copy(update={"permits": (_ROL.model_copy(update=update),)})
+    facts = _facts(hired_on=date(2024, 7, 1), apprenticeship_over=True)
+    account = accrue_month(LeaveAccount(), rules, facts)
+    (balance,) = [b for b in account.balances if b.bucket is LeaveBucket.ROL]
+
+    assert (balance.accrued_twelfths, balance.exact) == (hours, True)
+
+
 def test_apprentice_shares_are_shares() -> None:
     """Each share is between 0 and 1."""
     with pytest.raises(ValidationError):

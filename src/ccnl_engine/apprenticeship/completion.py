@@ -65,10 +65,11 @@ def training_end(
     """Return the last day of the training, once the months reach its length.
 
     Returns:
-        The stated end, or the end of the training months from the hire
-        moved by the qualifying suspensions; ``None`` while the months are
-        within the training and no end is stated, or when no single dated
-        track covers the level.
+        The stated end, also on a track of no set length (Commercio art. 53:
+        the caller knows the end of the plan), or the end of the training
+        months from the hire moved by the qualifying suspensions; ``None``
+        while the months are within the training and no end is stated, or
+        when no single track covers the level.
 
     Raises:
         MissingRequiredFactError: When the end or start needed to date it is unknown.
@@ -77,16 +78,16 @@ def training_end(
         t
         for t in ccnl.apprenticeship
         if isinstance(t, ApprenticeshipUnderClassification)
-        and t.training_months is not None
+        and (t.training_months is not None or apprentice.training_ends_on is not None)
         and level.code in t.destination_levels
         and (apprentice.track is None or apprentice.track == t.name)
     ]
     if len(tracks) != 1:
         return None
-    track = tracks[0]
-    assert track.training_months is not None
     if apprentice.training_ends_on is not None:
         return apprentice.training_ends_on
+    track = tracks[0]
+    assert track.training_months is not None
     if apprentice.months_elapsed < track.training_months:
         return None
     if (
