@@ -95,6 +95,7 @@ def _run(
     return {i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in result.pay_items}
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_apprentice_takes_the_percentage_on_the_hourly_its_and_evr() -> None:
     """Milano at 72%: ITS 163.30, EVR 35.08, riposi and Cassa on 1397.53."""
     pay = _run(_APPRENTICE)
