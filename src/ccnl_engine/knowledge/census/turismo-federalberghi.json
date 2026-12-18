@@ -284,9 +284,15 @@
       "discriminant": "small_hotels",
       "rule": "levels[].base_salary; small-hotels bundle",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 152 comma 2 against the text and link a marked test. Candidate tests (unmarked): test_the_small_hotels_pay_the_lower_table[4-1688.98-1695.69], test_the_small_hotels_pay_the_lower_table[7-1407.44-1412.60]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2024-07-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2025-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2026-05-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-04-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-11-01]"
+      ],
+      "remediation": "Recheck the linked tests against art. 152 c. 2 when the text changes"
     },
     {
       "id": "bilateral_funds_employer_nonpayment_060_edr",
