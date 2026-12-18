@@ -13,9 +13,11 @@
       "discriminant": "five_day_week",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.default_annual_days: match all amounts, scope and dates against text 0 p. 45; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "annual_leave_legacy_warehouse",
@@ -43,9 +45,11 @@
       "discriminant": "six_day_week",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.leave_rules.week_days_annual_days: match all amounts, scope and dates against text 0 p. 45; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_apprentice_artisan_profiles",
@@ -105,9 +109,11 @@
       "discriminant": "daily_divisor_five_days",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_twenty_two_days_of_ferie_and_a_divisor_of_22[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_daily_divisor_six_days",
@@ -120,9 +126,11 @@
       "discriminant": "daily_divisor_six_days",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules.week_days_methods: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_six_day_week_of_the_non_travelling_staff[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_general_2026_2027",
@@ -167,9 +175,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.hourly_divisor: match all amounts, scope and dates against text 0 p. 86; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_divisors_text.py::test_the_hourly_divisor_is_168[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_junior_cutoff",
