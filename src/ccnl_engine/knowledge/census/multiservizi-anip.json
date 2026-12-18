@@ -1,5 +1,1043 @@
 {
   "schema_version": 1,
   "ccnl_id": "multiservizi-anip",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_six_day",
+      "institute": "annual_leave",
+      "variant": "five_six_day",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 42"
+      },
+      "discriminant": "five_six_day",
+      "rule": "ccnl/multiservizi-anip:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "base_salary_anip_2025_levels",
+      "institute": "base_salary",
+      "variant": "anip_2025_levels",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 73"
+      },
+      "discriminant": "anip_2025_levels",
+      "rule": "ccnl/multiservizi-anip:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "base_salary_apprentice_grade",
+      "institute": "base_salary",
+      "variant": "apprentice_grade",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 12"
+      },
+      "discriminant": "apprentice_grade",
+      "rule": "ccnl/multiservizi-anip:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 19"
+      },
+      "discriminant": "hourly_daily_divisors",
+      "rule": "ccnl/multiservizi-anip:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "base_salary_ipca_2021_2024_balance",
+      "institute": "base_salary",
+      "variant": "ipca_2021_2024_balance",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 73"
+      },
+      "discriminant": "ipca_2021_2024_balance",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle coverage admits no ANIP IPCA consuntivo amount and holds the provisional July 2025 tranche. Obtain the ANIP-signed June 2025 balance or documented actual IPCA and effective date; add the conditional level minima with corresponding engine selection and a collected variant-specific test. Do not treat the illustrative 4.7% as actual."
+    },
+    {
+      "id": "base_salary_ipca_annual_2026",
+      "institute": "base_salary",
+      "variant": "ipca_annual_2026",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 73-bis"
+      },
+      "discriminant": "ipca_annual_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Authenticate ANIP agreement and 2025 forecast/actual IPCA figures; when the 2025 renewal clause applies and the differential is positive, calculate July 2026 increment on tabellare plus contingenza, add dated level minima and a collected discriminating pytest node. No ANIP amount is present in bundle coverage."
+    },
+    {
+      "id": "base_salary_painting_cohort_param125",
+      "institute": "base_salary",
+      "variant": "painting_cohort_param125",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "painting_cohort_param125",
+      "rule": "ccnl/multiservizi-anip:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "base_salary_school_health_param115",
+      "institute": "base_salary",
+      "variant": "school_health_param115",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "school_health_param115",
+      "rule": "ccnl/multiservizi-anip:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "bilateral_funds_onbsi_threshold_20_hours",
+      "institute": "bilateral_funds",
+      "variant": "onbsi_threshold_20_hours",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 66"
+      },
+      "discriminant": "onbsi_threshold_20_hours",
+      "rule": "ccnl/multiservizi-anip:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "board_lodging_free_accommodation",
+      "institute": "board_lodging",
+      "variant": "free_accommodation",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 25"
+      },
+      "discriminant": "free_accommodation",
+      "rule": "ccnl/multiservizi-anip:board_lodging",
+      "calculation": "board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 3"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/multiservizi-anip:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "duty_allowance_cash_handling",
+      "institute": "duty_allowance",
+      "variant": "cash_handling",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "cash_handling",
+      "rule": "ccnl/multiservizi-anip:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "duty_allowance_difficult_work",
+      "institute": "duty_allowance",
+      "variant": "difficult_work",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "difficult_work",
+      "rule": "ccnl/multiservizi-anip:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "duty_allowance_industrial_premises",
+      "institute": "duty_allowance",
+      "variant": "industrial_premises",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "industrial_premises",
+      "rule": "ccnl/multiservizi-anip:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "duty_allowance_radiation",
+      "institute": "duty_allowance",
+      "variant": "radiation",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "radiation",
+      "rule": "ccnl/multiservizi-anip:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "duty_allowance_underground",
+      "institute": "duty_allowance",
+      "variant": "underground",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "underground",
+      "rule": "ccnl/multiservizi-anip:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "fourteenth_month_global_accrual",
+      "institute": "fourteenth_month",
+      "variant": "global_accrual",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 21"
+      },
+      "discriminant": "global_accrual",
+      "rule": "ccnl/multiservizi-anip:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "health_funds_asim_hours_and_enrolment",
+      "institute": "health_funds",
+      "variant": "asim_hours_and_enrolment",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 69"
+      },
+      "discriminant": "asim_hours_and_enrolment",
+      "rule": "ccnl/multiservizi-anip:health_funds",
+      "calculation": "health_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_bereavement",
+      "institute": "leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_birth",
+      "institute": "leave",
+      "variant": "birth",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "birth",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_marriage_cohort",
+      "institute": "leave",
+      "variant": "marriage_cohort",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "marriage_cohort",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_rol_40_hours",
+      "institute": "leave",
+      "variant": "rol_40_hours",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 42"
+      },
+      "discriminant": "rol_40_hours",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_student_exams",
+      "institute": "leave",
+      "variant": "student_exams",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 37"
+      },
+      "discriminant": "student_exams",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_study_150_hours",
+      "institute": "leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 36"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_union_officers_paid",
+      "institute": "leave",
+      "variant": "union_officers_paid",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 61"
+      },
+      "discriminant": "union_officers_paid",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "leave_violence_90_plus_90",
+      "institute": "leave",
+      "variant": "violence_90_plus_90",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 52-bis"
+      },
+      "discriminant": "violence_90_plus_90",
+      "rule": "ccnl/multiservizi-anip:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "maternity_impiegate_four_months",
+      "institute": "maternity",
+      "variant": "impiegate_four_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 52"
+      },
+      "discriminant": "impiegate_four_months",
+      "rule": "ccnl/multiservizi-anip:maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "night_work_continuous_in_deferred_pay",
+      "institute": "night_work",
+      "variant": "continuous_in_deferred_pay",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 38"
+      },
+      "discriminant": "continuous_in_deferred_pay",
+      "rule": "ccnl/multiservizi-anip:night_work",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "overtime_day_night_holiday",
+      "institute": "overtime",
+      "variant": "day_night_holiday",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 38"
+      },
+      "discriminant": "day_night_holiday",
+      "rule": "ccnl/multiservizi-anip:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "overtime_part_time_supplementary_28",
+      "institute": "overtime",
+      "variant": "part_time_supplementary_28",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 33"
+      },
+      "discriminant": "part_time_supplementary_28",
+      "rule": "ccnl/multiservizi-anip:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "part_time_apprentice_minimum",
+      "institute": "part_time",
+      "variant": "apprentice_minimum",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 12"
+      },
+      "discriminant": "apprentice_minimum",
+      "rule": "ccnl/multiservizi-anip:part_time",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "part_time_elastic_placement",
+      "institute": "part_time",
+      "variant": "elastic_placement",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 33"
+      },
+      "discriminant": "elastic_placement",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#work_rules.time_supplements.overtime_bands[code=OT_CLAUSOLA_FLESSIBILE]",
+      "calculation": "src/ccnl_engine/working_time: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_multiservizi_elastic_clauses.py::test_elastic_clause_hours[elastica_collocazione-1.51-OT_CLAUSOLA_FLESSIBILE]"
+      ],
+      "remediation": "The bundle's 10% of global hourly pay and the premium-only test match the Filcams reproduction p. 50; authenticate the original CNEL deposit separately."
+    },
+    {
+      "id": "pension_fund_anip_joining_fee_5_16",
+      "institute": "pension_fund",
+      "variant": "anip_joining_fee_5_16",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 18"
+      },
+      "discriminant": "anip_joining_fee_5_16",
+      "rule": "ccnl/multiservizi-anip:pension_fund",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "pension_fund_anip_previambiente_contribution",
+      "institute": "pension_fund",
+      "variant": "anip_previambiente_contribution",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 54"
+      },
+      "discriminant": "anip_previambiente_contribution",
+      "rule": "ccnl/multiservizi-anip:pension_fund",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "pension_fund_historical_level_bases",
+      "institute": "pension_fund",
+      "variant": "historical_level_bases",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Appendice Articolo 54"
+      },
+      "discriminant": "historical_level_bases",
+      "rule": "ccnl/multiservizi-anip:pension_fund",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "quadri_allowance_monthly",
+      "institute": "quadri_allowance",
+      "variant": "monthly",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "monthly",
+      "rule": "ccnl/multiservizi-anip:quadri_allowance",
+      "calculation": "quadri_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "seniority_apprentice_time",
+      "institute": "seniority",
+      "variant": "apprentice_time",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8"
+      },
+      "discriminant": "apprentice_time",
+      "rule": "ccnl/multiservizi-anip:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "seniority_apprentice_transfer",
+      "institute": "seniority",
+      "variant": "apprentice_transfer",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 4"
+      },
+      "discriminant": "apprentice_transfer",
+      "rule": "ccnl/multiservizi-anip:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "seniority_impiegati",
+      "institute": "seniority",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 22"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/multiservizi-anip:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "seniority_impiegati_table",
+      "institute": "seniority",
+      "variant": "impiegati_table",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Appendice Articolo 22"
+      },
+      "discriminant": "impiegati_table",
+      "rule": "ccnl/multiservizi-anip:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "seniority_operai_sector",
+      "institute": "seniority",
+      "variant": "operai_sector",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 22"
+      },
+      "discriminant": "operai_sector",
+      "rule": "ccnl/multiservizi-anip:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "seniority_operai_table",
+      "institute": "seniority",
+      "variant": "operai_table",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Appendice Articolo 22"
+      },
+      "discriminant": "operai_table",
+      "rule": "ccnl/multiservizi-anip:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 11"
+      },
+      "discriminant": "fixed_term_comporto",
+      "rule": "ccnl/multiservizi-anip:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sickness_impiegati_5_7_months",
+      "institute": "sickness",
+      "variant": "impiegati_5_7_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 51"
+      },
+      "discriminant": "impiegati_5_7_months",
+      "rule": "ccnl/multiservizi-anip:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sickness_operai_180_270_days",
+      "institute": "sickness",
+      "variant": "operai_180_270_days",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 51"
+      },
+      "discriminant": "operai_180_270_days",
+      "rule": "ccnl/multiservizi-anip:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sickness_rolling_comporto",
+      "institute": "sickness",
+      "variant": "rolling_comporto",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 51"
+      },
+      "discriminant": "rolling_comporto",
+      "rule": "ccnl/multiservizi-anip:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sixth_day_work_premium",
+      "institute": "sixth_day_work",
+      "variant": "premium",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 30"
+      },
+      "discriminant": "premium",
+      "rule": "ccnl/multiservizi-anip:sixth_day_work",
+      "calculation": "sixth_day_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sunday_holiday_coincident_rest",
+      "institute": "sunday_holiday",
+      "variant": "coincident_rest",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 41"
+      },
+      "discriminant": "coincident_rest",
+      "rule": "ccnl/multiservizi-anip:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "sunday_holiday_shifted_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "shifted_rest_day",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 40"
+      },
+      "discriminant": "shifted_rest_day",
+      "rule": "ccnl/multiservizi-anip:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "termination_notice_change_of_contract",
+      "institute": "termination_notice",
+      "variant": "change_of_contract",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 4"
+      },
+      "discriminant": "change_of_contract",
+      "rule": "ccnl/multiservizi-anip:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_tenure",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_tenure",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 57"
+      },
+      "discriminant": "impiegati_levels_tenure",
+      "rule": "ccnl/multiservizi-anip:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 57"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/multiservizi-anip:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 8"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/multiservizi-anip:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "termination_notice_probation_end_month",
+      "institute": "termination_notice",
+      "variant": "probation_end_month",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 8"
+      },
+      "discriminant": "probation_end_month",
+      "rule": "ccnl/multiservizi-anip:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 55"
+      },
+      "discriminant": "included_elements",
+      "rule": "ccnl/multiservizi-anip:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "thirteenth_month_global_accrual",
+      "institute": "thirteenth_month",
+      "variant": "global_accrual",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 20"
+      },
+      "discriminant": "global_accrual",
+      "rule": "ccnl/multiservizi-anip:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "time_bank_multiperiod",
+      "institute": "time_bank",
+      "variant": "multiperiod",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 31"
+      },
+      "discriminant": "multiperiod",
+      "rule": "ccnl/multiservizi-anip:time_bank",
+      "calculation": "time_bank",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "transfer_allowance_family_status",
+      "institute": "transfer_allowance",
+      "variant": "family_status",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 29"
+      },
+      "discriminant": "family_status",
+      "rule": "ccnl/multiservizi-anip:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "union_dues_delegated_one_percent",
+      "institute": "union_dues",
+      "variant": "delegated_one_percent",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 61"
+      },
+      "discriminant": "delegated_one_percent",
+      "rule": "ccnl/multiservizi-anip:union_dues",
+      "calculation": "union_dues",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "work_interruption_operai_unannounced_70",
+      "institute": "work_interruption",
+      "variant": "operai_unannounced_70",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 34"
+      },
+      "discriminant": "operai_unannounced_70",
+      "rule": "ccnl/multiservizi-anip:work_interruption",
+      "calculation": "work_interruption",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "worker_category_apprentice_duration_current",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_current",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8, Durata"
+      },
+      "discriminant": "apprentice_duration_current",
+      "rule": "ccnl/multiservizi-anip:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "worker_category_level_two_first_18_months",
+      "institute": "worker_category",
+      "variant": "level_two_first_18_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "level_two_first_18_months",
+      "rule": "ccnl/multiservizi-anip:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "worker_category_machine_diameter_cohort",
+      "institute": "worker_category",
+      "variant": "machine_diameter_cohort",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 11"
+      },
+      "discriminant": "machine_diameter_cohort",
+      "rule": "ccnl/multiservizi-anip:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "worker_category_mixed_levels",
+      "institute": "worker_category",
+      "variant": "mixed_levels",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "mixed_levels",
+      "rule": "ccnl/multiservizi-anip:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "worker_category_new_sector_nine_months",
+      "institute": "worker_category",
+      "variant": "new_sector_nine_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "new_sector_nine_months",
+      "rule": "ccnl/multiservizi-anip:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "worker_category_prior_apprenticeship_periods",
+      "institute": "worker_category",
+      "variant": "prior_apprenticeship_periods",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8"
+      },
+      "discriminant": "prior_apprenticeship_periods",
+      "rule": "ccnl/multiservizi-anip:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "working_time_apprentice_training_paid",
+      "institute": "working_time",
+      "variant": "apprentice_training_paid",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8"
+      },
+      "discriminant": "apprentice_training_paid",
+      "rule": "ccnl/multiservizi-anip:working_time",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "working_time_discontinuous_forty_five",
+      "institute": "working_time",
+      "variant": "discontinuous_forty_five",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 32"
+      },
+      "discriminant": "discontinuous_forty_five",
+      "rule": "ccnl/multiservizi-anip:working_time",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    },
+    {
+      "id": "workplace_injury_operai_100",
+      "institute": "workplace_injury",
+      "variant": "operai_100",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 51"
+      },
+      "discriminant": "operai_100",
+      "rule": "ccnl/multiservizi-anip:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+    }
+  ]
 }
