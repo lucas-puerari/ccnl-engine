@@ -3641,7 +3641,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3ba7cd8d11a68ff87a1d0540d833c0758d3f0114fa2014147533e049447c6562",
+      "source_hash": "5b45d13664bbc20ba0e43873d149c1d81aa381164fd087a1dc1c9284a147fa10",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/funzioni-locali-aran.json.gz",
