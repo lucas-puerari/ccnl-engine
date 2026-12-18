@@ -176,7 +176,7 @@ def _posted(result: PeriodResult, account: str) -> Decimal:
         # the same quota (art. 30), on the same Sunday.
         (_ALIMENTARI, Decimal("2184.22"), 26, 2),
     ],
-    ids=["concia-quadro", "concia", "alimentari"],
+    ids=["concia-unic-quadro", "concia-unic", "alimentari-federalimentare"],
 )
 def test_the_clause_names_its_divisor_and_monthly_pay(
     ccnl: tuple[str, str], monthly: Decimal, divisor: int, days: int

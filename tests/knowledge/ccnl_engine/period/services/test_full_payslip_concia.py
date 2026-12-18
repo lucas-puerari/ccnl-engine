@@ -150,6 +150,7 @@ def _payment(index: int) -> ConciaPayment:
     )
 
 
+@pytest.mark.census("concia-unic")
 class TestEveryPayment:
     """Each of the thirteen payments pays the oracle month."""
 

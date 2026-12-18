@@ -1,5 +1,2226 @@
 {
   "schema_version": 1,
   "ccnl_id": "concia-unic",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_late_arrival",
+      "institute": "absence_deduction",
+      "variant": "late_arrival",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 74"
+      },
+      "discriminant": "late_arrival",
+      "rule": "ccnl/concia-unic:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement absence_deduction/late_arrival from Art. 74 and collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_apprentice_under_16",
+      "institute": "annual_leave",
+      "variant": "apprentice_under_16",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_under_16",
+      "rule": "ccnl/concia-unic:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/apprentice_under_16 from Art. 25 and collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_piecework",
+      "institute": "annual_leave",
+      "variant": "piecework",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 42"
+      },
+      "discriminant": "piecework",
+      "rule": "ccnl/concia-unic:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Value pieceworker leave using prior-month average earnings; collect a test."
+    },
+    {
+      "id": "annual_leave_seniority_bands",
+      "institute": "annual_leave",
+      "variant": "seniority_bands",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 42"
+      },
+      "discriminant": "seniority_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 42"
+      },
+      "discriminant": "termination_payout",
+      "rule": "ccnl/concia-unic:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/termination_payout from Art. 42 and collect variant-specific test."
+    },
+    {
+      "id": "assembly_leave_general",
+      "institute": "assembly_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 15"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/concia-unic:assembly_leave",
+      "calculation": "assembly_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for assembly_leave_general from Art. 15; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 50"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "base_salary_edr",
+      "institute": "base_salary",
+      "variant": "edr",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 45-46"
+      },
+      "discriminant": "edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[*].fixed_allowances[EDR].monthly",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 50"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.hourly_divisor.periods[0].value",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_hourly_divisor"
+      ],
+      "remediation": "Recheck 173 equals Art. 50."
+    },
+    {
+      "id": "base_salary_ipo",
+      "institute": "base_salary",
+      "variant": "ipo",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 46"
+      },
+      "discriminant": "ipo",
+      "rule": "ccnl/concia-unic:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for position-organizational allowance (IPO) in monthly and derived wages by level; collect a test."
+    },
+    {
+      "id": "base_salary_ipo_2026",
+      "institute": "base_salary",
+      "variant": "ipo_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "ipo_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[B1,C1,D1,E1,E2].fixed_allowances[IPO].monthly",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "base_salary_level_a_2026",
+      "institute": "base_salary",
+      "variant": "level_a_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_a_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[A].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for A in 2026."
+    },
+    {
+      "id": "base_salary_level_b1_2026",
+      "institute": "base_salary",
+      "variant": "level_b1_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_b1_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[B1].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for B1 in 2026."
+    },
+    {
+      "id": "base_salary_level_b2_2026",
+      "institute": "base_salary",
+      "variant": "level_b2_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_b2_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[B2].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for B2 in 2026."
+    },
+    {
+      "id": "base_salary_level_c1_2026",
+      "institute": "base_salary",
+      "variant": "level_c1_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_c1_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[C1].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_c1_salary_tranche3"
+      ],
+      "remediation": "Recheck C1 minimum 2234.82 EUR against Annex 1."
+    },
+    {
+      "id": "base_salary_level_c2_2026",
+      "institute": "base_salary",
+      "variant": "level_c2_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_c2_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[C2].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for C2 in 2026."
+    },
+    {
+      "id": "base_salary_level_d1_2026",
+      "institute": "base_salary",
+      "variant": "level_d1_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_d1_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[D1].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for D1 in 2026."
+    },
+    {
+      "id": "base_salary_level_d2_2026",
+      "institute": "base_salary",
+      "variant": "level_d2_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_d2_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[D2].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for D2 in 2026."
+    },
+    {
+      "id": "base_salary_level_e1_2026",
+      "institute": "base_salary",
+      "variant": "level_e1_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_e1_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[E1].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for E1 in 2026."
+    },
+    {
+      "id": "base_salary_level_e2_2026",
+      "institute": "base_salary",
+      "variant": "level_e2_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_e2_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[E2].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for E2 in 2026."
+    },
+    {
+      "id": "base_salary_level_e3_2026",
+      "institute": "base_salary",
+      "variant": "level_e3_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_e3_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[E3].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for E3 in 2026."
+    },
+    {
+      "id": "base_salary_level_f1_2026",
+      "institute": "base_salary",
+      "variant": "level_f1_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "level_f1_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[F1].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amount matches the table; collect a specific test for F1 in 2026."
+    },
+    {
+      "id": "base_salary_partial_month_operai",
+      "institute": "base_salary",
+      "variant": "partial_month_operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 51-52"
+      },
+      "discriminant": "partial_month_operai",
+      "rule": "ccnl/concia-unic:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/partial_month_operai from Art. 51-52 and collect variant-specific test."
+    },
+    {
+      "id": "base_salary_quadri_function",
+      "institute": "base_salary",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 45-46"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#levels[A].fixed_allowances[IND_FUNZIONE].monthly",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_a_ind_funzione"
+      ],
+      "remediation": "Recheck 25.82 EUR per month equals Art. 46."
+    },
+    {
+      "id": "base_salary_tranche_schedule",
+      "institute": "base_salary",
+      "variant": "tranche_schedule",
+      "source": {
+        "document_id": "renewal-2024",
+        "section": "Rinnovo parte economica"
+      },
+      "discriminant": "tranche_schedule",
+      "rule": "ccnl/concia-unic:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model dated 2024/2025/2026 base-pay tranches per grade and distinguish current rates; collect tests."
+    },
+    {
+      "id": "bilateral_funds_ltc_2026",
+      "institute": "bilateral_funds",
+      "variant": "ltc_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 57"
+      },
+      "discriminant": "ltc_2026",
+      "rule": "ccnl/concia-unic:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/ltc_2026 from renewal Art. 57 and collect variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_previmoda_contributions",
+      "institute": "bilateral_funds",
+      "variant": "previmoda_contributions",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 55-56"
+      },
+      "discriminant": "previmoda_contributions",
+      "rule": "ccnl/concia-unic:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/previmoda_contributions from Art. 55-56 and collect variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_previmoda_tfr_cohort",
+      "institute": "bilateral_funds",
+      "variant": "previmoda_tfr_cohort",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 56"
+      },
+      "discriminant": "previmoda_tfr_cohort",
+      "rule": "ccnl/concia-unic:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate enrolled-worker TFR transfer and contributions from enrolment month, by applicable cohort; collect a test."
+    },
+    {
+      "id": "bilateral_funds_sanimoda",
+      "institute": "bilateral_funds",
+      "variant": "sanimoda",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 57"
+      },
+      "discriminant": "sanimoda",
+      "rule": "ccnl/concia-unic:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/sanimoda from Art. 57 and collect variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_sanimoda_2026",
+      "institute": "bilateral_funds",
+      "variant": "sanimoda_2026",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 57"
+      },
+      "discriminant": "sanimoda_2026",
+      "rule": "ccnl/concia-unic:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bilateral_funds/sanimoda_2026 from renewal Art. 57 and collect variant-specific test."
+    },
+    {
+      "id": "board_lodging_travel_reimbursement",
+      "institute": "board_lodging",
+      "variant": "travel_reimbursement",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 54"
+      },
+      "discriminant": "travel_reimbursement",
+      "rule": "ccnl/concia-unic:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse actual reasonable board and lodging when travel necessitates them; use documented expenses and collect a test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 12"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/concia-unic:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for bonus_pdr_company from Art. 12; collect a variant-specific pytest node."
+    },
+    {
+      "id": "cash_allowance_impiegati",
+      "institute": "cash_allowance",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 52-54"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/concia-unic:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_allowance/impiegati from Art. 52-54 and collect variant-specific test."
+    },
+    {
+      "id": "damage_deduction_lost_equipment",
+      "institute": "damage_deduction",
+      "variant": "lost_equipment",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 75"
+      },
+      "discriminant": "lost_equipment",
+      "rule": "ccnl/concia-unic:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct culpable lost/damaged entrusted equipment under Art. 79 caps; collect a test."
+    },
+    {
+      "id": "damage_deduction_ten_percent_cap",
+      "institute": "damage_deduction",
+      "variant": "ten_percent_cap",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 79-80"
+      },
+      "discriminant": "ten_percent_cap",
+      "rule": "ccnl/concia-unic:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement damage_deduction/ten_percent_cap from Art. 79-80 and collect variant-specific test."
+    },
+    {
+      "id": "death_indemnity_survivors",
+      "institute": "death_indemnity",
+      "variant": "survivors",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 84-86"
+      },
+      "discriminant": "survivors",
+      "rule": "ccnl/concia-unic:death_indemnity",
+      "calculation": "death_indemnity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement death_indemnity/survivors from Art. 84-86 and collect variant-specific test."
+    },
+    {
+      "id": "disciplinary_fine_suspension",
+      "institute": "disciplinary_fine",
+      "variant": "suspension",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 81"
+      },
+      "discriminant": "suspension",
+      "rule": "ccnl/concia-unic:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Limit unpaid disciplinary suspension to three days; collect a test."
+    },
+    {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 79-80"
+      },
+      "discriminant": "three_hours",
+      "rule": "ccnl/concia-unic:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_fine/three_hours from Art. 79-80 and collect variant-specific test."
+    },
+    {
+      "id": "donated_leave_bank_company",
+      "institute": "donated_leave",
+      "variant": "bank_company",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Banca ore solidale"
+      },
+      "discriminant": "bank_company",
+      "rule": "ccnl/concia-unic:donated_leave",
+      "calculation": "donated_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement donated_leave/bank_company from renewal Banca ore solidale and collect variant-specific test."
+    },
+    {
+      "id": "education_leave_exam_and_study",
+      "institute": "education_leave",
+      "variant": "exam_and_study",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 65-69"
+      },
+      "discriminant": "exam_and_study",
+      "rule": "ccnl/concia-unic:education_leave",
+      "calculation": "education_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement education_leave/exam_and_study from Art. 65-69 and collect variant-specific test."
+    },
+    {
+      "id": "education_leave_other_courses",
+      "institute": "education_leave",
+      "variant": "other_courses",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 69"
+      },
+      "discriminant": "other_courses",
+      "rule": "ccnl/concia-unic:education_leave",
+      "calculation": "education_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement education_leave/other_courses from Art. 69 and collect variant-specific test."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 12"
+      },
+      "discriminant": "no_second_level",
+      "rule": "ccnl/concia-unic:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for equalisation_element_no_second_level from Art. 12; collect a variant-specific pytest node."
+    },
+    {
+      "id": "flexible_hours_averaged",
+      "institute": "flexible_hours",
+      "variant": "averaged",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 31"
+      },
+      "discriminant": "averaged",
+      "rule": "ccnl/concia-unic:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexible_hours/averaged from Art. 31 and collect variant-specific test."
+    },
+    {
+      "id": "higher_duties_current",
+      "institute": "higher_duties",
+      "variant": "current",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 27"
+      },
+      "discriminant": "current",
+      "rule": "ccnl/concia-unic:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply higher grade when higher duties are significant and continuous; collect a test."
+    },
+    {
+      "id": "higher_duties_promotion",
+      "institute": "higher_duties",
+      "variant": "promotion",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 28-29"
+      },
+      "discriminant": "promotion",
+      "rule": "ccnl/concia-unic:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/promotion from Art. 28-29 and collect variant-specific test."
+    },
+    {
+      "id": "interruption_pay_operai",
+      "institute": "interruption_pay",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 32"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/concia-unic:interruption_pay",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 32 for group 3 workers: pay interruptions up to 60 minutes per day, pay all presence hours if retained at the plant after longer interruptions, and handle recovery within one hour per day and 30 days; collect a variant-specific test."
+    },
+    {
+      "id": "late_payment_interest",
+      "institute": "late_payment",
+      "variant": "interest",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 51"
+      },
+      "discriminant": "interest",
+      "rule": "ccnl/concia-unic:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute interest for pay over ten days late, five percentage points above official discount rate; collect a test."
+    },
+    {
+      "id": "marriage_leave_general",
+      "institute": "marriage_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 62"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/concia-unic:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/general from Art. 62 and collect variant-specific test."
+    },
+    {
+      "id": "maternity_five_month_topup",
+      "institute": "maternity",
+      "variant": "five_month_topup",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 64-65"
+      },
+      "discriminant": "five_month_topup",
+      "rule": "ccnl/concia-unic:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/five_month_topup from Art. 64-65 and collect variant-specific test."
+    },
+    {
+      "id": "night_work_guardiani",
+      "institute": "night_work",
+      "variant": "guardiani",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 44"
+      },
+      "discriminant": "guardiani",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "night_work_hours_22_06",
+      "institute": "night_work",
+      "variant": "hours_22_06",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 31"
+      },
+      "discriminant": "hours_22_06",
+      "rule": "ccnl/concia-unic:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Identify night-work hours from 22:00 to 06:00, applying the proper category and shift premium; collect a test."
+    },
+    {
+      "id": "night_work_non_operai",
+      "institute": "night_work",
+      "variant": "non_operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "non_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "night_work_operai",
+      "institute": "night_work",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 44"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/concia-unic:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/discontinuous from Art. 44 and collect variant-specific test."
+    },
+    {
+      "id": "overtime_holiday_night",
+      "institute": "overtime",
+      "variant": "holiday_night",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "overtime_noncumulative",
+      "institute": "overtime",
+      "variant": "noncumulative",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "noncumulative",
+      "rule": "ccnl/concia-unic:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement highest-premium-wins except additive Sunday/holiday premiums for shift workers; collect a test."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 31"
+      },
+      "discriminant": "time_bank",
+      "rule": "ccnl/concia-unic:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track agreed banked hours and pay the overtime premium when worked; exclude maintenance and inventory; collect a test."
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_concia_weekly_overtime.py::test_weekday_event_crosses_weekly_tiers[47-4-51.00]"
+      ],
+      "remediation": "Recheck Art. 35: 15% for hours 41-48, 25% 49th, 35% thereafter."
+    },
+    {
+      "id": "overtime_weekly_threshold",
+      "institute": "overtime",
+      "variant": "weekly_threshold",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 31"
+      },
+      "discriminant": "weekly_threshold",
+      "rule": "ccnl/concia-unic:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate overtime after 40 actual weekly hours, excluding averaged flexible hours; collect a test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 58-59"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/concia-unic:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/bereavement from Art. 58-59 and collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_disabled_family",
+      "institute": "paid_leave",
+      "variant": "disabled_family",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 58-59"
+      },
+      "discriminant": "disabled_family",
+      "rule": "ccnl/concia-unic:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/disabled_family from Art. 58-59 and collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_domestic_violence",
+      "institute": "paid_leave",
+      "variant": "domestic_violence",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 65-69"
+      },
+      "discriminant": "domestic_violence",
+      "rule": "ccnl/concia-unic:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/domestic_violence from Art. 65-69 and collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_domestic_violence_extra_month",
+      "institute": "paid_leave",
+      "variant": "domestic_violence_extra_month",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 66"
+      },
+      "discriminant": "domestic_violence_extra_month",
+      "rule": "ccnl/concia-unic:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/domestic_violence_extra_month from renewal Art. 66 and collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_marrow_donation",
+      "institute": "paid_leave",
+      "variant": "marrow_donation",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 58-59"
+      },
+      "discriminant": "marrow_donation",
+      "rule": "ccnl/concia-unic:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/marrow_donation from Art. 58-59 and collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_marrow_donation_2024",
+      "institute": "paid_leave",
+      "variant": "marrow_donation_2024",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 58"
+      },
+      "discriminant": "marrow_donation_2024",
+      "rule": "ccnl/concia-unic:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/marrow_donation_2024 from renewal Art. 58 and collect variant-specific test."
+    },
+    {
+      "id": "paid_time_off_continuous_shifts",
+      "institute": "paid_time_off",
+      "variant": "continuous_shifts",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 40-41"
+      },
+      "discriminant": "continuous_shifts",
+      "rule": "ccnl/concia-unic:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/continuous_shifts from Art. 40-41 and collect variant-specific test."
+    },
+    {
+      "id": "paid_time_off_ex_holidays",
+      "institute": "paid_time_off",
+      "variant": "ex_holidays",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 40-41"
+      },
+      "discriminant": "ex_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: paid_time_off",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "paid_time_off_heavy_jobs",
+      "institute": "paid_time_off",
+      "variant": "heavy_jobs",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 40-41"
+      },
+      "discriminant": "heavy_jobs",
+      "rule": "ccnl/concia-unic:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/heavy_jobs from Art. 40-41 and collect variant-specific test."
+    },
+    {
+      "id": "paid_time_off_night_shift",
+      "institute": "paid_time_off",
+      "variant": "night_shift",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 41"
+      },
+      "discriminant": "night_shift",
+      "rule": "ccnl/concia-unic:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue proportional additional annual paid rest for semicon­tinuous night-shift workers; collect a test."
+    },
+    {
+      "id": "parental_leave_child_sickness",
+      "institute": "parental_leave",
+      "variant": "child_sickness",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 65-69"
+      },
+      "discriminant": "child_sickness",
+      "rule": "ccnl/concia-unic:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/child_sickness from Art. 65-69 and collect variant-specific test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 64-65"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "part_time_additional_hours",
+      "institute": "part_time",
+      "variant": "additional_hours",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 24"
+      },
+      "discriminant": "additional_hours",
+      "rule": "ccnl/concia-unic:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for part_time/additional_hours from Art. 24; collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_15_percent",
+      "institute": "part_time",
+      "variant": "elastic_15_percent",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 24"
+      },
+      "discriminant": "elastic_15_percent",
+      "rule": "ccnl/concia-unic:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_15_percent from renewal Art. 24 and collect variant-specific test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 24"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/concia-unic:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for part_time/proportional from Art. 24; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paternity_leave_ten_days",
+      "institute": "paternity_leave",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 64"
+      },
+      "discriminant": "ten_days",
+      "rule": "ccnl/concia-unic:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paternity_leave/ten_days from renewal Art. 64 and collect variant-specific test."
+    },
+    {
+      "id": "piecework_guarantee",
+      "institute": "piecework",
+      "variant": "guarantee",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 49"
+      },
+      "discriminant": "guarantee",
+      "rule": "ccnl/concia-unic:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/guarantee from Art. 49 and collect variant-specific test."
+    },
+    {
+      "id": "piecework_minimum_four_percent",
+      "institute": "piecework",
+      "variant": "minimum_four_percent",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 48-49"
+      },
+      "discriminant": "minimum_four_percent",
+      "rule": "ccnl/concia-unic:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/minimum_four_percent from Art. 48-49 and collect variant-specific test."
+    },
+    {
+      "id": "piecework_payouts",
+      "institute": "piecework",
+      "variant": "payouts",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 49"
+      },
+      "discriminant": "payouts",
+      "rule": "ccnl/concia-unic:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay approximately 90% advances on long-running piecework and final settlement on exit; collect a test."
+    },
+    {
+      "id": "piecework_senior_transition",
+      "institute": "piecework",
+      "variant": "senior_transition",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 49"
+      },
+      "discriminant": "senior_transition",
+      "rule": "ccnl/concia-unic:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/senior_transition from Art. 49 and collect variant-specific test."
+    },
+    {
+      "id": "probation_pay_operai",
+      "institute": "probation_pay",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 21"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/concia-unic:probation_pay",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for probation_pay/operai from Art. 21; collect a variant-specific pytest node."
+    },
+    {
+      "id": "probation_pay_qualified",
+      "institute": "probation_pay",
+      "variant": "qualified",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 21"
+      },
+      "discriminant": "qualified",
+      "rule": "ccnl/concia-unic:probation_pay",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for probation_pay/qualified from Art. 21; collect a variant-specific pytest node."
+    },
+    {
+      "id": "rest_break_women_minors",
+      "institute": "rest_break",
+      "variant": "women_minors",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "women_minors",
+      "rule": "ccnl/concia-unic:rest_break",
+      "calculation": "rest_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30-minute break and adjust shift premiums by 4 percentage points; collect a test."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/concia-unic:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for seniority/apprentice from Art. 25; collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_apprentice_accrual",
+      "institute": "seniority",
+      "variant": "apprentice_accrual",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "seniority_category_change",
+      "institute": "seniority",
+      "variant": "category_change",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 28-29"
+      },
+      "discriminant": "category_change",
+      "rule": "ccnl/concia-unic:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/category_change from Art. 28-29 and collect variant-specific test."
+    },
+    {
+      "id": "seniority_increments_by_level",
+      "institute": "seniority",
+      "variant": "increments_by_level",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 48-49"
+      },
+      "discriminant": "increments_by_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "shift_work_aged_transfer",
+      "institute": "shift_work",
+      "variant": "aged_transfer",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 36"
+      },
+      "discriminant": "aged_transfer",
+      "rule": "ccnl/concia-unic:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift_work/aged_transfer from Art. 36 and collect variant-specific test."
+    },
+    {
+      "id": "shift_work_average_for_absences",
+      "institute": "shift_work",
+      "variant": "average_for_absences",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 36"
+      },
+      "discriminant": "average_for_absences",
+      "rule": "ccnl/concia-unic:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift_work/average_for_absences from Art. 36 and collect variant-specific test."
+    },
+    {
+      "id": "shift_work_day_night",
+      "institute": "shift_work",
+      "variant": "day_night",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "day_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "sickness_comporto_seniority",
+      "institute": "sickness",
+      "variant": "comporto_seniority",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "comporto_seniority",
+      "rule": "ccnl/concia-unic:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 8/10/12-month seniority-dependent job-protection and accrual limits; collect a test."
+    },
+    {
+      "id": "sickness_disability_extended_comporto",
+      "institute": "sickness",
+      "variant": "disability_extended_comporto",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 60"
+      },
+      "discriminant": "disability_extended_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models 300/390/480 days but lacks variant-specific test; confirm limitations and add test."
+    },
+    {
+      "id": "sickness_disability_net_topup",
+      "institute": "sickness",
+      "variant": "disability_net_topup",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 60"
+      },
+      "discriminant": "disability_net_topup",
+      "rule": "ccnl/concia-unic:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/disability_net_topup from renewal Art. 60 and collect variant-specific test."
+    },
+    {
+      "id": "sickness_disability_therapy",
+      "institute": "sickness",
+      "variant": "disability_therapy",
+      "source": {
+        "document_id": "renewal-2024",
+        "section": "Art. 60"
+      },
+      "discriminant": "disability_therapy",
+      "rule": "ccnl/concia-unic:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model lifesaving-therapy suspension of comporto for up to three months, independently of extended disability protection; collect a test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 22"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/concia-unic:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for sickness/fixed_term from Art. 22; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_oncological_therapy",
+      "institute": "sickness",
+      "variant": "oncological_therapy",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "oncological_therapy",
+      "rule": "ccnl/concia-unic:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/oncological_therapy from Art. 60 and collect variant-specific test."
+    },
+    {
+      "id": "sickness_operai",
+      "institute": "sickness",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "sickness_quadri_impiegati",
+      "institute": "sickness",
+      "variant": "quadri_impiegati",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "quadri_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "sickness_severe_event",
+      "institute": "sickness",
+      "variant": "severe_event",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "severe_event",
+      "rule": "ccnl/concia-unic:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate employer half-net-pay continuation after standard payment for one severe continuing event; collect a test."
+    },
+    {
+      "id": "special_allowance_historical_ilp_nonabsorbable",
+      "institute": "special_allowance",
+      "variant": "historical_ilp_nonabsorbable",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 88"
+      },
+      "discriminant": "historical_ilp_nonabsorbable",
+      "rule": "ccnl/concia-unic:special_allowance",
+      "calculation": "special_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement special_allowance/historical_ilp_nonabsorbable from Art. 88 and collect variant-specific test."
+    },
+    {
+      "id": "standard_hours_discontinuous",
+      "institute": "standard_hours",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 43-44"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/concia-unic:standard_hours",
+      "calculation": "standard_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement standard_hours/discontinuous from Art. 43-44 and collect variant-specific test."
+    },
+    {
+      "id": "standard_hours_full_time",
+      "institute": "standard_hours",
+      "variant": "full_time",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 31"
+      },
+      "discriminant": "full_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: standard_hours",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "sunday_holiday_coincident_sunday",
+      "institute": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 38-39"
+      },
+      "discriminant": "coincident_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]"
+      ],
+      "remediation": "Recheck Art. 38 and Art. 50: Sunday holiday base monthly pay /25."
+    },
+    {
+      "id": "sunday_holiday_easter",
+      "institute": "sunday_holiday",
+      "variant": "easter",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 38-39"
+      },
+      "discriminant": "easter",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "sunday_holiday_holiday_and_sunday",
+      "institute": "sunday_holiday",
+      "variant": "holiday_and_sunday",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "holiday_and_sunday",
+      "rule": "ccnl/concia-unic:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 27% Sunday premium with compensatory rest and separate holiday premium; collect a test."
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 40-41"
+      },
+      "discriminant": "holiday_work",
+      "rule": "ccnl/concia-unic:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/holiday_work from Art. 40-41 and collect variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_shifted_rest",
+      "institute": "sunday_holiday",
+      "variant": "shifted_rest",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 31"
+      },
+      "discriminant": "shifted_rest",
+      "rule": "ccnl/concia-unic:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay holiday/holiday overtime when rescheduled rest lacks the required four-day notice; collect a test."
+    },
+    {
+      "id": "sunday_holiday_sunday",
+      "institute": "sunday_holiday",
+      "variant": "sunday",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 35"
+      },
+      "discriminant": "sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "suspension_pay_statutory",
+      "institute": "suspension_pay",
+      "variant": "statutory",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 33"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/concia-unic:suspension_pay",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model statutory suspension treatment and prevent cumulation with INPS wage supplementation; collect a test."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/concia-unic:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice from Art. 25 and collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 22"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/concia-unic:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for termination_notice/fixed_term from Art. 22; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_insolvency",
+      "institute": "termination_notice",
+      "variant": "insolvency",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 87"
+      },
+      "discriminant": "insolvency",
+      "rule": "ccnl/concia-unic:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain entitlement to notice pay in bankruptcy or business cessation; collect a test."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-C1-12-resignation-0-6-operaio]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-E2-13-dismissal-0-15-operaio]"
+      ],
+      "remediation": "Recheck Art. 83: 6 days at 12 months; also 15 days after one year."
+    },
+    {
+      "id": "termination_notice_quadri_impiegati",
+      "institute": "termination_notice",
+      "variant": "quadri_impiegati",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 83"
+      },
+      "discriminant": "quadri_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "termination_notice_qualifiche_speciali",
+      "institute": "termination_notice",
+      "variant": "qualifiche_speciali",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 83"
+      },
+      "discriminant": "qualifiche_speciali",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "termination_notice_serious_misconduct",
+      "institute": "termination_notice",
+      "variant": "serious_misconduct",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 82"
+      },
+      "discriminant": "serious_misconduct",
+      "rule": "ccnl/concia-unic:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/serious_misconduct from Art. 82 and collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_annual_accrual",
+      "institute": "termination_tfr",
+      "variant": "annual_accrual",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 84-86"
+      },
+      "discriminant": "annual_accrual",
+      "rule": "ccnl/concia-unic:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/annual_accrual from Art. 84-86 and collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_earnings_basis",
+      "institute": "termination_tfr",
+      "variant": "earnings_basis",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 84-86"
+      },
+      "discriminant": "earnings_basis",
+      "rule": "ccnl/concia-unic:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the precise clause, eligibility and payroll computation; collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_insolvency",
+      "institute": "termination_tfr",
+      "variant": "insolvency",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 87"
+      },
+      "discriminant": "insolvency",
+      "rule": "ccnl/concia-unic:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain accrued TFR entitlement in bankruptcy or business cessation; collect a test."
+    },
+    {
+      "id": "termination_tfr_quadri_transfer",
+      "institute": "termination_tfr",
+      "variant": "quadri_transfer",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 43-44"
+      },
+      "discriminant": "quadri_transfer",
+      "rule": "ccnl/concia-unic:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/quadri_transfer from Art. 43-44 and collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_second_advance",
+      "institute": "termination_tfr",
+      "variant": "second_advance",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 84-86"
+      },
+      "discriminant": "second_advance",
+      "rule": "ccnl/concia-unic:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/second_advance from Art. 84-86 and collect variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_discontinuous",
+      "institute": "thirteenth_month",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 44"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/concia-unic:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include regular discontinuous-duty hourly pay in thirteenth month; collect a test."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 51-52"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#parameters.additional_months.periods[0].value",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/services/test_full_payslip_concia.py::TestEveryPayment::test_the_year_has_twelve_months_and_the_tredicesima"
+      ],
+      "remediation": "Recheck 13 payments and a December month equal Art. 52."
+    },
+    {
+      "id": "thirteenth_month_piecework",
+      "institute": "thirteenth_month",
+      "variant": "piecework",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 52-54"
+      },
+      "discriminant": "piecework",
+      "rule": "ccnl/concia-unic:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/piecework from Art. 52-54 and collect variant-specific test."
+    },
+    {
+      "id": "transfer_allowance_individual_family",
+      "institute": "transfer_allowance",
+      "variant": "individual_family",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 55-56"
+      },
+      "discriminant": "individual_family",
+      "rule": "ccnl/concia-unic:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/individual_family from Art. 55-56 and collect variant-specific test."
+    },
+    {
+      "id": "travel_allowance_long_trip",
+      "institute": "travel_allowance",
+      "variant": "long_trip",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 52-54"
+      },
+      "discriminant": "long_trip",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.travel_allowance.long_mission_discount",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "travel_allowance_trips_over_12_hours",
+      "institute": "travel_allowance",
+      "variant": "trips_over_12_hours",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 52-54"
+      },
+      "discriminant": "trips_over_12_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 19"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/concia-unic:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for union_dues/delegated from Art. 19; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_officeholder",
+      "institute": "union_leave",
+      "variant": "officeholder",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 16"
+      },
+      "discriminant": "officeholder",
+      "rule": "ccnl/concia-unic:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for union_leave_officeholder from Art. 16; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_rlssa",
+      "institute": "union_leave",
+      "variant": "rlssa",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 88"
+      },
+      "discriminant": "rlssa",
+      "rule": "ccnl/concia-unic:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace Art. 88 older 40h+8h with the 2024 RLSSA size-tier hours; model company size and test."
+    },
+    {
+      "id": "union_leave_rlssa_2024",
+      "institute": "union_leave",
+      "variant": "rlssa_2024",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Art. 88"
+      },
+      "discriminant": "rlssa_2024",
+      "rule": "ccnl/concia-unic:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rlssa_2024 from renewal Art. 88 and collect variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 13"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/concia-unic:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for union_leave_rsu from Art. 13; collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_personal",
+      "institute": "unpaid_leave",
+      "variant": "personal",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 58-59"
+      },
+      "discriminant": "personal",
+      "rule": "ccnl/concia-unic:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/personal from Art. 58-59 and collect variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_public_office",
+      "institute": "unpaid_leave",
+      "variant": "public_office",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 17"
+      },
+      "discriminant": "public_office",
+      "rule": "ccnl/concia-unic:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for unpaid_leave/public_office from Art. 17; collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_union_office",
+      "institute": "unpaid_leave",
+      "variant": "union_office",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 17"
+      },
+      "discriminant": "union_office",
+      "rule": "ccnl/concia-unic:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and calculation for unpaid_leave_union_office from Art. 17; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_agile_equal_pay",
+      "institute": "worker_category",
+      "variant": "agile_equal_pay",
+      "source": {
+        "document_id": "filctem-2024-03-07",
+        "section": "Annex 2 Art. 9"
+      },
+      "discriminant": "agile_equal_pay",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parity with equivalent onsite employees and collect variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/concia-unic.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct erroneous underclassification periods: base Art. 25 p. 40 has three periods of 12 months for A–D1 (except E2: 10 months); bundle A uses 18, C1 uses 17, D1 uses 16 months; implement text-specific third-period full destination pay and collect test."
+    },
+    {
+      "id": "worker_category_apprentice_prior_service",
+      "institute": "worker_category",
+      "variant": "apprentice_prior_service",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_prior_service",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/apprentice_prior_service from Art. 25 and collect variant-specific test."
+    },
+    {
+      "id": "worker_category_b_c_profiles",
+      "institute": "worker_category",
+      "variant": "b_c_profiles",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "b_c_profiles",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map B/C job profiles to the correct level and associated minimum; collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_c_d_profiles",
+      "institute": "worker_category",
+      "variant": "c_d_profiles",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "c_d_profiles",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map C/D job profiles to the correct payroll grade; collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_d_e_profiles",
+      "institute": "worker_category",
+      "variant": "d_e_profiles",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "d_e_profiles",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map D/E job profiles to the right payroll grade; collect a test."
+    },
+    {
+      "id": "worker_category_d_profiles",
+      "institute": "worker_category",
+      "variant": "d_profiles",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "d_profiles",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map D job profiles and organizational positions to grade; collect a test."
+    },
+    {
+      "id": "worker_category_discontinuous",
+      "institute": "worker_category",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 44"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map discontinuous/custodial duties to E1, E2 or F as stated; collect a test."
+    },
+    {
+      "id": "worker_category_e_profiles",
+      "institute": "worker_category",
+      "variant": "e_profiles",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "e_profiles",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map E profiles to corresponding position and grade; collect a test."
+    },
+    {
+      "id": "worker_category_levels",
+      "institute": "worker_category",
+      "variant": "levels",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "levels",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/levels from Art. 26 and collect variant-specific test."
+    },
+    {
+      "id": "worker_category_operai_impiegati_quadri",
+      "institute": "worker_category",
+      "variant": "operai_impiegati_quadri",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 26"
+      },
+      "discriminant": "operai_impiegati_quadri",
+      "rule": "ccnl/concia-unic:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/operai_impiegati_quadri from Art. 26 and collect variant-specific test."
+    },
+    {
+      "id": "workplace_injury_job_protection",
+      "institute": "workplace_injury",
+      "variant": "job_protection",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "job_protection",
+      "rule": "ccnl/concia-unic:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Protect injury-related contractual accrual until clinical recovery or stabilization; collect a test."
+    },
+    {
+      "id": "workplace_injury_operai",
+      "institute": "workplace_injury",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b101-148617",
+        "section": "Art. 60"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/concia-unic:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the precise clause, eligibility and payroll computation; collect variant-specific test."
+    }
+  ]
 }
