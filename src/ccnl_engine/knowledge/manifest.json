@@ -4261,7 +4261,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ff3ca3882eff7f69104da953b43e0c0d502c4328b4b17d722a57ffb68455c3fe",
+      "source_hash": "5f9b7e40127002afbfe63fe94fb216a7712439146e8c98891a801bf545ea95f8",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/ooss-unsic-confsal.json.gz",
