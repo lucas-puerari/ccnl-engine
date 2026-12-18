@@ -47,9 +47,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 259 and confirm the reading for all"
+      "remediation": "Art. 259: employers and workers pay contributi di assistenza contrattuale collected through an INPS-type institute (L. 311/1973); the annual measures are left to separate agreements and regulations, not in the sources. The engine computes nothing: obtain the agreement fixing the rates and model it as a contractual fund"
     },
     {
       "id": "assistance_contribution_apprentice",
@@ -349,9 +349,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:contract_renewal_arrears",
       "calculation": "contract_renewal_arrears",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 4 and confirm the reading for all"
+      "remediation": "Art. 4: without a renewal, six months after the expiry (31 March 2027) or after the platform, an indennità di vacanza contrattuale for fourteen months: 30% of the forecast IPCA net of imported energy on the minimi and the ex contingenza, renewed year by year, absorbable only by advances on future increases. The engine has no vacancy element; it cannot arise before 1 October 2027"
     },
     {
       "id": "contractual_funds_all",
