@@ -1797,9 +1797,11 @@
       "discriminant": "seasonal_hotel_open_ended",
       "rule": "ccnl/turismo-federalberghi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add seasonal-hotel discriminator and fifteen-day notice computation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_seasonal_notice_text.py::test_a_seasonal_business_gives_fifteen_days[seasonal]"
+      ],
+      "remediation": "Recheck work_rules.notice.seasonal_bands against arts. 210 and 261 (15 days for the open-ended staff of a seasonal business) at the next renewal; the employer states the seasonal business with the option seasonal_business"
     },
     {
       "id": "thirteenth_month_daily_26ths_fraction_2024",
