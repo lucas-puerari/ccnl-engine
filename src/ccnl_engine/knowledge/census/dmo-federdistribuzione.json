@@ -1,5 +1,2180 @@
 {
   "schema_version": 1,
   "ccnl_id": "dmo-federdistribuzione",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_commission",
+      "institute": "annual_leave",
+      "variant": "commission",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 144"
+      },
+      "discriminant": "commission",
+      "rule": "ccnl/dmo-federdistribuzione:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement commission-earner leave averaging based on colleagues or own preceding 12 months and substitute commission."
+    },
+    {
+      "id": "annual_leave_fraction_15_days",
+      "institute": "annual_leave",
+      "variant": "fraction_15_days",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 187"
+      },
+      "discriminant": "fraction_15_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_dmo_ferie_fraction.py::test_the_january_fraction_of_a_hire[fifteen-days]"
+      ],
+      "remediation": "Recheck 15-day threshold."
+    },
+    {
+      "id": "annual_leave_general",
+      "institute": "annual_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 142"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 26 working days annually with Monday–Saturday week and holiday exclusion."
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 83"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific part-time vertical/mixed month alternation leave test."
+    },
+    {
+      "id": "annual_leave_recall_travel",
+      "institute": "annual_leave",
+      "variant": "recall_travel",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 146"
+      },
+      "discriminant": "recall_travel",
+      "rule": "ccnl/dmo-federdistribuzione:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse travel costs after employer recalls worker from annual leave and on return."
+    },
+    {
+      "id": "annual_leave_sales_operator_week",
+      "institute": "annual_leave",
+      "variant": "sales_operator_week",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 4"
+      },
+      "discriminant": "sales_operator_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test operator five-day or four-full/two-half workweek when calculating 26 annual leave days."
+    },
+    {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 145"
+      },
+      "discriminant": "termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test monthly accrual on termination and cash out at actual monthly pay /26."
+    },
+    {
+      "id": "apprentice_pay_first_level",
+      "institute": "apprentice_pay",
+      "variant": "first_level",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 61 bis"
+      },
+      "discriminant": "first_level",
+      "rule": "ccnl/dmo-federdistribuzione:apprentice_pay",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement first-level 50/65/70% pay on employer hours beyond training, plus 12-month post-qualification underlevel."
+    },
+    {
+      "id": "apprentice_pay_ordinary",
+      "institute": "apprentice_pay",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 46"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.apprenticeship_rules",
+      "calculation": "apprentice_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect ordinary apprentice half-duration and sixth-level exception test."
+    },
+    {
+      "id": "apprentice_pay_standard_duration",
+      "institute": "apprentice_pay",
+      "variant": "standard_duration",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 57"
+      },
+      "discriminant": "standard_duration",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.apprenticeship_rules",
+      "calculation": "apprentice_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test ordinary 36-month II–V and 24-month VI apprenticeship periods determining half-duration pay steps."
+    },
+    {
+      "id": "apprentice_pay_tabella_b",
+      "institute": "apprentice_pay",
+      "variant": "tabella_b",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 61 Tabella B"
+      },
+      "discriminant": "tabella_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.apprenticeship_rules",
+      "calculation": "apprentice_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_tabella_b_profiles.py::test_the_long_profile_halves_its_own_duration[IV-tabella_b_42_mesi-21-V-dmo-federdistribuzione]"
+      ],
+      "remediation": "Recheck 42/48-month tracks and paid level."
+    },
+    {
+      "id": "apprentice_pay_third_level",
+      "institute": "apprentice_pay",
+      "variant": "third_level",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 61 bis"
+      },
+      "discriminant": "third_level",
+      "rule": "ccnl/dmo-federdistribuzione:apprentice_pay",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement third-level training-curriculum hours and pay-level progression."
+    },
+    {
+      "id": "apprentice_sickness_carenza_and_hospital",
+      "institute": "apprentice_sickness",
+      "variant": "carenza_and_hospital",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 47"
+      },
+      "discriminant": "carenza_and_hospital",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.apprentice_sickness_rules",
+      "calculation": "apprentice_sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test six events yearly, probation eligibility and hospital period at 60%."
+    },
+    {
+      "id": "base_salary_commission_floor",
+      "institute": "base_salary",
+      "variant": "commission_floor",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 201"
+      },
+      "discriminant": "commission_floor",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.commission_guarantee",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test monthly top-up to 105% of national base."
+    },
+    {
+      "id": "base_salary_contingency_and_actual_pay",
+      "institute": "base_salary",
+      "variant": "contingency_and_actual_pay",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 189-192"
+      },
+      "discriminant": "contingency_and_actual_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify fixed contingency table and actual pay inclusion/exclusion of continuous versus extraordinary elements."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisor",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 79-80"
+      },
+      "discriminant": "daily_hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify part-time daily divisor 26 and hourly full-time pay divided by Art. 194 divisor."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 193-194"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test daily divisor 26, hourly 168/182/195 by normal weekly schedule."
+    },
+    {
+      "id": "base_salary_employer_suspension",
+      "institute": "base_salary",
+      "variant": "employer_suspension",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 185"
+      },
+      "discriminant": "employer_suspension",
+      "rule": "ccnl/dmo-federdistribuzione:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay actual wages during employer-caused work stoppage except force majeure."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 100"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/dmo-federdistribuzione:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher level while assigned higher duties; make permanent after 3–6 months by level."
+    },
+    {
+      "id": "base_salary_minimum_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "minimum_levels_2026_2027",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 11"
+      },
+      "discriminant": "minimum_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect level-by-level salary test for November 2026 and February 2027 plus fixed contingency and VII EUR 5.16."
+    },
+    {
+      "id": "base_salary_national_terzo",
+      "institute": "base_salary",
+      "variant": "national_terzo",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art.199"
+      },
+      "discriminant": "national_terzo",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for EUR 2.07 only where provincial element absent."
+    },
+    {
+      "id": "base_salary_personal_excess",
+      "institute": "base_salary",
+      "variant": "personal_excess",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 102"
+      },
+      "discriminant": "personal_excess",
+      "rule": "ccnl/dmo-federdistribuzione:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry forward nonabsorbable personal excess after promotion where previous pay exceeds new minimum."
+    },
+    {
+      "id": "base_salary_quadro_function",
+      "institute": "base_salary",
+      "variant": "quadro_function",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 113"
+      },
+      "discriminant": "quadro_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels.Q.fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify aggregate EUR 260.76 on 14 months and absorbibility."
+    },
+    {
+      "id": "base_salary_sales_operator",
+      "institute": "base_salary",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 15"
+      },
+      "discriminant": "sales_operator",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test sales operator I/II category minimum and monthly commission averaging."
+    },
+    {
+      "id": "base_salary_support_contract",
+      "institute": "base_salary",
+      "variant": "support_contract",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 70"
+      },
+      "discriminant": "support_contract",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.support_contract",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify first six months -2 levels, remaining six -1, subsequent 24 months -1 and VI special case."
+    },
+    {
+      "id": "base_salary_table_tranches",
+      "institute": "base_salary",
+      "variant": "table_tranches",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 196"
+      },
+      "discriminant": "table_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test November 2026 and February 2027 increases by level including sales operators."
+    },
+    {
+      "id": "bereavement_leave_family",
+      "institute": "bereavement_leave",
+      "variant": "family",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 151"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/dmo-federdistribuzione:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three paid days per year for death or grave illness of specified family."
+    },
+    {
+      "id": "bilateral_funds_ebidim",
+      "institute": "bilateral_funds",
+      "variant": "ebidim",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 18"
+      },
+      "discriminant": "ebidim",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify employer 0.10% and worker 0.05% on base plus contingenza for fourteen months and nonpayment EDR 0.30%."
+    },
+    {
+      "id": "bilateral_funds_est_non_quadri",
+      "institute": "bilateral_funds",
+      "variant": "est_non_quadri",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 19"
+      },
+      "discriminant": "est_non_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect fund-specific test of employer EUR 13, worker EUR 2 and nonpayment EDR EUR 16 for 14 months."
+    },
+    {
+      "id": "bilateral_funds_quadrifor",
+      "institute": "bilateral_funds",
+      "variant": "quadrifor",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 114"
+      },
+      "discriminant": "quadrifor",
+      "rule": "ccnl/dmo-federdistribuzione:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual QUADRIFOR employee EUR 25 and employer EUR 50 contributions."
+    },
+    {
+      "id": "bilateral_funds_quas_quadri",
+      "institute": "bilateral_funds",
+      "variant": "quas_quadri",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 20"
+      },
+      "discriminant": "quas_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of employer EUR 390 annually in 2026, worker EUR 56 and nonpayment EDR EUR 37."
+    },
+    {
+      "id": "bilateral_funds_sanimpresa_rome",
+      "institute": "bilateral_funds",
+      "variant": "sanimpresa_rome",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Dichiarazione Cassa SANIMPRESA"
+      },
+      "discriminant": "sanimpresa_rome",
+      "rule": "ccnl/dmo-federdistribuzione:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Rome/Province Sanimpresa omitted-fund EDR: annual employer contribution /12 plus EUR 5, for 14 months."
+    },
+    {
+      "id": "board_lodging_combined",
+      "institute": "board_lodging",
+      "variant": "combined",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 213"
+      },
+      "discriminant": "combined",
+      "rule": "ccnl/dmo-federdistribuzione:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement combined board/lodging 50%, board two meals 1/3, one meal 1/4, lodging 1/5 unless provincial rules."
+    },
+    {
+      "id": "bonus_commissions_sales_operator",
+      "institute": "bonus_commissions",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 17"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/dmo-federdistribuzione:bonus_commissions",
+      "calculation": "bonus_commissions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sales commissions on successful direct and indirect business, paid following month."
+    },
+    {
+      "id": "cashier_allowance_cashier",
+      "institute": "cashier_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 202"
+      },
+      "discriminant": "cashier",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#levels[*].fixed_allowances",
+      "calculation": "cashier_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_the_cashier_is_paid_five_percent_of_the_paga_base[dmo-federdistribuzione-IV]"
+      ],
+      "remediation": "Recheck cash custody and responsibility precondition."
+    },
+    {
+      "id": "company_supplement_sales_operators",
+      "institute": "company_supplement",
+      "variant": "sales_operators",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 28"
+      },
+      "discriminant": "sales_operators",
+      "rule": "ccnl/dmo-federdistribuzione:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales-operator company premium 10% guaranteed minimum where more than seven operators."
+    },
+    {
+      "id": "contractual_assistance_unspecified_rate",
+      "institute": "contractual_assistance",
+      "variant": "unspecified_rate",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 239"
+      },
+      "discriminant": "unspecified_rate",
+      "rule": "ccnl/dmo-federdistribuzione:contractual_assistance",
+      "calculation": "contractual_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain separate annual contribution agreement/rate before computing employer and worker contributions."
+    },
+    {
+      "id": "contractual_vacancy_after_expiry",
+      "institute": "contractual_vacancy",
+      "variant": "after_expiry",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 4"
+      },
+      "discriminant": "after_expiry",
+      "rule": "ccnl/dmo-federdistribuzione:contractual_vacancy",
+      "calculation": "contractual_vacancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30% of current IPCA excluding imported energy applied to minimum plus contingenza; starts after six months without renewal (not before October 2027)."
+    },
+    {
+      "id": "disability_leave_accrual",
+      "institute": "disability_leave",
+      "variant": "accrual",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 159"
+      },
+      "discriminant": "accrual",
+      "rule": "ccnl/dmo-federdistribuzione:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue leave and 13th/14th during eligible disability-related paid leave."
+    },
+    {
+      "id": "disability_leave_inps",
+      "institute": "disability_leave",
+      "variant": "inps",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 159"
+      },
+      "discriminant": "inps",
+      "rule": "ccnl/dmo-federdistribuzione:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement two hourly paid daily breaks under age 3 or three INPS-indemnified days monthly after age 3."
+    },
+    {
+      "id": "fourteenth_month_commission_and_cohort",
+      "institute": "fourteenth_month",
+      "variant": "commission_and_cohort",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 205"
+      },
+      "discriminant": "commission_and_cohort",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 12-month commission average and legacy employees already receiving extra months."
+    },
+    {
+      "id": "fourteenth_month_ordinary",
+      "institute": "fourteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 205"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test July payment based on June 30 actual pay and special existing extra-payment cohort."
+    },
+    {
+      "id": "gender_violence_leave_additional_90_days",
+      "institute": "gender_violence_leave",
+      "variant": "additional_90_days",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 15 bis"
+      },
+      "discriminant": "additional_90_days",
+      "rule": "ccnl/dmo-federdistribuzione:gender_violence_leave",
+      "calculation": "gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer-funded extension for eligible protected employees."
+    },
+    {
+      "id": "gender_violence_leave_statutory_90_days",
+      "institute": "gender_violence_leave",
+      "variant": "statutory_90_days",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 15 bis"
+      },
+      "discriminant": "statutory_90_days",
+      "rule": "ccnl/dmo-federdistribuzione:gender_violence_leave",
+      "calculation": "gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer-advanced INPS offset, hourly/daily units, accrual of leave, permits, extra months and TFR."
+    },
+    {
+      "id": "leave_permits_apprentice_ramp",
+      "institute": "leave_permits",
+      "variant": "apprentice_ramp",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 45"
+      },
+      "discriminant": "apprentice_ramp",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
+      "calculation": "leave_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test apprentice half-duration 50% ROL then 100% after qualification."
+    },
+    {
+      "id": "leave_permits_ex_holidays_rol",
+      "institute": "leave_permits",
+      "variant": "ex_holidays_rol",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 141"
+      },
+      "discriminant": "ex_holidays_rol",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "calculation": "leave_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 32 ex-holiday hours, 56/72 ROL by employer size, eligibility ramp and June deadline."
+    },
+    {
+      "id": "leave_permits_flexibility",
+      "institute": "leave_permits",
+      "variant": "flexibility",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 122"
+      },
+      "discriminant": "flexibility",
+      "rule": "ccnl/dmo-federdistribuzione:leave_permits",
+      "calculation": "leave_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Credit 45 or 70 minutes additional permits per qualifying flexible-workweek."
+    },
+    {
+      "id": "leave_permits_maternity_accrual",
+      "institute": "leave_permits",
+      "variant": "maternity_accrual",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 180"
+      },
+      "discriminant": "maternity_accrual",
+      "rule": "ccnl/dmo-federdistribuzione:leave_permits",
+      "calculation": "leave_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue paid permit hours during maternity leave effective November 2025."
+    },
+    {
+      "id": "leave_permits_part_time",
+      "institute": "leave_permits",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 82"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
+      "calculation": "leave_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify pro-rata statutory/contractual hours under Art. 77."
+    },
+    {
+      "id": "leave_permits_reduced_workweek",
+      "institute": "leave_permits",
+      "variant": "reduced_workweek",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 118-119"
+      },
+      "discriminant": "reduced_workweek",
+      "rule": "ccnl/dmo-federdistribuzione:leave_permits",
+      "calculation": "leave_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct 36 or 72 annual paid-permit hours for elected 39/38-hour schedules; apply sales-format 38-hour schedule."
+    },
+    {
+      "id": "leave_permits_sales_operators",
+      "institute": "leave_permits",
+      "variant": "sales_operators",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 6"
+      },
+      "discriminant": "sales_operators",
+      "rule": "ccnl/dmo-federdistribuzione:leave_permits",
+      "calculation": "leave_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four abolished-holiday days plus nine additional paid days for operators."
+    },
+    {
+      "id": "leave_permits_tenure_ramp",
+      "institute": "leave_permits",
+      "variant": "tenure_ramp",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 141"
+      },
+      "discriminant": "tenure_ramp",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.permits",
+      "calculation": "leave_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 0/50/100% ROL for post-March 2011 hires at 0/2/4 years."
+    },
+    {
+      "id": "marriage_leave_general",
+      "institute": "marriage_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 153"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/dmo-federdistribuzione:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 calendar days at actual pay outside probation."
+    },
+    {
+      "id": "maternity_leave_accrual",
+      "institute": "maternity_leave",
+      "variant": "accrual",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 180"
+      },
+      "discriminant": "accrual",
+      "rule": "ccnl/dmo-federdistribuzione:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue seniority, 13th, 14th, holiday, permits and TFR while on maternity leave."
+    },
+    {
+      "id": "maternity_leave_net_top_up",
+      "institute": "maternity_leave",
+      "variant": "net_top_up",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 180"
+      },
+      "discriminant": "net_top_up",
+      "rule": "ccnl/dmo-federdistribuzione:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 80% INPS advance plus employer integration to 100% net, with paid permits accrual from November 2025."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 134"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_dmo_ordinary_premiums.py::test_the_night_premium_is_on_the_actual_pay"
+      ],
+      "remediation": "Recheck actual-pay base and 15%."
+    },
+    {
+      "id": "nursing_breaks_inps",
+      "institute": "nursing_breaks",
+      "variant": "inps",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 182"
+      },
+      "discriminant": "inps",
+      "rule": "ccnl/dmo-federdistribuzione:nursing_breaks",
+      "calculation": "nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement INPS-reimbursed paid nursing breaks one or two hours/day and twins."
+    },
+    {
+      "id": "overtime_banked_hours",
+      "institute": "overtime",
+      "variant": "banked_hours",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 123"
+      },
+      "discriminant": "banked_hours",
+      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Liquidate unrecovered banked overtime by next December at corresponding overtime rate."
+    },
+    {
+      "id": "overtime_commission",
+      "institute": "overtime",
+      "variant": "commission",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 132"
+      },
+      "discriminant": "commission",
+      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Average commissions over last six calendar months for overtime premium base."
+    },
+    {
+      "id": "overtime_director_exception",
+      "institute": "overtime",
+      "variant": "director_exception",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 129"
+      },
+      "discriminant": "director_exception",
+      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude ordinary director extra hours, retaining Sunday/night/holiday special premiums."
+    },
+    {
+      "id": "overtime_discontinuous_45h",
+      "institute": "overtime",
+      "variant": "discontinuous_45h",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 130"
+      },
+      "discriminant": "discontinuous_45h",
+      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 45-hour normal workweek only to specified discontinuous occupations."
+    },
+    {
+      "id": "overtime_flexible_workweek",
+      "institute": "overtime",
+      "variant": "flexible_workweek",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 122"
+      },
+      "discriminant": "flexible_workweek",
+      "rule": "ccnl/dmo-federdistribuzione:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track flexible hours and compensate unrecovered hours at Art. 132 overtime rates."
+    },
+    {
+      "id": "overtime_fuel_station_workweek",
+      "institute": "overtime",
+      "variant": "fuel_station_workweek",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 115"
+      },
+      "discriminant": "fuel_station_workweek",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 45-hour fuel-station normal week versus 40-hour motorway station week."
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 132"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect overnight overtime test, 22-06, excluding regular shifts."
+    },
+    {
+      "id": "overtime_ordinary_weekday",
+      "institute": "overtime",
+      "variant": "ordinary_weekday",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 132"
+      },
+      "discriminant": "ordinary_weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 15% for hours 41-48 and 20% after 48; premium on normal pay."
+    },
+    {
+      "id": "overtime_reduced_workweek",
+      "institute": "overtime",
+      "variant": "reduced_workweek",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 120"
+      },
+      "discriminant": "reduced_workweek",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Apply overtime premium to hours above contractual 38/39 until normal 40-hour threshold."
+    },
+    {
+      "id": "overtime_sunday_holiday",
+      "institute": "overtime",
+      "variant": "sunday_holiday",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 132"
+      },
+      "discriminant": "sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 30% festive and Sunday overtime premium on normal hourly pay."
+    },
+    {
+      "id": "parental_leave_accrual",
+      "institute": "parental_leave",
+      "variant": "accrual",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 181"
+      },
+      "discriminant": "accrual",
+      "rule": "ccnl/dmo-federdistribuzione:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue leave, paid permits and additional months during parental leave; exclude presence-linked accessories."
+    },
+    {
+      "id": "parental_leave_inps_80_percent",
+      "institute": "parental_leave",
+      "variant": "inps_80_percent",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 181"
+      },
+      "discriminant": "inps_80_percent",
+      "rule": "ccnl/dmo-federdistribuzione:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory advance/offset for three nontransferable months at 30%, three at 80%, subject to ages and income."
+    },
+    {
+      "id": "part_time_elastic_annual_allowance",
+      "institute": "part_time",
+      "variant": "elastic_annual_allowance",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 86"
+      },
+      "discriminant": "elastic_annual_allowance",
+      "rule": "ccnl/dmo-federdistribuzione:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly instalments of >=155 EUR annual allowance instead of 1.5% elastic premium."
+    },
+    {
+      "id": "part_time_elastic_extension",
+      "institute": "part_time",
+      "variant": "elastic_extension",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 86"
+      },
+      "discriminant": "elastic_extension",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of 36.5% on increased hours."
+    },
+    {
+      "id": "part_time_elastic_placement",
+      "institute": "part_time",
+      "variant": "elastic_placement",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 86"
+      },
+      "discriminant": "elastic_placement",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of 1.5% actual-pay premium on relocated hours."
+    },
+    {
+      "id": "part_time_minimum_hours",
+      "institute": "part_time",
+      "variant": "minimum_hours",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 73"
+      },
+      "discriminant": "minimum_hours",
+      "rule": "ccnl/dmo-federdistribuzione:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce post-2025 part-time minimum 18/20 weekly hours by size, with existing contracts eligible for 2026 employee-requested increase."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 77"
+      },
+      "discriminant": "proportional",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of hour-ratio applied to ordinary pay and entitlements."
+    },
+    {
+      "id": "part_time_supplemental_hours",
+      "institute": "part_time",
+      "variant": "supplemental_hours",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 85"
+      },
+      "discriminant": "supplemental_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test of 35% all-inclusive supplemental-hour premium."
+    },
+    {
+      "id": "pension_fund_apprentice",
+      "institute": "pension_fund",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 50"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 1.05% employer Fon.Te. apprentice rate on TFR remuneration and EUR 22 membership."
+    },
+    {
+      "id": "pension_fund_standard",
+      "institute": "pension_fund",
+      "variant": "standard",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 95"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a DMO-specific ordinary employer 1.55% and worker 0.55% test."
+    },
+    {
+      "id": "pension_fund_support_contract",
+      "institute": "pension_fund",
+      "variant": "support_contract",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 70"
+      },
+      "discriminant": "support_contract",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/test_support_contract.py::test_the_support_contract_rate[support]"
+      ],
+      "remediation": "Recheck 24-month continuation and wage base."
+    },
+    {
+      "id": "second_level_bonus_company",
+      "institute": "second_level_bonus",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 6"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/dmo-federdistribuzione:second_level_bonus",
+      "calculation": "second_level_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support employer-specific variable second-level awards, excluding them from TFR and other institutes."
+    },
+    {
+      "id": "seniority_ordinary_levels",
+      "institute": "seniority",
+      "variant": "ordinary_levels",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 188"
+      },
+      "discriminant": "ordinary_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect per-level test for all 8 amounts and payment from next month."
+    },
+    {
+      "id": "seniority_sales_operators",
+      "institute": "seniority",
+      "variant": "sales_operators",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 14"
+      },
+      "discriminant": "sales_operators",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect per-category test for OV1 EUR 15.50 and OV2 EUR 14.46."
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 169"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test ordinary sickness job-protection 180 days per calendar year."
+    },
+    {
+      "id": "sickness_ordinary",
+      "institute": "sickness",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 170"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 100/75/100% net-equivalent and annual carenza event decline."
+    },
+    {
+      "id": "sickness_part_time",
+      "institute": "sickness",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 78"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/dmo-federdistribuzione:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 180 calendar days for horizontal part time; half of scheduled working days for vertical/mixed."
+    },
+    {
+      "id": "sickness_sales_operators",
+      "institute": "sickness",
+      "variant": "sales_operators",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 12"
+      },
+      "discriminant": "sales_operators",
+      "rule": "ccnl/dmo-federdistribuzione:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales-operator 5 months full plus 3 half pay under 6y; 8 full plus 4 half over 6y."
+    },
+    {
+      "id": "sickness_serious_illness",
+      "institute": "sickness",
+      "variant": "serious_illness",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 176"
+      },
+      "discriminant": "serious_illness",
+      "rule": "ccnl/dmo-federdistribuzione:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60 paid days of grave illness extension after ordinary 180-day comporto."
+    },
+    {
+      "id": "study_leave_courses",
+      "institute": "study_leave",
+      "variant": "courses",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 154"
+      },
+      "discriminant": "courses",
+      "rule": "ccnl/dmo-federdistribuzione:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement education attendance paid leave with 150 hours over three years and workplace quota."
+    },
+    {
+      "id": "study_leave_exams",
+      "institute": "study_leave",
+      "variant": "exams",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 149"
+      },
+      "discriminant": "exams",
+      "rule": "ccnl/dmo-federdistribuzione:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid exam preparation with 40-hour yearly cap."
+    },
+    {
+      "id": "study_leave_part_time",
+      "institute": "study_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 84"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/dmo-federdistribuzione:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate paid study hours by weekly/monthly part-time ratio."
+    },
+    {
+      "id": "sunday_holiday_fuel_station_motorway",
+      "institute": "sunday_holiday",
+      "variant": "fuel_station_motorway",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 140"
+      },
+      "discriminant": "fuel_station_motorway",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test for motorway fuel-station Sunday work 10%, not national 30%."
+    },
+    {
+      "id": "sunday_holiday_maternity",
+      "institute": "sunday_holiday",
+      "variant": "maternity",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 183"
+      },
+      "discriminant": "maternity",
+      "rule": "ccnl/dmo-federdistribuzione:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INPS for public holidays occurring during maternity or parental leave to 100% daily actual wages."
+    },
+    {
+      "id": "sunday_holiday_national_and_local",
+      "institute": "sunday_holiday",
+      "variant": "national_and_local",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 137"
+      },
+      "discriminant": "national_and_local",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.holiday_rules",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify national, weekday and local patron holidays paid even when not worked."
+    },
+    {
+      "id": "sunday_holiday_october_four",
+      "institute": "sunday_holiday",
+      "variant": "october_four",
+      "source": {
+        "document_id": "fd-nota-2025-11-28",
+        "section": "Nota Art. 137"
+      },
+      "discriminant": "october_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.holiday_rules",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test October 4 holiday in 2026/27 under Law 151/2025."
+    },
+    {
+      "id": "sunday_holiday_part_time",
+      "institute": "sunday_holiday",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 81"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.holiday_rules",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test coincident Sunday/holiday additional daily actual pay for part time."
+    },
+    {
+      "id": "sunday_holiday_sick_or_injured",
+      "institute": "sunday_holiday",
+      "variant": "sick_or_injured",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 174"
+      },
+      "discriminant": "sick_or_injured",
+      "rule": "ccnl/dmo-federdistribuzione:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INPS/INAIL holiday indemnity during sickness or workplace injury to 100% actual pay."
+    },
+    {
+      "id": "sunday_holiday_sunday",
+      "institute": "sunday_holiday",
+      "variant": "sunday",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 136"
+      },
+      "discriminant": "sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_dmo_ordinary_premiums.py::test_the_ordinary_hour_premiums[event0-holiday_work-DMO_DOMENICA-25.45]"
+      ],
+      "remediation": "Recheck 30% base, alternative rest-day schedules."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincident",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincident",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 137"
+      },
+      "discriminant": "sunday_coincident",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.holiday_rules",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test daily actual-pay addition for a holiday falling on Sunday."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 42"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/dmo-federdistribuzione:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 calendar days from training completion for apprenticeship withdrawal."
+    },
+    {
+      "id": "termination_notice_employer",
+      "institute": "termination_notice",
+      "variant": "employer",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 231"
+      },
+      "discriminant": "employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 12 tenure/level bands and first-or-sixteenth start, plus two extra-month accruals."
+    },
+    {
+      "id": "termination_notice_just_cause",
+      "institute": "termination_notice",
+      "variant": "just_cause",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 226"
+      },
+      "discriminant": "just_cause",
+      "rule": "ccnl/dmo-federdistribuzione:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice-indemnity equivalent to worker resigning for just cause; ordinary just-cause termination does not require notice."
+    },
+    {
+      "id": "termination_notice_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "maternity_resignation",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 183"
+      },
+      "discriminant": "maternity_resignation",
+      "rule": "ccnl/dmo-federdistribuzione:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice-equivalent indemnity for resignation during protected maternity or qualifying paternity."
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 89"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test full-time notice duration applies unchanged to part-time worker."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 236"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test separate resignation matrix of 12 tenure/level bands and employer waiver."
+    },
+    {
+      "id": "termination_notice_sales_operators",
+      "institute": "termination_notice",
+      "variant": "sales_operators",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 20"
+      },
+      "discriminant": "sales_operators",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or test operator-specific 30/45/60-day preavviso."
+    },
+    {
+      "id": "termination_tfr_advance_repayment",
+      "institute": "termination_tfr",
+      "variant": "advance_repayment",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 7"
+      },
+      "discriminant": "advance_repayment",
+      "rule": "ccnl/dmo-federdistribuzione:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recover noncompliant TFR advances plus official discount rate +1.5%, maximum one-fifth wage deduction."
+    },
+    {
+      "id": "termination_tfr_ordinary",
+      "institute": "termination_tfr",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 233"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.tfr_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 13.5 divisor, excluded overtime, unspent leave, notice, exceptional travel and included ordinary pay."
+    },
+    {
+      "id": "termination_tfr_payment_delay",
+      "institute": "termination_tfr",
+      "variant": "payment_delay",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 235"
+      },
+      "discriminant": "payment_delay",
+      "rule": "ccnl/dmo-federdistribuzione:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement interest on TFR more than 45 days late, official discount rate plus 2 percentage points."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 8"
+      },
+      "discriminant": "pre_1982",
+      "rule": "ccnl/dmo-federdistribuzione:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement preserved pre-June 1982 entitlement by employee category and service cohort."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 105"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.tfr_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test TFR and accrued additional months and holiday on probationary termination without notice."
+    },
+    {
+      "id": "termination_tfr_sales_operator",
+      "institute": "termination_tfr",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 21"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/dmo-federdistribuzione:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement permitted deduction of employer-funded severance previdenza absent contrary agreement."
+    },
+    {
+      "id": "territorial_supplement_provincial",
+      "institute": "territorial_supplement",
+      "variant": "provincial",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 198"
+      },
+      "discriminant": "provincial",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules",
+      "calculation": "territorial_supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_provincial_third_element.py::test_the_provincial_element_replaces_the_national_one[run0-dmo-federdistribuzione]"
+      ],
+      "remediation": "Supply province-specific contractual amount through employer second-level facts."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 204"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test Christmas month and commission average, 15-day partial-month rule."
+    },
+    {
+      "id": "thirteenth_month_part_time",
+      "institute": "thirteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 88"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test monthly twelfths of actual pay when full/part-time conversion occurs during year."
+    },
+    {
+      "id": "thirteenth_month_sales_operator",
+      "institute": "thirteenth_month",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 18"
+      },
+      "discriminant": "sales_operator",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test sickness/injury absences accrue 13th and 14th month within job-protection period."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 165"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/dmo-federdistribuzione:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement dependant-related transfer travel, moving expenses, rent difference and per diem."
+    },
+    {
+      "id": "transfer_allowance_quadro",
+      "institute": "transfer_allowance",
+      "variant": "quadro",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 111"
+      },
+      "discriminant": "quadro",
+      "rule": "ccnl/dmo-federdistribuzione:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay comparable rent difference up to 12 months and offsite allowance for insufficient notice."
+    },
+    {
+      "id": "transfer_allowance_return_after_dismissal",
+      "institute": "transfer_allowance",
+      "variant": "return_after_dismissal",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 166"
+      },
+      "discriminant": "return_after_dismissal",
+      "rule": "ccnl/dmo-federdistribuzione:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse transfer return travel within six months after dismissal."
+    },
+    {
+      "id": "transfer_allowance_sales_operator",
+      "institute": "transfer_allowance",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 10"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/dmo-federdistribuzione:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales operator transfer per diem 10/20 days plus child days and relocation expenses."
+    },
+    {
+      "id": "travel_allowance_freight",
+      "institute": "travel_allowance",
+      "variant": "freight",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 164"
+      },
+      "discriminant": "freight",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_rules",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 9-11, 11-16 and 16-24 hour freight trip thresholds at 50/80/120%."
+    },
+    {
+      "id": "travel_allowance_furniture",
+      "institute": "travel_allowance",
+      "variant": "furniture",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 163"
+      },
+      "discriminant": "furniture",
+      "rule": "ccnl/dmo-federdistribuzione:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 70% actual-pay daily rate for furniture transport travel time as passenger."
+    },
+    {
+      "id": "travel_allowance_mission",
+      "institute": "travel_allowance",
+      "variant": "mission",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 162"
+      },
+      "discriminant": "mission",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_rules",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test mission allowance double daily pay, one-third reduction without overnight stay and 10% reduction after month."
+    },
+    {
+      "id": "travel_allowance_offsite",
+      "institute": "travel_allowance",
+      "variant": "offsite",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 126"
+      },
+      "discriminant": "offsite",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.travel_rules",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check expenses for offsite assigned worker and Art. 162 reimbursement."
+    },
+    {
+      "id": "travel_allowance_sales_operator_diaria",
+      "institute": "travel_allowance",
+      "variant": "sales_operator_diaria",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 11"
+      },
+      "discriminant": "sales_operator_diaria",
+      "rule": "ccnl/dmo-federdistribuzione:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 50% of fixed travel per diem in contractual indirect-pay base and 2/5 if trip cancelled."
+    },
+    {
+      "id": "union_dues_voluntary",
+      "institute": "union_dues",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 31"
+      },
+      "discriminant": "voluntary",
+      "rule": "ccnl/dmo-federdistribuzione:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support employee-authorized deduction and union-specific amount."
+    },
+    {
+      "id": "union_paid_leave_assembly",
+      "institute": "union_paid_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 29"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid assembly up to 12 hours annually on actual pay."
+    },
+    {
+      "id": "union_paid_leave_representatives",
+      "institute": "union_paid_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 21-22"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement representative paid-time entitlements by role and workforce size."
+    },
+    {
+      "id": "union_paid_leave_rsu",
+      "institute": "union_paid_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 4 Art. 7 bis"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid mandate leave by headcount and union role."
+    },
+    {
+      "id": "union_paid_leave_safety_representatives",
+      "institute": "union_paid_leave",
+      "variant": "safety_representatives",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 5 punto 4 bis"
+      },
+      "discriminant": "safety_representatives",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30/40 paid hours for health/safety representatives in 16–30/over-30 employer."
+    },
+    {
+      "id": "union_paid_leave_safety_small_employers",
+      "institute": "union_paid_leave",
+      "variant": "safety_small_employers",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 5 punto 6 bis"
+      },
+      "discriminant": "safety_small_employers",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12/16/24 annual hours for 1–5/6–10/11–15 headcount, seasonal minima."
+    },
+    {
+      "id": "union_paid_leave_safety_training",
+      "institute": "union_paid_leave",
+      "variant": "safety_training",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 5 punto 10"
+      },
+      "discriminant": "safety_training",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional 32 hours representative safety training separate from ordinary mandate hours."
+    },
+    {
+      "id": "union_paid_leave_sales_operator",
+      "institute": "union_paid_leave",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 24"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/dmo-federdistribuzione:union_paid_leave",
+      "calculation": "union_paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model operators’ paid union leave 4 days and extra travel/executive days."
+    },
+    {
+      "id": "wage_deduction_absence_lateness_fines",
+      "institute": "wage_deduction",
+      "variant": "absence_lateness_fines",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Artt. 219-222"
+      },
+      "discriminant": "absence_lateness_fines",
+      "rule": "ccnl/dmo-federdistribuzione:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement only employer-authorized absence/late-time deductions and fines subject to 4-hour ceiling."
+    },
+    {
+      "id": "wage_deduction_collateral_premiums",
+      "institute": "wage_deduction",
+      "variant": "collateral_premiums",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 206"
+      },
+      "discriminant": "collateral_premiums",
+      "rule": "ccnl/dmo-federdistribuzione:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support agreed insurance premium recovery from employee for security deposit."
+    },
+    {
+      "id": "wage_deduction_lost_uniforms",
+      "institute": "wage_deduction",
+      "variant": "lost_uniforms",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 214"
+      },
+      "discriminant": "lost_uniforms",
+      "rule": "ccnl/dmo-federdistribuzione:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support employee repayment for lost employer-supplied uniforms and tools, when applicable."
+    },
+    {
+      "id": "wage_deduction_sales_operator_absence",
+      "institute": "wage_deduction",
+      "variant": "sales_operator_absence",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 7"
+      },
+      "discriminant": "sales_operator_absence",
+      "rule": "ccnl/dmo-federdistribuzione:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply day-pay deduction and <=10% fine for unexplained sales-operator absence up to 3 days."
+    },
+    {
+      "id": "wage_deduction_sales_operator_fines",
+      "institute": "wage_deduction",
+      "variant": "sales_operator_fines",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 23"
+      },
+      "discriminant": "sales_operator_fines",
+      "rule": "ccnl/dmo-federdistribuzione:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap operator disciplinary fine at half-day pay on employer sanction."
+    },
+    {
+      "id": "worker_category_classifications",
+      "institute": "worker_category",
+      "variant": "classifications",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 97"
+      },
+      "discriminant": "classifications",
+      "rule": "ccnl/dmo-federdistribuzione:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Capture legal classification as a payroll discriminant alongside level."
+    },
+    {
+      "id": "worker_category_level_ii_and_iii",
+      "institute": "worker_category",
+      "variant": "level_ii_and_iii",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 99"
+      },
+      "discriminant": "level_ii_and_iii",
+      "rule": "ccnl/dmo-federdistribuzione:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map second and third level occupational profiles to wage levels."
+    },
+    {
+      "id": "worker_category_level_iii_to_v",
+      "institute": "worker_category",
+      "variant": "level_iii_to_v",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 99"
+      },
+      "discriminant": "level_iii_to_v",
+      "rule": "ccnl/dmo-federdistribuzione:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map fourth and fifth level profiles including 18-month transitional cohort."
+    },
+    {
+      "id": "worker_category_level_v_to_vii",
+      "institute": "worker_category",
+      "variant": "level_v_to_vii",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 99"
+      },
+      "discriminant": "level_v_to_vii",
+      "rule": "ccnl/dmo-federdistribuzione:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map sixth and seventh level occupational profiles; preserve pre-renewal worker level."
+    },
+    {
+      "id": "worker_category_sales_operator",
+      "institute": "worker_category",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 1"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/dmo-federdistribuzione:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify sales operators into first or second category according to the annex, and use category-specific rates and wage base."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 172"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.injury_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test apprentice employer top-up 80% days 5-20 and 90% thereafter."
+    },
+    {
+      "id": "workplace_injury_ordinary",
+      "institute": "workplace_injury",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Art. 172"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.injury_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 100% day of accident, 60% first three, 90% days 5-20, 100% after 20."
+    },
+    {
+      "id": "workplace_injury_sales_operator_insurance",
+      "institute": "workplace_injury",
+      "variant": "sales_operator_insurance",
+      "source": {
+        "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+        "section": "Allegato 3 Art. 12"
+      },
+      "discriminant": "sales_operator_insurance",
+      "rule": "ccnl/dmo-federdistribuzione:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide insurance equivalent of EUR 27,500 death/EUR 37,500 permanent disability for operators."
+    }
+  ]
 }

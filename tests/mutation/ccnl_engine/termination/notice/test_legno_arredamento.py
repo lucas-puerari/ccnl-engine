@@ -20,6 +20,7 @@ from ccnl_engine.termination.notice.types import NoticeStart
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 
 
+@pytest.mark.census("legno-arredamento-federlegno")
 @pytest.mark.parametrize(
     ("level", "category", "service", "length"),
     [

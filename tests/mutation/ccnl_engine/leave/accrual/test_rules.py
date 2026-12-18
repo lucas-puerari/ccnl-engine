@@ -331,3 +331,42 @@ def test_apprentice_shares_are_shares() -> None:
             annual_hours=(PermitHours(hours=Decimal(40)),),
             apprentice_shares=(Decimal(0), Decimal(2)),
         )
+
+
+def test_month_service_counts_the_working_days_of_a_six_day_week() -> None:
+    """Hired 10 March, 12 and 15 March suspended: 18 days Monday to Saturday.
+
+    10-31 March has 19 days from Monday to Saturday (Sundays 15, 22, 29
+    left out); the suspended Thursday 12 takes one more, Sunday 15 none.
+    """
+    service = month_service(
+        2026,
+        3,
+        EmploymentPeriod(date(2026, 3, 10), date(2026, 12, 31)),
+        frozenset({date(2026, 3, 12), date(2026, 3, 15)}),
+        known=True,
+    )
+
+    assert (service.served, service.working) == (20, 18)
+
+
+@pytest.mark.parametrize(
+    ("working", "twelfths"),
+    [(13, Decimal("10.5")), (26, Decimal(21)), (27, Decimal(21)), (0, Decimal(0))],
+)
+def test_twenty_sixths_credit_the_working_days(working: int, twelfths: Decimal) -> None:
+    """A fraction credits working days over 26 of a twelfth, at most one."""
+    rules = LeaveRules(
+        default_annual_days=Decimal(20),
+        entitlement_tiers=(
+            LeaveEntitlementTier(service_months_min=120, annual_days=Decimal(21)),
+        ),
+        ferie_accrual=FerieAccrual(month_credit=MonthCredit.TWENTY_SIXTHS),
+    )
+    service = MonthService(served=20, days=31, working=working)
+    account = accrue_month(LeaveAccount(), rules, _facts(service=service))
+
+    assert [(b.accrued_twelfths, b.exact) for b in account.balances] == [
+        (twelfths, True)
+    ]
+    assert not MonthCredit.TWENTY_SIXTHS.credits(31, 31)

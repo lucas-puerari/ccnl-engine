@@ -23,6 +23,7 @@ _DMO = load_ccnl("dmo-federdistribuzione")
 _DAY = date(2026, 3, 1)
 
 
+@pytest.mark.census("dmo-federdistribuzione")
 @pytest.mark.parametrize(
     ("support", "rate", "unknown"),
     [(True, "0.0105", False), (False, "0.0155", False), (None, "0.0155", True)],

@@ -390,9 +390,12 @@ the residual leave). A CCNL without them accrues nothing.
 
 Every regular run credits its competence month: a twelfth of the yearly
 entitlement of each bucket, when the month counts under its rule
-(`whole_month`, or `more_than_half`: more than fifteen days). The days
-served are those of the employment in the month, less the days of the
-absences with `suspends_accrual`. The permit hours of a part-time worker are
+(`whole_month`, `more_than_half`: more than fifteen days, `half_or_more`,
+or `cumulated`: the fractions of the year summed). Under `twenty_sixths` a
+month fraction credits the share of a twelfth its working days served make,
+counted Monday to Saturday over 26 (Turismo art. 225). The days served are
+those of the employment in the month, less the days of the absences with
+`suspends_accrual`. The permit hours of a part-time worker are
 proportional to the weekly hours; a ramp applies the share in force on the
 last day of the month. What the request cannot tell is not guessed
 silently: a month fraction under a bucket whose rule the text leaves open

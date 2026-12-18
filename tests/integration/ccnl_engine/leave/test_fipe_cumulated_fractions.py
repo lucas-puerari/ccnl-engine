@@ -19,7 +19,8 @@ from ccnl_engine import PayrollEngine
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import EmploymentPeriod
-from ccnl_engine.leave.accrual.rules import MonthService, _credit
+from ccnl_engine.leave.accrual.credit.rules import month_credit
+from ccnl_engine.leave.accrual.rules import MonthService
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from tests.knowledge.ccnl_engine.builders_configuration import (
     RESIDENT_ALGHERO,
@@ -43,12 +44,20 @@ def test_the_summed_days_credit_the_rateos_they_newly_reach(
 ) -> None:
     """14 days give nothing, 15 one, 30 one, 45 two: the new ones each time."""
     service = MonthService(served=served, days=31)
-    assert _credit(MonthCredit.CUMULATED, service, before) == (months, True, after)
+    assert month_credit(MonthCredit.CUMULATED, service, before) == (
+        Decimal(months),
+        True,
+        after,
+    )
 
 
 def test_a_whole_month_credits_one_and_keeps_the_sum() -> None:
     """A month served in full is a rateo of its own; the summed days stay."""
-    assert _credit(MonthCredit.CUMULATED, MonthService(31, 31), 10) == (1, True, 10)
+    assert month_credit(MonthCredit.CUMULATED, MonthService(31, 31), 10) == (
+        Decimal(1),
+        True,
+        10,
+    )
 
 
 @pytest.mark.parametrize("slug", _SLUGS)
