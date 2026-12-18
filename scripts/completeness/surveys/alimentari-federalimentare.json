@@ -1,0 +1,3865 @@
+{
+  "ccnl_id": "alimentari-federalimentare",
+  "texts": [
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c",
+      "version": "CCNL industria alimentare 2023-2027, signed 1 March 2024",
+      "signed_on": "2024-03-01"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "apprentice_under_16",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "annual_leave_apprentice_under_16"
+      ],
+      "text": 0,
+      "page": 50,
+      "quote": "Per gli apprendisti che non hanno compiuto sedici anni, il periodo annuale di ferie\nretribuite non può essere inferiore a 30 giorni."
+    },
+    {
+      "id": "annual_leave",
+      "variant": "casings_illness_suspension",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "annual_leave_casings_illness_suspension"
+      ],
+      "text": 0,
+      "page": 292,
+      "quote": "ne sospendono\nla fruizione nel caso di ricovero ospedaliero."
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_six_day_sales",
+      "clause": "Art. 35",
+      "requirement_ids": [
+        "annual_leave_five_six_day_sales"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "22 gg. lavorativi (173 ore): in caso di distribuzione dell’orario settimanale su 5 giorni;"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term_365ths",
+      "clause": "Art. 18",
+      "requirement_ids": [
+        "annual_leave_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 43,
+      "quote": "Ferie, 13ª e 14ª mensilità saranno corrisposte e frazionate per 365esimi quanti sono i giorni\n     di durata del rapporto a termine."
+    },
+    {
+      "id": "annual_leave",
+      "variant": "illness_suspension",
+      "clause": "Art. 47",
+      "requirement_ids": [
+        "annual_leave_illness_suspension"
+      ],
+      "text": 0,
+      "page": 111,
+      "quote": "La malattia e l’infortunio non sul lavoro, insorti durante il periodo di ferie, ne sospendono\n      la fruizione nel caso di ricovero ospedaliero."
+    },
+    {
+      "id": "annual_leave",
+      "variant": "oil_older_cohort_service",
+      "clause": "Oil Art. 35",
+      "requirement_ids": [
+        "annual_leave_oil_older_cohort_service"
+      ],
+      "text": 0,
+      "page": 273,
+      "quote": "I lavoratori assunti precedentemente al 1° gennaio 2001"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "oil_post_2001_4_weeks_2_days",
+      "clause": "Oil Art. 35",
+      "requirement_ids": [
+        "annual_leave_oil_post_2001_4_weeks_2_days"
+      ],
+      "text": 0,
+      "page": 273,
+      "quote": "Ai lavoratori assunti dal 1° gennaio 2001"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "oil_pre_1990_18_years_5w3d",
+      "clause": "Oil Art. 35",
+      "requirement_ids": [
+        "annual_leave_oil_pre_1990_18_years_5w3d"
+      ],
+      "text": 0,
+      "page": 274,
+      "quote": "5 settimane e 3 giorni"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "oil_prior_operai_half_service",
+      "clause": "Oil Art. 27",
+      "requirement_ids": [
+        "annual_leave_oil_prior_operai_half_service"
+      ],
+      "text": 0,
+      "page": 262,
+      "quote": "è considerata\n       utile, per il 50% della sua entità, agli effetti delle ferie"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_travel_expenses",
+      "clause": "Art. 35",
+      "requirement_ids": [
+        "annual_leave_recall_travel_expenses"
+      ],
+      "text": 0,
+      "page": 96,
+      "quote": "l’azienda sarà\ntenuta a rimborsargli le spese effettivamente sostenute e documentate secondo i mezzi normali\nimpiegati per il viaggio"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "residual_30_month_use",
+      "clause": "Annex 14",
+      "requirement_ids": [
+        "annual_leave_residual_30_month_use"
+      ],
+      "text": 0,
+      "page": 313,
+      "quote": "entro il 30° mese successivo al termine dell’anno di maturazione"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "salesman_commission_average",
+      "clause": "Art. 2",
+      "requirement_ids": [
+        "annual_leave_salesman_commission_average"
+      ],
+      "text": 0,
+      "page": 166,
+      "quote": "media mensile di tali elementi percepiti nei 12 mesi precedenti"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_discontinuous_176_250_hours",
+      "clause": "Sugar Art. 25",
+      "requirement_ids": [
+        "annual_leave_sugar_discontinuous_176_250_hours"
+      ],
+      "text": 0,
+      "page": 192,
+      "quote": "Fino a 3 anni di anzianità"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_fixed_term_365ths",
+      "clause": "Sugar special Arts. 18-19",
+      "requirement_ids": [
+        "annual_leave_sugar_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 188,
+      "quote": "all’atto della risoluzione del rapporto a termine medesimo."
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_pro_rata",
+      "clause": "Sugar Art. 35",
+      "requirement_ids": [
+        "annual_leave_sugar_pro_rata"
+      ],
+      "text": 0,
+      "page": 204,
+      "quote": "in proporzione ai dodicesimi maturati."
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_recall_expenses",
+      "clause": "Sugar Art. 35",
+      "requirement_ids": [
+        "annual_leave_sugar_recall_expenses"
+      ],
+      "text": 0,
+      "page": 204,
+      "quote": "In caso di sopravvenuta malattia durante il periodo delle ferie, è sospeso il periodo feriale"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_sick_interrupt",
+      "clause": "Sugar Art. 35",
+      "requirement_ids": [
+        "annual_leave_sugar_sick_interrupt"
+      ],
+      "text": 0,
+      "page": 204,
+      "quote": "In caso di sopravvenuta malattia durante il periodo delle ferie"
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_under_3_22_over_3_25",
+      "clause": "Sugar Art. 35",
+      "requirement_ids": [
+        "annual_leave_sugar_under_3_22_over_3_25"
+      ],
+      "text": 0,
+      "page": 203,
+      "quote": "22 giorni per anzianità di servizio fino a 3 anni compiuti"
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "oil_levels_3_to_9_progression",
+      "clause": "Oil special Art. 21",
+      "requirement_ids": [
+        "apprentice_pay_oil_levels_3_to_9_progression"
+      ],
+      "text": 0,
+      "page": 245,
+      "quote": "La durata massima del periodo di apprendistato è di tre anni"
+    },
+    {
+      "id": "apprentice_salary",
+      "variant": "first_level_internal_training",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "apprentice_salary_first_level_internal_training"
+      ],
+      "text": 0,
+      "page": 56,
+      "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una\nretribuzione costituita dal 20 per cento del trattamento economico minimo (T.E.M.) e dal 20%\ndell’incremento aggiuntivo della retribuzione (I.A.R.)."
+    },
+    {
+      "id": "apprentice_salary",
+      "variant": "first_level_work_years",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "apprentice_salary_first_level_work_years"
+      ],
+      "text": 0,
+      "page": 56,
+      "quote": "Qualifica di istruzione e formazione professionale"
+    },
+    {
+      "id": "apprentice_salary",
+      "variant": "higher_training_and_levels",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "apprentice_salary_higher_training_and_levels"
+      ],
+      "text": 0,
+      "page": 58,
+      "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una\nretribuzione pari al 20 per cento del trattamento economico minimo (T.E.M.) e dal 20% dell’in-\ncremento aggiuntivo della retribuzione (I.A.R.)."
+    },
+    {
+      "id": "apprentice_salary",
+      "variant": "professionalizing_periods",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "apprentice_salary_professionalizing_periods"
+      ],
+      "text": 0,
+      "page": 52,
+      "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destina-\n    zione finale;"
+    },
+    {
+      "id": "base_salary",
+      "variant": "absent_hours_divisor_173",
+      "clause": "Art. 51",
+      "requirement_ids": [
+        "base_salary_absent_hours_divisor_173"
+      ],
+      "text": 0,
+      "page": 117,
+      "quote": "saranno calcolate dividendo per 173 la retribuzione mensile e da\n           questa detratte."
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency_and_edr",
+      "clause": "Art. 52",
+      "requirement_ids": [
+        "base_salary_contingency_and_edr"
+      ],
+      "text": 0,
+      "page": 121,
+      "quote": "Elemento Distinto dalla Retribuzione di euro 10,33"
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2026_2027",
+      "clause": "Art. 51",
+      "requirement_ids": [
+        "base_salary_levels_2026_2027"
+      ],
+      "text": 0,
+      "page": 116,
+      "quote": "1S     230     2477,05"
+    },
+    {
+      "id": "base_salary",
+      "variant": "oil_hour_divisor_175_day_25",
+      "clause": "Oil Art. 50",
+      "requirement_ids": [
+        "base_salary_oil_hour_divisor_175_day_25"
+      ],
+      "text": 0,
+      "page": 276,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175."
+    },
+    {
+      "id": "base_salary",
+      "variant": "oil_iar_55_11_param138",
+      "clause": "Oil Art. 51",
+      "requirement_ids": [
+        "base_salary_oil_iar_55_11_param138"
+      ],
+      "text": 0,
+      "page": 278,
+      "quote": "a far data dal 1° settembre 2027 per un importo pari a 11 euro."
+    },
+    {
+      "id": "base_salary",
+      "variant": "oil_new_hire_level_10_progression",
+      "clause": "Oil Art. 26",
+      "requirement_ids": [
+        "base_salary_oil_new_hire_level_10_progression"
+      ],
+      "text": 0,
+      "page": 257,
+      "quote": "passaggio al livello superiore dopo un periodo di sei mesi;"
+    },
+    {
+      "id": "base_salary",
+      "variant": "oil_period_table_requires_ocr",
+      "clause": "Annex 52, oil sector table (15 May 2024)",
+      "requirement_ids": [
+        "base_salary_oil_period_table_requires_ocr"
+      ],
+      "text": 0,
+      "page": 453,
+      "quote": "minime gi | 2082 | minimi"
+    },
+    {
+      "id": "base_salary",
+      "variant": "oil_quadri_extra_142_122_50",
+      "clause": "Oil Art. 51",
+      "requirement_ids": [
+        "base_salary_oil_quadri_extra_142_122_50"
+      ],
+      "text": 0,
+      "page": 277,
+      "quote": "142 euro mensili per i quadri inquadrati nel"
+    },
+    {
+      "id": "base_salary",
+      "variant": "sales_representatives_2026_2027",
+      "clause": "Art. 51",
+      "requirement_ids": [
+        "base_salary_sales_representatives_2026_2027"
+      ],
+      "text": 0,
+      "page": 116,
+      "quote": "VIAGGIATORI O PIAZZISTI"
+    },
+    {
+      "id": "base_salary",
+      "variant": "salesman_minimum",
+      "clause": "Art. 2",
+      "requirement_ids": [
+        "base_salary_salesman_minimum"
+      ],
+      "text": 0,
+      "page": 165,
+      "quote": "La retribuzione mensile del viaggiatore o piazzista non può essere inferiore ai minimi"
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_1977_1980_personal_superminimum",
+      "clause": "Sugar annex D",
+      "requirement_ids": [
+        "base_salary_sugar_1977_1980_personal_superminimum"
+      ],
+      "text": 0,
+      "page": 237,
+      "quote": "individuale ad personam di L. 4.359 lorde mensili."
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_discontinuous_174h",
+      "clause": "Sugar special Art. 25",
+      "requirement_ids": [
+        "base_salary_sugar_discontinuous_174h"
+      ],
+      "text": 0,
+      "page": 190,
+      "quote": "La retribuzione mensile (174 ore) copre per tutti i discontinui"
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_fixed_production_in_base",
+      "clause": "Sugar Art. 50",
+      "requirement_ids": [
+        "base_salary_sugar_fixed_production_in_base"
+      ],
+      "text": 0,
+      "page": 212,
+      "quote": "si terrà conto anche del premio di\nproduzione fisso mensile"
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_hourly_divisor_174",
+      "clause": "Sugar Art. 50",
+      "requirement_ids": [
+        "base_salary_sugar_hourly_divisor_174"
+      ],
+      "text": 0,
+      "page": 212,
+      "quote": "la retribuzione\nnormale mensile per 174."
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_2_50",
+      "clause": "Art. 74 quinquies",
+      "requirement_ids": [
+        "bilateral_funds_employer_2_50"
+      ],
+      "text": 0,
+      "page": 158,
+      "quote": "le aziende verseranno un ulteriore contributo di 0,50 euro/mese"
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "nonadherent_edr_20",
+      "clause": "Art. 74 bis",
+      "requirement_ids": [
+        "bilateral_funds_nonadherent_edr_20"
+      ],
+      "text": 0,
+      "page": 155,
+      "quote": "un importo forfettario pari a euro 20 lordi mensili per dodici mensilità."
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "nonadherent_part_time_apprentice",
+      "clause": "Art. 74 bis",
+      "requirement_ids": [
+        "bilateral_funds_nonadherent_part_time_apprentice"
+      ],
+      "text": 0,
+      "page": 156,
+      "quote": "Per gli apprendisti, l’importo andrà riproporzionato alla percentuale di\nretribuzione riconosciuta."
+    },
+    {
+      "id": "board_lodging",
+      "variant": "sugar_in_kind_monetisation",
+      "clause": "Art. 63",
+      "requirement_ids": [
+        "board_lodging_sugar_in_kind_monetisation"
+      ],
+      "text": 0,
+      "page": 143,
+      "quote": "la monetizzazione per i lavoratori che ne fruiscono,"
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "negotiated",
+      "clause": "Art. 55",
+      "requirement_ids": [
+        "bonus_pdr_negotiated"
+      ],
+      "text": 0,
+      "page": 124,
+      "quote": "tali erogazioni hanno la caratteristica di variabilità e non determinabilità a priori."
+    },
+    {
+      "id": "callout",
+      "variant": "sugar_80pct_travel",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "callout_sugar_80pct_travel"
+      ],
+      "text": 0,
+      "page": 197,
+      "quote": "con la maggiorazione dell’80%"
+    },
+    {
+      "id": "campaign_bonus",
+      "variant": "tomatoes_peas_seasonal",
+      "clause": "Art. 51 ter",
+      "requirement_ids": [
+        "campaign_bonus_tomatoes_peas_seasonal"
+      ],
+      "text": 0,
+      "page": 120,
+      "quote": "un premio di campagna\nper i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro\ne piselli freschi."
+    },
+    {
+      "id": "cash_handling",
+      "variant": "poultry_all_qualifications",
+      "clause": "Annex 5",
+      "requirement_ids": [
+        "cash_handling_poultry_all_qualifications"
+      ],
+      "text": 0,
+      "page": 297,
+      "quote": "sempreché sussistano le condizioni richieste dalla norma contrattuale."
+    },
+    {
+      "id": "cash_handling",
+      "variant": "salesman_6_5pct_12_months",
+      "clause": "Art. 6",
+      "requirement_ids": [
+        "cash_handling_salesman_6_5pct_12_months"
+      ],
+      "text": 0,
+      "page": 168,
+      "quote": "ha diritto ad una indennità pari al 6,50% dei rispettivi minimi tabellari"
+    },
+    {
+      "id": "cash_handling",
+      "variant": "seven_percent",
+      "clause": "Art. 56",
+      "requirement_ids": [
+        "cash_handling_seven_percent"
+      ],
+      "text": 0,
+      "page": 126,
+      "quote": "indennità mensile pari al 7 per cento"
+    },
+    {
+      "id": "cash_handling",
+      "variant": "sugar_5pct_normal",
+      "clause": "Sugar Art. 56",
+      "requirement_ids": [
+        "cash_handling_sugar_5pct_normal"
+      ],
+      "text": 0,
+      "page": 220,
+      "quote": "indennità commisurata al 5% sulla retribuzione normale mensile."
+    },
+    {
+      "id": "child_education",
+      "variant": "sugar_monthly",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "child_education_sugar_monthly"
+      ],
+      "text": 0,
+      "page": 127,
+      "quote": "euro 2,58 mensili per un figlio e di euro 3,87"
+    },
+    {
+      "id": "child_education",
+      "variant": "travel_pass",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "child_education_travel_pass"
+      ],
+      "text": 0,
+      "page": 126,
+      "quote": "l’onere del pagamento"
+    },
+    {
+      "id": "child_sickness",
+      "variant": "three_to_twelve_one_paid_day",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "child_sickness_three_to_twelve_one_paid_day"
+      ],
+      "text": 0,
+      "page": 101,
+      "quote": "di dieci giorni lavorativi all’anno – di cui un giorno retribuito e i restanti non retribuiti"
+    },
+    {
+      "id": "childcare_leave",
+      "variant": "nursery_eight_hours",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "childcare_leave_nursery_eight_hours"
+      ],
+      "text": 0,
+      "page": 101,
+      "quote": "potrà usufruire di permessi retribuiti fino ad un massimo di 8 ore frazionabili\n      per l’inserimento all’asilo nido/infanzia del figlio di età fino a 4 anni."
+    },
+    {
+      "id": "company_supplement",
+      "variant": "negotiated",
+      "clause": "Art. 6",
+      "requirement_ids": [
+        "company_supplement_negotiated"
+      ],
+      "text": 0,
+      "page": 29,
+      "quote": "Pertanto, in coerenza con il principio di non sovrapponibilità di cui sopra, al livello azien-\n     dale potranno essere presentate ulteriori richieste in merito agli istituti di cui ai capitoli dal IV\n     al XIII del presente contratto."
+    },
+    {
+      "id": "damage_deduction",
+      "variant": "oil_max_10pct",
+      "clause": "Oil Art. 61-bis",
+      "requirement_ids": [
+        "damage_deduction_oil_max_10pct"
+      ],
+      "text": 0,
+      "page": 284,
+      "quote": "riduzioni superiori al 10% del suo importo."
+    },
+    {
+      "id": "damage_deduction",
+      "variant": "salesman_max_10pct",
+      "clause": "Art. 3",
+      "requirement_ids": [
+        "damage_deduction_salesman_max_10pct"
+      ],
+      "text": 0,
+      "page": 166,
+      "quote": "Qualsiasi ritenuta per risarcimento di danni non potrà mai superare il 10 per cento della"
+    },
+    {
+      "id": "damage_deduction",
+      "variant": "sugar_max_10pct",
+      "clause": "Sugar Art. 50",
+      "requirement_ids": [
+        "damage_deduction_sugar_max_10pct"
+      ],
+      "text": 0,
+      "page": 213,
+      "quote": "rare il 10% della retribuzione normale"
+    },
+    {
+      "id": "death_indemnity",
+      "variant": "heirs",
+      "clause": "Art. 77-78",
+      "requirement_ids": [
+        "death_indemnity_heirs"
+      ],
+      "text": 0,
+      "page": 159,
+      "quote": "In caso di morte del lavoratore sono dovute agli aventi diritto le indennità previste dall’art."
+    },
+    {
+      "id": "delayed_wages",
+      "variant": "oil_5_points",
+      "clause": "Oil Art. 50",
+      "requirement_ids": [
+        "delayed_wages_oil_5_points"
+      ],
+      "text": 0,
+      "page": 276,
+      "quote": "gli interessi nella misura del 5% in più del tasso ufficiale di sconto"
+    },
+    {
+      "id": "delayed_wages",
+      "variant": "salesman_interest_2_points",
+      "clause": "Art. 3",
+      "requirement_ids": [
+        "delayed_wages_salesman_interest_2_points"
+      ],
+      "text": 0,
+      "page": 166,
+      "quote": "gli interessi, nella misura del 2 per cento in più del tasso ufficiale di sconto"
+    },
+    {
+      "id": "disability_leave",
+      "variant": "child_daily_two_hours",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "disability_leave_child_daily_two_hours"
+      ],
+      "text": 0,
+      "page": 101,
+      "quote": "possono chiedere di usufruire di due ore di permesso giornaliero retribuito fino al compimento\n      del terzo anno di vita del bambino."
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_three_hours_suspension_three_days",
+      "clause": "Art. 68",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_three_hours_suspension_three_days"
+      ],
+      "text": 0,
+      "page": 145,
+      "quote": "multa non superiore all’importo di tre ore di retribuzione;"
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "domestic_violence_leave_extra_three_months"
+      ],
+      "text": 0,
+      "page": 103,
+      "quote": "ha diritto ad un prolungamento, fino ad un massimo di ulteriori\n      3 mesi di permessi retribuiti a carico dell’azienda"
+    },
+    {
+      "id": "eldercare_leave",
+      "variant": "three_half_days",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "eldercare_leave_three_half_days"
+      ],
+      "text": 0,
+      "page": 103,
+      "quote": "l’azienda riconoscerà tre mezze giornate di permesso retribuito all’anno,"
+    },
+    {
+      "id": "elected_leave",
+      "variant": "sugar_four_weekly",
+      "clause": "Sugar special Art. 9",
+      "requirement_ids": [
+        "elected_leave_sugar_four_weekly"
+      ],
+      "text": 0,
+      "page": 181,
+      "quote": "un massimo di quattro ore settimanali."
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_second_level_2027",
+      "clause": "Art. 51 bis",
+      "requirement_ids": [
+        "equalisation_element_no_second_level_2027"
+      ],
+      "text": 0,
+      "page": 119,
+      "quote": "Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità"
+    },
+    {
+      "id": "family_leave",
+      "variant": "bereavement_illness_four_days",
+      "clause": "Art. 40 bis",
+      "requirement_ids": [
+        "family_leave_bereavement_illness_four_days"
+      ],
+      "text": 0,
+      "page": 99,
+      "quote": "quattro giorni complessivi di permesso retribuito in caso di decesso o di documentata grave\n     infermità del coniuge"
+    },
+    {
+      "id": "family_leave",
+      "variant": "child_severe_two_days",
+      "clause": "Art. 40 bis",
+      "requirement_ids": [
+        "family_leave_child_severe_two_days"
+      ],
+      "text": 0,
+      "page": 99,
+      "quote": "il lavoratore e la lavoratrice hanno diritto ad ulteriori 2 giorni complessivi\n     di permesso retribuito all’anno."
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "above_40_premium_20",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "flexible_hours_above_40_premium_20"
+      ],
+      "text": 0,
+      "page": 80,
+      "quote": "Per le ore effettivamente prestate oltre l’orario di 40 ore verrà corrisposta la maggiorazio-\nne del 20%, calcolata secondo i criteri di cui all’art. 31 comma 14, da liquidarsi nei periodi di\nsuperamento, e maturerà il corrispondente diritto al recupero."
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "feed_50",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "flexible_hours_feed_50"
+      ],
+      "text": 0,
+      "page": 82,
+      "quote": "A tali prestazioni sarà\napplicata una maggiorazione del 50%, calcolata secondo i criteri di cui al medesimo art. 30, da"
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "mineral_water_50",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "flexible_hours_mineral_water_50"
+      ],
+      "text": 0,
+      "page": 81,
+      "quote": "verrà corrisposta la maggiorazione del 50%, calcolata secondo i criteri"
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "annual_and_incentive",
+      "clause": "Art. 54",
+      "requirement_ids": [
+        "fourteenth_month_annual_and_incentive"
+      ],
+      "text": 0,
+      "page": 123,
+      "quote": "una quattordicesima mensilità"
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "fixed_term_365ths",
+      "clause": "Art. 18",
+      "requirement_ids": [
+        "fourteenth_month_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 43,
+      "quote": "Ferie, 13ª e 14ª mensilità saranno corrisposte e frazionate per 365esimi quanti sono i giorni\n     di durata del rapporto a termine."
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "oil_firm_size_35_50_100",
+      "clause": "Oil Art. 54",
+      "requirement_ids": [
+        "fourteenth_month_oil_firm_size_35_50_100"
+      ],
+      "text": 0,
+      "page": 281,
+      "quote": "Le aziende aventi fino a 10 dipendenti erogheranno un importo corrispondente al 35%"
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "salesman_base_contingency_seniority",
+      "clause": "Art. 5",
+      "requirement_ids": [
+        "fourteenth_month_salesman_base_contingency_seniority"
+      ],
+      "text": 0,
+      "page": 167,
+      "quote": "La 14° mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare"
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "sugar_226_hours",
+      "clause": "Sugar Art. 54",
+      "requirement_ids": [
+        "fourteenth_month_sugar_226_hours"
+      ],
+      "text": 0,
+      "page": 215,
+      "quote": "La corresponsione di tale gratifica avverrà unitamente alla retribuzione del mese di giugno"
+    },
+    {
+      "id": "function_allowance",
+      "variant": "quadri_100",
+      "clause": "Art. 23",
+      "requirement_ids": [
+        "function_allowance_quadri_100"
+      ],
+      "text": 0,
+      "page": 64,
+      "quote": "Ai Quadri viene riconosciuta una indennità di funzione nella misura di euro 100,00 mensili\nlorde non riassorbibili7."
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "brewery",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_brewery"
+      ],
+      "text": 0,
+      "page": 130,
+      "quote": "dal 9 al 13 per cento del minimo tabellare"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "confectionery_cold_heat_bagging",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_confectionery_cold_heat_bagging"
+      ],
+      "text": 0,
+      "page": 128,
+      "quote": "0,005 euro"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "dairy_cold_heat_and_jobs",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_dairy_cold_heat_and_jobs"
+      ],
+      "text": 0,
+      "page": 127,
+      "quote": "23 per cento della paga globale"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "fish_cold",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_fish_cold"
+      ],
+      "text": 0,
+      "page": 131,
+      "quote": "Disagio freddo: percentuale dal 4 al 6 per cento"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "meat_cold_heat_wet",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_meat_cold_heat_wet"
+      ],
+      "text": 0,
+      "page": 129,
+      "quote": "Disagio freddo: percentuale dal 4 per cento al 7 per cento"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "milling_dust_and_load",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_milling_dust_and_load"
+      ],
+      "text": 0,
+      "page": 130,
+      "quote": "dal 7 per cento all’11 per"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "pasta_heat_humidity",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_pasta_heat_humidity"
+      ],
+      "text": 0,
+      "page": 130,
+      "quote": "dal 10 per cento al 16 per cento"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "rice_husking",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_rice_husking"
+      ],
+      "text": 0,
+      "page": 130,
+      "quote": "10 per cento della paga globale di fatto."
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "soft_drinks_cold",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_soft_drinks_cold"
+      ],
+      "text": 0,
+      "page": 129,
+      "quote": "pari al 6 per cento del minimo tabellare"
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "sugar_station",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "hardship_allowance_sugar_station"
+      ],
+      "text": 0,
+      "page": 132,
+      "quote": "compenso pari al 2,60 per cento."
+    },
+    {
+      "id": "health_fund",
+      "variant": "fasa_16_family_2",
+      "clause": "Art. 74 quater",
+      "requirement_ids": [
+        "health_fund_fasa_16_family_2"
+      ],
+      "text": 0,
+      "page": 157,
+      "quote": "Tale importo sarà incrementato di 4 euro/mese a\n      partire dal 1° gennaio 2025"
+    },
+    {
+      "id": "higher_duties",
+      "variant": "oil_20_days_substitute",
+      "clause": "Oil Art. 27",
+      "requirement_ids": [
+        "higher_duties_oil_20_days_substitute"
+      ],
+      "text": 0,
+      "page": 262,
+      "quote": "spetterà dopo venti giorni e per tutta la durata della sostituzione"
+    },
+    {
+      "id": "higher_duties",
+      "variant": "sugar_absent_teammate_wage",
+      "clause": "Sugar Art. 27",
+      "requirement_ids": [
+        "higher_duties_sugar_absent_teammate_wage"
+      ],
+      "text": 0,
+      "page": 193,
+      "quote": "gli altri lavoratori percepiscono anche la retribuzione normale dell’operaio"
+    },
+    {
+      "id": "higher_duties",
+      "variant": "sugar_difference",
+      "clause": "Sugar Art. 27",
+      "requirement_ids": [
+        "higher_duties_sugar_difference"
+      ],
+      "text": 0,
+      "page": 192,
+      "quote": "un importo pari alla differenza tra il minimo"
+    },
+    {
+      "id": "higher_duties",
+      "variant": "sugar_turnist_week",
+      "clause": "Sugar Art. 27",
+      "requirement_ids": [
+        "higher_duties_sugar_turnist_week"
+      ],
+      "text": 0,
+      "page": 193,
+      "quote": "sarà corrisposta per\n      l’intera settimana la retribuzione afferente al livello superiore"
+    },
+    {
+      "id": "higher_duties",
+      "variant": "temporary_pay_difference",
+      "clause": "Art. 27",
+      "requirement_ids": [
+        "higher_duties_temporary_pay_difference"
+      ],
+      "text": 0,
+      "page": 74,
+      "quote": "dovrà essere corrisposto un compenso di importo pari alla differenza fra la retribuzione di fatto\npercepita e quella minima del predetto livello superiore."
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest_and_notice",
+      "clause": "Art. 50",
+      "requirement_ids": [
+        "late_payment_interest_and_notice"
+      ],
+      "text": 0,
+      "page": 115,
+      "quote": "decorreranno di pieno diritto gli interessi\n      nella misura del 2 per cento in più del tasso ufficiale di sconto"
+    },
+    {
+      "id": "leave_donation",
+      "variant": "negotiated",
+      "clause": "Art. 46-47",
+      "requirement_ids": [
+        "leave_donation_negotiated"
+      ],
+      "text": 0,
+      "page": 108,
+      "quote": "potrà essere prevista la possibilità per i lavoratori\ndi cedere a titolo gratuito le ROL e le ferie maturate"
+    },
+    {
+      "id": "legacy_allowance",
+      "variant": "sugar_1983_cohort_annual",
+      "clause": "Sugar agreement 1983",
+      "requirement_ids": [
+        "legacy_allowance_sugar_1983_cohort_annual"
+      ],
+      "text": 0,
+      "page": 241,
+      "quote": "L. 84.000 se impiegati"
+    },
+    {
+      "id": "life_insurance",
+      "variant": "employer_30_death_30000",
+      "clause": "Art. 74 ter",
+      "requirement_ids": [
+        "life_insurance_employer_30_death_30000"
+      ],
+      "text": 0,
+      "page": 156,
+      "quote": "l’onere annuo complessivo a ca-\nrico dell’azienda per le finalità di cui al precedente comma è stabilito, per ciascun lavoratore a\ntempo indeterminato, in euro 30 (trenta)."
+    },
+    {
+      "id": "long_service_bonus",
+      "variant": "sugar_25_years",
+      "clause": "Sugar norm 25",
+      "requirement_ids": [
+        "long_service_bonus_sugar_25_years"
+      ],
+      "text": 0,
+      "page": 230,
+      "quote": "una gratifica\nventicinquennale nella misura non inferiore ad una mensilità"
+    },
+    {
+      "id": "managerial_allowance",
+      "variant": "oil_30pct_64_hours",
+      "clause": "Oil special Art. 23",
+      "requirement_ids": [
+        "managerial_allowance_oil_30pct_64_hours"
+      ],
+      "text": 0,
+      "page": 247,
+      "quote": "un importo pari al 30% della retribuzione relativa al numero di ore"
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_days",
+      "clause": "Art. 43",
+      "requirement_ids": [
+        "marriage_leave_fifteen_days"
+      ],
+      "text": 0,
+      "page": 105,
+      "quote": "un congedo matrimoniale di giorni 15 consecutivi di calendario, con decorrenza\n      della retribuzione."
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "sugar_workers_96_hours",
+      "clause": "Art. 43",
+      "requirement_ids": [
+        "marriage_leave_sugar_workers_96_hours"
+      ],
+      "text": 0,
+      "page": 105,
+      "quote": "il relativo trattamento economico a carico dell’Inps\n      sarà, qualunque sia la durata del congedo, integrato fino a 96 ore di retribuzione normale."
+    },
+    {
+      "id": "maternity",
+      "variant": "five_months_net_100",
+      "clause": "Art. 45-46",
+      "requirement_ids": [
+        "maternity_five_months_net_100"
+      ],
+      "text": 0,
+      "page": 107,
+      "quote": "fino a raggiungere il 100% della retribuzione mensile di fatto\n      netta per i primi cinque mesi di assenza obbligatoria."
+    },
+    {
+      "id": "maternity",
+      "variant": "sugar_full_pay",
+      "clause": "Art. 46-47",
+      "requirement_ids": [
+        "maternity_sugar_full_pay"
+      ],
+      "text": 0,
+      "page": 108,
+      "quote": "Il trattamento economico delle lavoratrici madri non potrà essere inferiore alla correspon-\nsione dell’intera retribuzione normale per i due mesi precedenti il parto ed i tre mesi successivi\nal parto stesso."
+    },
+    {
+      "id": "meal_break",
+      "variant": "uninterrupted_6_5",
+      "clause": "Art. 32",
+      "requirement_ids": [
+        "meal_break_uninterrupted_6_5"
+      ],
+      "text": 0,
+      "page": 93,
+      "quote": "sarà\n     corrisposta una maggiorazione del 6,50 per cento sulla retribuzione."
+    },
+    {
+      "id": "night_work",
+      "variant": "casings_category_table",
+      "clause": "Natural casings special",
+      "requirement_ids": [
+        "night_work_casings_category_table"
+      ],
+      "text": 0,
+      "page": 287,
+      "quote": "Lavoro notturno (dalle 22 alle 6) non compreso in turni"
+    },
+    {
+      "id": "night_work",
+      "variant": "oil_group4_30_other_50",
+      "clause": "Oil Art. 31",
+      "requirement_ids": [
+        "night_work_oil_group4_30_other_50"
+      ],
+      "text": 0,
+      "page": 269,
+      "quote": "lavoratori di cui al Gruppo 4) dell’articolo 26, 30%"
+    },
+    {
+      "id": "night_work",
+      "variant": "oil_group_20_to_8_vs_22_to_6",
+      "clause": "Oil Art. 30",
+      "requirement_ids": [
+        "night_work_oil_group_20_to_8_vs_22_to_6"
+      ],
+      "text": 0,
+      "page": 266,
+      "quote": "per i lavoratori di cui ai gruppi 3 e 4 dell’art. 26"
+    },
+    {
+      "id": "night_work",
+      "variant": "oil_night_guards_10pct",
+      "clause": "Oil special Art. 25",
+      "requirement_ids": [
+        "night_work_oil_night_guards_10pct"
+      ],
+      "text": 0,
+      "page": 248,
+      "quote": "si riconosce una maggiorazione del 10%"
+    },
+    {
+      "id": "night_work",
+      "variant": "sugar_night_60",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "night_work_sugar_night_60"
+      ],
+      "text": 0,
+      "page": 196,
+      "quote": "è considerato lavoro notturno quello effettuato dalle ore 22 alle 6"
+    },
+    {
+      "id": "night_work",
+      "variant": "twenty_two_to_six",
+      "clause": "Art. 31",
+      "requirement_ids": [
+        "night_work_twenty_two_to_six"
+      ],
+      "text": 0,
+      "page": 84,
+      "quote": "per lavoro notturno si intende quello\neffettuato dal lavoratore dalle ore 22 alle ore 6."
+    },
+    {
+      "id": "overtime",
+      "variant": "beer_malt",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_beer_malt"
+      ],
+      "text": 0,
+      "page": 89,
+      "quote": "Industria della birra e del malto"
+    },
+    {
+      "id": "overtime",
+      "variant": "carni_dolciari_feed_dairy",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_carni_dolciari_feed_dairy"
+      ],
+      "text": 0,
+      "page": 87,
+      "quote": "Industrie: Carni - Dolciari - Alimenti Zootecnici - Lattiero-Caseari"
+    },
+    {
+      "id": "overtime",
+      "variant": "casings_category_table",
+      "clause": "Natural casings special",
+      "requirement_ids": [
+        "overtime_casings_category_table"
+      ],
+      "text": 0,
+      "page": 287,
+      "quote": "Lavoro oltre le 40 ore settimanali diurno"
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_and_seasonal_45",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "overtime_discontinuous_and_seasonal_45"
+      ],
+      "text": 0,
+      "page": 76,
+      "quote": "è corrisposta una maggiorazione del 45 per cento."
+    },
+    {
+      "id": "overtime",
+      "variant": "distilleries",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_distilleries"
+      ],
+      "text": 0,
+      "page": 89,
+      "quote": "Industria dei distillatori"
+    },
+    {
+      "id": "overtime",
+      "variant": "fish_preserves",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_fish_preserves"
+      ],
+      "text": 0,
+      "page": 92,
+      "quote": "Industria conserve ittiche"
+    },
+    {
+      "id": "overtime",
+      "variant": "hourly_base_173",
+      "clause": "Art. 31",
+      "requirement_ids": [
+        "overtime_hourly_base_173"
+      ],
+      "text": 0,
+      "page": 85,
+      "quote": "dividendo per 173 la retribuzione mensile di fatto (e cioè minimo tabellare, ex indennità di con-\n     tingenza, eventuali scatti di anzianità, eventuale superminimo, eventuale aumento individuale)."
+    },
+    {
+      "id": "overtime",
+      "variant": "meat_slaughter_50",
+      "clause": "Art. 31",
+      "requirement_ids": [
+        "overtime_meat_slaughter_50"
+      ],
+      "text": 0,
+      "page": 86,
+      "quote": "Per le ore prestate in esecuzione di quanto previsto al comma precedente verrà corrisposta\nuna maggiorazione pari al 50% calcolata ai sensi dell’art. 31."
+    },
+    {
+      "id": "overtime",
+      "variant": "milling_pasta",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_milling_pasta"
+      ],
+      "text": 0,
+      "page": 91,
+      "quote": "Industria molitoria e della pastificazione"
+    },
+    {
+      "id": "overtime",
+      "variant": "mineral_water",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_mineral_water"
+      ],
+      "text": 0,
+      "page": 88,
+      "quote": "Industria delle acque minerali e bibite in acque minerali"
+    },
+    {
+      "id": "overtime",
+      "variant": "oil_40_to_48_20_over_48_25_35",
+      "clause": "Oil Art. 31",
+      "requirement_ids": [
+        "overtime_oil_40_to_48_20_over_48_25_35"
+      ],
+      "text": 0,
+      "page": 269,
+      "quote": "Lavoro straordinario compreso fra le 40 e le 48 ore settimanali 20%"
+    },
+    {
+      "id": "overtime",
+      "variant": "oil_discontinuous_49_to_60_10pct",
+      "clause": "Oil special Art. 25",
+      "requirement_ids": [
+        "overtime_oil_discontinuous_49_to_60_10pct"
+      ],
+      "text": 0,
+      "page": 248,
+      "quote": "quote orarie maggiorate del 10%"
+    },
+    {
+      "id": "overtime",
+      "variant": "oil_festive_70_night_60_75",
+      "clause": "Oil Art. 31",
+      "requirement_ids": [
+        "overtime_oil_festive_70_night_60_75"
+      ],
+      "text": 0,
+      "page": 270,
+      "quote": "Lavoro straordinario (oltre le 48 ore) festivo 70%"
+    },
+    {
+      "id": "overtime",
+      "variant": "other_foods",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_other_foods"
+      ],
+      "text": 0,
+      "page": 90,
+      "quote": "Industrie alimentari varie"
+    },
+    {
+      "id": "overtime",
+      "variant": "parental_time_bank",
+      "clause": "Art. 31",
+      "requirement_ids": [
+        "overtime_parental_time_bank"
+      ],
+      "text": 0,
+      "page": 85,
+      "quote": "l’a-\n     zienda accoglierà le relative richieste di accantonamento su un conto individuale (c.d. banca\n     ore) delle ore effettuate a tale titolo."
+    },
+    {
+      "id": "overtime",
+      "variant": "poultry",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_poultry"
+      ],
+      "text": 0,
+      "page": 92,
+      "quote": "Industria della macellazione e lavorazione delle specie avicole"
+    },
+    {
+      "id": "overtime",
+      "variant": "rice",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_rice"
+      ],
+      "text": 0,
+      "page": 91,
+      "quote": "Industria risiera"
+    },
+    {
+      "id": "overtime",
+      "variant": "soft_drinks",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_soft_drinks"
+      ],
+      "text": 0,
+      "page": 88,
+      "quote": "Industria delle bevande gassate"
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_40_50pct",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "overtime_sugar_40_50pct"
+      ],
+      "text": 0,
+      "page": 196,
+      "quote": "la maggiorazione del 40%"
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_discontinuous_40_20",
+      "clause": "Sugar Art. 25",
+      "requirement_ids": [
+        "overtime_sugar_discontinuous_40_20"
+      ],
+      "text": 0,
+      "page": 191,
+      "quote": "maggiorazione percentuale del 40%"
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_discontinuous_41_to_50",
+      "clause": "Sugar special Art. 25",
+      "requirement_ids": [
+        "overtime_sugar_discontinuous_41_to_50"
+      ],
+      "text": 0,
+      "page": 190,
+      "quote": "un ulteriore\ncentosettantaquattresimo della retribuzione mensile."
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_divisor_174",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "overtime_sugar_divisor_174"
+      ],
+      "text": 0,
+      "page": 197,
+      "quote": "dividendo la retribuzione normale mensile per 174."
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_flex_20pct",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "overtime_sugar_flex_20pct"
+      ],
+      "text": 0,
+      "page": 200,
+      "quote": "Per le ore prestate oltre l’orario di 40 ore verrà corrisposta la maggiorazione del 20%"
+    },
+    {
+      "id": "overtime",
+      "variant": "time_bank",
+      "clause": "Art. 30 bis",
+      "requirement_ids": [
+        "overtime_time_bank"
+      ],
+      "text": 0,
+      "page": 83,
+      "quote": "maturando correlativamente il diritto a riposi compensativi delle\n     prestazioni effettuate, equivalenti sul piano dei costi, da utilizzare anche individualmente nel\n     rispetto delle esigenze aziendali ed entro 12 mesi dalla maturazione (ad. es. Banca ore)."
+    },
+    {
+      "id": "overtime",
+      "variant": "vegetable_preserves",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_vegetable_preserves"
+      ],
+      "text": 0,
+      "page": 90,
+      "quote": "Industria delle conserve vegetali"
+    },
+    {
+      "id": "overtime",
+      "variant": "wine_spirits",
+      "clause": "Art. 31 - Tabelle delle maggiorazioni",
+      "requirement_ids": [
+        "overtime_wine_spirits"
+      ],
+      "text": 0,
+      "page": 87,
+      "quote": "Industria dei vini-liquori"
+    },
+    {
+      "id": "paid_rest",
+      "variant": "fixed_term_365ths",
+      "clause": "Art. 18",
+      "requirement_ids": [
+        "paid_rest_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 44,
+      "quote": "Tale sistema sarà seguito anche per calcolare il trattamento economico dei ratei corrispon-\ndenti ai riposi di cui all’art. 30."
+    },
+    {
+      "id": "paid_rest",
+      "variant": "former_holidays_32",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_former_holidays_32"
+      ],
+      "text": 0,
+      "page": 77,
+      "quote": "di gruppi di 8 ore di riposi individuali, retribuiti pari\n     a 32 ore, maturabili per dodicesimi"
+    },
+    {
+      "id": "paid_rest",
+      "variant": "general_76_80",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_general_76_80"
+      ],
+      "text": 0,
+      "page": 77,
+      "quote": "Ulteriori 4 ore a titolo di riduzione verranno riconosciute a decorrere dal 1° gennaio\n     2027, restando invariate le modalità di godimento."
+    },
+    {
+      "id": "paid_rest",
+      "variant": "impiegati_expiry_payout",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_impiegati_expiry_payout"
+      ],
+      "text": 0,
+      "page": 78,
+      "quote": "i permessi eventualmente residui dovranno essere liquidati uni-\ntamente alla mensilità di aprile con la retribuzione in vigore al 31/12 dell’anno di maturazione."
+    },
+    {
+      "id": "paid_rest",
+      "variant": "shift_night_caps_2026_2027",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_shift_night_caps_2026_2027"
+      ],
+      "text": 0,
+      "page": 80,
+      "quote": "correre dall’ 1.1.2027, le 24 ore annue e le 28 ore annue."
+    },
+    {
+      "id": "paid_rest",
+      "variant": "shift_night_minutes_2026_2027",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_shift_night_minutes_2026_2027"
+      ],
+      "text": 0,
+      "page": 79,
+      "quote": "A decorrere dal 1° gennaio 2027\n     -    turnisti 3x6: 18 minuti primi per ogni notte in turno notturno di effettiva prestazione;\n     -    turnisti 3x7: 21 minuti primi per ogni notte in turno notturno di effettiva prestazione."
+    },
+    {
+      "id": "paid_rest",
+      "variant": "three_shifts_5_days",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_three_shifts_5_days"
+      ],
+      "text": 0,
+      "page": 77,
+      "quote": "L’attribuzione di tale maggiore\n     quota di riduzione di orario avverrà al raggiungimento di 50 notti di prestazione effettiva e non\n     convenzionale nell’anno solare."
+    },
+    {
+      "id": "paid_rest",
+      "variant": "three_shifts_6_days",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_three_shifts_6_days"
+      ],
+      "text": 0,
+      "page": 77,
+      "quote": "Ulteriori 4 ore a titolo di riduzione verranno riconosciute a decorrere dal 1° gennaio 2026,"
+    },
+    {
+      "id": "paid_rest",
+      "variant": "three_shifts_7_days",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "paid_rest_three_shifts_7_days"
+      ],
+      "text": 0,
+      "page": 77,
+      "quote": "Per i lavoratori che prestano la loro attività a ciclo continuo, su tre turni per sette giorni"
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "sugar_no_campaign_except_exam",
+      "clause": "Sugar annex B",
+      "requirement_ids": [
+        "paid_study_leave_sugar_no_campaign_except_exam"
+      ],
+      "text": 0,
+      "page": 235,
+      "quote": "permessi e le facilitazioni tutte in esse previsti"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "casings_50h_annual",
+      "clause": "Natural casings special",
+      "requirement_ids": [
+        "paid_time_off_casings_50h_annual"
+      ],
+      "text": 0,
+      "page": 287,
+      "quote": "monte ore annuo viene portato a 50 ore."
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "casings_serious_illness_and_family",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "paid_time_off_casings_serious_illness_and_family"
+      ],
+      "text": 0,
+      "page": 293,
+      "quote": "permessi ai sensi dell’art. 40 del vigente CCNL"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "oil_bank_12_months",
+      "clause": "Oil Art. 30",
+      "requirement_ids": [
+        "paid_time_off_oil_bank_12_months"
+      ],
+      "text": 0,
+      "page": 264,
+      "quote": "entro 12 mesi dalla maturazione"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "oil_day_shift_68h",
+      "clause": "Oil Art. 33",
+      "requirement_ids": [
+        "paid_time_off_oil_day_shift_68h"
+      ],
+      "text": 0,
+      "page": 271,
+      "quote": "40 ore ex Accordo Interconfederale 22 gennaio 1983"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "oil_ex_holidays_four_days",
+      "clause": "Oil Art. 33",
+      "requirement_ids": [
+        "paid_time_off_oil_ex_holidays_four_days"
+      ],
+      "text": 0,
+      "page": 271,
+      "quote": "4 giornate di riposo in sostituzione"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "oil_shift_2x7_3x7_days",
+      "clause": "Oil Art. 30",
+      "requirement_ids": [
+        "paid_time_off_oil_shift_2x7_3x7_days"
+      ],
+      "text": 0,
+      "page": 265,
+      "quote": "233,25 giornate\n      lavorative."
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "oil_three_shift_76h",
+      "clause": "Oil Art. 33",
+      "requirement_ids": [
+        "paid_time_off_oil_three_shift_76h"
+      ],
+      "text": 0,
+      "page": 272,
+      "quote": "ulteriori 12 ore complessive di riduzioni."
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "salesman_8_5_days",
+      "clause": "Art. 9",
+      "requirement_ids": [
+        "paid_time_off_salesman_8_5_days"
+      ],
+      "text": 0,
+      "page": 170,
+      "quote": "vo delle giornate di prestazione lavorativa annua è ridotto di 8 giornate e mezzo"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_76_80_from_2027",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "paid_time_off_sugar_76_80_from_2027"
+      ],
+      "text": 0,
+      "page": 198,
+      "quote": "a 80 ore a partire dal 1° gennaio 2027."
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_ex_holidays_32",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "paid_time_off_sugar_ex_holidays_32"
+      ],
+      "text": 0,
+      "page": 198,
+      "quote": "pari a 32 ore, maturabili per dodicesimi"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_fixed_term_365ths",
+      "clause": "Sugar special Arts. 18-19",
+      "requirement_ids": [
+        "paid_time_off_sugar_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 188,
+      "quote": "all’atto della risoluzione del rapporto a termine medesimo."
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_flex_bank_12_months",
+      "clause": "Sugar Art. 30",
+      "requirement_ids": [
+        "paid_time_off_sugar_flex_bank_12_months"
+      ],
+      "text": 0,
+      "page": 201,
+      "quote": "entro 12 mesi dalla maturazione"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_night_shift_30_min",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "paid_time_off_sugar_night_shift_30_min"
+      ],
+      "text": 0,
+      "page": 199,
+      "quote": "trenta minuti primi per ogni turno notturno settimanale"
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_serious_illness_treatment",
+      "clause": "Sugar Art. 47",
+      "requirement_ids": [
+        "paid_time_off_sugar_serious_illness_treatment"
+      ],
+      "text": 0,
+      "page": 210,
+      "quote": "permessi ai sensi dell’art. 40 del vigente CCNL."
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "sugar_three_shifts_extra_2026_2027",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "paid_time_off_sugar_three_shifts_extra_2026_2027"
+      ],
+      "text": 0,
+      "page": 198,
+      "quote": "A decorrere dal 1° gennaio 2026 i riposi di cui al comma precedente sono incrementati di 4 ore"
+    },
+    {
+      "id": "parental_fund",
+      "variant": "employer_4_50",
+      "clause": "Art. 74 quater",
+      "requirement_ids": [
+        "parental_fund_employer_4_50"
+      ],
+      "text": 0,
+      "page": 157,
+      "quote": "sarà incrementato di 1 euro."
+    },
+    {
+      "id": "parental_fund",
+      "variant": "historic_postpartum_fasa_income_net_inps",
+      "clause": "Annex 38",
+      "requirement_ids": [
+        "parental_fund_historic_postpartum_fasa_income_net_inps"
+      ],
+      "text": 0,
+      "page": 425,
+      "quote": "non potrà superare il 100% della retribuzione mensile di fatto"
+    },
+    {
+      "id": "parental_leave",
+      "variant": "birth_two_days",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "parental_leave_birth_two_days"
+      ],
+      "text": 0,
+      "page": 101,
+      "quote": "al lavoratore padre sono concessi due giorni di\n      permessi retribuiti in occasione della nascita del figlio."
+    },
+    {
+      "id": "parental_leave",
+      "variant": "duration_hourly",
+      "clause": "Art. 40 ter",
+      "requirement_ids": [
+        "parental_leave_duration_hourly"
+      ],
+      "text": 0,
+      "page": 100,
+      "quote": "Nel caso in cui il congedo venga chiesto in modalità di fruizione oraria, lo stesso sarà\nriconosciuto in gruppi minimi di 4 ore giornaliere"
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_15_20",
+      "clause": "Art. 20",
+      "requirement_ids": [
+        "part_time_elastic_15_20"
+      ],
+      "text": 0,
+      "page": 47,
+      "quote": "In presenza di emergenze tecniche e/o produttive, il termine di preavviso potrà essere\n     ridotto fino a 2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 20%."
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_173",
+      "clause": "Art. 20",
+      "requirement_ids": [
+        "part_time_proportional_173"
+      ],
+      "text": 0,
+      "page": 46,
+      "quote": "Il trattamento economico e normativo seguirà criteri di proporzionalità all’entità della pre-\nstazione lavorativa, compatibilmente con le particolari caratteristiche dell’istituto, sulla base\ndel rapporto tra orario ridotto ed il corrispondente orario ordinario previsto per il personale a"
+    },
+    {
+      "id": "part_time",
+      "variant": "sugar_elastic_40",
+      "clause": "Art. 20",
+      "requirement_ids": [
+        "part_time_sugar_elastic_40"
+      ],
+      "text": 0,
+      "page": 49,
+      "quote": "Per il settore saccarifero nella fattispecie di cui al tredicesimo comma la maggiorazione\n     sarà del 40%."
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_15_30_45",
+      "clause": "Art. 20",
+      "requirement_ids": [
+        "part_time_supplemental_15_30_45"
+      ],
+      "text": 0,
+      "page": 48,
+      "quote": "Le ore di lavoro supplementare, come sopra definite, saranno compensate con la quota\noraria della retribuzione di cui all’art. 31, maggiorata del 15% per le prestazioni rientranti\nnell’ambito del 50% dell’orario stabilito per ciascun lavoratore."
+    },
+    {
+      "id": "pension_fund",
+      "variant": "alifond_employer_employee_tfr",
+      "clause": "Art. 74",
+      "requirement_ids": [
+        "pension_fund_alifond_employer_employee_tfr"
+      ],
+      "text": 0,
+      "page": 155,
+      "quote": "-    il 100% del T.F.R. del lavoratore aderente di prima occupazione successiva al 28 aprile"
+    },
+    {
+      "id": "pension_fund",
+      "variant": "pre_1993_optional_full_tfr",
+      "clause": "Annex 34",
+      "requirement_ids": [
+        "pension_fund_pre_1993_optional_full_tfr"
+      ],
+      "text": 0,
+      "page": 414,
+      "quote": "è elevabile al 6,91% della retribuzione annua"
+    },
+    {
+      "id": "production_bonus",
+      "variant": "sugar_distillery_yeast",
+      "clause": "Sugar Art. 55",
+      "requirement_ids": [
+        "production_bonus_sugar_distillery_yeast"
+      ],
+      "text": 0,
+      "page": 217,
+      "quote": "per ogni ettanidro di alcool prodotto"
+    },
+    {
+      "id": "production_bonus",
+      "variant": "sugar_fixed_monthly_by_level",
+      "clause": "Sugar Art. 55",
+      "requirement_ids": [
+        "production_bonus_sugar_fixed_monthly_by_level"
+      ],
+      "text": 0,
+      "page": 217,
+      "quote": "L’importo fisso mensile suddetto è determinato, per ciascun livello"
+    },
+    {
+      "id": "production_bonus",
+      "variant": "sugar_quintal_lire",
+      "clause": "Sugar Art. 55",
+      "requirement_ids": [
+        "production_bonus_sugar_quintal_lire"
+      ],
+      "text": 0,
+      "page": 216,
+      "quote": "premio di L. 91 per ogni q.le peso netto di zucchero prodotto."
+    },
+    {
+      "id": "productivity_bonus",
+      "variant": "oil_2530h_discontinuous_prorated",
+      "clause": "Oil Art. 30",
+      "requirement_ids": [
+        "productivity_bonus_oil_2530h_discontinuous_prorated"
+      ],
+      "text": 0,
+      "page": 266,
+      "quote": "per mese di lavoro."
+    },
+    {
+      "id": "productivity_bonus",
+      "variant": "oil_30pct_over_2024h",
+      "clause": "Oil Art. 30",
+      "requirement_ids": [
+        "productivity_bonus_oil_30pct_over_2024h"
+      ],
+      "text": 0,
+      "page": 265,
+      "quote": "un importo pari\n      al 30% della retribuzione relativa alle sole prime 120 ore"
+    },
+    {
+      "id": "remote_work",
+      "variant": "negotiated_indemnity",
+      "clause": "Art. 21 ter",
+      "requirement_ids": [
+        "remote_work_negotiated_indemnity"
+      ],
+      "text": 0,
+      "page": 61,
+      "quote": "il numero di giornate\n     di tale prestazione, e le eventuali indennità connesse a tale modalità di svolgimento dell’attività\n     lavorativa."
+    },
+    {
+      "id": "salary_increment",
+      "variant": "iar_levels_2027",
+      "clause": "Art. 51",
+      "requirement_ids": [
+        "salary_increment_iar_levels_2027"
+      ],
+      "text": 0,
+      "page": 118,
+      "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retri-\nbuzione che incide esclusivamente su tredicesima, quattordicesima e T.F.R."
+    },
+    {
+      "id": "sales_commission",
+      "variant": "indirect_and_post_termination",
+      "clause": "Art. 4",
+      "requirement_ids": [
+        "sales_commission_indirect_and_post_termination"
+      ],
+      "text": 0,
+      "page": 167,
+      "quote": "La provvigione è dovuta anche sugli affari conclusi prima della risoluzione"
+    },
+    {
+      "id": "sales_commission",
+      "variant": "successful_business",
+      "clause": "Art. 4",
+      "requirement_ids": [
+        "sales_commission_successful_business"
+      ],
+      "text": 0,
+      "page": 166,
+      "quote": "gli sarà corrisposta solo sugli affari andati a buon fine."
+    },
+    {
+      "id": "school_transport",
+      "variant": "casings_child_under_15_fare",
+      "clause": "Natural casings special",
+      "requirement_ids": [
+        "school_transport_casings_child_under_15_fare"
+      ],
+      "text": 0,
+      "page": 288,
+      "quote": "corrisponderà al 50% della\nspesa dell’abbonamento normale."
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_half",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "seniority_apprentice_half"
+      ],
+      "text": 0,
+      "page": 50,
+      "quote": "Per gli apprendisti confermati a tempo indeterminato, l’anzianità utile, ai fini degli aumenti\nperiodici di anzianità, viene considerata per un periodo equivalente al 50% dell’intera durata\ndel periodo di apprendistato presso la medesima azienda."
+    },
+    {
+      "id": "seniority",
+      "variant": "five_biennial_steps",
+      "clause": "Art. 53",
+      "requirement_ids": [
+        "seniority_five_biennial_steps"
+      ],
+      "text": 0,
+      "page": 122,
+      "quote": "cinque aumenti biennali periodici"
+    },
+    {
+      "id": "seniority",
+      "variant": "oil_five_steps_level_specific",
+      "clause": "Oil Art. 53",
+      "requirement_ids": [
+        "seniority_oil_five_steps_level_specific"
+      ],
+      "text": 0,
+      "page": 280,
+      "quote": "Il numero massimo maturabile di scatti di anzianità è 5."
+    },
+    {
+      "id": "seniority",
+      "variant": "sugar_biennial_five_level_values",
+      "clause": "Sugar Art. 53",
+      "requirement_ids": [
+        "seniority_sugar_biennial_five_level_values"
+      ],
+      "text": 0,
+      "page": 213,
+      "quote": "cinque aumenti biennali periodici di anzianità in cifra fissa"
+    },
+    {
+      "id": "seniority",
+      "variant": "sugar_biennium_impiegati_operai",
+      "clause": "Sugar Art. 53",
+      "requirement_ids": [
+        "seniority_sugar_biennium_impiegati_operai"
+      ],
+      "text": 0,
+      "page": 214,
+      "quote": "Impiegati: dal mese in cui si compie il biennio."
+    },
+    {
+      "id": "shift_work",
+      "variant": "feed_day_5",
+      "clause": "Art. 31",
+      "requirement_ids": [
+        "shift_work_feed_day_5"
+      ],
+      "text": 0,
+      "page": 86,
+      "quote": "il lavoro compreso nei due turni diurni sarà compensato con una mag-\ngiorazione del 5%."
+    },
+    {
+      "id": "shift_work",
+      "variant": "oil_age_55_retained",
+      "clause": "Oil Art. 58",
+      "requirement_ids": [
+        "shift_work_oil_age_55_retained"
+      ],
+      "text": 0,
+      "page": 282,
+      "quote": "Il lavoratore turnista che abbia compiuto 55 anni di età"
+    },
+    {
+      "id": "shift_work",
+      "variant": "oil_average_on_leave_sickness_13th",
+      "clause": "Oil Art. 58",
+      "requirement_ids": [
+        "shift_work_oil_average_on_leave_sickness_13th"
+      ],
+      "text": 0,
+      "page": 282,
+      "quote": "sulla base della maggiorazione media relativa al ciclo completo dei turni"
+    },
+    {
+      "id": "shift_work",
+      "variant": "oil_day_4_night_34_continuous_46",
+      "clause": "Oil Art. 31",
+      "requirement_ids": [
+        "shift_work_oil_day_4_night_34_continuous_46"
+      ],
+      "text": 0,
+      "page": 270,
+      "quote": "turno notturno 34%"
+    },
+    {
+      "id": "shift_work",
+      "variant": "sugar_day_10_night_30",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "shift_work_sugar_day_10_night_30"
+      ],
+      "text": 0,
+      "page": 196,
+      "quote": "con la maggiorazione del 30% per i turni notturni"
+    },
+    {
+      "id": "shift_work",
+      "variant": "sugar_discontinuous_10_30",
+      "clause": "Sugar Art. 25",
+      "requirement_ids": [
+        "shift_work_sugar_discontinuous_10_30"
+      ],
+      "text": 0,
+      "page": 191,
+      "quote": "A decorrere dal 1° gennaio 1993 la maggiorazione per il lavoro a turni notturni viene"
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_six_months",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "sickness_apprentice_six_months"
+      ],
+      "text": 0,
+      "page": 50,
+      "quote": "Durante il periodo di ma-\nlattia l’apprendista ha diritto alla corresponsione della retribuzione normale, per un massimo di\nsei mesi per ogni anno e nei limiti del periodo di durata dell’apprendistato."
+    },
+    {
+      "id": "sickness",
+      "variant": "casings_186_365_comporto",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "sickness_casings_186_365_comporto"
+      ],
+      "text": 0,
+      "page": 289,
+      "quote": "anzianità fino a 5 anni compiuti:186 giorni di calendario;"
+    },
+    {
+      "id": "sickness",
+      "variant": "casings_fixed_term_four_months",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "sickness_casings_fixed_term_four_months"
+      ],
+      "text": 0,
+      "page": 292,
+      "quote": "limitata al periodo massimo di 4 mesi"
+    },
+    {
+      "id": "sickness",
+      "variant": "casings_grave_until_pension_decision",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "sickness_casings_grave_until_pension_decision"
+      ],
+      "text": 0,
+      "page": 290,
+      "quote": "fermo restando il trattamento econo-\nmico in atto"
+    },
+    {
+      "id": "sickness",
+      "variant": "casings_impiegati_intermedi_186_179_half",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "sickness_casings_impiegati_intermedi_186_179_half"
+      ],
+      "text": 0,
+      "page": 291,
+      "quote": "per i successivi 179 giorni"
+    },
+    {
+      "id": "sickness",
+      "variant": "casings_operai_day4_10_90_day11_186_100",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "sickness_casings_operai_day4_10_90_day11_186_100"
+      ],
+      "text": 0,
+      "page": 291,
+      "quote": "Dal 4° al 10° giorno di malattia 90% della retribuzione netta normale di fatto."
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_horizontal_vertical",
+      "clause": "Art. 47",
+      "requirement_ids": [
+        "sickness_fixed_term_horizontal_vertical"
+      ],
+      "text": 0,
+      "page": 111,
+      "quote": "Nel rapporto di lavoro part-time verticale il periodo di conservazione del posto"
+    },
+    {
+      "id": "sickness",
+      "variant": "job_protection_186_365_disability_90",
+      "clause": "Art. 47",
+      "requirement_ids": [
+        "sickness_job_protection_186_365_disability_90"
+      ],
+      "text": 0,
+      "page": 109,
+      "quote": "a) anzianità fino a 5 anni compiuti: 186 giorni di calendario;\n      b) anzianità oltre i 5 anni: 365 giorni di calendario."
+    },
+    {
+      "id": "sickness",
+      "variant": "net_topup_100_50",
+      "clause": "Art. 47",
+      "requirement_ids": [
+        "sickness_net_topup_100_50"
+      ],
+      "text": 0,
+      "page": 111,
+      "quote": "integrerà l’indennità corrisposta dallo stesso in modo da raggiungere\n      il 100 o il 50 per cento della retribuzione normale netta."
+    },
+    {
+      "id": "sickness",
+      "variant": "salesman_over_6_years",
+      "clause": "Sales Art. 10",
+      "requirement_ids": [
+        "sickness_salesman_over_6_years"
+      ],
+      "text": 0,
+      "page": 171,
+      "quote": "b) Oltre i 6 anni"
+    },
+    {
+      "id": "sickness",
+      "variant": "salesman_up_to_6_years",
+      "clause": "Sales Art. 10",
+      "requirement_ids": [
+        "sickness_salesman_up_to_6_years"
+      ],
+      "text": 0,
+      "page": 171,
+      "quote": "a) Fino a 6 anni"
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_full_half_186_179",
+      "clause": "Art. 47",
+      "requirement_ids": [
+        "sickness_seniority_full_half_186_179"
+      ],
+      "text": 0,
+      "page": 110,
+      "quote": "Per i successivi 179 giorni"
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_comporto_186_365",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "sickness_sugar_comporto_186_365"
+      ],
+      "text": 0,
+      "page": 206,
+      "quote": "anzianità fino a 5 anni compiuti: 186 giorni di calendario;"
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_fixed_term_until_expiry",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "sickness_sugar_fixed_term_until_expiry"
+      ],
+      "text": 0,
+      "page": 209,
+      "quote": "sino alla scadenza del termine prefissato."
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_impiegati_service_bands",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "sickness_sugar_impiegati_service_bands"
+      ],
+      "text": 0,
+      "page": 209,
+      "quote": "6 mesi fino a 5 anni di anzianità;"
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_operai_186_full_179_half",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "sickness_sugar_operai_186_full_179_half"
+      ],
+      "text": 0,
+      "page": 208,
+      "quote": "Per gli operai ammalati aventi un’anzianità di oltre 5 anni compiuti"
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_part_time_proration",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "sickness_sugar_part_time_proration"
+      ],
+      "text": 0,
+      "page": 208,
+      "quote": "Nel rapporto di lavoro part-time orizzontale"
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_serious_illness_paid_until_decision",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "sickness_sugar_serious_illness_paid_until_decision"
+      ],
+      "text": 0,
+      "page": 207,
+      "quote": "fermo restando il trattamento econo-\n      mico in atto"
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "voluntary_annual_contribution",
+      "clause": "Art. 1 quater - Fondo solidarietà alimentare (FSA)",
+      "requirement_ids": [
+        "solidarity_fund_voluntary_annual_contribution"
+      ],
+      "text": 0,
+      "page": 15,
+      "quote": "Tale fondo sarà finanziato pariteticamente da imprese e lavoratori attraverso un contributo\n     complessivo pari a due ore lavorative annue, in termini di volontarietà per quanto riguarda i\n     lavoratori."
+    },
+    {
+      "id": "study_leave",
+      "variant": "allowance_150_hours_three_years",
+      "clause": "Art. 44-45",
+      "requirement_ids": [
+        "study_leave_allowance_150_hours_three_years"
+      ],
+      "text": 0,
+      "page": 106,
+      "quote": "I permessi retribuiti potranno essere richiesti per un massimo di centocinquanta ore pro-ca-\npite per triennio"
+    },
+    {
+      "id": "study_leave",
+      "variant": "basic_literacy_250_hours",
+      "clause": "Art. 45-46",
+      "requirement_ids": [
+        "study_leave_basic_literacy_250_hours"
+      ],
+      "text": 0,
+      "page": 107,
+      "quote": "il monte ore di permesso retribuito, comprensivo delle\n      prove di esame, procapite nel triennio è elevato a 250 ore."
+    },
+    {
+      "id": "study_leave",
+      "variant": "exam_days",
+      "clause": "Art. 44-45",
+      "requirement_ids": [
+        "study_leave_exam_days"
+      ],
+      "text": 0,
+      "page": 106,
+      "quote": "possono usufruire, su richiesta, di permessi retribuiti per tutti i giorni in esame"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "casings_category_table",
+      "clause": "Natural casings special",
+      "requirement_ids": [
+        "sunday_holiday_casings_category_table"
+      ],
+      "text": 0,
+      "page": 287,
+      "quote": "Lavoro festivo (domenica o giorno di riposo compensativo)"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "compensated_sunday",
+      "clause": "Art. 31",
+      "requirement_ids": [
+        "sunday_holiday_compensated_sunday"
+      ],
+      "text": 0,
+      "page": 84,
+      "quote": "Non si con-\nsidera festivo il lavoro prestato nei giorni di domenica dai lavoratori che godono del riposo\ncompensativo in un altro giorno della settimana a norma di legge."
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "november_fourth",
+      "clause": "Art. 30",
+      "requirement_ids": [
+        "sunday_holiday_november_fourth"
+      ],
+      "text": 0,
+      "page": 77,
+      "quote": "Per quanto riguarda la festività del 4 novembre il lavoratore beneficerà del trattamento\n     economico previsto per le festività che coincidono con la domenica."
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_compensatory_50",
+      "clause": "Oil Art. 30",
+      "requirement_ids": [
+        "sunday_holiday_oil_compensatory_50"
+      ],
+      "text": 0,
+      "page": 267,
+      "quote": "la sola maggiorazione del 50%"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_festive_50",
+      "clause": "Oil Art. 31",
+      "requirement_ids": [
+        "sunday_holiday_oil_festive_50"
+      ],
+      "text": 0,
+      "page": 269,
+      "quote": "Lavoro non straordinario compiuto nei giorni considerati festivi 50%"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_holiday_sunday_day_pay",
+      "clause": "Oil Art. 34",
+      "requirement_ids": [
+        "sunday_holiday_oil_holiday_sunday_day_pay"
+      ],
+      "text": 0,
+      "page": 272,
+      "quote": "una giornata di retribuzione calcolata"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_quadri_festive_1_50_1_25",
+      "clause": "Oil special Art. 23",
+      "requirement_ids": [
+        "sunday_holiday_oil_quadri_festive_1_50_1_25"
+      ],
+      "text": 0,
+      "page": 247,
+      "quote": "un riposo compensativo o un trattamento pari a l/50 o a 1/25"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_sunday_30",
+      "clause": "Oil Art. 31",
+      "requirement_ids": [
+        "sunday_holiday_oil_sunday_30"
+      ],
+      "text": 0,
+      "page": 270,
+      "quote": "Lavoro domenicale con riposo compensativo 30%"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "patron",
+      "clause": "Art. 34",
+      "requirement_ids": [
+        "sunday_holiday_patron"
+      ],
+      "text": 0,
+      "page": 94,
+      "quote": "il giorno del Santo Patrono della località ove ha sede l’unità produttiva alla quale il lavo-\n       ratore è addetto"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "poultry_saturday_coincidence",
+      "clause": "Annex 5",
+      "requirement_ids": [
+        "sunday_holiday_poultry_saturday_coincidence"
+      ],
+      "text": 0,
+      "page": 297,
+      "quote": "anche nell’ipotesi di\n      coincidenza di una delle giornate festive con la giornata del sabato"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sugar_discontinuous_sunday_10",
+      "clause": "Sugar Art. 25",
+      "requirement_ids": [
+        "sunday_holiday_sugar_discontinuous_sunday_10"
+      ],
+      "text": 0,
+      "page": 191,
+      "quote": "lavoro domenicale\n      con riposo compensativo 10%."
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sugar_holiday_60",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "sunday_holiday_sugar_holiday_60"
+      ],
+      "text": 0,
+      "page": 196,
+      "quote": "con la maggiorazione\ndel 60%"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sugar_patron_compensatory",
+      "clause": "Sugar Art. 34",
+      "requirement_ids": [
+        "sunday_holiday_sugar_patron_compensatory"
+      ],
+      "text": 0,
+      "page": 203,
+      "quote": "Per la festività del S. Patrono"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sugar_sunday_10",
+      "clause": "Sugar Arts. 30-32",
+      "requirement_ids": [
+        "sunday_holiday_sugar_sunday_10"
+      ],
+      "text": 0,
+      "page": 197,
+      "quote": "lavoro domenicale con\n      riposo compensativo 10%."
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_overlap_1_26",
+      "clause": "Art. 34",
+      "requirement_ids": [
+        "sunday_holiday_sunday_overlap_1_26"
+      ],
+      "text": 0,
+      "page": 94,
+      "quote": "Il predetto importo sarà determinato sulla base di 1/26 della retribuzione mensile fissa."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ],
+      "text": 0,
+      "page": 50,
+      "quote": "Il periodo di preavviso può essere sostituito dalla corrispondente indennità."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "bankruptcy",
+      "clause": "Art. 77-78",
+      "requirement_ids": [
+        "termination_notice_bankruptcy"
+      ],
+      "text": 0,
+      "page": 159,
+      "quote": "il lavoratore conserva, nei confronti della gestione liquidatrice il diritto al preavviso ed al trat-\ntamento di fine rapporto"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "beer_malt_impiegati",
+      "clause": "Art. 72",
+      "requirement_ids": [
+        "termination_notice_beer_malt_impiegati"
+      ],
+      "text": 0,
+      "page": 150,
+      "quote": "2°                    55                          75                          105"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "beer_malt_intermedi",
+      "clause": "Art. 72",
+      "requirement_ids": [
+        "termination_notice_beer_malt_intermedi"
+      ],
+      "text": 0,
+      "page": 151,
+      "quote": "2°                  40                        55                          70"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "dismissal_for_cause_zero",
+      "clause": "Art. 70",
+      "requirement_ids": [
+        "termination_notice_dismissal_for_cause_zero"
+      ],
+      "text": 0,
+      "page": 147,
+      "quote": "con perdita dell’indennità\n      di preavviso"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "illness_expiry",
+      "clause": "Art. 47",
+      "requirement_ids": [
+        "termination_notice_illness_expiry"
+      ],
+      "text": 0,
+      "page": 110,
+      "quote": "al lavoratore il trattamento di licenziamento ivi compresa l’indennità sostitutiva del\npreavviso."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_level_service",
+      "clause": "Art. 72",
+      "requirement_ids": [
+        "termination_notice_impiegati_level_service"
+      ],
+      "text": 0,
+      "page": 149,
+      "quote": "1° Super e 1°                    90                        120                    150"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "intermedi_and_operai",
+      "clause": "Art. 72",
+      "requirement_ids": [
+        "termination_notice_intermedi_and_operai"
+      ],
+      "text": 0,
+      "page": 150,
+      "quote": "giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti;"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "oil_impiegati_level_service",
+      "clause": "Oil Art. 72",
+      "requirement_ids": [
+        "termination_notice_oil_impiegati_level_service"
+      ],
+      "text": 0,
+      "page": 286,
+      "quote": "1°, 2°, 3°                   90"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "oil_intermedi_level_service",
+      "clause": "Oil Art. 72",
+      "requirement_ids": [
+        "termination_notice_oil_intermedi_level_service"
+      ],
+      "text": 0,
+      "page": 286,
+      "quote": "II. Intermedi."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "oil_prior_operai_half_service",
+      "clause": "Oil Art. 27",
+      "requirement_ids": [
+        "termination_notice_oil_prior_operai_half_service"
+      ],
+      "text": 0,
+      "page": 262,
+      "quote": "utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "payment_in_lieu",
+      "clause": "Art. 72",
+      "requirement_ids": [
+        "termination_notice_payment_in_lieu"
+      ],
+      "text": 0,
+      "page": 149,
+      "quote": "una indennità pari all’importo della retribuzione per il periodo di man-\n      cato preavviso."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "poultry_level_service",
+      "clause": "Art. 72",
+      "requirement_ids": [
+        "termination_notice_poultry_level_service"
+      ],
+      "text": 0,
+      "page": 151,
+      "quote": "mesi 2                               mesi 3"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation",
+      "clause": "Art. 17",
+      "requirement_ids": [
+        "termination_notice_probation"
+      ],
+      "text": 0,
+      "page": 41,
+      "quote": "Durante il periodo di prova ciascuna delle parti può, in qualsiasi momento, risolvere il\n     rapporto di lavoro senza obbligo di preavviso né di indennità."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "rejected_transfer",
+      "clause": "Art. 60",
+      "requirement_ids": [
+        "termination_notice_rejected_transfer"
+      ],
+      "text": 0,
+      "page": 134,
+      "quote": "al preavvi-\nso o alla relativa indennità sostitutiva e al trattamento di fine rapporto"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "salesman_category_service",
+      "clause": "Sales Art. 13",
+      "requirement_ids": [
+        "termination_notice_salesman_category_service"
+      ],
+      "text": 0,
+      "page": 174,
+      "quote": "per i viaggiatori o piazzisti di 1° categoria"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "salesman_no_travel",
+      "clause": "Sales Art. 15",
+      "requirement_ids": [
+        "termination_notice_salesman_no_travel"
+      ],
+      "text": 0,
+      "page": 175,
+      "quote": "l’indennità di mancato preavviso."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_discontinuous_hours",
+      "clause": "Sugar Art. 25",
+      "requirement_ids": [
+        "termination_notice_sugar_discontinuous_hours"
+      ],
+      "text": 0,
+      "page": 192,
+      "quote": "Preavviso e sua indennità sostitutiva"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_impiegati_level_service",
+      "clause": "Sugar Art. 72",
+      "requirement_ids": [
+        "termination_notice_sugar_impiegati_level_service"
+      ],
+      "text": 0,
+      "page": 225,
+      "quote": "1° Super e 1°                  90"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_intermedi_service",
+      "clause": "Sugar Art. 72",
+      "requirement_ids": [
+        "termination_notice_sugar_intermedi_service"
+      ],
+      "text": 0,
+      "page": 226,
+      "quote": "II. Intermedi."
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_operai_service",
+      "clause": "Sugar Art. 72",
+      "requirement_ids": [
+        "termination_notice_sugar_operai_service"
+      ],
+      "text": 0,
+      "page": 226,
+      "quote": "giorni 12 di calendario"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_payment_in_lieu",
+      "clause": "Sugar Art. 72",
+      "requirement_ids": [
+        "termination_notice_sugar_payment_in_lieu"
+      ],
+      "text": 0,
+      "page": 226,
+      "quote": "un’indennità pari all’importo della retribuzione per il periodo di mancato"
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_probation_zero",
+      "clause": "Sugar special Art. 17",
+      "requirement_ids": [
+        "termination_notice_sugar_probation_zero"
+      ],
+      "text": 0,
+      "page": 185,
+      "quote": "Durante il periodo di prova è reciproco il diritto alla rescissione del contratto"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_housing_health_parental",
+      "clause": "Art. 73",
+      "requirement_ids": [
+        "termination_tfr_advance_housing_health_parental"
+      ],
+      "text": 0,
+      "page": 153,
+      "quote": "anticipazioni sul T.F.R. saranno\n              concesse anche:"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "annual_base_13_5",
+      "clause": "Art. 73",
+      "requirement_ids": [
+        "termination_tfr_annual_base_13_5"
+      ],
+      "text": 0,
+      "page": 152,
+      "quote": "La quota annua da accantonare si otterrà dividendo per 13,5"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "casings_serious_illness_advance",
+      "clause": "Natural casings Art. 36",
+      "requirement_ids": [
+        "termination_tfr_casings_serious_illness_advance"
+      ],
+      "text": 0,
+      "page": 294,
+      "quote": "l’azienda concederà l’anticipazione del Trattamento di fine rapporto"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "first_home_renovation_20m_lire",
+      "clause": "Annex 6",
+      "requirement_ids": [
+        "termination_tfr_first_home_renovation_20m_lire"
+      ],
+      "text": 0,
+      "page": 298,
+      "quote": "spese pari o superiori a £. 20.000.000."
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "fixed_term",
+      "clause": "Art. 18",
+      "requirement_ids": [
+        "termination_tfr_fixed_term"
+      ],
+      "text": 0,
+      "page": 43,
+      "quote": "Alla scadenza di detto contratto verrà\n     corrisposto al lavoratore il T.F.R. di cui all’art. 73 del presente CCNL, proporzionato alla durata\n     del contratto stesso."
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "maternity_advance",
+      "clause": "Art. 45-46",
+      "requirement_ids": [
+        "termination_tfr_maternity_advance"
+      ],
+      "text": 0,
+      "page": 107,
+      "quote": "alla lavoratrice madre\n      che ne faccia richiesta sarà concessa, nei limiti ed alle condizioni di cui all’art. 73 del presente\n      contratto, l’anticipazione del T.F.R."
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "military_suspension_revaluation",
+      "clause": "Art. 42",
+      "requirement_ids": [
+        "termination_tfr_military_suspension_revaluation"
+      ],
+      "text": 0,
+      "page": 104,
+      "quote": "Il periodo di so-\nspensione sarà considerato utile ai fini della rivalutazione dell’importo del T.F.R. maturato all’i-\nnizio della sospensione stessa"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "oil_quadri_transfer_of_ownership_third_notice",
+      "clause": "Oil special Art. 23",
+      "requirement_ids": [
+        "termination_tfr_oil_quadri_transfer_of_ownership_third_notice"
+      ],
+      "text": 0,
+      "page": 246,
+      "quote": "pari ad un terzo dell’indennità sostitutiva del preavviso spettante"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "post_injury_level_change",
+      "clause": "Art. 48",
+      "requirement_ids": [
+        "termination_tfr_post_injury_level_change"
+      ],
+      "text": 0,
+      "page": 114,
+      "quote": "con diritto alla liquidazione immediata, limitatamente alla sola differenza fra la\nprecedente e la nuova retribuzione, per il periodo antecedente al passaggio di livello."
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "severe_disease_advance",
+      "clause": "Art. 48",
+      "requirement_ids": [
+        "termination_tfr_severe_disease_advance"
+      ],
+      "text": 0,
+      "page": 114,
+      "quote": "l’azienda concederà l’anticipazione del Trattamento di fine rapporto per le\nspese da sostenere per le patologie"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_advance_renovation_parental",
+      "clause": "Sugar Art. 73",
+      "requirement_ids": [
+        "termination_tfr_sugar_advance_renovation_parental"
+      ],
+      "text": 0,
+      "page": 229,
+      "quote": "nell’ipotesi di ristrutturazioni significative apportate nella prima casa"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_advance_serious_illness",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "termination_tfr_sugar_advance_serious_illness"
+      ],
+      "text": 0,
+      "page": 211,
+      "quote": "l’azienda concederà l’anticipazione del Trattamento di fine rapporto"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_annual_divisor_13_5",
+      "clause": "Sugar Art. 73",
+      "requirement_ids": [
+        "termination_tfr_sugar_annual_divisor_13_5"
+      ],
+      "text": 0,
+      "page": 228,
+      "quote": "dividendo per 13,5 i valori dei su riportati elementi"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_discontinuous_174_200",
+      "clause": "Sugar Art. 25",
+      "requirement_ids": [
+        "termination_tfr_sugar_discontinuous_174_200"
+      ],
+      "text": 0,
+      "page": 192,
+      "quote": "Trattamento di fine rapporto"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_fixed_term_365ths",
+      "clause": "Sugar special Arts. 18-19",
+      "requirement_ids": [
+        "termination_tfr_sugar_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 188,
+      "quote": "frazionati sulla base di tanti 365esimi quanti sono i giorni di durata del rapporto a termine,"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_includes_edr_iar_bonus_shifts",
+      "clause": "Sugar Art. 73",
+      "requirement_ids": [
+        "termination_tfr_sugar_includes_edr_iar_bonus_shifts"
+      ],
+      "text": 0,
+      "page": 227,
+      "quote": "a decorrere dal 1° marzo 2024 Elemento Distinto della Retribuzione"
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "union_public_office_leave",
+      "clause": "Art. 10",
+      "requirement_ids": [
+        "termination_tfr_union_public_office_leave"
+      ],
+      "text": 0,
+      "page": 38,
+      "quote": "T.F.R. maturato all’inizio dell’aspettativa stessa, secondo i criteri previsti dall’art. 2120, 4° e\n5° comma, del c.c."
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "annual_and_incentive",
+      "clause": "Art. 54",
+      "requirement_ids": [
+        "thirteenth_month_annual_and_incentive"
+      ],
+      "text": 0,
+      "page": 123,
+      "quote": "una tredicesima mensilità"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fixed_term_365ths",
+      "clause": "Art. 18",
+      "requirement_ids": [
+        "thirteenth_month_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 43,
+      "quote": "Ferie, 13ª e 14ª mensilità saranno corrisposte e frazionate per 365esimi quanti sono i giorni\n     di durata del rapporto a termine."
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "oil_global_actual_month",
+      "clause": "Oil Art. 54",
+      "requirement_ids": [
+        "thirteenth_month_oil_global_actual_month"
+      ],
+      "text": 0,
+      "page": 281,
+      "quote": "una 13a mensilità di\n      importo pari alla retribuzione globale mensile di fatto"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "salesman_commission_average",
+      "clause": "Art. 2",
+      "requirement_ids": [
+        "thirteenth_month_salesman_commission_average"
+      ],
+      "text": 0,
+      "page": 166,
+      "quote": "la determinazione del trattamento retributivo per ferie e 13° terrà conto della"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "salesman_full_and_prorated",
+      "clause": "Art. 5",
+      "requirement_ids": [
+        "thirteenth_month_salesman_full_and_prorated"
+      ],
+      "text": 0,
+      "page": 167,
+      "quote": "una 13° mensilità pari alla retribuzione"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sugar_174h_meal",
+      "clause": "Sugar Art. 54",
+      "requirement_ids": [
+        "thirteenth_month_sugar_174h_meal"
+      ],
+      "text": 0,
+      "page": 214,
+      "quote": "mensilità (174 ore) di retribuzione normale"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sugar_absence_no_reduction",
+      "clause": "Sugar Art. 54",
+      "requirement_ids": [
+        "thirteenth_month_sugar_absence_no_reduction"
+      ],
+      "text": 0,
+      "page": 215,
+      "quote": "curtazione della tredicesima mensilità."
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sugar_fixed_term_365ths",
+      "clause": "Sugar special Arts. 18-19",
+      "requirement_ids": [
+        "thirteenth_month_sugar_fixed_term_365ths"
+      ],
+      "text": 0,
+      "page": 188,
+      "quote": "frazionati sulla base di tanti 365esimi quanti sono i giorni di durata del rapporto a termine,"
+    },
+    {
+      "id": "tool_allowance",
+      "variant": "negotiated_personal_tools",
+      "clause": "Art. 65",
+      "requirement_ids": [
+        "tool_allowance_negotiated_personal_tools"
+      ],
+      "text": 0,
+      "page": 143,
+      "quote": "riceverà un’indennità da concordarsi direttamente fra le Parti."
+    },
+    {
+      "id": "training_leave",
+      "variant": "pact_40_hours",
+      "clause": "Art. 3 - Patto formativo",
+      "requirement_ids": [
+        "training_leave_pact_40_hours"
+      ],
+      "text": 0,
+      "page": 25,
+      "quote": "potranno essere concessi specifici\n     permessi retribuiti fino ad un massimo di 40 ore a fronte dell’impegno da parte del lavoratore\n     alla permanenza in azienda per un periodo di due anni conseguenti il termine del corso."
+    },
+    {
+      "id": "training_leave",
+      "variant": "skills_24_hours",
+      "clause": "Art. 3",
+      "requirement_ids": [
+        "training_leave_skills_24_hours"
+      ],
+      "text": 0,
+      "page": 24,
+      "quote": "A tal fine i\nlavoratori ricorreranno prioritariamente ai ROL/permessi nel limite massimo di 24 ore annue\ne al monte ore di cui agli art. 44 e 45, alla eventuale banca ore e subordinatamente alle ferie."
+    },
+    {
+      "id": "training_recovery",
+      "variant": "early_departure",
+      "clause": "Art. 3 - Patto formativo",
+      "requirement_ids": [
+        "training_recovery_early_departure"
+      ],
+      "text": 0,
+      "page": 25,
+      "quote": "in caso di incapienza, la Società tratterrà una\n     somma pari all’importo retributivo orario equivalente."
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "family_half_or_one_month",
+      "clause": "Art. 60",
+      "requirement_ids": [
+        "transfer_allowance_family_half_or_one_month"
+      ],
+      "text": 0,
+      "page": 133,
+      "quote": "una indennità pari ad una mensilità di retribuzione\n      se avente familiari a carico e a mezza mensilità se non avente carichi di famiglia"
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "sugar_120h_family_40h_single_100h",
+      "clause": "Sugar Art. 60",
+      "requirement_ids": [
+        "transfer_allowance_sugar_120h_family_40h_single_100h"
+      ],
+      "text": 0,
+      "page": 222,
+      "quote": "un importo equivalente a 120 ore di retribuzione normale"
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "casings_kilometre_agreed",
+      "clause": "Natural casings special",
+      "requirement_ids": [
+        "travel_allowance_casings_kilometre_agreed"
+      ],
+      "text": 0,
+      "page": 289,
+      "quote": "sarà corrisposta una indennità chilometrica"
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "oil_pre_2009_50_35_20_pct",
+      "clause": "Oil Art. 59",
+      "requirement_ids": [
+        "travel_allowance_oil_pre_2009_50_35_20_pct"
+      ],
+      "text": 0,
+      "page": 283,
+      "quote": "pari al 50% della retribuzione giornaliera"
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "oil_pre_2009_cohort",
+      "clause": "Oil Art. 59",
+      "requirement_ids": [
+        "travel_allowance_oil_pre_2009_cohort"
+      ],
+      "text": 0,
+      "page": 282,
+      "quote": "Per i lavoratori in organico al 15 luglio 2009"
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "oil_salesman_two_fifths",
+      "clause": "Oil Art. 59",
+      "requirement_ids": [
+        "travel_allowance_oil_salesman_two_fifths"
+      ],
+      "text": 0,
+      "page": 283,
+      "quote": "avrà una indennità nella misura di 2/5"
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "salesman_half_wage",
+      "clause": "Art. 7",
+      "requirement_ids": [
+        "travel_allowance_salesman_half_wage"
+      ],
+      "text": 0,
+      "page": 168,
+      "quote": "La diaria fissa, escluse le spese di trasporto, costituirà ad ogni effetto per il 50 per cento"
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "salesman_no_trip_two_fifths",
+      "clause": "Art. 7",
+      "requirement_ids": [
+        "travel_allowance_salesman_no_trip_two_fifths"
+      ],
+      "text": 0,
+      "page": 169,
+      "quote": "avrà una indennità nella misura di 2/5"
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "oil_salesperson_documented",
+      "clause": "Oil Art. 59",
+      "requirement_ids": [
+        "travel_expenses_oil_salesperson_documented"
+      ],
+      "text": 0,
+      "page": 284,
+      "quote": "Lo stesso criterio si applica a tutte le altre spese autorizzate dall’azienda."
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "salesman_documented",
+      "clause": "Art. 7",
+      "requirement_ids": [
+        "travel_expenses_salesman_documented"
+      ],
+      "text": 0,
+      "page": 169,
+      "quote": "Lo stesso criterio si applica a tutte le altre spese autorizzate dall’azienda."
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "salesman_rest_transfer",
+      "clause": "Art. 8",
+      "requirement_ids": [
+        "travel_expenses_salesman_rest_transfer"
+      ],
+      "text": 0,
+      "page": 169,
+      "quote": "rimanendo le spese relative al trasferimento a carico"
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "sugar_documented_or_daily",
+      "clause": "Sugar Art. 59",
+      "requirement_ids": [
+        "travel_expenses_sugar_documented_or_daily"
+      ],
+      "text": 0,
+      "page": 221,
+      "quote": "spetterà il rimborso di tutte le spese"
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "sugar_transfer_household",
+      "clause": "Sugar Art. 60",
+      "requirement_ids": [
+        "travel_expenses_sugar_transfer_household"
+      ],
+      "text": 0,
+      "page": 222,
+      "quote": "il rimborso delle spese di viaggio e di trasporto per sé"
+    },
+    {
+      "id": "travel_pay",
+      "variant": "travel_hours_100_65",
+      "clause": "Art. 59",
+      "requirement_ids": [
+        "travel_pay_travel_hours_100_65"
+      ],
+      "text": 0,
+      "page": 132,
+      "quote": "con il 65 per cento della stessa retribuzione."
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "expenses",
+      "clause": "Art. 59",
+      "requirement_ids": [
+        "travel_reimbursement_expenses"
+      ],
+      "text": 0,
+      "page": 132,
+      "quote": "sarà rimborsato\nl’importo delle spese di viaggio, di vitto e di alloggio"
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "moving_expenses",
+      "clause": "Art. 60",
+      "requirement_ids": [
+        "travel_reimbursement_moving_expenses"
+      ],
+      "text": 0,
+      "page": 133,
+      "quote": "il rimborso delle\n      spese di trasporto per gli effetti familiari"
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "own_vehicle",
+      "clause": "Art. 57",
+      "requirement_ids": [
+        "travel_reimbursement_own_vehicle"
+      ],
+      "text": 0,
+      "page": 126,
+      "quote": "indennità chilometrica, da concordarsi direttamente"
+    },
+    {
+      "id": "union_assembly",
+      "variant": "salesman_two_paid_days",
+      "clause": "Sales Art. 20",
+      "requirement_ids": [
+        "union_assembly_salesman_two_paid_days"
+      ],
+      "text": 0,
+      "page": 177,
+      "quote": "giorni nel corso dell’anno di calendario con decorrenza della retribuzione."
+    },
+    {
+      "id": "union_assembly",
+      "variant": "separated_unions_one_hour",
+      "clause": "Annex 8",
+      "requirement_ids": [
+        "union_assembly_separated_unions_one_hour"
+      ],
+      "text": 0,
+      "page": 299,
+      "quote": "nei limiti di un’ora annua per ciascuna delle Organizzazioni"
+    },
+    {
+      "id": "union_assembly",
+      "variant": "sugar_12h_or_6h",
+      "clause": "Sugar special Art. 8",
+      "requirement_ids": [
+        "union_assembly_sugar_12h_or_6h"
+      ],
+      "text": 0,
+      "page": 179,
+      "quote": "le assemblee retribuite sono fissate"
+    },
+    {
+      "id": "union_dues",
+      "variant": "general_and_sales",
+      "clause": "Art. 12",
+      "requirement_ids": [
+        "union_dues_general_and_sales"
+      ],
+      "text": 0,
+      "page": 38,
+      "quote": "Per le deleghe esistenti e per quelle future il valore del contributo è fissato nello 0.85%\nsull’ammontare virtuale lordo delle seguenti voci retributive contrattuali che hanno carattere\ncontinuativo: minimo, contingenza, scatti, premio di produzione mensile di cui al CCNL 8"
+    },
+    {
+      "id": "union_dues",
+      "variant": "sugar_0_8pct_inps",
+      "clause": "Sugar special Art. 12",
+      "requirement_ids": [
+        "union_dues_sugar_0_8pct_inps"
+      ],
+      "text": 0,
+      "page": 181,
+      "quote": "nella misura dello 0,80% da calcolarsi sull’imponibile Inps."
+    },
+    {
+      "id": "union_dues",
+      "variant": "sugar_signed_delegation",
+      "clause": "Sugar annex 1",
+      "requirement_ids": [
+        "union_dues_sugar_signed_delegation"
+      ],
+      "text": 0,
+      "page": 183,
+      "quote": "la percentuale dello 0,80% (zero virgola ottanta per cento)"
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly_six_hours",
+      "clause": "Art. 8",
+      "requirement_ids": [
+        "union_leave_assembly_six_hours"
+      ],
+      "text": 0,
+      "page": 36,
+      "quote": "nel limite massimo\ndi 6 ore annue retribuite, salvo che non ricorra l’ipotesi di cui al 2° comma dell’art. 35 della\ncitata legge n. 300."
+    },
+    {
+      "id": "union_leave",
+      "variant": "poultry_increment",
+      "clause": "Art. 9 - Nota a verbale",
+      "requirement_ids": [
+        "union_leave_poultry_increment"
+      ],
+      "text": 0,
+      "page": 37,
+      "quote": "sarà incremen-\n     tato di mezz’ora (trenta minuti) per dipendente3."
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsu_hour_pool",
+      "clause": "Art. 9",
+      "requirement_ids": [
+        "union_leave_rsu_hour_pool"
+      ],
+      "text": 0,
+      "page": 37,
+      "quote": "unità produttive da 201 a 300 dipendenti: 2 ore e mezza annue per dipendente a cui si\n             sommano 288 ore annue fisse;"
+    },
+    {
+      "id": "union_leave",
+      "variant": "safety_rep_40_training_10",
+      "clause": "Art. 62",
+      "requirement_ids": [
+        "union_leave_safety_rep_40_training_10"
+      ],
+      "text": 0,
+      "page": 138,
+      "quote": "40 ore annue di permessi retribuiti"
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "salesman_officers_three_quarter",
+      "clause": "Sales Art. 19",
+      "requirement_ids": [
+        "union_paid_leave_salesman_officers_three_quarter"
+      ],
+      "text": 0,
+      "page": 177,
+      "quote": "fino ad un massimo di tre giorni al trimestre, cumulabili nell’anno"
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "salesman_representatives",
+      "clause": "Sales Arts. 17-18",
+      "requirement_ids": [
+        "union_paid_leave_salesman_representatives"
+      ],
+      "text": 0,
+      "page": 176,
+      "quote": "tre giorni ogni trimestre cumulabili nell’anno."
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "sugar_delegates_240_360_600",
+      "clause": "Sugar special Art. 9",
+      "requirement_ids": [
+        "union_paid_leave_sugar_delegates_240_360_600"
+      ],
+      "text": 0,
+      "page": 180,
+      "quote": "ore 240 fino a 20 lavoratori"
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "sugar_safety_40h_training_32h",
+      "clause": "Sugar Art. 62",
+      "requirement_ids": [
+        "union_paid_leave_sugar_safety_40h_training_32h"
+      ],
+      "text": 0,
+      "page": 223,
+      "quote": "ha diritto a 40 ore\n      annue di permessi retribuiti"
+    },
+    {
+      "id": "union_paid_leave",
+      "variant": "sugar_safety_extra_10h",
+      "clause": "Sugar Art. 62",
+      "requirement_ids": [
+        "union_paid_leave_sugar_safety_extra_10h"
+      ],
+      "text": 0,
+      "page": 224,
+      "quote": "ulteriori 10 ore di formazione retribuita"
+    },
+    {
+      "id": "vehicle_damage",
+      "variant": "salesman_90pct_cap_5700",
+      "clause": "Sales Art. 14",
+      "requirement_ids": [
+        "vehicle_damage_salesman_90pct_cap_5700"
+      ],
+      "text": 0,
+      "page": 174,
+      "quote": "nella misura del 90% e comunque con un massimale di euro 5.700,00"
+    },
+    {
+      "id": "wage_advance",
+      "variant": "cigs",
+      "clause": "Art. 36-38",
+      "requirement_ids": [
+        "wage_advance_cigs"
+      ],
+      "text": 0,
+      "page": 97,
+      "quote": "la quota a carico della Cassa Integrazione Guadagni sarà\n     anticipata dall’azienda qualora la prevista autorizzazione non pervenga in tempo utile per la\n     liquidazione delle paghe mensili."
+    },
+    {
+      "id": "wage_guarantee",
+      "variant": "oil_sector_table_requires_ocr",
+      "clause": "Annex 52, oil sector table (15 May 2024)",
+      "requirement_ids": [
+        "wage_guarantee_oil_sector_table_requires_ocr"
+      ],
+      "text": 0,
+      "page": 455,
+      "quote": "mancata | aumenti mancata"
+    },
+    {
+      "id": "wage_supplement",
+      "variant": "sugar_seasonal_cig_half_wage",
+      "clause": "Sugar fixed-term protocol",
+      "requirement_ids": [
+        "wage_supplement_sugar_seasonal_cig_half_wage"
+      ],
+      "text": 0,
+      "page": 189,
+      "quote": "fino alla concorrenza del 50% della retribuzione normale giornaliera"
+    },
+    {
+      "id": "work_interruption",
+      "variant": "recovery_60_days",
+      "clause": "Art. 36-38",
+      "requirement_ids": [
+        "work_interruption_recovery_60_days"
+      ],
+      "text": 0,
+      "page": 97,
+      "quote": "purché esso sia contenuto nei\n     limiti di un’ora al giorno e si effettui entro 60 giorni immediatamente successivi a quello in cui\n     è avvenuta l’interruzione."
+    },
+    {
+      "id": "work_interruption",
+      "variant": "under_over_50_minutes",
+      "clause": "Art. 36-38",
+      "requirement_ids": [
+        "work_interruption_under_over_50_minutes"
+      ],
+      "text": 0,
+      "page": 97,
+      "quote": "In caso\n     di interruzioni di lavoro che superino, nel loro complesso, i 50 minuti nella giornata, qualora\n     l’azienda trattenga il lavoratore nello stabilimento, questi avrà diritto alla corresponsione della\n     paga per tutte le ore di presenza."
+    },
+    {
+      "id": "worker_category",
+      "variant": "permanent_promotion",
+      "clause": "Art. 27",
+      "requirement_ids": [
+        "worker_category_permanent_promotion"
+      ],
+      "text": 0,
+      "page": 74,
+      "quote": "di due mesi nel disimpegno di quelle di 2° e di un mese e mezzo nel disimpegno\ndi quelle degli altri livelli, avverrà senz’altro il passaggio del lavoratore, a tutti gli effetti, nel\nlivello superiore"
+    },
+    {
+      "id": "worker_category",
+      "variant": "sixth_to_fifth_after_six_months",
+      "clause": "Art. 26",
+      "requirement_ids": [
+        "worker_category_sixth_to_fifth_after_six_months"
+      ],
+      "text": 0,
+      "page": 72,
+      "quote": "I lavoratori addetti al processo produttivo e al carico e scarico delle merci passeranno dal\n6° al 5° livello dopo un periodo di sei mesi."
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice_100_percent",
+      "clause": "Art. 21",
+      "requirement_ids": [
+        "workplace_injury_apprentice_100_percent"
+      ],
+      "text": 0,
+      "page": 51,
+      "quote": "dell’indennità erogata dall’INAIL, fino al raggiungimento del 100% della normale\n             retribuzione giornaliera."
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai_100_net",
+      "clause": "Art. 48",
+      "requirement_ids": [
+        "workplace_injury_operai_100_net"
+      ],
+      "text": 0,
+      "page": 114,
+      "quote": "una integrazione di\ntale indennità in modo da raggiungere il 100 per cento della retribuzione normale netta."
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "salesman_death_38000_disability_48000",
+      "clause": "Sales Art. 10",
+      "requirement_ids": [
+        "workplace_injury_salesman_death_38000_disability_48000"
+      ],
+      "text": 0,
+      "page": 172,
+      "quote": "euro 45.000,00 per invalidità permanente totale, elevata ad euro 48.000,00"
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "salesman_sick_pay",
+      "clause": "Sales Art. 10",
+      "requirement_ids": [
+        "workplace_injury_salesman_sick_pay"
+      ],
+      "text": 0,
+      "page": 171,
+      "quote": "Al lavoratore non in prova che debba interrompere il servizio a causa di infortunio o di"
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sugar_insurance_5_6_annualities",
+      "clause": "Sugar norm 27",
+      "requirement_ids": [
+        "workplace_injury_sugar_insurance_5_6_annualities"
+      ],
+      "text": 0,
+      "page": 231,
+      "quote": "a 5 annualità di retribuzione normale per il caso di morte"
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sugar_operai_100pct",
+      "clause": "Sugar Arts. 47-48",
+      "requirement_ids": [
+        "workplace_injury_sugar_operai_100pct"
+      ],
+      "text": 0,
+      "page": 205,
+      "quote": "in modo da raggiungere il 100% della retribuzione normale."
+    },
+    {
+      "id": "zone_allowance",
+      "variant": "sugar_genoa_milan_rome",
+      "clause": "Sugar norm 26",
+      "requirement_ids": [
+        "zone_allowance_sugar_genoa_milan_rome"
+      ],
+      "text": 0,
+      "page": 230,
+      "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2%"
+    },
+    {
+      "id": "zone_allowance",
+      "variant": "sugar_operai_2pct_impiegati_3pct",
+      "clause": "Sugar norm 26",
+      "requirement_ids": [
+        "zone_allowance_sugar_operai_2pct_impiegati_3pct"
+      ],
+      "text": 0,
+      "page": 231,
+      "quote": "gli operai e del 3% per gli impiegati."
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "canteen_cost",
+      "clause": "Sugar norm 31",
+      "reason": "employer canteen cost is excluded from all contractual compensation bases",
+      "text": 0,
+      "page": 233,
+      "quote": "non è\n      computabile agli effetti del calcolo del trattamento di fine rapporto"
+    },
+    {
+      "institute": "contract_scope",
+      "clause": "Art. 1 - Ambito di applicazione",
+      "reason": "Defines eligible industries and geographical scope; does not establish an individual payroll calculation.",
+      "text": 0,
+      "page": 7,
+      "quote": "Il presente CCNL regola, su tutto il territorio nazionale, i rapporti di lavoro fra i lavora-\n    tori e le imprese esercenti in forma industriale la trasformazione e manipolazione di prodotti"
+    },
+    {
+      "institute": "ebs_research_mandate",
+      "clause": "Art. 1 bis - Ente Bilaterale di Settore - EBS",
+      "reason": "States bilateral body's objectives and research agenda, not a determinable employee payment; contributions mentioned here require review of later amount-setting articles.",
+      "text": 0,
+      "page": 9,
+      "quote": "Inoltre, l’EBS avrà tra le sue prerogative quella di svolgere ricerche e condurre analisi\n    riguardo alle materie di seguito indicate:"
+    },
+    {
+      "institute": "equal_opportunity_monitoring",
+      "clause": "Art. 1 ter – Pari opportunità e inclusione",
+      "reason": "EBS research and initiatives, no individually determined salary or payroll treatment in this clause.",
+      "text": 0,
+      "page": 13,
+      "quote": "Le Parti avranno cura di inviare all’EBS i risultati delle iniziative svolte, al fine di costitu-\n     ire un patrimonio di conoscenze comune di settore."
+    },
+    {
+      "institute": "former_guarantee_2016_2022",
+      "clause": "Art. 55 B",
+      "reason": "Historical guarantee explicitly ceased on 31 December 2022; current entitlement is Art. 51 bis, from 2027.",
+      "text": 0,
+      "page": 125,
+      "quote": "dal 1° gennaio 2016\n      al 31 dicembre 2022"
+    },
+    {
+      "institute": "historic_accession",
+      "clause": "Annex 26",
+      "reason": "2009 agreement accession only",
+      "text": 0,
+      "page": 397,
+      "quote": "Si è provveduto alla sottoscrizione dell'Accordo 22.9.2009"
+    },
+    {
+      "institute": "historic_accession",
+      "clause": "Annex 26",
+      "reason": "2012 agreement accession only",
+      "text": 0,
+      "page": 398,
+      "quote": "si è provveduto alla sottoscrizione dell'Accordo 27.10.2012"
+    },
+    {
+      "institute": "historic_accession",
+      "clause": "Annex 26",
+      "reason": "2012 agreement accession only",
+      "text": 0,
+      "page": 399,
+      "quote": "si è provveduto alla sottoscrizione dell'Accordo 27.10.2012"
+    },
+    {
+      "institute": "historic_accession",
+      "clause": "Annex 45",
+      "reason": "2020 renewal accession only",
+      "text": 0,
+      "page": 436,
+      "quote": "Mineracqua sottoscrive formalmente e integralmente"
+    },
+    {
+      "institute": "historic_accession",
+      "clause": "Annex 47",
+      "reason": "2020 poultry accession and future bargaining only",
+      "text": 0,
+      "page": 444,
+      "quote": "UNAITALIA - Unione Nazionale filiere agroalimentari delle carni e delle uova"
+    },
+    {
+      "institute": "historic_one_off",
+      "clause": "Annex 17",
+      "reason": "October 2005 one-off settled in 2005",
+      "text": 0,
+      "page": 322,
+      "quote": "Ai lavoratori in forza alla data di stipulazione del presante accordo"
+    },
+    {
+      "institute": "historic_pension_brochure",
+      "clause": "Annex 29",
+      "reason": "2008 leaflet superseded by current Art 74",
+      "text": 0,
+      "page": 407,
+      "quote": "(dati aggiornoti al 31 marzo 2008)"
+    },
+    {
+      "institute": "historic_pension_rates",
+      "clause": "Annex 36",
+      "reason": "2007 rate superseded by current terms",
+      "text": 0,
+      "page": 420,
+      "quote": "VERBALE DI ACCORDO IN TEMA DI PREVIDENZA COMPLEMENTARE"
+    },
+    {
+      "institute": "historic_salary",
+      "clause": "Annex 12",
+      "reason": "1997 second-biennium wage increases were superseded long before 2026",
+      "text": 0,
+      "page": 304,
+      "quote": "per il secondo biennio di validità del CCNL"
+    },
+    {
+      "institute": "historic_salary",
+      "clause": "Annex 17",
+      "reason": "2005 renewal is superseded",
+      "text": 0,
+      "page": 321,
+      "quote": "Accordo 19.9.2005 per il rinnovo della parte economica"
+    },
+    {
+      "institute": "historic_salary",
+      "clause": "Annex 20",
+      "reason": "2007 agreement, superseded",
+      "text": 0,
+      "page": 392,
+      "quote": "Accordo Italmopa 25.10.2007"
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Annex 45",
+      "reason": "OBAM monitors industry risks; no direct payroll amount",
+      "text": 0,
+      "page": 438,
+      "quote": "E' istituito l’Organismo Bilaterale Acque Minerali - OBAM"
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Annex 46",
+      "reason": "Soft-drink sector monitoring not fixed wage rule",
+      "text": 0,
+      "page": 443,
+      "quote": "PROTOCOLLO BEVANDE ANALCOLICHE"
+    },
+    {
+      "institute": "information_consultation",
+      "clause": "Art. 2 - Sistema di informazione e di esame congiunto",
+      "reason": "Duties to inform unions and jointly examine company plans, not a determinable employee payroll payment.",
+      "text": 0,
+      "page": 18,
+      "quote": "In relazione a tali informazioni, a richiesta di una delle Parti, seguirà un esame congiunto\nsulle conseguenze delle informazioni rese nel corso del quale le Parti esprimeranno le loro\nautonome valutazioni."
+    },
+    {
+      "institute": "insurance_administration",
+      "clause": "Annex 35",
+      "reason": "2010 fund establishment, benefit covered by Art 74 ter",
+      "text": 0,
+      "page": 415,
+      "quote": "CASSA ASSICURATIVA RISCHTO VITA INDUSTRIA ALIMENTARE"
+    },
+    {
+      "institute": "insurance_tax_memo",
+      "clause": "Annex 35",
+      "reason": "Historical tax analysis not separate pay benefit",
+      "text": 0,
+      "page": 418,
+      "quote": "SCHEDA TECNICA ALLEGATA SUI PROFILI FISCALI E CONTRIBUTIVI"
+    },
+    {
+      "institute": "pension_enrollment_form",
+      "clause": "Annex 28",
+      "reason": "Sample enrolment form is not an entitlement",
+      "text": 0,
+      "page": 406,
+      "quote": "Modulo di adesione ad Alifond"
+    },
+    {
+      "institute": "qualification_mapping",
+      "clause": "Annex 51",
+      "reason": "Educational-qualification chart, not compensation",
+      "text": 0,
+      "page": 449,
+      "quote": "Quadro sinottico di referenziazione delle qualificazioni pubbliche nazionali"
+    },
+    {
+      "institute": "rsu_elections",
+      "clause": "Sugar special Art. 7",
+      "reason": "RSU election does not itself produce a payroll amount",
+      "text": 0,
+      "page": 178,
+      "quote": "RSU saranno costituite in essi nel numero massimo di 6 componenti ciascuno."
+    },
+    {
+      "institute": "seasonal_employment",
+      "clause": "Annex 21",
+      "reason": "Seasonal eligibility, not payroll rate",
+      "text": 0,
+      "page": 394,
+      "quote": "Accordo in tema di contratti a tempo determinato per stagionalità"
+    },
+    {
+      "institute": "seasonal_employment",
+      "clause": "Annex 21",
+      "reason": "Seasonal product eligibility, no payroll amount",
+      "text": 0,
+      "page": 396,
+      "quote": "prodotti freschi e/o conservati, anche con il freddo, di origine vegetale;"
+    },
+    {
+      "institute": "social_responsibility",
+      "clause": "Annex 26",
+      "reason": "Corporate social responsibility protocol, not payroll",
+      "text": 0,
+      "page": 401,
+      "quote": "PROTOCOLLO PER LA PROMOZIONE DELLA"
+    },
+    {
+      "institute": "social_responsibility",
+      "clause": "Annex 26",
+      "reason": "Social responsibility governance, no wage amount",
+      "text": 0,
+      "page": 403,
+      "quote": "ART. 1- OGGETTO DEL PROTOCOLLO D'INTESA"
+    },
+    {
+      "institute": "training_committee",
+      "clause": "Art. 1 quinquies - Comitato Tecnico Permanente per la formazione nell’industria alimentare",
+      "reason": "Composition and remit of the training committee; does not award wages or individually paid training hours.",
+      "text": 0,
+      "page": 15,
+      "quote": "Il CTP è composto in maniera paritetica da n. 6 componenti dei quali n. 3\n     designati dalle OO.SS. e n. 3 dalle associazioni datoriali."
+    },
+    {
+      "institute": "wage_guarantee",
+      "clause": "Sugar Art. 55",
+      "reason": "old guarantee expressly ends 31 December 2022 and is not current pay",
+      "text": 0,
+      "page": 219,
+      "quote": "dal 1° gennaio 2016 al 31 dicembre 2022"
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 470 PDF pages of the consolidated text read and decided by hand. Not certified: the minimum table of the oil sector (Allegato 52, PDF p. 453) is a scan that needs a visual reading of its figures, and some normative exclusions are not quoted on their own page."
+}
