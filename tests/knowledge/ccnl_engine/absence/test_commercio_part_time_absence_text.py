@@ -13,6 +13,15 @@ or an injury from 6 to 31 July is half the full-time one, within two cents of
 rounding (an integration is a rounded target less a rounded indemnity).
 After 180 days of sickness from 1 January, a new episode in July is past
 the comporto.
+
+Art. 89 c. 3: in a vertical or mixed part time the job is kept "per un
+periodo massimo non superiore alla metà delle giornate lavorative concordate
+fra le parti in un anno solare".  Eight hours on Monday, Wednesday and
+Friday: 156 such days in 2026, less Easter Monday, 1 May and Christmas, 153
+agreed days, half of them 76.5.  Sick from 1 January to 29 June, the worker
+has 75 of them behind; sick again from Monday 6 to Friday 10 July, Monday is
+the 76th, within the comporto and paid; Tuesday is not an agreed day and
+moves nothing; Wednesday is the 77th, past it.
 """
 
 from dataclasses import replace
@@ -24,6 +33,7 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.inputs import WorkPattern
 from ccnl_engine.events import WorkInjuryEvent
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -40,7 +50,10 @@ _ROUNDING = Decimal("0.02")
 
 
 def _july(
-    event: object, hours: int | None, opening: PeriodState | None = None
+    event: object,
+    hours: int | None,
+    opening: PeriodState | None = None,
+    pattern: WorkPattern | None = None,
 ) -> PeriodResult:
     result = calculate_period(
         PeriodCalculationRequest(
@@ -55,6 +68,7 @@ def _july(
             employment_period=EmploymentPeriod(date(2020, 1, 1), None),
             weekly_hours=None if hours is None else WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=None if hours is None else WeeklyHours(Decimal(40)),
+            work_pattern=pattern,
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -114,3 +128,35 @@ def test_the_horizontal_comporto_is_180_days() -> None:
     assert (earlier.ended_on - earlier.started_on).days + 1 == 180
     assert "beyond_comporto" in str(decision.inputs["segments"])
     assert "intg" not in _amounts(result)
+
+
+def _past_june(pattern: WorkPattern | None) -> str:
+    earlier = SicknessEpisode("earlier", date(2026, 1, 1), date(2026, 6, 29))
+    zero = PeriodState.zero()
+    opening = replace(
+        zero,
+        accrual=replace(
+            zero.accrual,
+            sickness_episodes=(earlier,),
+            sickness_known_from=date(2026, 1, 1),
+        ),
+    )
+    july = SicknessEpisode("july", date(2026, 7, 6), date(2026, 7, 10))
+    result = _july(july, 24, opening, pattern)
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    return str(decision.inputs["segments"])
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_the_vertical_comporto_is_half_the_agreed_days() -> None:
+    """Art. 89 c. 3: the 77th sick day of 153 agreed days is past it."""
+    eight, off = Decimal(8), Decimal(0)
+    pattern = WorkPattern(weekday_hours=(eight, off, eight, off, eight, off, off))
+
+    vertical, horizontal = _past_june(pattern), _past_june(None)
+
+    assert "2026-07-06..2026-07-07:carenza:index=1:units=2:inps=0:worker=1" in vertical
+    assert "2026-07-08..2026-07-08:carenza:index=3:units=1:inps=0:worker=0" in vertical
+    assert (
+        "2026-07-06..2026-07-08:carenza:index=1:units=3:inps=0:worker=0" in horizontal
+    )
