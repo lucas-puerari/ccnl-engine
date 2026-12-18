@@ -531,9 +531,9 @@
       "discriminant": "family",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for extraordinary_leave/family; collect a specific test."
+      "remediation": "Art. 139 (pp. 106-107): 'congedo straordinario retribuito' up to five calendar days, three more for distance: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; c. 4 leave is taken from the ferie"
     },
     {
       "id": "extraordinary_leave_student",
@@ -546,9 +546,9 @@
       "discriminant": "student",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for extraordinary_leave/student; collect a specific test."
+      "remediation": "Art. 142 (p. 108): 'permessi retribuiti per un massimo di centocinquanta ore pro capite in un triennio': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "fixed_term_alberghi_diurni_caution_withholding",
@@ -995,9 +995,9 @@
       "discriminant": "job_search_notice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement leave/job_search_notice per Articolo 208, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 208 (p. 144): during the notice 'un permesso straordinario di due ore giornaliere' for the job search: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_marriage",
@@ -1010,9 +1010,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for leave/marriage; collect a specific test."
+      "remediation": "Art. 138 (p. 106): 'congedo straordinario retribuito di quindici giorni di calendario': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; the five unpaid days of c. 5 are an unpaid AbsenceEvent"
     },
     {
       "id": "leave_percentualist_paid_permits",
