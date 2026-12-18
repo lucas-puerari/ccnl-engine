@@ -10,6 +10,8 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import OutOfScopeError
 
+pytestmark = pytest.mark.census("scuole-private-agidae")
+
 
 @pytest.mark.parametrize(
     ("level", "track", "tabellare"),

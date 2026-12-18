@@ -1,0 +1,1189 @@
+{
+  "ccnl_id": "scuole-private-agidae",
+  "perimeter_verified": false,
+  "perimeter_reason": "All 164 pages of the 2024 and 2022 signed texts read page by page; the signed 2026-2027 economic renewal is not available (the 2024 text defers the second-biennium amounts to a later agreement), so the perimeter is not certified.",
+  "texts": [
+    {
+      "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+      "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964",
+      "version": "CCNL 3 luglio 2024",
+      "signed_on": "2024-07-03"
+    },
+    {
+      "url": "https://www.agidae.it/wp-content/uploads/2022/07/2022-Rivista-AGIDAE-N.-3-CCNL-Scuola-TestoUfficiale.pdf",
+      "sha256": "d0428e25efde1d1cb30e3afae683a15afa9da17c964dbb0f9f71b7bf1ce16da4",
+      "version": "CCNL Scuola 2021-2023, firmato 8 febbraio 2022; Allegato 4 accordo 6 febbraio 2018",
+      "signed_on": "2022-02-08"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "fraction_more_than_15",
+      "clause": "Art. 56.5",
+      "text": 0,
+      "page": 35,
+      "quote": "Le frazioni di mese eccedenti i 15 giorni di calendario verranno considerati mese intero",
+      "requirement_ids": [
+        "annual_leave_fraction_more_than_15"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rls_course_hours_excess",
+      "clause": "Allegato 2",
+      "text": 1,
+      "page": 86,
+      "quote": "le ore eccedenti vengono considerate come ore di ferie aggiuntive",
+      "requirement_ids": [
+        "annual_leave_rls_course_hours_excess"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "shared",
+      "clause": "artt. 56-58",
+      "text": 0,
+      "page": 35,
+      "quote": "È possibile cedere le ferie eccedenti alle 4 settimane",
+      "requirement_ids": [
+        "annual_leave_shared"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "teacher_extra_twenty_six_days",
+      "clause": "Art. 49.25",
+      "text": 0,
+      "page": 32,
+      "quote": "26 giorni lavorativi di",
+      "requirement_ids": [
+        "annual_leave_teacher_extra_twenty_six_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "thirty_three_days",
+      "clause": "Art. 56.1",
+      "text": 0,
+      "page": 34,
+      "quote": "pari a 33 giorni lavorativi per ciascun anno",
+      "requirement_ids": [
+        "annual_leave_thirty_three_days"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "ata_after_month_12_full",
+      "clause": "Allegato 4 §13",
+      "text": 1,
+      "page": 97,
+      "quote": "dal 13° mese: 100% della retribuzione tabellare",
+      "requirement_ids": [
+        "apprenticeship_ata_after_month_12_full"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "ata_first_year_90_percent",
+      "clause": "Allegato 4 §13",
+      "text": 1,
+      "page": 97,
+      "quote": "primo anno: 90% della retribuzione tabellare",
+      "requirement_ids": [
+        "apprenticeship_ata_first_year_90_percent"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "ata_l1_24_l2_l4_36_months",
+      "clause": "Allegato 4 §8",
+      "text": 1,
+      "page": 96,
+      "quote": "livello primo: 24 mesi;",
+      "requirement_ids": [
+        "apprenticeship_ata_l1_24_l2_l4_36_months"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor_26",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 24,
+      "quote": "La quota giornaliera viene determinata dividendo la retribuzione globale in godimento per 26.",
+      "requirement_ids": [
+        "base_salary_daily_divisor_26"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisors_profiles",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 24,
+      "quote": "per i dipendenti a 38 ore settimanali: retribuzione globale mensile diviso 164;",
+      "requirement_ids": [
+        "base_salary_hourly_divisors_profiles"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_ex_category",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 21,
+      "quote": "Ex I Cat. Ex II Cat. Ex III Cat.",
+      "requirement_ids": [
+        "base_salary_legacy_ex_category"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_teacher_1981",
+      "clause": "Norme transitorie",
+      "text": 0,
+      "page": 49,
+      "quote": "euro 30,99 per i docenti laureati e euro 25,82 per i docenti diplomati",
+      "requirement_ids": [
+        "base_salary_legacy_teacher_1981"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "six_levels_2024_2025",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 21,
+      "quote": "1 1.603,54 39,45 1.642,99 30,67 1.673,66",
+      "requirement_ids": [
+        "base_salary_six_levels_2024_2025"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "six_levels_2026_2027",
+      "clause": "Art. 16; rinnovo economico 2026",
+      "text": 0,
+      "page": 8,
+      "quote": "Almeno due mesi prima della scadenza del 1° biennio economico, le Parti si incontreranno per stabilire",
+      "requirement_ids": [
+        "base_salary_six_levels_2026_2027"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "convitto_night_watch_two_hours",
+      "clause": "Art. 29.7",
+      "text": 0,
+      "page": 20,
+      "quote": "pari a 2 ore di retribuzione per ogni notte di vigilanza.",
+      "requirement_ids": [
+        "board_lodging_convitto_night_watch_two_hours"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "supervised_meal_free",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 34,
+      "quote": "il pasto è gratuito.",
+      "requirement_ids": [
+        "board_lodging_supervised_meal_free"
+      ]
+    },
+    {
+      "id": "bonus_pap",
+      "variant": "ata_points_150_180_220",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 23,
+      "quote": "2. PERIL PERSONALE NON DOCENTE",
+      "requirement_ids": [
+        "bonus_pap_ata_points_150_180_220"
+      ]
+    },
+    {
+      "id": "bonus_pap",
+      "variant": "teacher_points_150_180_220",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 23,
+      "quote": "sarà riconosciuto un importo pari a 150,00 euro",
+      "requirement_ids": [
+        "bonus_pap_teacher_points_150_180_220"
+      ]
+    },
+    {
+      "id": "bonus_poc",
+      "variant": "three_year_100_percent",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 23,
+      "quote": "viene calcolato su base annua al 100% della media triennale",
+      "requirement_ids": [
+        "bonus_poc_three_year_100_percent"
+      ]
+    },
+    {
+      "id": "complementary_pension",
+      "variant": "previfonder_employer_2_percent",
+      "clause": "Art. 34 B",
+      "text": 0,
+      "page": 22,
+      "quote": "pari al 2% della retribuzione tabellare lorda in atto al 31/12/2023",
+      "requirement_ids": [
+        "complementary_pension_previfonder_employer_2_percent"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_up_to_three_hours",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 41,
+      "quote": "multa non superiore all'importo di 3 ore di paga base;",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_up_to_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension_three_days",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 41,
+      "quote": "sospensione dal lavoro e dalla retribuzione fino ad un massimo di giorni 3 di effettivo lavoro (3/26).",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension_three_days"
+      ]
+    },
+    {
+      "id": "exam_allowance",
+      "variant": "lower_secondary_30_daily",
+      "clause": "Art. 47.1",
+      "text": 0,
+      "page": 29,
+      "quote": "il compenso di euro 30,00 lordi per ogni giorno di effettiva presenza.",
+      "requirement_ids": [
+        "exam_allowance_lower_secondary_30_daily"
+      ]
+    },
+    {
+      "id": "extra_hours",
+      "variant": "substituting",
+      "clause": "artt. 46-49",
+      "text": 0,
+      "page": 29,
+      "quote": "ore eccedenti si retribuiscono con la quota oraria globale in",
+      "requirement_ids": [
+        "extra_hours_substituting"
+      ]
+    },
+    {
+      "id": "extraordinary_leave",
+      "variant": "no_accrual",
+      "clause": "artt. 69-70",
+      "text": 0,
+      "page": 39,
+      "quote": "aspettativa per la durata della carica.  2. Durante l'aspet",
+      "requirement_ids": [
+        "extraordinary_leave_no_accrual"
+      ]
+    },
+    {
+      "id": "fixed_term_equal_treatment",
+      "variant": "holiday_thirteenth_tfr",
+      "clause": "Art. 23.6",
+      "text": 0,
+      "page": 15,
+      "quote": "spettano le ferie e la 13.ma mensilità, il T.F.R.",
+      "requirement_ids": [
+        "fixed_term_equal_treatment_holiday_thirteenth_tfr"
+      ]
+    },
+    {
+      "id": "fixed_term_extension",
+      "variant": "first_ten_days_20_later_40",
+      "clause": "Art. 23.3",
+      "text": 0,
+      "page": 14,
+      "quote": "pari al 20% fino al decimo giorno successivo, al",
+      "requirement_ids": [
+        "fixed_term_extension_first_ten_days_20_later_40"
+      ]
+    },
+    {
+      "id": "force_majeure",
+      "variant": "full_pay",
+      "clause": "art. 49",
+      "text": 0,
+      "page": 30,
+      "quote": "forza maggiore o per scelta del gestore, il personale docente,",
+      "requirement_ids": [
+        "force_majeure_full_pay"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "apprentice_tutor_60",
+      "clause": "Allegato 4 §7",
+      "text": 1,
+      "page": 96,
+      "quote": "diritto ad una indennità mensile lorda pari a euro 60",
+      "requirement_ids": [
+        "function_allowance_apprentice_tutor_60"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "vice_coordinator_hourly",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 24,
+      "quote": "un’indennità mensile pari alla quota oraria globale lorda del livello di appartenenza",
+      "requirement_ids": [
+        "function_allowance_vice_coordinator_hourly"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "asi_7_monthly",
+      "clause": "Art. 34 A",
+      "text": 0,
+      "page": 22,
+      "quote": "pari a € 7 a carico del datore di lavoro",
+      "requirement_ids": [
+        "health_fund_asi_7_monthly"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "temporary",
+      "clause": "artt. 43-45",
+      "text": 0,
+      "page": 28,
+      "quote": "mansioni superiori svolte come coordinatore.  Art. 44 - Mansioni p",
+      "requirement_ids": [
+        "higher_duties_temporary"
+      ]
+    },
+    {
+      "id": "intermittent_availability",
+      "variant": "twenty_percent_monthly",
+      "clause": "Art. 27.8",
+      "text": 0,
+      "page": 19,
+      "quote": "pari al 20% della retribuzione mensile",
+      "requirement_ids": [
+        "intermittent_availability_twenty_percent_monthly"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "no_pay_without_availability",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 18,
+      "quote": "salvo che abbia garantito al datore di lavoro la propria disponibilità a rispondere alle chiamate.",
+      "requirement_ids": [
+        "intermittent_work_no_pay_without_availability"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_calendar_days",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 38,
+      "quote": "un permesso retribuito di 15 gg. di calendario",
+      "requirement_ids": [
+        "marriage_leave_fifteen_calendar_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "full_net_2026",
+      "clause": "Art. 67.2a",
+      "text": 0,
+      "page": 38,
+      "quote": "Dall’ 1/01/2026 verrà corrisposta una",
+      "requirement_ids": [
+        "maternity_full_net_2026"
+      ]
+    },
+    {
+      "id": "military_leave",
+      "variant": "ordinary_pay",
+      "clause": "artt. 64-69",
+      "text": 0,
+      "page": 38,
+      "quote": "ordinaria retribuzione secondo le modalità della Legge n. 88/89, art.",
+      "requirement_ids": [
+        "military_leave_ordinary_pay"
+      ]
+    },
+    {
+      "id": "mixed_duties",
+      "variant": "ata_and_other",
+      "clause": "artt. 43-45",
+      "text": 0,
+      "page": 28,
+      "quote": "mansioni cui è stato assegnato comportano.  Nei passaggi",
+      "requirement_ids": [
+        "mixed_duties_ata_and_other"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_15_tabular_plus_legacy",
+      "clause": "Art. 52.1",
+      "text": 1,
+      "page": 52,
+      "quote": "15% della",
+      "requirement_ids": [
+        "night_work_night_15_tabular_plus_legacy"
+      ]
+    },
+    {
+      "id": "nursing_breaks",
+      "variant": "statutory",
+      "clause": "allegato 6",
+      "text": 0,
+      "page": 54,
+      "quote": "I riposi consistono in due ore al giorno di permesso retribuito",
+      "requirement_ids": [
+        "nursing_breaks_statutory"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ata_day_35",
+      "clause": "Art. 52.10",
+      "text": 0,
+      "page": 34,
+      "quote": "Lavoro straordinario diurno: 35%",
+      "requirement_ids": [
+        "overtime_ata_day_35"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ata_holiday_50",
+      "clause": "Art. 52.10",
+      "text": 0,
+      "page": 34,
+      "quote": "Lavoro straordinario festivo: 50%",
+      "requirement_ids": [
+        "overtime_ata_holiday_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ata_night_40",
+      "clause": "Art. 52.10",
+      "text": 0,
+      "page": 34,
+      "quote": "Lavoro straordinario notturno: 40%",
+      "requirement_ids": [
+        "overtime_ata_night_40"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ata_night_holiday_60",
+      "clause": "Art. 52.10",
+      "text": 0,
+      "page": 34,
+      "quote": "Lavoro straordinario notturno festivo: 60%.",
+      "requirement_ids": [
+        "overtime_ata_night_holiday_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_excess_over_limits_15",
+      "clause": "Art. 49.15",
+      "text": 0,
+      "page": 31,
+      "quote": "verranno retribuite con la maggiorazione del 15%.",
+      "requirement_ids": [
+        "overtime_teacher_excess_over_limits_15"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_fifty_hours_extra_june",
+      "clause": "Art. 49.21",
+      "text": 0,
+      "page": 31,
+      "quote": "con la retribuzione del mese di giugno.",
+      "requirement_ids": [
+        "overtime_teacher_fifty_hours_extra_june"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "teacher_seventy_hours_august",
+      "clause": "Art. 49.26",
+      "text": 0,
+      "page": 32,
+      "quote": "queste saranno liquidate con la retribuzione del mese di agosto",
+      "requirement_ids": [
+        "overtime_teacher_seventy_hours_august"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "apprentice_training",
+      "clause": "allegato 4",
+      "text": 1,
+      "page": 97,
+      "quote": "formazione dell'apprendista - Contenuti e modalità della f",
+      "requirement_ids": [
+        "paid_leave_apprentice_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "exams_medical_election",
+      "clause": "artt. 58-62",
+      "text": 0,
+      "page": 36,
+      "quote": "permessi il dipendente deve farne richiesta scritta alla",
+      "requirement_ids": [
+        "paid_leave_exams_medical_election"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_ten_days",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 35,
+      "quote": "fino ad un massimo di 10 giorni di permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_family_ten_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "invalid_thirty_days",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 38,
+      "quote": "30 giorni ad anno scolastico",
+      "requirement_ids": [
+        "paid_leave_invalid_thirty_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "medical_ten_hours",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 36,
+      "quote": "per un massimo di 10 ore per anno scolastico",
+      "requirement_ids": [
+        "paid_leave_medical_ten_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_150_hours",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 40,
+      "quote": "nella misura massima di 150 (centocinquanta) ore annue individuali",
+      "requirement_ids": [
+        "paid_leave_study_150_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "teacher_legacy_26_hours",
+      "clause": "Art. 49.8",
+      "text": 0,
+      "page": 30,
+      "quote": "26 ore annuali di permesso retribuito",
+      "requirement_ids": [
+        "paid_leave_teacher_legacy_26_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "accrual",
+      "clause": "allegato 6",
+      "text": 0,
+      "page": 53,
+      "quote": "ratei di ferie maturano durante la fruizione dei periodi di co",
+      "requirement_ids": [
+        "parental_leave_accrual"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "ata_half_daily_hours",
+      "clause": "Art. 67.2b",
+      "text": 0,
+      "page": 38,
+      "quote": "Per il personale ATA il",
+      "requirement_ids": [
+        "parental_leave_ata_half_daily_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_hours_20_percent",
+      "clause": "Art. 24 C",
+      "text": 0,
+      "page": 16,
+      "quote": "comporta una maggiorazione pari al 20% della retribuzione",
+      "requirement_ids": [
+        "part_time_elastic_hours_20_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "profile_hours",
+      "clause": "art. 49",
+      "text": 0,
+      "page": 30,
+      "quote": "orario settimanale, è sempre considerato giorno lavorativo.  4. Qu",
+      "requirement_ids": [
+        "part_time_profile_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_profiles",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 30,
+      "quote": "In tal caso la retribuzione in ogni suo elemento risulterà proporzionale alle ore assegnate.",
+      "requirement_ids": [
+        "part_time_proportional_profiles"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_ordinary",
+      "clause": "Art. 24 B",
+      "text": 0,
+      "page": 16,
+      "quote": "viene retribuito come ordinario, senza maggiorazione.",
+      "requirement_ids": [
+        "part_time_supplementary_ordinary"
+      ]
+    },
+    {
+      "id": "prenatal_leave",
+      "variant": "paid",
+      "clause": "allegato 6",
+      "text": 0,
+      "page": 55,
+      "quote": "visite specialistiche.  [ H- ADOZIONE E AFFIDAMENTO |",
+      "requirement_ids": [
+        "prenatal_leave_paid"
+      ]
+    },
+    {
+      "id": "probation_accrual",
+      "variant": "all",
+      "clause": "artt. 22-23",
+      "text": 0,
+      "page": 11,
+      "quote": "Periodo di prova  1. La durata del periodo di prova, che deve es",
+      "requirement_ids": [
+        "probation_accrual_all"
+      ]
+    },
+    {
+      "id": "second_level_pay",
+      "variant": "institution",
+      "clause": "artt. 13-16",
+      "text": 0,
+      "page": 8,
+      "quote": "contrattazione decentrata, sia a livello regionale, sia a live",
+      "requirement_ids": [
+        "second_level_pay_institution"
+      ]
+    },
+    {
+      "id": "second_level_pay",
+      "variant": "regional_result_pay",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 7,
+      "quote": "erogazioni economiche correlate ai risultati conseguiti",
+      "requirement_ids": [
+        "second_level_pay_regional_result_pay"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "frozen_2005",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 21,
+      "quote": "Il salario di anzianità è costituito da quanto, a questo titolo maturato alla data del 31/12/2005, non rivalutabile",
+      "requirement_ids": [
+        "seniority_frozen_2005"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_365_days_three_years",
+      "clause": "Art. 62 A",
+      "text": 0,
+      "page": 36,
+      "quote": "fino ad un massimo di 12 mesi",
+      "requirement_ids": [
+        "sickness_comporto_365_days_three_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "full_net_180_calendar_year",
+      "clause": "Art. 62 B",
+      "text": 0,
+      "page": 37,
+      "quote": "il 100% della normale retribuzione mensile netta del mese precedente la",
+      "requirement_ids": [
+        "sickness_full_net_180_calendar_year"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving_excluded_full_pay",
+      "clause": "Art. 62 B.5",
+      "text": 0,
+      "page": 37,
+      "quote": "In tali giornate il dipendente ha diritto in ogni caso all'intera retribuzione prevista dal presente articolo.",
+      "requirement_ids": [
+        "sickness_lifesaving_excluded_full_pay"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "civil_holiday_on_sunday",
+      "clause": "Art. 52.12",
+      "text": 0,
+      "page": 34,
+      "quote": "con un 26.mo della retribuzione globale oltre alla normale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_civil_holiday_on_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_and_holiday_daily_26",
+      "clause": "Art. 52.3-4",
+      "text": 0,
+      "page": 33,
+      "quote": "Il lavoro prestato nei suddetti giorni viene retribuito con un 26.mo della retribuzione globale.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_and_holiday_daily_26"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "turnista_15_and_rest",
+      "clause": "Art. 52.5",
+      "text": 1,
+      "page": 53,
+      "quote": "maggiorazione per lavoro festivo nella",
+      "requirement_ids": [
+        "sunday_holiday_turnista_15_and_rest"
+      ]
+    },
+    {
+      "id": "survivor_payment",
+      "variant": "two_months",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 47,
+      "quote": "all'indennità di due mensilità",
+      "requirement_ids": [
+        "survivor_payment_two_months"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "indemnity_and_leave",
+      "clause": "artt. 87-90",
+      "text": 0,
+      "page": 47,
+      "quote": "indennità sostitutiva.  7. Durante il periodo di preavviso lavorato i",
+      "requirement_ids": [
+        "termination_notice_indemnity_and_leave"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "job_search_fifteen_hours",
+      "clause": "Art. 87.7",
+      "text": 0,
+      "page": 47,
+      "quote": "15 ore, riproporzionato in caso di orario parziale",
+      "requirement_ids": [
+        "termination_notice_job_search_fifteen_hours"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_four_to_six_two_months",
+      "clause": "Art. 87.3",
+      "text": 0,
+      "page": 46,
+      "quote": "dipendenti del 4°, 5° e 6° livello: 2 mesi;",
+      "requirement_ids": [
+        "termination_notice_levels_four_to_six_two_months"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_one_to_three_one_month",
+      "clause": "Art. 87.3",
+      "text": 0,
+      "page": 46,
+      "quote": "dipendenti del 1°, 2° e 3° livello: 1 mese",
+      "requirement_ids": [
+        "termination_notice_levels_one_to_three_one_month"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "maternity_resignation",
+      "clause": "allegato 6",
+      "text": 0,
+      "page": 50,
+      "quote": "Dimissioni  Le dimissioni volontarie presentate dalla lavo",
+      "requirement_ids": [
+        "termination_notice_maternity_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "school_closure_four_months",
+      "clause": "Art. 87.3",
+      "text": 0,
+      "page": 46,
+      "quote": "portato a 4 mesi in caso di chiusura totale dell'Istituto.",
+      "requirement_ids": [
+        "termination_notice_school_closure_four_months"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sickness_interrupts",
+      "clause": "Art. 87.2",
+      "text": 0,
+      "page": 46,
+      "quote": "La sopravvenuta malattia interrompe il preavviso",
+      "requirement_ids": [
+        "termination_notice_sickness_interrupts"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_eight_years_70_percent",
+      "clause": "Art. 90.6",
+      "text": 0,
+      "page": 47,
+      "quote": "non superiore al 70% sul trattamento",
+      "requirement_ids": [
+        "termination_tfr_advance_eight_years_70_percent"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "annual_revaluation",
+      "clause": "Art. 90.4",
+      "text": 0,
+      "page": 47,
+      "quote": "dall'1,5% in misura fissa e dal 75% dell'aumento",
+      "requirement_ids": [
+        "termination_tfr_annual_revaluation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "fractions_at_least_15",
+      "clause": "Art. 90.2",
+      "text": 0,
+      "page": 47,
+      "quote": "uguali o superiori a 15 gg.",
+      "requirement_ids": [
+        "termination_tfr_fractions_at_least_15"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "yearly_divide_13_5",
+      "clause": "Art. 90.2",
+      "text": 0,
+      "page": 47,
+      "quote": "divisa per 13,5",
+      "requirement_ids": [
+        "termination_tfr_yearly_divide_13_5"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "december_more_than_15_days",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 21,
+      "quote": "Le frazioni di mese vengono prese in considerazione solo se superiori a 15 giorni",
+      "requirement_ids": [
+        "thirteenth_month_december_more_than_15_days"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "weighted_part_time_change",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 21,
+      "quote": "la tredicesima sarà",
+      "requirement_ids": [
+        "thirteenth_month_weighted_part_time_change"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "annual_residual_payment",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 34,
+      "quote": "entro il 31 agosto di ciascun anno scolastico",
+      "requirement_ids": [
+        "time_bank_annual_residual_payment"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "paid_premium",
+      "clause": "artt. 52-56",
+      "text": 0,
+      "page": 34,
+      "quote": "deve essere immediatamente corrisposta la  maggiorazione",
+      "requirement_ids": [
+        "time_bank_paid_premium"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "multi_day_50",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 24,
+      "quote": "un’indennità di 50,00 euro lordi al giorno",
+      "requirement_ids": [
+        "travel_allowance_multi_day_50"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "rls_training_mileage",
+      "clause": "Allegato 2",
+      "text": 1,
+      "page": 86,
+      "quote": "Il rimborso è pari ad un quinto del costo della benzina per chilometro.",
+      "requirement_ids": [
+        "travel_allowance_rls_training_mileage"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "artt. 11-13",
+      "text": 0,
+      "page": 7,
+      "quote": "delega debitamente firmata dal lavoratore.  2. II Sindacato compet",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly_ten_hours",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 6,
+      "quote": "10 ore annue retribuite",
+      "requirement_ids": [
+        "union_leave_assembly_ten_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rls_12_18_24_hours",
+      "clause": "Allegato 1",
+      "text": 1,
+      "page": 80,
+      "quote": "permessi retribuiti pari a 12 ore annue.",
+      "requirement_ids": [
+        "union_leave_rls_12_18_24_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rls_course_32_hours",
+      "clause": "Allegato 2",
+      "text": 1,
+      "page": 85,
+      "quote": "La durata minima del corso è di 32 ore",
+      "requirement_ids": [
+        "union_leave_rls_course_32_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsa_twenty_quadrimester",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 6,
+      "quote": "20 ore quadrimestrali cumulabili annualmente di permesso",
+      "requirement_ids": [
+        "union_leave_rsa_twenty_quadrimester"
+      ]
+    },
+    {
+      "id": "union_strike",
+      "variant": "hourly_deduction",
+      "clause": "artt. 29-30",
+      "text": 0,
+      "page": 20,
+      "quote": "effettiva quantità oraria dell’astensione medesima.  Art. 30 - Retribuzio",
+      "requirement_ids": [
+        "union_strike_hourly_deduction"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "three_months",
+      "clause": "artt. 69-70",
+      "text": 0,
+      "page": 39,
+      "quote": "violenza di genere  1. Ai sensi dell’art. 24 D.Igs. n.80/2015, la",
+      "requirement_ids": [
+        "violence_leave_three_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "ata_teacher_director",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 27,
+      "quote": "LIVELLO VI: La funzione direttiva",
+      "requirement_ids": [
+        "worker_category_ata_teacher_director"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_pay_180",
+      "clause": "Art. 63.5",
+      "text": 0,
+      "page": 37,
+      "quote": "fino al raggiungimento del 100% della normale retribuzione.",
+      "requirement_ids": [
+        "workplace_injury_full_pay_180"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "bilateral_governance",
+      "clause": "Art. 1-5",
+      "text": 0,
+      "page": 3,
+      "quote": "L’Ente Bilaterale Nazionale ha i seguenti scopi:",
+      "reason": "Governance and procedure only; no amount owed to the worker."
+    },
+    {
+      "institute": "coordinated_collaborations",
+      "clause": "Allegato 5, pp. 98-106",
+      "text": 1,
+      "page": 98,
+      "quote": "RAPPORTI DI COLLABORAZIONE\nCOORDINATA E CONTINUATIVA",
+      "reason": "Autonomous coordinated collaborations, not employees covered by subordinate CCNL payroll."
+    },
+    {
+      "institute": "disciplinary_procedure",
+      "clause": "Art. 77-84",
+      "text": 0,
+      "page": 42,
+      "quote": "Art, 78 - Licenziamento per mancanze",
+      "reason": "Conditions, grievances and selection procedures, not monetary entitlement; disciplinary deductions are separate."
+    },
+    {
+      "institute": "employment_procedure",
+      "clause": "Art. 19-21",
+      "text": 0,
+      "page": 10,
+      "quote": "Ogni forma di tirocinio, effettuata negli Istituti",
+      "reason": "Hiring and unpaid internships, no employee payroll amount."
+    },
+    {
+      "institute": "expired_2022_normative_text",
+      "clause": "pp. 1-78",
+      "text": 1,
+      "page": 1,
+      "quote": "01/01/2021 - 31/12/2023",
+      "reason": "Historic normative edition superseded by signed 2024 text; monetary rates from this range are not owed in 2026–2027 unless expressly preserved."
+    },
+    {
+      "institute": "hiring_and_redundancy",
+      "clause": "Art. 82-85",
+      "text": 0,
+      "page": 45,
+      "quote": "Art. 84 - Formulazione delle graduatorie",
+      "reason": "Redundancy ranking and reemployment procedure, not computation of payroll amounts."
+    },
+    {
+      "institute": "historical_rates",
+      "clause": "Art. 36 CCNL 2021-2023",
+      "text": 1,
+      "page": 39,
+      "quote": "un’indennità di 40,00 euro lordi al giorno",
+      "reason": "Superseded by EUR 50 under 2024 art. 36; not payable in 2026-2027."
+    },
+    {
+      "institute": "remote_schooling_procedure",
+      "clause": "Allegato 3, pp. 89-94",
+      "text": 1,
+      "page": 89,
+      "quote": "per concordare, in riferimento a cause riconducibili all’emergenza epidemiologica da\nCOVID-19:",
+      "reason": "Temporary pandemic remote-schooling rules expired before 2026; no current telework rate."
+    },
+    {
+      "institute": "remote_work_2021",
+      "clause": "Allegato 3, p. 94",
+      "text": 1,
+      "page": 94,
+      "quote": "a partire dall’ 1/01/2021 fino al 30 giugno 2021.",
+      "reason": "EUR 30 monthly telework equipment indemnity expired June 2021; not owed in 2026-2027."
+    },
+    {
+      "institute": "safety_commissions",
+      "clause": "Allegato 1, pp. 79-84",
+      "text": 1,
+      "page": 79,
+      "quote": "la costituzione, a norma dell'art. 2 del D.Lgs. 81/2008, degli\norganismi paritetici territoriali;",
+      "reason": "Safety committees and grievance procedure, not a payroll entitlement; paid RLS leave is surveyed separately."
+    },
+    {
+      "institute": "school_class_sizes",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 28,
+      "quote": "Le sezioni di Scuola dell’infanzia saranno costituite",
+      "reason": "Staffing and class size, not payroll."
+    }
+  ]
+}
