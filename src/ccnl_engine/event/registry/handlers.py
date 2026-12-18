@@ -24,6 +24,7 @@ from ccnl_engine.absence.insured.paternity.handlers import _handle_paternity_lea
 from ccnl_engine.absence.insured.permit.handlers import _handle_disability_permit
 from ccnl_engine.absence.insured.rest.handlers import _handle_nursing_rest
 from ccnl_engine.compensation.board.handlers import _handle_board_lodging
+from ccnl_engine.compensation.board.price.handlers import _handle_board_taken
 from ccnl_engine.compensation.hardship.handlers import _handle_hardship_work
 from ccnl_engine.compensation.meal.handlers import _handle_meal_indennity
 from ccnl_engine.event.facade import (
@@ -31,6 +32,7 @@ from ccnl_engine.event.facade import (
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
+    BoardTakenEvent,
     BonusEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
@@ -115,6 +117,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     ExtraordinaryLeaveEvent: _handle_extraordinary_leave,
     WorkInjuryEvent: _handle_work_injury,
     BoardLodgingEvent: _handle_board_lodging,
+    BoardTakenEvent: _handle_board_taken,
     MealIndennityEvent: _handle_meal_indennity,
     HardshipWorkEvent: _handle_hardship_work,
 }

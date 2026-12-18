@@ -67,7 +67,14 @@ _LOCALI = ("funzioni-locali-aran", "OPERATORI_ESPERTI")
             "9.21",
         ),
     ],
-    ids=["fc-overtime", "fc-night", "fc-holiday", "fc-shift", "fl-night", "fl-shift"],
+    ids=[
+        "funzioni-centrali-aran-overtime",
+        "funzioni-centrali-aran-night",
+        "funzioni-centrali-aran-holiday",
+        "funzioni-centrali-aran-shift",
+        "funzioni-locali-aran-night",
+        "funzioni-locali-aran-shift",
+    ],
 )
 def test_the_supplements_of_the_comparti(
     ccnl: tuple[str, str], event: object, capability: str, amount: str
