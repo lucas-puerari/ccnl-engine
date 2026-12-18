@@ -1,5 +1,2443 @@
 {
   "schema_version": 1,
   "ccnl_id": "metalmeccanico-confapi",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_accrual_cashout",
+      "institute": "annual_leave",
+      "variant": "accrual_cashout",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 33"
+      },
+      "discriminant": "accrual_cashout",
+      "rule": "ccnl/metalmeccanico-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 1/12 per service month, round fraction >15 days, pay unused balance on termination; test."
+    },
+    {
+      "id": "annual_leave_apprentice_first_level",
+      "institute": "annual_leave",
+      "variant": "apprentice_first_level",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10 bis"
+      },
+      "discriminant": "apprentice_first_level",
+      "rule": "ccnl/metalmeccanico-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four weeks or 30 days under 16, plus 40 PAR hours; test."
+    },
+    {
+      "id": "annual_leave_cohort_2007",
+      "institute": "annual_leave",
+      "variant": "cohort_2007",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 33"
+      },
+      "discriminant": "cohort_2007",
+      "rule": "ccnl/metalmeccanico-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model first-part pre-2008 cohort seniority clock and age-55 extra day; test."
+    },
+    {
+      "id": "annual_leave_discontinuous",
+      "institute": "annual_leave",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 15"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/metalmeccanico-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute leave daily wage as one sixth weekly wage, adjust five-day workweek by 1.2; test."
+    },
+    {
+      "id": "annual_leave_piecework_mean",
+      "institute": "annual_leave",
+      "variant": "piecework_mean",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 33"
+      },
+      "discriminant": "piecework_mean",
+      "rule": "ccnl/metalmeccanico-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include prior quarter average piecework profit in holiday pay; test."
+    },
+    {
+      "id": "annual_leave_seniority_four_five",
+      "institute": "annual_leave",
+      "variant": "seniority_four_five",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 33"
+      },
+      "discriminant": "seniority_four_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement four weeks plus one day after 10 years, one week after 18; test."
+    },
+    {
+      "id": "base_salary_absorption",
+      "institute": "base_salary",
+      "variant": "absorption",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 40"
+      },
+      "discriminant": "absorption",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Absorb post-November-2017 individual/collective fixed increments except nonabsorbable or performance-linked; test."
+    },
+    {
+      "id": "base_salary_apprentice_first_level",
+      "institute": "base_salary",
+      "variant": "apprentice_first_level",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10 bis"
+      },
+      "discriminant": "apprentice_first_level",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% of level 3 for employer training and 55-70% for work by school year; test."
+    },
+    {
+      "id": "base_salary_apprentice_higher_education",
+      "institute": "base_salary",
+      "variant": "apprentice_higher_education",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10 ter"
+      },
+      "discriminant": "apprentice_higher_education",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement minus two then minus one level in higher education apprenticeships; test."
+    },
+    {
+      "id": "base_salary_apprentice_three_stages",
+      "institute": "base_salary",
+      "variant": "apprentice_three_stages",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "apprentice_three_stages",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify two levels lower, one level lower, destination minimum by stage; test."
+    },
+    {
+      "id": "base_salary_cohort_2008_superminimum",
+      "institute": "base_salary",
+      "variant": "cohort_2008_superminimum",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 38"
+      },
+      "discriminant": "cohort_2008_superminimum",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay December 11h10 non-absorbable superminimum for pre-2009 first-part workers; test."
+    },
+    {
+      "id": "base_salary_contingency",
+      "institute": "base_salary",
+      "variant": "contingency",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 B"
+      },
+      "discriminant": "contingency",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify consolidated contingency and separate EDR; test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 12"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher-duty temporary pay and classification threshold; collect specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 38"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#parameters",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 173 divisor on monthly consolidated minima and fixed supplements; test."
+    },
+    {
+      "id": "base_salary_ipca_escalator",
+      "institute": "base_salary",
+      "variant": "ipca_escalator",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 40"
+      },
+      "discriminant": "ipca_escalator",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify June increases by IPCA and signed verbali, including 2027 excess threshold; test."
+    },
+    {
+      "id": "base_salary_itinerant_30",
+      "institute": "base_salary",
+      "variant": "itinerant_30",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 XI"
+      },
+      "discriminant": "itinerant_30",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay itinerant line workers 30% on base excluding former contingency in place of trip allowance; test."
+    },
+    {
+      "id": "base_salary_levels_2024",
+      "institute": "base_salary",
+      "variant": "levels_2024",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+        "section": "Minimi IPCA 2023"
+      },
+      "discriminant": "levels_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare all levels to June 2024 signed table; test."
+    },
+    {
+      "id": "base_salary_levels_2025",
+      "institute": "base_salary",
+      "variant": "levels_2025",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+        "section": "Minimi IPCA 2024"
+      },
+      "discriminant": "levels_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare signed June 2025 figures; record differences with later restated table; test."
+    },
+    {
+      "id": "base_salary_levels_2026_2028",
+      "institute": "base_salary",
+      "variant": "levels_2026_2028",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 40, minimi tabellari"
+      },
+      "discriminant": "levels_2026_2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare every level and tranche with signed table and collect a test proving the values."
+    },
+    {
+      "id": "base_salary_levels_june_2026",
+      "institute": "base_salary",
+      "variant": "levels_june_2026",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+        "section": "Minimi 1 giugno 2026"
+      },
+      "discriminant": "levels_june_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare levels 1-9Q to signed June 2026 table; test."
+    },
+    {
+      "id": "base_salary_levels_september_2025",
+      "institute": "base_salary",
+      "variant": "levels_september_2025",
+      "source": {
+        "document_id": "unionmeccanica-accordo-2025-07-24",
+        "section": "Minimi 2025-26"
+      },
+      "discriminant": "levels_september_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare September 2025 signed restatement with bundle; test."
+    },
+    {
+      "id": "base_salary_short_interruption",
+      "institute": "base_salary",
+      "variant": "short_interruption",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 26"
+      },
+      "discriminant": "short_interruption",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay force-majeure interruption up to one hour, all retained-presence hours above; test."
+    },
+    {
+      "id": "base_salary_tardiness_rounding",
+      "institute": "base_salary",
+      "variant": "tardiness_rounding",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 16"
+      },
+      "discriminant": "tardiness_rounding",
+      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Round lateness to 15/30 minutes and deduct unpaid hours; test."
+    },
+    {
+      "id": "bilateral_funds_apprentice_expenses",
+      "institute": "bilateral_funds",
+      "variant": "apprentice_expenses",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 13"
+      },
+      "discriminant": "apprentice_expenses",
+      "rule": "ccnl/metalmeccanico-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Fund support for apprentice travel and meals depends on fund conditions; do not assume amount; model eligibility and actual reimbursement when determined; test."
+    },
+    {
+      "id": "bilateral_funds_ebm",
+      "institute": "bilateral_funds",
+      "variant": "ebm",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Capitolo I G"
+      },
+      "discriminant": "ebm",
+      "rule": "ccnl/metalmeccanico-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model employer bilateral EBM contribution per annex and test."
+    },
+    {
+      "id": "bilateral_funds_employer_funds",
+      "institute": "bilateral_funds",
+      "variant": "employer_funds",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 13"
+      },
+      "discriminant": "employer_funds",
+      "rule": "ccnl/metalmeccanico-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer contribution to bilateral funds where rates in main text apply; test."
+    },
+    {
+      "id": "bilateral_funds_nonmember_25_euros",
+      "institute": "bilateral_funds",
+      "variant": "nonmember_25_euros",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 13"
+      },
+      "discriminant": "nonmember_25_euros",
+      "rule": "ccnl/metalmeccanico-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 25 euro gross monthly non-absorptive paid 13 months if employer does not join bilateral system; test."
+    },
+    {
+      "id": "bilateral_funds_nonmember_ear_25",
+      "institute": "bilateral_funds",
+      "variant": "nonmember_ear_25",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 53"
+      },
+      "discriminant": "nonmember_ear_25",
+      "rule": "ccnl/metalmeccanico-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 25 euro monthly x13 for nonmember employers, prorate part-time and apprentices; exclude TFR; test."
+    },
+    {
+      "id": "bilateral_funds_observatory_contribution",
+      "institute": "bilateral_funds",
+      "variant": "observatory_contribution",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 13"
+      },
+      "discriminant": "observatory_contribution",
+      "rule": "ccnl/metalmeccanico-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual employer contribution components 8 and 12 euros and division by fund; test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 47"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/metalmeccanico-confapi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreed results variable and payment eligibility; test."
+    },
+    {
+      "id": "bonus_pdr_fixed_term",
+      "institute": "bonus_pdr",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 4"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/metalmeccanico-confapi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement prorated company performance bonus for fixed-term staff; collect test."
+    },
+    {
+      "id": "cash_handling_six_percent",
+      "institute": "cash_handling",
+      "variant": "six_percent",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 46"
+      },
+      "discriminant": "six_percent",
+      "rule": "ccnl/metalmeccanico-confapi:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 6% of level minimum for responsible cash handlers; test."
+    },
+    {
+      "id": "company_supplement_professional_third_element",
+      "institute": "company_supplement",
+      "variant": "professional_third_element",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 8"
+      },
+      "discriminant": "professional_third_element",
+      "rule": "ccnl/metalmeccanico-confapi:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-specific professional third element applicable to selected levels; test."
+    },
+    {
+      "id": "complementary_pension_contributory_hours",
+      "institute": "complementary_pension",
+      "variant": "contributory_hours",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 50"
+      },
+      "discriminant": "contributory_hours",
+      "rule": "ccnl/metalmeccanico-confapi:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 173-hour divisor to eligible paid hours and exclude listed absent/delayed pay hours; test."
+    },
+    {
+      "id": "complementary_pension_employer",
+      "institute": "complementary_pension",
+      "variant": "employer",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 50"
+      },
+      "discriminant": "employer",
+      "rule": "ccnl/metalmeccanico-confapi:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Review annex AVVISO COMUNE and implement employer pension contribution; collect test."
+    },
+    {
+      "id": "complementary_pension_employer_two_percent",
+      "institute": "complementary_pension",
+      "variant": "employer_two_percent",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 50"
+      },
+      "discriminant": "employer_two_percent",
+      "rule": "ccnl/metalmeccanico-confapi:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Contribute 2% of minima+EDR+quadri allowance+8/9 professional element for Fondapi members; test."
+    },
+    {
+      "id": "complementary_pension_worker_one_point_two",
+      "institute": "complementary_pension",
+      "variant": "worker_one_point_two",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 50"
+      },
+      "discriminant": "worker_one_point_two",
+      "rule": "ccnl/metalmeccanico-confapi:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct at least 1.2% worker contribution for Fondapi members; test."
+    },
+    {
+      "id": "delayed_wages_interest_5_above_reference",
+      "institute": "delayed_wages",
+      "variant": "interest_5_above_reference",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 39"
+      },
+      "discriminant": "interest_5_above_reference",
+      "rule": "ccnl/metalmeccanico-confapi:delayed_wages",
+      "calculation": "delayed_wages",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute interest on pay delayed more than 15 days at reference rate plus 5 points; test."
+    },
+    {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 74"
+      },
+      "discriminant": "three_hours",
+      "rule": "ccnl/metalmeccanico-confapi:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_fine/three_hours per Art. 74 and collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_fine_unjustified_absence_percent",
+      "institute": "disciplinary_fine",
+      "variant": "unjustified_absence_percent",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 74"
+      },
+      "discriminant": "unjustified_absence_percent",
+      "rule": "ccnl/metalmeccanico-confapi:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_fine/unjustified_absence_percent per Art. 74 and collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_suspension_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "three_days",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 74"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/metalmeccanico-confapi:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_suspension/three_days per Art. 74 and collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 48"
+      },
+      "discriminant": "no_second_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#parameters.equalisation_element",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/unit/ccnl_engine/compensation/equalisation/test_bundled.py::test_the_data_pays_485_a_year_in_june[metalmeccanico-confapi-5]",
+        "tests/unit/ccnl_engine/compensation/equalisation/test_bundled.py::test_june_pays_the_months_of_the_year_before[metalmeccanico-confapi-5]"
+      ],
+      "remediation": "Recheck exact prior-year eligibility and offset against non-contractual pay."
+    },
+    {
+      "id": "family_leave_parental_hourly",
+      "institute": "family_leave",
+      "variant": "parental_hourly",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 58"
+      },
+      "discriminant": "parental_hourly",
+      "rule": "ccnl/metalmeccanico-confapi:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement family_leave/parental_hourly per Art. 58 and collect a variant-specific test."
+    },
+    {
+      "id": "family_leave_sick_child_2027",
+      "institute": "family_leave",
+      "variant": "sick_child_2027",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 58 bis"
+      },
+      "discriminant": "sick_child_2027",
+      "rule": "ccnl/metalmeccanico-confapi:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50% for up to 3 days for sick children age <=4 from 2027; test."
+    },
+    {
+      "id": "family_leave_violence_survivor",
+      "institute": "family_leave",
+      "variant": "violence_survivor",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 65 bis"
+      },
+      "discriminant": "violence_survivor",
+      "rule": "ccnl/metalmeccanico-confapi:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model six-month paid leave for qualifying survivors including separate statutory first three months; test."
+    },
+    {
+      "id": "flexible_hours_weekdays_15_saturday_20",
+      "institute": "flexible_hours",
+      "variant": "weekdays_15_saturday_20",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 23"
+      },
+      "discriminant": "weekdays_15_saturday_20",
+      "rule": "ccnl/metalmeccanico-confapi:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay extra flexibility premium 15% weekdays /20% Saturday over 40 hours while maintaining 40-hour monthly pay; test."
+    },
+    {
+      "id": "function_allowance_quadri_a_b",
+      "institute": "function_allowance",
+      "variant": "quadri_a_b",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 98"
+      },
+      "discriminant": "quadri_a_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels[8,9].minimum_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 69.72, 49.06 and 32.75 euros, but collected Fondapi tests exercise contribution base, not direct monthly allowance disbursement; collect payroll-specific scenario."
+    },
+    {
+      "id": "hardship_allowance_remote_site",
+      "institute": "hardship_allowance",
+      "variant": "remote_site",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 45"
+      },
+      "discriminant": "remote_site",
+      "rule": "ccnl/metalmeccanico-confapi:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support locally agreed allowance for remote site without housing/transport >=5km from settlement; test."
+    },
+    {
+      "id": "health_fund_employer_2026",
+      "institute": "health_fund",
+      "variant": "employer_2026",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 51"
+      },
+      "discriminant": "employer_2026",
+      "rule": "ccnl/metalmeccanico-confapi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 8 euro monthly employer health fund contribution through 2026; test."
+    },
+    {
+      "id": "health_fund_employer_2027",
+      "institute": "health_fund",
+      "variant": "employer_2027",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 51"
+      },
+      "discriminant": "employer_2027",
+      "rule": "ccnl/metalmeccanico-confapi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer fund contribution 8 euros monthly in 2026 and 10 euros from 2027; test."
+    },
+    {
+      "id": "health_fund_equivalent_company",
+      "institute": "health_fund",
+      "variant": "equivalent_company",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 51 declaration"
+      },
+      "discriminant": "equivalent_company",
+      "rule": "ccnl/metalmeccanico-confapi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement minimum employer contribution for alternative health schemes; test."
+    },
+    {
+      "id": "health_fund_part_time_apprentice_fixed_term",
+      "institute": "health_fund",
+      "variant": "part_time_apprentice_fixed_term",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 51"
+      },
+      "discriminant": "part_time_apprentice_fixed_term",
+      "rule": "ccnl/metalmeccanico-confapi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eligibility for part-time, apprentices, fixed term >=5 months; test."
+    },
+    {
+      "id": "health_fund_sick_cig_post_termination",
+      "institute": "health_fund",
+      "variant": "sick_cig_post_termination",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 51"
+      },
+      "discriminant": "sick_cig_post_termination",
+      "rule": "ccnl/metalmeccanico-confapi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Continue employer contributions for sick leave, CIG and up to 12 months after covered collective dismissal; test."
+    },
+    {
+      "id": "insurance_benefit_quadri_death_disability",
+      "institute": "insurance_benefit",
+      "variant": "quadri_death_disability",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 94"
+      },
+      "discriminant": "quadri_death_disability",
+      "rule": "ccnl/metalmeccanico-confapi:insurance_benefit",
+      "calculation": "insurance_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide insured death or permanent disability coverage for quadri 20658.27 euro or 3-4 actual annual salaries; test."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 56"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/metalmeccanico-confapi:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/fifteen_days per Art. 56 and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 57"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/metalmeccanico-confapi:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/full_pay per Art. 57 and collect a variant-specific test."
+    },
+    {
+      "id": "night_work_night_25_35",
+      "institute": "night_work",
+      "variant": "night_25_35",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 29"
+      },
+      "discriminant": "night_25_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.night_work",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare 25% till 22:00 and 35% after for non-shift, 25% shift; test."
+    },
+    {
+      "id": "on_call_callout_five",
+      "institute": "on_call",
+      "variant": "callout_five",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 28"
+      },
+      "discriminant": "callout_five",
+      "rule": "ccnl/metalmeccanico-confapi:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 5 euros for each effective callout; test."
+    },
+    {
+      "id": "on_call_duration_groups",
+      "institute": "on_call",
+      "variant": "duration_groups",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 28"
+      },
+      "discriminant": "duration_groups",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.standby_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 16h, 24h and six-day alternatives by level group; test."
+    },
+    {
+      "id": "on_call_ipca",
+      "institute": "on_call",
+      "variant": "ipca",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Trasferta e Reperibilità"
+      },
+      "discriminant": "ipca",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.standby_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check reperibilità rates against signed verbali; test."
+    },
+    {
+      "id": "on_call_rates_2024",
+      "institute": "on_call",
+      "variant": "rates_2024",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+        "section": "Reperibilità"
+      },
+      "discriminant": "rates_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.standby_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare six standby rates for three level groups; test."
+    },
+    {
+      "id": "on_call_rates_2025",
+      "institute": "on_call",
+      "variant": "rates_2025",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+        "section": "Reperibilità"
+      },
+      "discriminant": "rates_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.standby_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare standby rates by level and day group; test."
+    },
+    {
+      "id": "on_call_rates_2026",
+      "institute": "on_call",
+      "variant": "rates_2026",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+        "section": "Indennità di reperibilità"
+      },
+      "discriminant": "rates_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.standby_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify June 2026 standby table by group and duration; test."
+    },
+    {
+      "id": "on_call_travel_time_85",
+      "institute": "on_call",
+      "variant": "travel_time_85",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 28"
+      },
+      "discriminant": "travel_time_85",
+      "rule": "ccnl/metalmeccanico-confapi:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 85% of normal hourly wage for callout travel; test."
+    },
+    {
+      "id": "overtime_bank_hours",
+      "institute": "overtime",
+      "variant": "bank_hours",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 29"
+      },
+      "discriminant": "bank_hours",
+      "rule": "ccnl/metalmeccanico-confapi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bank-hours election, 50% of premium on accrual, liquidation at current pay; test."
+    },
+    {
+      "id": "overtime_daytime_20",
+      "institute": "overtime",
+      "variant": "daytime_20",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 29"
+      },
+      "discriminant": "daytime_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare 20% day overtime and 173 divisor; test."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 15"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/metalmeccanico-confapi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Distinguish ordinary 40-44/48 hours from overtime beyond daily schedules; test."
+    },
+    {
+      "id": "paid_break_shift_meal",
+      "institute": "paid_break",
+      "variant": "shift_meal",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 20"
+      },
+      "discriminant": "shift_meal",
+      "rule": "ccnl/metalmeccanico-confapi:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30-minute rotating-shift meal break if no pre-existing equivalent break; test."
+    },
+    {
+      "id": "paid_leave_bereavement_three_days",
+      "institute": "paid_leave",
+      "variant": "bereavement_three_days",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 64"
+      },
+      "discriminant": "bereavement_three_days",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay three days per year for bereavement or documented serious illness of qualifying family; test."
+    },
+    {
+      "id": "paid_leave_cashout_24_months",
+      "institute": "paid_leave",
+      "variant": "cashout_24_months",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 22"
+      },
+      "discriminant": "cashout_24_months",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unused PAR after 24-month individual-hours account at current pay; test."
+    },
+    {
+      "id": "paid_leave_elected_public_office",
+      "institute": "paid_leave",
+      "variant": "elected_public_office",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Legge 300/1970 Art. 32"
+      },
+      "discriminant": "elected_public_office",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pay for necessary absences for elected councilors when statute applicable; test."
+    },
+    {
+      "id": "paid_leave_examination",
+      "institute": "paid_leave",
+      "variant": "examination",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 60"
+      },
+      "discriminant": "examination",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/examination per Art. 60 and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_family_disability",
+      "institute": "paid_leave",
+      "variant": "family_disability",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 64"
+      },
+      "discriminant": "family_disability",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement interaction with statutory family disability leave and monthly scheduling; test."
+    },
+    {
+      "id": "paid_leave_general_104",
+      "institute": "paid_leave",
+      "variant": "general_104",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 21"
+      },
+      "discriminant": "general_104",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 104 annual paid hours including 32 former holiday hours; test."
+    },
+    {
+      "id": "paid_leave_long_trip",
+      "institute": "paid_leave",
+      "variant": "long_trip",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 VIII"
+      },
+      "discriminant": "long_trip",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one paid day in three-day leave after four continuous months of travel; test."
+    },
+    {
+      "id": "paid_leave_oncology_treatment",
+      "institute": "paid_leave",
+      "variant": "oncology_treatment",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 55 bis"
+      },
+      "discriminant": "oncology_treatment",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to 10 annual paid treatment hours with employer top-up; test."
+    },
+    {
+      "id": "paid_leave_safety_assembly",
+      "institute": "paid_leave",
+      "variant": "safety_assembly",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 67"
+      },
+      "discriminant": "safety_assembly",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/safety_assembly per Art. 67 and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_shift_2027",
+      "institute": "paid_leave",
+      "variant": "shift_2027",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 22"
+      },
+      "discriminant": "shift_2027",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional four annual PAR hours in units with at least 50 employees in 2027-2028; collect test."
+    },
+    {
+      "id": "paid_leave_shift_eight",
+      "institute": "paid_leave",
+      "variant": "shift_eight",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 22"
+      },
+      "discriminant": "shift_eight",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue eight hours for 15+ shifts including night/weekend; test."
+    },
+    {
+      "id": "paid_leave_special_industry_eight",
+      "institute": "paid_leave",
+      "variant": "special_industry_eight",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 21"
+      },
+      "discriminant": "special_industry_eight",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue eight extra annual hours for listed industries; test."
+    },
+    {
+      "id": "paid_leave_steel_shift_cashout",
+      "institute": "paid_leave",
+      "variant": "steel_shift_cashout",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 24"
+      },
+      "discriminant": "steel_shift_cashout",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Monetize eight-hour shift PAR in steel with 13th month; test."
+    },
+    {
+      "id": "paid_leave_study_150_250",
+      "institute": "paid_leave",
+      "variant": "study_150_250",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 60"
+      },
+      "discriminant": "study_150_250",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/study_150_250 per Art. 60 and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 79"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid annual union assembly 10h or 8h for units >=10 employees; test."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 84"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union officers leave pool 3h per employee per year and smaller firm allowance; test."
+    },
+    {
+      "id": "paid_leave_union_officers_allocation",
+      "institute": "paid_leave",
+      "variant": "union_officers_allocation",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 11"
+      },
+      "discriminant": "union_officers_allocation",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union leave allocation when applied; test."
+    },
+    {
+      "id": "part_time_elastic_extra_hours",
+      "institute": "part_time",
+      "variant": "elastic_extra_hours",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "elastic_extra_hours",
+      "rule": "ccnl/metalmeccanico-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15% for extra elastic hours up to 25% of annual part-time hours; test."
+    },
+    {
+      "id": "part_time_elastic_schedule",
+      "institute": "part_time",
+      "variant": "elastic_schedule",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "elastic_schedule",
+      "rule": "ccnl/metalmeccanico-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% for hours whose timing is changed; test."
+    },
+    {
+      "id": "part_time_pro_rata",
+      "institute": "part_time",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "pro_rata",
+      "rule": "ccnl/metalmeccanico-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate pay and entitlements for horizontal, vertical and mixed part-time; test."
+    },
+    {
+      "id": "part_time_supplemental_over_cap",
+      "institute": "part_time",
+      "variant": "supplemental_over_cap",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "supplemental_over_cap",
+      "rule": "ccnl/metalmeccanico-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 20% for hours exceeding annual supplementary ceiling; test."
+    },
+    {
+      "id": "part_time_supplemental_under_cap",
+      "institute": "part_time",
+      "variant": "supplemental_under_cap",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "supplemental_under_cap",
+      "rule": "ccnl/metalmeccanico-confapi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% for supplementary hours up to 50% annual part-time hours and 40 weekly; test."
+    },
+    {
+      "id": "piecework_chain_line",
+      "institute": "piecework",
+      "variant": "chain_line",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 14"
+      },
+      "discriminant": "chain_line",
+      "rule": "ccnl/metalmeccanico-confapi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement minimum chain-line piecework guarantee; test."
+    },
+    {
+      "id": "piecework_long_job_advances",
+      "institute": "piecework",
+      "variant": "long_job_advances",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 37"
+      },
+      "discriminant": "long_job_advances",
+      "rule": "ccnl/metalmeccanico-confapi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance roughly 90% of estimated piecework earnings on long jobs; test."
+    },
+    {
+      "id": "piecework_minima_by_level",
+      "institute": "piecework",
+      "variant": "minima_by_level",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 37"
+      },
+      "discriminant": "minima_by_level",
+      "rule": "ccnl/metalmeccanico-confapi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Guarantee 1%/1.1%/1.2% by level 1-6; test."
+    },
+    {
+      "id": "piecework_orafi_minima",
+      "institute": "piecework",
+      "variant": "orafi_minima",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 37"
+      },
+      "discriminant": "orafi_minima",
+      "rule": "ccnl/metalmeccanico-confapi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1.3% for 1-3 and 1.5% for 4-5 where special table applies; test."
+    },
+    {
+      "id": "piecework_settling_guarantee",
+      "institute": "piecework",
+      "variant": "settling_guarantee",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 37"
+      },
+      "discriminant": "settling_guarantee",
+      "rule": "ccnl/metalmeccanico-confapi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up initial tariff against prior-quarter piecework profit; test."
+    },
+    {
+      "id": "professional_element_three_erp",
+      "institute": "professional_element",
+      "variant": "three_erp",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 note"
+      },
+      "discriminant": "three_erp",
+      "rule": "ccnl/metalmeccanico-confapi:professional_element",
+      "calculation": "professional_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level 3 ERP professional element at parameter 121.7 with absorption; test."
+    },
+    {
+      "id": "protected_pay_agency_worker_equal_treatment",
+      "institute": "protected_pay",
+      "variant": "agency_worker_equal_treatment",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "DLgs 81/2015 Art. 35"
+      },
+      "discriminant": "agency_worker_equal_treatment",
+      "rule": "ccnl/metalmeccanico-confapi:protected_pay",
+      "calculation": "protected_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equal economic treatment for agency workers on assignment and eligibility of company result bonuses; test."
+    },
+    {
+      "id": "protected_pay_better_personal_terms",
+      "institute": "protected_pay",
+      "variant": "better_personal_terms",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 89"
+      },
+      "discriminant": "better_personal_terms",
+      "rule": "ccnl/metalmeccanico-confapi:protected_pay",
+      "calculation": "protected_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve individual more favorable pay where applicable; test."
+    },
+    {
+      "id": "seniority_apprentice_65",
+      "institute": "seniority",
+      "variant": "apprentice_65",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "apprentice_65",
+      "rule": "ccnl/metalmeccanico-confapi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count 65% of apprenticeship toward seniority increments; test."
+    },
+    {
+      "id": "seniority_apprentice_first_level_50",
+      "institute": "seniority",
+      "variant": "apprentice_first_level_50",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10 bis"
+      },
+      "discriminant": "apprentice_first_level_50",
+      "rule": "ccnl/metalmeccanico-confapi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count half of first-level apprenticeship toward contractual seniority; test."
+    },
+    {
+      "id": "seniority_five_steps_levels",
+      "institute": "seniority",
+      "variant": "five_steps_levels",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 41"
+      },
+      "discriminant": "five_steps_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify five biennial increments by level 18.49-45.96 and step recalculation on promotion; test."
+    },
+    {
+      "id": "seniority_fixed_term_rehire",
+      "institute": "seniority",
+      "variant": "fixed_term_rehire",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 4"
+      },
+      "discriminant": "fixed_term_rehire",
+      "rule": "ccnl/metalmeccanico-confapi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accumulate earlier fixed-term periods for seniority increments if gap <=12 months; collect test."
+    },
+    {
+      "id": "seniority_interruption",
+      "institute": "seniority",
+      "variant": "interruption",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 35"
+      },
+      "discriminant": "interruption",
+      "rule": "ccnl/metalmeccanico-confapi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain service seniority through reduced work and leave; test."
+    },
+    {
+      "id": "seniority_legacy_1979",
+      "institute": "seniority",
+      "variant": "legacy_1979",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 41"
+      },
+      "discriminant": "legacy_1979",
+      "rule": "ccnl/metalmeccanico-confapi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model grandfathered 12 steps and nonabsorbable 1.55 per pre-1980 step; test."
+    },
+    {
+      "id": "sickness_disabled_extended",
+      "institute": "sickness",
+      "variant": "disabled_extended",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 55"
+      },
+      "discriminant": "disabled_extended",
+      "rule": "ccnl/metalmeccanico-confapi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50% employer top-up for 1, 1.5 or 2 months of disability comporto extension; test."
+    },
+    {
+      "id": "sickness_during_cig",
+      "institute": "sickness",
+      "variant": "during_cig",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 25"
+      },
+      "discriminant": "during_cig",
+      "rule": "ccnl/metalmeccanico-confapi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up sick pay during CIG or solidarity to equivalent global net; test."
+    },
+    {
+      "id": "sickness_frequent_short_events",
+      "institute": "sickness",
+      "variant": "frequent_short_events",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 55"
+      },
+      "discriminant": "frequent_short_events",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Count eighth and later short <=5-day absence double in three-year window; test."
+    },
+    {
+      "id": "sickness_inspection_noncompliance",
+      "institute": "sickness",
+      "variant": "inspection_noncompliance",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 55"
+      },
+      "discriminant": "inspection_noncompliance",
+      "rule": "ccnl/metalmeccanico-confapi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold employer sickness pay for first ten days and half subsequently for unjustified unavailability; test."
+    },
+    {
+      "id": "sickness_long_hospital_exclusion",
+      "institute": "sickness",
+      "variant": "long_hospital_exclusion",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 55"
+      },
+      "discriminant": "long_hospital_exclusion",
+      "rule": "ccnl/metalmeccanico-confapi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/long_hospital_exclusion per Art. 55 and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_short_service",
+      "institute": "sickness",
+      "variant": "short_service",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 55"
+      },
+      "discriminant": "short_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify full 2 months and half 4 for <=3 years, expanded 3+6; test."
+    },
+    {
+      "id": "sunday_holiday_festive_55",
+      "institute": "sunday_holiday",
+      "variant": "festive_55",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 29"
+      },
+      "discriminant": "festive_55",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare festive and substitute rest premiums by work arrangement; test."
+    },
+    {
+      "id": "sunday_holiday_illness_top_up",
+      "institute": "sunday_holiday",
+      "variant": "illness_top_up",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 32"
+      },
+      "discriminant": "illness_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.legacy_holiday_payment",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Top up holidays during sick, injury or maternity periods to full global daily pay; test."
+    },
+    {
+      "id": "sunday_holiday_operai_legacy",
+      "institute": "sunday_holiday",
+      "variant": "operai_legacy",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 32"
+      },
+      "discriminant": "operai_legacy",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.legacy_holiday_payment",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 1h20 extra for pre-2009 operai, including company extensions, with collected test."
+    },
+    {
+      "id": "sunday_holiday_san_francesco",
+      "institute": "sunday_holiday",
+      "variant": "san_francesco",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 32"
+      },
+      "discriminant": "san_francesco",
+      "rule": "ccnl/metalmeccanico-confapi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add October 4 holiday to 2026-2027 holiday calendar and collect test."
+    },
+    {
+      "id": "sunday_holiday_sunday_falling_26",
+      "institute": "sunday_holiday",
+      "variant": "sunday_falling_26",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 32"
+      },
+      "discriminant": "sunday_falling_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pay 1/26 additional fixed monthly wage for Sunday holidays; test."
+    },
+    {
+      "id": "termination_notice_appalto_rehire",
+      "institute": "termination_notice",
+      "variant": "appalto_rehire",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 6 bis"
+      },
+      "discriminant": "appalto_rehire",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suppress outgoing employer notice indemnity when successor hires worker; test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day end-of-training notice; test."
+    },
+    {
+      "id": "termination_notice_category_service",
+      "institute": "termination_notice",
+      "variant": "category_service",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 75"
+      },
+      "discriminant": "category_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-9-60-2-0-2]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-6-121-2-15-2.5]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-1-60-0-7-0.24]"
+      ],
+      "remediation": "Recheck the complete notice matrix and effective period on any subsequent edition."
+    },
+    {
+      "id": "termination_notice_dismissal_cause",
+      "institute": "termination_notice",
+      "variant": "dismissal_cause",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 74"
+      },
+      "discriminant": "dismissal_cause",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement exception to notice indemnity on just-cause dismissal with point 8 exception; test."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 3"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ensure no notice indemnity during probation; test."
+    },
+    {
+      "id": "termination_notice_sickness_suspension",
+      "institute": "termination_notice",
+      "variant": "sickness_suspension",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Art. 55"
+      },
+      "discriminant": "sickness_suspension",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend dismissal notice during illness or non-work injury; test."
+    },
+    {
+      "id": "termination_notice_suspension_15_days",
+      "institute": "termination_notice",
+      "variant": "suspension_15_days",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 26"
+      },
+      "discriminant": "suspension_15_days",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice indemnity when employee terminates after 15 unpaid suspension days; test."
+    },
+    {
+      "id": "termination_notice_training_additional",
+      "institute": "termination_notice",
+      "variant": "training_additional",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 62"
+      },
+      "discriminant": "training_additional",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Additional notice 20 days to two months after employer-funded training by category and hours; test."
+    },
+    {
+      "id": "termination_tfr_fondapi",
+      "institute": "termination_tfr",
+      "variant": "fondapi",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 50"
+      },
+      "discriminant": "fondapi",
+      "rule": "ccnl/metalmeccanico-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transfer TFR to Fondapi for members, including 40% pre-1993 election; test."
+    },
+    {
+      "id": "termination_tfr_historical_advances",
+      "institute": "termination_tfr",
+      "variant": "historical_advances",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 77"
+      },
+      "discriminant": "historical_advances",
+      "rule": "ccnl/metalmeccanico-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement legacy advances and orafi preserved conditions for eligible cohorts; test."
+    },
+    {
+      "id": "termination_tfr_overtime_excluded",
+      "institute": "termination_tfr",
+      "variant": "overtime_excluded",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 77"
+      },
+      "discriminant": "overtime_excluded",
+      "rule": "ccnl/metalmeccanico-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement exclusion of overtime and its premiums from TFR base; test."
+    },
+    {
+      "id": "termination_tfr_pre_1982_seniority",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_seniority",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 77"
+      },
+      "discriminant": "pre_1982_seniority",
+      "rule": "ccnl/metalmeccanico-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement preserved pre-1982 accrued seniority calculation and historical amounts if still in service; test."
+    },
+    {
+      "id": "thirteenth_month_apprentice",
+      "institute": "thirteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/metalmeccanico-confapi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice 173-hour monthly 13th and monthly accrual; test."
+    },
+    {
+      "id": "thirteenth_month_ordinary_piecework",
+      "institute": "thirteenth_month",
+      "variant": "ordinary_piecework",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 42"
+      },
+      "discriminant": "ordinary_piecework",
+      "rule": "ccnl/metalmeccanico-confapi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full global monthly actual salary, piecework prior quarter mean, accrue 1/12 and count fractions >15 days; test."
+    },
+    {
+      "id": "travel_allowance_ipca",
+      "institute": "travel_allowance",
+      "variant": "ipca",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Trasferta e Reperibilità"
+      },
+      "discriminant": "ipca",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 2026 travel rates and annual IPCA mechanism against verbali; test."
+    },
+    {
+      "id": "travel_allowance_meal_eligibility",
+      "institute": "travel_allowance",
+      "variant": "meal_eligibility",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 II"
+      },
+      "discriminant": "meal_eligibility",
+      "rule": "ccnl/metalmeccanico-confapi:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement distance, return, meal and accommodation entitlement tests."
+    },
+    {
+      "id": "travel_allowance_mountain_10",
+      "institute": "travel_allowance",
+      "variant": "mountain_10",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 X"
+      },
+      "discriminant": "mountain_10",
+      "rule": "ccnl/metalmeccanico-confapi:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 10% high-mountain or underground trip uplift; test."
+    },
+    {
+      "id": "travel_allowance_rates_2024",
+      "institute": "travel_allowance",
+      "variant": "rates_2024",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+        "section": "Trasferte"
+      },
+      "discriminant": "rates_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare full and partial travel allowance rates; test."
+    },
+    {
+      "id": "travel_allowance_rates_2025",
+      "institute": "travel_allowance",
+      "variant": "rates_2025",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+        "section": "Trasferte"
+      },
+      "discriminant": "rates_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare travel rates 50.32/13.00/25.28; test."
+    },
+    {
+      "id": "travel_allowance_rates_2026",
+      "institute": "travel_allowance",
+      "variant": "rates_2026",
+      "source": {
+        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+        "section": "Indennità di trasferta"
+      },
+      "discriminant": "rates_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 51.28/13.14/25.95 and test."
+    },
+    {
+      "id": "travel_allowance_sick_away",
+      "institute": "travel_allowance",
+      "variant": "sick_away",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 V"
+      },
+      "discriminant": "sick_away",
+      "rule": "ccnl/metalmeccanico-confapi:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ten-day sick-trip limit, inpatient overnight quota; test."
+    },
+    {
+      "id": "travel_allowance_travel_time_85",
+      "institute": "travel_allowance",
+      "variant": "travel_time_85",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 III"
+      },
+      "discriminant": "travel_time_85",
+      "rule": "ccnl/metalmeccanico-confapi:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 85% travel-time pay outside regular hours; test."
+    },
+    {
+      "id": "union_dues_consent_form",
+      "institute": "union_dues",
+      "variant": "consent_form",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Modulo contribuzione"
+      },
+      "discriminant": "consent_form",
+      "rule": "ccnl/metalmeccanico-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for signed consent or refusal; test."
+    },
+    {
+      "id": "union_dues_contract_fee",
+      "institute": "union_dues",
+      "variant": "contract_fee",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 88"
+      },
+      "discriminant": "contract_fee",
+      "rule": "ccnl/metalmeccanico-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contractual-service union fee when agreed and employer representation contribution where applicable; test."
+    },
+    {
+      "id": "union_dues_contract_service",
+      "institute": "union_dues",
+      "variant": "contract_service",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 88"
+      },
+      "discriminant": "contract_service",
+      "rule": "ccnl/metalmeccanico-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement deduction when union parties set amount and date; test."
+    },
+    {
+      "id": "union_dues_extraordinary_2026_2027",
+      "institute": "union_dues",
+      "variant": "extraordinary_2026_2027",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "Dichiarazione quota associativa"
+      },
+      "discriminant": "extraordinary_2026_2027",
+      "rule": "ccnl/metalmeccanico-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 euro December deduction for non-members in 2026 and 2027; collect test."
+    },
+    {
+      "id": "union_dues_one_percent",
+      "institute": "union_dues",
+      "variant": "one_percent",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 86"
+      },
+      "discriminant": "one_percent",
+      "rule": "ccnl/metalmeccanico-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement opted-in payroll deduction at 1 percent June minimum times 13 from July; test."
+    },
+    {
+      "id": "union_dues_silence_assent",
+      "institute": "union_dues",
+      "variant": "silence_assent",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2026-06-04",
+        "section": "COMUNICATO"
+      },
+      "discriminant": "silence_assent",
+      "rule": "ccnl/metalmeccanico-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement opt-out and silent assent for extraordinary dues; collect test."
+    },
+    {
+      "id": "wage_deduction_damages_ten_percent",
+      "institute": "wage_deduction",
+      "variant": "damages_ten_percent",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 70"
+      },
+      "discriminant": "damages_ten_percent",
+      "rule": "ccnl/metalmeccanico-confapi:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement wage_deduction/damages_ten_percent per Art. 70 and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_duration",
+      "institute": "worker_category",
+      "variant": "apprentice_duration",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "apprentice_duration",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 24/30/36 month apprenticeships and education reductions; test."
+    },
+    {
+      "id": "worker_category_apprentice_initial",
+      "institute": "worker_category",
+      "variant": "apprentice_initial",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 11"
+      },
+      "discriminant": "apprentice_initial",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify initial apprentice first category and final third category; test."
+    },
+    {
+      "id": "worker_category_category_eight",
+      "institute": "worker_category",
+      "variant": "category_eight",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11"
+      },
+      "discriminant": "category_eight",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify senior coordination/specialist staff at level 8; test."
+    },
+    {
+      "id": "worker_category_category_five",
+      "institute": "worker_category",
+      "variant": "category_five",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 5a"
+      },
+      "discriminant": "category_five",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map category 5 higher-autonomy, intermediate and administrative profiles; test."
+    },
+    {
+      "id": "worker_category_category_four_technical",
+      "institute": "worker_category",
+      "variant": "category_four_technical",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 4a"
+      },
+      "discriminant": "category_four_technical",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map category 4 technical, administrative and orafi profiles; test."
+    },
+    {
+      "id": "worker_category_category_one",
+      "institute": "worker_category",
+      "variant": "category_one",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 11"
+      },
+      "discriminant": "category_one",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model surviving first category only for inservienti; test."
+    },
+    {
+      "id": "worker_category_category_seven",
+      "institute": "worker_category",
+      "variant": "category_seven",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 7a"
+      },
+      "discriminant": "category_seven",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map managerial technical and administrative roles to level 7; test."
+    },
+    {
+      "id": "worker_category_category_six",
+      "institute": "worker_category",
+      "variant": "category_six",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 6a"
+      },
+      "discriminant": "category_six",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map specialist, leader and precious-metal profiles to level 6; test."
+    },
+    {
+      "id": "worker_category_category_three_profiles",
+      "institute": "worker_category",
+      "variant": "category_three_profiles",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11"
+      },
+      "discriminant": "category_three_profiles",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map qualified worker and administrative profiles to category 3; test."
+    },
+    {
+      "id": "worker_category_category_two_profiles",
+      "institute": "worker_category",
+      "variant": "category_two_profiles",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11"
+      },
+      "discriminant": "category_two_profiles",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map low-complexity production profiles to category 2; test."
+    },
+    {
+      "id": "worker_category_category_two_transition",
+      "institute": "worker_category",
+      "variant": "category_two_transition",
+      "source": {
+        "document_id": "unionmeccanica-renewal-2021-05-26",
+        "section": "Art. 11"
+      },
+      "discriminant": "category_two_transition",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model mandatory transition into second category; test."
+    },
+    {
+      "id": "worker_category_diploma_entry",
+      "institute": "worker_category",
+      "variant": "diploma_entry",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11 C"
+      },
+      "discriminant": "diploma_entry",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map graduate to 5 and relevant secondary diploma to 4, with higher transitions; test."
+    },
+    {
+      "id": "worker_category_legal_operai_impiegati_quadri",
+      "institute": "worker_category",
+      "variant": "legal_operai_impiegati_quadri",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "VI. Protocollo"
+      },
+      "discriminant": "legal_operai_impiegati_quadri",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model legal category by level and alinea, distinguishing quadri and intermediate workers; test."
+    },
+    {
+      "id": "worker_category_nine_levels",
+      "institute": "worker_category",
+      "variant": "nine_levels",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11"
+      },
+      "discriminant": "nine_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify nine level classification, 8Q and 9Q; test."
+    },
+    {
+      "id": "worker_category_orafi_category_two",
+      "institute": "worker_category",
+      "variant": "orafi_category_two",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11"
+      },
+      "discriminant": "orafi_category_two",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map listed precious-metal apprentice and production profiles to category 2; test."
+    },
+    {
+      "id": "worker_category_quadri_a_b",
+      "institute": "worker_category",
+      "variant": "quadri_a_b",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 11"
+      },
+      "discriminant": "quadri_a_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Distinguish B level 8Q from A level 9Q and verify function allowances; test."
+    },
+    {
+      "id": "workplace_injury_first_day_and_top_up",
+      "institute": "workplace_injury",
+      "variant": "first_day_and_top_up",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 54"
+      },
+      "discriminant": "first_day_and_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify full first day and insurer net top-up through sick-pay period; test."
+    },
+    {
+      "id": "workplace_injury_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "inail_advance",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Allegato 12"
+      },
+      "discriminant": "inail_advance",
+      "rule": "ccnl/metalmeccanico-confapi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement advance and recovery of INAIL temporary disability benefit for injured worker; test."
+    }
+  ]
 }

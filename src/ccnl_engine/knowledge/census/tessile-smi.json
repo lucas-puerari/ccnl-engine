@@ -1,5 +1,3268 @@
 {
   "schema_version": 1,
   "ccnl_id": "tessile-smi",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_child_sickness_unpaid",
+      "institute": "absence",
+      "variant": "child_sickness_unpaid",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 55"
+      },
+      "discriminant": "child_sickness_unpaid",
+      "rule": "ccnl/tessile-smi:absence",
+      "calculation": "absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid child sickness absence and collect a variant-specific test."
+    },
+    {
+      "id": "absence_variable_monthly_divisor",
+      "institute": "absence",
+      "variant": "variable_monthly_divisor",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "variable_monthly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle uses daily divisor 26, whereas Art.45 deductions use monthly pay / scheduled hours; correct and test."
+    },
+    {
+      "id": "annual_leave_abolished_holidays_32_30",
+      "institute": "annual_leave",
+      "variant": "abolished_holidays_32_30",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 91 2"
+      },
+      "discriminant": "abolished_holidays_32_30",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 32 hours 5-day or 30 hours 6-day former holidays and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_company_rol_monetisation",
+      "institute": "annual_leave",
+      "variant": "company_rol_monetisation",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 5 / 7"
+      },
+      "discriminant": "company_rol_monetisation",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company ROL cashout where negotiated; collect test."
+    },
+    {
+      "id": "annual_leave_impiegati_seniority",
+      "institute": "annual_leave",
+      "variant": "impiegati_seniority",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 108"
+      },
+      "discriminant": "impiegati_seniority",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement impiegati 4 weeks plus day >10y or 5 weeks >18y and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_impiegati_unused_extra",
+      "institute": "annual_leave",
+      "variant": "impiegati_unused_extra",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 108"
+      },
+      "discriminant": "impiegati_unused_extra",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement impiegati unused extra holiday compensation and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_intermedi_seniority",
+      "institute": "annual_leave",
+      "variant": "intermedi_seniority",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 99"
+      },
+      "discriminant": "intermedi_seniority",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement intermedi 4 weeks plus day >12y and 5 weeks >20y and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_intermedi_unused_extra",
+      "institute": "annual_leave",
+      "variant": "intermedi_unused_extra",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 99"
+      },
+      "discriminant": "intermedi_unused_extra",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement intermedi unused extra days indemnity and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_operai_accrual",
+      "institute": "annual_leave",
+      "variant": "operai_accrual",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 92"
+      },
+      "discriminant": "operai_accrual",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one twelfth for each >= two weeks including protected absences and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 92"
+      },
+      "discriminant": "operai_four_weeks",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four paid weeks operai and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_photogravure_2010_seniority",
+      "institute": "annual_leave",
+      "variant": "photogravure_2010_seniority",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "photogravure_2010_seniority",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement photogravure intermedi/clerical vacation seniority since May 2010; collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_photogravure_elba_10_hours",
+      "institute": "annual_leave",
+      "variant": "photogravure_elba_10_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "photogravure_elba_10_hours",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ELBA compliant artisan-company ROL 10-hour absorption; collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_rol_5x8",
+      "institute": "annual_leave",
+      "variant": "rol_5x8",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33 2.1"
+      },
+      "discriminant": "rol_5x8",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 64 hours ROL 5x8 and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_rol_6x6",
+      "institute": "annual_leave",
+      "variant": "rol_6x6",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33 2.2"
+      },
+      "discriminant": "rol_6x6",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24 hours ROL six by six and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_rol_day_night",
+      "institute": "annual_leave",
+      "variant": "rol_day_night",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "rol_day_night",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 56/52 hours annual ROL plus 8 for 50 night shifts and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_rol_monetisation",
+      "institute": "annual_leave",
+      "variant": "rol_monetisation",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 33"
+      },
+      "discriminant": "rol_monetisation",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monetisation of unused ROL and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_sales_reps_commission_average",
+      "institute": "annual_leave",
+      "variant": "sales_reps_commission_average",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_commission_average",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12-month mean commission in vacation pay; collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_sales_reps_four_holidays",
+      "institute": "annual_leave",
+      "variant": "sales_reps_four_holidays",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_four_holidays",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps four former-holiday rest days; collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_sales_reps_seven_reduction_days",
+      "institute": "annual_leave",
+      "variant": "sales_reps_seven_reduction_days",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_seven_reduction_days",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps 7 yearly work reduction days; collect variant-specific test."
+    },
+    {
+      "id": "base_salary_indirect_pay_basis",
+      "institute": "base_salary",
+      "variant": "indirect_pay_basis",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 44 B"
+      },
+      "discriminant": "indirect_pay_basis",
+      "rule": "ccnl/tessile-smi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement exclude additional elements from indirect deferred pay except exceptions and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "levels_2026_2027",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Capitolo VI tabella E.R.N."
+      },
+      "discriminant": "levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the 2026/2027 ERN for levels 1-8 incl 2S/3S; no collected test covers the full table."
+    },
+    {
+      "id": "base_salary_quadri_function_51_65",
+      "institute": "base_salary",
+      "variant": "quadri_function_51_65",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 118"
+      },
+      "discriminant": "quadri_function_51_65",
+      "rule": "ccnl/tessile-smi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement quadri function allowance EUR 51.65 monthly and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_salespeople_2026_2027",
+      "institute": "base_salary",
+      "variant": "salespeople_2026_2027",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Capitolo VI tabella Viaggiatori e piazzisti"
+      },
+      "discriminant": "salespeople_2026_2027",
+      "rule": "ccnl/tessile-smi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travelling salespeople two category ERN tables and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_silk_finishing_designers_photographers",
+      "institute": "base_salary",
+      "variant": "silk_finishing_designers_photographers",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_designers_photographers",
+      "rule": "ccnl/tessile-smi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement designer/photographer salary average of clerical levels 5 and 3; collect variant-specific test."
+    },
+    {
+      "id": "base_salary_silk_finishing_engraving_designers",
+      "institute": "base_salary",
+      "variant": "silk_finishing_engraving_designers",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_engraving_designers",
+      "rule": "ccnl/tessile-smi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement engraving designer salary average of clerical levels 5 and 3; collect variant-specific test."
+    },
+    {
+      "id": "base_salary_silk_finishing_supplement",
+      "institute": "base_salary",
+      "variant": "silk_finishing_supplement",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_supplement",
+      "rule": "ccnl/tessile-smi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk finishing monthly level supplements EUR 8.06–14.25; collect variant-specific test."
+    },
+    {
+      "id": "bilateral_fund_moda_2026",
+      "institute": "bilateral_fund",
+      "variant": "moda_2026",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Protocollo 12"
+      },
+      "discriminant": "moda_2026",
+      "rule": "ccnl/tessile-smi:bilateral_fund",
+      "calculation": "bilateral_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 5 employer and EUR 1 employee annual contribution and collect a variant-specific test."
+    },
+    {
+      "id": "board_lodging_no_canteen_034",
+      "institute": "board_lodging",
+      "variant": "no_canteen_034",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 64"
+      },
+      "discriminant": "no_canteen_034",
+      "rule": "ccnl/tessile-smi:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 0.34 monthly canteen substitution and indirect-pay base and collect a variant-specific test."
+    },
+    {
+      "id": "board_lodging_sales_reps_actual_expenses",
+      "institute": "board_lodging",
+      "variant": "sales_reps_actual_expenses",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_actual_expenses",
+      "rule": "ccnl/tessile-smi:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reimbursement of sales reps reasonable documented lodging and meals; collect variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 12 C"
+      },
+      "discriminant": "company negotiated objectives",
+      "rule": "ccnl/tessile-smi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreed award calculation with company objectives and collected test."
+    },
+    {
+      "id": "bonus_pdr_company_model_part_time",
+      "institute": "bonus_pdr",
+      "variant": "company_model_part_time",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "company_model_part_time",
+      "rule": "ccnl/tessile-smi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional company bonus part-time prorata where template adopted; collect variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_company_model_prorata",
+      "institute": "bonus_pdr",
+      "variant": "company_model_prorata",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "company_model_prorata",
+      "rule": "ccnl/tessile-smi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional company bonus month prorata where template adopted; collect variant-specific test."
+    },
+    {
+      "id": "cash_allowance_impiegati_6_percent",
+      "institute": "cash_allowance",
+      "variant": "impiegati_6_percent",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 110"
+      },
+      "discriminant": "impiegati_6_percent",
+      "rule": "ccnl/tessile-smi:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 6 percent ERN cashier allowance and collect a variant-specific test."
+    },
+    {
+      "id": "cash_handling_sales_reps_six_percent",
+      "institute": "cash_handling",
+      "variant": "sales_reps_six_percent",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_six_percent",
+      "rule": "ccnl/tessile-smi:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps 6% national remuneration element cash handling allowance; collect variant-specific test."
+    },
+    {
+      "id": "company_supplement_photogravure",
+      "institute": "company_supplement",
+      "variant": "photogravure",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "photogravure",
+      "rule": "ccnl/tessile-smi:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement photogravure incorporated 1979 superminimum after obtaining source; collect variant-specific test."
+    },
+    {
+      "id": "disciplinary_fine_two_hours",
+      "institute": "disciplinary_fine",
+      "variant": "two_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 73"
+      },
+      "discriminant": "two_hours",
+      "rule": "ccnl/tessile-smi:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fine cap two hours ERN and collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_company",
+      "institute": "equalisation_element",
+      "variant": "company",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 12 F"
+      },
+      "discriminant": "no company agreement or extra pay; 2026+",
+      "rule": "ccnl/tessile-smi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 350 EGR paid in January with prior-year eligibility, proration and exclusions; collect a specific test."
+    },
+    {
+      "id": "expense_reimbursement_home_worker_materials",
+      "institute": "expense_reimbursement",
+      "variant": "home_worker_materials",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "home_worker_materials",
+      "rule": "ccnl/tessile-smi:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker agreed ancillary supplies reimbursement; collect variant-specific test."
+    },
+    {
+      "id": "expense_reimbursement_home_worker_two_percent",
+      "institute": "expense_reimbursement",
+      "variant": "home_worker_two_percent",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "home_worker_two_percent",
+      "rule": "ccnl/tessile-smi:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker 2% machine, premises, power and accessories reimbursement; collect variant-specific test."
+    },
+    {
+      "id": "expense_reimbursement_sales_reps_car_damage",
+      "institute": "expense_reimbursement",
+      "variant": "sales_reps_car_damage",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_car_damage",
+      "rule": "ccnl/tessile-smi:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 80% approved vehicle repair up to EUR 1549.37; collect variant-specific test."
+    },
+    {
+      "id": "health_fund_ltc",
+      "institute": "health_fund",
+      "variant": "ltc",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 80 LTC"
+      },
+      "discriminant": "ltc",
+      "rule": "ccnl/tessile-smi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 2 LTC monthly employer contribution and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_sanimoda_2026",
+      "institute": "health_fund",
+      "variant": "sanimoda_2026",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 80"
+      },
+      "discriminant": "sanimoda_2026",
+      "rule": "ccnl/tessile-smi:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Sanimoda EUR 18 for 12 months and fixed-term 9-month eligibility and collect a variant-specific test."
+    },
+    {
+      "id": "late_payment_interest",
+      "institute": "late_payment",
+      "variant": "interest",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 47"
+      },
+      "discriminant": "interest",
+      "rule": "ccnl/tessile-smi:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement late pay statutory reference rate + 2/5 percent and collect a variant-specific test."
+    },
+    {
+      "id": "leave_bereavement",
+      "institute": "leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 55"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/tessile-smi:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3 paid bereavement days and collect a variant-specific test."
+    },
+    {
+      "id": "leave_domestic_violence_extra_month",
+      "institute": "leave",
+      "variant": "domestic_violence_extra_month",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 55"
+      },
+      "discriminant": "domestic_violence_extra_month",
+      "rule": "ccnl/tessile-smi:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one paid employer-funded month after INPS period and collect a variant-specific test."
+    },
+    {
+      "id": "leave_marrow_donor",
+      "institute": "leave",
+      "variant": "marrow_donor",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 55"
+      },
+      "discriminant": "marrow_donor",
+      "rule": "ccnl/tessile-smi:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid marrow donation testing leave and collect a variant-specific test."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 60"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/tessile-smi:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 consecutive paid days, INPS offset for operai/intermedi and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_impiegati_100_net",
+      "institute": "maternity",
+      "variant": "impiegati_100_net",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 112"
+      },
+      "discriminant": "impiegati_100_net",
+      "rule": "ccnl/tessile-smi:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full net impiegati maternity first five months and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_impiegati_cohort_1995_27",
+      "institute": "maternity",
+      "variant": "impiegati_cohort_1995_27",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 112 nota"
+      },
+      "discriminant": "impiegati_cohort_1995_27",
+      "rule": "ccnl/tessile-smi:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pre-July 1995 impiegati sixth month 27 percent and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_intermedi_cohort_1995_27",
+      "institute": "maternity",
+      "variant": "intermedi_cohort_1995_27",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 102 nota"
+      },
+      "discriminant": "intermedi_cohort_1995_27",
+      "rule": "ccnl/tessile-smi:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pre-July 1995 cohort sixth month 27% and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_operai_100_net",
+      "institute": "maternity",
+      "variant": "operai_100_net",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 95"
+      },
+      "discriminant": "operai_100_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models 100% net for 150 days; no collected test for this text."
+    },
+    {
+      "id": "night_work_home_worker",
+      "institute": "night_work",
+      "variant": "home_worker",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "home_worker",
+      "rule": "ccnl/tessile-smi:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker night premiums when delivery schedule requires 22–6 work; collect variant-specific test."
+    },
+    {
+      "id": "night_work_ordinary_44",
+      "institute": "night_work",
+      "variant": "ordinary_44",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 39"
+      },
+      "discriminant": "ordinary_44",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "night_work_permanent_45_5",
+      "institute": "night_work",
+      "variant": "permanent_45_5",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 39"
+      },
+      "discriminant": "permanent_45_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "night_work_six_by_six_38",
+      "institute": "night_work",
+      "variant": "six_by_six_38",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 39"
+      },
+      "discriminant": "six_by_six_38",
+      "rule": "ccnl/tessile-smi:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 38 percent six by six and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_half_hour_turnist",
+      "institute": "overtime",
+      "variant": "half_hour_turnist",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 36"
+      },
+      "discriminant": "half_hour_turnist",
+      "rule": "ccnl/tessile-smi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half-hour turnist bands 40/61/67/72 and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_machine_cleaning",
+      "institute": "overtime",
+      "variant": "machine_cleaning",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 87"
+      },
+      "discriminant": "machine_cleaning",
+      "rule": "ccnl/tessile-smi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime for after-hours machine cleaning and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 36"
+      },
+      "discriminant": "night_holiday",
+      "rule": "ccnl/tessile-smi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 56/61/66 percent holiday/night bands and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_six_by_six_37_to_40",
+      "institute": "overtime",
+      "variant": "six_by_six_37_to_40",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 36 chiarimento"
+      },
+      "discriminant": "six_by_six_37_to_40",
+      "rule": "ccnl/tessile-smi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplemental not overtime 37-40h and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_teleworker_unmeasured_zero",
+      "institute": "overtime",
+      "variant": "teleworker_unmeasured_zero",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 42 6"
+      },
+      "discriminant": "teleworker_unmeasured_zero",
+      "rule": "ccnl/tessile-smi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement teleworker unmeasured hours excluded from premiums and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 37"
+      },
+      "discriminant": "time_bank",
+      "rule": "ccnl/tessile-smi:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime premiums and compensatory leave bank and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_weekday_tiers",
+      "institute": "overtime",
+      "variant": "weekday_tiers",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 36"
+      },
+      "discriminant": "weekday_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[40-57.84]",
+        "tests/mutation/ccnl_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "paid_suspension_cotton_employer_ordered",
+      "institute": "paid_suspension",
+      "variant": "cotton_employer_ordered",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "cotton_employer_ordered",
+      "rule": "ccnl/tessile-smi:paid_suspension",
+      "calculation": "paid_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement salary protection during non-CIG employer-ordered suspension; collect variant-specific test."
+    },
+    {
+      "id": "paid_suspension_silk_finishing_superspecialists",
+      "institute": "paid_suspension",
+      "variant": "silk_finishing_superspecialists",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_superspecialists",
+      "rule": "ccnl/tessile-smi:paid_suspension",
+      "calculation": "paid_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk finishing specialised pay protection during suspension; collect variant-specific test."
+    },
+    {
+      "id": "parental_leave_hourly_divisors",
+      "institute": "parental_leave",
+      "variant": "hourly_divisors",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 56"
+      },
+      "discriminant": "hourly_divisors",
+      "rule": "ccnl/tessile-smi:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 173/156 hourly divisors and collect a variant-specific test."
+    },
+    {
+      "id": "parental_leave_tfr_only_accrual",
+      "institute": "parental_leave",
+      "variant": "tfr_only_accrual",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 56"
+      },
+      "discriminant": "tfr_only_accrual",
+      "rule": "ccnl/tessile-smi:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental absence accrues TFR but no other contract accrual and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_extra_24",
+      "institute": "part_time",
+      "variant": "elastic_extra_24",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 40 C"
+      },
+      "discriminant": "elastic_extra_24",
+      "rule": "ccnl/tessile-smi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24 percent increased hours and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_schedule_15",
+      "institute": "part_time",
+      "variant": "elastic_schedule_15",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 40 C"
+      },
+      "discriminant": "elastic_schedule_15",
+      "rule": "ccnl/tessile-smi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 percent scheduling change and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplementary_24",
+      "institute": "part_time",
+      "variant": "supplementary_24",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 40 C"
+      },
+      "discriminant": "supplementary_24",
+      "rule": "ccnl/tessile-smi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24 percent supplementary hours and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_premorienza",
+      "institute": "pension_fund",
+      "variant": "premorienza",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. Previmoda"
+      },
+      "discriminant": "premorienza",
+      "rule": "ccnl/tessile-smi:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional 0.24 percent employer insurance and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_previmoda_2026",
+      "institute": "pension_fund",
+      "variant": "previmoda_2026",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. Previmoda"
+      },
+      "discriminant": "previmoda_2026",
+      "rule": "ccnl/tessile-smi:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Previmoda 2.30 percent employer and 1.50 percent employee and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_final_settlement",
+      "institute": "piecework",
+      "variant": "final_settlement",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 88"
+      },
+      "discriminant": "final_settlement",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pieceworker ending mid-batch payment and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_home_worker_22_percent",
+      "institute": "piecework",
+      "variant": "home_worker_22_percent",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "home_worker_22_percent",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker 22% vacation, holiday, Christmas premium; collect variant-specific test."
+    },
+    {
+      "id": "piecework_home_worker_expense_divisor_480",
+      "institute": "piecework",
+      "variant": "home_worker_expense_divisor_480",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "home_worker_expense_divisor_480",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker ancillary allowance minute rate divisor 480; collect variant-specific test."
+    },
+    {
+      "id": "piecework_home_worker_minute_rate",
+      "institute": "piecework",
+      "variant": "home_worker_minute_rate",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "home_worker_minute_rate",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home worker piecework minute-rate based on internal employee hourly remuneration; collect variant-specific test."
+    },
+    {
+      "id": "piecework_lost_earnings",
+      "institute": "piecework",
+      "variant": "lost_earnings",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 88"
+      },
+      "discriminant": "lost_earnings",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piece rate adjustment against prior four month earnings and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_minimum_4_13",
+      "institute": "piecework",
+      "variant": "minimum_4_13",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 88"
+      },
+      "discriminant": "minimum_4_13",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 4.13 percent minimum piecework or chain work and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_shift_break",
+      "institute": "piecework",
+      "variant": "shift_break",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 38"
+      },
+      "discriminant": "shift_break",
+      "rule": "ccnl/tessile-smi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework share for half-hour shift break and collect a variant-specific test."
+    },
+    {
+      "id": "production_bonus_photogravure_legacy",
+      "institute": "production_bonus",
+      "variant": "photogravure_legacy",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "photogravure_legacy",
+      "rule": "ccnl/tessile-smi:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement photogravure incumbent award; collect variant-specific test."
+    },
+    {
+      "id": "production_bonus_photogravure_new_hire",
+      "institute": "production_bonus",
+      "variant": "photogravure_new_hire",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "photogravure_new_hire",
+      "rule": "ccnl/tessile-smi:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement photogravure level award and tenure progression; collect variant-specific test."
+    },
+    {
+      "id": "production_bonus_silk_finishing_legacy",
+      "institute": "production_bonus",
+      "variant": "silk_finishing_legacy",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_legacy",
+      "rule": "ccnl/tessile-smi:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement frozen silk finishing incumbent award; collect variant-specific test."
+    },
+    {
+      "id": "production_bonus_silk_finishing_new_hire",
+      "institute": "production_bonus",
+      "variant": "silk_finishing_new_hire",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_new_hire",
+      "rule": "ccnl/tessile-smi:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk finishing level award and tenure 0/20/40/60/80/100%; collect variant-specific test."
+    },
+    {
+      "id": "production_bonus_silk_legacy",
+      "institute": "production_bonus",
+      "variant": "silk_legacy",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_legacy",
+      "rule": "ccnl/tessile-smi:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement frozen silk incumbent award; collect variant-specific test."
+    },
+    {
+      "id": "production_bonus_silk_new_hire",
+      "institute": "production_bonus",
+      "variant": "silk_new_hire",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_new_hire",
+      "rule": "ccnl/tessile-smi:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk annual level award and tenure progression; collect variant-specific test."
+    },
+    {
+      "id": "sales_commission_sales_reps_closed_deals",
+      "institute": "sales_commission",
+      "variant": "sales_reps_closed_deals",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_closed_deals",
+      "rule": "ccnl/tessile-smi:sales_commission",
+      "calculation": "sales_commission",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement commission accrual on completed deals including indirect/late deals; collect variant-specific test."
+    },
+    {
+      "id": "scholarship_children_company_amount",
+      "institute": "scholarship",
+      "variant": "children_company_amount",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 67"
+      },
+      "discriminant": "children_company_amount",
+      "rule": "ccnl/tessile-smi:scholarship",
+      "calculation": "scholarship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreed scholarship for textile course children and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_increments_apprentice",
+      "institute": "seniority_increments",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 31 B"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/tessile-smi:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice seniority at actual level and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_increments_four_biennial",
+      "institute": "seniority_increments",
+      "variant": "four_biennial",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 46"
+      },
+      "discriminant": "four_biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle matches 4 biennial increments 6.71-12.91; no specific collected test."
+    },
+    {
+      "id": "seniority_pre_1979_clerical_intermediate",
+      "institute": "seniority",
+      "variant": "pre_1979_clerical_intermediate",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "pre_1979_clerical_intermediate",
+      "rule": "ccnl/tessile-smi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement preserved historic 1979 increments for incumbents; collect variant-specific test."
+    },
+    {
+      "id": "seniority_sales_reps_first_category",
+      "institute": "seniority",
+      "variant": "sales_reps_first_category",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_first_category",
+      "rule": "ccnl/tessile-smi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps 4 biennial increments EUR 9.81 for first category; collect variant-specific test."
+    },
+    {
+      "id": "seniority_sales_reps_second_category",
+      "institute": "seniority",
+      "variant": "sales_reps_second_category",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_second_category",
+      "rule": "ccnl/tessile-smi:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps 4 biennial increments EUR 8.26 for second category; collect variant-specific test."
+    },
+    {
+      "id": "shift_work_planned_absence_premium",
+      "institute": "shift_work",
+      "variant": "planned_absence_premium",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 44 B"
+      },
+      "discriminant": "planned_absence_premium",
+      "rule": "ccnl/tessile-smi:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift and night planned paid absences and collect a variant-specific test."
+    },
+    {
+      "id": "shift_work_premium_1_38",
+      "institute": "shift_work",
+      "variant": "premium_1_38",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 38"
+      },
+      "discriminant": "premium_1_38",
+      "rule": "ccnl/tessile-smi:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1.38 percent shift premium and collect a variant-specific test."
+    },
+    {
+      "id": "shift_work_staggered_1_64",
+      "institute": "shift_work",
+      "variant": "staggered_1_64",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 85"
+      },
+      "discriminant": "staggered_1_64",
+      "rule": "ccnl/tessile-smi:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1.64 percent staggered shifts and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice sickness integration and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_cassa_integrazione",
+      "institute": "sickness",
+      "variant": "cassa_integrazione",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "cassa_integrazione",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CIG/sickness interaction and net cap and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_clerk_cig_full_suspension",
+      "institute": "sickness",
+      "variant": "clerk_cig_full_suspension",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "clerk_cig_full_suspension",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clerical and intermediate CIG full suspension sickness treatment; collect variant-specific test."
+    },
+    {
+      "id": "sickness_clerk_cig_reduced_hours",
+      "institute": "sickness",
+      "variant": "clerk_cig_reduced_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "clerk_cig_reduced_hours",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clerical and intermediate CIG partial reduced-hours illness top-up; collect variant-specific test."
+    },
+    {
+      "id": "sickness_comporto_13_month",
+      "institute": "sickness",
+      "variant": "comporto_13_month",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "comporto_13_month",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 13 month ordinary job protection and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_comporto_severe_15_month",
+      "institute": "sickness",
+      "variant": "comporto_severe_15_month",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "comporto_severe_15_month",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 month severe pathology/disability protection and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_cotton_finishing_printers",
+      "institute": "sickness",
+      "variant": "cotton_finishing_printers",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "cotton_finishing_printers",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cotton finishing printer first-three-days sickness at 2/3; collect variant-specific test."
+    },
+    {
+      "id": "sickness_cotton_machine_printers",
+      "institute": "sickness",
+      "variant": "cotton_machine_printers",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "cotton_machine_printers",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cotton printer sickness 2/3 first 3 days; collect variant-specific test."
+    },
+    {
+      "id": "sickness_cotton_spinning_assistants",
+      "institute": "sickness",
+      "variant": "cotton_spinning_assistants",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "cotton_spinning_assistants",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement spinning assistant sickness 2/3 first 3 days; collect variant-specific test."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 29"
+      },
+      "discriminant": "fixed-term employment",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed-term one-third duration comporto, minimum 30 days and pay cutoff; test."
+    },
+    {
+      "id": "sickness_home_worker_half_percent",
+      "institute": "sickness",
+      "variant": "home_worker_half_percent",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "home_worker_half_percent",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker 0.50% incapacity indemnity; collect variant-specific test."
+    },
+    {
+      "id": "sickness_hospitalised_worker_cig",
+      "institute": "sickness",
+      "variant": "hospitalised_worker_cig",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "hospitalised_worker_cig",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hospitalised worker CIG top-up when INPS sickness benefit reduced to two fifths; collect variant-specific test."
+    },
+    {
+      "id": "sickness_impiegati_intermedi",
+      "institute": "sickness",
+      "variant": "impiegati_intermedi",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "impiegati_intermedi",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full then half remuneration and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_operai_long",
+      "institute": "sickness",
+      "variant": "operai_long",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "operai_long",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 75% for days 4-180 instead of 100% net; correct and test."
+    },
+    {
+      "id": "sickness_operai_short_events",
+      "institute": "sickness",
+      "variant": "operai_short_events",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "operai_short_events",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has carenza 60% instead of renewal 100/66/50%; replace with event-count/prognosis model and test."
+    },
+    {
+      "id": "sickness_part_time_vertical_comporto",
+      "institute": "sickness",
+      "variant": "part_time_vertical_comporto",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 40 B"
+      },
+      "discriminant": "part_time_vertical_comporto",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportional part-time vertical sickness protection and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_retail_comporto_6_months",
+      "institute": "sickness",
+      "variant": "retail_comporto_6_months",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 5 / 7"
+      },
+      "discriminant": "retail_comporto_6_months",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement retail sickness 6 months per 18 months for <=5 years service; collect test."
+    },
+    {
+      "id": "sickness_rolling_comporto",
+      "institute": "sickness",
+      "variant": "rolling_comporto",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "rolling_comporto",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 394 or 456 days in 909 and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_silk_finishing_superspecialists",
+      "institute": "sickness",
+      "variant": "silk_finishing_superspecialists",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_superspecialists",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk finishing specialised sickness 100% net for 180 days; collect variant-specific test."
+    },
+    {
+      "id": "sickness_unattended_medical_check",
+      "institute": "sickness",
+      "variant": "unattended_medical_check",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 62 A"
+      },
+      "discriminant": "unattended_medical_check",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement loss of employer sickness pay when absent from check and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_worker_cig_full_suspension",
+      "institute": "sickness",
+      "variant": "worker_cig_full_suspension",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "worker_cig_full_suspension",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement no sickness supplement for workers fully suspended on CIG; collect variant-specific test."
+    },
+    {
+      "id": "sickness_worker_cig_reduced_hours",
+      "institute": "sickness",
+      "variant": "worker_cig_reduced_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "worker_cig_reduced_hours",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker CIG reduced-hours sickness integration on working hours; collect variant-specific test."
+    },
+    {
+      "id": "special_allowance_utilitari_volanti_10_22",
+      "institute": "special_allowance",
+      "variant": "utilitari_volanti_10_22",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Abbigliamento L3/L2"
+      },
+      "discriminant": "utilitari_volanti_10_22",
+      "rule": "ccnl/tessile-smi:special_allowance",
+      "calculation": "special_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 10.22 percent utility/roving worker allowance and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_sales_reps_university",
+      "institute": "study_leave",
+      "variant": "sales_reps_university",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_university",
+      "rule": "ccnl/tessile-smi:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps one paid university exam day, four for degree exams; collect variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_day_38",
+      "institute": "sunday_holiday",
+      "variant": "day_38",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 39"
+      },
+      "discriminant": "day_38",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 38 percent Sunday/holiday daytime and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_holiday_transfer_15_aug",
+      "institute": "sunday_holiday",
+      "variant": "holiday_transfer_15_aug",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "holiday_transfer_15_aug",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement August 15 and Nov 4 holiday to ROL treatment and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_home_worker",
+      "institute": "sunday_holiday",
+      "variant": "home_worker",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "home_worker",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker holiday work premium; collect variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_impiegati_overlap_1_26",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_overlap_1_26",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 107"
+      },
+      "discriminant": "impiegati_overlap_1_26",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement impiegati coincident holiday extra 1/26 and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_intermedi_overlap_1_26",
+      "institute": "sunday_holiday",
+      "variant": "intermedi_overlap_1_26",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 98"
+      },
+      "discriminant": "intermedi_overlap_1_26",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement intermedi overlap holiday 1/26 and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_night_54",
+      "institute": "sunday_holiday",
+      "variant": "night_54",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 39"
+      },
+      "discriminant": "night_54",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 54 percent Sunday/holiday nighttime and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_operai_cig",
+      "institute": "sunday_holiday",
+      "variant": "operai_cig",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 91"
+      },
+      "discriminant": "operai_cig",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday top up during CIG and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_operai_overlap_1_26",
+      "institute": "sunday_holiday",
+      "variant": "operai_overlap_1_26",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 91"
+      },
+      "discriminant": "operai_overlap_1_26",
+      "rule": "ccnl/tessile-smi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday coincidence extra 1/26 or 2/26 and collect a variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_full_tfr_even_no_ern",
+      "institute": "supplementary_pension",
+      "variant": "full_tfr_even_no_ern",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "full_tfr_even_no_ern",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full TFR transfer to Previmoda even with insufficient earnings for ERN contributions; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_home_worker_post_1993",
+      "institute": "supplementary_pension",
+      "variant": "home_worker_post_1993",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "home_worker_post_1993",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home worker post-1993 full TFR substitute contribution; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_home_worker_pre_1993",
+      "institute": "supplementary_pension",
+      "variant": "home_worker_pre_1993",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "home_worker_pre_1993",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home worker pre-1993 pension employer/worker 1.5% and TFR substitute 2%; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_life_insurance_point_two",
+      "institute": "supplementary_pension",
+      "variant": "life_insurance_point_two",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "life_insurance_point_two",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Previmoda supplementary life/disability insurance employer 0.20% ERN; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_maternity_five_months",
+      "institute": "supplementary_pension",
+      "variant": "maternity_five_months",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "maternity_five_months",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Previmoda contributions during first five months of mandatory maternity; collect variant-specific test."
+    },
+    {
+      "id": "supplementary_pension_solidarity_tfr",
+      "institute": "supplementary_pension",
+      "variant": "solidarity_tfr",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegato L"
+      },
+      "discriminant": "solidarity_tfr",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full TFR transfer during solidarity contracts and collect test."
+    },
+    {
+      "id": "supplementary_pension_standard_2_percent_employer",
+      "institute": "supplementary_pension",
+      "variant": "standard_2_percent_employer",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "standard_2_percent_employer",
+      "rule": "ccnl/tessile-smi:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Previmoda employer 2% since October 2019, worker 1.5% and verify 2024 update; collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 31 B"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 day apprenticeship completion notice and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_category_transfer_seniority",
+      "institute": "termination_notice",
+      "variant": "category_transfer_seniority",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 53"
+      },
+      "discriminant": "category_transfer_seniority",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement count prior category tenure for notice and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_cotton_spinning_assistants_month",
+      "institute": "termination_notice",
+      "variant": "cotton_spinning_assistants_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "cotton_spinning_assistants_month",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement spinning assistant one-month notice; collect variant-specific test."
+    },
+    {
+      "id": "termination_notice_fixed_term_half",
+      "institute": "termination_notice",
+      "variant": "fixed_term_half",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 29"
+      },
+      "discriminant": "early resignation fixed-term",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half ordinary notice for early fixed-term resignation and indemnity; test."
+    },
+    {
+      "id": "termination_notice_late_payment",
+      "institute": "termination_notice",
+      "variant": "late_payment",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 47"
+      },
+      "discriminant": "late_payment",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement notice indemnity on 15+ day delayed pay and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 96"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement operai notice one or two weeks and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_sales_reps_by_category_tenure",
+      "institute": "termination_notice",
+      "variant": "sales_reps_by_category_tenure",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_by_category_tenure",
+      "rule": "ccnl/tessile-smi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement category/tenure notice first 1.5/1/2/1.5/3/2 months; collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_cotton_spinning_assistants_1982",
+      "institute": "termination_tfr",
+      "variant": "cotton_spinning_assistants_1982",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "cotton_spinning_assistants_1982",
+      "rule": "ccnl/tessile-smi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical 11.10/30 TFR for covered assistants; collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_death_five_year_min",
+      "institute": "termination_tfr",
+      "variant": "death_five_year_min",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 79"
+      },
+      "discriminant": "death_five_year_min",
+      "rule": "ccnl/tessile-smi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement five year deemed seniority on death of worker with spouse/children and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_general",
+      "institute": "termination_tfr",
+      "variant": "general",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 78"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/tessile-smi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR statutory accrual and contractual bases and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_home_worker_seven_point_four",
+      "institute": "termination_tfr",
+      "variant": "home_worker_seven_point_four",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "home_worker_seven_point_four",
+      "rule": "ccnl/tessile-smi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home-worker 7.4% TFR substitute; collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_pre_1989_worker_tranches",
+      "institute": "termination_tfr",
+      "variant": "pre_1989_worker_tranches",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "pre_1989_worker_tranches",
+      "rule": "ccnl/tessile-smi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical TFR accrual in 1982–88 by 8.32/12.49/16.65/30 monthly tranche; collect variant-specific test."
+    },
+    {
+      "id": "termination_tfr_silk_finishing_superspecialists",
+      "institute": "termination_tfr",
+      "variant": "silk_finishing_superspecialists",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_superspecialists",
+      "rule": "ccnl/tessile-smi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical silk finishing specialised TFR 18/30 through year 18; collect variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 109"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/tessile-smi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement impiegati Christmas month pro-rated and collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_intermedi",
+      "institute": "thirteenth_month",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 100"
+      },
+      "discriminant": "intermedi",
+      "rule": "ccnl/tessile-smi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement intermedi Christmas month pro-rated and collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 93"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/tessile-smi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one month at Christmas operai and collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_sales_reps_commission_average",
+      "institute": "thirteenth_month",
+      "variant": "sales_reps_commission_average",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_commission_average",
+      "rule": "ccnl/tessile-smi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12-month mean commission in thirteenth month; collect variant-specific test."
+    },
+    {
+      "id": "transfer_pay_family",
+      "institute": "transfer_pay",
+      "variant": "family",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 49"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/tessile-smi:transfer_pay",
+      "calculation": "transfer_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half or full month relocation allowance and collect a variant-specific test."
+    },
+    {
+      "id": "transfer_pay_return",
+      "institute": "transfer_pay",
+      "variant": "return",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 49"
+      },
+      "discriminant": "return",
+      "rule": "ccnl/tessile-smi:transfer_pay",
+      "calculation": "transfer_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement return relocation allowance within five years and collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_sales_reps_not_sent",
+      "institute": "travel_allowance",
+      "variant": "sales_reps_not_sent",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_not_sent",
+      "rule": "ccnl/tessile-smi:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sales reps no-travel compensation 2/5 per diem; collect variant-specific test."
+    },
+    {
+      "id": "travel_pay_excess_travel_hours",
+      "institute": "travel_pay",
+      "variant": "excess_travel_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 48"
+      },
+      "discriminant": "excess_travel_hours",
+      "rule": "ccnl/tessile-smi:travel_pay",
+      "calculation": "travel_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100 percent ERN extra journey hours and collect a variant-specific test."
+    },
+    {
+      "id": "union_contributions_membership",
+      "institute": "union_contributions",
+      "variant": "membership",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 21"
+      },
+      "discriminant": "worker written delegation",
+      "rule": "ccnl/tessile-smi:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1% ERN withholding including thirteenth and withdrawal, collect specific test."
+    },
+    {
+      "id": "union_leave_home_worker_16_hours",
+      "institute": "union_leave",
+      "variant": "home_worker_16_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "home_worker_16_hours",
+      "rule": "ccnl/tessile-smi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 16 paid annual hours for designated home-worker representatives; collect variant-specific test."
+    },
+    {
+      "id": "union_leave_previmoda_assembly_day",
+      "institute": "union_leave",
+      "variant": "previmoda_assembly_day",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati F–L"
+      },
+      "discriminant": "previmoda_assembly_day",
+      "rule": "ccnl/tessile-smi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one paid day per Previmoda delegate meeting; collect variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu_121_to_200",
+      "institute": "union_leave",
+      "variant": "rsu_121_to_200",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "rsu_121_to_200",
+      "rule": "ccnl/tessile-smi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid hours 121–200 person units with 55/45 allocation; collect variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu_16_to_120",
+      "institute": "union_leave",
+      "variant": "rsu_16_to_120",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "rsu_16_to_120",
+      "rule": "ccnl/tessile-smi:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid hours 16–120 person units with contractual 55/45 split; collect variant-specific test."
+    },
+    {
+      "id": "wage_deduction_damages_10",
+      "institute": "wage_deduction",
+      "variant": "damages_10",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 54"
+      },
+      "discriminant": "damages_10",
+      "rule": "ccnl/tessile-smi:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 10 percent net pay damage deduction cap and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_benefit_annual_2026",
+      "institute": "welfare_benefit",
+      "variant": "annual_2026",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Capitolo VI C"
+      },
+      "discriminant": "annual_2026",
+      "rule": "ccnl/tessile-smi:welfare_benefit",
+      "calculation": "welfare_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 200 welfare credit with eligibility, proration and part time and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_ltc_employer_2_eur_monthly",
+      "institute": "welfare_ltc",
+      "variant": "employer_2_eur_monthly",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 12 / Allegato A"
+      },
+      "discriminant": "employer_2_eur_monthly",
+      "rule": "ccnl/tessile-smi:welfare_ltc",
+      "calculation": "welfare_ltc",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Sanimoda LTC EUR 2 per worker for 12 months subject to equivalent existing scheme; collect variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_qualifying_work",
+      "institute": "worker_category",
+      "variant": "apprentice_qualifying_work",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 31 A"
+      },
+      "discriminant": "apprentice_qualifying_work",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60/70/80/90 percent qualifying apprentice actual work and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_training_10",
+      "institute": "worker_category",
+      "variant": "apprentice_training_10",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 31 A"
+      },
+      "discriminant": "apprentice_training_10",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 10 percent employer training hours and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_assistants_equal_impiegati",
+      "institute": "worker_category",
+      "variant": "assistants_equal_impiegati",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII L5"
+      },
+      "discriminant": "assistants_equal_impiegati",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement assistants equal L5 clerical treatment and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_cotton_weaving_18_month",
+      "institute": "worker_category",
+      "variant": "cotton_weaving_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Cotone L3"
+      },
+      "discriminant": "cotton_weaving_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cotton textile machine L2 to L3 after 18 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_cutter_18_month",
+      "institute": "worker_category",
+      "variant": "cutter_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII L4"
+      },
+      "discriminant": "cutter_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement automatic cutter level 4 after 18 months level 3 and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_felt_battuto_12_month",
+      "institute": "worker_category",
+      "variant": "felt_battuto_12_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Feltro battuto L2"
+      },
+      "discriminant": "felt_battuto_12_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement felt worker progression after 12 months in department and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_felt_weaving_18_month",
+      "institute": "worker_category",
+      "variant": "felt_weaving_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Feltro tessuto L3"
+      },
+      "discriminant": "felt_weaving_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement felt loom worker L2 to L3 after 18 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_first_hire_level1_nine_months",
+      "institute": "worker_category",
+      "variant": "first_hire_level1_nine_months",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Abbigliamento L1"
+      },
+      "discriminant": "first_hire_level1_nine_months",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement first-hire sector level 1 maximum nine months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_fishing_net_first_hire_12_month",
+      "institute": "worker_category",
+      "variant": "fishing_net_first_hire_12_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Retifici L1"
+      },
+      "discriminant": "fishing_net_first_hire_12_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fishing net new worker L1 maximum 12 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_fresista_18_month",
+      "institute": "worker_category",
+      "variant": "fresista_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII L4"
+      },
+      "discriminant": "fresista_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement specialist fresista level 4 after 18 months level 3 and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_graduate_floor",
+      "institute": "worker_category",
+      "variant": "graduate_floor",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 105"
+      },
+      "discriminant": "graduate_floor",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement graduate level 6 and diploma level 5 floor and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 51"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher duties level pay differential and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_hunting_12_month",
+      "institute": "worker_category",
+      "variant": "hunting_12_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Articoli da caccia L2"
+      },
+      "discriminant": "hunting_12_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hunting goods first year category wage and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_inkjet_training_3_to_12",
+      "institute": "worker_category",
+      "variant": "inkjet_training_3_to_12",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Cotone L3 super"
+      },
+      "discriminant": "inkjet_training_3_to_12",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3S training inkjet 3–12 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_jolly",
+      "institute": "worker_category",
+      "variant": "jolly",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 90"
+      },
+      "discriminant": "jolly",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement jolly higher level classification and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_knitwear_level2_18_month",
+      "institute": "worker_category",
+      "variant": "knitwear_level2_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Maglieria L2"
+      },
+      "discriminant": "knitwear_level2_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement knitwear/circular machine first 18 months L2 and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_knitwear_level3_18_month",
+      "institute": "worker_category",
+      "variant": "knitwear_level3_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Maglieria L3"
+      },
+      "discriminant": "knitwear_level3_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement knitwear/circular-machine promotion after 18 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_2s_3s",
+      "institute": "worker_category",
+      "variant": "level_2s_3s",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 52"
+      },
+      "discriminant": "level_2s_3s",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement economic pay subdivisions 2S/3S and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_2s_abbigliamento",
+      "institute": "worker_category",
+      "variant": "level_2s_abbigliamento",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Abbigliamento L2 super"
+      },
+      "discriminant": "level_2s_abbigliamento",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clothing 2S role eligibility and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_2s_cotton",
+      "institute": "worker_category",
+      "variant": "level_2s_cotton",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Cotone L2 super"
+      },
+      "discriminant": "level_2s_cotton",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cotton/finishing 2S role assignment and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_2s_knitwear",
+      "institute": "worker_category",
+      "variant": "level_2s_knitwear",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Maglieria L2 super"
+      },
+      "discriminant": "level_2s_knitwear",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement knitwear 2S enumerated roles and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_2s_silk",
+      "institute": "worker_category",
+      "variant": "level_2s_silk",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Seta L2 super"
+      },
+      "discriminant": "level_2s_silk",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk 2S spool distribution and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_2s_wool",
+      "institute": "worker_category",
+      "variant": "level_2s_wool",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Lana L2 super"
+      },
+      "discriminant": "level_2s_wool",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement wool level 2S occupation assignment and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_3s_abbigliamento",
+      "institute": "worker_category",
+      "variant": "level_3s_abbigliamento",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII L3 super"
+      },
+      "discriminant": "level_3s_abbigliamento",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3S specifically listed clothing tasks and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_3s_cotton",
+      "institute": "worker_category",
+      "variant": "level_3s_cotton",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Cotone L3 super"
+      },
+      "discriminant": "level_3s_cotton",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cotton finishing 3S role assignment and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_3s_knitwear",
+      "institute": "worker_category",
+      "variant": "level_3s_knitwear",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Maglieria L3 super"
+      },
+      "discriminant": "level_3s_knitwear",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement knitwear 3S role eligibility and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_3s_silk",
+      "institute": "worker_category",
+      "variant": "level_3s_silk",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Seta L3 super"
+      },
+      "discriminant": "level_3s_silk",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk weaving 3S loom start role and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_3s_wool",
+      "institute": "worker_category",
+      "variant": "level_3s_wool",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Lana L3 super"
+      },
+      "discriminant": "level_3s_wool",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement wool level 3S occupation assignment and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_medical_material_packaging_12_month",
+      "institute": "worker_category",
+      "variant": "medical_material_packaging_12_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Cotone Materiale medicazione"
+      },
+      "discriminant": "medical_material_packaging_12_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement medical material packaging L1 to L2 after 12 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_photogravure_cad_2_years",
+      "institute": "worker_category",
+      "variant": "photogravure_cad_2_years",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Fotoincisione L2"
+      },
+      "discriminant": "photogravure_cad_2_years",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement photogravure CAD graduate L2 first two years and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_photogravure_first_hire_12_month",
+      "institute": "worker_category",
+      "variant": "photogravure_first_hire_12_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Fotoincisione L1"
+      },
+      "discriminant": "photogravure_first_hire_12_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement photogravure new worker L1 maximum 12 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_professional_apprentice_levels",
+      "institute": "worker_category",
+      "variant": "professional_apprentice_levels",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 31 B"
+      },
+      "discriminant": "professional_apprentice_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle under-classifies L5 by 3 (text 2), L4 by 4 and 2 (text 2 and 1); correct and test."
+    },
+    {
+      "id": "worker_category_replacement_half_difference",
+      "institute": "worker_category",
+      "variant": "replacement_half_difference",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 51"
+      },
+      "discriminant": "replacement_half_difference",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50 percent retained pay after six months replacement and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_retail_store_roles",
+      "institute": "worker_category",
+      "variant": "retail_store_roles",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 5 / 7"
+      },
+      "discriminant": "retail_store_roles",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement retail roles and grade; collect test."
+    },
+    {
+      "id": "worker_category_sewing_thread_packaging_12_month",
+      "institute": "worker_category",
+      "variant": "sewing_thread_packaging_12_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Cotone Filati cucirini"
+      },
+      "discriminant": "sewing_thread_packaging_12_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sewing thread packaging L1 to L2 after 12 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_silk_level1_nine_month",
+      "institute": "worker_category",
+      "variant": "silk_level1_nine_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Seta L1"
+      },
+      "discriminant": "silk_level1_nine_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marked silk roles L1 to L2 after nine months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_silk_weaving_18_month",
+      "institute": "worker_category",
+      "variant": "silk_weaving_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Seta L3/L2"
+      },
+      "discriminant": "silk_weaving_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk weaving to level 3 after 18 months and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_wool_weaving_18_month",
+      "institute": "worker_category",
+      "variant": "wool_weaving_18_month",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Lana L3"
+      },
+      "discriminant": "wool_weaving_18_month",
+      "rule": "ccnl/tessile-smi:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement wool weaving machine L2 to L3 after 18 months and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_boiler_pressurisation_hours",
+      "institute": "working_time",
+      "variant": "boiler_pressurisation_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VII Seta precisazioni"
+      },
+      "discriminant": "boiler_pressurisation_hours",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement count boiler starting/stopping in paid hours and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_discontinuous_50_72",
+      "institute": "working_time",
+      "variant": "discontinuous_50_72",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "discontinuous_50_72",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discontinuous ordinary hours through 50 or 72 and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_flex_ordinary_12_15",
+      "institute": "working_time",
+      "variant": "flex_ordinary_12_15",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 34"
+      },
+      "discriminant": "flex_ordinary_12_15",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12 then 15 percent flexibility premium with hour bank and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_flex_urgent_21",
+      "institute": "working_time",
+      "variant": "flex_urgent_21",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 35"
+      },
+      "discriminant": "flex_urgent_21",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 21 percent urgent flexibility premium and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_hourly_divisors_173_156",
+      "institute": "working_time",
+      "variant": "hourly_divisors_173_156",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "hourly_divisors_173_156",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.hourly_divisor",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 173 only; implement separate 156 divisor for 6x6 and test."
+    },
+    {
+      "id": "working_time_impiegati_interruption_full",
+      "institute": "working_time",
+      "variant": "impiegati_interruption_full",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 106"
+      },
+      "discriminant": "impiegati_interruption_full",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full salary during employer-ordered interruption for clerks and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_intermedi_interruption_full",
+      "institute": "working_time",
+      "variant": "intermedi_interruption_full",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 97"
+      },
+      "discriminant": "intermedi_interruption_full",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full salary during employer-ordered interruption for intermedi and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_lost_hours_recovery",
+      "institute": "working_time",
+      "variant": "lost_hours_recovery",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 57"
+      },
+      "discriminant": "lost_hours_recovery",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ordinary-rate lost hours recovered in 60 days and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_operai_interruption_80",
+      "institute": "working_time",
+      "variant": "operai_interruption_80",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai_interruption_80",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 80 percent for first unannounced lost work day and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_retail_40_hours",
+      "institute": "working_time",
+      "variant": "retail_40_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Protocollo 5 / 7"
+      },
+      "discriminant": "retail_40_hours",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement retail weekly 40 hours; collect test."
+    },
+    {
+      "id": "working_time_rotating_shift",
+      "institute": "working_time",
+      "variant": "rotating_shift",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 38"
+      },
+      "discriminant": "rotating_shift",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift paid break and hours and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_six_by_six_36",
+      "institute": "working_time",
+      "variant": "six_by_six_36",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33 2.2"
+      },
+      "discriminant": "six_by_six_36",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 36 hours equal pay six by six and collect a variant-specific test."
+    },
+    {
+      "id": "working_time_weekly_40",
+      "institute": "working_time",
+      "variant": "weekly_40",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "weekly_40",
+      "rule": "ccnl/tessile-smi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40 hour weekly standard and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_inail_topup",
+      "institute": "workplace_injury",
+      "variant": "inail_topup",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 61"
+      },
+      "discriminant": "inail_topup",
+      "rule": "ccnl/tessile-smi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement INAIL top-up to full net until clinical recovery and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_probation",
+      "institute": "workplace_injury",
+      "variant": "probation",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 30"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/tessile-smi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement probation suspension for work injury and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_sales_reps_extra_insurance",
+      "institute": "workplace_injury",
+      "variant": "sales_reps_extra_insurance",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegati A–C"
+      },
+      "discriminant": "sales_reps_extra_insurance",
+      "rule": "ccnl/tessile-smi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional insurance death EUR 18075.99, total permanent invalidity EUR 20658.28; collect variant-specific test."
+    },
+    {
+      "id": "workplace_injury_silk_finishing_superspecialists",
+      "institute": "workplace_injury",
+      "variant": "silk_finishing_superspecialists",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Capitolo VIII"
+      },
+      "discriminant": "silk_finishing_superspecialists",
+      "rule": "ccnl/tessile-smi:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement silk finishing specialised injury 100% net for 180 days; collect variant-specific test."
+    }
+  ]
 }

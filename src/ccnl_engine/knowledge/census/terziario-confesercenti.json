@@ -1,5 +1,3606 @@
 {
   "schema_version": 1,
   "ccnl_id": "terziario-confesercenti",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_lateness",
+      "institute": "absence_deduction",
+      "variant": "lateness",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 236"
+      },
+      "discriminant": "lateness",
+      "rule": "ccnl/terziario-confesercenti:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct corresponding pay for late arrival. Collect a variant-specific test."
+    },
+    {
+      "id": "absence_deduction_unjustified",
+      "institute": "absence_deduction",
+      "variant": "unjustified",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 235"
+      },
+      "discriminant": "unjustified",
+      "rule": "ccnl/terziario-confesercenti:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct actual daily pay per unjustified absence day. Collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_betting_pre2000",
+      "institute": "annual_leave",
+      "variant": "betting_pre2000",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 5"
+      },
+      "discriminant": "betting_pre2000",
+      "rule": "ccnl/terziario-confesercenti:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Betting agency pre-2000 employee entitlement 30 working days rather than 26. Collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_commission_paid",
+      "institute": "annual_leave",
+      "variant": "commission_paid",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 161"
+      },
+      "discriminant": "commission_paid",
+      "rule": "ccnl/terziario-confesercenti:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute holiday commission reference from colleagues or worker 12-month average. Collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 92"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/terziario-confesercenti:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 26 working days for part-time and pro-rata monthly alternation. Collect a specific test."
+    },
+    {
+      "id": "base_salary_actual_wage_components",
+      "institute": "base_salary",
+      "variant": "actual_wage_components",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 208"
+      },
+      "discriminant": "actual_wage_components",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use continuous compensation excluding expenses, overtime and one-time awards in actual pay. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_advance_2023_nonabsorbable",
+      "institute": "base_salary",
+      "variant": "advance_2023_nonabsorbable",
+      "source": {
+        "document_id": "accordo-integrativo-28-marzo-2024",
+        "section": "Tabelle retributive / Nota art. 216"
+      },
+      "discriminant": "advance_2023_nonabsorbable",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Do not absorb 2023 level-IV EUR 30 base advance into 2024-2027 increases despite provisional wording; collect test."
+    },
+    {
+      "id": "base_salary_agile_equal_pay",
+      "institute": "base_salary",
+      "variant": "agile_equal_pay",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 9 protocollo lavoro agile"
+      },
+      "discriminant": "agile_equal_pay",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve comparable normal pay, bonuses and welfare for agile workers. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_betting_pre2000_manager",
+      "institute": "base_salary",
+      "variant": "betting_pre2000_manager",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 7"
+      },
+      "discriminant": "betting_pre2000_manager",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Betting level-II agency managers hired before 2000 get nonabsorbable EUR 41.32 monthly. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_daily_divisor_26",
+      "institute": "base_salary",
+      "variant": "daily_divisor_26",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 210"
+      },
+      "discriminant": "daily_divisor_26",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Divide monthly normal and actual wage by 26. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_employer_suspension",
+      "institute": "base_salary",
+      "variant": "employer_suspension",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 202"
+      },
+      "discriminant": "employer_suspension",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay actual wage through employer-caused suspension except force majeure. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_general_levels_2017",
+      "institute": "base_salary",
+      "variant": "general_levels_2017",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 213"
+      },
+      "discriminant": "general_levels_2017",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply Q–VII pay base increments including 2016 and 2017 cohorts, superseded in renewal. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_divisors",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 211"
+      },
+      "discriminant": "hourly_divisors",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use hourly divisors 168/182/195 for 40/42/45-hour standard weeks. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_integrated_2026_2027",
+      "institute": "base_salary",
+      "variant": "integrated_2026_2027",
+      "source": {
+        "document_id": "accordo-integrativo-28-marzo-2024",
+        "section": "Tabelle retributive / Nota art. 216"
+      },
+      "discriminant": "integrated_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Apply signed integrative totals Q EUR 3044.98, IV EUR 1816.68 November 2026; Q EUR 3114.42, IV EUR 1856.68 February 2027; compare all levels and collect test."
+    },
+    {
+      "id": "base_salary_nonabsorbable_merit",
+      "institute": "base_salary",
+      "variant": "nonabsorbable_merit",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 216"
+      },
+      "discriminant": "nonabsorbable_merit",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Do not absorb merit or seniority increases into 2024-2027 collective wage raises. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_part_time_divisors",
+      "institute": "base_salary",
+      "variant": "part_time_divisors",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 88-89"
+      },
+      "discriminant": "part_time_divisors",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply monthly part-time pay / 26 for daily and full-time monthly pay / hourly divisor for hourly. Collect a specific test."
+    },
+    {
+      "id": "base_salary_promotion_personal_allowance",
+      "institute": "base_salary",
+      "variant": "promotion_personal_allowance",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 118"
+      },
+      "discriminant": "promotion_personal_allowance",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve excess pay as non-absorbable personal allowance on promotion. Collect a specific test."
+    },
+    {
+      "id": "base_salary_quadri_allowance",
+      "institute": "base_salary",
+      "variant": "quadri_allowance",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 129"
+      },
+      "discriminant": "quadri_allowance",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute cumulative quadri allowance EUR 291.76/month (historical components) for 14 months subject to specified absorption. Collect a specific test."
+    },
+    {
+      "id": "base_salary_renewal_2026_2027",
+      "institute": "base_salary",
+      "variant": "renewal_2026_2027",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 213"
+      },
+      "discriminant": "renewal_2026_2027",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply level-dependent November 2026 and February 2027 increases to 2024 salary basis; confirm corrected integrated table and collect test. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_sales_commission_basis",
+      "institute": "base_salary",
+      "variant": "sales_commission_basis",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 15"
+      },
+      "discriminant": "sales_commission_basis",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For commission-based sales workers derive wage-based entitlements from preceding 12-month average earnings. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_sales_commission_floor",
+      "institute": "base_salary",
+      "variant": "sales_commission_floor",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 217"
+      },
+      "discriminant": "sales_commission_floor",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Guarantee commissioned sales staff 105 percent of base monthly on yearly average with monthly minimum. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_sales_operators",
+      "institute": "base_salary",
+      "variant": "sales_operators",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 213"
+      },
+      "discriminant": "sales_operators",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute category I/II sales operator pay base separately from ordinary levels. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_telework_equal_pay",
+      "institute": "base_salary",
+      "variant": "telework_equal_pay",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 8, art. 4"
+      },
+      "discriminant": "telework_equal_pay",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain ordinary grade pay for teleworkers; do not lower pay by work location. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_third_element_national",
+      "institute": "base_salary",
+      "variant": "third_element_national",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 215"
+      },
+      "discriminant": "third_element_national",
+      "rule": "ccnl/terziario-confesercenti:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay national third element where no provincial third element applies. Collect a variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_nonmember_edr",
+      "institute": "bilateral_funds",
+      "variant": "nonmember_edr",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 23"
+      },
+      "discriminant": "nonmember_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#health_funds[code=ebt].alternative",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 0.30% paid 14 times; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "bilateral_funds_territorial",
+      "institute": "bilateral_funds",
+      "variant": "territorial",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 23"
+      },
+      "discriminant": "territorial",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#health_funds[code=ebt].employer.rate/employee.rate",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 0.10%/0.05% on base plus contingency; bundle rates equal, base not confirmed. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "board_lodging_meal_housing",
+      "institute": "board_lodging",
+      "variant": "meal_housing",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 229"
+      },
+      "discriminant": "meal_housing",
+      "rule": "ccnl/terziario-confesercenti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Value meals and accommodation at 1/2, 1/3, 1/4 or 1/5 actual wage absent provincial rules. Collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_audit_individual",
+      "institute": "bonus_pdr",
+      "variant": "audit_individual",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo revisione legale art. 5"
+      },
+      "discriminant": "audit_individual",
+      "rule": "ccnl/terziario-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support individually agreed learning bonuses or superminimum, not tied to volume of work. Collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 6 e 12"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/terziario-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Capture company-specific variable performance agreement and results, exclude from TFR and other contractual pay; add a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_consulting_individual",
+      "institute": "bonus_pdr",
+      "variant": "consulting_individual",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo consulenza specialistica art. 5"
+      },
+      "discriminant": "consulting_individual",
+      "rule": "ccnl/terziario-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support employer-agreed individual consultant-apprentice learning bonus or superminimum. Collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_sales_company",
+      "institute": "bonus_pdr",
+      "variant": "sales_company",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 27"
+      },
+      "discriminant": "sales_company",
+      "rule": "ccnl/terziario-confesercenti:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Company bonus 10% of historical guaranteed minimum for more than seven sales operators; confirm effective base. Collect a variant-specific test."
+    },
+    {
+      "id": "cash_allowance_cashiers_5_percent",
+      "institute": "cash_allowance",
+      "variant": "cashiers_5_percent",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 218"
+      },
+      "discriminant": "cashiers_5_percent",
+      "rule": "ccnl/terziario-confesercenti:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 5 percent base wage to staff continuously and fully responsible for cash differences. Collect a variant-specific test."
+    },
+    {
+      "id": "deposits_employee_bond",
+      "institute": "deposits",
+      "variant": "employee_bond",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 222"
+      },
+      "discriminant": "employee_bond",
+      "rule": "ccnl/terziario-confesercenti:deposits",
+      "calculation": "deposits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for worker-owned bond and interest; validate whether engine scope includes payroll deduction. Collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 238"
+      },
+      "discriminant": "four_hours",
+      "rule": "ccnl/terziario-confesercenti:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap disciplinary fine at four normal hourly wages. Collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_suspension_ten_days",
+      "institute": "disciplinary_suspension",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 238"
+      },
+      "discriminant": "ten_days",
+      "rule": "ccnl/terziario-confesercenti:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend pay for at most ten disciplinary days. Collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_sales_company_size",
+      "institute": "equalisation_element",
+      "variant": "sales_company_size",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 28"
+      },
+      "discriminant": "sales_company_size",
+      "rule": "ccnl/terziario-confesercenti:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sales guarantee EUR 76/63 <=10 employees and EUR 85/71 >=11 by category, check renewal. Collect a variant-specific test."
+    },
+    {
+      "id": "fourteenth_month_general",
+      "institute": "fourteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 221"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/terziario-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 14th July 1 at June 30 actual wage with proportional accrual and existing extra month offset. Collect a variant-specific test."
+    },
+    {
+      "id": "fourteenth_month_part_time",
+      "institute": "fourteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 97"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/terziario-confesercenti:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply per-month part-time ratio and actual pay at payment. Collect a specific test."
+    },
+    {
+      "id": "health_fund_apprentice",
+      "institute": "health_fund",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo 2012 art. 10"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/terziario-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply ASTER contributions to eligible apprentices at current 2026 rates. Collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_initial_enrolment",
+      "institute": "health_fund",
+      "variant": "initial_enrolment",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 104"
+      },
+      "discriminant": "initial_enrolment",
+      "rule": "ccnl/terziario-confesercenti:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 30 first-enrolment one-off to fund. Collect a specific test."
+    },
+    {
+      "id": "health_fund_nonmember_edr",
+      "institute": "health_fund",
+      "variant": "nonmember_edr",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 104"
+      },
+      "discriminant": "nonmember_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster].alternative",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: EUR 16 x14; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "health_fund_ordinary",
+      "institute": "health_fund",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 104"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes EUR 13/month employer from April 2025 and EUR 2/month employee. Confirm 2024 renewal p.17 and exact test collection before marking implemented."
+    },
+    {
+      "id": "health_fund_ordinary_2026",
+      "institute": "health_fund",
+      "variant": "ordinary_2026",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 104"
+      },
+      "discriminant": "ordinary_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=aster]",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pay ASTER employer EUR 13 monthly plus employee EUR 2 monthly for eligible full/part-time workers from 2025; compare bundle and collect test."
+    },
+    {
+      "id": "health_fund_quadri",
+      "institute": "health_fund",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 106"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes annual quadri health contributions with post-2019 renewal periods. Read renewal, compare 2026 values and collect a test."
+    },
+    {
+      "id": "health_fund_quadri_2026",
+      "institute": "health_fund",
+      "variant": "quadri_2026",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 106"
+      },
+      "discriminant": "quadri_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas]",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pay quadri health fund EUR 390 employer and EUR 56 employee annually from 2026, verify tests."
+    },
+    {
+      "id": "health_fund_quadri_nonmember_edr",
+      "institute": "health_fund",
+      "variant": "quadri_nonmember_edr",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 106"
+      },
+      "discriminant": "quadri_nonmember_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.health_funds[code=quas].alternative",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: EUR 37 x14; bundle inspect renewed rates. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "holiday_pay_maternity",
+      "institute": "holiday_pay",
+      "variant": "maternity",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 200"
+      },
+      "discriminant": "maternity",
+      "rule": "ccnl/terziario-confesercenti:holiday_pay",
+      "calculation": "holiday_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up maternity/parental holiday to full daily actual wage. Collect a variant-specific test."
+    },
+    {
+      "id": "holiday_pay_part_time_sunday",
+      "institute": "holiday_pay",
+      "variant": "part_time_sunday",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 90"
+      },
+      "discriminant": "part_time_sunday",
+      "rule": "ccnl/terziario-confesercenti:holiday_pay",
+      "calculation": "holiday_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional actual daily wage if holiday falls on Sunday. Collect a specific test."
+    },
+    {
+      "id": "holiday_pay_sunday_coincidence",
+      "institute": "holiday_pay",
+      "variant": "sunday_coincidence",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 154"
+      },
+      "discriminant": "sunday_coincidence",
+      "rule": "ccnl/terziario-confesercenti:holiday_pay",
+      "calculation": "holiday_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional daily wage for holiday on Sunday, including 4 November. Collect a variant-specific test."
+    },
+    {
+      "id": "inventory_deductions_shop_manager",
+      "institute": "inventory_deductions",
+      "variant": "shop_manager",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 225"
+      },
+      "discriminant": "shop_manager",
+      "rule": "ccnl/terziario-confesercenti:inventory_deductions",
+      "calculation": "inventory_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude natural loss from shop-manager inventory liability and adjust reimbursements. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_apprentice_rol",
+      "institute": "leave",
+      "variant": "apprentice_rol",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 52"
+      },
+      "discriminant": "apprentice_rol",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compare apprentice ROL 50% after halfway and 100% after qualification against the bundle. Collect a specific test."
+    },
+    {
+      "id": "leave_apprentice_training",
+      "institute": "leave",
+      "variant": "apprentice_training",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 60"
+      },
+      "discriminant": "apprentice_training",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay training hours as working hours and examination leave. Collect a specific test."
+    },
+    {
+      "id": "leave_bereavement",
+      "institute": "leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 168"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay three days of bereavement or serious illness family leave per year. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_betting_pre2000_allowance",
+      "institute": "leave",
+      "variant": "betting_pre2000_allowance",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 4"
+      },
+      "discriminant": "betting_pre2000_allowance",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve nonabsorbable monetized difference from 120 hours old leave for pre-2000 betting employees. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_disability_inps",
+      "institute": "leave",
+      "variant": "disability_inps",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 176"
+      },
+      "discriminant": "disability_inps",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track INPS-paid disability care leave and exclusion from 13th/14th accrual where applicable. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_estate_flexibility",
+      "institute": "leave",
+      "variant": "estate_flexibility",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo agenzie immobiliari art. 5"
+      },
+      "discriminant": "estate_flexibility",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Credit 45 or 70 minutes additional paid leave weekly by flexibility schedule. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_flexibility_a_b",
+      "institute": "leave",
+      "variant": "flexibility_a_b",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 138-139"
+      },
+      "discriminant": "flexibility_a_b",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 45 or 70 minutes of paid leave per week of excess hours depending on agreed flexibility option. Collect a specific test."
+    },
+    {
+      "id": "leave_marriage",
+      "institute": "leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 170"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay fifteen calendar days' marriage leave (not probation). Collect a variant-specific test."
+    },
+    {
+      "id": "leave_nursing_inps",
+      "institute": "leave",
+      "variant": "nursing_inps",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 199"
+      },
+      "discriminant": "nursing_inps",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance INPS full pay for daily nursing rest hours and doubled hours for twins. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_paid_hours_56_72",
+      "institute": "leave",
+      "variant": "paid_hours_56_72",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 158"
+      },
+      "discriminant": "paid_hours_56_72",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 56/72 annual paid leave hours by employer size plus four abolished holidays. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_post_2011_hire",
+      "institute": "leave",
+      "variant": "post_2011_hire",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 158"
+      },
+      "discriminant": "post_2011_hire",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue extra paid hours at zero for first two years and half until year four for post-2011 hires. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_sales_rol",
+      "institute": "leave",
+      "variant": "sales_rol",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 6"
+      },
+      "discriminant": "sales_rol",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay abolished-holiday leave and nine days annually, cash out or allow until following June. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_student_exam",
+      "institute": "leave",
+      "variant": "student_exam",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 166"
+      },
+      "discriminant": "student_exam",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional five exam preparation days annually. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_study_150_hours",
+      "institute": "leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 171"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 150 hours education leave every three years with workforce quotas. Collect a variant-specific test."
+    },
+    {
+      "id": "leave_training_unpaid",
+      "institute": "leave",
+      "variant": "training_unpaid",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 172"
+      },
+      "discriminant": "training_unpaid",
+      "rule": "ccnl/terziario-confesercenti:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend pay and service accrual during training leave up to eleven months. Collect a variant-specific test."
+    },
+    {
+      "id": "legal_costs_executive",
+      "institute": "legal_costs",
+      "variant": "executive",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 227"
+      },
+      "discriminant": "executive",
+      "rule": "ccnl/terziario-confesercenti:legal_costs",
+      "calculation": "legal_costs",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse executive litigation expenses when not grossly negligent or intentional. Collect a variant-specific test."
+    },
+    {
+      "id": "maternity_inps_topup",
+      "institute": "maternity",
+      "variant": "inps_topup",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 197"
+      },
+      "discriminant": "inps_topup",
+      "rule": "ccnl/terziario-confesercenti:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance INPS 80 percent and employer top-up to 100 percent net monthly wage. Collect a variant-specific test."
+    },
+    {
+      "id": "night_work_estate_company",
+      "institute": "night_work",
+      "variant": "estate_company",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo agenzie immobiliari art. 6"
+      },
+      "discriminant": "estate_company",
+      "rule": "ccnl/terziario-confesercenti:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support individually applicable local night-work agreement, otherwise national provisions. Collect a variant-specific test."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 151"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/terziario-confesercenti:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 15 percent ordinary night premium 22:00–06:00 with offsets. Collect a variant-specific test."
+    },
+    {
+      "id": "on_call_parking_feriale",
+      "institute": "on_call",
+      "variant": "parking_feriale",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo sosta art. 2"
+      },
+      "discriminant": "parking_feriale",
+      "rule": "ccnl/terziario-confesercenti:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 7.75 for weekday parking availability; overtime for actual callout. Collect a variant-specific test."
+    },
+    {
+      "id": "on_call_parking_festivo",
+      "institute": "on_call",
+      "variant": "parking_festivo",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo sosta art. 2"
+      },
+      "discriminant": "parking_festivo",
+      "rule": "ccnl/terziario-confesercenti:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 10.33 for holiday/rest-day parking availability. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_agile_default_exclusion",
+      "institute": "overtime",
+      "variant": "agile_default_exclusion",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 3 protocollo lavoro agile"
+      },
+      "discriminant": "agile_default_exclusion",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude overtime on agile work days absent explicit collective agreement and authorisation. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_commission_basis",
+      "institute": "overtime",
+      "variant": "commission_basis",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 149"
+      },
+      "discriminant": "commission_basis",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate commission component from last six calendar months for overtime. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_estate_flex_bank",
+      "institute": "overtime",
+      "variant": "estate_flex_bank",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo agenzie immobiliari art. 5"
+      },
+      "discriminant": "estate_flex_bank",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cash unused flexibility leave at overtime rate within six months following programme year. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_estate_weekday",
+      "institute": "overtime",
+      "variant": "estate_weekday",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo agenzie immobiliari art. 8"
+      },
+      "discriminant": "estate_weekday",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay estate overtime premium 15% ordinary, 30% holidays/night, 50% holiday-night. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_flexibility_bank_expiry",
+      "institute": "overtime",
+      "variant": "flexibility_bank_expiry",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 140"
+      },
+      "discriminant": "flexibility_bank_expiry",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cash out unused banked hours at overtime rates by 31 December following accrual. Collect a specific test."
+    },
+    {
+      "id": "overtime_holiday_30",
+      "institute": "overtime",
+      "variant": "holiday_30",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 149"
+      },
+      "discriminant": "holiday_30",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 30 percent premium for holiday or Sunday overtime, non-cumulative. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_managerial_exemption",
+      "institute": "overtime",
+      "variant": "managerial_exemption",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 146"
+      },
+      "discriminant": "managerial_exemption",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exempt managerial staff from regular overtime; pay 30% holiday, 50% night exceptions. Collect a specific test."
+    },
+    {
+      "id": "overtime_night_50",
+      "institute": "overtime",
+      "variant": "night_50",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 149"
+      },
+      "discriminant": "night_50",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 50 percent premium on normal hourly wage for overtime 22:00–06:00. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_reduced_schedule",
+      "institute": "overtime",
+      "variant": "reduced_schedule",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 135"
+      },
+      "discriminant": "reduced_schedule",
+      "rule": "ccnl/terziario-confesercenti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay overtime premiums on hours exceeding 38/39 up to 40. Collect a specific test."
+    },
+    {
+      "id": "overtime_weekly_41_48",
+      "institute": "overtime",
+      "variant": "weekly_41_48",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 149"
+      },
+      "discriminant": "weekly_41_48",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 15% 41-48, 20% above; bundle premium bands require checking. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "parental_leave_inps_30",
+      "institute": "parental_leave",
+      "variant": "inps_30",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 198"
+      },
+      "discriminant": "inps_30",
+      "rule": "ccnl/terziario-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay INPS-financed parental leave as legally updated in 2026 and exclude accrual of leave/extra months. Collect a variant-specific test."
+    },
+    {
+      "id": "parental_leave_statutory_2026",
+      "institute": "parental_leave",
+      "variant": "statutory_2026",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 198"
+      },
+      "discriminant": "statutory_2026",
+      "rule": "ccnl/terziario-confesercenti:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute statutory 2026 parental leave INPS allowance with two enhanced months and eligibility; verify law and test. Collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic",
+      "institute": "part_time",
+      "variant": "elastic",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 95"
+      },
+      "discriminant": "elastic",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute at least 36.5% for permanently increased hours under elastic clause. Collect a specific test."
+    },
+    {
+      "id": "part_time_elastic_renewal_2024",
+      "institute": "part_time",
+      "variant": "elastic_renewal_2024",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 95"
+      },
+      "discriminant": "elastic_renewal_2024",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 36.5 percent increase for lasting elastic increases; verify bundle and collect test."
+    },
+    {
+      "id": "part_time_flexibility_allowance",
+      "institute": "part_time",
+      "variant": "flexibility_allowance",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 95"
+      },
+      "discriminant": "flexibility_allowance",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support alternative >= EUR 120 yearly paid monthly in place of 1.5% flexible/elastic premium. Collect a specific test."
+    },
+    {
+      "id": "part_time_flexible",
+      "institute": "part_time",
+      "variant": "flexible",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 95"
+      },
+      "discriminant": "flexible",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 1.5% for changed scheduled hours. Collect a specific test."
+    },
+    {
+      "id": "part_time_minimum_weekend",
+      "institute": "part_time",
+      "variant": "minimum_weekend",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 82"
+      },
+      "discriminant": "minimum_weekend",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support 8-hour weekend part-time workers. Collect a specific test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 86"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply part-time/full-time hours ratio to monthly wage and entitlement. Collect a specific test."
+    },
+    {
+      "id": "part_time_supplementary",
+      "institute": "part_time",
+      "variant": "supplementary",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 94"
+      },
+      "discriminant": "supplementary",
+      "rule": "ccnl/terziario-confesercenti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 35% premium on actual hourly wage inclusive of deferred institutes. Collect a specific test."
+    },
+    {
+      "id": "pension_fund_apprentice",
+      "institute": "pension_fund",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 57"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].apprentice_rate",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 1.05% TFR base; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "pension_fund_disadvantaged_fixed_term",
+      "institute": "pension_fund",
+      "variant": "disadvantaged_fixed_term",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 79"
+      },
+      "discriminant": "disadvantaged_fixed_term",
+      "rule": "ccnl/terziario-confesercenti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply Fon.Te employer 1.05% TFR wage for fixed term and first 24 months after conversion. Collect a specific test."
+    },
+    {
+      "id": "pension_fund_ordinary",
+      "institute": "pension_fund",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 107"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#employer_funds[code=FONTE].rate/employee_min_rate",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 1.55%/0.55% TFR base; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "relocation_executive_rent",
+      "institute": "relocation",
+      "variant": "executive_rent",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 182"
+      },
+      "discriminant": "executive_rent",
+      "rule": "ccnl/terziario-confesercenti:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse executive rental difference for up to nine months. Collect a variant-specific test."
+    },
+    {
+      "id": "relocation_family",
+      "institute": "relocation",
+      "variant": "family",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 182"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/terziario-confesercenti:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse transfer travel, moving, rent loss and family per diems. Collect a variant-specific test."
+    },
+    {
+      "id": "relocation_quadri",
+      "institute": "relocation",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 127"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/terziario-confesercenti:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse housing rent difference up to 12 months and travel allowance if relocation notice is short. Collect a specific test."
+    },
+    {
+      "id": "relocation_sales_operator",
+      "institute": "relocation",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 10"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/terziario-confesercenti:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse travel/moving and 10 or 20 days per diem plus child increment, rent termination up to six months. Collect a variant-specific test."
+    },
+    {
+      "id": "remote_work_agile_equipment",
+      "institute": "remote_work",
+      "variant": "agile_equipment",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 5 protocollo lavoro agile"
+      },
+      "discriminant": "agile_equipment",
+      "rule": "ccnl/terziario-confesercenti:remote_work",
+      "calculation": "remote_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer covers maintenance and replacement of supplied agile-work devices; own-device reimbursement subject to agreement. Collect a variant-specific test."
+    },
+    {
+      "id": "remote_work_costs_communication",
+      "institute": "remote_work",
+      "variant": "costs_communication",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo telelavoro art. 6"
+      },
+      "discriminant": "costs_communication",
+      "rule": "ccnl/terziario-confesercenti:remote_work",
+      "calculation": "remote_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cover directly attributable regular telework costs, especially communications. Collect a variant-specific test."
+    },
+    {
+      "id": "remote_work_equipment_damage",
+      "institute": "remote_work",
+      "variant": "equipment_damage",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo telelavoro art. 6"
+      },
+      "discriminant": "equipment_damage",
+      "rule": "ccnl/terziario-confesercenti:remote_work",
+      "calculation": "remote_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cover loss/damage to teleworking equipment and data under applicable agreements. Collect a variant-specific test."
+    },
+    {
+      "id": "safety_fund_regional_employer",
+      "institute": "safety_fund",
+      "variant": "regional_employer",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 9, punto 15"
+      },
+      "discriminant": "regional_employer",
+      "rule": "ccnl/terziario-confesercenti:safety_fund",
+      "calculation": "safety_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Configure regional employer-only safety body fee if specified in local agreement; no nationwide amount. Collect a variant-specific test."
+    },
+    {
+      "id": "safety_leave_rls_over_15",
+      "institute": "safety_leave",
+      "variant": "rls_over_15",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 9, punto 4 bis"
+      },
+      "discriminant": "rls_over_15",
+      "rule": "ccnl/terziario-confesercenti:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30 or 40 annual RLS hours by establishment headcount, proportionate for seasonal employers. Collect a variant-specific test."
+    },
+    {
+      "id": "safety_leave_rls_training",
+      "institute": "safety_leave",
+      "variant": "rls_training",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 9, punto 10"
+      },
+      "discriminant": "rls_training",
+      "rule": "ccnl/terziario-confesercenti:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 32 additional training hours for workplace safety representative. Collect a variant-specific test."
+    },
+    {
+      "id": "safety_leave_rls_under_16",
+      "institute": "safety_leave",
+      "variant": "rls_under_16",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 9, punto 6 bis"
+      },
+      "discriminant": "rls_under_16",
+      "rule": "ccnl/terziario-confesercenti:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay RLS 12/16/24 annual hours for employers with up to 5/10/15 employees, pro-rata seasonal. Collect a variant-specific test."
+    },
+    {
+      "id": "sales_commission_direct_and_indirect",
+      "institute": "sales_commission",
+      "variant": "direct_and_indirect",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 16"
+      },
+      "discriminant": "direct_and_indirect",
+      "rule": "ccnl/terziario-confesercenti:sales_commission",
+      "calculation": "sales_commission",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay agreed commission on successful direct and indirect sales, including sales concluded before termination. Collect a variant-specific test."
+    },
+    {
+      "id": "seniority_betting_pre2000",
+      "institute": "seniority",
+      "variant": "betting_pre2000",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 6"
+      },
+      "discriminant": "betting_pre2000",
+      "rule": "ccnl/terziario-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Betting pre-2000 workers six biennial non-revalued increases. Collect a variant-specific test."
+    },
+    {
+      "id": "seniority_category_change",
+      "institute": "seniority",
+      "variant": "category_change",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 118"
+      },
+      "discriminant": "category_change",
+      "rule": "ccnl/terziario-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve accrued seniority when non-office worker becomes impiegato. Collect a specific test."
+    },
+    {
+      "id": "seniority_month_rounding",
+      "institute": "seniority",
+      "variant": "month_rounding",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 204"
+      },
+      "discriminant": "month_rounding",
+      "rule": "ccnl/terziario-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Round service fractions at fifteen calendar days for institutes other than seniority steps. Collect a variant-specific test."
+    },
+    {
+      "id": "seniority_sales_operator",
+      "institute": "seniority",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 14"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/terziario-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ten non-absorbable triennial sales operator steps, EUR 15.50 first / EUR 14.46 second category. Collect a variant-specific test."
+    },
+    {
+      "id": "seniority_triennial_levels",
+      "institute": "seniority",
+      "variant": "triennial_levels",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 205"
+      },
+      "discriminant": "triennial_levels",
+      "rule": "ccnl/terziario-confesercenti:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute ten 3-year steps by level with table amounts and historic cohorts. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_apprentice_carenza",
+      "institute": "sickness",
+      "variant": "apprentice_carenza",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 54"
+      },
+      "discriminant": "apprentice_carenza",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 60% gross three days, first six events; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "sickness_apprentice_exclusion",
+      "institute": "sickness",
+      "variant": "apprentice_exclusion",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 187"
+      },
+      "discriminant": "apprentice_exclusion",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude apprentices from employer sickness supplement under this article; compare other apprentice treatment. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_apprentice_hospital",
+      "institute": "sickness",
+      "variant": "apprentice_hospital",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 54"
+      },
+      "discriminant": "apprentice_hospital",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.apprentice_sickness_rules.hospital_employer_share",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 60% gross hospital stay; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "sickness_audit_apprentice",
+      "institute": "sickness",
+      "variant": "audit_apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo revisione legale art. 5"
+      },
+      "discriminant": "audit_apprentice",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate INPS sickness pay for audit apprentices like qualified workers rather than standard apprentice rule. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_betting_pre2000",
+      "institute": "sickness",
+      "variant": "betting_pre2000",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 9"
+      },
+      "discriminant": "betting_pre2000",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pre-2000 betting employee with >10 years service gets up to 10 months full pay. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_comporto_180",
+      "institute": "sickness",
+      "variant": "comporto_180",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 186"
+      },
+      "discriminant": "comporto_180",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 180-day yearly sickness protection and tenure for notice/TFR. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_holiday",
+      "institute": "sickness",
+      "variant": "holiday",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 191"
+      },
+      "discriminant": "holiday",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up holiday falling in sickness or injury to full actual wage. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_inps_topup",
+      "institute": "sickness",
+      "variant": "inps_topup",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 187"
+      },
+      "discriminant": "inps_topup",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance INPS 50/66.67 percent and top up to 100/75/100 percent net daily wage across intervals. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_part_time_comporto",
+      "institute": "sickness",
+      "variant": "part_time_comporto",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 87"
+      },
+      "discriminant": "part_time_comporto",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 180 calendar days for horizontal and half of agreed yearly working days for vertical/mixed. Collect a specific test."
+    },
+    {
+      "id": "sickness_recurrence",
+      "institute": "sickness",
+      "variant": "recurrence",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 187"
+      },
+      "discriminant": "recurrence",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 100/100/66/50/zero percent waiting-period employer top-up per illness event in calendar year. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_sales_operator",
+      "institute": "sickness",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 12"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 5 months full plus 3 half up to six years' service; 8 full plus 4 half over six years. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_serious_illness_60",
+      "institute": "sickness",
+      "variant": "serious_illness_60",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 193"
+      },
+      "discriminant": "serious_illness_60",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay first 60 extension days at 100 percent for serious long-term illness. Collect a variant-specific test."
+    },
+    {
+      "id": "sickness_trieste_gorizia_1976",
+      "institute": "sickness",
+      "variant": "trieste_gorizia_1976",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 4"
+      },
+      "discriminant": "trieste_gorizia_1976",
+      "rule": "ccnl/terziario-confesercenti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For staff employed on 1 October 1976 in Trieste/Gorizia top up full sickness pay; Trieste >10 years add 50 percent days 181–270. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_betting",
+      "institute": "sunday_work",
+      "variant": "betting",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 8"
+      },
+      "discriminant": "betting",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay normal Sunday hours 20% premium when weekly rest another day. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_estate_tourist",
+      "institute": "sunday_work",
+      "variant": "estate_tourist",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo agenzie immobiliari art. 3"
+      },
+      "discriminant": "estate_tourist",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% Sunday premium for tourist localities plus compensatory rest. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_managerial",
+      "institute": "sunday_work",
+      "variant": "managerial",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 146"
+      },
+      "discriminant": "managerial",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30% premium for managerial Sunday hours. Collect a specific test."
+    },
+    {
+      "id": "sunday_work_motorway_fuel_10",
+      "institute": "sunday_work",
+      "variant": "motorway_fuel_10",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 157"
+      },
+      "discriminant": "motorway_fuel_10",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 10 percent Sunday premium for motorway fuel staff resting on another day. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_parking",
+      "institute": "sunday_work",
+      "variant": "parking",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo sosta art. 3"
+      },
+      "discriminant": "parking",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay parking Sunday ordinary work 20% when weekly rest another day. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_standard_30",
+      "institute": "sunday_work",
+      "variant": "standard_30",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 153"
+      },
+      "discriminant": "standard_30",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute non-cumulative Sunday premium with company agreement offsets. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_work_weekly_rest_30",
+      "institute": "sunday_work",
+      "variant": "weekly_rest_30",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 156"
+      },
+      "discriminant": "weekly_rest_30",
+      "rule": "ccnl/terziario-confesercenti:sunday_work",
+      "calculation": "sunday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 30 percent premium and compensatory rest for work on weekly rest day. Collect a variant-specific test."
+    },
+    {
+      "id": "telework_expenses_workstation",
+      "institute": "telework_expenses",
+      "variant": "workstation",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 8, art. 13"
+      },
+      "discriminant": "workstation",
+      "rule": "ccnl/terziario-confesercenti:telework_expenses",
+      "calculation": "telework_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer pays installation and running costs of home workstation. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 49"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 30-day written notice at completion of apprenticeship. Collect a specific test."
+    },
+    {
+      "id": "termination_notice_dismissal_level_tenure",
+      "institute": "termination_notice",
+      "variant": "dismissal_level_tenure",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 247"
+      },
+      "discriminant": "dismissal_level_tenure",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply dismissal notice calendar days by level and tenure (15–120 days), commencing on 1st/16th. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_indemnity_extra_months",
+      "institute": "termination_notice",
+      "variant": "indemnity_extra_months",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 248"
+      },
+      "discriminant": "indemnity_extra_months",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include extra-month accruals in pay in lieu of notice. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 98"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#work_rules.notice.starts",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: first_or_sixteenth; full time notice bands present; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "termination_notice_pregnancy_resignation",
+      "institute": "termination_notice",
+      "variant": "pregnancy_resignation",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 200"
+      },
+      "discriminant": "pregnancy_resignation",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay notice indemnity for qualifying maternity/paternity resignation. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_resignation_deduction",
+      "institute": "termination_notice",
+      "variant": "resignation_deduction",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 254"
+      },
+      "discriminant": "resignation_deduction",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct missing notice including thirteenth and fourteenth accruals when worker resigns early. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_resignation_levels",
+      "institute": "termination_notice",
+      "variant": "resignation_levels",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 254"
+      },
+      "discriminant": "resignation_levels",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 10–90 calendar days for resignations by tenure and grade; notice starts first or sixteenth. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_sales_operator",
+      "institute": "termination_notice",
+      "variant": "sales_operator",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 19"
+      },
+      "discriminant": "sales_operator",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sales operator notice 30/45/60 days by service, starts mid/end month. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_war_veteran_seniority",
+      "institute": "termination_notice",
+      "variant": "war_veteran_seniority",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 6"
+      },
+      "discriminant": "war_veteran_seniority",
+      "rule": "ccnl/terziario-confesercenti:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 6–36 months of qualifying war service to notice tenure for documented legacy workers. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_advance_priority",
+      "institute": "termination_tfr",
+      "variant": "advance_priority",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 5"
+      },
+      "discriminant": "advance_priority",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Rank advance requests for health expenses, first home and parental leave costs under statutory caps. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_advance_refund",
+      "institute": "termination_tfr",
+      "variant": "advance_refund",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 5"
+      },
+      "discriminant": "advance_refund",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Refund unsupported advance with discount rate plus 1.5 points and 1/5 wage withholding cap. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_deemed_absence_pay",
+      "institute": "termination_tfr",
+      "variant": "deemed_absence_pay",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 249"
+      },
+      "discriminant": "deemed_absence_pay",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use deemed pay for maternity, injury and eligible suspensions rather than social insurance payment. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_excluded_components",
+      "institute": "termination_tfr",
+      "variant": "excluded_components",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 249"
+      },
+      "discriminant": "excluded_components",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude listed expenses, one-offs, overtime, holiday work, noncontinuous travel and other amounts from TFR base. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_late_payment_interest",
+      "institute": "termination_tfr",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 253"
+      },
+      "discriminant": "late_payment_interest",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay TFR within 45 days and add discount rate plus two points for employer-caused late payment. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_military_service",
+      "institute": "termination_tfr",
+      "variant": "military_service",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 177"
+      },
+      "discriminant": "military_service",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include deemed normal wage for qualifying compulsory military service if reinstated. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_pre_1982_service",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_service",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 7"
+      },
+      "discriminant": "pre_1982_service",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute pre-June 1982 severance separately for impiegati/operai and service cohorts, only legacy workers. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 121"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/terziario-confesercenti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay TFR, supplementary-month accruals and vacation even if terminated during probation. Collect a specific test."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 220"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/terziario-confesercenti:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 13th at Christmas with 1/12 per worked month and exclusion of unpaid periods. Collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_part_time",
+      "institute": "thirteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 97"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/terziario-confesercenti:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply per-month part-time ratio and actual pay at payment. Collect a specific test."
+    },
+    {
+      "id": "training_fund_quadri",
+      "institute": "training_fund",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 109"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/terziario-confesercenti:training_fund",
+      "calculation": "training_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay QUADRIFOR EUR 50 yearly employer plus EUR 25 employee. Collect a specific test."
+    },
+    {
+      "id": "travel_allowance_sales_diaria",
+      "institute": "travel_allowance",
+      "variant": "sales_diaria",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 11"
+      },
+      "discriminant": "sales_diaria",
+      "rule": "ccnl/terziario-confesercenti:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include 50% of fixed sales-travel allowance in contractual wage-based calculations; reimburse eligible travel expenses. Collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_sales_missed_travel",
+      "institute": "travel_allowance",
+      "variant": "sales_missed_travel",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 11"
+      },
+      "discriminant": "sales_missed_travel",
+      "rule": "ccnl/terziario-confesercenti:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 2/5 per diem for contracted but unprovided travel days plus eligible extra accommodation. Collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_furniture_transport",
+      "institute": "travel_expenses",
+      "variant": "furniture_transport",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 180"
+      },
+      "discriminant": "furniture_transport",
+      "rule": "ccnl/terziario-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 70 percent of daily actual wage for non-driving furniture movers. Collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_goods_transport",
+      "institute": "travel_expenses",
+      "variant": "goods_transport",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 181"
+      },
+      "discriminant": "goods_transport",
+      "rule": "ccnl/terziario-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50/80/120 percent for truck crew extraurban absences 9–11/11–16/16–24 hours. Collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_mission_diaria",
+      "institute": "travel_expenses",
+      "variant": "mission_diaria",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 179"
+      },
+      "discriminant": "mission_diaria",
+      "rule": "ccnl/terziario-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay mission allowance twice daily actual wage, reduced for no overnight and long missions. Collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_offsite",
+      "institute": "travel_expenses",
+      "variant": "offsite",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 143"
+      },
+      "discriminant": "offsite",
+      "rule": "ccnl/terziario-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse transport, meals and lodging when ordered offsite. Collect a specific test."
+    },
+    {
+      "id": "travel_expenses_return_after_transfer",
+      "institute": "travel_expenses",
+      "variant": "return_after_transfer",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 183"
+      },
+      "discriminant": "return_after_transfer",
+      "rule": "ccnl/terziario-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse return travel on dismissal within six months following transfer. Collect a variant-specific test."
+    },
+    {
+      "id": "travel_expenses_sales_vehicle_damage",
+      "institute": "travel_expenses",
+      "variant": "sales_vehicle_damage",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 18"
+      },
+      "discriminant": "sales_vehicle_damage",
+      "rule": "ccnl/terziario-confesercenti:travel_expenses",
+      "calculation": "travel_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer covers 80% of eligible vehicle damage, max EUR 3,000, deductible EUR 130. Collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_coresi",
+      "institute": "union_dues",
+      "variant": "coresi",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 45"
+      },
+      "discriminant": "coresi",
+      "rule": "ccnl/terziario-confesercenti:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 0.10% employee CO.RE.SI contribution on paid wages with written opt-out; collect a specific test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 34"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/terziario-confesercenti:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed-delegation employee deduction at delegated amount. Collect a specific test."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 32"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12 hours yearly of paid union assemblies at actual pay. Collect a specific test."
+    },
+    {
+      "id": "union_leave_assembly_allocation",
+      "institute": "union_leave",
+      "variant": "assembly_allocation",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo RSU 1995 art. 8"
+      },
+      "discriminant": "assembly_allocation",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allocate 70% assembly hours to RSU, 30% to three union federations where RSU formed. Collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_officers",
+      "institute": "union_leave",
+      "variant": "officers",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 24"
+      },
+      "discriminant": "officers",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Paid union-officer leave 75 hours annually, or 130 for multiple offices; support entitlement and usage. Collect a specific test."
+    },
+    {
+      "id": "union_leave_rsa",
+      "institute": "union_leave",
+      "variant": "rsa",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 25"
+      },
+      "discriminant": "rsa",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSA paid union leave based on workforce size, 12 hours monthly or 1.5 hours per employee per year. Collect a specific test."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 28-29"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid leave rights inherited from RSA and workforce-size eligibility. Collect a specific test."
+    },
+    {
+      "id": "union_leave_rsu_election_officers",
+      "institute": "union_leave",
+      "variant": "rsu_election_officers",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo RSU 1995 art. 20 bis"
+      },
+      "discriminant": "rsu_election_officers",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Election officers may use existing paid union leave exceptionally for work-hour election tasks. Collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu_eligible_members",
+      "institute": "union_leave",
+      "variant": "rsu_eligible_members",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo RSU 1995 art. 7 bis"
+      },
+      "discriminant": "rsu_eligible_members",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine paid union leave eligibility by employee headcount and minimum RSU member count. Collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_sales_assembly",
+      "institute": "union_leave",
+      "variant": "sales_assembly",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 23"
+      },
+      "discriminant": "sales_assembly",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow two paid assembly days annually for travelling sales operators. Collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_sales_coordination",
+      "institute": "union_leave",
+      "variant": "sales_coordination",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 23"
+      },
+      "discriminant": "sales_coordination",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sales RSA coordination executive additional five days annually. Collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_sales_officers",
+      "institute": "union_leave",
+      "variant": "sales_officers",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 23"
+      },
+      "discriminant": "sales_officers",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Union officer nine days annually plus seven if on multiple committees. Collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_sales_rsa",
+      "institute": "union_leave",
+      "variant": "sales_rsa",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo vendite art. 23"
+      },
+      "discriminant": "sales_rsa",
+      "rule": "ccnl/terziario-confesercenti:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sales RSA four days annual leave and additional day per quarter if over 250 km from headquarters. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_accounting_consultancy_profiles",
+      "institute": "worker_category",
+      "variant": "accounting_consultancy_profiles",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 115"
+      },
+      "discriminant": "accounting_consultancy_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map 2024 revised profiles and levels using the signed table; inspect scan for OCR defects and collect profile-specific test."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 53"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[standard,sesto-livello].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: two levels then one level below, VI first half VII; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "worker_category_apprentice_admin_professions",
+      "institute": "worker_category",
+      "variant": "apprentice_admin_professions",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, servizi generali"
+      },
+      "discriminant": "apprentice_admin_professions",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map administrative apprentice classifications to wage grade by role. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_duration",
+      "institute": "worker_category",
+      "variant": "apprentice_duration",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 64"
+      },
+      "discriminant": "apprentice_duration",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[standard,sesto-livello].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 36/24 months; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "worker_category_apprentice_eligible_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_eligible_levels",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo 2012 art. 16"
+      },
+      "discriminant": "apprentice_eligible_levels",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Limit eligible apprentice wage-level mapping to 2 through 6 with enumerated exclusions. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_food_auxiliary",
+      "institute": "worker_category",
+      "variant": "apprentice_food_auxiliary",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, profilo food"
+      },
+      "discriminant": "apprentice_food_auxiliary",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map cashier, warehouse and other auxiliary food apprentices to final grade. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_food_logistics",
+      "institute": "worker_category",
+      "variant": "apprentice_food_logistics",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, logistica food"
+      },
+      "discriminant": "apprentice_food_logistics",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify food-logistics drivers and warehouse apprentices by qualification. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_food_sales",
+      "institute": "worker_category",
+      "variant": "apprentice_food_sales",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, profilo food"
+      },
+      "discriminant": "apprentice_food_sales",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify food sales apprentices by final level and qualification including butcher and counter worker. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_ict_business",
+      "institute": "worker_category",
+      "variant": "apprentice_ict_business",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, ICT"
+      },
+      "discriminant": "apprentice_ict_business",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT business apprentice professions to applicable grade. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_ict_design_profiles",
+      "institute": "worker_category",
+      "variant": "apprentice_ict_design_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato profili ICT progettazione"
+      },
+      "discriminant": "apprentice_ict_design_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map apprentice ICT design occupational profiles to wage level; verify applicability in 2026. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_ict_development_profiles",
+      "institute": "worker_category",
+      "variant": "apprentice_ict_development_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato profili ICT sviluppo"
+      },
+      "discriminant": "apprentice_ict_development_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT developer and test specialist apprenticeship profiles to wage level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_ict_operations_profiles",
+      "institute": "worker_category",
+      "variant": "apprentice_ict_operations_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato profili ICT esercizio e servizi"
+      },
+      "discriminant": "apprentice_ict_operations_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT operations apprenticeship profiles to wage level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_ict_support_profiles",
+      "institute": "worker_category",
+      "variant": "apprentice_ict_support_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato profili ICT supporto"
+      },
+      "discriminant": "apprentice_ict_support_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT support apprenticeship profiles to wage level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_ict_technical",
+      "institute": "worker_category",
+      "variant": "apprentice_ict_technical",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, ICT gestione tecnica"
+      },
+      "discriminant": "apprentice_ict_technical",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT management and security apprentice professions to grade. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_maintenance_assistance",
+      "institute": "worker_category",
+      "variant": "apprentice_maintenance_assistance",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, manutenzione e assistenza"
+      },
+      "discriminant": "apprentice_maintenance_assistance",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map technical-repair and mechanic profiles to final apprentice pay level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_maintenance_professions",
+      "institute": "worker_category",
+      "variant": "apprentice_maintenance_professions",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, manutenzione"
+      },
+      "discriminant": "apprentice_maintenance_professions",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map maintenance apprentices to final grade by qualification. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_nonfood_auxiliary",
+      "institute": "worker_category",
+      "variant": "apprentice_nonfood_auxiliary",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, profilo no food"
+      },
+      "discriminant": "apprentice_nonfood_auxiliary",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map auxiliary no-food apprentice qualifications to final pay grade. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_nonfood_logistics",
+      "institute": "worker_category",
+      "variant": "apprentice_nonfood_logistics",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, logistica no food"
+      },
+      "discriminant": "apprentice_nonfood_logistics",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify non-food logistics drivers by final apprentice level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_nonfood_sales",
+      "institute": "worker_category",
+      "variant": "apprentice_nonfood_sales",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, profilo no food"
+      },
+      "discriminant": "apprentice_nonfood_sales",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map nonfood shop and technician apprentices to final pay level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_nonfood_warehouse",
+      "institute": "worker_category",
+      "variant": "apprentice_nonfood_warehouse",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, magazzino no food"
+      },
+      "discriminant": "apprentice_nonfood_warehouse",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify press distribution and other non-food warehouse apprentices. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_part_time_minimum",
+      "institute": "worker_category",
+      "variant": "apprentice_part_time_minimum",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo 2012 art. 6"
+      },
+      "discriminant": "apprentice_part_time_minimum",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce apprentice part-time minimum 60 percent of normal hours, subject to formation schedule. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_promotion_professions",
+      "institute": "worker_category",
+      "variant": "apprentice_promotion_professions",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, promozione"
+      },
+      "discriminant": "apprentice_promotion_professions",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify marketing and promotions profiles by final grade, including specialist and ordinary roles. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_suspension_extension",
+      "institute": "worker_category",
+      "variant": "apprentice_suspension_extension",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo 2012 art. 3"
+      },
+      "discriminant": "apprentice_suspension_extension",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Extend apprentice wage-level transition date for involuntary suspension longer than 30 consecutive days. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_training_profiles",
+      "institute": "worker_category",
+      "variant": "apprentice_training_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Apprendistato, area front office"
+      },
+      "discriminant": "apprentice_training_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map apprenticeship final grade to required paid training hours 120–240, adjusted for qualification. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_artisan_apprentice",
+      "institute": "worker_category",
+      "variant": "artisan_apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 68"
+      },
+      "discriminant": "artisan_apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#apprenticeship[tabella_b_48_mesi,tabella_b_42_mesi].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 42/48 month profiles; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "worker_category_assistant_sales_18_months",
+      "institute": "worker_category",
+      "variant": "assistant_sales_18_months",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "assistant_sales_18_months",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_audit_apprentice_duration",
+      "institute": "worker_category",
+      "variant": "audit_apprentice_duration",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo revisione legale art. 2"
+      },
+      "discriminant": "audit_apprentice_duration",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map audit apprentice duration: advanced degree 24 months, undergraduate degree 36 months. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_audit_apprentice_levels",
+      "institute": "worker_category",
+      "variant": "audit_apprentice_levels",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo revisione legale art. 5"
+      },
+      "discriminant": "audit_apprentice_levels",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay audit 24-month apprentices level 3 throughout; 36-month level 4 then 3; final level 2. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_betting_agency_profiles",
+      "institute": "worker_category",
+      "variant": "betting_agency_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo scommesse art. 1"
+      },
+      "discriminant": "betting_agency_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map betting profiles area manager level I through betting clerk level V. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_consulting_apprentice_duration",
+      "institute": "worker_category",
+      "variant": "consulting_apprentice_duration",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo consulenza specialistica art. 2"
+      },
+      "discriminant": "consulting_apprentice_duration",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Consulting apprentices in three specified profiles: advanced degree 24 months, undergraduate degree 36 months. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_consulting_apprentice_levels",
+      "institute": "worker_category",
+      "variant": "consulting_apprentice_levels",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo consulenza specialistica art. 5"
+      },
+      "discriminant": "consulting_apprentice_levels",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 24-month consultant apprentices level 3; 36-month level 4 then 3; level 2 on qualification. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_disadvantaged_fixed_term",
+      "institute": "worker_category",
+      "variant": "disadvantaged_fixed_term",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 79"
+      },
+      "discriminant": "disadvantaged_fixed_term",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 2-level/1-level lower wages first/second six months then 1-level lower for 24 months after conversion. Collect a specific test."
+    },
+    {
+      "id": "worker_category_dual_apprentice_high_education",
+      "institute": "worker_category",
+      "variant": "dual_apprentice_high_education",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo 21 novembre 2016"
+      },
+      "discriminant": "dual_apprentice_high_education",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map higher-education apprentices two wage levels lower first half and one lower second half. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_dual_apprentice_postqualification",
+      "institute": "worker_category",
+      "variant": "dual_apprentice_postqualification",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 69"
+      },
+      "discriminant": "dual_apprentice_postqualification",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply one level below qualified level for first 12 months after qualification. Collect a specific test."
+    },
+    {
+      "id": "worker_category_dual_apprentice_qualified_hours",
+      "institute": "worker_category",
+      "variant": "dual_apprentice_qualified_hours",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Accordo 21 novembre 2016"
+      },
+      "discriminant": "dual_apprentice_qualified_hours",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute dual qualification apprentice worked hours outside curricular training at 50% years 1-2, 65% year 3, 70% year 4. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_dual_apprentice_training",
+      "institute": "worker_category",
+      "variant": "dual_apprentice_training",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 69"
+      },
+      "discriminant": "dual_apprentice_training",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#dual_apprenticeship[primo_livello].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 50% years 1-2, 65% year 3, 70% year 4; bundle agrees. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "worker_category_estate_profiles",
+      "institute": "worker_category",
+      "variant": "estate_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo agenzie immobiliari art. 1"
+      },
+      "discriminant": "estate_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map real-estate agency roles from quadri to level V. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_finance_apprentice_duration",
+      "institute": "worker_category",
+      "variant": "finance_apprentice_duration",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Profilo consulente Corporate Finance"
+      },
+      "discriminant": "finance_apprentice_duration",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map corporate finance apprentice duration by degree: 2 years advanced, 3 years undergraduate. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 116"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher duties immediately and make assignment permanent after level-specific 3–6 continuous months. Collect a specific test."
+    },
+    {
+      "id": "worker_category_ict_ecf",
+      "institute": "worker_category",
+      "variant": "ict_ecf",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 115"
+      },
+      "discriminant": "ict_ecf",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT e-CF levels and profession table to pay level only for exclusive ICT employers. Collect a specific test."
+    },
+    {
+      "id": "worker_category_ict_ecf_mapping",
+      "institute": "worker_category",
+      "variant": "ict_ecf_mapping",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 115"
+      },
+      "discriminant": "ict_ecf_mapping",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map ICT e-CF skills and job profiles to levels only for eligible exclusively ICT employers. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_level_five_profiles",
+      "institute": "worker_category",
+      "variant": "level_five_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "level_five_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_level_four_profiles",
+      "institute": "worker_category",
+      "variant": "level_four_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "level_four_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_level_one_two_profiles",
+      "institute": "worker_category",
+      "variant": "level_one_two_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "level_one_two_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map profile to level for wage selection; verify continuing classification pages. Collect a specific test."
+    },
+    {
+      "id": "worker_category_level_six_seven_profiles",
+      "institute": "worker_category",
+      "variant": "level_six_seven_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "level_six_seven_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_level_three_profiles",
+      "institute": "worker_category",
+      "variant": "level_three_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "level_three_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_level_two_profiles",
+      "institute": "worker_category",
+      "variant": "level_two_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 113"
+      },
+      "discriminant": "level_two_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_market_research_profiles",
+      "institute": "worker_category",
+      "variant": "market_research_profiles",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 115"
+      },
+      "discriminant": "market_research_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map 2024 revised profiles and levels using the signed table; inspect scan for OCR defects and collect profile-specific test."
+    },
+    {
+      "id": "worker_category_parking_profiles",
+      "institute": "worker_category",
+      "variant": "parking_profiles",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo sosta art. 1"
+      },
+      "discriminant": "parking_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map parking-service occupation to level I-VI classifications. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_payroll_service_profiles",
+      "institute": "worker_category",
+      "variant": "payroll_service_profiles",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 115"
+      },
+      "discriminant": "payroll_service_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map 2024 revised profiles and levels using the signed table; inspect scan for OCR defects and collect profile-specific test."
+    },
+    {
+      "id": "worker_category_pharma_warehouse",
+      "institute": "worker_category",
+      "variant": "pharma_warehouse",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 114"
+      },
+      "discriminant": "pharma_warehouse",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map occupational profiles and applicable service cohorts to the correct level, then collect a profile-specific test."
+    },
+    {
+      "id": "worker_category_pharmacy_picking_level_five",
+      "institute": "worker_category",
+      "variant": "pharmacy_picking_level_five",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 114"
+      },
+      "discriminant": "pharmacy_picking_level_five",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map pharmacy warehouse order picker using IT support to level V; check post-2025 changes. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_renewed_dark_store_first_18_months",
+      "institute": "worker_category",
+      "variant": "renewed_dark_store_first_18_months",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 113"
+      },
+      "discriminant": "renewed_dark_store_first_18_months",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map dark-store auxiliary warehouse staff to level V for first 18 months, then applicable full level. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_renewed_services_ict_profiles",
+      "institute": "worker_category",
+      "variant": "renewed_services_ict_profiles",
+      "source": {
+        "document_id": "rinnovo-22-marzo-2024",
+        "section": "Art. 115"
+      },
+      "discriminant": "renewed_services_ict_profiles",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map new services and ICT job-title table to contractual levels; verify legible signed text and bundle. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_sales_apprentice_first",
+      "institute": "worker_category",
+      "variant": "sales_apprentice_first",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 3"
+      },
+      "discriminant": "sales_apprentice_first",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sales operator first-category apprentice: one level lower first 18 months, final category following 18 months. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_sales_apprentice_part_time",
+      "institute": "worker_category",
+      "variant": "sales_apprentice_part_time",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 2"
+      },
+      "discriminant": "sales_apprentice_part_time",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce sales-apprentice 60% minimum of sales-operator standard schedule. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_sales_apprentice_second",
+      "institute": "worker_category",
+      "variant": "sales_apprentice_second",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 3"
+      },
+      "discriminant": "sales_apprentice_second",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Sales operator second-category apprentice: final category wage throughout 36 months. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_sales_operator_categories",
+      "institute": "worker_category",
+      "variant": "sales_operator_categories",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 1"
+      },
+      "discriminant": "sales_operator_categories",
+      "rule": "ccnl/terziario-confesercenti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map first and second sales operator categories to wage rules. Collect a variant-specific test."
+    },
+    {
+      "id": "working_time_discontinuous",
+      "institute": "working_time",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 147"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/terziario-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 45 weekly hours for enumerated discontinuous roles. Collect a specific test."
+    },
+    {
+      "id": "working_time_flexibility_standard",
+      "institute": "working_time",
+      "variant": "flexibility_standard",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 137"
+      },
+      "discriminant": "flexibility_standard",
+      "rule": "ccnl/terziario-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Balance extra hours and compensatory rest; cash out unrecouped hours with overtime premium. Collect a specific test."
+    },
+    {
+      "id": "working_time_general_fuel",
+      "institute": "working_time",
+      "variant": "general_fuel",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 130"
+      },
+      "discriminant": "general_fuel",
+      "rule": "src/ccnl_engine/knowledge/agreement/terziario-confesercenti.json#parameters.hourly_divisor; work_rules.time_supplements.week_divisors",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: 40/45 hours represented with divisors 168/195; eligibility not confirmed. No collected variant-specific text test linked; collect one."
+    },
+    {
+      "id": "working_time_reduced_39_38",
+      "institute": "working_time",
+      "variant": "reduced_39_38",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 133"
+      },
+      "discriminant": "reduced_39_38",
+      "rule": "ccnl/terziario-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for 36/72 paid leave hours absorbed by 39/38-hour schedules. Collect a specific test."
+    },
+    {
+      "id": "working_time_retail_38",
+      "institute": "working_time",
+      "variant": "retail_38",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 134"
+      },
+      "discriminant": "retail_38",
+      "rule": "ccnl/terziario-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Large stores and supermarkets 38 hours using 56+16 paid leave hours. Collect a specific test."
+    },
+    {
+      "id": "working_time_telework_meetings",
+      "institute": "working_time",
+      "variant": "telework_meetings",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Allegato 8, art. 6"
+      },
+      "discriminant": "telework_meetings",
+      "rule": "ccnl/terziario-confesercenti:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count teleworker attendance at employer meetings as paid working hours. Collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 189"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/terziario-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use apprentice injury 80/90 percent rates for later intervals. Collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_comporto_180",
+      "institute": "workplace_injury",
+      "variant": "comporto_180",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 188"
+      },
+      "discriminant": "comporto_180",
+      "rule": "ccnl/terziario-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track separate 180-day injury and sickness job-protection limits. Collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_sales_insurance",
+      "institute": "workplace_injury",
+      "variant": "sales_insurance",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Protocollo operatori vendita art. 12"
+      },
+      "discriminant": "sales_insurance",
+      "rule": "ccnl/terziario-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cover insurance capital EUR 27,500 death and EUR 37,500 permanent total disability, subject to later amendments. Collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_topup",
+      "institute": "workplace_injury",
+      "variant": "topup",
+      "source": {
+        "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
+        "section": "Art. 189"
+      },
+      "discriminant": "topup",
+      "rule": "ccnl/terziario-confesercenti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay event day 100 percent and employer top-up 60/90/100 percent with INAIL offsets. Collect a variant-specific test."
+    }
+  ]
 }

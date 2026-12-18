@@ -33,6 +33,7 @@ from ccnl_engine.run.types import PeriodId
 _CENT = Decimal("0.01")
 
 
+@pytest.mark.census("legno-arredamento-federlegno")
 @pytest.mark.parametrize(("month", "day"), [(10, "2026-10-04"), (11, "2026-11-01")])
 def test_a_holiday_on_the_sunday_pays_a_twenty_sixth(month: int, day: str) -> None:
     """The quota is the monthly pay of the run over 26."""

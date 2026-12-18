@@ -31,6 +31,7 @@ _SLUG = "vigilanza-privata-assiv"
 _LEVEL = (_SLUG, "4")
 
 
+@pytest.mark.census("vigilanza-privata-assiv")
 @pytest.mark.parametrize(
     ("service", "nights", "amount"),
     [("road_zone_escort", 2, "11.22"), ("fixed_watch_count_room", 3, "12.54")],
@@ -45,6 +46,7 @@ def test_each_night_pays_the_allowance_of_its_service(
     assert decision.amount == Decimal(amount)
 
 
+@pytest.mark.census("vigilanza-privata-assiv")
 def test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay() -> None:
     """30% of the monthly normale retribuzione over 26."""
     event = TravelAllowanceEvent(
@@ -59,6 +61,7 @@ def test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay() -> None:
     assert decision.inputs["daily_amount"] == Decimal("16.37")
 
 
+@pytest.mark.census("vigilanza-privata-assiv")
 @pytest.mark.parametrize(
     ("kind", "code", "multiplier"),
     [

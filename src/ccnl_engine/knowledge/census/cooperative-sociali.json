@@ -1,5 +1,1793 @@
 {
   "schema_version": 1,
   "ccnl_id": "cooperative-sociali",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_unpaid_lateness",
+      "institute": "absence",
+      "variant": "unpaid_lateness",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 41"
+      },
+      "discriminant": "unpaid_lateness",
+      "rule": "ccnl/cooperative-sociali:absence",
+      "calculation": "absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 41; implement unpaid_lateness where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_annual_26_days",
+      "institute": "annual_leave",
+      "variant": "annual_26_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 60"
+      },
+      "discriminant": "annual_26_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "annual_leave_pro_rata_and_termination",
+      "institute": "annual_leave",
+      "variant": "pro_rata_and_termination",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 60"
+      },
+      "discriminant": "pro_rata_and_termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes annual_leave_pro_rata_and_termination at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "annual_leave_probation_accrual",
+      "institute": "annual_leave",
+      "variant": "probation_accrual",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 32"
+      },
+      "discriminant": "probation_accrual",
+      "rule": "ccnl/cooperative-sociali:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 32; implement probation_accrual where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_statutory_disability_permits_no_reduction",
+      "institute": "annual_leave",
+      "variant": "statutory_disability_permits_no_reduction",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 15"
+      },
+      "discriminant": "statutory_disability_permits_no_reduction",
+      "rule": "ccnl/cooperative-sociali:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/statutory_disability_permits_no_reduction from Art. 15 with applicable eligibility and amounts; collect a specific pytest test."
+    },
+    {
+      "id": "base_salary_apprentice_18_24_36_months",
+      "institute": "base_salary",
+      "variant": "apprentice_18_24_36_months",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 28(L)"
+      },
+      "discriminant": "apprentice_18_24_36_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_apprentice_18_24_36_months at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "base_salary_apprentice_educator_and_oss",
+      "institute": "base_salary",
+      "variant": "apprentice_educator_and_oss",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 28(N)"
+      },
+      "discriminant": "apprentice_educator_and_oss",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#apprenticeship[professionalizzante_educatore_titolato_24m]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/test_cooperative_sociali_probation.py::test_the_titled_educatore_track_pays_ninety_percent_from_month_13"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "base_salary_demotion_incapacity",
+      "institute": "base_salary",
+      "variant": "demotion_incapacity",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 49"
+      },
+      "discriminant": "demotion_incapacity",
+      "rule": "ccnl/cooperative-sociali:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 49; implement demotion_incapacity where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_disadvantaged_actual_duties",
+      "institute": "base_salary",
+      "variant": "disadvantaged_actual_duties",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 2(A)"
+      },
+      "discriminant": "disadvantaged_actual_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_disadvantaged_actual_duties at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "base_salary_disadvantaged_entry_wage",
+      "institute": "base_salary",
+      "variant": "disadvantaged_entry_wage",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 2(B)(4)"
+      },
+      "discriminant": "disadvantaged_entry_wage",
+      "rule": "ccnl/cooperative-sociali:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement local-agreement entry wage and eligibility for disadvantaged persons; collect a specific test."
+    },
+    {
+      "id": "base_salary_levels_2025",
+      "institute": "base_salary",
+      "variant": "levels_2025",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 76"
+      },
+      "discriminant": "levels_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_levels_2025 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary.periods; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "base_salary_promotion_difference",
+      "institute": "base_salary",
+      "variant": "promotion_difference",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 50"
+      },
+      "discriminant": "promotion_difference",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_promotion_difference at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "base_salary_reassigned_driver",
+      "institute": "base_salary",
+      "variant": "reassigned_driver",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 45"
+      },
+      "discriminant": "reassigned_driver",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_reassigned_driver at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "base_salary_temporary_higher_duties",
+      "institute": "base_salary",
+      "variant": "temporary_higher_duties",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 48"
+      },
+      "discriminant": "temporary_higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_temporary_higher_duties at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "base_salary_territorial_graduality",
+      "institute": "base_salary",
+      "variant": "territorial_graduality",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 77(4)"
+      },
+      "discriminant": "territorial_graduality",
+      "rule": "ccnl/cooperative-sociali:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 77(4); implement territorial_graduality where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_tranche_dates",
+      "institute": "base_salary",
+      "variant": "tranche_dates",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Verbale di accordo 26 gennaio 2024"
+      },
+      "discriminant": "tranche_dates",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare 2024-02, 2024-10, 2025-10 tranche start dates by level and collect a text-specific test."
+    },
+    {
+      "id": "base_salary_transfer_preservation",
+      "institute": "base_salary",
+      "variant": "transfer_preservation",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 37(B)"
+      },
+      "discriminant": "transfer_preservation",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary_transfer_preservation at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].base_salary; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "bonus_pdr_indicator_weight_70_30_and_maximum_default",
+      "institute": "bonus_pdr",
+      "variant": "indicator_weight_70_30_and_maximum_default",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Linee guida PTR"
+      },
+      "discriminant": "indicator_weight_70_30_and_maximum_default",
+      "rule": "ccnl/cooperative-sociali:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Linee guida PTR; implement indicator_weight_70_30_and_maximum_default where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_negative_result_and_tfr_exclusion",
+      "institute": "bonus_pdr",
+      "variant": "negative_result_and_tfr_exclusion",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 10(B-C)"
+      },
+      "discriminant": "negative_result_and_tfr_exclusion",
+      "rule": "ccnl/cooperative-sociali:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement negative-result exemption, no TFR inclusion and possible negotiated relief; collect test."
+    },
+    {
+      "id": "bonus_pdr_performance_indicators",
+      "institute": "bonus_pdr",
+      "variant": "performance_indicators",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Linee guida PTR"
+      },
+      "discriminant": "performance_indicators",
+      "rule": "ccnl/cooperative-sociali:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Linee guida PTR; implement performance_indicators where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_proportional_hours",
+      "institute": "bonus_pdr",
+      "variant": "proportional_hours",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 10(B-C)"
+      },
+      "discriminant": "proportional_hours",
+      "rule": "ccnl/cooperative-sociali:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pro-rata worked hours plus workplace injury and mandatory maternity absences; collect test."
+    },
+    {
+      "id": "bonus_pdr_territorial",
+      "institute": "bonus_pdr",
+      "variant": "territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 10(B-C)"
+      },
+      "discriminant": "territorial",
+      "rule": "ccnl/cooperative-sociali:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement territorial PTR with territorial agreement inputs, incremental performance and welfare election; collect test."
+    },
+    {
+      "id": "bonus_pdr_transfer_proration_and_territorial_agreement",
+      "institute": "bonus_pdr",
+      "variant": "transfer_proration_and_territorial_agreement",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Linee guida PTR"
+      },
+      "discriminant": "transfer_proration_and_territorial_agreement",
+      "rule": "ccnl/cooperative-sociali:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Linee guida PTR; implement transfer_proration_and_territorial_agreement where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "cash_allowance_30_99",
+      "institute": "cash_allowance",
+      "variant": "cash_30_99",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 81"
+      },
+      "discriminant": "cash_30_99",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: cash_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "contractual_service_contribution_employee_0_1",
+      "institute": "contractual_service_contribution",
+      "variant": "employee_0_1",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Disposizione finale"
+      },
+      "discriminant": "employee_0_1",
+      "rule": "ccnl/cooperative-sociali:contractual_service_contribution",
+      "calculation": "contractual_service_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Disposizione finale; implement employee_0_1 where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "contractual_service_contribution_employer_by_association",
+      "institute": "contractual_service_contribution",
+      "variant": "employer_by_association",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Disposizione finale"
+      },
+      "discriminant": "employer_by_association",
+      "rule": "ccnl/cooperative-sociali:contractual_service_contribution",
+      "calculation": "contractual_service_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Disposizione finale; implement employer_by_association where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "cooperative_member_pay_assembly_optional_distribution",
+      "institute": "cooperative_member_pay",
+      "variant": "assembly_optional_distribution",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 142/2001 Art. 3(2)"
+      },
+      "discriminant": "assembly_optional_distribution",
+      "rule": "ccnl/cooperative-sociali:cooperative_member_pay",
+      "calculation": "cooperative_member_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine applicability to worker-members, implement optional decision-specific payment or exclusion and collect a test."
+    },
+    {
+      "id": "cooperative_member_pay_crisis_plan_temporary_cut",
+      "institute": "cooperative_member_pay",
+      "variant": "crisis_plan_temporary_cut",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 142/2001 Art. 6(1)(d)"
+      },
+      "discriminant": "crisis_plan_temporary_cut",
+      "rule": "ccnl/cooperative-sociali:cooperative_member_pay",
+      "calculation": "cooperative_member_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine applicability to worker-members, implement optional decision-specific payment or exclusion and collect a test."
+    },
+    {
+      "id": "cooperative_member_pay_national_minimum",
+      "institute": "cooperative_member_pay",
+      "variant": "national_minimum",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 142/2001 Art. 3(1)"
+      },
+      "discriminant": "national_minimum",
+      "rule": "ccnl/cooperative-sociali:cooperative_member_pay",
+      "calculation": "cooperative_member_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine applicability to worker-members, implement optional decision-specific payment or exclusion and collect a test."
+    },
+    {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 42"
+      },
+      "discriminant": "four_hours",
+      "rule": "ccnl/cooperative-sociali:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 42; implement four_hours where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "disciplinary_fine_unjustified_absence_five_percent",
+      "institute": "disciplinary_fine",
+      "variant": "unjustified_absence_five_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 42(C)"
+      },
+      "discriminant": "unjustified_absence_five_percent",
+      "rule": "ccnl/cooperative-sociali:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 42(C); implement unjustified_absence_five_percent where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_mission",
+      "institute": "expense_reimbursement",
+      "variant": "mission",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 82"
+      },
+      "discriminant": "mission",
+      "rule": "ccnl/cooperative-sociali:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 82; implement mission where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_part_time_multisite_15km",
+      "institute": "expense_reimbursement",
+      "variant": "part_time_multisite_15km",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 26(B)"
+      },
+      "discriminant": "part_time_multisite_15km",
+      "rule": "ccnl/cooperative-sociali:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 26(B); implement part_time_multisite_15km where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_personal_vehicle_territorial",
+      "institute": "expense_reimbursement",
+      "variant": "personal_vehicle_territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 46"
+      },
+      "discriminant": "personal_vehicle_territorial",
+      "rule": "ccnl/cooperative-sociali:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 46; implement personal_vehicle_territorial where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_recalled_from_leave",
+      "institute": "expense_reimbursement",
+      "variant": "recalled_from_leave",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 60"
+      },
+      "discriminant": "recalled_from_leave",
+      "rule": "ccnl/cooperative-sociali:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 60; implement recalled_from_leave where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_telework_equipment",
+      "institute": "expense_reimbursement",
+      "variant": "telework_equipment",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 30(3)"
+      },
+      "discriminant": "telework_equipment",
+      "rule": "ccnl/cooperative-sociali:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 30(3); implement telework_equipment where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "expense_reimbursement_telework_phone",
+      "institute": "expense_reimbursement",
+      "variant": "telework_phone",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 30(4)"
+      },
+      "discriminant": "telework_phone",
+      "rule": "ccnl/cooperative-sociali:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 30(4); implement telework_phone where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_accrual_july_to_june",
+      "institute": "fourteenth_month",
+      "variant": "accrual_july_to_june",
+      "source": {
+        "document_id": "legacoop-circolare-rinnovo-2024",
+        "section": "Quattordicesima mensilità"
+      },
+      "discriminant": "accrual_july_to_june",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm 2025 partial June accrual and June 2026 full rolling-year accrual; circular contains a June 2026 typo in the 2025 sentence; collect a specific test."
+    },
+    {
+      "id": "fourteenth_month_half_month_june_and_tfr",
+      "institute": "fourteenth_month",
+      "variant": "half_month_june_and_tfr",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 79bis"
+      },
+      "discriminant": "half_month_june_and_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/extra_month/test_services.py::TestStandaloneExtraRun::test_half_quattordicesima_takes_the_ccnl_fraction"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "function_allowance_additional_months_tfr",
+      "institute": "function_allowance",
+      "variant": "additional_months_tfr",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47(E)"
+      },
+      "discriminant": "additional_months_tfr",
+      "rule": "ccnl/cooperative-sociali:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 47(E); implement additional_months_tfr where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "function_allowance_disadvantaged_mentor_50",
+      "institute": "function_allowance",
+      "variant": "disadvantaged_mentor_50",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 78"
+      },
+      "discriminant": "disadvantaged_mentor_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "function_allowance_quadri_e2_f1_f2",
+      "institute": "function_allowance",
+      "variant": "quadri_e2_f1_f2",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47(E)"
+      },
+      "discriminant": "quadri_e2_f1_f2",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[E2Q,F1Q,F2Q].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_a_quadro_with_a_role_takes_both_allowances[E2Q-medico-77.47-258.23]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "maternity_compulsory_100_percent",
+      "institute": "maternity",
+      "variant": "compulsory_100_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 63"
+      },
+      "discriminant": "compulsory_100_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes maternity_compulsory_100_percent at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.maternity; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "maternity_violence_leave_statutory",
+      "institute": "maternity",
+      "variant": "violence_leave_statutory",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 62 bis"
+      },
+      "discriminant": "violence_leave_statutory",
+      "rule": "ccnl/cooperative-sociali:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 62 bis; implement violence_leave_statutory where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_ordinary_and_guard",
+      "institute": "night_work",
+      "variant": "ordinary_and_guard",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 54"
+      },
+      "discriminant": "ordinary_and_guard",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_cooperative_sociali_night.py::test_nights_are_paid_by_their_length"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "on_call_remote_hour_1_55",
+      "institute": "on_call",
+      "variant": "remote_hour_1_55",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 58"
+      },
+      "discriminant": "remote_hour_1_55",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.standby_rules.turn_rate",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "on_call_residential_monthly_77_47",
+      "institute": "on_call",
+      "variant": "residential_monthly_77_47",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 57"
+      },
+      "discriminant": "residential_monthly_77_47",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_cooperative_sociali_fixed_elements.py::test_february_2026_fixed_elements_are_paid_only_to_eligible_roles"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "on_call_residential_night_20",
+      "institute": "on_call",
+      "variant": "residential_night_20",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 57"
+      },
+      "discriminant": "residential_night_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.standby_rules.night_rate",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "overtime_day_night_holiday",
+      "institute": "overtime",
+      "variant": "day_night_holiday",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 53"
+      },
+      "discriminant": "day_night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes overtime_day_night_holiday at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.overtime_bands; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "overtime_flexibility_unrecovered",
+      "institute": "overtime",
+      "variant": "flexibility_unrecovered",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 52"
+      },
+      "discriminant": "flexibility_unrecovered",
+      "rule": "ccnl/cooperative-sociali:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 52; implement flexibility_unrecovered where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_on_call_callout",
+      "institute": "overtime",
+      "variant": "on_call_callout",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 58"
+      },
+      "discriminant": "on_call_callout",
+      "rule": "ccnl/cooperative-sociali:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 58; implement on_call_callout where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_telework_authorized",
+      "institute": "overtime",
+      "variant": "telework_authorized",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 30(6)"
+      },
+      "discriminant": "telework_authorized",
+      "rule": "ccnl/cooperative-sociali:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 30(6); implement telework_authorized where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_four_days",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_four_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 60"
+      },
+      "discriminant": "abolished_holidays_four_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "paid_leave_apprentice_training",
+      "institute": "paid_leave",
+      "variant": "apprentice_training",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 28(G)"
+      },
+      "discriminant": "apprentice_training",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 28(G); implement apprentice_training where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_bereavement_two_days",
+      "institute": "paid_leave",
+      "variant": "bereavement_two_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 66"
+      },
+      "discriminant": "bereavement_two_days",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 66; implement bereavement_two_days where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_blood_donation",
+      "institute": "paid_leave",
+      "variant": "blood_donation",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 65"
+      },
+      "discriminant": "blood_donation",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 65; implement blood_donation where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_elected_councillor",
+      "institute": "paid_leave",
+      "variant": "elected_councillor",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 300/1970 Art. 32"
+      },
+      "discriminant": "elected_councillor",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory variant and eligibility under CCNL cross-reference; collect a specific pytest test."
+    },
+    {
+      "id": "paid_leave_marriage_15_days",
+      "institute": "paid_leave",
+      "variant": "marriage_15_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 62"
+      },
+      "discriminant": "marriage_15_days",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 62; implement marriage_15_days where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_night_worker_26h",
+      "institute": "paid_leave",
+      "variant": "night_worker_26h",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 54"
+      },
+      "discriminant": "night_worker_26h",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles1-rol1]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "paid_leave_november_fourth_company_option",
+      "institute": "paid_leave",
+      "variant": "november_fourth_company_option",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 9(C)(2)"
+      },
+      "discriminant": "november_fourth_company_option",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreed conversion of 4 November pay into paid leave; collect a test."
+    },
+    {
+      "id": "paid_leave_professional_training_100h",
+      "institute": "paid_leave",
+      "variant": "professional_training_100h",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 70"
+      },
+      "discriminant": "professional_training_100h",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 70; implement professional_training_100h where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_rls_headcount_12_30_40h",
+      "institute": "paid_leave",
+      "variant": "rls_headcount_12_30_40h",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Protocollo sicurezza 1995, punto 5"
+      },
+      "discriminant": "rls_headcount_12_30_40h",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual paid RLS hours 12/30/40 by headcount, role and overlap with RSU; collect a specific test."
+    },
+    {
+      "id": "paid_leave_study_exam_150h",
+      "institute": "paid_leave",
+      "variant": "study_exam_150h",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 69"
+      },
+      "discriminant": "study_exam_150h",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 69; implement study_exam_150h where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_assembly_12h",
+      "institute": "paid_leave",
+      "variant": "union_assembly_12h",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 20"
+      },
+      "discriminant": "union_assembly_12h",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_assembly_12h from Art. 20 with applicable eligibility and amounts; collect a specific pytest test."
+    },
+    {
+      "id": "paid_leave_union_representative_headcount_minima",
+      "institute": "paid_leave",
+      "variant": "union_representative_headcount_minima",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 300/1970 Art. 23"
+      },
+      "discriminant": "union_representative_headcount_minima",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory variant and eligibility under CCNL cross-reference; collect a specific pytest test."
+    },
+    {
+      "id": "paid_leave_union_representatives",
+      "institute": "paid_leave",
+      "variant": "union_representatives",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Arts. 17-18"
+      },
+      "discriminant": "union_representatives",
+      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/union_representatives from Arts. 17-18 with applicable eligibility and amounts; collect a specific pytest test."
+    },
+    {
+      "id": "part_time_elastic_duration_gt30",
+      "institute": "part_time",
+      "variant": "elastic_duration_gt30",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 26(E)"
+      },
+      "discriminant": "elastic_duration_gt30",
+      "rule": "ccnl/cooperative-sociali:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 26(E); implement elastic_duration_gt30 where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_schedule_gt30",
+      "institute": "part_time",
+      "variant": "elastic_schedule_gt30",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 26(D)"
+      },
+      "discriminant": "elastic_schedule_gt30",
+      "rule": "ccnl/cooperative-sociali:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 26(D); implement elastic_schedule_gt30 where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_supplemental_27_percent",
+      "institute": "part_time",
+      "variant": "supplemental_27_percent",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 26(C)"
+      },
+      "discriminant": "supplemental_27_percent",
+      "rule": "ccnl/cooperative-sociali:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 26(C); implement supplemental_27_percent where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "professional_allowance_health_profiles_and_director",
+      "institute": "professional_allowance",
+      "variant": "health_profiles_and_director",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 78"
+      },
+      "discriminant": "health_profiles_and_director",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: professional_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_cooperative_sociali_quadri.py::test_a_quadro_with_a_role_takes_both_allowances[F2Q-direttore-232.41-232.41]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "seniority_apprentice_no_accrual",
+      "institute": "seniority",
+      "variant": "apprentice_no_accrual",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 28(I)"
+      },
+      "discriminant": "apprentice_no_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes seniority_apprentice_no_accrual at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.apprentice_amount; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "seniority_five_biennial_steps",
+      "institute": "seniority",
+      "variant": "five_biennial_steps",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 80"
+      },
+      "discriminant": "five_biennial_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes seniority_five_biennial_steps at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "seniority_military_service",
+      "institute": "seniority",
+      "variant": "military_service",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 64"
+      },
+      "discriminant": "military_service",
+      "rule": "ccnl/cooperative-sociali:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 64; implement military_service where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_monthly_amounts_by_level_and_promotion",
+      "institute": "seniority",
+      "variant": "monthly_amounts_by_level_and_promotion",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 80"
+      },
+      "discriminant": "monthly_amounts_by_level_and_promotion",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Text 0 p. 111 lists C3 at € 20,63, but src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.seniority_increments.amount_by_level.C3 is € 20,66. Correct this conflict, independently verify all other levels and promotion behavior, and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_transfer_preservation",
+      "institute": "seniority",
+      "variant": "transfer_preservation",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 37(B)"
+      },
+      "discriminant": "transfer_preservation",
+      "rule": "ccnl/cooperative-sociali:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 37(B); implement transfer_preservation where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "shift_work_rotating_10",
+      "institute": "shift_work",
+      "variant": "rotating_10",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 56"
+      },
+      "discriminant": "rotating_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_cooperative_sociali_night.py::test_custody_and_shift_hours_take_ten_percent_of_the_hourly_pay"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "sickness_100_percent_to_180_days",
+      "institute": "sickness",
+      "variant": "full_pay_to_180_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 71"
+      },
+      "discriminant": "full_pay_to_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sickness_100_percent_to_180_days at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "sickness_apprentice_probation_inps",
+      "institute": "sickness",
+      "variant": "apprentice_probation_inps",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 28(M)"
+      },
+      "discriminant": "apprentice_probation_inps",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sickness_rules.after_probation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/test_cooperative_sociali_probation.py::test_the_prova_has_the_inps_share_alone[period0-expected0]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "social_contributions_disadvantaged_exempt_and_detained_reduced",
+      "institute": "social_contributions",
+      "variant": "disadvantaged_exempt_and_detained_reduced",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 381/1991 Art. 4(3–3-bis)"
+      },
+      "discriminant": "disadvantaged_exempt_and_detained_reduced",
+      "rule": "ccnl/cooperative-sociali:social_contributions",
+      "calculation": "social_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check statutory social-cooperative eligible worker exemption and separate detention reduced rates by ministerial decree; collect a specific scenario."
+    },
+    {
+      "id": "social_contributions_member_ristorno_excluded",
+      "institute": "social_contributions",
+      "variant": "member_ristorno_excluded",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 142/2001 Art. 4(2)"
+      },
+      "discriminant": "member_ristorno_excluded",
+      "rule": "ccnl/cooperative-sociali:social_contributions",
+      "calculation": "social_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine applicability to worker-members, implement optional decision-specific payment or exclusion and collect a test."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 60"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sunday_holiday_november_fourth at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "sunday_holiday_public_holidays_and_restday_1_26",
+      "institute": "sunday_holiday",
+      "variant": "public_holidays_and_restday_1_26",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 59"
+      },
+      "discriminant": "public_holidays_and_restday_1_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sunday_holiday_public_holidays_and_restday_1_26 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "sunday_holiday_sunday_15",
+      "institute": "sunday_holiday",
+      "variant": "sunday_15",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 55"
+      },
+      "discriminant": "sunday_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sunday_holiday_sunday_15 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.time_supplements.supplement_bands; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "supplementary_health_employer_10_month_2025",
+      "institute": "supplementary_health",
+      "variant": "employer_10_month_2025",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 87"
+      },
+      "discriminant": "employer_10_month_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.health_funds[0]",
+      "calculation": "src/ccnl_engine: supplementary_health",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes supplementary_health_employer_10_month_2025 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.health_funds[0]; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "supplementary_pension_employer_employee_tfr",
+      "institute": "supplementary_pension",
+      "variant": "employer_employee_tfr",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 86"
+      },
+      "discriminant": "employer_employee_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds[0]",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes supplementary_pension_employer_employee_tfr at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.employer_funds[0]; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "supplementary_pension_enrollment_fee_10",
+      "institute": "supplementary_pension",
+      "variant": "enrollment_fee_10",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 86"
+      },
+      "discriminant": "enrollment_fee_10",
+      "rule": "ccnl/cooperative-sociali:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 86; implement enrollment_fee_10 where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_transfer_continuity",
+      "institute": "supplementary_pension",
+      "variant": "transfer_continuity",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 86"
+      },
+      "discriminant": "transfer_continuity",
+      "rule": "ccnl/cooperative-sociali:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 86; implement transfer_continuity where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "suspension_unpaid",
+      "institute": "suspension",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 42"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/cooperative-sociali:suspension",
+      "calculation": "suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 42; implement unpaid where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_dismissal_for_cause",
+      "institute": "termination_notice",
+      "variant": "dismissal_for_cause",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 42(E)"
+      },
+      "discriminant": "dismissal_for_cause",
+      "rule": "ccnl/cooperative-sociali:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 42(E); implement dismissal_for_cause where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 33"
+      },
+      "discriminant": "indemnity",
+      "rule": "ccnl/cooperative-sociali:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 33; implement indemnity where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_levels_upto_three_years_and_over",
+      "institute": "termination_notice",
+      "variant": "levels_upto_three_years_and_over",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 33"
+      },
+      "discriminant": "levels_upto_three_years_and_over",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-cooperative-sociali-F1Q-37-0-120-None]"
+      ],
+      "remediation": "Recheck the linked test and bundle values when the text changes"
+    },
+    {
+      "id": "termination_tfr_probation_accrual",
+      "institute": "termination_tfr",
+      "variant": "probation_accrual",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 32"
+      },
+      "discriminant": "probation_accrual",
+      "rule": "ccnl/cooperative-sociali:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 32; implement probation_accrual where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_statutory",
+      "institute": "termination_tfr",
+      "variant": "statutory",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 35"
+      },
+      "discriminant": "statutory",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes termination_tfr_statutory at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.notice; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "thirteenth_month_annual_and_prorata",
+      "institute": "thirteenth_month",
+      "variant": "annual_and_prorata",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 79"
+      },
+      "discriminant": "annual_and_prorata",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes thirteenth_month_annual_and_prorata at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.additional_months; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "thirteenth_month_probation_accrual",
+      "institute": "thirteenth_month",
+      "variant": "probation_accrual",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 32"
+      },
+      "discriminant": "probation_accrual",
+      "rule": "ccnl/cooperative-sociali:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 32; implement probation_accrual where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "time_bank_territorial_balance_and_premiums",
+      "institute": "time_bank",
+      "variant": "territorial_balance_and_premiums",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Linee guida Banca Ore"
+      },
+      "discriminant": "territorial_balance_and_premiums",
+      "rule": "ccnl/cooperative-sociali:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement negotiated territorial time-bank balances and premium settlement; collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_stay_territorial",
+      "institute": "travel_allowance",
+      "variant": "stay_territorial",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 83"
+      },
+      "discriminant": "stay_territorial",
+      "rule": "ccnl/cooperative-sociali:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 83; implement stay_territorial where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_dues_delegated_deduction",
+      "institute": "union_dues",
+      "variant": "delegated_deduction",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 22"
+      },
+      "discriminant": "delegated_deduction",
+      "rule": "ccnl/cooperative-sociali:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/delegated_deduction from Art. 22 with applicable eligibility and amounts; collect a specific pytest test."
+    },
+    {
+      "id": "unpaid_leave_driving_licence_nine_months",
+      "institute": "unpaid_leave",
+      "variant": "driving_licence_nine_months",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 45"
+      },
+      "discriminant": "driving_licence_nine_months",
+      "rule": "ccnl/cooperative-sociali:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 45; implement driving_licence_nine_months where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_personal_38h",
+      "institute": "unpaid_leave",
+      "variant": "personal_38h",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 61"
+      },
+      "discriminant": "personal_38h",
+      "rule": "ccnl/cooperative-sociali:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 61; implement personal_38h where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_personal_six_months",
+      "institute": "unpaid_leave",
+      "variant": "personal_six_months",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 67"
+      },
+      "discriminant": "personal_six_months",
+      "rule": "ccnl/cooperative-sociali:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 67; implement personal_six_months where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_public_office_mandate",
+      "institute": "unpaid_leave",
+      "variant": "public_office_mandate",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 300/1970 Art. 31"
+      },
+      "discriminant": "public_office_mandate",
+      "rule": "ccnl/cooperative-sociali:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory variant and eligibility under CCNL cross-reference; collect a specific pytest test."
+    },
+    {
+      "id": "unpaid_leave_union_official_8_days",
+      "institute": "unpaid_leave",
+      "variant": "union_official_8_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "L. 300/1970 Art. 24"
+      },
+      "discriminant": "union_official_8_days",
+      "rule": "ccnl/cooperative-sociali:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory variant and eligibility under CCNL cross-reference; collect a specific pytest test."
+    },
+    {
+      "id": "unpaid_leave_voting_nonresident_one_day",
+      "institute": "unpaid_leave",
+      "variant": "voting_nonresident_one_day",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 68"
+      },
+      "discriminant": "voting_nonresident_one_day",
+      "rule": "ccnl/cooperative-sociali:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 68; implement voting_nonresident_one_day where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_apprentice_eligible_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_eligible_levels",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 28(B)"
+      },
+      "discriminant": "apprentice_eligible_levels",
+      "rule": "ccnl/cooperative-sociali:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 28(B); implement apprentice_eligible_levels where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_areas_a_b",
+      "institute": "worker_category",
+      "variant": "areas_a_b",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47"
+      },
+      "discriminant": "areas_a_b",
+      "rule": "ccnl/cooperative-sociali:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 47; implement areas_a_b where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_areas_c_d",
+      "institute": "worker_category",
+      "variant": "areas_c_d",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47"
+      },
+      "discriminant": "areas_c_d",
+      "rule": "ccnl/cooperative-sociali:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 47; implement areas_c_d where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_educator_d2_2026",
+      "institute": "worker_category",
+      "variant": "educator_d2_2026",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47"
+      },
+      "discriminant": "educator_d2_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[D2]",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes worker_category_educator_d2_2026 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#levels[D2]; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "worker_category_profiles_a_b",
+      "institute": "worker_category",
+      "variant": "profiles_a_b",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47"
+      },
+      "discriminant": "profiles_a_b",
+      "rule": "ccnl/cooperative-sociali:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 47; implement profiles_a_b where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_profiles_c_d_e",
+      "institute": "worker_category",
+      "variant": "profiles_c_d_e",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47"
+      },
+      "discriminant": "profiles_c_d_e",
+      "rule": "ccnl/cooperative-sociali:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 47; implement profiles_c_d_e where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_profiles_f",
+      "institute": "worker_category",
+      "variant": "profiles_f",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 47"
+      },
+      "discriminant": "profiles_f",
+      "rule": "ccnl/cooperative-sociali:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 47; implement profiles_f where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_divisor_165",
+      "institute": "working_hours",
+      "variant": "divisor_165",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 75"
+      },
+      "discriminant": "divisor_165",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes working_hours_divisor_165 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "working_hours_dressing_15min",
+      "institute": "working_hours",
+      "variant": "dressing_15min",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 85"
+      },
+      "discriminant": "dressing_15min",
+      "rule": "ccnl/cooperative-sociali:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 85; implement dressing_15min where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_hourly_divisor_165",
+      "institute": "working_hours",
+      "variant": "hourly_divisor_165",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 51"
+      },
+      "discriminant": "hourly_divisor_165",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes working_hours_hourly_divisor_165 at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#parameters.hourly_divisor; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "working_hours_weekly_38",
+      "institute": "working_hours",
+      "variant": "weekly_38",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 51"
+      },
+      "discriminant": "weekly_38",
+      "rule": "ccnl/cooperative-sociali:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 51; implement weekly_38 where missing; collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_100_percent_to_180_days",
+      "institute": "workplace_injury",
+      "variant": "full_pay_to_180_days",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 72"
+      },
+      "discriminant": "full_pay_to_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes workplace_injury_100_percent_to_180_days at src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.insured_absence.injury; collect a variant-specific test and confirm text values."
+    },
+    {
+      "id": "workplace_injury_retention_and_seniority",
+      "institute": "workplace_injury",
+      "variant": "retention_and_seniority",
+      "source": {
+        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "section": "Art. 72"
+      },
+      "discriminant": "retention_and_seniority",
+      "rule": "ccnl/cooperative-sociali:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle against Art. 72; implement retention_and_seniority where missing; collect a variant-specific pytest node."
+    }
+  ]
 }

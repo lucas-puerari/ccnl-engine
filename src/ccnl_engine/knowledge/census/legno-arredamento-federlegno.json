@@ -1,5 +1,3995 @@
 {
   "schema_version": 1,
   "ccnl_id": "legno-arredamento-federlegno",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "altea_15_monthly_and_family_deduction_2020",
+      "institute": "altea_15_monthly_and_family_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 57-bis"
+      },
+      "discriminant": "Employer 15 monthly for 12 pay periods; dependent premiums withheld on enrollment.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_altea_15_monthly_and_family",
+      "calculation": "2020_altea_15_monthly_and_family",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Employer 15 monthly for 12 pay periods; dependent premiums withheld on enrollment. and collect specific test."
+    },
+    {
+      "id": "altea_employer_15_monthly_2018",
+      "institute": "altea_employer_15_monthly",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 57-bis"
+      },
+      "discriminant": "Employer €15 for 12 months; optional dependent family paycheck deduction.",
+      "rule": "ccnl/legno-arredamento-federlegno:altea_employer_15_monthly",
+      "calculation": "altea_employer_15_monthly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Employer €15 for 12 months; optional dependent family paycheck deduction. and collect specific test."
+    },
+    {
+      "id": "annual_leave_accrual_and_payout",
+      "institute": "annual_leave",
+      "variant": "accrual_and_payout",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 32"
+      },
+      "discriminant": "accrual_and_payout",
+      "rule": "ccnl/legno-arredamento-federlegno:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/accrual_and_payout per Art. 32 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_apprentice_age",
+      "institute": "annual_leave",
+      "variant": "apprentice_age",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 124"
+      },
+      "discriminant": "apprentice_age",
+      "rule": "ccnl/legno-arredamento-federlegno:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/apprentice_age per Art. 124 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_four_weeks",
+      "institute": "annual_leave",
+      "variant": "four_weeks",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 32"
+      },
+      "discriminant": "four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for annual_leave_four_weeks; recheck source values."
+    },
+    {
+      "id": "annual_leave_illness_hospital_interrupt",
+      "institute": "annual_leave",
+      "variant": "illness_hospital_interrupt",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 49"
+      },
+      "discriminant": "illness_hospital_interrupt",
+      "rule": "ccnl/legno-arredamento-federlegno:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/illness_hospital_interrupt per Art. 49 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_piecework_average",
+      "institute": "annual_leave",
+      "variant": "piecework_average",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 32"
+      },
+      "discriminant": "piecework_average",
+      "rule": "ccnl/legno-arredamento-federlegno:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/piecework_average per Art. 32 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprentice_higher_education_levels_training_2016",
+      "institute": "apprentice_higher_education_levels_training",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Advanced apprenticeship"
+      },
+      "discriminant": "Above-year duration underclassification two levels then one; 10% internal training, no pay external training.",
+      "rule": "ccnl/legno-arredamento-federlegno:apprentice_higher_education_levels_training",
+      "calculation": "apprentice_higher_education_levels_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Above-year duration underclassification two levels then one; 10% internal training, no pay external training. and collect specific test."
+    },
+    {
+      "id": "apprentice_notice_at_current_level_2016",
+      "institute": "apprentice_notice_at_current_level",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "General apprenticeship"
+      },
+      "discriminant": "Notice on termination uses apprentice category at termination.",
+      "rule": "ccnl/legno-arredamento-federlegno:apprentice_notice_at_current_level",
+      "calculation": "apprentice_notice_at_current_level",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Notice on termination uses apprentice category at termination. and collect specific test."
+    },
+    {
+      "id": "apprentice_prior_service_seniority_2016",
+      "institute": "apprentice_prior_service_seniority",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "General apprenticeship"
+      },
+      "discriminant": "Prior service with same duties and <=12 month gap counts; accrues seniority increments.",
+      "rule": "ccnl/legno-arredamento-federlegno:apprentice_prior_service_seniority",
+      "calculation": "apprentice_prior_service_seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Prior service with same duties and <=12 month gap counts; accrues seniority increments. and collect specific test."
+    },
+    {
+      "id": "apprentice_professional_24_or_36_months_2016",
+      "institute": "apprentice_professional_24_or_36_months",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Part VII"
+      },
+      "discriminant": "AE2 24 months (10+10+4); other destination levels 36 (12+12+12).",
+      "rule": "ccnl/legno-arredamento-federlegno:apprentice_professional_24_or_36_months",
+      "calculation": "apprentice_professional_24_or_36_months",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement AE2 24 months (10+10+4); other destination levels 36 (12+12+12). and collect specific test."
+    },
+    {
+      "id": "apprentice_professional_midpoint_period_3_2016",
+      "institute": "apprentice_professional_midpoint_period_3",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Part VII"
+      },
+      "discriminant": "First period two levels below, second one level below, third one level below with midpoint pay; AE2 special rule.",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#apprenticeship",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_federlegno_midpoint.py::test_ae3_to_ae4_third_period_averages_all_tabular_components"
+      ],
+      "remediation": "Test verifies midpoint for AE3 to AE4 only; independently validate each destination and period length."
+    },
+    {
+      "id": "apprentice_professional_paid_training_2016",
+      "institute": "apprentice_professional_paid_training",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Part VII"
+      },
+      "discriminant": "120 paid training hours per year, reduced to 80 for relevant post-compulsory qualification.",
+      "rule": "ccnl/legno-arredamento-federlegno:apprentice_professional_paid_training",
+      "calculation": "apprentice_professional_paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 120 paid training hours per year, reduced to 80 for relevant post-compulsory qualification. and collect specific test."
+    },
+    {
+      "id": "apprentice_qualification_percent_55_60_65_70_2016",
+      "institute": "apprentice_qualification_percent_55_60_65_70",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Qualification apprenticeship"
+      },
+      "discriminant": "55/60/65/70 percent by year; in-house training 10%, external training unpaid.",
+      "rule": "ccnl/legno-arredamento-federlegno:apprentice_qualification_percent_55_60_65_70",
+      "calculation": "apprentice_qualification_percent_55_60_65_70",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 55/60/65/70 percent by year; in-house training 10%, external training unpaid. and collect specific test."
+    },
+    {
+      "id": "apprenticeship_absence_extension",
+      "institute": "apprenticeship",
+      "variant": "absence_extension",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 129"
+      },
+      "discriminant": "absence_extension",
+      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/absence_extension per Art. 129 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_legacy_contingency_edr",
+      "institute": "apprenticeship",
+      "variant": "legacy_contingency_edr",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 122"
+      },
+      "discriminant": "legacy_contingency_edr",
+      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/legacy_contingency_edr per Art. 122 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_legacy_percentages",
+      "institute": "apprenticeship",
+      "variant": "legacy_percentages",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 122"
+      },
+      "discriminant": "legacy_percentages",
+      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/legacy_percentages per Art. 122 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_legacy_term_levels",
+      "institute": "apprenticeship",
+      "variant": "legacy_term_levels",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 121"
+      },
+      "discriminant": "legacy_term_levels",
+      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/legacy_term_levels per Art. 121 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_professionalising_level_steps",
+      "institute": "apprenticeship",
+      "variant": "professionalising_level_steps",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VII"
+      },
+      "discriminant": "professionalising_level_steps",
+      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/professionalising_level_steps per Parte VII and collect a variant-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_professionalising_qualification_shortening",
+      "institute": "apprenticeship",
+      "variant": "professionalising_qualification_shortening",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VII"
+      },
+      "discriminant": "professionalising_qualification_shortening",
+      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/professionalising_qualification_shortening per Parte VII and collect a variant-specific pytest node."
+    },
+    {
+      "id": "arco_assembly_eight_paid_hours_2020",
+      "institute": "arco_assembly_eight_paid_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 57"
+      },
+      "discriminant": "Eight paid hours for fund assembly member.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_arco_assembly_eight_paid",
+      "calculation": "2020_arco_assembly_eight_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Eight paid hours for fund assembly member. and collect specific test."
+    },
+    {
+      "id": "arco_contribution_employer_2_1pct_2019",
+      "institute": "arco_contribution_employer_2_1pct",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 57"
+      },
+      "discriminant": "Employer 2.10% from 2019 on TFR base; worker remains 1.30% from 2013.",
+      "rule": "ccnl/legno-arredamento-federlegno:arco_contribution_employer_2_1pct",
+      "calculation": "arco_contribution_employer_2_1pct",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Employer 2.10% from 2019 on TFR base; worker remains 1.30% from 2013. and collect specific test."
+    },
+    {
+      "id": "arco_employer_2_3pct_from_2022_2020",
+      "institute": "arco_employer_2_3pct_from_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 57"
+      },
+      "discriminant": "Employer Arco 2.30% TFR base since Jan 2022, employee 1.30% unchanged.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_arco_employer_2_3pct_from",
+      "calculation": "2020_arco_employer_2_3pct_from",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Employer Arco 2.30% TFR base since Jan 2022, employee 1.30% unchanged. and collect specific test."
+    },
+    {
+      "id": "banked_hours_settlement_2016",
+      "institute": "banked_hours_settlement",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 25"
+      },
+      "discriminant": "Year-end elected cash-out and mandatory payout of unused hours in following year.",
+      "rule": "ccnl/legno-arredamento-federlegno:banked_hours_settlement",
+      "calculation": "banked_hours_settlement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Year-end elected cash-out and mandatory payout of unused hours in following year. and collect specific test."
+    },
+    {
+      "id": "base_salary_composition_contingency",
+      "institute": "base_salary",
+      "variant": "composition_contingency",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 37"
+      },
+      "discriminant": "composition_contingency",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/composition_contingency per Art. 37 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_discontinuous_monthly_formula",
+      "institute": "base_salary",
+      "variant": "discontinuous_monthly_formula",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 22"
+      },
+      "discriminant": "discontinuous_monthly_formula",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/discontinuous_monthly_formula per Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_forestry_new_hire_90pct_18months",
+      "institute": "base_salary",
+      "variant": "forestry_new_hire_90pct_18months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 2"
+      },
+      "discriminant": "forestry_new_hire_90pct_18months",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/forestry_new_hire_90pct_18months per Parte VIII, Art. 2 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_impiegati_components",
+      "institute": "base_salary",
+      "variant": "impiegati_components",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 112"
+      },
+      "discriminant": "impiegati_components",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/impiegati_components per Art. 112 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_impiegati_hourly_174",
+      "institute": "base_salary",
+      "variant": "impiegati_hourly_174",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 112"
+      },
+      "discriminant": "impiegati_hourly_174",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for base_salary_impiegati_hourly_174; recheck source values."
+    },
+    {
+      "id": "base_salary_intermedi_composition",
+      "institute": "base_salary",
+      "variant": "intermedi_composition",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 96"
+      },
+      "discriminant": "intermedi_composition",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/intermedi_composition per Art. 96 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_intermedi_hourly_174",
+      "institute": "base_salary",
+      "variant": "intermedi_hourly_174",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 96"
+      },
+      "discriminant": "intermedi_hourly_174",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for base_salary_intermedi_hourly_174; recheck source values."
+    },
+    {
+      "id": "base_salary_intermedi_probation_minimum",
+      "institute": "base_salary",
+      "variant": "intermedi_probation_minimum",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 84"
+      },
+      "discriminant": "intermedi_probation_minimum",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/intermedi_probation_minimum per Art. 84 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_jan_2027_increase_39_as1",
+      "institute": "base_salary",
+      "variant": "jan_2027_increase_39_as1",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Trattamento economico"
+      },
+      "discriminant": "jan_2027_increase_39_as1",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[AS1].base_salary.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_legno_2026_renewal.py::test_the_39_euro_of_january_2027[AS1-1767.95]"
+      ],
+      "remediation": "Recheck the linked test against the cited page when the text changes."
+    },
+    {
+      "id": "base_salary_january_2025_all_levels_payable_until_aug_2026",
+      "institute": "base_salary",
+      "variant": "january_2025_all_levels_payable_until_aug_2026",
+      "source": {
+        "document_id": "adeguamento-2025",
+        "section": "Minimi dal 01-01-2025"
+      },
+      "discriminant": "january_2025_all_levels_payable_until_aug_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for base_salary_january_2025_all_levels_payable_until_aug_2026; recheck source values."
+    },
+    {
+      "id": "base_salary_operai_hourly_174",
+      "institute": "base_salary",
+      "variant": "operai_hourly_174",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 65"
+      },
+      "discriminant": "operai_hourly_174",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for base_salary_operai_hourly_174; recheck source values."
+    },
+    {
+      "id": "base_salary_operai_monthly",
+      "institute": "base_salary",
+      "variant": "operai_monthly",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 65"
+      },
+      "discriminant": "operai_monthly",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/operai_monthly per Art. 65 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_sep_2026_increase_95_as1",
+      "institute": "base_salary",
+      "variant": "sep_2026_increase_95_as1",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Trattamento economico"
+      },
+      "discriminant": "sep_2026_increase_95_as1",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[AS1].base_salary.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for base_salary_sep_2026_increase_95_as1; recheck source values."
+    },
+    {
+      "id": "base_salary_september_2026_all_levels",
+      "institute": "base_salary",
+      "variant": "september_2026_all_levels",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Minimi dal 01-09-2026"
+      },
+      "discriminant": "september_2026_all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for base_salary_september_2026_all_levels; recheck source values."
+    },
+    {
+      "id": "base_salary_tables_reference",
+      "institute": "base_salary",
+      "variant": "tables_reference",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 35"
+      },
+      "discriminant": "tables_reference",
+      "rule": "ccnl/legno-arredamento-federlegno:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/tables_reference per Art. 35 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "bereavement_three_paid_days_2020",
+      "institute": "bereavement_three_paid_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 33"
+      },
+      "discriminant": "Three paid working days for death or grave illness of spouse or family.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_bereavement_three_paid",
+      "calculation": "2020_bereavement_three_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Three paid working days for death or grave illness of spouse or family. and collect specific test."
+    },
+    {
+      "id": "board_lodging_forestry_housing_eight_hours",
+      "institute": "board_lodging",
+      "variant": "forestry_housing_eight_hours",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 4"
+      },
+      "discriminant": "forestry_housing_eight_hours",
+      "rule": "ccnl/legno-arredamento-federlegno:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/forestry_housing_eight_hours per Parte VIII, Art. 4 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "board_lodging_isolated_location",
+      "institute": "board_lodging",
+      "variant": "isolated_location",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 108"
+      },
+      "discriminant": "isolated_location",
+      "rule": "ccnl/legno-arredamento-federlegno:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/isolated_location per Art. 108 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "bonus_lump_december_2026_100_eur",
+      "institute": "bonus_lump",
+      "variant": "december_2026_100_eur",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Trattamento economico"
+      },
+      "discriminant": "december_2026_100_eur",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_legno_2026_renewal.py::test_the_una_tantum_of_december_2026[hired4-None-100.00]"
+      ],
+      "remediation": "Recheck the linked test against the cited page when the text changes."
+    },
+    {
+      "id": "bonus_pdr_company_variable_excluded_tfr",
+      "institute": "bonus_pdr",
+      "variant": "company_variable_excluded_tfr",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 39"
+      },
+      "discriminant": "company_variable_excluded_tfr",
+      "rule": "ccnl/legno-arredamento-federlegno:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company_variable_excluded_tfr per Art. 39 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "cash_handling_impiegati_6pct",
+      "institute": "cash_handling",
+      "variant": "impiegati_6pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 113"
+      },
+      "discriminant": "impiegati_6pct",
+      "rule": "ccnl/legno-arredamento-federlegno:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling/impiegati_6pct per Art. 113 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "damage_deduction_cap_10pct",
+      "institute": "damage_deduction",
+      "variant": "cap_10pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 51"
+      },
+      "discriminant": "cap_10pct",
+      "rule": "ccnl/legno-arredamento-federlegno:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement damage_deduction/cap_10pct per Art. 51 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "damage_deduction_unreturned_tools",
+      "institute": "damage_deduction",
+      "variant": "unreturned_tools",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 52"
+      },
+      "discriminant": "unreturned_tools",
+      "rule": "ccnl/legno-arredamento-federlegno:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement damage_deduction/unreturned_tools per Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "discipline_deduction_impiegati_three_hours",
+      "institute": "discipline_deduction",
+      "variant": "impiegati_three_hours",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 115"
+      },
+      "discriminant": "impiegati_three_hours",
+      "rule": "ccnl/legno-arredamento-federlegno:discipline_deduction",
+      "calculation": "discipline_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discipline_deduction/impiegati_three_hours per Art. 115 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "discipline_deduction_intermedi_three_hours",
+      "institute": "discipline_deduction",
+      "variant": "intermedi_three_hours",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 98"
+      },
+      "discriminant": "intermedi_three_hours",
+      "rule": "ccnl/legno-arredamento-federlegno:discipline_deduction",
+      "calculation": "discipline_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discipline_deduction/intermedi_three_hours per Art. 98 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "discipline_deduction_operai_three_hour_cap",
+      "institute": "discipline_deduction",
+      "variant": "operai_three_hour_cap",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 79"
+      },
+      "discriminant": "operai_three_hour_cap",
+      "rule": "ccnl/legno-arredamento-federlegno:discipline_deduction",
+      "calculation": "discipline_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discipline_deduction/operai_three_hour_cap per Art. 79 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_no_company_agreement_8_eur",
+      "institute": "equalisation_element",
+      "variant": "no_company_agreement_8_eur",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 39"
+      },
+      "discriminant": "no_company_agreement_8_eur",
+      "rule": "ccnl/legno-arredamento-federlegno:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/no_company_agreement_8_eur per Art. 39 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_term_sick_one_third_2020",
+      "institute": "fixed_term_sick_one_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 30"
+      },
+      "discriminant": "Fixed-term sick pay/retention capped at one third of contract length, min 30 days and permanent cap.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_fixed_term_sick_one",
+      "calculation": "2020_fixed_term_sick_one",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Fixed-term sick pay/retention capped at one third of contract length, min 30 days and permanent cap. and collect specific test."
+    },
+    {
+      "id": "fixed_term_sickness_comporto_third_2016",
+      "institute": "fixed_term_sickness_comporto_third",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 30"
+      },
+      "discriminant": "Sickness entitlement for fixed-term worker is one-third contract duration, min 30 days, capped by permanent-worker limit.",
+      "rule": "ccnl/legno-arredamento-federlegno:fixed_term_sickness_comporto_third",
+      "calculation": "fixed_term_sickness_comporto_third",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Sickness entitlement for fixed-term worker is one-third contract duration, min 30 days, capped by permanent-worker limit. and collect specific test."
+    },
+    {
+      "id": "flex_hour_tiers_14_16_18_20_2020",
+      "institute": "flex_hour_tiers_14_16_18_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 19"
+      },
+      "discriminant": "Flexibility 45/80/96/112 h at 14/16/18/20 percent; 12-month recovery.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_flex_hour_tiers_14_16_18",
+      "calculation": "2020_flex_hour_tiers_14_16_18",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Flexibility 45/80/96/112 h at 14/16/18/20 percent; 12-month recovery. and collect specific test."
+    },
+    {
+      "id": "flex_unrecovered_overtime_trueup_2020",
+      "institute": "flex_unrecovered_overtime_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 19"
+      },
+      "discriminant": "Unrecovered hours paid at overtime rate less flexibility premium already advanced.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_flex_unrecovered_overtime",
+      "calculation": "2020_flex_unrecovered_overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Unrecovered hours paid at overtime rate less flexibility premium already advanced. and collect specific test."
+    },
+    {
+      "id": "flexibility_ceiling_before_overtime_2016",
+      "institute": "flexibility_ceiling_before_overtime",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 19 flexibility"
+      },
+      "discriminant": "Weekly hour banking, overtime only on reaching flexibility ceiling.",
+      "rule": "ccnl/legno-arredamento-federlegno:flexibility_ceiling_before_overtime",
+      "calculation": "flexibility_ceiling_before_overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Weekly hour banking, overtime only on reaching flexibility ceiling. and collect a variant-specific test."
+    },
+    {
+      "id": "flexibility_hour_tiers_2016",
+      "institute": "flexibility_hour_tiers",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 19"
+      },
+      "discriminant": "Four annual hour bands 45/80/96/112 at 14/16/18/20%, overtime true-up after unrecouped hours.",
+      "rule": "ccnl/legno-arredamento-federlegno:flexibility_hour_tiers",
+      "calculation": "flexibility_hour_tiers",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Four annual hour bands 45/80/96/112 at 14/16/18/20%, overtime true-up after unrecouped hours. and collect specific test."
+    },
+    {
+      "id": "flexible_hours_annual_80h",
+      "institute": "flexible_hours",
+      "variant": "annual_80h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 19"
+      },
+      "discriminant": "annual_80h",
+      "rule": "ccnl/legno-arredamento-federlegno:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexible_hours/annual_80h per Art. 19 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "flexible_hours_over_45_week_10pct",
+      "institute": "flexible_hours",
+      "variant": "over_45_week_10pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 19"
+      },
+      "discriminant": "over_45_week_10pct",
+      "rule": "ccnl/legno-arredamento-federlegno:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexible_hours/over_45_week_10pct per Art. 19 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "former_holiday_fourth_november_absorbed",
+      "institute": "former_holiday",
+      "variant": "fourth_november_absorbed",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 20"
+      },
+      "discriminant": "fourth_november_absorbed",
+      "rule": "ccnl/legno-arredamento-federlegno:former_holiday",
+      "calculation": "former_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement former_holiday/fourth_november_absorbed per Art. 20 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "function_allowance_quadri_50000_lire",
+      "institute": "function_allowance",
+      "variant": "quadri_50000_lire",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 35"
+      },
+      "discriminant": "quadri_50000_lire",
+      "rule": "ccnl/legno-arredamento-federlegno:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement function_allowance/quadri_50000_lire per Art. 35 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "guarantee_element_18_monthly_2017",
+      "institute": "guarantee_element_18_monthly",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 39.2"
+      },
+      "discriminant": "€18 per 12 months without second-level agreement or equal/higher other pay; excluded TFR and suspended during long CIG.",
+      "rule": "ccnl/legno-arredamento-federlegno:guarantee_element_18_monthly",
+      "calculation": "guarantee_element_18_monthly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €18 per 12 months without second-level agreement or equal/higher other pay; excluded TFR and suspended during long CIG. and collect specific test."
+    },
+    {
+      "id": "guarantee_pay_25_monthly_2020",
+      "institute": "guarantee_pay_25_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 39.2"
+      },
+      "discriminant": "€25 monthly for 12 pay periods if no second-level agreement or equal/higher additional compensation.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_guarantee_pay_25",
+      "calculation": "2020_guarantee_pay_25",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €25 monthly for 12 pay periods if no second-level agreement or equal/higher additional compensation. and collect specific test."
+    },
+    {
+      "id": "hazardous_work_eligible_tasks_revised",
+      "institute": "hazardous_work",
+      "variant": "eligible_tasks_revised",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 73"
+      },
+      "discriminant": "eligible_tasks_revised",
+      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
+      "calculation": "hazardous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hazardous_work/eligible_tasks_revised per Art. 73 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "hazardous_work_intermedi_8pct",
+      "institute": "hazardous_work",
+      "variant": "intermedi_8pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 90"
+      },
+      "discriminant": "intermedi_8pct",
+      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
+      "calculation": "hazardous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hazardous_work/intermedi_8pct per Art. 90 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "hazardous_work_operai_10pct",
+      "institute": "hazardous_work",
+      "variant": "operai_10pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 73"
+      },
+      "discriminant": "operai_10pct",
+      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
+      "calculation": "hazardous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hazardous_work/operai_10pct per Art. 73 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "hazardous_work_operai_10pct_2026",
+      "institute": "hazardous_work",
+      "variant": "operai_10pct_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 73"
+      },
+      "discriminant": "operai_10pct_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
+      "calculation": "hazardous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hazardous_work/operai_10pct_2026 per Art. 73 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_altea_2026_15_eur_2027_18_eur",
+      "institute": "health_fund",
+      "variant": "altea_2026_15_eur_2027_18_eur",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 57 bis"
+      },
+      "discriminant": "altea_2026_15_eur_2027_18_eur",
+      "rule": "ccnl/legno-arredamento-federlegno:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/altea_2026_15_eur_2027_18_eur per Art. 57 bis and collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_eligibility",
+      "institute": "health_fund",
+      "variant": "eligibility",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 57 bis"
+      },
+      "discriminant": "eligibility",
+      "rule": "ccnl/legno-arredamento-federlegno:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/eligibility per Art. 57 bis and collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_opt_in_8_eur",
+      "institute": "health_fund",
+      "variant": "opt_in_8_eur",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 57 bis"
+      },
+      "discriminant": "opt_in_8_eur",
+      "rule": "ccnl/legno-arredamento-federlegno:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/opt_in_8_eur per Art. 57 bis and collect a variant-specific pytest node."
+    },
+    {
+      "id": "higher_duties_impiegati_three_months",
+      "institute": "higher_duties",
+      "variant": "impiegati_three_months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 102"
+      },
+      "discriminant": "impiegati_three_months",
+      "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/impiegati_three_months per Art. 102 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "higher_duties_intermedi_three_months",
+      "institute": "higher_duties",
+      "variant": "intermedi_three_months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 86"
+      },
+      "discriminant": "intermedi_three_months",
+      "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/intermedi_three_months per Art. 86 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "higher_duties_operai",
+      "institute": "higher_duties",
+      "variant": "operai",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 68"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/operai per Art. 68 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "higher_duties_operai_40_days",
+      "institute": "higher_duties",
+      "variant": "operai_40_days",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 68"
+      },
+      "discriminant": "operai_40_days",
+      "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/operai_40_days per Art. 68 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "home_work_leave_holidays_thirteenth_22pct",
+      "institute": "home_work",
+      "variant": "leave_holidays_thirteenth_22pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 70"
+      },
+      "discriminant": "leave_holidays_thirteenth_22pct",
+      "rule": "ccnl/legno-arredamento-federlegno:home_work",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_work/leave_holidays_thirteenth_22pct per Art. 70 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "home_work_piecework_tariff",
+      "institute": "home_work",
+      "variant": "piecework_tariff",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 70"
+      },
+      "discriminant": "piecework_tariff",
+      "rule": "ccnl/legno-arredamento-federlegno:home_work",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_work/piecework_tariff per Art. 70 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "home_work_tfr_7_4pct",
+      "institute": "home_work",
+      "variant": "tfr_7_4pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 70"
+      },
+      "discriminant": "tfr_7_4pct",
+      "rule": "ccnl/legno-arredamento-federlegno:home_work",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_work/tfr_7_4pct per Art. 70 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "late_payment_interest_2_points",
+      "institute": "late_payment",
+      "variant": "interest_2_points",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 37"
+      },
+      "discriminant": "interest_2_points",
+      "rule": "ccnl/legno-arredamento-federlegno:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement late_payment/interest_2_points per Art. 37 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "marriage_civil_union_16_calendar_days_2020",
+      "institute": "marriage_civil_union_16_calendar_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 42"
+      },
+      "discriminant": "Sixteen calendar days of normal pay less insurer amount for marriage or civil union.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_marriage_civil_union_16_calendar",
+      "calculation": "2020_marriage_civil_union_16_calendar",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Sixteen calendar days of normal pay less insurer amount for marriage or civil union. and collect specific test."
+    },
+    {
+      "id": "marriage_leave_16_days",
+      "institute": "marriage_leave",
+      "variant": "days_16",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 42"
+      },
+      "discriminant": "days_16",
+      "rule": "ccnl/legno-arredamento-federlegno:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/16_days per Art. 42 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "maternity_obligatory_net_full",
+      "institute": "maternity",
+      "variant": "obligatory_net_full",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 43"
+      },
+      "discriminant": "obligatory_net_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for maternity_obligatory_net_full; recheck source values."
+    },
+    {
+      "id": "meal_allowance_existing_company_terms",
+      "institute": "meal_allowance",
+      "variant": "existing_company_terms",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 44"
+      },
+      "discriminant": "existing_company_terms",
+      "rule": "ccnl/legno-arredamento-federlegno:meal_allowance",
+      "calculation": "meal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_allowance/existing_company_terms per Art. 44 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "minimum_increase_35_from_2017",
+      "institute": "minimum_increase_35_from",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "2017 wage increase"
+      },
+      "discriminant": "€35 at parameter 100 from 1 January 2017.",
+      "rule": "ccnl/legno-arredamento-federlegno:minimum_increase_35_from",
+      "calculation": "minimum_increase_35_from",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €35 at parameter 100 from 1 January 2017. and collect specific test."
+    },
+    {
+      "id": "night_holiday_shift_30_40_2020",
+      "institute": "night_holiday_shift_30_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 26"
+      },
+      "discriminant": "Noncumulative night shift 30% and holiday shift 40%; break substitute where impossible.",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check night and holiday shift 30/40 rates and their noncumulation in payroll tests."
+    },
+    {
+      "id": "night_work_22_to_06",
+      "institute": "night_work",
+      "variant": "to_06_22",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "to_06_22",
+      "rule": "ccnl/legno-arredamento-federlegno:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/22_to_06 per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_nonshift_35pct_2026",
+      "institute": "night_work",
+      "variant": "nonshift_35pct_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27, tabella"
+      },
+      "discriminant": "nonshift_35pct_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for night_work_nonshift_35pct_2026; recheck source values."
+    },
+    {
+      "id": "night_work_nonshift_categories",
+      "institute": "night_work",
+      "variant": "nonshift_categories",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "nonshift_categories",
+      "rule": "ccnl/legno-arredamento-federlegno:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/nonshift_categories per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_daytime_28pct",
+      "institute": "overtime",
+      "variant": "daytime_28pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "daytime_28pct",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/daytime_28pct per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_daytime_30pct_2026",
+      "institute": "overtime",
+      "variant": "daytime_30pct_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27, tabella"
+      },
+      "discriminant": "daytime_30pct_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for overtime_daytime_30pct_2026; recheck source values."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 22"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/discontinuous per Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_eligibility_112_flex_hours",
+      "institute": "overtime",
+      "variant": "eligibility_112_flex_hours",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27"
+      },
+      "discriminant": "eligibility_112_flex_hours",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/eligibility_112_flex_hours per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_festive_categories",
+      "institute": "overtime",
+      "variant": "festive_categories",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "festive_categories",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/festive_categories per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_festive_night_70pct_2026",
+      "institute": "overtime",
+      "variant": "festive_night_70pct_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27, tabella"
+      },
+      "discriminant": "festive_night_70pct_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for overtime_festive_night_70pct_2026; recheck source values."
+    },
+    {
+      "id": "overtime_festive_night_categories",
+      "institute": "overtime",
+      "variant": "festive_night_categories",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "festive_night_categories",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/festive_night_categories per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_holiday_night_matrix_2020",
+      "institute": "overtime_holiday_night_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 27"
+      },
+      "discriminant": "Pre-2026 overtime day 28%, night 50%, holiday 50/60%, holiday night 60/70%; categories differ.",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare all category-specific 2020 percentage rows and collect a test for each; OCR of crossed-out table is ambiguous."
+    },
+    {
+      "id": "overtime_night_50pct",
+      "institute": "overtime",
+      "variant": "night_50pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "night_50pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for overtime_night_50pct; recheck source values."
+    },
+    {
+      "id": "overtime_premium_base",
+      "institute": "overtime",
+      "variant": "premium_base",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27"
+      },
+      "discriminant": "premium_base",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/premium_base per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_qualifying_absences",
+      "institute": "overtime",
+      "variant": "qualifying_absences",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 18"
+      },
+      "discriminant": "qualifying_absences",
+      "rule": "ccnl/legno-arredamento-federlegno:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/qualifying_absences per Art. 18 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_break_continuous_8h",
+      "institute": "paid_break",
+      "variant": "continuous_8h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 26"
+      },
+      "discriminant": "continuous_8h",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_break/continuous_8h per Art. 26 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_break_missed_7pct",
+      "institute": "paid_break",
+      "variant": "missed_7pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 26"
+      },
+      "discriminant": "missed_7pct",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_break/missed_7pct per Art. 26 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_family_leave_bereavement_3_days",
+      "institute": "paid_family_leave",
+      "variant": "bereavement_3_days",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 33"
+      },
+      "discriminant": "bereavement_3_days",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_family_leave",
+      "calculation": "paid_family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_family_leave/bereavement_3_days per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_family_leave_death_each_event_three_days",
+      "institute": "paid_family_leave",
+      "variant": "death_each_event_three_days",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33.A"
+      },
+      "discriminant": "death_each_event_three_days",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_family_leave",
+      "calculation": "paid_family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_family_leave/death_each_event_three_days per Art. 33.A and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_family_leave_foreign_worker_extra_2_days",
+      "institute": "paid_family_leave",
+      "variant": "foreign_worker_extra_2_days",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "foreign_worker_extra_2_days",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_family_leave",
+      "calculation": "paid_family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_family_leave/foreign_worker_extra_2_days per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_family_leave_inlaw_one_day",
+      "institute": "paid_family_leave",
+      "variant": "inlaw_one_day",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33.A"
+      },
+      "discriminant": "inlaw_one_day",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_family_leave",
+      "calculation": "paid_family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_family_leave/inlaw_one_day per Art. 33.A and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_parental_leave_father_birth_day",
+      "institute": "paid_parental_leave",
+      "variant": "father_birth_day",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 33"
+      },
+      "discriminant": "father_birth_day",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_parental_leave",
+      "calculation": "paid_parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_parental_leave/father_birth_day per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_parental_leave_prenatal_visits",
+      "institute": "paid_parental_leave",
+      "variant": "prenatal_visits",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 33"
+      },
+      "discriminant": "prenatal_visits",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_parental_leave",
+      "calculation": "paid_parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_parental_leave/prenatal_visits per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_parental_leave_prenatal_visits_2026",
+      "institute": "paid_parental_leave",
+      "variant": "prenatal_visits_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "prenatal_visits_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_parental_leave",
+      "calculation": "paid_parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_parental_leave/prenatal_visits_2026 per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_rest_forestry_fixed_term_31pct",
+      "institute": "paid_rest",
+      "variant": "forestry_fixed_term_31pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 4"
+      },
+      "discriminant": "forestry_fixed_term_31pct",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
+      "calculation": "paid_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_rest/forestry_fixed_term_31pct per Parte VIII, Art. 4 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_rest_former_holidays_32h",
+      "institute": "paid_rest",
+      "variant": "former_holidays_32h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 21"
+      },
+      "discriminant": "former_holidays_32h",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
+      "calculation": "paid_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_rest/former_holidays_32h per Art. 21 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_rest_former_holidays_prorata",
+      "institute": "paid_rest",
+      "variant": "former_holidays_prorata",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 21"
+      },
+      "discriminant": "former_holidays_prorata",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
+      "calculation": "paid_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_rest/former_holidays_prorata per Art. 21 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_rest_rol_64h",
+      "institute": "paid_rest",
+      "variant": "rol_64h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 20"
+      },
+      "discriminant": "rol_64h",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
+      "calculation": "paid_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_rest/rol_64h per Art. 20 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_rest_three_shifts_extra_8h",
+      "institute": "paid_rest",
+      "variant": "three_shifts_extra_8h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 28"
+      },
+      "discriminant": "three_shifts_extra_8h",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
+      "calculation": "paid_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_rest/three_shifts_extra_8h per Art. 28 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_study_leave_150h_or_250h",
+      "institute": "paid_study_leave",
+      "variant": "v_150h_or_250h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 45"
+      },
+      "discriminant": "150h_or_250h",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_study_leave/150h_or_250h per Art. 45 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_training_apprentice_120h_or_80h",
+      "institute": "paid_training",
+      "variant": "apprentice_120h_or_80h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VII"
+      },
+      "discriminant": "apprentice_120h_or_80h",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/apprentice_120h_or_80h per Parte VII and collect a variant-specific pytest node."
+    },
+    {
+      "id": "paid_training_safety_training_work_hours",
+      "institute": "paid_training",
+      "variant": "safety_training_work_hours",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 8.7"
+      },
+      "discriminant": "safety_training_work_hours",
+      "rule": "ccnl/legno-arredamento-federlegno:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/safety_training_work_hours per Art. 8.7 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_30pct_company_integration",
+      "institute": "parental_leave",
+      "variant": "v_30pct_company_integration",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 43"
+      },
+      "discriminant": "30pct_company_integration",
+      "rule": "ccnl/legno-arredamento-federlegno:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/30pct_company_integration per Art. 43 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_excludes_13th_holiday_2016",
+      "institute": "parental_leave_excludes_13th_holiday",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 43"
+      },
+      "discriminant": "Compulsory maternity accrues leave and 13th; parental leave accrues seniority/TFR but not holiday/13th.",
+      "rule": "ccnl/legno-arredamento-federlegno:parental_leave_excludes_13th_holiday",
+      "calculation": "parental_leave_excludes_13th_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Compulsory maternity accrues leave and 13th; parental leave accrues seniority/TFR but not holiday/13th. and collect specific test."
+    },
+    {
+      "id": "parental_leave_first_three_months_30pct_2020",
+      "institute": "parental_leave_first_three_months_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 43"
+      },
+      "discriminant": "Employer 30% integration first 3 months directly after obligatory leave since 2021; Arco 100%.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_parental_leave_first_three_months",
+      "calculation": "2020_parental_leave_first_three_months",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Employer 30% integration first 3 months directly after obligatory leave since 2021; Arco 100%. and collect specific test."
+    },
+    {
+      "id": "part_time_elastic_20pct",
+      "institute": "part_time",
+      "variant": "elastic_20pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 29"
+      },
+      "discriminant": "elastic_20pct",
+      "rule": "ccnl/legno-arredamento-federlegno:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_20pct per Art. 29 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_pro_rata",
+      "institute": "part_time",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 29"
+      },
+      "discriminant": "pro_rata",
+      "rule": "ccnl/legno-arredamento-federlegno:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/pro_rata per Art. 29 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_supplemental_20pct",
+      "institute": "part_time",
+      "variant": "supplemental_20pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 29"
+      },
+      "discriminant": "supplemental_20pct",
+      "rule": "ccnl/legno-arredamento-federlegno:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplemental_20pct per Art. 29 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "parttime_elastic_20pct_2020",
+      "institute": "parttime_elastic_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 29"
+      },
+      "discriminant": "Extra flexible hours direct hourly pay plus 20%, or credit hours and pay only 20%.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_parttime_elastic",
+      "calculation": "2020_parttime_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Extra flexible hours direct hourly pay plus 20%, or credit hours and pay only 20%. and collect specific test."
+    },
+    {
+      "id": "parttime_supplementary_20pct_2020",
+      "institute": "parttime_supplementary_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 29"
+      },
+      "discriminant": "Supplementary hours below 40 weekly/8 daily direct hourly pay plus 20%; alternative hour bank.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_parttime_supplementary",
+      "calculation": "2020_parttime_supplementary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Supplementary hours below 40 weekly/8 daily direct hourly pay plus 20%; alternative hour bank. and collect specific test."
+    },
+    {
+      "id": "paternity_7_plus_2_days_2020",
+      "institute": "paternity_7_plus_2_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 33"
+      },
+      "discriminant": "Seven paid days after birth/adoption plus two for documented exceptional circumstances.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_paternity_7_plus_2",
+      "calculation": "2020_paternity_7_plus_2",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Seven paid days after birth/adoption plus two for documented exceptional circumstances. and collect specific test."
+    },
+    {
+      "id": "paternity_leave_ten_days_plus_two",
+      "institute": "paternity_leave",
+      "variant": "ten_days_plus_two",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "ten_days_plus_two",
+      "rule": "ccnl/legno-arredamento-federlegno:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paternity_leave/ten_days_plus_two per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_arco_1_30pct",
+      "institute": "pension_fund",
+      "variant": "arco_1_30pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 57"
+      },
+      "discriminant": "arco_1_30pct",
+      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/arco_1_30pct per Art. 57 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_employer_2026_2_30pct",
+      "institute": "pension_fund",
+      "variant": "employer_2026_2_30pct",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 57"
+      },
+      "discriminant": "employer_2026_2_30pct",
+      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/employer_2026_2_30pct per Art. 57 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_employer_2027_2_40pct",
+      "institute": "pension_fund",
+      "variant": "employer_2027_2_40pct",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 57"
+      },
+      "discriminant": "employer_2027_2_40pct",
+      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/employer_2027_2_40pct per Art. 57 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_employer_2028_2_60pct",
+      "institute": "pension_fund",
+      "variant": "employer_2028_2_60pct",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 57"
+      },
+      "discriminant": "employer_2028_2_60pct",
+      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/employer_2028_2_60pct per Art. 57 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_parental_leave_contributions_100pct",
+      "institute": "pension_fund",
+      "variant": "parental_leave_contributions_100pct",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 43"
+      },
+      "discriminant": "parental_leave_contributions_100pct",
+      "rule": "ccnl/legno-arredamento-federlegno:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/parental_leave_contributions_100pct per Art. 43 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "piecework_forestry_6_5pct",
+      "institute": "piecework",
+      "variant": "forestry_6_5pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 3"
+      },
+      "discriminant": "forestry_6_5pct",
+      "rule": "ccnl/legno-arredamento-federlegno:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/forestry_6_5pct per Parte VIII, Art. 3 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "piecework_forestry_temporary_conversion",
+      "institute": "piecework",
+      "variant": "forestry_temporary_conversion",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 3"
+      },
+      "discriminant": "forestry_temporary_conversion",
+      "rule": "ccnl/legno-arredamento-federlegno:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/forestry_temporary_conversion per Parte VIII, Art. 3 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "piecework_operai_6_5pct",
+      "institute": "piecework",
+      "variant": "operai_6_5pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 69"
+      },
+      "discriminant": "operai_6_5pct",
+      "rule": "ccnl/legno-arredamento-federlegno:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/operai_6_5pct per Art. 69 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "piecework_settlement_and_conversion",
+      "institute": "piecework",
+      "variant": "settlement_and_conversion",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 69"
+      },
+      "discriminant": "settlement_and_conversion",
+      "rule": "ccnl/legno-arredamento-federlegno:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/settlement_and_conversion per Art. 69 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "probation_pay_impiegati_termination_partial_month",
+      "institute": "probation_pay",
+      "variant": "impiegati_termination_partial_month",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 101"
+      },
+      "discriminant": "impiegati_termination_partial_month",
+      "rule": "ccnl/legno-arredamento-federlegno:probation_pay",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement probation_pay/impiegati_termination_partial_month per Art. 101 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "result_bonus_excluded_tfr_2016",
+      "institute": "result_bonus_excluded_tfr",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 39"
+      },
+      "discriminant": "Locally agreed variable bonus excluded from TFR and all indirect elements.",
+      "rule": "ccnl/legno-arredamento-federlegno:result_bonus_excluded_tfr",
+      "calculation": "result_bonus_excluded_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Locally agreed variable bonus excluded from TFR and all indirect elements. and collect specific test."
+    },
+    {
+      "id": "result_bonus_tfr_excluded_2020",
+      "institute": "result_bonus_tfr_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 39"
+      },
+      "discriminant": "Locally determined annual variable award excluded from TFR and indirect items.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_result_bonus_tfr",
+      "calculation": "2020_result_bonus_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Locally determined annual variable award excluded from TFR and indirect items. and collect specific test."
+    },
+    {
+      "id": "rls_paid_leave_12_30_72_hours_2020",
+      "institute": "rls_paid_leave_12_30_72_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 8.2.1"
+      },
+      "discriminant": "RLS paid leave by enterprise headcount, 12/30/72 hours per year (OCR conflict for 24/48).",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_rls_paid_leave_12_30_72",
+      "calculation": "2020_rls_paid_leave_12_30_72",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm scan and implement RLS paid leave by enterprise headcount, 12/30/72 hours per year (OCR conflict for 24/48).; collect specific test."
+    },
+    {
+      "id": "rol_64_hours_plus_shift8_2020",
+      "institute": "rol_64_hours_plus_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 20"
+      },
+      "discriminant": "Annual 56+8 hours paid reductions, additional 8 for three shifts.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_rol_64_hours_plus",
+      "calculation": "2020_rol_64_hours_plus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Annual 56+8 hours paid reductions, additional 8 for three shifts. and collect specific test."
+    },
+    {
+      "id": "rsu_paid_leave_hour_pool_2020",
+      "institute": "rsu_paid_leave_hour_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 3.6"
+      },
+      "discriminant": "Paid leave pool two hours per employee per year, with extra 15 minutes above 100 workers.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_rsu_paid_leave_hour",
+      "calculation": "2020_rsu_paid_leave_hour",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Paid leave pool two hours per employee per year, with extra 15 minutes above 100 workers. and collect specific test."
+    },
+    {
+      "id": "safety_representative_leave_over_15_staff",
+      "institute": "safety_representative_leave",
+      "variant": "over_15_staff",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 8.2.1"
+      },
+      "discriminant": "over_15_staff",
+      "rule": "ccnl/legno-arredamento-federlegno:safety_representative_leave",
+      "calculation": "safety_representative_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement safety_representative_leave/over_15_staff per Art. 8.2.1 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "safety_representative_leave_over_15_staff_72h",
+      "institute": "safety_representative_leave",
+      "variant": "over_15_staff_72h",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 8.2.1"
+      },
+      "discriminant": "over_15_staff_72h",
+      "rule": "ccnl/legno-arredamento-federlegno:safety_representative_leave",
+      "calculation": "safety_representative_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement safety_representative_leave/over_15_staff_72h per Art. 8.2.1 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "safety_representative_leave_up_to_15_staff",
+      "institute": "safety_representative_leave",
+      "variant": "up_to_15_staff",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 8.2.1"
+      },
+      "discriminant": "up_to_15_staff",
+      "rule": "ccnl/legno-arredamento-federlegno:safety_representative_leave",
+      "calculation": "safety_representative_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement safety_representative_leave/up_to_15_staff per Art. 8.2.1 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_apprentice_accrual",
+      "institute": "seniority",
+      "variant": "apprentice_accrual",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VII"
+      },
+      "discriminant": "apprentice_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for seniority_apprentice_accrual; recheck source values."
+    },
+    {
+      "id": "seniority_category_change",
+      "institute": "seniority",
+      "variant": "category_change",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 40"
+      },
+      "discriminant": "category_change",
+      "rule": "ccnl/legno-arredamento-federlegno:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/category_change per Art. 40 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_five_biennial",
+      "institute": "seniority",
+      "variant": "five_biennial",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 40"
+      },
+      "discriminant": "five_biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for seniority_five_biennial; recheck source values."
+    },
+    {
+      "id": "seniority_level_table_2009",
+      "institute": "seniority",
+      "variant": "level_table_2009",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 40"
+      },
+      "discriminant": "level_table_2009",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for seniority_level_table_2009; recheck source values."
+    },
+    {
+      "id": "seniority_levels_from_2027",
+      "institute": "seniority",
+      "variant": "levels_from_2027",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 40"
+      },
+      "discriminant": "levels_from_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for seniority_levels_from_2027; recheck source values."
+    },
+    {
+      "id": "seniority_pre_1979_cohort_12",
+      "institute": "seniority",
+      "variant": "pre_1979_cohort_12",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 40"
+      },
+      "discriminant": "pre_1979_cohort_12",
+      "rule": "ccnl/legno-arredamento-federlegno:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/pre_1979_cohort_12 per Art. 40 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_sixth_biennium_update",
+      "institute": "seniority",
+      "variant": "sixth_biennium_update",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 40"
+      },
+      "discriminant": "sixth_biennium_update",
+      "rule": "ccnl/legno-arredamento-federlegno:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/sixth_biennium_update per Art. 40 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "severe_illness_unpaid_leave_365days_2016",
+      "institute": "severe_illness_unpaid_leave_365days",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 76"
+      },
+      "discriminant": "Severe illness gives up to 365 calendar days unpaid special leave.",
+      "rule": "ccnl/legno-arredamento-federlegno:severe_illness_unpaid_leave_365days",
+      "calculation": "severe_illness_unpaid_leave_365days",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Severe illness gives up to 365 calendar days unpaid special leave. and collect specific test."
+    },
+    {
+      "id": "shift_meal_break_or_cash_2020",
+      "institute": "shift_meal_break_or_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 26"
+      },
+      "discriminant": "Continuous 8-hour shift paid half-hour break; substitution hourly base + premium if impossible.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_shift_meal_break_or",
+      "calculation": "2020_shift_meal_break_or",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Continuous 8-hour shift paid half-hour break; substitution hourly base + premium if impossible. and collect specific test."
+    },
+    {
+      "id": "shift_work_holiday_40pct",
+      "institute": "shift_work",
+      "variant": "holiday_40pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 26"
+      },
+      "discriminant": "holiday_40pct",
+      "rule": "ccnl/legno-arredamento-federlegno:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift_work/holiday_40pct per Art. 26 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "shift_work_hourly_base",
+      "institute": "shift_work",
+      "variant": "hourly_base",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 26"
+      },
+      "discriminant": "hourly_base",
+      "rule": "ccnl/legno-arredamento-federlegno:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift_work/hourly_base per Art. 26 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "shift_work_night_30pct",
+      "institute": "shift_work",
+      "variant": "night_30pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 26"
+      },
+      "discriminant": "night_30pct",
+      "rule": "ccnl/legno-arredamento-federlegno:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement shift_work/night_30pct per Art. 26 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "short_work_stoppage_impiegati_full_pay",
+      "institute": "short_work_stoppage",
+      "variant": "impiegati_full_pay",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 105"
+      },
+      "discriminant": "impiegati_full_pay",
+      "rule": "ccnl/legno-arredamento-federlegno:short_work_stoppage",
+      "calculation": "short_work_stoppage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement short_work_stoppage/impiegati_full_pay per Art. 105 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "short_work_stoppage_intermedi_full_pay",
+      "institute": "short_work_stoppage",
+      "variant": "intermedi_full_pay",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 88"
+      },
+      "discriminant": "intermedi_full_pay",
+      "rule": "ccnl/legno-arredamento-federlegno:short_work_stoppage",
+      "calculation": "short_work_stoppage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement short_work_stoppage/intermedi_full_pay per Art. 88 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "short_work_stoppage_operai_paid",
+      "institute": "short_work_stoppage",
+      "variant": "operai_paid",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_paid",
+      "rule": "ccnl/legno-arredamento-federlegno:short_work_stoppage",
+      "calculation": "short_work_stoppage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement short_work_stoppage/operai_paid per Art. 67 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_absence_unreachable_penalty",
+      "institute": "sickness",
+      "variant": "absence_unreachable_penalty",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 48"
+      },
+      "discriminant": "absence_unreachable_penalty",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/absence_unreachable_penalty per Art. 48 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_after_day180_50pct_2016",
+      "institute": "sickness_after_day180_50pct",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 76"
+      },
+      "discriminant": "After insurer stops paying, employer pays 50% to end of 13-month window.",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness_after_day180_50pct",
+      "calculation": "sickness_after_day180_50pct",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement After insurer stops paying, employer pays 50% to end of 13-month window. and collect specific test."
+    },
+    {
+      "id": "sickness_apprentice_as_operai",
+      "institute": "sickness",
+      "variant": "apprentice_as_operai",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 127"
+      },
+      "discriminant": "apprentice_as_operai",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/apprentice_as_operai per Art. 127 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_apprentice_comporto_12months",
+      "institute": "sickness",
+      "variant": "apprentice_comporto_12months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 127"
+      },
+      "discriminant": "apprentice_comporto_12months",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/apprentice_comporto_12months per Art. 127 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_carenza_conditional_2016",
+      "institute": "sickness_carenza_conditional",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 76"
+      },
+      "discriminant": "First 3 working days 50%, or 100% on duration/history exceptions; days 4–180 top-up to 100%.",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness_carenza_conditional",
+      "calculation": "sickness_carenza_conditional",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement First 3 working days 50%, or 100% on duration/history exceptions; days 4–180 top-up to 100%. and collect specific test."
+    },
+    {
+      "id": "sickness_disability_plus_45_days",
+      "institute": "sickness",
+      "variant": "disability_plus_45_days",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 76"
+      },
+      "discriminant": "disability_plus_45_days",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/disability_plus_45_days per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_fixed_term_one_third",
+      "institute": "sickness",
+      "variant": "fixed_term_one_third",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 30"
+      },
+      "discriminant": "fixed_term_one_third",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/fixed_term_one_third per Art. 30 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_fixed_term_one_third_2026",
+      "institute": "sickness",
+      "variant": "fixed_term_one_third_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 30.2.2"
+      },
+      "discriminant": "fixed_term_one_third_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/fixed_term_one_third_2026 per Art. 30.2.2 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_forestry_fixed_term_50_80_100",
+      "institute": "sickness",
+      "variant": "forestry_fixed_term_50_80_100",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 4"
+      },
+      "discriminant": "forestry_fixed_term_50_80_100",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/forestry_fixed_term_50_80_100 per Parte VIII, Art. 4 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_impiegati_395_in_910",
+      "institute": "sickness",
+      "variant": "impiegati_395_in_910",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 111"
+      },
+      "discriminant": "impiegati_395_in_910",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for sickness_impiegati_395_in_910; recheck source values."
+    },
+    {
+      "id": "sickness_impiegati_disability_plus_45_days",
+      "institute": "sickness",
+      "variant": "impiegati_disability_plus_45_days",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 111"
+      },
+      "discriminant": "impiegati_disability_plus_45_days",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/impiegati_disability_plus_45_days per Art. 111 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_impiegati_first_six_months",
+      "institute": "sickness",
+      "variant": "impiegati_first_six_months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 111"
+      },
+      "discriminant": "impiegati_first_six_months",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/impiegati_first_six_months per Art. 111 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_impiegati_full_six_then_half",
+      "institute": "sickness",
+      "variant": "impiegati_full_six_then_half",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 111"
+      },
+      "discriminant": "impiegati_full_six_then_half",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/impiegati_full_six_then_half per Art. 111 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_impiegati_next_seven_months",
+      "institute": "sickness",
+      "variant": "impiegati_next_seven_months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 111"
+      },
+      "discriminant": "impiegati_next_seven_months",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/impiegati_next_seven_months per Art. 111 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_intermedi_13_in_30",
+      "institute": "sickness",
+      "variant": "intermedi_13_in_30",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi_13_in_30",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/intermedi_13_in_30 per Art. 95 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_intermedi_395_in_910",
+      "institute": "sickness",
+      "variant": "intermedi_395_in_910",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi_395_in_910",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for sickness_intermedi_395_in_910; recheck source values."
+    },
+    {
+      "id": "sickness_intermedi_6_months_full_then_half",
+      "institute": "sickness",
+      "variant": "intermedi_6_months_full_then_half",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi_6_months_full_then_half",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/intermedi_6_months_full_then_half per Art. 95 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_intermedi_disability_plus_45_days",
+      "institute": "sickness",
+      "variant": "intermedi_disability_plus_45_days",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi_disability_plus_45_days",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/intermedi_disability_plus_45_days per Art. 95 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_intermedi_first_3_days_2026",
+      "institute": "sickness",
+      "variant": "intermedi_first_3_days_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi_first_3_days_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/intermedi_first_3_days_2026 per Art. 95 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_13_months_in_30",
+      "institute": "sickness",
+      "variant": "operai_13_months_in_30",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_13_months_in_30",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_13_months_in_30 per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_395_in_910",
+      "institute": "sickness",
+      "variant": "operai_395_in_910",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_395_in_910",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for sickness_operai_395_in_910; recheck source values."
+    },
+    {
+      "id": "sickness_operai_4_180_2026",
+      "institute": "sickness",
+      "variant": "operai_4_180_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_4_180_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_4_180_2026 per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_4_to_180",
+      "institute": "sickness",
+      "variant": "operai_4_to_180",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_4_to_180",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_4_to_180 per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_after_180",
+      "institute": "sickness",
+      "variant": "operai_after_180",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_after_180",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_after_180 per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_first_3_days",
+      "institute": "sickness",
+      "variant": "operai_first_3_days",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_first_3_days",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_first_3_days per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_operai_first_3_days_2026",
+      "institute": "sickness",
+      "variant": "operai_first_3_days_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_first_3_days_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/operai_first_3_days_2026 per Art. 76 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_professionalising_apprentice",
+      "institute": "sickness",
+      "variant": "professionalising_apprentice",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VII"
+      },
+      "discriminant": "professionalising_apprentice",
+      "rule": "ccnl/legno-arredamento-federlegno:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/professionalising_apprentice per Parte VII and collect a variant-specific pytest node."
+    },
+    {
+      "id": "smartwork_same_salary_bonus_2020",
+      "institute": "smartwork_same_salary_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Lavoro agile"
+      },
+      "discriminant": "Remote worker keeps base salary and bonus/benefits.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_smartwork_same_salary",
+      "calculation": "2020_smartwork_same_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Remote worker keeps base salary and bonus/benefits. and collect specific test."
+    },
+    {
+      "id": "sunday_holiday_category_rates",
+      "institute": "sunday_holiday",
+      "variant": "category_rates",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 27"
+      },
+      "discriminant": "category_rates",
+      "rule": "ccnl/legno-arredamento-federlegno:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/category_rates per Art. 27 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_festive_50pct_2026",
+      "institute": "sunday_holiday",
+      "variant": "festive_50pct_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 27, tabella"
+      },
+      "discriminant": "festive_50pct_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for sunday_holiday_festive_50pct_2026; recheck source values."
+    },
+    {
+      "id": "sunday_holiday_rest_shift_no_notice",
+      "institute": "sunday_holiday",
+      "variant": "rest_shift_no_notice",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 24"
+      },
+      "discriminant": "rest_shift_no_notice",
+      "rule": "ccnl/legno-arredamento-federlegno:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/rest_shift_no_notice per Art. 24 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence_26th",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence_26th",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 23"
+      },
+      "discriminant": "sunday_coincidence_26th",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sunday_holidays.divisor",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_legno.py::test_a_holiday_on_the_sunday_pays_a_twenty_sixth[11-2026-11-01]"
+      ],
+      "remediation": "Recheck the linked test against the cited page when the text changes."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 23"
+      },
+      "discriminant": "worked_holiday",
+      "rule": "ccnl/legno-arredamento-federlegno:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/worked_holiday per Art. 23 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "telework_expense_reimbursement_2020",
+      "institute": "telework_expense_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Telelavoro"
+      },
+      "discriminant": "Remote-working operating costs borne by employer.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_telework_expense",
+      "calculation": "2020_telework_expense",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Remote-working operating costs borne by employer. and collect specific test."
+    },
+    {
+      "id": "telework_same_pay_and_onsite_meal_2020",
+      "institute": "telework_same_pay_and_onsite_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Telelavoro"
+      },
+      "discriminant": "No change to fixed or variable salary; meal benefit when performing work at company premises.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_telework_same_pay_and_onsite",
+      "calculation": "2020_telework_same_pay_and_onsite",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement No change to fixed or variable salary; meal benefit when performing work at company premises. and collect specific test."
+    },
+    {
+      "id": "termination_notice_impiegati_previous_operaio_half",
+      "institute": "termination_notice",
+      "variant": "impiegati_previous_operaio_half",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 103"
+      },
+      "discriminant": "impiegati_previous_operaio_half",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/impiegati_previous_operaio_half per Art. 103 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_impiegati_seniority_levels",
+      "institute": "termination_notice",
+      "variant": "impiegati_seniority_levels",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 116"
+      },
+      "discriminant": "impiegati_seniority_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AD1-None-61-length9]"
+      ],
+      "remediation": "Recheck the linked test against the cited page when the text changes."
+    },
+    {
+      "id": "termination_notice_intermedi_seniority_levels",
+      "institute": "termination_notice",
+      "variant": "intermedi_seniority_levels",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 99"
+      },
+      "discriminant": "intermedi_seniority_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AC2-None-25-length7]"
+      ],
+      "remediation": "Recheck the linked test against the cited page when the text changes."
+    },
+    {
+      "id": "termination_notice_intermediate_prior_operaio_half",
+      "institute": "termination_notice",
+      "variant": "intermediate_prior_operaio_half",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 85"
+      },
+      "discriminant": "intermediate_prior_operaio_half",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/intermediate_prior_operaio_half per Art. 85 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_operai_7_14_21_calendar_days",
+      "institute": "termination_notice",
+      "variant": "operai_7_14_21_calendar_days",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 82"
+      },
+      "discriminant": "operai_7_14_21_calendar_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AE1-operaio-14-length0]"
+      ],
+      "remediation": "Recheck the linked test against the cited page when the text changes."
+    },
+    {
+      "id": "termination_tfr_impiegati_13_5",
+      "institute": "termination_tfr",
+      "variant": "impiegati_13_5",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 117"
+      },
+      "discriminant": "impiegati_13_5",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/impiegati_13_5 per Art. 117 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 54"
+      },
+      "discriminant": "included_elements",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/included_elements per Art. 54 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_intermedi",
+      "institute": "termination_tfr",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 100"
+      },
+      "discriminant": "intermedi",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/intermedi per Art. 100 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_intermedi_13_5",
+      "institute": "termination_tfr",
+      "variant": "intermedi_13_5",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 100"
+      },
+      "discriminant": "intermedi_13_5",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/intermedi_13_5 per Art. 100 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_operai_post_1988",
+      "institute": "termination_tfr",
+      "variant": "operai_post_1988",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai_post_1988",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/operai_post_1988 per Art. 83 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_operai_pre_1988_cohort",
+      "institute": "termination_tfr",
+      "variant": "operai_pre_1988_cohort",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai_pre_1988_cohort",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/operai_pre_1988_cohort per Art. 83 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_piecework_meal_shift_inclusion",
+      "institute": "termination_tfr",
+      "variant": "piecework_meal_shift_inclusion",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 54"
+      },
+      "discriminant": "piecework_meal_shift_inclusion",
+      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/piecework_meal_shift_inclusion per Art. 54 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_accrual_15_days",
+      "institute": "thirteenth_month",
+      "variant": "accrual_15_days",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 36"
+      },
+      "discriminant": "accrual_15_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for thirteenth_month_accrual_15_days; recheck source values."
+    },
+    {
+      "id": "thirteenth_month_apprentice",
+      "institute": "thirteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 123"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/legno-arredamento-federlegno:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/apprentice per Art. 123 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 36"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for thirteenth_month_ordinary; recheck source values."
+    },
+    {
+      "id": "time_bank_cashout",
+      "institute": "time_bank",
+      "variant": "cashout",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 25"
+      },
+      "discriminant": "cashout",
+      "rule": "ccnl/legno-arredamento-federlegno:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement time_bank/cashout per Art. 25 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "tool_allowance_personally_owned_tools",
+      "institute": "tool_allowance",
+      "variant": "personally_owned_tools",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 52"
+      },
+      "discriminant": "personally_owned_tools",
+      "rule": "ccnl/legno-arredamento-federlegno:tool_allowance",
+      "calculation": "tool_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement tool_allowance/personally_owned_tools per Art. 52 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_impiegati_full_or_half",
+      "institute": "transfer_allowance",
+      "variant": "impiegati_full_or_half",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 106"
+      },
+      "discriminant": "impiegati_full_or_half",
+      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/impiegati_full_or_half per Art. 106 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_intermedi_family_or_single",
+      "institute": "transfer_allowance",
+      "variant": "intermedi_family_or_single",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 91"
+      },
+      "discriminant": "intermedi_family_or_single",
+      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/intermedi_family_or_single per Art. 91 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_intermedi_housing_half",
+      "institute": "transfer_allowance",
+      "variant": "intermedi_housing_half",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 91"
+      },
+      "discriminant": "intermedi_housing_half",
+      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/intermedi_housing_half per Art. 91 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_operai_17_34_thirtieth",
+      "institute": "transfer_allowance",
+      "variant": "operai_17_34_thirtieth",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 71"
+      },
+      "discriminant": "operai_17_34_thirtieth",
+      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/operai_17_34_thirtieth per Art. 71 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_operai_travel",
+      "institute": "transfer_allowance",
+      "variant": "operai_travel",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 71"
+      },
+      "discriminant": "operai_travel",
+      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement transfer_allowance/operai_travel per Art. 71 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_all_categories_30_20_pct",
+      "institute": "travel_allowance",
+      "variant": "all_categories_30_20_pct",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. YYY"
+      },
+      "discriminant": "all_categories_30_20_pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for travel_allowance_all_categories_30_20_pct; recheck source values."
+    },
+    {
+      "id": "travel_allowance_impiegati_30pct",
+      "institute": "travel_allowance",
+      "variant": "impiegati_30pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 107"
+      },
+      "discriminant": "impiegati_30pct",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/impiegati_30pct per Art. 107 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_impiegati_over_month_20pct",
+      "institute": "travel_allowance",
+      "variant": "impiegati_over_month_20pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 107"
+      },
+      "discriminant": "impiegati_over_month_20pct",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/impiegati_over_month_20pct per Art. 107 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_intermedi_30_20_pct",
+      "institute": "travel_allowance",
+      "variant": "intermedi_30_20_pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 92"
+      },
+      "discriminant": "intermedi_30_20_pct",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/intermedi_30_20_pct per Art. 92 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_operai_30_20_pct",
+      "institute": "travel_allowance",
+      "variant": "operai_30_20_pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 72"
+      },
+      "discriminant": "operai_30_20_pct",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/operai_30_20_pct per Art. 72 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_all_categories",
+      "institute": "travel_reimbursement",
+      "variant": "all_categories",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. YYY"
+      },
+      "discriminant": "all_categories",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/all_categories per Art. YYY and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_intermedi",
+      "institute": "travel_reimbursement",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 92"
+      },
+      "discriminant": "intermedi",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/intermedi per Art. 92 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_operai",
+      "institute": "travel_reimbursement",
+      "variant": "operai",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 72"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/legno-arredamento-federlegno:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/operai per Art. 72 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_assembly_paid_hours_2020",
+      "institute": "union_assembly_paid_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 2.3"
+      },
+      "discriminant": "Ten annual paid assembly hours; eight for workplaces of 10+ staff.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_union_assembly_paid",
+      "calculation": "2020_union_assembly_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Ten annual paid assembly hours; eight for workplaces of 10+ staff. and collect specific test."
+    },
+    {
+      "id": "union_assembly_paid_hours_general",
+      "institute": "union_assembly_paid_hours",
+      "variant": "general",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 2.3"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/legno-arredamento-federlegno:union_assembly_paid_hours",
+      "calculation": "union_assembly_paid_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_assembly_paid_hours/general per Art. 2.3 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_dues_1pct_all_pay_2020",
+      "institute": "union_dues_1pct_all_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 5"
+      },
+      "discriminant": "Monthly deduction on signed delegation at 1% of all pay elements.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_union_dues_1pct_all",
+      "calculation": "2020_union_dues_1pct_all",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm scan and implement Monthly deduction on signed delegation at 1% of all pay elements.; collect specific test."
+    },
+    {
+      "id": "union_dues_delegated_monthly_2016",
+      "institute": "union_dues_delegated_monthly",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "Art. 5 union dues"
+      },
+      "discriminant": "Monthly union withholding on signed delegation.",
+      "rule": "ccnl/legno-arredamento-federlegno:union_dues_delegated_monthly",
+      "calculation": "union_dues_delegated_monthly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Monthly union withholding on signed delegation. and collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_november_2026_35_eur_opt_out",
+      "institute": "union_dues",
+      "variant": "november_2026_35_eur_opt_out",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Quota di servizio sindacale"
+      },
+      "discriminant": "november_2026_35_eur_opt_out",
+      "rule": "ccnl/legno-arredamento-federlegno:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/november_2026_35_eur_opt_out per Quota di servizio sindacale and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_dues_voluntary_deduction",
+      "institute": "union_dues",
+      "variant": "voluntary_deduction",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 5"
+      },
+      "discriminant": "voluntary_deduction",
+      "rule": "ccnl/legno-arredamento-federlegno:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/voluntary_deduction per Art. 5 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_altea_assembly_8h",
+      "institute": "union_leave",
+      "variant": "altea_assembly_8h",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 57 bis"
+      },
+      "discriminant": "altea_assembly_8h",
+      "rule": "ccnl/legno-arredamento-federlegno:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/altea_assembly_8h per Art. 57 bis and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_arco_assembly_8h",
+      "institute": "union_leave",
+      "variant": "arco_assembly_8h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 57"
+      },
+      "discriminant": "arco_assembly_8h",
+      "rule": "ccnl/legno-arredamento-federlegno:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/arco_assembly_8h per Art. 57 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_officials_8h_month",
+      "institute": "union_leave",
+      "variant": "officials_8h_month",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 4"
+      },
+      "discriminant": "officials_8h_month",
+      "rule": "ccnl/legno-arredamento-federlegno:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/officials_8h_month per Art. 4 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_representatives",
+      "institute": "union_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 3.6"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/legno-arredamento-federlegno:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/representatives per Art. 3.6 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_family_training_leave_2020",
+      "institute": "unpaid_family_training_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 33"
+      },
+      "discriminant": "Serious family up to 2y or training up to 11m unpaid and excluded seniority.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_unpaid_family_training",
+      "calculation": "2020_unpaid_family_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Serious family up to 2y or training up to 11m unpaid and excluded seniority. and collect specific test."
+    },
+    {
+      "id": "violence_leave_extra_two_months_paid",
+      "institute": "violence_leave",
+      "variant": "extra_two_months_paid",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "extra_two_months_paid",
+      "rule": "ccnl/legno-arredamento-federlegno:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement violence_leave/extra_two_months_paid per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "violence_leave_statutory_three_months",
+      "institute": "violence_leave",
+      "variant": "statutory_three_months",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "statutory_three_months",
+      "rule": "ccnl/legno-arredamento-federlegno:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement violence_leave/statutory_three_months per Art. 33 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "wage_increase_25_sep_and_jan_2020",
+      "institute": "wage_increase_25_sep_and_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Trattamento economico"
+      },
+      "discriminant": "September 2020 €25 parameter 100 minimum rise and January 2021 €25 nonabsorbable productivity item; 2020/21 table.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_wage_increase_25_sep_and",
+      "calculation": "2020_wage_increase_25_sep_and",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement September 2020 €25 parameter 100 minimum rise and January 2021 €25 nonabsorbable productivity item; 2020/21 table. and collect specific test."
+    },
+    {
+      "id": "wage_table_2017_by_level",
+      "institute": "wage_table_2017_by",
+      "variant": "v_2016",
+      "source": {
+        "document_id": "filca-legno-2016",
+        "section": "2017 wage table"
+      },
+      "discriminant": "2017 per-category amounts and parameters.",
+      "rule": "ccnl/legno-arredamento-federlegno:wage_table_2017_by",
+      "calculation": "wage_table_2017_by",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2017 per-category amounts and parameters. and collect specific test."
+    },
+    {
+      "id": "wellbeing_two_extra_assembly_hours_2020",
+      "institute": "wellbeing_two_extra_assembly_2020",
+      "variant": "v_2020",
+      "source": {
+        "document_id": "cnel-federlegno-2020",
+        "section": "Art. 7-bis"
+      },
+      "discriminant": "Up to two extra assembly hours after statutory paid assembly hours exhausted; paid status requires interpretation.",
+      "rule": "ccnl/legno-arredamento-federlegno:2020_wellbeing_two_extra_assembly",
+      "calculation": "2020_wellbeing_two_extra_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm scan and implement Up to two extra assembly hours after statutory paid assembly hours exhausted; paid status requires interpretation.; collect specific test."
+    },
+    {
+      "id": "work_hours_discontinuous",
+      "institute": "work_hours",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 22"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/legno-arredamento-federlegno:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/discontinuous per Art. 22 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "work_hours_standard_40h",
+      "institute": "work_hours",
+      "variant": "standard_40h",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 18"
+      },
+      "discriminant": "standard_40h",
+      "rule": "ccnl/legno-arredamento-federlegno:work_hours",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_hours/standard_40h per Art. 18 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_ac3_ac4_ac5_profiles",
+      "institute": "worker_category",
+      "variant": "ac3_ac4_ac5_profiles",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15"
+      },
+      "discriminant": "ac3_ac4_ac5_profiles",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ac3_ac4_ac5_profiles per Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_ad1_ad2_profiles",
+      "institute": "worker_category",
+      "variant": "ad1_ad2_profiles",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15"
+      },
+      "discriminant": "ad1_ad2_profiles",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ad1_ad2_profiles per Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_ad3_quadri",
+      "institute": "worker_category",
+      "variant": "ad3_quadri",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15"
+      },
+      "discriminant": "ad3_quadri",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ad3_quadri per Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_ae1_2027_2028_promotion",
+      "institute": "worker_category",
+      "variant": "ae1_2027_2028_promotion",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 15"
+      },
+      "discriminant": "ae1_2027_2028_promotion",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/ae1_2027_2028_promotion per Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_as3_profile",
+      "institute": "worker_category",
+      "variant": "as3_profile",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15"
+      },
+      "discriminant": "as3_profile",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/as3_profile per Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_as4_ac1_ac2_profiles",
+      "institute": "worker_category",
+      "variant": "as4_ac1_ac2_profiles",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15"
+      },
+      "discriminant": "as4_ac1_ac2_profiles",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/as4_ac1_ac2_profiles per Art. 15 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_executive_profiles",
+      "institute": "worker_category",
+      "variant": "executive_profiles",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15, area esecutiva"
+      },
+      "discriminant": "executive_profiles",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/executive_profiles per Art. 15, area esecutiva and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_forestry_professions",
+      "institute": "worker_category",
+      "variant": "forestry_professions",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 2"
+      },
+      "discriminant": "forestry_professions",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/forestry_professions per Parte VIII, Art. 2 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_forestry_profiles",
+      "institute": "worker_category",
+      "variant": "forestry_profiles",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 2"
+      },
+      "discriminant": "forestry_profiles",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/forestry_profiles per Parte VIII, Art. 2 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_higher_duty",
+      "institute": "worker_category",
+      "variant": "higher_duty",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 17"
+      },
+      "discriminant": "higher_duty",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/higher_duty per Art. 17 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_level_mapping",
+      "institute": "worker_category",
+      "variant": "level_mapping",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15, tabella 1"
+      },
+      "discriminant": "level_mapping",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/level_mapping per Art. 15, tabella 1 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_level_parameters",
+      "institute": "worker_category",
+      "variant": "level_parameters",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15, tabella 2"
+      },
+      "discriminant": "level_parameters",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/level_parameters per Art. 15, tabella 2 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_specialist_profiles",
+      "institute": "worker_category",
+      "variant": "specialist_profiles",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 15, area specialistica"
+      },
+      "discriminant": "specialist_profiles",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/specialist_profiles per Art. 15, area specialistica and collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_temp_agency_pay_parity",
+      "institute": "worker_category",
+      "variant": "temp_agency_pay_parity",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 30.3"
+      },
+      "discriminant": "temp_agency_pay_parity",
+      "rule": "ccnl/legno-arredamento-federlegno:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/temp_agency_pay_parity per Art. 30.3 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_100pct_12months_2026",
+      "institute": "workplace_injury",
+      "variant": "v_100pct_12months_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 75"
+      },
+      "discriminant": "100pct_12months_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for workplace_injury_100pct_12months_2026; recheck source values."
+    },
+    {
+      "id": "workplace_injury_advance_inail_2026",
+      "institute": "workplace_injury",
+      "variant": "advance_inail_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 75"
+      },
+      "discriminant": "advance_inail_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury.advanced",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for workplace_injury_advance_inail_2026; recheck source values."
+    },
+    {
+      "id": "workplace_injury_apprentice_as_categories",
+      "institute": "workplace_injury",
+      "variant": "apprentice_as_categories",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 128"
+      },
+      "discriminant": "apprentice_as_categories",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/apprentice_as_categories per Art. 128 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_forestry_fixed_term_100pct",
+      "institute": "workplace_injury",
+      "variant": "forestry_fixed_term_100pct",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Parte VIII, Art. 4"
+      },
+      "discriminant": "forestry_fixed_term_100pct",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/forestry_fixed_term_100pct per Parte VIII, Art. 4 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_impiegati_2026",
+      "institute": "workplace_injury",
+      "variant": "impiegati_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 110"
+      },
+      "discriminant": "impiegati_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/impiegati_2026 per Art. 110 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_impiegati_as_operai",
+      "institute": "workplace_injury",
+      "variant": "impiegati_as_operai",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 110"
+      },
+      "discriminant": "impiegati_as_operai",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/impiegati_as_operai per Art. 110 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_intermedi_2026",
+      "institute": "workplace_injury",
+      "variant": "intermedi_2026",
+      "source": {
+        "document_id": "legno-ipotesi-2026-09-03",
+        "section": "Art. 94"
+      },
+      "discriminant": "intermedi_2026",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/intermedi_2026 per Art. 94 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_intermedi_as_operai",
+      "institute": "workplace_injury",
+      "variant": "intermedi_as_operai",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 94"
+      },
+      "discriminant": "intermedi_as_operai",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/intermedi_as_operai per Art. 94 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_operai_100pct_12months",
+      "institute": "workplace_injury",
+      "variant": "operai_100pct_12months",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 75"
+      },
+      "discriminant": "operai_100pct_12months",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node for workplace_injury_operai_100pct_12months; recheck source values."
+    },
+    {
+      "id": "workplace_injury_operai_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "operai_inail_advance",
+      "source": {
+        "document_id": "filca-ccnl-legno-2010",
+        "section": "Art. 75"
+      },
+      "discriminant": "operai_inail_advance",
+      "rule": "ccnl/legno-arredamento-federlegno:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/operai_inail_advance per Art. 75 and collect a variant-specific pytest node."
+    }
+  ]
 }
