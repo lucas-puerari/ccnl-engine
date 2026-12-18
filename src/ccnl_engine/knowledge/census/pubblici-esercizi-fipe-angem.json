@@ -535,9 +535,9 @@
       "discriminant": "family",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for extraordinary_leave/family; collect a specific test."
+      "remediation": "Art. 139 (pp. 106-107): 'congedo straordinario retribuito' up to five calendar days, three more for distance: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; c. 4 leave is taken from the ferie"
     },
     {
       "id": "extraordinary_leave_student",
@@ -550,9 +550,9 @@
       "discriminant": "student",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for extraordinary_leave/student; collect a specific test."
+      "remediation": "Art. 142 (p. 108): 'permessi retribuiti per un massimo di centocinquanta ore pro capite in un triennio': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "fixed_term_alberghi_diurni_caution_withholding",
@@ -1003,9 +1003,9 @@
       "discriminant": "job_search_notice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement leave/job_search_notice per Articolo 208, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 208 (p. 144): during the notice 'un permesso straordinario di due ore giornaliere' for the job search: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_marriage",
@@ -1018,9 +1018,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for leave/marriage; collect a specific test."
+      "remediation": "Art. 138 (p. 106): 'congedo straordinario retribuito di quindici giorni di calendario': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; the five unpaid days of c. 5 are an unpaid AbsenceEvent"
     },
     {
       "id": "leave_percentualist_paid_permits",
@@ -1172,9 +1172,9 @@
       "discriminant": "coffee_break",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement meal_benefit/coffee_break per Articolo 150; collect a specific pytest node."
+      "remediation": "Art. 150 (p. 113): the coffee, milk and brioche of the morning and afternoon, which 'non va calcolata a nessun effetto contrattuale': a refreshment in kind at the workplace, no pay"
     },
     {
       "id": "meal_benefit_daily_meals",
@@ -1839,9 +1839,9 @@
       "discriminant": "alberghi_diurni_return",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/alberghi_diurni_return per Articolo 254, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 254 c. 3 (p. 173): the same refund of the return ticket for the alberghi diurni: a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_balneari_return",
@@ -1854,9 +1854,9 @@
       "discriminant": "balneari_return",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/balneari_return per Articolo 240, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 240 (p. 165): the same refund of the return ticket for the balneari: a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_holiday_recall",
@@ -1869,9 +1869,9 @@
       "discriminant": "holiday_recall",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test travel_reimbursement/holiday_recall with article 135 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 135 c. 15 (p. 105): on a recall from holiday, 'il diritto altresì, al rimborso delle spese sostenute' for the return and the way back: a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_probation_out_of_province",
@@ -1884,9 +1884,9 @@
       "discriminant": "probation_out_of_province",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test travel_reimbursement/probation_out_of_province with article 110 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 110 c. 7 (p. 93): 'il datore di lavoro dovrà rimborsare l'importo del viaggio di andata e ritorno al luogo di provenienza': a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_seasonal_return",
@@ -1899,9 +1899,9 @@
       "discriminant": "seasonal_return",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse return fare on specified dismissals during probation/early termination. Implement and collect a variant-specific test."
+      "remediation": "Art. 97 c. 4 (p. 88): 'Il rimborso del biglietto di ritorno spetterà al personale nel caso di licenziamento durante o al termine del periodo di prova': a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "union_contributions_covelco",
@@ -1948,9 +1948,9 @@
       "discriminant": "annex_m_representatives",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/annex_m_representatives per Allegato M, articolo 23, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Allegato M art. 23 (p. 234), permessi sindacali: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_annex_m_rsa",
@@ -1963,9 +1963,9 @@
       "discriminant": "annex_m_rsa",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/annex_m_rsa per Allegato M, articolo 24; collect a specific pytest node."
+      "remediation": "Allegato M art. 24 (p. 234), permessi retribuiti RSA: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_assembly_paid",
@@ -1978,9 +1978,9 @@
       "discriminant": "assembly_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "dieci ore annue di assemblea normalmente retribuite; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Art. 49 (p. 55), ten hours a year of paid assembly: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_representatives_paid",
@@ -1993,9 +1993,9 @@
       "discriminant": "representatives_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "permessi retribuiti per rappresentanti RSU e dirigenti; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Art. 45 (p. 53), permessi sindacali retribuiti: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_rsa_paid",
@@ -2008,9 +2008,9 @@
       "discriminant": "rsa_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "permessi retribuiti rappresentanti RSA; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Art. 46 (p. 54), permessi RSA: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_violence_assembly",
@@ -2023,9 +2023,9 @@
       "discriminant": "violence_assembly",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/violence_assembly per Rinnovo, assemblea, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Renewal 2024 (text 1, p. 7), one hour of paid assembly on violence against women: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "work_clothing_uniforms",
@@ -2038,9 +2038,9 @@
       "discriminant": "uniforms",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:work_clothing",
       "calculation": "work_clothing",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement work_clothing/uniforms per Articolo 148, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 148 (p. 113): special uniforms and work clothes are 'a carico del datore di lavoro', supplied in kind and returned at the end: no pay and no fringe benefit"
     },
     {
       "id": "worker_category_apprentice",
