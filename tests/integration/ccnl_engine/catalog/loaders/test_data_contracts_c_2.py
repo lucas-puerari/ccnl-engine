@@ -103,6 +103,7 @@ class TestLoadEdiliziaPmiConfapiAniem:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 class TestLoadEdiliziaCooperativeAncpl:
     """Unit tests for CCNL Edilizia Cooperative ANCPL (F016)."""
 

@@ -187,6 +187,7 @@ def test_ancpl_accrual_stops_at_the_comporto() -> None:
     assert "cassa_edile_net_without_work" not in {x.id for x in result.limitations}
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66() -> None:
     """12 days: days 1-3 at 0.5495, days 4-12 the INPS pays at 0.3795.
 
@@ -199,6 +200,7 @@ def test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66() -> None:
     assert items["intg"] == Decimal("229.88")
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_ancpl_impiegato_sickness_is_paid_in_full() -> None:
     """Art. 99: the first 6 months in full, the deduction paid back."""
     items = _items(
