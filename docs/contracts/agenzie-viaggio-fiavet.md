@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 63 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 64 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note said the supplements on ordinary night and holiday hours were left to the caller; U_HOLIDAY_0 and U_SUNDAY_1 now pay holiday and Sunday work, only ordinary night hours stay with the caller. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice of art. 189-190, proposed by a separate model from the deposited CCNL of 2019 and checked against it and the renewal of 2024. | corrected | Art. 189 (PDF pp. 73-74) read; the 2024 renewal (OCR of the signed scan) amends no notice term. Encoded: 15 bands over 10 levels. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The pay of the professionalising apprentices, art. 64 of the signed FIAVET CCNL of 24 July 2019 (p. 33). | corrected | The third year at 90% ran without end. Art. 64: 'primo anno: 80%; secondo anno: 85%; terzo anno: 90%; dal quarto anno: 95%', the 95% applying to apprenticeships longer than 36 months and to the fourth annuity of seasonal cycles. Month 36 on is now paid at 95%. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The sickness top-up of art. 165 of the signed FIAVET CCNL of 24 July 2019 (pp. 64-65). | corrected | The bundle topped up to 100% from day 4. Art. 165 c. 1 b): 'il cento per cento della normale retribuzione per i primi tre giorni (periodi di carenza); il settantacinque per cento della normale retribuzione per i giorni dal quarto al ventesimo; il cento per cento della normale retribuzione per i giorni dal ventunesimo in poi.' Days 4-20 now reach 75%, day 21 on 100%. |
 
 ## Salary table
 

@@ -2500,7 +2500,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "1582db2491dc51830c0add0e9dedd2bb45f9af604cfa11dc9013501b50d893a5",
+    "source_hash": "cd6fa718e9db206acc8b503f9144e26ef26527a540123f576e30fb8f5ecde610",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2780,25 +2780,44 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 21,
+          "integration_rate": "0.75"
+        },
+        {
+          "day_from": 21,
+          "day_until": null,
+          "integration_rate": "1"
+        }
+      ],
       "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "agenzie-viaggio-fiavet",
-            "title": "CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/turismo-confcommercio---agenzie-di-viaggi-minori"
+            "document_id": "ccnl-fiavet-2019",
+            "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
           },
-          "section": "Malattia — integrazione al 100%, max 180 giorni per anno civile"
+          "section": "Art. 165 c. 1 b)",
+          "page": "64-65",
+          "quote": "il cento per cento della normale retribuzione per i primi tre giorni (periodi di carenza); - il settantacinque per cento della normale retribuzione per i giorni dal quarto al ventesimo; - il cento per cento della normale retribuzione per i giorni dal ventunesimo in poi."
         },
+        "transformation": "Carenza at 100%, days 4-20 topped up to 75%, day 21 on to 100% (day_bands). Comporto of several illnesses (2026-11-01): the comporto of 180 days counts the sick days of every episode of the calendar year. Source: https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2019%2F%2F19056.pdf, p. 67 (sha256 1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b): 'centottanta giorni per anno, intendendosi per tale il periodo compreso tra il 1° gennaio e il 31 dicembre. ... i relativi periodi di assenza sono cumulabili'",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2019-01-01"
-        },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto of 180 days counts the sick days of every episode of the calendar year. Source: https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2019%2F%2F19056.pdf, p. 67 (sha256 1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b): 'centottanta giorni per anno, intendendosi per tale il periodo compreso tra il 1° gennaio e il 31 dicembre. ... i relativi periodi di assenza sono cumulabili'"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2019-07-24",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-fiavet-sickness-bands"
+        }
       },
       "comporto_calendar_year": true
     },
@@ -3401,6 +3420,27 @@
         ],
         "findings": [
           "The third year at 90% ran without end. Art. 64: 'primo anno: 80%; secondo anno: 85%; terzo anno: 90%; dal quarto anno: 95%', the 95% applying to apprenticeships longer than 36 months and to the fourth annuity of seasonal cycles. Month 36 on is now paid at 95%."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-sickness-bands",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness top-up of art. 165 of the signed FIAVET CCNL of 24 July 2019 (pp. 64-65).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.day_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The bundle topped up to 100% from day 4. Art. 165 c. 1 b): 'il cento per cento della normale retribuzione per i primi tre giorni (periodi di carenza); il settantacinque per cento della normale retribuzione per i giorni dal quarto al ventesimo; il cento per cento della normale retribuzione per i giorni dal ventunesimo in poi.' Days 4-20 now reach 75%, day 21 on 100%."
         ]
       }
     ]
