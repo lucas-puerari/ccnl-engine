@@ -59,6 +59,7 @@ def _inputs(result: PeriodResult) -> dict[str, object]:
     return dict(decision.inputs)
 
 
+@pytest.mark.census("grafica-editoria-aieg")
 @pytest.mark.parametrize(
     ("erc_amount", "employer", "solidarity"),
     [(Decimal(0), "37.13", "3.71"), (Decimal("412.50"), "27.36", "2.74")],

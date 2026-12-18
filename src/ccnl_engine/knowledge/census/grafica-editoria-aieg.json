@@ -1,5 +1,2473 @@
 {
   "schema_version": 1,
   "ccnl_id": "grafica-editoria-aieg",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_entitlements_fixed_term_365ths",
+      "institute": "annual_entitlements",
+      "variant": "fixed_term_365ths",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 b"
+      },
+      "discriminant": "fixed_term_365ths",
+      "rule": "ccnl/grafica-editoria-aieg:annual_entitlements (no clause-specific bundle value or wired engine path)",
+      "calculation": "annual_entitlements",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate annual entitlements for fixed-term workers by 365ths of contract days. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "annual_leave_impiegati_27_days",
+      "institute": "annual_leave",
+      "variant": "impiegati_27_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 6"
+      },
+      "discriminant": "impiegati_27_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days — 27 (six-day week); 22.5 for five-day week. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg annual_leave_impiegati_27_days scenario asserting the signed value."
+    },
+    {
+      "id": "annual_leave_operai_27_days",
+      "institute": "annual_leave",
+      "variant": "operai_27_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 6"
+      },
+      "discriminant": "operai_27_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.leave_rules.default_annual_days — 27 (six-day week); 22.5 for five-day week. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg annual_leave_operai_27_days scenario asserting the signed value."
+    },
+    {
+      "id": "annual_leave_periodicals_extra_rol",
+      "institute": "annual_leave",
+      "variant": "periodicals_extra_rol",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta premessa"
+      },
+      "discriminant": "periodicals_extra_rol",
+      "rule": "ccnl/grafica-editoria-aieg:annual_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/periodicals_extra_rol with cohort, eligibility, and amounts under Parte sesta premessa; collect specific pytest test."
+    },
+    {
+      "id": "annual_leave_periodicals_legacy_8_days",
+      "institute": "annual_leave",
+      "variant": "periodicals_legacy_8_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 9"
+      },
+      "discriminant": "periodicals_legacy_8_days",
+      "rule": "ccnl/grafica-editoria-aieg:annual_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/periodicals_legacy_8_days and cohort-specific values from Parte sesta art. 9; collect specific test."
+    },
+    {
+      "id": "annual_leave_periodicals_new_hire_4_8",
+      "institute": "annual_leave",
+      "variant": "periodicals_new_hire_4_8",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 9"
+      },
+      "discriminant": "periodicals_new_hire_4_8",
+      "rule": "ccnl/grafica-editoria-aieg:annual_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/periodicals_new_hire_4_8 and cohort-specific values from Parte sesta art. 9; collect specific test."
+    },
+    {
+      "id": "annual_leave_periodicals_technical_seniority",
+      "institute": "annual_leave",
+      "variant": "periodicals_technical_seniority",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 10"
+      },
+      "discriminant": "periodicals_technical_seniority",
+      "rule": "ccnl/grafica-editoria-aieg:annual_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/periodicals_technical_seniority and cohort-specific values from Parte sesta art. 10; collect specific test."
+    },
+    {
+      "id": "annual_leave_solidarity_donation",
+      "institute": "annual_leave",
+      "variant": "solidarity_donation",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Ferie e ROL solidali"
+      },
+      "discriminant": "solidarity_donation",
+      "rule": "ccnl/grafica-editoria-aieg:annual_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track voluntary donations and beneficiary paid leave subject to company rules. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "apprenticeship_editori_biennial",
+      "institute": "apprenticeship",
+      "variant": "editori_biennial",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e tipologia 2"
+      },
+      "discriminant": "editori_biennial",
+      "rule": "ccnl/grafica-editoria-aieg:apprenticeship (no clause-specific bundle value or wired engine path)",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Editori level 7: six 4-month bands at 70/75/80/85/90/95%. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "apprenticeship_editori_triennial",
+      "institute": "apprenticeship",
+      "variant": "editori_triennial",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e tipologia 2"
+      },
+      "discriminant": "editori_triennial",
+      "rule": "ccnl/grafica-editoria-aieg:apprenticeship (no clause-specific bundle value or wired engine path)",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Editori levels 6–1/Q: six 6-month bands at 70/75/80/85/90/95%. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "apprenticeship_grafici_biennial",
+      "institute": "apprenticeship",
+      "variant": "grafici_biennial",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e tipologia 2"
+      },
+      "discriminant": "grafici_biennial",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[1].periods",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[1].periods — six four-month bands, 70–95%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg apprenticeship_grafici_biennial scenario asserting the signed value."
+    },
+    {
+      "id": "apprenticeship_grafici_triennial",
+      "institute": "apprenticeship",
+      "variant": "grafici_triennial",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e tipologia 2"
+      },
+      "discriminant": "grafici_triennial",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[0].periods",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:apprenticeship[0].periods — six six-month bands, 70–95%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg apprenticeship_grafici_triennial scenario asserting the signed value."
+    },
+    {
+      "id": "apprenticeship_type1_yearly",
+      "institute": "apprenticeship",
+      "variant": "type1_yearly",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e tipologia 1"
+      },
+      "discriminant": "type1_yearly",
+      "rule": "ccnl/grafica-editoria-aieg:apprenticeship (no clause-specific bundle value or wired engine path)",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model school-track apprenticeship 45%, 55%, 65%, 70% in years 1–4. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "apprenticeship_unemployed_over_50",
+      "institute": "apprenticeship",
+      "variant": "unemployed_over_50",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e"
+      },
+      "discriminant": "unemployed_over_50",
+      "rule": "ccnl/grafica-editoria-aieg:apprenticeship (no clause-specific bundle value or wired engine path)",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 75/80/85/90/95/100% special apprentice pay bands for over-50 unemployed beneficiaries."
+    },
+    {
+      "id": "base_salary_contingency_editori",
+      "institute": "base_salary",
+      "variant": "contingency_editori",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 1"
+      },
+      "discriminant": "contingency_editori",
+      "rule": "ccnl/grafica-editoria-aieg:base_salary (no clause-specific bundle value or wired engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/contingency_editori and cohort-specific values from Allegato 1; collect specific test."
+    },
+    {
+      "id": "base_salary_contingency_grafici",
+      "institute": "base_salary",
+      "variant": "contingency_grafici",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 1"
+      },
+      "discriminant": "contingency_grafici",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.location",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.location — 2026 composite salary provenance includes the per-level contingency amounts. Contingency is embedded in gross base_salary, not a separate payslip element; add a component-specific test. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_contingency_grafici scenario asserting the signed value."
+    },
+    {
+      "id": "base_salary_editori_2021_2022",
+      "institute": "base_salary",
+      "variant": "editori_2021_2022",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta bis tabella"
+      },
+      "discriminant": "editori_2021_2022",
+      "rule": "ccnl/grafica-editoria-aieg:base_salary (no clause-specific bundle value or wired engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/editori_2021_2022 with cohort, eligibility, and amounts under Parte quinta bis tabella; collect specific pytest test."
+    },
+    {
+      "id": "base_salary_editori_contingency_edr",
+      "institute": "base_salary",
+      "variant": "editori_contingency_edr",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta bis tabella"
+      },
+      "discriminant": "editori_contingency_edr",
+      "rule": "ccnl/grafica-editoria-aieg:base_salary (no clause-specific bundle value or wired engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/editori_contingency_edr with cohort, eligibility, and amounts under Parte quinta bis tabella; collect specific pytest test."
+    },
+    {
+      "id": "base_salary_editori_tem_2026",
+      "institute": "base_salary",
+      "variant": "editori_tem_2026",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Misura e decorrenza dell’incremento editori"
+      },
+      "discriminant": "editori_tem_2026",
+      "rule": "ccnl/grafica-editoria-aieg:base_salary (no clause-specific bundle value or wired engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement editori level 2 TEM tranche and all other editori levels; not in bundle."
+    },
+    {
+      "id": "base_salary_edr_10_33",
+      "institute": "base_salary",
+      "variant": "edr_10_33",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte settima art. 1"
+      },
+      "discriminant": "edr_10_33",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.transformation",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[*].base_salary.periods[*].provenance.transformation — 2026 composite salaries include EDR €10.33. EDR is embedded rather than independently calculated; add a component-specific test. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_edr_10_33 scenario asserting the signed value."
+    },
+    {
+      "id": "base_salary_grafici_2021_2022",
+      "institute": "base_salary",
+      "variant": "grafici_2021_2022",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte settima art. 1"
+      },
+      "discriminant": "grafici_2021_2022",
+      "rule": "ccnl/grafica-editoria-aieg:base_salary (no clause-specific bundle value or wired engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/grafici_2021_2022 and cohort-specific values from Parte settima art. 1; collect specific test."
+    },
+    {
+      "id": "base_salary_grafici_tem_2026",
+      "institute": "base_salary",
+      "variant": "grafici_tem_2026",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Misura e decorrenza dell’incremento grafici"
+      },
+      "discriminant": "grafici_tem_2026",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[B3].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:levels[B3].base_salary.periods — 2074.84 (Oct 2025) → 2126.84 (July 2026), +€52; other grafici levels are also dated. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_grafici_tem_2026 scenario asserting the signed value."
+    },
+    {
+      "id": "base_salary_impiegati_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "impiegati_hourly_divisors",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 3"
+      },
+      "discriminant": "impiegati_hourly_divisors",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.hourly_divisor.periods[0].value",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.hourly_divisor.periods[0].value — bundle sets 173 for all workers, whereas impiegati require 170, or 156 on night shift. Incorrect value: implement 170/156 by category and shift, with separate impiegati tests. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_impiegati_hourly_divisors scenario asserting the signed value."
+    },
+    {
+      "id": "base_salary_operai_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "operai_hourly_divisor_173",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 3"
+      },
+      "discriminant": "operai_hourly_divisor_173",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.hourly_divisor.periods[0].value",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.hourly_divisor.periods[0].value — 173; D2 supplement test uses this divisor but does not assert operaio category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg base_salary_operai_hourly_divisor_173 scenario asserting the signed value."
+    },
+    {
+      "id": "base_salary_superminimum_absorption",
+      "institute": "base_salary",
+      "variant": "superminimum_absorption",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte settima art. 2"
+      },
+      "discriminant": "superminimum_absorption",
+      "rule": "ccnl/grafica-editoria-aieg:base_salary (no clause-specific bundle value or wired engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/superminimum_absorption and cohort-specific values from Parte settima art. 2; collect specific test."
+    },
+    {
+      "id": "bilateral_funds_graphics_0_1_percent",
+      "institute": "bilateral_funds",
+      "variant": "graphics_0_1_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 11"
+      },
+      "discriminant": "graphics_0_1_percent",
+      "rule": "ccnl/grafica-editoria-aieg:bilateral_funds (no clause-specific bundle value or wired engine path)",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute graphics-only employer contractual training-fund contribution on qualifying pay; editori excluded. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Art. 9"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreed performance objectives, thresholds and payouts; collect a specific pytest scenario."
+    },
+    {
+      "id": "bonus_pdr_company_annual_variable",
+      "institute": "bonus_pdr",
+      "variant": "company_annual_variable",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 14 punto 2"
+      },
+      "discriminant": "company_annual_variable",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company_annual_variable with individual or company agreement inputs per Allegato 14 punto 2; collect specific test."
+    },
+    {
+      "id": "bonus_pdr_frozen_production_awards",
+      "institute": "bonus_pdr",
+      "variant": "frozen_production_awards",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 14 punto 5"
+      },
+      "discriminant": "frozen_production_awards",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/frozen_production_awards with individual or company agreement inputs per Allegato 14 punto 5; collect specific test."
+    },
+    {
+      "id": "bonus_pdr_level_group",
+      "institute": "bonus_pdr",
+      "variant": "level_group",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Art. 9"
+      },
+      "discriminant": "level_group",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 120%/80% group coefficients, presence hours and company-agreed award."
+    },
+    {
+      "id": "bonus_pdr_level_multipliers",
+      "institute": "bonus_pdr",
+      "variant": "level_multipliers",
+      "source": {
+        "document_id": "fistel-grafici-2024-2026",
+        "section": "Art. 9 modalità"
+      },
+      "discriminant": "level_multipliers",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/level_multipliers as specified under Art. 9 modalità; collect specific test."
+    },
+    {
+      "id": "bonus_pdr_per_capita_revenue",
+      "institute": "bonus_pdr",
+      "variant": "per_capita_revenue",
+      "source": {
+        "document_id": "fistel-grafici-2024-2026",
+        "section": "Art. 9 modello 1"
+      },
+      "discriminant": "per_capita_revenue",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/per_capita_revenue as specified under Art. 9 modello 1; collect specific test."
+    },
+    {
+      "id": "bonus_pdr_waste_reduction",
+      "institute": "bonus_pdr",
+      "variant": "waste_reduction",
+      "source": {
+        "document_id": "fistel-grafici-2024-2026",
+        "section": "Art. 9 modello 2"
+      },
+      "discriminant": "waste_reduction",
+      "rule": "ccnl/grafica-editoria-aieg:bonus_pdr (no clause-specific bundle value or wired engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/waste_reduction as specified under Art. 9 modello 2; collect specific test."
+    },
+    {
+      "id": "cash_handling_impiegati_7_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_7_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 10"
+      },
+      "discriminant": "impiegati_7_percent",
+      "rule": "ccnl/grafica-editoria-aieg:cash_handling (no clause-specific bundle value or wired engine path)",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay +7% of base plus contingency for impiegati handling cash with error liability. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "discontinuous_work_extra_hours_25_percent",
+      "institute": "discontinuous_work",
+      "variant": "extra_hours_25_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §7"
+      },
+      "discriminant": "extra_hours_25_percent",
+      "rule": "ccnl/grafica-editoria-aieg:discontinuous_work (no clause-specific bundle value or wired engine path)",
+      "calculation": "discontinuous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay discontinuous/custody worker extra hours between 40 and 48 per week at 125%. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "elastic_hours_part_time_15_percent",
+      "institute": "elastic_hours",
+      "variant": "part_time_15_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 a"
+      },
+      "discriminant": "part_time_15_percent",
+      "rule": "ccnl/grafica-editoria-aieg:elastic_hours (no clause-specific bundle value or wired engine path)",
+      "calculation": "elastic_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 15% for agreed elastic shifts with two days notice and annual 25% cap. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "equalisation_element_annual",
+      "institute": "equalisation_element",
+      "variant": "annual",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 10"
+      },
+      "discriminant": "annual",
+      "rule": "ccnl/grafica-editoria-aieg:equalisation_element (no clause-specific bundle value or wired engine path)",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility (no second-level agreement and no extra pay in preceding three years), April €250, proration on termination; exclude TFR."
+    },
+    {
+      "id": "erc_legacy_200_hours",
+      "institute": "erc",
+      "variant": "legacy_200_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 8"
+      },
+      "discriminant": "legacy_200_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation",
+      "calculation": "erc",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation — ERC amount supplied by employment fact; bundle documents the legacy 27 hours / 4/26 snapshot. Add a CCNL-specific test deriving the snapshot; supplied ERC is not computed from historical pay. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg erc_legacy_200_hours scenario asserting the signed value."
+    },
+    {
+      "id": "erc_legacy_30_26",
+      "institute": "erc",
+      "variant": "legacy_30_26",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 8"
+      },
+      "discriminant": "legacy_30_26",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation",
+      "calculation": "erc",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.raccordo_element.provenance.transformation — ERC amount supplied by employment fact; bundle documents the legacy 27 hours / 4/26 snapshot. Add a CCNL-specific test deriving the snapshot; supplied ERC is not computed from historical pay. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg erc_legacy_30_26 scenario asserting the signed value."
+    },
+    {
+      "id": "flexible_hours_ordinary_day_10_percent",
+      "institute": "flexible_hours",
+      "variant": "ordinary_day_10_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §4"
+      },
+      "discriminant": "ordinary_day_10_percent",
+      "rule": "ccnl/grafica-editoria-aieg:flexible_hours (no clause-specific bundle value or wired engine path)",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% for daytime positive flexible hours, while maintaining normal monthly pay. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "flexible_hours_ordinary_night_20_percent",
+      "institute": "flexible_hours",
+      "variant": "ordinary_night_20_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §4"
+      },
+      "discriminant": "ordinary_night_20_percent",
+      "rule": "ccnl/grafica-editoria-aieg:flexible_hours (no clause-specific bundle value or wired engine path)",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 20% for night or normally nonworking-day positive flexible hours. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "flexible_hours_urgent_day_30_percent",
+      "institute": "flexible_hours",
+      "variant": "urgent_day_30_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §5"
+      },
+      "discriminant": "urgent_day_30_percent",
+      "rule": "ccnl/grafica-editoria-aieg:flexible_hours (no clause-specific bundle value or wired engine path)",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30% for urgent flex daytime hours, 64-hour annual cap. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "flexible_hours_urgent_night_40_percent",
+      "institute": "flexible_hours",
+      "variant": "urgent_night_40_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §5"
+      },
+      "discriminant": "urgent_night_40_percent",
+      "rule": "ccnl/grafica-editoria-aieg:flexible_hours (no clause-specific bundle value or wired engine path)",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 40% for urgent flex nighttime/nonworking days, 64-hour annual cap. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "health_fund_contribution_2026",
+      "institute": "health_fund",
+      "variant": "contribution_2026",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Art. 14"
+      },
+      "discriminant": "contribution_2026",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute employer contribution of €13/month for eligible workers through 2026. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "health_fund_contribution_2027",
+      "institute": "health_fund",
+      "variant": "contribution_2027",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Art. 14"
+      },
+      "discriminant": "contribution_2027",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute €9 employer and €4 employee monthly from 2027 for enrolled workers. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "health_fund_family_optional",
+      "institute": "health_fund",
+      "variant": "family_optional",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 18 art. 3bis"
+      },
+      "discriminant": "family_optional",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/family_optional contribution eligibility with dated membership facts under Allegato 18 art. 3bis; collect specific test."
+    },
+    {
+      "id": "health_fund_non_enrollment_indemnity",
+      "institute": "health_fund",
+      "variant": "non_enrollment_indemnity",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Art. 14"
+      },
+      "discriminant": "non_enrollment_indemnity",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €25 gross/month for 12 months and TFR incidence if employer fails to contribute and offers no equivalent coverage. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "health_fund_omission_25_monthly",
+      "institute": "health_fund",
+      "variant": "omission_25_monthly",
+      "source": {
+        "document_id": "fistel-grafici-2024-2026",
+        "section": "Art. 14 punto 4"
+      },
+      "discriminant": "omission_25_monthly",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/omission_25_monthly as specified under Art. 14 punto 4; collect specific test."
+    },
+    {
+      "id": "health_fund_split_70_30",
+      "institute": "health_fund",
+      "variant": "split_70_30",
+      "source": {
+        "document_id": "fistel-grafici-2024-2026",
+        "section": "Art. 14 punto 3"
+      },
+      "discriminant": "split_70_30",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/split_70_30 as specified under Art. 14 punto 3; collect specific test."
+    },
+    {
+      "id": "health_fund_unpaid_absence_voluntary",
+      "institute": "health_fund",
+      "variant": "unpaid_absence_voluntary",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 18 art. 9"
+      },
+      "discriminant": "unpaid_absence_voluntary",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/unpaid_absence_voluntary contribution eligibility with dated membership facts under Allegato 18 art. 9; collect specific test."
+    },
+    {
+      "id": "health_fund_voluntary_after_initial_12_months",
+      "institute": "health_fund",
+      "variant": "voluntary_after_initial_12_months",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 18 art. 5"
+      },
+      "discriminant": "voluntary_after_initial_12_months",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/voluntary_after_initial_12_months contribution eligibility with dated membership facts under Allegato 18 art. 5; collect specific test."
+    },
+    {
+      "id": "health_fund_voluntary_cancellation",
+      "institute": "health_fund",
+      "variant": "voluntary_cancellation",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 18 art. 7"
+      },
+      "discriminant": "voluntary_cancellation",
+      "rule": "ccnl/grafica-editoria-aieg:health_fund (no clause-specific bundle value or wired engine path)",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/voluntary_cancellation contribution eligibility with dated membership facts under Allegato 18 art. 7; collect specific test."
+    },
+    {
+      "id": "higher_duties_promotion",
+      "institute": "higher_duties",
+      "variant": "promotion",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 38"
+      },
+      "discriminant": "promotion",
+      "rule": "ccnl/grafica-editoria-aieg:higher_duties (no clause-specific bundle value or wired engine path)",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher level immediately; convert after 30 continuous or 60 discontinuous days unless replacing absent worker. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "home_work_holiday_christmas_18_percent",
+      "institute": "home_work",
+      "variant": "holiday_christmas_18_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 47 c"
+      },
+      "discriminant": "holiday_christmas_18_percent",
+      "rule": "ccnl/grafica-editoria-aieg:home_work (no clause-specific bundle value or wired engine path)",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 18% home-worker holiday, festival and Christmas compensation. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "home_work_notice_tfr_6_percent",
+      "institute": "home_work",
+      "variant": "notice_tfr_6_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 47 d"
+      },
+      "discriminant": "notice_tfr_6_percent",
+      "rule": "ccnl/grafica-editoria-aieg:home_work (no clause-specific bundle value or wired engine path)",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 6% home-worker notice and TFR replacement compensation. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "home_work_piecework_floor_7_percent",
+      "institute": "home_work",
+      "variant": "piecework_floor_7_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 47 e"
+      },
+      "discriminant": "piecework_floor_7_percent",
+      "rule": "ccnl/grafica-editoria-aieg:home_work (no clause-specific bundle value or wired engine path)",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Guarantee 107% of equivalent inside-worker pay for home piecework. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "interruption_pay_impiegati_unreduced",
+      "institute": "interruption_pay",
+      "variant": "impiegati_unreduced",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 4"
+      },
+      "discriminant": "impiegati_unreduced",
+      "rule": "ccnl/grafica-editoria-aieg:interruption_pay (no clause-specific bundle value or wired engine path)",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain full monthly pay during employer-imposed shutdown/reduction other than CIG. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "interruption_pay_operai_first_day",
+      "institute": "interruption_pay",
+      "variant": "operai_first_day",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 4"
+      },
+      "discriminant": "operai_first_day",
+      "rule": "ccnl/grafica-editoria-aieg:interruption_pay (no clause-specific bundle value or wired engine path)",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay normal wage for first day of force-majeure shutdown; subsequent recoveries without premium. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "late_payment_interest",
+      "institute": "late_payment",
+      "variant": "interest",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 29"
+      },
+      "discriminant": "interest",
+      "rule": "ccnl/grafica-editoria-aieg:late_payment (no clause-specific bundle value or wired engine path)",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue interest at official discount rate + 2% when wage payment delayed over 20 days. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "marriage_leave_impiegati_15_days",
+      "institute": "marriage_leave",
+      "variant": "impiegati_15_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 7"
+      },
+      "discriminant": "impiegati_15_days",
+      "rule": "ccnl/grafica-editoria-aieg:marriage_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay impiegati 15 calendar days marriage leave. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "marriage_leave_operai_13_days",
+      "institute": "marriage_leave",
+      "variant": "operai_13_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 7"
+      },
+      "discriminant": "operai_13_days",
+      "rule": "ccnl/grafica-editoria-aieg:marriage_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 13 days for 15 calendar days, accounting for 7 advanced on behalf of INPS. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 42"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/grafica-editoria-aieg:maternity (no clause-specific bundle value or wired engine path)",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INPS maternity indemnity to full pay in contractual maternity period. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "miscellaneous_allowance_bronzing_15pct",
+      "institute": "miscellaneous_allowance",
+      "variant": "bronzing_15pct",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 6"
+      },
+      "discriminant": "bronzing_15pct",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/bronzing_15pct per art. 6; add collected variant-specific test."
+    },
+    {
+      "id": "miscellaneous_allowance_editori_2021_harmonisation",
+      "institute": "miscellaneous_allowance",
+      "variant": "editori_2021_harmonisation",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta bis armonizzazione"
+      },
+      "discriminant": "editori_2021_harmonisation",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/editori_2021_harmonisation with cohort, eligibility, and amounts under Parte quinta bis armonizzazione; collect specific pytest test."
+    },
+    {
+      "id": "miscellaneous_allowance_frozen_1983",
+      "institute": "miscellaneous_allowance",
+      "variant": "frozen_1983",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte settima art. 1 nota bene"
+      },
+      "discriminant": "frozen_1983",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/frozen_1983 and cohort-specific values from Parte settima art. 1 nota bene; collect specific test."
+    },
+    {
+      "id": "miscellaneous_allowance_legacy_cheques",
+      "institute": "miscellaneous_allowance",
+      "variant": "legacy_cheques",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 7 dichiarazione"
+      },
+      "discriminant": "legacy_cheques",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/legacy_cheques per art. 7 dichiarazione; add collected variant-specific test."
+    },
+    {
+      "id": "miscellaneous_allowance_messenger_motorbike_12_percent",
+      "institute": "miscellaneous_allowance",
+      "variant": "messenger_motorbike_12_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "messenger_motorbike_12_percent",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay +12% contractual base plus contingency for qualifying noneditorial motorbike messenger. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "miscellaneous_allowance_mixed_firms",
+      "institute": "miscellaneous_allowance",
+      "variant": "mixed_firms",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 8"
+      },
+      "discriminant": "mixed_firms",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/mixed_firms with cohort, eligibility, and amounts under Parte sesta art. 8; collect specific pytest test."
+    },
+    {
+      "id": "miscellaneous_allowance_periodicals_legacy_monthly",
+      "institute": "miscellaneous_allowance",
+      "variant": "periodicals_legacy_monthly",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 1"
+      },
+      "discriminant": "periodicals_legacy_monthly",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/periodicals_legacy_monthly with cohort, eligibility, and amounts under Parte sesta art. 1; collect specific pytest test."
+    },
+    {
+      "id": "miscellaneous_allowance_security_paper_7pct",
+      "institute": "miscellaneous_allowance",
+      "variant": "security_paper_7pct",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 7"
+      },
+      "discriminant": "security_paper_7pct",
+      "rule": "ccnl/grafica-editoria-aieg:miscellaneous_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "miscellaneous_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement miscellaneous_allowance/security_paper_7pct per art. 7; add collected variant-specific test."
+    },
+    {
+      "id": "night_work_impiegati_60_percent",
+      "institute": "night_work",
+      "variant": "impiegati_60_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 2"
+      },
+      "discriminant": "impiegati_60_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate — ordinary night premium 60%; worker category not asserted. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg night_work_impiegati_60_percent scenario asserting the signed value."
+    },
+    {
+      "id": "night_work_operai_60_percent",
+      "institute": "night_work",
+      "variant": "operai_60_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 2"
+      },
+      "discriminant": "operai_60_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0].rate — ordinary night premium 60%; worker category not asserted. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg night_work_operai_60_percent scenario asserting the signed value."
+    },
+    {
+      "id": "night_work_periodicals_legacy_80pct",
+      "institute": "night_work",
+      "variant": "periodicals_legacy_80pct",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 2"
+      },
+      "discriminant": "periodicals_legacy_80pct",
+      "rule": "ccnl/grafica-editoria-aieg:night_work (no clause-specific bundle value or wired engine path)",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/periodicals_legacy_80pct with cohort, eligibility, and amounts under Parte sesta art. 2; collect specific pytest test."
+    },
+    {
+      "id": "overtime_impiegati_weekday_35_percent",
+      "institute": "overtime",
+      "variant": "impiegati_weekday_35_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 2"
+      },
+      "discriminant": "impiegati_weekday_35_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate — weekday overtime 35%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg overtime_impiegati_weekday_35_percent scenario asserting the signed value."
+    },
+    {
+      "id": "overtime_operai_weekday_35_percent",
+      "institute": "overtime",
+      "variant": "operai_weekday_35_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 2"
+      },
+      "discriminant": "operai_weekday_35_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate — weekday overtime 35%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg overtime_operai_weekday_35_percent scenario asserting the signed value."
+    },
+    {
+      "id": "overtime_periodicals_legacy_40pct",
+      "institute": "overtime",
+      "variant": "periodicals_legacy_40pct",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 2"
+      },
+      "discriminant": "periodicals_legacy_40pct",
+      "rule": "ccnl/grafica-editoria-aieg:overtime (no clause-specific bundle value or wired engine path)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/periodicals_legacy_40pct with cohort, eligibility, and amounts under Parte sesta art. 2; collect specific pytest test."
+    },
+    {
+      "id": "overtime_replacement_shift",
+      "institute": "overtime",
+      "variant": "replacement_shift",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 28"
+      },
+      "discriminant": "replacement_shift",
+      "rule": "ccnl/grafica-editoria-aieg:overtime (no clause-specific bundle value or wired engine path)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay overtime supplement on up to two hours of involuntary replacement-shift extension. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_parental_break_nursing",
+      "institute": "paid_parental_break",
+      "variant": "nursing",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 42"
+      },
+      "discriminant": "nursing",
+      "rule": "ccnl/grafica-editoria-aieg:paid_parental_break (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_parental_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute two paid daily breaks first year, one if daily hours <6; doubles for multiples. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_study_leave_student_week",
+      "institute": "paid_study_leave",
+      "variant": "student_week",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 33"
+      },
+      "discriminant": "student_week",
+      "rule": "ccnl/grafica-editoria-aieg:paid_study_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one calendar week per year for eligible student workers plus paid exam leave. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_study_leave_triennial_150_hours",
+      "institute": "paid_study_leave",
+      "variant": "triennial_150_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 37"
+      },
+      "discriminant": "triennial_150_hours",
+      "rule": "ccnl/grafica-editoria-aieg:paid_study_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 150 hours per person per triennium, subject to collective hour bank and attendance. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_time_off_abolished_holidays_four_days",
+      "institute": "paid_time_off",
+      "variant": "abolished_holidays_four_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 5"
+      },
+      "discriminant": "abolished_holidays_four_days",
+      "rule": "ccnl/grafica-editoria-aieg:paid_time_off (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four paid replacement days for abolished holidays. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_time_off_continuous_three_shift_four_days",
+      "institute": "paid_time_off",
+      "variant": "continuous_three_shift_four_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §2"
+      },
+      "discriminant": "continuous_three_shift_four_days",
+      "rule": "ccnl/grafica-editoria-aieg:paid_time_off (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four non-cashable days, pro-rated when 24-hour rotation lasts under one year. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_time_off_rol_day_workers",
+      "institute": "paid_time_off",
+      "variant": "rol_day_workers",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §1"
+      },
+      "discriminant": "rol_day_workers",
+      "rule": "ccnl/grafica-editoria-aieg:paid_time_off (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 40h plus 26h40 annual working-time reduction for day/two-shift workers. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_union_leave_assembly_small_company",
+      "institute": "paid_union_leave",
+      "variant": "assembly_small_company",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 16"
+      },
+      "discriminant": "assembly_small_company",
+      "rule": "ccnl/grafica-editoria-aieg:paid_union_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate paid assembly hours for employers below 16 employees. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paid_union_leave_safety_rep_large_40_hours",
+      "institute": "paid_union_leave",
+      "variant": "safety_rep_large_40_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 13 punto 1.2"
+      },
+      "discriminant": "safety_rep_large_40_hours",
+      "rule": "ccnl/grafica-editoria-aieg:paid_union_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid safety representative leave by headcount, taking account of already accrued union leave under Allegato 13 punto 1.2; collect specific test."
+    },
+    {
+      "id": "paid_union_leave_safety_rep_small_12_30_hours",
+      "institute": "paid_union_leave",
+      "variant": "safety_rep_small_12_30_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 13 punto 1.1"
+      },
+      "discriminant": "safety_rep_small_12_30_hours",
+      "rule": "ccnl/grafica-editoria-aieg:paid_union_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid safety representative leave by headcount, taking account of already accrued union leave under Allegato 13 punto 1.1; collect specific test."
+    },
+    {
+      "id": "paid_union_leave_safety_rep_training_32_hours",
+      "institute": "paid_union_leave",
+      "variant": "safety_rep_training_32_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 13 punto 3"
+      },
+      "discriminant": "safety_rep_training_32_hours",
+      "rule": "ccnl/grafica-editoria-aieg:paid_union_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_union_leave/safety_rep_training_32_hours with individual or company agreement inputs per Allegato 13 punto 3; collect specific test."
+    },
+    {
+      "id": "paid_union_leave_union_officer",
+      "institute": "paid_union_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 20"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/grafica-editoria-aieg:paid_union_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day annual paid union-officer allowance per organization."
+    },
+    {
+      "id": "parental_leave_inps_30_percent",
+      "institute": "parental_leave",
+      "variant": "inps_30_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 42"
+      },
+      "discriminant": "inps_30_percent",
+      "rule": "ccnl/grafica-editoria-aieg:parental_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for INPS-only 30% indemnity; exclude leave period from holiday and 13th accrual. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "paternity_leave_birth_16_hours",
+      "institute": "paternity_leave",
+      "variant": "birth_16_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 42"
+      },
+      "discriminant": "birth_16_hours",
+      "rule": "ccnl/grafica-editoria-aieg:paternity_leave (no clause-specific bundle value or wired engine path)",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 16 paid hours, noncumulative with statutory leave for same purpose. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "pension_fund_byblos_no_erc",
+      "institute": "pension_fund",
+      "variant": "byblos_no_erc",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 13"
+      },
+      "discriminant": "byblos_no_erc",
+      "rule": "ccnl/grafica-editoria-aieg:pension_fund",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]"
+      ],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate=0.0190. Test covers this variant; revisit source and calculation on change."
+    },
+    {
+      "id": "pension_fund_employer_2024",
+      "institute": "pension_fund",
+      "variant": "employer_2024",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Byblos"
+      },
+      "discriminant": "employer_2024",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate — 2026 employer rates 1.90% without ERC / 1.40% with ERC; 2024 +0.2 points only documented in renewal. 2024 effective rate is not stored; add a dated 2024 contribution test and rate periods. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg pension_fund_employer_2024 scenario asserting the signed value."
+    },
+    {
+      "id": "quadro_guarantee_annual_7_percent",
+      "institute": "quadro_guarantee",
+      "variant": "annual_7_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quarta art. 3"
+      },
+      "discriminant": "annual_7_percent",
+      "rule": "ccnl/grafica-editoria-aieg:quadro_guarantee (no clause-specific bundle value or wired engine path)",
+      "calculation": "quadro_guarantee",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compare annual all-in quadro remuneration with contractual annual minimum plus 7%; pay difference in December. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "quadro_insurance_accident_disability_death",
+      "institute": "quadro_insurance",
+      "variant": "accident_disability_death",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quarta art. 4"
+      },
+      "discriminant": "accident_disability_death",
+      "rule": "ccnl/grafica-editoria-aieg:quadro_insurance (no clause-specific bundle value or wired engine path)",
+      "calculation": "quadro_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide 4 annual salaries for permanent invalidity and 3 for death due to injury/occupational illness. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "quadro_insurance_nonwork_death_disability",
+      "institute": "quadro_insurance",
+      "variant": "nonwork_death_disability",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quarta art. 4"
+      },
+      "discriminant": "nonwork_death_disability",
+      "rule": "ccnl/grafica-editoria-aieg:quadro_insurance (no clause-specific bundle value or wired engine path)",
+      "calculation": "quadro_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide graded insurance payout for covered nonwork death or permanent invalidity. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "seniority_apprentice_conversion",
+      "institute": "seniority",
+      "variant": "apprentice_conversion",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e"
+      },
+      "discriminant": "apprentice_conversion",
+      "rule": "ccnl/grafica-editoria-aieg:seniority (no clause-specific bundle value or wired engine path)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify increments start only on apprenticeship conversion and collect specific test."
+    },
+    {
+      "id": "seniority_impiegati_biennial",
+      "institute": "seniority",
+      "variant": "impiegati_biennial",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 9"
+      },
+      "discriminant": "impiegati_biennial",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments — 24-month cadence, maximum five, level-specific euro amounts. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg seniority_impiegati_biennial scenario asserting the signed value."
+    },
+    {
+      "id": "seniority_operai_biennial",
+      "institute": "seniority",
+      "variant": "operai_biennial",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 9"
+      },
+      "discriminant": "operai_biennial",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.seniority_increments — 24-month cadence, maximum five, level-specific euro amounts. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg seniority_operai_biennial scenario asserting the signed value."
+    },
+    {
+      "id": "shift_work_discontinuous_night_24_percent",
+      "institute": "shift_work",
+      "variant": "discontinuous_night_24_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §7"
+      },
+      "discriminant": "discontinuous_night_24_percent",
+      "rule": "ccnl/grafica-editoria-aieg:shift_work (no clause-specific bundle value or wired engine path)",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 24% for group B discontinuous workers regularly working nights outside rotations. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "shift_work_third_night_26_percent",
+      "institute": "shift_work",
+      "variant": "third_night_26_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §2"
+      },
+      "discriminant": "third_night_26_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_6].rate",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_6].rate — night shift 26%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg shift_work_third_night_26_percent scenario asserting the signed value."
+    },
+    {
+      "id": "shift_work_two_shifts_6_percent",
+      "institute": "shift_work",
+      "variant": "two_shifts_6_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §1"
+      },
+      "discriminant": "two_shifts_6_percent",
+      "rule": "ccnl/grafica-editoria-aieg:shift_work",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]"
+      ],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.shift_bands, 0.06. Test covers this variant; revisit source and calculation on change."
+    },
+    {
+      "id": "sickness_apprentice_180_days",
+      "institute": "sickness",
+      "variant": "apprentice_180_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e"
+      },
+      "discriminant": "apprentice_180_days",
+      "rule": "ccnl/grafica-editoria-aieg:sickness (no clause-specific bundle value or wired engine path)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100% daily normal pay through 180 days subject to 12-month/one-third-duration comporto."
+    },
+    {
+      "id": "sickness_fixed_term_quarter",
+      "institute": "sickness",
+      "variant": "fixed_term_quarter",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 b"
+      },
+      "discriminant": "fixed_term_quarter",
+      "rule": "ccnl/grafica-editoria-aieg:sickness (no clause-specific bundle value or wired engine path)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Limit sickness employer integration to min(quarter of fixed-term contract, expiration, INPS indemnity). Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "sickness_impiegati_36month_12month",
+      "institute": "sickness",
+      "variant": "impiegati_36month_12month",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 11"
+      },
+      "discriminant": "impiegati_36month_12month",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_impiegati_36month_12month scenario asserting the signed value."
+    },
+    {
+      "id": "sickness_operai_180_days",
+      "institute": "sickness",
+      "variant": "operai_180_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 10 A"
+      },
+      "discriminant": "operai_180_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_operai_180_days scenario asserting the signed value."
+    },
+    {
+      "id": "sickness_operai_36month_comporto",
+      "institute": "sickness",
+      "variant": "operai_36month_comporto",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 10 A"
+      },
+      "discriminant": "operai_36month_comporto",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sickness_rules.cumulation — 180 days at 100%, 365-day comporto, 50% thereafter, three-year rolling window. Add a category-specific test, including the 36-month window and exclusions not encoded in bundle. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sickness_operai_36month_comporto scenario asserting the signed value."
+    },
+    {
+      "id": "sunday_holiday_guardian_sunday_15_percent",
+      "institute": "sunday_holiday",
+      "variant": "guardian_sunday_15_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 2"
+      },
+      "discriminant": "guardian_sunday_15_percent",
+      "rule": "ccnl/grafica-editoria-aieg:sunday_holiday (no clause-specific bundle value or wired engine path)",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply +15% Sunday premium for custodians/guards with midweek compensatory rest. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "sunday_holiday_impiegati_60_percent",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_60_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 2"
+      },
+      "discriminant": "impiegati_60_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate — holiday work premium 60%; existing D2 test does not identify category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_impiegati_60_percent scenario asserting the signed value."
+    },
+    {
+      "id": "sunday_holiday_impiegati_sunday_1_26",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_sunday_1_26",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 5"
+      },
+      "discriminant": "impiegati_sunday_1_26",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sunday_holidays.divisor",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.sunday_holidays.divisor — 26; listed holidays falling on Sunday generate an extra monthly 1/26. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_impiegati_sunday_1_26 scenario asserting the signed value."
+    },
+    {
+      "id": "sunday_holiday_operai_60_percent",
+      "institute": "sunday_holiday",
+      "variant": "operai_60_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 2"
+      },
+      "discriminant": "operai_60_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate — holiday work premium 60%; existing D2 test does not identify category. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg sunday_holiday_operai_60_percent scenario asserting the signed value."
+    },
+    {
+      "id": "sunday_holiday_operai_paid_holiday",
+      "institute": "sunday_holiday",
+      "variant": "operai_paid_holiday",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 5"
+      },
+      "discriminant": "operai_paid_holiday",
+      "rule": "ccnl/grafica-editoria-aieg:sunday_holiday (no clause-specific bundle value or wired engine path)",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 1/6 weekly pay for each prescribed holiday, plus +60% for hours actually worked. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "sunday_holiday_periodicals_legacy_80pct",
+      "institute": "sunday_holiday",
+      "variant": "periodicals_legacy_80pct",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 2"
+      },
+      "discriminant": "periodicals_legacy_80pct",
+      "rule": "ccnl/grafica-editoria-aieg:sunday_holiday (no clause-specific bundle value or wired engine path)",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/periodicals_legacy_80pct with cohort, eligibility, and amounts under Parte sesta art. 2; collect specific pytest test."
+    },
+    {
+      "id": "supplementary_hours_part_time_15_percent",
+      "institute": "supplementary_hours",
+      "variant": "part_time_15_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 a"
+      },
+      "discriminant": "part_time_15_percent",
+      "rule": "ccnl/grafica-editoria-aieg:supplementary_hours (no clause-specific bundle value or wired engine path)",
+      "calculation": "supplementary_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 15% to supplementary part-time hours with indirect/deferred incidence; 25% weekly cap. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "supplementary_pension_byblos_contribution_opt_in",
+      "institute": "supplementary_pension",
+      "variant": "byblos_contribution_opt_in",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 15 art. 8"
+      },
+      "discriminant": "byblos_contribution_opt_in",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].employee_min_rate",
+      "calculation": "supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[erc_holder]"
+      ],
+      "remediation": "Opted-in worker contributes 1% and employer 1.90% or 1.40% with ERC; these collected CCNL-specific tests assert both employee and employer contributions."
+    },
+    {
+      "id": "termination_notice_apprentice_15_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_15_days",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e"
+      },
+      "discriminant": "apprentice_15_days",
+      "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day end-of-apprenticeship notice or payment in lieu."
+    },
+    {
+      "id": "termination_notice_impiegati_groups",
+      "institute": "termination_notice",
+      "variant": "impiegati_groups",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 13"
+      },
+      "discriminant": "impiegati_groups",
+      "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed level/tenure notice grid (A 2.5/3.5/4.5 months, B 1.5/2/2.5, C 1/1.5/2) and first-or-15th start; no first-or-16th substitute."
+    },
+    {
+      "id": "termination_notice_operai_2_3_weeks",
+      "institute": "termination_notice",
+      "variant": "operai_2_3_weeks",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 11"
+      },
+      "discriminant": "operai_2_3_weeks",
+      "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2/3-week operai notice, starting first day of next working week; TFR inclusion."
+    },
+    {
+      "id": "termination_notice_operai_cessation",
+      "institute": "termination_notice",
+      "variant": "operai_cessation",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Trasferimento di azienda — Cessazione di attività"
+      },
+      "discriminant": "operai_cessation",
+      "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 4-week notice for operai on closure or transfer, excluding bankruptcy/compulsory liquidation. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "termination_tfr_annual_13_5",
+      "institute": "termination_tfr",
+      "variant": "annual_13_5",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 44"
+      },
+      "discriminant": "annual_13_5",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.accrual_rule.min_days + repo/src/ccnl_engine/knowledge/sector/2026/industria.json:tfr.accrual_divisor",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.accrual_rule.min_days=15; the industry 2026/2027 sector TFR rules supply 13.5, read by repo/src/ccnl_engine/contribution/tfr/services.py. No collected grafica-editoria-aieg TFR accrual test; add one for 2026 and 2027, asserting base/13.5 and 15-day rounding."
+    },
+    {
+      "id": "termination_tfr_legacy_military_service",
+      "institute": "termination_tfr",
+      "variant": "legacy_military_service",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 9 art. 23"
+      },
+      "discriminant": "legacy_military_service",
+      "rule": "ccnl/grafica-editoria-aieg:termination_tfr (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement legacy accrued indemnity adjustment legacy_military_service under Allegato 9 art. 23; collect specific test."
+    },
+    {
+      "id": "termination_tfr_legacy_rank_change",
+      "institute": "termination_tfr",
+      "variant": "legacy_rank_change",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 9 art. 22"
+      },
+      "discriminant": "legacy_rank_change",
+      "rule": "ccnl/grafica-editoria-aieg:termination_tfr (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement legacy accrued indemnity adjustment legacy_rank_change under Allegato 9 art. 22; collect specific test."
+    },
+    {
+      "id": "termination_tfr_legacy_turn_allowances",
+      "institute": "termination_tfr",
+      "variant": "legacy_turn_allowances",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 9 art. 15"
+      },
+      "discriminant": "legacy_turn_allowances",
+      "rule": "ccnl/grafica-editoria-aieg:termination_tfr (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement legacy accrued indemnity adjustment legacy_turn_allowances under Allegato 9 art. 15; collect specific test."
+    },
+    {
+      "id": "termination_tfr_pre_1982_editori_operai",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_editori_operai",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 9 art. 17"
+      },
+      "discriminant": "pre_1982_editori_operai",
+      "rule": "ccnl/grafica-editoria-aieg:termination_tfr (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate legacy pre-1982 accrued indemnity for eligible incumbents under Allegato 9 art. 17; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "termination_tfr_pre_1982_grafici_operai",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_grafici_operai",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 9 art. 17"
+      },
+      "discriminant": "pre_1982_grafici_operai",
+      "rule": "ccnl/grafica-editoria-aieg:termination_tfr (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate legacy pre-1982 accrued indemnity for eligible incumbents under Allegato 9 art. 17; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "termination_tfr_pre_1982_impiegati",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_impiegati",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Allegato 9 art. 19"
+      },
+      "discriminant": "pre_1982_impiegati",
+      "rule": "ccnl/grafica-editoria-aieg:termination_tfr (no clause-specific bundle value or wired engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate legacy pre-1982 accrued indemnity for eligible incumbents under Allegato 9 art. 19; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "thirteenth_month_impiegati_26_26",
+      "institute": "thirteenth_month",
+      "variant": "impiegati_26_26",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 8"
+      },
+      "discriminant": "impiegati_26_26",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value — 13 annual months; bundle does not distinguish category-specific 26/26 and 173 hours. Add a category-specific test of actual 13th-month amount, not merely ERC paid alongside it. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg thirteenth_month_impiegati_26_26 scenario asserting the signed value."
+    },
+    {
+      "id": "thirteenth_month_operai_173_hours",
+      "institute": "thirteenth_month",
+      "variant": "operai_173_hours",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 8"
+      },
+      "discriminant": "operai_173_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.additional_months.periods[0].value — 13 annual months; bundle does not distinguish category-specific 26/26 and 173 hours. Add a category-specific test of actual 13th-month amount, not merely ERC paid alongside it. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg thirteenth_month_operai_173_hours scenario asserting the signed value."
+    },
+    {
+      "id": "thirteenth_month_shift_average",
+      "institute": "thirteenth_month",
+      "variant": "shift_average",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 31"
+      },
+      "discriminant": "shift_average",
+      "rule": "ccnl/grafica-editoria-aieg:thirteenth_month (no clause-specific bundle value or wired engine path)",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include average qualifying shift premiums in annual thirteenth-month pay. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "time_bank_company_agreement",
+      "institute": "time_bank",
+      "variant": "company_agreement",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Conto individuale del tempo"
+      },
+      "discriminant": "company_agreement",
+      "rule": "ccnl/grafica-editoria-aieg:time_bank (no clause-specific bundle value or wired engine path)",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agreed individual hour bank, eligible credits, debits and payout conversion."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 41"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/grafica-editoria-aieg:transfer_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 2/3 monthly wage plus 1/15 per accompanying dependent, outside province/50km. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "transfer_allowance_single",
+      "institute": "transfer_allowance",
+      "variant": "single",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 41"
+      },
+      "discriminant": "single",
+      "rule": "ccnl/grafica-editoria-aieg:transfer_allowance (no clause-specific bundle value or wired engine path)",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay transfer lump sum 1/3 monthly wage if single without dependants, beyond 50km. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "travel_reimbursement_business_trip",
+      "institute": "travel_reimbursement",
+      "variant": "business_trip",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 40"
+      },
+      "discriminant": "business_trip",
+      "rule": "ccnl/grafica-editoria-aieg:travel_reimbursement (no clause-specific bundle value or wired engine path)",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse actual qualifying travel, food, lodging and incidental expenses. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "union_dues_voluntary_1_percent",
+      "institute": "union_dues",
+      "variant": "voluntary_1_percent",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 19"
+      },
+      "discriminant": "voluntary_1_percent",
+      "rule": "ccnl/grafica-editoria-aieg:union_dues (no clause-specific bundle value or wired engine path)",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "With signed delegation compute 1% deduction; for operai base uses conventional 170 hours. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_digital_profiles",
+      "institute": "worker_category",
+      "variant": "digital_profiles",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Nuovi profili nell'ambito digital"
+      },
+      "discriminant": "digital_profiles",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map each new digital job profile to its signed category and level, including the editori scale; collect profile-specific scenarios. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_editori_conversion",
+      "institute": "worker_category",
+      "variant": "editori_conversion",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "parte quinta bis tabella"
+      },
+      "discriminant": "editori_conversion",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/editori_conversion per parte quinta bis tabella; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_editori_level_1",
+      "institute": "worker_category",
+      "variant": "editori_level_1",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "editori_level_1",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed editori_level_1 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_editori_level_2",
+      "institute": "worker_category",
+      "variant": "editori_level_2",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "editori_level_2",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed editori_level_2 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_editori_level_3",
+      "institute": "worker_category",
+      "variant": "editori_level_3",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "editori_level_3",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed editori_level_3 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_editori_level_4",
+      "institute": "worker_category",
+      "variant": "editori_level_4",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 1"
+      },
+      "discriminant": "editori_level_4",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/editori_level_4 per art. 1; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_editori_level_5",
+      "institute": "worker_category",
+      "variant": "editori_level_5",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 1"
+      },
+      "discriminant": "editori_level_5",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/editori_level_5 per art. 1; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_editori_level_6",
+      "institute": "worker_category",
+      "variant": "editori_level_6",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 1"
+      },
+      "discriminant": "editori_level_6",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/editori_level_6 per art. 1; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_editori_level_7",
+      "institute": "worker_category",
+      "variant": "editori_level_7",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 1"
+      },
+      "discriminant": "editori_level_7",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/editori_level_7 per art. 1; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_editori_level_8",
+      "institute": "worker_category",
+      "variant": "editori_level_8",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 1"
+      },
+      "discriminant": "editori_level_8",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/editori_level_8 per art. 1; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_grafici_c1",
+      "institute": "worker_category",
+      "variant": "grafici_c1",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "grafici_c1",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed grafici_c1 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_grafici_c2",
+      "institute": "worker_category",
+      "variant": "grafici_c2",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "grafici_c2",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed grafici_c2 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_grafici_d1",
+      "institute": "worker_category",
+      "variant": "grafici_d1",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "grafici_d1",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed grafici_d1 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_grafici_d2",
+      "institute": "worker_category",
+      "variant": "grafici_d2",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "grafici_d2",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed grafici_d2 profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_grafici_e",
+      "institute": "worker_category",
+      "variant": "grafici_e",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "grafici_e",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed grafici_e profiles and required career advancement to category/level; collect specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_grafici_profiles",
+      "institute": "worker_category",
+      "variant": "grafici_profiles",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "grafici_profiles",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map job declarations to grafici level and category; bundle levels alone do not classify by profile. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_group_a_impiegati",
+      "institute": "worker_category",
+      "variant": "group_a_impiegati",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "group_a_impiegati",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed group_a_impiegati professions and category to bundle levels; collect profile-specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_group_b1",
+      "institute": "worker_category",
+      "variant": "group_b1",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "group_b1",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed group_b1 professions and category to bundle levels; collect profile-specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_group_b1s",
+      "institute": "worker_category",
+      "variant": "group_b1s",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "group_b1s",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed group_b1s professions and category to bundle levels; collect profile-specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_group_b2",
+      "institute": "worker_category",
+      "variant": "group_b2",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "group_b2",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed group_b2 professions and category to bundle levels; collect profile-specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_group_b3",
+      "institute": "worker_category",
+      "variant": "group_b3",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte quinta art. 1"
+      },
+      "discriminant": "group_b3",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map signed group_b3 professions and category to bundle levels; collect profile-specific test. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "worker_category_internship",
+      "institute": "worker_category",
+      "variant": "internship",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 3"
+      },
+      "discriminant": "internship",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/internship per art. 3; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_periodicals_confezionatori",
+      "institute": "worker_category",
+      "variant": "periodicals_confezionatori",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 5"
+      },
+      "discriminant": "periodicals_confezionatori",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/periodicals_confezionatori with cohort, eligibility, and amounts under Parte sesta art. 5; collect specific pytest test."
+    },
+    {
+      "id": "worker_category_periodicals_profiles",
+      "institute": "worker_category",
+      "variant": "periodicals_profiles",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 7"
+      },
+      "discriminant": "periodicals_profiles",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/periodicals_profiles with cohort, eligibility, and amounts under Parte sesta art. 7; collect specific pytest test."
+    },
+    {
+      "id": "worker_category_periodicals_trainees",
+      "institute": "worker_category",
+      "variant": "periodicals_trainees",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte sesta art. 5"
+      },
+      "discriminant": "periodicals_trainees",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/periodicals_trainees with cohort, eligibility, and amounts under Parte sesta art. 5; collect specific pytest test."
+    },
+    {
+      "id": "worker_category_progression",
+      "institute": "worker_category",
+      "variant": "progression",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 4"
+      },
+      "discriminant": "progression",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/progression per art. 4; add collected variant-specific test."
+    },
+    {
+      "id": "worker_category_qualification",
+      "institute": "worker_category",
+      "variant": "qualification",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "art. 2"
+      },
+      "discriminant": "qualification",
+      "rule": "ccnl/grafica-editoria-aieg:worker_category (no clause-specific bundle value or wired engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/qualification per art. 2; add collected variant-specific test."
+    },
+    {
+      "id": "working_time_weekly_40",
+      "institute": "working_time",
+      "variant": "weekly_40",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 27 §1"
+      },
+      "discriminant": "weekly_40",
+      "rule": "ccnl/grafica-editoria-aieg:working_time (no clause-specific bundle value or wired engine path)",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify 40-hour standard and compensated hours in engine, collect scenario."
+    },
+    {
+      "id": "workplace_injury_apprentice_full_net",
+      "institute": "workplace_injury",
+      "variant": "apprentice_full_net",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Art. 26 e"
+      },
+      "discriminant": "apprentice_full_net",
+      "rule": "ccnl/grafica-editoria-aieg:workplace_injury (no clause-specific bundle value or wired engine path)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer tops up INAIL to full daily net normal salary from day after injury. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "workplace_injury_impiegati_full_net",
+      "institute": "workplace_injury",
+      "variant": "impiegati_full_net",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 12"
+      },
+      "discriminant": "impiegati_full_net",
+      "rule": "ccnl/grafica-editoria-aieg:workplace_injury (no clause-specific bundle value or wired engine path)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer tops up INAIL to full ordinary net salary from day after injury. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    },
+    {
+      "id": "workplace_injury_operai_full_net",
+      "institute": "workplace_injury",
+      "variant": "operai_full_net",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte seconda art. 10 B"
+      },
+      "discriminant": "operai_full_net",
+      "rule": "ccnl/grafica-editoria-aieg:workplace_injury (no clause-specific bundle value or wired engine path)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INAIL to full net ordinary daily wage from day after injury. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+    }
+  ]
 }
