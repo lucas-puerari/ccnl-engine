@@ -1128,9 +1128,12 @@
       "discriminant": "elastic_15 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-viaggiante-elastica_collocazione]",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_elastic_hours_take_15[logistica-trasporto-confetra-viaggiante-elastica_aumento]"
+      ],
+      "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
     {
       "id": "part_time_rider_minimum",
@@ -1156,11 +1159,13 @@
         "section": "Art. 56 c. 16"
       },
       "discriminant": "supplement_18 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for part_time_supplement_18 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-viaggiante-within-30]"
+      ],
+      "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
     {
       "id": "part_time_supplement_overcap_40",
@@ -1171,11 +1176,13 @@
         "section": "Art. 56 c. 17"
       },
       "discriminant": "supplement_overcap_40 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for part_time_supplement_overcap_40 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_part_time_text.py::test_supplementary_hours_at_18_then_40[logistica-trasporto-confetra-viaggiante-past-30]"
+      ],
+      "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
     {
       "id": "pension_fund_cooperative_drivers",

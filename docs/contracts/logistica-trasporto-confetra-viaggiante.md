@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 62 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 65 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -93,6 +93,7 @@ minimo contrattuale. |
 | 2026-12-16 | claude-opus-5-5 (ai) | Arts. 18 and 19 of the signed consolidated text of 25 September 2025, common to the travelling staff. | corrected | The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 51 and 52 of the signed consolidated text of 25 September 2025 (pp. 64-65), read on the page images: Sanilog, Ebilog and the EAR. | corrected | Sanilog left the apprentices out: art. 51 c. 2 covers the permanent workers 'ivi compreso l'apprendistato'.<br>Sanilog and Ebilog were charged in the probation: art. 51 c. 2 covers the workers 'non in prova' and art. 52 c. 2 funds Ebilog 'per ciascun lavoratore in forza, non in prova'. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 62 c. 8 of the signed consolidated text of 25 September 2025, read on the page image: the first band of the travelling staff's trasferta. | corrected | The first trasferta band paid at exactly six hours away: art. 62 c. 8 pays it only past six hours, so the band now starts after the sixth hour (hours_from_exclusive). |
+| 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The travelling bundle had no part-time premium although art. 56 names the parametri I and L (cc. 4, 8 bis, 12, 14): added the 18% supplementary band, the 40% past 30% of the agreed annual hours (cc. 16-17) and the 15% of the elastic clauses (c. 13). |
 
 ## Salary table
 

@@ -3620,7 +3620,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "3fe3b8e40cd2040ad51ca06c13fdcb4cc3798401405f36a03e564a57ba1df235",
+    "source_hash": "dacaf74ddda209494a3cabc6611b19a27ec04e74993479999caf1fb3980c8753",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3880,6 +3880,139 @@
             },
             "transformation": "Sunday overtime is the rest_day kind at 30%; Saturday overtime is weekday overtime, already 30% (OT_DIURNO). The festività of artt. 60 and 71 keep OT_FESTIVO 65% and OT_NOTTURNO_FESTIVO 75%. The rates do not add up (c. 7, 'la maggiore assorbe la minore'): Sunday night overtime is night overtime at 50%, above the 30%."
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time, maggiorazione del 18% (40% oltre il 30% annuo concordato: supplementary_excess)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "value": "0.18",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "71",
+              "section": "Art. 56, lavoro supplementare",
+              "quote": "18% of the hourly quota of the retribuzione globale, 40% past the annual limit (read in review 2026-10-15-ai-contracts)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
+            },
+            "transformation": "Art. 56 applies to the travelling staff too (cc. 4, 8 bis and 12 name the parametri I and L): 18% on the supplementary hours up to 30% of the agreed annual hours."
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Ore spostate per clausola elastica (art. 56 c. 13), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "70",
+              "section": "Art. 56 cc. 7, 8, 8 bis and 13, clausole elastiche",
+              "quote": "13. Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 15% comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "Hours moved under an elastic clause (cc. 7 and 8 bis) are already in the monthly pay: they take the 15% premium alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Ore aggiunte per clausola elastica (art. 56 c. 13), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "70",
+              "section": "Art. 56 cc. 7, 8, 8 bis and 13, clausole elastiche",
+              "quote": "13. Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 15% comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "Hours added under an elastic clause (cc. 8 and 8 bis) are paid at the hourly quota of the retribuzione globale plus 15%, the incidence of the other institutes included.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -4015,7 +4148,46 @@
             }
           }
         }
-      ]
+      ],
+      "supplementary_excess": {
+        "share": "0.30",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "0.40"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "70-71",
+            "section": "Art. 56, commi 16-17, lavoro supplementare",
+            "quote": "Le prestazioni di lavoro supplementare saranno retribuite con la maggiorazione comprensiva degli istituti legali e contrattuali del 18% della quota oraria della retribuzione globale e non possono superare, annualmente, il 30% della prestazione già concordata. [...] 17. Per le eventuali prestazioni di lavoro supplementare effettuate oltre il limite massimo complessivo annuale di ore pro capite di cui al comma 16, si darà luogo alla corresponsione della maggiorazione oraria comprensiva degli istituti legali e contrattuali del 40%."
+          },
+          "transformation": "40% in place of 18% on the supplementary hours of the year past 30% of the agreed annual hours (event facts supplementary_hours_before and agreed_annual_hours).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-18T23:30:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-18T23:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-18-ai-logistica-part-time"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_22",
@@ -5507,6 +5679,30 @@
         ],
         "findings": [
           "The first trasferta band paid at exactly six hours away: art. 62 c. 8 pays it only past six hours, so the band now starts after the sixth hour (hours_from_exclusive)."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-part-time",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The travelling bundle had no part-time premium although art. 56 names the parametri I and L (cc. 4, 8 bis, 12, 14): added the 18% supplementary band, the 40% past 30% of the agreed annual hours (cc. 16-17) and the 15% of the elastic clauses (c. 13)."
         ]
       }
     ],
