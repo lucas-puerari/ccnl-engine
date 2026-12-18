@@ -1,5 +1,2274 @@
 {
   "schema_version": 1,
   "ccnl_id": "trasporto-ferroviario-agens",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_pay_base",
+      "institute": "annual_leave",
+      "variant": "pay_base",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 30"
+      },
+      "discriminant": "pay_base",
+      "rule": "ccnl/trasporto-ferroviario-agens:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add annual_leave_pay_base quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 30, punto 7"
+      },
+      "discriminant": "termination",
+      "rule": "ccnl/trasporto-ferroviario-agens:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted annual_leave_termination values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "annual_leave_years_over_eight",
+      "institute": "annual_leave",
+      "variant": "years_over_eight",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 30, punto 1"
+      },
+      "discriminant": "years_over_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct the conflicting 30-day leave rule to 20/24 or 25/29 working days by seniority and week structure, wire the engine, and collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "annual_leave_years_upto_eight",
+      "institute": "annual_leave",
+      "variant": "years_upto_eight",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 30, punto 1"
+      },
+      "discriminant": "years_upto_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct the conflicting 30-day leave rule to 20/24 or 25/29 working days by seniority and week structure, wire the engine, and collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_final_12_months",
+      "institute": "apprenticeship",
+      "variant": "final_12_months",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 21"
+      },
+      "discriminant": "final_12_months",
+      "rule": "ccnl/trasporto-ferroviario-agens:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add apprenticeship_final_12_months quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_graduate",
+      "institute": "apprenticeship",
+      "variant": "graduate",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 21"
+      },
+      "discriminant": "graduate",
+      "rule": "ccnl/trasporto-ferroviario-agens:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add apprenticeship_graduate quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "apprenticeship_qualified",
+      "institute": "apprenticeship",
+      "variant": "qualified",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 21"
+      },
+      "discriminant": "qualified",
+      "rule": "ccnl/trasporto-ferroviario-agens:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add apprenticeship_qualified quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_agency_workers",
+      "institute": "base_salary",
+      "variant": "agency_workers",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "artt. 21-23"
+      },
+      "discriminant": "agency_workers",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add base_salary_agency_workers quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_appalto_continuity",
+      "institute": "base_salary",
+      "variant": "appalto_continuity",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 16, punto 2"
+      },
+      "discriminant": "appalto_continuity",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_appalto_continuity values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_apprentice",
+      "institute": "base_salary",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 21"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_apprentice values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_qualification",
+      "institute": "base_salary",
+      "variant": "apprentice_qualification",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 21, punto 7"
+      },
+      "discriminant": "apprentice_qualification",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_apprentice_qualification values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_training_hours",
+      "institute": "base_salary",
+      "variant": "apprentice_training_hours",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 21, punto 21"
+      },
+      "discriminant": "apprentice_training_hours",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_apprentice_training_hours values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_conglobated",
+      "institute": "base_salary",
+      "variant": "conglobated",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 68, punto 3.1"
+      },
+      "discriminant": "conglobated",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "base_salary_divisors",
+      "institute": "base_salary",
+      "variant": "divisors",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 68, punto 6"
+      },
+      "discriminant": "divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.hourly_divisor; work_rules.absence_rules",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node checking both hourly divisor 160 and daily divisor 26 for this clause."
+    },
+    {
+      "id": "base_salary_generici_progression",
+      "institute": "base_salary",
+      "variant": "generici_progression",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, livello F"
+      },
+      "discriminant": "generici_progression",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the article 26 position-progression years/competency conditions (the biennial increment table is a different clause) and a calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, punto 1.3"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_higher_duties values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_legacy_personal",
+      "institute": "base_salary",
+      "variant": "legacy_personal",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 68"
+      },
+      "discriminant": "legacy_personal",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add base_salary_legacy_personal quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_level_positions",
+      "institute": "base_salary",
+      "variant": "level_positions",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, punto 1.1"
+      },
+      "discriminant": "level_positions",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for base_salary_level_positions verifying the quoted amount and all eligibility/position conditions; current bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary alone does not prove the full clause."
+    },
+    {
+      "id": "base_salary_levels_2026",
+      "institute": "base_salary",
+      "variant": "levels_2026",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 68, punto 3"
+      },
+      "discriminant": "levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#levels[*].base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "base_salary_night_train_ordinary_hours",
+      "institute": "base_salary",
+      "variant": "night_train_ordinary_hours",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 27, punto 2.7"
+      },
+      "discriminant": "night_train_ordinary_hours",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_night_train_ordinary_hours values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_operatori_progression",
+      "institute": "base_salary",
+      "variant": "operatori_progression",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, livello E"
+      },
+      "discriminant": "operatori_progression",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the article 26 position-progression years/competency conditions (the biennial increment table is a different clause) and a calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_ordinary_38_hours",
+      "institute": "base_salary",
+      "variant": "ordinary_38_hours",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 27"
+      },
+      "discriminant": "ordinary_38_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_ordinary_38_hours values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 20"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_part_time values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_part_time_elastic",
+      "institute": "base_salary",
+      "variant": "part_time_elastic",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 20, punto 20"
+      },
+      "discriminant": "part_time_elastic",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_part_time_elastic values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_precautionary_suspension",
+      "institute": "base_salary",
+      "variant": "precautionary_suspension",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 65"
+      },
+      "discriminant": "precautionary_suspension",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_precautionary_suspension values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_quadri_merit_progression",
+      "institute": "base_salary",
+      "variant": "quadri_merit_progression",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, livello Q"
+      },
+      "discriminant": "quadri_merit_progression",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_quadri_merit_progression values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_specializzati_progression",
+      "institute": "base_salary",
+      "variant": "specializzati_progression",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, livello D"
+      },
+      "discriminant": "specializzati_progression",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the article 26 position-progression years/competency conditions (the biennial increment table is a different clause) and a calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_tecnici_progression",
+      "institute": "base_salary",
+      "variant": "tecnici_progression",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, livello C"
+      },
+      "discriminant": "tecnici_progression",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the article 26 position-progression years/competency conditions (the biennial increment table is a different clause) and a calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "base_salary_tecnici_specializzati_progression",
+      "institute": "base_salary",
+      "variant": "tecnici_specializzati_progression",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 26, livello B"
+      },
+      "discriminant": "tecnici_specializzati_progression",
+      "rule": "ccnl/trasporto-ferroviario-agens:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the article 26 position-progression years/competency conditions (the biennial increment table is a different clause) and a calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "board_lodging_appalto_ticket_2026",
+      "institute": "board_lodging",
+      "variant": "appalto_ticket_2026",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 16, punto 6"
+      },
+      "discriminant": "appalto_ticket_2026",
+      "rule": "ccnl/trasporto-ferroviario-agens:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted board_lodging_appalto_ticket_2026 values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "board_lodging_daily_meal",
+      "institute": "board_lodging",
+      "variant": "daily_meal",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 48"
+      },
+      "discriminant": "daily_meal",
+      "rule": "ccnl/trasporto-ferroviario-agens:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted board_lodging_daily_meal values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "board_lodging_local_ticket",
+      "institute": "board_lodging",
+      "variant": "local_ticket",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 48"
+      },
+      "discriminant": "local_ticket",
+      "rule": "ccnl/trasporto-ferroviario-agens:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add board_lodging_local_ticket quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "board_lodging_mobile_meal",
+      "institute": "board_lodging",
+      "variant": "mobile_meal",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 48"
+      },
+      "discriminant": "mobile_meal",
+      "rule": "ccnl/trasporto-ferroviario-agens:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted board_lodging_mobile_meal values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "board_lodging_night_ticket",
+      "institute": "board_lodging",
+      "variant": "night_ticket",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 46-48"
+      },
+      "discriminant": "night_ticket",
+      "rule": "ccnl/trasporto-ferroviario-agens:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add board_lodging_night_ticket quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "bonus_one_off_appalto_2025",
+      "institute": "bonus_one_off",
+      "variant": "appalto_2025",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "art. 16"
+      },
+      "discriminant": "appalto_2025",
+      "rule": "ccnl/trasporto-ferroviario-agens:bonus_one_off",
+      "calculation": "bonus_one_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add bonus_one_off_appalto_2025 quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 4"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/trasporto-ferroviario-agens:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted bonus_pdr_company values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "cash_handling_sales",
+      "institute": "cash_handling",
+      "variant": "sales",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 80"
+      },
+      "discriminant": "sales",
+      "rule": "ccnl/trasporto-ferroviario-agens:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted cash_handling_sales values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 57"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "ccnl/trasporto-ferroviario-agens:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted disciplinary_deduction_fine_four_hours values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Artt. 60-62"
+      },
+      "discriminant": "suspension",
+      "rule": "ccnl/trasporto-ferroviario-agens:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted disciplinary_deduction_suspension values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_ten_days",
+      "institute": "disciplinary_suspension",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 57-59"
+      },
+      "discriminant": "ten_days",
+      "rule": "ccnl/trasporto-ferroviario-agens:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add disciplinary_suspension_ten_days quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_tiers",
+      "institute": "disciplinary_suspension",
+      "variant": "tiers",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 59-62"
+      },
+      "discriminant": "tiers",
+      "rule": "ccnl/trasporto-ferroviario-agens:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add disciplinary_suspension_tiers quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_company",
+      "institute": "equalisation_element",
+      "variant": "company",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 3, punto 7"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/trasporto-ferroviario-agens:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted equalisation_element_company values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "flexibility_allowance_negotiated_day_night",
+      "institute": "flexibility_allowance",
+      "variant": "negotiated_day_night",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 83"
+      },
+      "discriminant": "negotiated_day_night",
+      "rule": "ccnl/trasporto-ferroviario-agens:flexibility_allowance",
+      "calculation": "flexibility_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add flexibility_allowance_negotiated_day_night quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "flexibility_mobile",
+      "institute": "flexibility",
+      "variant": "mobile",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 83"
+      },
+      "discriminant": "mobile",
+      "rule": "ccnl/trasporto-ferroviario-agens:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted flexibility_mobile values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "flexibility_sixth_day",
+      "institute": "flexibility",
+      "variant": "sixth_day",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 83"
+      },
+      "discriminant": "sixth_day",
+      "rule": "ccnl/trasporto-ferroviario-agens:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted flexibility_sixth_day values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "flexibility_split_shift",
+      "institute": "flexibility",
+      "variant": "split_shift",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 83"
+      },
+      "discriminant": "split_shift",
+      "rule": "ccnl/trasporto-ferroviario-agens:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted flexibility_split_shift values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "flexibility_weekly",
+      "institute": "flexibility",
+      "variant": "weekly",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 83"
+      },
+      "discriminant": "weekly",
+      "rule": "ccnl/trasporto-ferroviario-agens:flexibility",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted flexibility_weekly values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_due_date",
+      "institute": "fourteenth_month",
+      "variant": "due_date",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 68"
+      },
+      "discriminant": "due_date",
+      "rule": "ccnl/trasporto-ferroviario-agens:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted fourteenth_month_due_date values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_general",
+      "institute": "fourteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 70"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "fourteenth_month_parental_leave",
+      "institute": "fourteenth_month",
+      "variant": "parental_leave",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 33, punto 3.5"
+      },
+      "discriminant": "parental_leave",
+      "rule": "ccnl/trasporto-ferroviario-agens:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted fourteenth_month_parental_leave values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 71"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/trasporto-ferroviario-agens:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted function_allowance_quadri values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "hardship_toxic_full",
+      "institute": "hardship",
+      "variant": "toxic_full",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 82"
+      },
+      "discriminant": "toxic_full",
+      "rule": "ccnl/trasporto-ferroviario-agens:hardship",
+      "calculation": "hardship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted hardship_toxic_full values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "hardship_toxic_partial",
+      "institute": "hardship",
+      "variant": "toxic_partial",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 82"
+      },
+      "discriminant": "toxic_partial",
+      "rule": "ccnl/trasporto-ferroviario-agens:hardship",
+      "calculation": "hardship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted hardship_toxic_partial values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "hardship_tunnel",
+      "institute": "hardship",
+      "variant": "tunnel",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 82"
+      },
+      "discriminant": "tunnel",
+      "rule": "ccnl/trasporto-ferroviario-agens:hardship",
+      "calculation": "hardship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted hardship_tunnel values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "maternity_leave_full_net",
+      "institute": "maternity_leave",
+      "variant": "full_net",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 33, punto 3.1"
+      },
+      "discriminant": "full_net",
+      "rule": "ccnl/trasporto-ferroviario-agens:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted maternity_leave_full_net values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "maternity_leave_violence_inps",
+      "institute": "maternity_leave",
+      "variant": "violence_inps",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 46"
+      },
+      "discriminant": "violence_inps",
+      "rule": "ccnl/trasporto-ferroviario-agens:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted maternity_leave_violence_inps values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "night_work_hourly_2_50",
+      "institute": "night_work",
+      "variant": "hourly_2_50",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 75"
+      },
+      "discriminant": "hourly_2_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event6-night_work-20.00]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "night_work_hours_22_06",
+      "institute": "night_work",
+      "variant": "hours_22_06",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 27, punto 1.9"
+      },
+      "discriminant": "hours_22_06",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "night_work_overnight_mobile",
+      "institute": "night_work",
+      "variant": "overnight_mobile",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 75"
+      },
+      "discriminant": "overnight_mobile",
+      "rule": "ccnl/trasporto-ferroviario-agens:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted night_work_overnight_mobile values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "on_call_remote_6",
+      "institute": "on_call",
+      "variant": "remote_6",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 79"
+      },
+      "discriminant": "remote_6",
+      "rule": "ccnl/trasporto-ferroviario-agens:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add on_call_remote_6 quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_daily",
+      "institute": "overtime",
+      "variant": "daily",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 28"
+      },
+      "discriminant": "daily",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted overtime_daily values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_holiday_night_50",
+      "institute": "overtime",
+      "variant": "holiday_night_50",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 73-75"
+      },
+      "discriminant": "holiday_night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands[1]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for holiday-night overtime at 50% and verify band applicability; bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands[1]."
+    },
+    {
+      "id": "overtime_mobile_monthly",
+      "institute": "overtime",
+      "variant": "mobile_monthly",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 28, punto 3.2"
+      },
+      "discriminant": "mobile_monthly",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted overtime_mobile_monthly values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_monthly_rounding",
+      "institute": "overtime",
+      "variant": "monthly_rounding",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 28"
+      },
+      "discriminant": "monthly_rounding",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add overtime_monthly_rounding quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 74"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace the conflicting overtime rate (bundle: 20% weekday or 50% holiday-night) with the quoted rate and conditions; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_part_time_elastic",
+      "institute": "overtime",
+      "variant": "part_time_elastic",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 20"
+      },
+      "discriminant": "part_time_elastic",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add overtime_part_time_elastic quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_part_time_excess",
+      "institute": "overtime",
+      "variant": "part_time_excess",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 20"
+      },
+      "discriminant": "part_time_excess",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add overtime_part_time_excess quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_part_time_supplemental",
+      "institute": "overtime",
+      "variant": "part_time_supplemental",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 20, punti 5-8"
+      },
+      "discriminant": "part_time_supplemental",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted overtime_part_time_supplemental values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_quadri_cohort",
+      "institute": "overtime",
+      "variant": "quadri_cohort",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 28, punto 4"
+      },
+      "discriminant": "quadri_cohort",
+      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted overtime_quadri_cohort values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "overtime_weekday_day",
+      "institute": "overtime",
+      "variant": "weekday_day",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 74"
+      },
+      "discriminant": "weekday_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace the conflicting overtime rate (bundle: 20% weekday or 50% holiday-night) with the quoted rate and conditions; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 29, punto 4"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_abolished_holidays values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 42"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_bereavement values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_blood_donation",
+      "institute": "paid_leave",
+      "variant": "blood_donation",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 43"
+      },
+      "discriminant": "blood_donation",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_blood_donation values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_civil_protection",
+      "institute": "paid_leave",
+      "variant": "civil_protection",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 38"
+      },
+      "discriminant": "civil_protection",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_civil_protection values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_disability_care",
+      "institute": "paid_leave",
+      "variant": "disability_care",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 45"
+      },
+      "discriminant": "disability_care",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_disability_care values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_family_illness",
+      "institute": "paid_leave",
+      "variant": "family_illness",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 42-43"
+      },
+      "discriminant": "family_illness",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add paid_leave_family_illness quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 45-46"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add paid_leave_gender_violence quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_marrow_donation",
+      "institute": "paid_leave",
+      "variant": "marrow_donation",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "artt. 43-44"
+      },
+      "discriminant": "marrow_donation",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add paid_leave_marrow_donation quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_nursing",
+      "institute": "paid_leave",
+      "variant": "nursing",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 33, punto 5"
+      },
+      "discriminant": "nursing",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_nursing values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_prenatal_exams",
+      "institute": "paid_leave",
+      "variant": "prenatal_exams",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 33, punto 7"
+      },
+      "discriminant": "prenatal_exams",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_prenatal_exams values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_relocation",
+      "institute": "paid_leave",
+      "variant": "relocation",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 78"
+      },
+      "discriminant": "relocation",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_relocation values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_safety_representatives",
+      "institute": "paid_leave",
+      "variant": "safety_representatives",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 10"
+      },
+      "discriminant": "safety_representatives",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_safety_representatives values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_study_exams",
+      "institute": "paid_leave",
+      "variant": "study_exams",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 39"
+      },
+      "discriminant": "study_exams",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_study_exams values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 11"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_union_assembly values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 8"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_union_officers values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "paid_leave_wedding",
+      "institute": "paid_leave",
+      "variant": "wedding",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 42"
+      },
+      "discriminant": "wedding",
+      "rule": "ccnl/trasporto-ferroviario-agens:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_wedding values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 19-20"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/trasporto-ferroviario-agens:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add part_time_proportional quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "pension_contribution_eurofer",
+      "institute": "pension_contribution",
+      "variant": "eurofer",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 37"
+      },
+      "discriminant": "eurofer",
+      "rule": "ccnl/trasporto-ferroviario-agens:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add pension_contribution_eurofer quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "pension_fund_eurofer_employer",
+      "institute": "pension_fund",
+      "variant": "eurofer_employer",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 37"
+      },
+      "discriminant": "eurofer_employer",
+      "rule": "ccnl/trasporto-ferroviario-agens:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted pension_fund_eurofer_employer values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "professional_salary_profile",
+      "institute": "professional_salary",
+      "variant": "profile",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "profile",
+      "rule": "ccnl/trasporto-ferroviario-agens:professional_salary",
+      "calculation": "professional_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted professional_salary_profile values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "professional_salary_quadri_profile_table",
+      "institute": "professional_salary",
+      "variant": "quadri_profile_table",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "quadri_profile_table",
+      "rule": "ccnl/trasporto-ferroviario-agens:professional_salary",
+      "calculation": "professional_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted professional_salary_quadri_profile_table values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "professional_salary_technicians_profile_table",
+      "institute": "professional_salary",
+      "variant": "technicians_profile_table",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 72"
+      },
+      "discriminant": "technicians_profile_table",
+      "rule": "ccnl/trasporto-ferroviario-agens:professional_salary",
+      "calculation": "professional_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted professional_salary_technicians_profile_table values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 21, punto 9"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/trasporto-ferroviario-agens:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted seniority_apprentice values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_fixed_term",
+      "institute": "seniority",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "artt. 19-20"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/trasporto-ferroviario-agens:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add seniority_fixed_term quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_fixed_term_conversion",
+      "institute": "seniority",
+      "variant": "fixed_term_conversion",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 19"
+      },
+      "discriminant": "fixed_term_conversion",
+      "rule": "ccnl/trasporto-ferroviario-agens:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add seniority_fixed_term_conversion quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_legacy_cohort",
+      "institute": "seniority",
+      "variant": "legacy_cohort",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 69, punto 5"
+      },
+      "discriminant": "legacy_cohort",
+      "rule": "ccnl/trasporto-ferroviario-agens:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted seniority_legacy_cohort values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "seniority_level_b",
+      "institute": "seniority",
+      "variant": "level_b",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 26"
+      },
+      "discriminant": "level_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.B1",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_b verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.B1."
+    },
+    {
+      "id": "seniority_level_c",
+      "institute": "seniority",
+      "variant": "level_c",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 26"
+      },
+      "discriminant": "level_c",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.C1",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_c verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.C1."
+    },
+    {
+      "id": "seniority_level_d",
+      "institute": "seniority",
+      "variant": "level_d",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 26"
+      },
+      "discriminant": "level_d",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.D1",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_d verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.D1."
+    },
+    {
+      "id": "seniority_level_e",
+      "institute": "seniority",
+      "variant": "level_e",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 26"
+      },
+      "discriminant": "level_e",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.E1",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_e verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.E1."
+    },
+    {
+      "id": "seniority_level_f",
+      "institute": "seniority",
+      "variant": "level_f",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 26"
+      },
+      "discriminant": "level_f",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.F1",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node for seniority_level_f verifying progression conditions as well as src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments.amount_by_level.F1."
+    },
+    {
+      "id": "seniority_seven_steps_levels",
+      "institute": "seniority",
+      "variant": "seven_steps_levels",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 69"
+      },
+      "discriminant": "seven_steps_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "shift_allowance_mobile_245",
+      "institute": "shift_allowance",
+      "variant": "mobile_245",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 79-81"
+      },
+      "discriminant": "mobile_245",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands[4]",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node verifying shift_allowance_mobile_245 against the signed clause and check eligibility; bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands[4] is not a clause-specific test."
+    },
+    {
+      "id": "shift_work_rotating_24h",
+      "institute": "shift_work",
+      "variant": "rotating_24h",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 81"
+      },
+      "discriminant": "rotating_24h",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[rotating_24h-6.60]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "shift_work_two_shifts",
+      "institute": "shift_work",
+      "variant": "two_shifts",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 81"
+      },
+      "discriminant": "two_shifts",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[two_periods-3.90]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "sickness_first_nine_months",
+      "institute": "sickness",
+      "variant": "first_nine_months",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 31, punto 6"
+      },
+      "discriminant": "first_nine_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "sickness_long_event",
+      "institute": "sickness",
+      "variant": "long_event",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 31"
+      },
+      "discriminant": "long_event",
+      "rule": "ccnl/trasporto-ferroviario-agens:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add sickness_long_event quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "sickness_next_three_months",
+      "institute": "sickness",
+      "variant": "next_three_months",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 31, punto 6"
+      },
+      "discriminant": "next_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "sickness_severe_illness",
+      "institute": "sickness",
+      "variant": "severe_illness",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 31, punto 7"
+      },
+      "discriminant": "severe_illness",
+      "rule": "ccnl/trasporto-ferroviario-agens:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted sickness_severe_illness values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "sickness_unpaid_leave",
+      "institute": "sickness",
+      "variant": "unpaid_leave",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 31-32"
+      },
+      "discriminant": "unpaid_leave",
+      "rule": "ccnl/trasporto-ferroviario-agens:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add sickness_unpaid_leave quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "standby_on_call",
+      "institute": "standby",
+      "variant": "on_call",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 79"
+      },
+      "discriminant": "on_call",
+      "rule": "ccnl/trasporto-ferroviario-agens:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted standby_on_call values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "standby_rest_day",
+      "institute": "standby",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 79"
+      },
+      "discriminant": "rest_day",
+      "rule": "ccnl/trasporto-ferroviario-agens:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted standby_rest_day values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "standby_special_holiday",
+      "institute": "standby",
+      "variant": "special_holiday",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 79"
+      },
+      "discriminant": "special_holiday",
+      "rule": "ccnl/trasporto-ferroviario-agens:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted standby_special_holiday values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "standby_voluntary_call",
+      "institute": "standby",
+      "variant": "voluntary_call",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 79"
+      },
+      "discriminant": "voluntary_call",
+      "rule": "ccnl/trasporto-ferroviario-agens:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted standby_voluntary_call values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "standby_working_day",
+      "institute": "standby",
+      "variant": "working_day",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 79"
+      },
+      "discriminant": "working_day",
+      "rule": "ccnl/trasporto-ferroviario-agens:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted standby_working_day values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_easter",
+      "institute": "sunday_holiday",
+      "variant": "easter",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 76"
+      },
+      "discriminant": "easter",
+      "rule": "ccnl/trasporto-ferroviario-agens:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted sunday_holiday_easter values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_holiday_35",
+      "institute": "sunday_holiday",
+      "variant": "holiday_35",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 76"
+      },
+      "discriminant": "holiday_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.47]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "sunday_holiday_rest_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "rest_coincidence",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 29, punto 2.4"
+      },
+      "discriminant": "rest_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sunday_holidays",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "sunday_holiday_sunday",
+      "institute": "sunday_holiday",
+      "variant": "sunday",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 76"
+      },
+      "discriminant": "sunday",
+      "rule": "ccnl/trasporto-ferroviario-agens:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted sunday_holiday_sunday values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 29, punto 2.2"
+      },
+      "discriminant": "worked_holiday",
+      "rule": "ccnl/trasporto-ferroviario-agens:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the extra day of ordinary pay for a holiday worked without compensatory rest; the existing 35% hourly supplement is a separate clause. Wire the engine and collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_bc",
+      "institute": "termination_notice",
+      "variant": "bc",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 54"
+      },
+      "discriminant": "bc",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-C1-300-dismissal-3]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "termination_notice_change_contract_exempt",
+      "institute": "termination_notice",
+      "variant": "change_contract_exempt",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 54"
+      },
+      "discriminant": "change_contract_exempt",
+      "rule": "ccnl/trasporto-ferroviario-agens:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted termination_notice_change_contract_exempt values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_def",
+      "institute": "termination_notice",
+      "variant": "def",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 54"
+      },
+      "discriminant": "def",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-F1-1-dismissal-2]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "termination_notice_parental_resignation",
+      "institute": "termination_notice",
+      "variant": "parental_resignation",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 33"
+      },
+      "discriminant": "parental_resignation",
+      "rule": "ccnl/trasporto-ferroviario-agens:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted termination_notice_parental_resignation values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "artt. 18-19"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/trasporto-ferroviario-agens:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add termination_notice_probation quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_notice_quadri_a",
+      "institute": "termination_notice",
+      "variant": "quadri_a",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 54"
+      },
+      "discriminant": "quadri_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-Q1-1-resignation-4]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "termination_notice_sickness_expiry",
+      "institute": "termination_notice",
+      "variant": "sickness_expiry",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 31"
+      },
+      "discriminant": "sickness_expiry",
+      "rule": "ccnl/trasporto-ferroviario-agens:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted termination_notice_sickness_expiry values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_absent_unpaid",
+      "institute": "termination_tfr",
+      "variant": "absent_unpaid",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 84"
+      },
+      "discriminant": "absent_unpaid",
+      "rule": "ccnl/trasporto-ferroviario-agens:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add termination_tfr_absent_unpaid quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_included_items",
+      "institute": "termination_tfr",
+      "variant": "included_items",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 84"
+      },
+      "discriminant": "included_items",
+      "rule": "ccnl/trasporto-ferroviario-agens:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted termination_tfr_included_items values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_due_date",
+      "institute": "thirteenth_month",
+      "variant": "due_date",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 68"
+      },
+      "discriminant": "due_date",
+      "rule": "ccnl/trasporto-ferroviario-agens:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted thirteenth_month_due_date values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 70"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#parameters.additional_months",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
+    },
+    {
+      "id": "thirteenth_month_parental_leave",
+      "institute": "thirteenth_month",
+      "variant": "parental_leave",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 33, punto 3.5"
+      },
+      "discriminant": "parental_leave",
+      "rule": "ccnl/trasporto-ferroviario-agens:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted thirteenth_month_parental_leave values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_general",
+      "institute": "transfer_allowance",
+      "variant": "general",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 78"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted transfer_allowance_general values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_household",
+      "institute": "transfer_allowance",
+      "variant": "household",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 78"
+      },
+      "discriminant": "household",
+      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add transfer_allowance_household quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_housing",
+      "institute": "transfer_allowance",
+      "variant": "housing",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "art. 78"
+      },
+      "discriminant": "housing",
+      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add transfer_allowance_housing quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_internal_move",
+      "institute": "transfer_allowance",
+      "variant": "internal_move",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "artt. 50-52"
+      },
+      "discriminant": "internal_move",
+      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add transfer_allowance_internal_move quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "transfer_allowance_internal_move_100",
+      "institute": "transfer_allowance",
+      "variant": "internal_move_100",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "artt. 50-52"
+      },
+      "discriminant": "internal_move_100",
+      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add transfer_allowance_internal_move_100 quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_domestic_flat_45",
+      "institute": "travel_allowance",
+      "variant": "domestic_flat_45",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 77"
+      },
+      "discriminant": "domestic_flat_45",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].abroad",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle 45.50 is the foreign daily allowance, not a domestic flat €45: encode the domestic clause and collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_domestic_long",
+      "institute": "travel_allowance",
+      "variant": "domestic_long",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "art. 77"
+      },
+      "discriminant": "domestic_long",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add travel_allowance_domestic_long quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_domestic_long_35",
+      "institute": "travel_allowance",
+      "variant": "domestic_long_35",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 77"
+      },
+      "discriminant": "domestic_long_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].italy",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a CCNL-specific pytest node verifying travel_allowance_domestic_long_35 against the signed clause and check eligibility; bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands[1].italy is not a clause-specific test."
+    },
+    {
+      "id": "travel_allowance_domestic_short",
+      "institute": "travel_allowance",
+      "variant": "domestic_short",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 77"
+      },
+      "discriminant": "domestic_short",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[5-False-16.00]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "travel_allowance_foreign",
+      "institute": "travel_allowance",
+      "variant": "foreign",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 77"
+      },
+      "discriminant": "foreign",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "calculation": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[13-True-45.50]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text."
+    },
+    {
+      "id": "travel_allowance_foreign_residence",
+      "institute": "travel_allowance",
+      "variant": "foreign_residence",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 77"
+      },
+      "discriminant": "foreign_residence",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted travel_allowance_foreign_residence values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_infrastructure_line",
+      "institute": "travel_allowance",
+      "variant": "infrastructure_line",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "artt. 77-78"
+      },
+      "discriminant": "infrastructure_line",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add travel_allowance_infrastructure_line quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_meal_reimbursement",
+      "institute": "travel_allowance",
+      "variant": "meal_reimbursement",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 77"
+      },
+      "discriminant": "meal_reimbursement",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add travel_allowance_meal_reimbursement quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_mobile_overnight",
+      "institute": "travel_allowance",
+      "variant": "mobile_overnight",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 77"
+      },
+      "discriminant": "mobile_overnight",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add travel_allowance_mobile_overnight quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_mobile_residence",
+      "institute": "travel_allowance",
+      "variant": "mobile_residence",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 77"
+      },
+      "discriminant": "mobile_residence",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted travel_allowance_mobile_residence values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_overnight_train",
+      "institute": "travel_allowance",
+      "variant": "overnight_train",
+      "source": {
+        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
+        "section": "art. 77"
+      },
+      "discriminant": "overnight_train",
+      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add travel_allowance_overnight_train quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 6"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/trasporto-ferroviario-agens:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted union_dues_delegated values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_full_net",
+      "institute": "workplace_injury",
+      "variant": "full_net",
+      "source": {
+        "document_id": "agens-rinnovo-2025-05-22",
+        "section": "Art. 32"
+      },
+      "discriminant": "full_net",
+      "rule": "ccnl/trasporto-ferroviario-agens:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted workplace_injury_full_net values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+    }
+  ]
 }

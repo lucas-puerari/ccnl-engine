@@ -19,6 +19,9 @@ from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.inputs import ShiftKind, ShiftWorkEvent
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
+pytestmark = pytest.mark.census("trasporto-ferroviario-agens")
+
+
 _AGENS = ("trasporto-ferroviario-agens", "C1")
 _DAY = date(2026, 3, 10)
 
