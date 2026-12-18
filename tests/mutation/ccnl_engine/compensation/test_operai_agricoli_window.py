@@ -38,6 +38,8 @@ from ccnl_engine.inputs import Apprentice, EmploymentPeriod, Permanent
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
 _CCNL = load_ccnl("operai-agricoli-florovivaisti")
 _ACCORD = "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
 
