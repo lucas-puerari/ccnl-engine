@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.step.rules import step_started_on
+from ccnl_engine.compensation.entry.step.rules import chain_entry, step_started_on
 from ccnl_engine.compensation.entry.transition import transitioned_level
 from ccnl_engine.inputs import Permanent
 
@@ -59,3 +59,13 @@ def test_a_level_off_the_chain_keeps_the_stated_start() -> None:
     stated, effective = ccnl.level_by_code("I110"), ccnl.level_by_code("L116")
     start = date(2026, 1, 1)
     assert step_started_on(ccnl, stated, effective, start) == start
+
+
+def test_only_the_first_step_is_a_chain_entry() -> None:
+    """110 opens the chain; 116 is reached from it; 119 steps no further."""
+    ccnl = load_ccnl(_RIDERS)
+    assert chain_entry(ccnl, ccnl.level_by_code("L110"))
+    assert chain_entry(ccnl, ccnl.level_by_code("I110"))
+    assert not chain_entry(ccnl, ccnl.level_by_code("L116"))
+    assert not chain_entry(ccnl, ccnl.level_by_code("L119"))
+    assert not chain_entry(ccnl, ccnl.level_by_code("C3"))

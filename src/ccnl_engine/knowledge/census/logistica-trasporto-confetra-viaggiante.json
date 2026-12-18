@@ -352,6 +352,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_a_rider_stated_at_116_counts_nine_months_on_it",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_entry_step_starts_on_the_hire",
         "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[bicycle-seventh-month]",
         "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[bicycle-sixth-month]",
         "tests/knowledge/ccnl_engine/compensation/test_logistica_rider_steps_text.py::test_the_rider_steps_up_from_the_hire[bicycle-stays-at-116]",

@@ -10,11 +10,19 @@ from calendar import monthrange
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Level
 
-__all__ = ["months_later", "step_started_on", "steps_on_months"]
+__all__ = [
+    "chain_entry",
+    "hired_within_wait",
+    "months_later",
+    "step_started_on",
+    "steps_on_months",
+]
 
 
 def step_started_on(
@@ -71,3 +79,33 @@ def months_later(day: date, months: int) -> date:
     year, month = divmod(day.month - 1 + months, 12)
     year, month = day.year + year, month + 1
     return date(year, month, min(day.day, monthrange(year, month)[1]))
+
+
+def chain_entry(ccnl: CCNL, level: Level) -> bool:
+    """Return whether the level opens a chain of steps: none leads to it.
+
+    A worker is hired on such a level (the rider "parametro 110"), so the
+    level started on the hire date.
+
+    Returns:
+        True for a stepping level no other level steps to.
+    """
+    return steps_on_months(level) and all(
+        other.transition_to != level.code for other in ccnl.levels
+    )
+
+
+def hired_within_wait(level: Level, hired_on: date, competence: date) -> bool:
+    """Return whether the hire is too recent for the level's step to have come.
+
+    The level cannot predate the hire: hired fewer months ago than the
+    step waits, the worker is still on the stated level.
+
+    Returns:
+        True for a plain months-on-the-level step not yet reachable.
+    """
+    wait = level.transition_after_months
+    if wait is None or level.transition_hire_bands:
+        return False
+    service = SeniorityFact.since(hired_on, SenioritySource.EMPLOYER_RECORDS)
+    return service.months_in_month(competence.year, competence.month) < wait

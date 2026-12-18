@@ -40,7 +40,7 @@ _CCNL = "logistica-trasporto-confetra-viaggiante"
 _HIRED = date(2026, 1, 1)
 
 
-def _base(level: str, year: int, month: int, started: date = _HIRED) -> Decimal:
+def _base(level: str, year: int, month: int, started: date | None = _HIRED) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year, month),
@@ -94,3 +94,10 @@ def test_a_rider_stated_at_116_counts_nine_months_on_it() -> None:
     started = date(2026, 7, 1)
     assert _base("L116", 2027, 3, started) == Decimal("1751.86")
     assert _base("L116", 2027, 4, started) == Decimal("1796.32")
+
+
+def test_the_entry_step_starts_on_the_hire() -> None:
+    """A rider hired at 110 needs no level start: it is the hire date."""
+    assert _base("L110", 2026, 6, None) == Decimal("1646.32")
+    assert _base("L110", 2026, 7, None) == Decimal("1735.19")
+    assert _base("L110", 2027, 4, None) == Decimal("1796.32")

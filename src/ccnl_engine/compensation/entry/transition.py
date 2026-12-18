@@ -5,7 +5,11 @@ from datetime import date
 from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.entry.service import Absences, past_service
-from ccnl_engine.compensation.entry.step.rules import months_later, steps_on_months
+from ccnl_engine.compensation.entry.step.rules import (
+    chain_entry,
+    months_later,
+    steps_on_months,
+)
 from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
@@ -147,6 +151,8 @@ def transitioned_level(
                 feature="base_salary",
             )
         wait = matching[-1].after_months
+    if started_on is None and hired_on is not None and chain_entry(ccnl, level):
+        started_on = hired_on
     if wait is None or started_on is None:
         return level  # The missing-fact issue blocks the provisional minimum.
     return _waited_level(
