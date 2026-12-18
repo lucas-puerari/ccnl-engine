@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
+
+pytestmark = pytest.mark.census("impianti-sportivi-sport")
 
 
 def test_the_weekday_overtime_bands_of_art_83() -> None:

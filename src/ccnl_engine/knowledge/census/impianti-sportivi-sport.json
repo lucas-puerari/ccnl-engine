@@ -1,5 +1,1933 @@
 {
   "schema_version": 1,
   "ccnl_id": "impianti-sportivi-sport",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_late",
+      "institute": "absence_deduction",
+      "variant": "late",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 140"
+      },
+      "discriminant": "late",
+      "rule": "ccnl/impianti-sportivi-sport:absence_deduction (no clause-specific bundle field or reader)",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 140 clause-specific values/eligibility and an engine reader for absence_deduction_late; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "absence_deduction_unjustified",
+      "institute": "absence_deduction",
+      "variant": "unjustified",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 139"
+      },
+      "discriminant": "unjustified",
+      "rule": "ccnl/impianti-sportivi-sport:absence_deduction (no clause-specific bundle field or reader)",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 139 clause-specific values/eligibility and an engine reader for absence_deduction_unjustified; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "annual_leave_paid",
+      "institute": "annual_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 88"
+      },
+      "discriminant": "paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 88"
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 51"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 51"
+    },
+    {
+      "id": "annual_leave_probation",
+      "institute": "annual_leave",
+      "variant": "probation",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 63"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/impianti-sportivi-sport:annual_leave (no clause-specific bundle field or reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 63 rule, eligibility and engine reader for annual_leave_probation; collect an exact CCNL pytest node."
+    },
+    {
+      "id": "annual_leave_standard",
+      "institute": "annual_leave",
+      "variant": "standard",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 85"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 85"
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 89"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for annual_leave_termination_accrual; leave/accrual and capability/rule/leave/services.py; 26 days, but Art. 89 termination-twelfths threshold is not separately encoded."
+    },
+    {
+      "id": "annual_leave_termination_cashout",
+      "institute": "annual_leave",
+      "variant": "termination_cashout",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 85"
+      },
+      "discriminant": "termination_cashout",
+      "rule": "ccnl/impianti-sportivi-sport:annual_leave (no clause-specific bundle field or reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 85 clause-specific values/eligibility and an engine reader for annual_leave_termination_cashout; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "base_salary_ante_2015_ex_fourteenth",
+      "institute": "base_salary",
+      "variant": "ante_2015_ex_fourteenth",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 116 norma transitoria"
+      },
+      "discriminant": "ante_2015_ex_fourteenth",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 116 norma transitoria"
+    },
+    {
+      "id": "base_salary_ante_2015_superminimo",
+      "institute": "base_salary",
+      "variant": "ante_2015_superminimo",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 116"
+      },
+      "discriminant": "ante_2015_superminimo",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 116"
+    },
+    {
+      "id": "base_salary_ante_2015_tranches",
+      "institute": "base_salary",
+      "variant": "ante_2015_tranches",
+      "source": {
+        "document_id": "cnel-h077-2024-01-12",
+        "section": "Tabella C"
+      },
+      "discriminant": "ante_2015_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Tabella C"
+    },
+    {
+      "id": "base_salary_apprentice_training",
+      "institute": "base_salary",
+      "variant": "apprentice_training",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Artt. 41-42"
+      },
+      "discriminant": "apprentice_training",
+      "rule": "ccnl/impianti-sportivi-sport:base_salary (no clause-specific bundle field or reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 41-42 clause-specific values/eligibility and an engine reader for base_salary_apprentice_training; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "base_salary_collaborator_25_percent",
+      "institute": "base_salary",
+      "variant": "collaborator_25_percent",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 23.8"
+      },
+      "discriminant": "collaborator_25_percent",
+      "rule": "ccnl/impianti-sportivi-sport:base_salary (no clause-specific bundle field or reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 23.8 clause-specific values/eligibility and an engine reader for base_salary_collaborator_25_percent; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "base_salary_collaborator_hourly",
+      "institute": "base_salary",
+      "variant": "collaborator_hourly",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 23.8 e Tabella A"
+      },
+      "discriminant": "collaborator_hourly",
+      "rule": "ccnl/impianti-sportivi-sport:base_salary (no clause-specific bundle field or reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 23.8 e Tabella A clause-specific values/eligibility and an engine reader for base_salary_collaborator_hourly; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "base_salary_collaborator_table",
+      "institute": "base_salary",
+      "variant": "collaborator_table",
+      "source": {
+        "document_id": "cnel-h077-2024-01-12",
+        "section": "Tabella A"
+      },
+      "discriminant": "collaborator_table",
+      "rule": "ccnl/impianti-sportivi-sport:base_salary (no clause-specific bundle field or reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. Tabella A clause-specific values/eligibility and an engine reader for base_salary_collaborator_table; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 64"
+    },
+    {
+      "id": "base_salary_divisor_195",
+      "institute": "base_salary",
+      "variant": "divisor_195",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 120"
+      },
+      "discriminant": "divisor_195",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_week_divisors.py::test_the_sport_ccnl_divides_by_173_or_195[45-195]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 120"
+    },
+    {
+      "id": "base_salary_downgraded_retained",
+      "institute": "base_salary",
+      "variant": "downgraded_retained",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 113"
+      },
+      "discriminant": "downgraded_retained",
+      "rule": "ccnl/impianti-sportivi-sport:base_salary (no clause-specific bundle field or reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 113 clause-specific values/eligibility and an engine reader for base_salary_downgraded_retained; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "base_salary_factual_components",
+      "institute": "base_salary",
+      "variant": "factual_components",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 117"
+      },
+      "discriminant": "factual_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 117"
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_week_divisors.py::test_the_sport_ccnl_divides_by_173_or_195[40-173]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 64"
+    },
+    {
+      "id": "base_salary_level_tranches",
+      "institute": "base_salary",
+      "variant": "level_tranches",
+      "source": {
+        "document_id": "cnel-h077-2024-01-12",
+        "section": "Tabella B"
+      },
+      "discriminant": "level_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Tabella B"
+    },
+    {
+      "id": "base_salary_national_conglobata",
+      "institute": "base_salary",
+      "variant": "national_conglobata",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 121 e Tabelle B-C"
+      },
+      "discriminant": "national_conglobata",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 121 e Tabelle B-C"
+    },
+    {
+      "id": "base_salary_part_time_hourly",
+      "institute": "base_salary",
+      "variant": "part_time_hourly",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "part_time_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.hourly_divisor.periods[0].value",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for base_salary_part_time_hourly; compensation hourly conversion; divisor 173; verify the part-time calculation under Art. 50."
+    },
+    {
+      "id": "base_salary_promoted",
+      "institute": "base_salary",
+      "variant": "promoted",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 115"
+      },
+      "discriminant": "promoted",
+      "rule": "ccnl/impianti-sportivi-sport:base_salary (no clause-specific bundle field or reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 115 clause-specific values/eligibility and an engine reader for base_salary_promoted; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "bilateral_funds_non_adherent",
+      "institute": "bilateral_funds",
+      "variant": "non_adherent",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 3"
+      },
+      "discriminant": "non_adherent",
+      "rule": "ccnl/impianti-sportivi-sport:bilateral_funds (no clause-specific bundle field or reader)",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 3 clause-specific values/eligibility and an engine reader for bilateral_funds_non_adherent; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "bilateral_funds_standard",
+      "institute": "bilateral_funds",
+      "variant": "standard",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 3"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/impianti-sportivi-sport:bilateral_funds (no clause-specific bundle field or reader)",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 3 clause-specific values/eligibility and an engine reader for bilateral_funds_standard; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 6"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/impianti-sportivi-sport:bonus_pdr (no clause-specific bundle field or reader)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6 clause-specific values/eligibility and an engine reader for bonus_pdr_company; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "cash_allowance_cashier",
+      "institute": "cash_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 123"
+      },
+      "discriminant": "cashier",
+      "rule": "ccnl/impianti-sportivi-sport:cash_allowance (no clause-specific bundle field or reader)",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 123 clause-specific values/eligibility and an engine reader for cash_allowance_cashier; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "function_allowance_quadro",
+      "institute": "function_allowance",
+      "variant": "quadro",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 60"
+      },
+      "discriminant": "quadro",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.capability_basis",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 60"
+    },
+    {
+      "id": "intermittent_availability_hostess_steward",
+      "institute": "intermittent_availability",
+      "variant": "hostess_steward",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "hostess_steward",
+      "rule": "ccnl/impianti-sportivi-sport:intermittent_availability (no clause-specific bundle field or reader)",
+      "calculation": "intermittent_availability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 21 clause-specific values/eligibility and an engine reader for intermittent_availability_hostess_steward; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "intermittent_work_hostess_steward",
+      "institute": "intermittent_work",
+      "variant": "hostess_steward",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "hostess_steward",
+      "rule": "ccnl/impianti-sportivi-sport:intermittent_work (no clause-specific bundle field or reader)",
+      "calculation": "intermittent_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 21 clause-specific values/eligibility and an engine reader for intermittent_work_hostess_steward; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 84"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[impianti-sportivi-sport-IV-event2-night_work-6.97]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 84"
+    },
+    {
+      "id": "overtime_directors_holiday",
+      "institute": "overtime",
+      "variant": "directors_holiday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 74"
+      },
+      "discriminant": "directors_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 74"
+    },
+    {
+      "id": "overtime_directors_night",
+      "institute": "overtime",
+      "variant": "directors_night",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 74"
+      },
+      "discriminant": "directors_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 74"
+    },
+    {
+      "id": "overtime_flex_unrecovered",
+      "institute": "overtime",
+      "variant": "flex_unrecovered",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 70"
+      },
+      "discriminant": "flex_unrecovered",
+      "rule": "ccnl/impianti-sportivi-sport:overtime (no clause-specific bundle field or reader)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 70 clause-specific values/eligibility and an engine reader for overtime_flex_unrecovered; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 83"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sport_holiday_night_overtime.py::test_short_week_overtime_is_paid[weekly_hours_before0-holiday-expected0]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 83"
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 83"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sport_holiday_night_overtime.py::test_short_week_overtime_is_paid[weekly_hours_before0-night-expected1]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 83"
+    },
+    {
+      "id": "overtime_weekly_41_48",
+      "institute": "overtime",
+      "variant": "weekly_41_48",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 83"
+      },
+      "discriminant": "weekly_41_48",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sport_overtime_bands.py::test_the_weekday_overtime_bands_of_art_83"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 83"
+    },
+    {
+      "id": "overtime_weekly_over_48",
+      "institute": "overtime",
+      "variant": "weekly_over_48",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 83"
+      },
+      "discriminant": "weekly_over_48",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_sport_weekly_overtime.py::test_week_crossing_48_hours"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 83"
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 81"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 81 clause-specific values/eligibility and an engine reader for paid_leave_abolished_holidays; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_annual_40h",
+      "institute": "paid_leave",
+      "variant": "annual_40h",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 81"
+      },
+      "discriminant": "annual_40h",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 81 clause-specific values/eligibility and an engine reader for paid_leave_annual_40h; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_apprentice_exams",
+      "institute": "paid_leave",
+      "variant": "apprentice_exams",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 34 lett. e"
+      },
+      "discriminant": "apprentice_exams",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 34 lett. e clause-specific values/eligibility and an engine reader for paid_leave_apprentice_exams; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_flex_a",
+      "institute": "paid_leave",
+      "variant": "flex_a",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 68"
+      },
+      "discriminant": "flex_a",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 68 clause-specific values/eligibility and an engine reader for paid_leave_flex_a; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_flex_b",
+      "institute": "paid_leave",
+      "variant": "flex_b",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 69"
+      },
+      "discriminant": "flex_b",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 69 clause-specific values/eligibility and an engine reader for paid_leave_flex_b; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 92"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 92 clause-specific values/eligibility and an engine reader for paid_leave_marriage; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_marriage_pay",
+      "institute": "paid_leave",
+      "variant": "marriage_pay",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 92"
+      },
+      "discriminant": "marriage_pay",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 92 clause-specific values/eligibility and an engine reader for paid_leave_marriage_pay; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "paid_leave_unused_cashout",
+      "institute": "paid_leave",
+      "variant": "unused_cashout",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 81"
+      },
+      "discriminant": "unused_cashout",
+      "rule": "ccnl/impianti-sportivi-sport:paid_leave (no clause-specific bundle field or reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 81 clause-specific values/eligibility and an engine reader for paid_leave_unused_cashout; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "part_time_apprentice_minimum",
+      "institute": "part_time",
+      "variant": "apprentice_minimum",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 29"
+      },
+      "discriminant": "apprentice_minimum",
+      "rule": "ccnl/impianti-sportivi-sport:part_time (no clause-specific bundle field or reader)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 29 rule, eligibility and engine reader for part_time_apprentice_minimum; collect an exact CCNL pytest node."
+    },
+    {
+      "id": "part_time_flexible",
+      "institute": "part_time",
+      "variant": "flexible",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 47"
+      },
+      "discriminant": "flexible",
+      "rule": "ccnl/impianti-sportivi-sport:part_time (no clause-specific bundle field or reader)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 47 clause-specific values/eligibility and an engine reader for part_time_flexible; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "part_time_flexible_annual",
+      "institute": "part_time",
+      "variant": "flexible_annual",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 47"
+      },
+      "discriminant": "flexible_annual",
+      "rule": "ccnl/impianti-sportivi-sport:part_time (no clause-specific bundle field or reader)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 47 clause-specific values/eligibility and an engine reader for part_time_flexible_annual; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 45"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/impianti-sportivi-sport:part_time (no clause-specific bundle field or reader)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 45 clause-specific values/eligibility and an engine reader for part_time_proportional; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "relocation_quadro_rent",
+      "institute": "relocation",
+      "variant": "quadro_rent",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 59"
+      },
+      "discriminant": "quadro_rent",
+      "rule": "ccnl/impianti-sportivi-sport:relocation (no clause-specific bundle field or reader)",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 clause-specific values/eligibility and an engine reader for relocation_quadro_rent; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "relocation_return_expenses",
+      "institute": "relocation",
+      "variant": "return_expenses",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 98"
+      },
+      "discriminant": "return_expenses",
+      "rule": "ccnl/impianti-sportivi-sport:relocation (no clause-specific bundle field or reader)",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 98 clause-specific values/eligibility and an engine reader for relocation_return_expenses; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "sickness_apprentice_hospital",
+      "institute": "sickness",
+      "variant": "apprentice_hospital",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 31 lett. b"
+      },
+      "discriminant": "apprentice_hospital",
+      "rule": "ccnl/impianti-sportivi-sport:sickness (no clause-specific bundle field or reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 lett. b clause-specific values/eligibility and an engine reader for sickness_apprentice_hospital; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "sickness_apprentice_waiting",
+      "institute": "sickness",
+      "variant": "apprentice_waiting",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 31 lett. a"
+      },
+      "discriminant": "apprentice_waiting",
+      "rule": "ccnl/impianti-sportivi-sport:sickness (no clause-specific bundle field or reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 lett. a clause-specific values/eligibility and an engine reader for sickness_apprentice_waiting; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "sickness_comporto_180",
+      "institute": "sickness",
+      "variant": "comporto_180",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 102"
+      },
+      "discriminant": "comporto_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 102"
+    },
+    {
+      "id": "sickness_days_1_3",
+      "institute": "sickness",
+      "variant": "days_1_3",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 103"
+      },
+      "discriminant": "days_1_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 103"
+    },
+    {
+      "id": "sickness_days_21_plus",
+      "institute": "sickness",
+      "variant": "days_21_plus",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 103"
+      },
+      "discriminant": "days_21_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 103"
+    },
+    {
+      "id": "sickness_days_4_20",
+      "institute": "sickness",
+      "variant": "days_4_20",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 103"
+      },
+      "discriminant": "days_4_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 103"
+    },
+    {
+      "id": "sickness_grave_comporto",
+      "institute": "sickness",
+      "variant": "grave_comporto",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 109"
+      },
+      "discriminant": "grave_comporto",
+      "rule": "ccnl/impianti-sportivi-sport:sickness (no clause-specific bundle field or reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 109 clause-specific values/eligibility and an engine reader for sickness_grave_comporto; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "sickness_holiday",
+      "institute": "sickness",
+      "variant": "holiday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 107"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 107"
+    },
+    {
+      "id": "sunday_holiday_directors_sunday",
+      "institute": "sunday_holiday",
+      "variant": "directors_sunday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 74"
+      },
+      "discriminant": "directors_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 74"
+    },
+    {
+      "id": "sunday_holiday_holiday_calendar",
+      "institute": "sunday_holiday",
+      "variant": "holiday_calendar",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 78"
+      },
+      "discriminant": "holiday_calendar",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 78"
+    },
+    {
+      "id": "sunday_holiday_holiday_on_sunday",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 78"
+      },
+      "discriminant": "holiday_on_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 78"
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 79"
+      },
+      "discriminant": "holiday_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[impianti-sportivi-sport-IV-event3-holiday_work-20.90]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 79"
+    },
+    {
+      "id": "sunday_holiday_rest_day_work",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_work",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 80"
+      },
+      "discriminant": "rest_day_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 80"
+    },
+    {
+      "id": "sunday_holiday_sunday_rest_other_day",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest_other_day",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 77"
+      },
+      "discriminant": "sunday_rest_other_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 77"
+    },
+    {
+      "id": "supplementary_health_non_adherent",
+      "institute": "supplementary_health",
+      "variant": "non_adherent",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 13"
+      },
+      "discriminant": "non_adherent",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_health (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_health",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 13 clause-specific values/eligibility and an engine reader for supplementary_health_non_adherent; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_health_quadro",
+      "institute": "supplementary_health",
+      "variant": "quadro",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 61"
+      },
+      "discriminant": "quadro",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_health (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_health",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 61 clause-specific values/eligibility and an engine reader for supplementary_health_quadro; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_health_quadro_non_adherent",
+      "institute": "supplementary_health",
+      "variant": "quadro_non_adherent",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 61"
+      },
+      "discriminant": "quadro_non_adherent",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_health (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_health",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 61 clause-specific values/eligibility and an engine reader for supplementary_health_quadro_non_adherent; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_health_standard",
+      "institute": "supplementary_health",
+      "variant": "standard",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 13"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_health (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_health",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 13 clause-specific values/eligibility and an engine reader for supplementary_health_standard; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_pension_contributions",
+      "institute": "supplementary_pension",
+      "variant": "contributions",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 148"
+      },
+      "discriminant": "contributions",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_pension (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 148 clause-specific values/eligibility and an engine reader for supplementary_pension_contributions; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_pension_eligible",
+      "institute": "supplementary_pension",
+      "variant": "eligible",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 148"
+      },
+      "discriminant": "eligible",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_pension (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 148 clause-specific values/eligibility and an engine reader for supplementary_pension_eligible; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_work_holiday",
+      "institute": "supplementary_work",
+      "variant": "holiday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 46"
+      },
+      "discriminant": "holiday",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_work (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 46 clause-specific values/eligibility and an engine reader for supplementary_work_holiday; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_work_night",
+      "institute": "supplementary_work",
+      "variant": "night",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 46"
+      },
+      "discriminant": "night",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_work (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 46 clause-specific values/eligibility and an engine reader for supplementary_work_night; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "supplementary_work_ordinary",
+      "institute": "supplementary_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 46"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/impianti-sportivi-sport:supplementary_work (no clause-specific bundle field or reader)",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 46 clause-specific values/eligibility and an engine reader for supplementary_work_ordinary; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "suspension_employer_cause",
+      "institute": "suspension",
+      "variant": "employer_cause",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 112"
+      },
+      "discriminant": "employer_cause",
+      "rule": "ccnl/impianti-sportivi-sport:suspension (no clause-specific bundle field or reader)",
+      "calculation": "suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 112 clause-specific values/eligibility and an engine reader for suspension_employer_cause; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 26"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/impianti-sportivi-sport:termination_notice (no clause-specific bundle field or reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 26 clause-specific values/eligibility and an engine reader for termination_notice_apprentice; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_notice_collaborator",
+      "institute": "termination_notice",
+      "variant": "collaborator",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 23.9"
+      },
+      "discriminant": "collaborator",
+      "rule": "ccnl/impianti-sportivi-sport:termination_notice (no clause-specific bundle field or reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 23.9 clause-specific values/eligibility and an engine reader for termination_notice_collaborator; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 130"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for termination_notice_indemnity; termination/notice indemnity calculation; notice bands exist but Art. 130 pay-basis needs comparison."
+    },
+    {
+      "id": "termination_notice_over_10y",
+      "institute": "termination_notice",
+      "variant": "over_10y",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 129"
+      },
+      "discriminant": "over_10y",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-impianti-sportivi-sport-I-121-120]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 129"
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 53"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 53"
+    },
+    {
+      "id": "termination_notice_resignation_deduction",
+      "institute": "termination_notice",
+      "variant": "resignation_deduction",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 136"
+      },
+      "discriminant": "resignation_deduction",
+      "rule": "ccnl/impianti-sportivi-sport:termination_notice (no clause-specific bundle field or reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 136 clause-specific values/eligibility and an engine reader for termination_notice_resignation_deduction; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_notice_up_to_5y",
+      "institute": "termination_notice",
+      "variant": "up_to_5y",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 129"
+      },
+      "discriminant": "up_to_5y",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-impianti-sportivi-sport-II-1-30]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 129"
+    },
+    {
+      "id": "termination_notice_years_5_10",
+      "institute": "termination_notice",
+      "variant": "years_5_10",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 129"
+      },
+      "discriminant": "years_5_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 129"
+    },
+    {
+      "id": "termination_tfr_absence_notional",
+      "institute": "termination_tfr",
+      "variant": "absence_notional",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 131"
+      },
+      "discriminant": "absence_notional",
+      "rule": "ccnl/impianti-sportivi-sport:termination_tfr (no clause-specific bundle field or reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 131 clause-specific values/eligibility and an engine reader for termination_tfr_absence_notional; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_tfr_excluded_components",
+      "institute": "termination_tfr",
+      "variant": "excluded_components",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 131"
+      },
+      "discriminant": "excluded_components",
+      "rule": "ccnl/impianti-sportivi-sport:termination_tfr (no clause-specific bundle field or reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 131 clause-specific values/eligibility and an engine reader for termination_tfr_excluded_components; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 135"
+      },
+      "discriminant": "late_interest",
+      "rule": "ccnl/impianti-sportivi-sport:termination_tfr (no clause-specific bundle field or reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 135 clause-specific values/eligibility and an engine reader for termination_tfr_late_interest; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_tfr_ordinary",
+      "institute": "termination_tfr",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 131"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/impianti-sportivi-sport:termination_tfr (no clause-specific bundle field or reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 131 clause-specific values/eligibility and an engine reader for termination_tfr_ordinary; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 63"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/impianti-sportivi-sport:termination_tfr (no clause-specific bundle field or reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 63 clause-specific values/eligibility and an engine reader for termination_tfr_probation; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "thirteenth_month_maternity_20",
+      "institute": "thirteenth_month",
+      "variant": "maternity_20",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 125"
+      },
+      "discriminant": "maternity_20",
+      "rule": "ccnl/impianti-sportivi-sport:thirteenth_month (no clause-specific bundle field or reader)",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 125 clause-specific values/eligibility and an engine reader for thirteenth_month_maternity_20; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "thirteenth_month_part_time",
+      "institute": "thirteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 52"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 52"
+    },
+    {
+      "id": "thirteenth_month_probation",
+      "institute": "thirteenth_month",
+      "variant": "probation",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 63"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/impianti-sportivi-sport:thirteenth_month (no clause-specific bundle field or reader)",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 63 rule, eligibility and engine reader for thirteenth_month_probation; collect an exact CCNL pytest node."
+    },
+    {
+      "id": "thirteenth_month_standard",
+      "institute": "thirteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 125"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 125"
+    },
+    {
+      "id": "travel_allowance_long_mission",
+      "institute": "travel_allowance",
+      "variant": "long_mission",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 97"
+      },
+      "discriminant": "long_mission",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 97"
+    },
+    {
+      "id": "travel_allowance_no_overnight",
+      "institute": "travel_allowance",
+      "variant": "no_overnight",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 97"
+      },
+      "discriminant": "no_overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 97"
+    },
+    {
+      "id": "travel_allowance_overnight",
+      "institute": "travel_allowance",
+      "variant": "overnight",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 97"
+      },
+      "discriminant": "overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 97"
+    },
+    {
+      "id": "travel_expense_reimbursement",
+      "institute": "travel",
+      "variant": "expense_reimbursement",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 97"
+      },
+      "discriminant": "expense_reimbursement",
+      "rule": "ccnl/impianti-sportivi-sport:travel (no clause-specific bundle field or reader)",
+      "calculation": "travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 97 rule, eligibility and engine reader for travel_expense_reimbursement; collect an exact CCNL pytest node."
+    },
+    {
+      "id": "union_assembly_collaborator",
+      "institute": "union_assembly",
+      "variant": "collaborator",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 23.13"
+      },
+      "discriminant": "collaborator",
+      "rule": "ccnl/impianti-sportivi-sport:union_assembly (no clause-specific bundle field or reader)",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 23.13 clause-specific values/eligibility and an engine reader for union_assembly_collaborator; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "union_assembly_paid_hours",
+      "institute": "union_assembly",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 9"
+      },
+      "discriminant": "paid_hours",
+      "rule": "ccnl/impianti-sportivi-sport:union_assembly (no clause-specific bundle field or reader)",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 9 clause-specific values/eligibility and an engine reader for union_assembly_paid_hours; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "union_dues_collaborator",
+      "institute": "union_dues",
+      "variant": "collaborator",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 23.12"
+      },
+      "discriminant": "collaborator",
+      "rule": "ccnl/impianti-sportivi-sport:union_dues (no clause-specific bundle field or reader)",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 23.12 clause-specific values/eligibility and an engine reader for union_dues_collaborator; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 10"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/impianti-sportivi-sport:union_dues (no clause-specific bundle field or reader)",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 10 clause-specific values/eligibility and an engine reader for union_dues_delegated; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "worker_category_apprentice_duration",
+      "institute": "worker_category",
+      "variant": "apprentice_duration",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 37"
+      },
+      "discriminant": "apprentice_duration",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 37"
+    },
+    {
+      "id": "worker_category_apprentice_first_half",
+      "institute": "worker_category",
+      "variant": "apprentice_first_half",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_first_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 30"
+    },
+    {
+      "id": "worker_category_apprentice_second_half",
+      "institute": "worker_category",
+      "variant": "apprentice_second_half",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_second_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 30"
+    },
+    {
+      "id": "worker_category_apprentice_v_first_half",
+      "institute": "worker_category",
+      "variant": "apprentice_v_first_half",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_v_first_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship[1].periods",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for worker_category_apprentice_v_first_half; apprenticeship/ladder.py; CONFLICT: V is one level below throughout in the bundle, whereas Art. 30 prescribes V first half at VI and second half at V; do not claim equality."
+    },
+    {
+      "id": "worker_category_apprentice_vi",
+      "institute": "worker_category",
+      "variant": "apprentice_vi",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_vi",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship[2].periods",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for worker_category_apprentice_vi; apprenticeship/ladder.py; VI track exists, but Art. 30 treatment and lowest available level need textual reconciliation."
+    },
+    {
+      "id": "worker_category_athlete_first_18_months",
+      "institute": "worker_category",
+      "variant": "athlete_first_18_months",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55 nota 2"
+      },
+      "discriminant": "athlete_first_18_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55 nota 2"
+    },
+    {
+      "id": "worker_category_fifth_level",
+      "institute": "worker_category",
+      "variant": "fifth_level",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "fifth_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_first_level",
+      "institute": "worker_category",
+      "variant": "first_level",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "first_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_fourth_level",
+      "institute": "worker_category",
+      "variant": "fourth_level",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "fourth_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 113"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/impianti-sportivi-sport:worker_category (no clause-specific bundle field or reader)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 113 rule, eligibility and engine reader for worker_category_higher_duties; collect an exact CCNL pytest node."
+    },
+    {
+      "id": "worker_category_probation_duration",
+      "institute": "worker_category",
+      "variant": "probation_duration",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 63"
+      },
+      "discriminant": "probation_duration",
+      "rule": "ccnl/impianti-sportivi-sport:worker_category (no clause-specific bundle field or reader)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 63 rule, eligibility and engine reader for worker_category_probation_duration; collect an exact CCNL pytest node."
+    },
+    {
+      "id": "worker_category_quadro",
+      "institute": "worker_category",
+      "variant": "quadro",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "quadro",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_second_level",
+      "institute": "worker_category",
+      "variant": "second_level",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "second_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_sixth_level",
+      "institute": "worker_category",
+      "variant": "sixth_level",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "sixth_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_third_level",
+      "institute": "worker_category",
+      "variant": "third_level",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55"
+      },
+      "discriminant": "third_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55"
+    },
+    {
+      "id": "worker_category_trainer_first_18_months",
+      "institute": "worker_category",
+      "variant": "trainer_first_18_months",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 55 nota 1"
+      },
+      "discriminant": "trainer_first_18_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 55 nota 1"
+    },
+    {
+      "id": "worker_category_young_athlete",
+      "institute": "worker_category",
+      "variant": "young_athlete",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 42-ter"
+      },
+      "discriminant": "young_athlete",
+      "rule": "ccnl/impianti-sportivi-sport:worker_category (no clause-specific bundle field or reader)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 42-ter clause-specific values/eligibility and an engine reader for worker_category_young_athlete; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "working_time_discontinuous_45",
+      "institute": "working_time",
+      "variant": "discontinuous_45",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 75"
+      },
+      "discriminant": "discontinuous_45",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.time_supplements.week_divisors[0]",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for working_time_discontinuous_45; working_time week-divisor reader; 45 hours / divisor 195; verify Art. 75 eligibility as well."
+    },
+    {
+      "id": "working_time_multiweek",
+      "institute": "working_time",
+      "variant": "multiweek",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 67"
+      },
+      "discriminant": "multiweek",
+      "rule": "ccnl/impianti-sportivi-sport:working_time (no clause-specific bundle field or reader)",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 67 clause-specific values/eligibility and an engine reader for working_time_multiweek; collect a matching CCNL pytest node."
+    },
+    {
+      "id": "workplace_injury_accident_day",
+      "institute": "workplace_injury",
+      "variant": "accident_day",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "accident_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against Art. 105"
+    },
+    {
+      "id": "workplace_injury_days_1_3",
+      "institute": "workplace_injury",
+      "variant": "days_1_3",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "days_1_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
+    },
+    {
+      "id": "workplace_injury_days_21_plus",
+      "institute": "workplace_injury",
+      "variant": "days_21_plus",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "days_21_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
+    },
+    {
+      "id": "workplace_injury_days_5_20",
+      "institute": "workplace_injury",
+      "variant": "days_5_20",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 105"
+      },
+      "discriminant": "days_5_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific test and verify the bundle against Art. 105"
+    },
+    {
+      "id": "workplace_injury_holiday",
+      "institute": "workplace_injury",
+      "variant": "holiday",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Art. 107"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impianti-sportivi-sport.json#work_rules.insured_absence.injury.holiday",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node and compare Art. 107 holiday rate and eligibility."
+    }
+  ]
 }

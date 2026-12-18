@@ -28,6 +28,9 @@ from ccnl_engine.events import OvertimeEvent, OvertimeKind
 from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
+pytestmark = pytest.mark.census("impianti-sportivi-sport")
+
+
 _REPUBLIC_DAY = date(2026, 6, 2)
 
 

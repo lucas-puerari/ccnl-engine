@@ -3741,7 +3741,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dfa8194ccb14f2eb5be457f9d2693bd9040370935c83ddfe8ba9c88dca6d65c4",
+      "source_hash": "572d9aea053ef940c3a7ddcb6efccb9349b26460db001457d2059e04dfaf1f67",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/impianti-sportivi-sport.json.gz",
