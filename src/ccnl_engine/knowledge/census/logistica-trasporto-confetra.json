@@ -135,9 +135,13 @@
       "discriminant": "general_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].base_salary: match all amounts, scope and dates against text 0 p. 80; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-6]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "base_salary_higher_duties",
@@ -394,9 +398,11 @@
       "discriminant": "edr_2011_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2011]",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Only selected levels/tenure cells have a collected test: compare all levels, tenure bands and cohorts to the cited page, then collect variant-wide tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "fixed_allowance_edr_2021_non_travelling",
@@ -409,13 +415,11 @@
       "discriminant": "non-travelling level and monthly payment; 13 months, excludes other contractual institutes",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[EDR_2021]",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[3S-10.00-10.00]",
-        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[Q-12.80-12.89]",
-        "tests/mutation/ccnl_engine/compensation/test_p1_fixed_elements.py::test_logistica_edr_tables[6-8.26-8.26]"
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2021[logistica-trasporto-confetra]"
       ],
-      "remediation": "Only 3S amount (10 EUR) is directly established by the read 2021 agreement; other level amounts and thirteen-month/exclusion behavior require comparison with consolidated tables, so downgrade to unverified pending that reading."
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "fixed_allowance_fixed_term_overrun",
