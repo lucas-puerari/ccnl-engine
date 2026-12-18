@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 76 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -89,6 +89,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 82-83 elastic clauses of part-time workers | confirmed | Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The pay of the first- and third-level apprentices (art. 75) and of the apprenticeship in seasonal cycles (arts. 68 and 74) | confirmed | Art. 75 c. 1 (PDF p. 77) pays the hours at the employer beyond the training plan of a first-level apprentice 50%, 50%, 65% and 70% of the qualified worker of the same level, the 70% only for programmes longer than 36 months, and keeps art. 43 c. 7 D.Lgs. 81/2015 for the training hours (10% at the employer, school hours unpaid).<br>Art. 75 c. 3 sends the third-level apprentice to the percentages of art. 68, c. 4 reserves the final levels A, B and 1 to the alta formazione.<br>Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading). |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay of the hours of the multi-period schedule (art. 117) | confirmed | Art. 117 cc. 4-5 (PDF p. 96) allow weeks up to 48 hours for at most 20 weeks, offset by as many shorter weeks; c. 7 pays the contractual week in both, so the hours above it carry no premium.<br>Art. 117 c. 8 (PDF p. 97) starts the overtime from the first hour past the hours of the programme, paid by art. 126 (30% by day). |
 
 ## Salary table
 
