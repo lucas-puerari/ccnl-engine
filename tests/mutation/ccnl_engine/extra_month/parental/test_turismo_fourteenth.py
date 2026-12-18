@@ -1,4 +1,4 @@
-"""The quattordicesima of Turismo after a month of parental leave.
+"""The quattordicesima of Turismo and FIPE after a month of parental leave.
 
 Art. 161 cc. 4-6 as replaced by the ipotesi of 5 July 2024 (PDF p. 46, sha256
 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b): the ratei
@@ -18,6 +18,14 @@ accrues no twenty-sixth: 11/12 of each component, each rounded:
 - 1,730.69 * 11 / 12 = 1,586.47 and 33.05 * 11 / 12 = 30.30, total 1,616.77;
 - 1,688.98 * 11 / 12 = 1,548.23;
 - 1,723.98 * 11 / 12 = 1,580.32 and 30.30, total 1,610.62.
+
+FIPE, renewal of 5 June 2024 (PDF p. 17 and 21, sha256 b133dcca1351...):
+art. 184 c. 6 counts the parental leave for the quattordicesima only "A far
+data dal 1° dicembre 2027"; art. 183 c. 4 and art. 201 c. 8 count it for
+the tredicesima from the signature.  Level 4, 1,692.69 in 2026 and 1,722.69
+for the quattordicesima of 2027 (the pay on 30 June):
+- 1,692.69 * 11 / 12 = 1,551.63;
+- 1,722.69 * 11 / 12 = 1,579.13.
 """
 
 from __future__ import annotations
@@ -58,6 +66,7 @@ _HIRED = date(2024, 1, 1)
 _TAKEN = ParentalLeaveTaken(0, 0, 0)
 _FEDERALBERGHI = "turismo-federalberghi"
 _MINORI = "turismo-federalberghi-alberghi-minori"
+_FIPE = "pubblici-esercizi-fipe-angem"
 
 
 def _march(year: int, kind: str) -> tuple[WorkEvent, ...]:
@@ -98,6 +107,8 @@ def _extra_months(ccnl_id: str, year: int, kind: str) -> dict[str, Decimal]:
         (_FEDERALBERGHI, 2027, "1763.74", "1616.77"),
         (_MINORI, 2026, "1688.98", "1548.23"),
         (_MINORI, 2027, "1757.03", "1610.62"),
+        (_FIPE, 2026, "1692.69", "1551.63"),
+        (_FIPE, 2027, "1722.69", "1579.13"),
     ],
 )
 def test_a_month_of_parental_leave_takes_a_twelfth_of_the_fourteenth(
