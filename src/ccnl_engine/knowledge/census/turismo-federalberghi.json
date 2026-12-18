@@ -1661,9 +1661,11 @@
       "discriminant": "public holiday during mandatory maternity leave",
       "rule": "ccnl/turismo-federalberghi:sunday_holidays",
       "calculation": "sunday_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model employer supplementary holiday allowance on top of INPS indemnity during mandatory maternity leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_maternity_holidays_text.py::test_the_leave_holidays_are_covered_by_the_daily_integration"
+      ],
+      "remediation": "Art. 127 c. 5 states no measure: the art. 179 integration to 100% of the net daily pay covers every calendar day of the compulsory leave, holidays included; recheck the linked test when either clause changes"
     },
     {
       "id": "sunday_holidays_november_fourth",
