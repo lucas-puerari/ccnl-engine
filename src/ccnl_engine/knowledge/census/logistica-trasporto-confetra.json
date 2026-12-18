@@ -150,9 +150,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/logistica-trasporto-confetra:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/higher_duties per Art. 7 (text 0 p. 27), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck art. 7 c. 2 (at least the difference between the minimi conglobati; level change after three months) at the next renewal; the promotion is a new level the caller states"
     },
     {
       "id": "base_salary_hourly_divisor",
