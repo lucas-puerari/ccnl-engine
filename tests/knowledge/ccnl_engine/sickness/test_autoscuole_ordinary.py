@@ -12,12 +12,15 @@ window a further ten-day episode totals €500, including any INPS benefit.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.models import SicknessEpisode
 
 
+@pytest.mark.census("autoscuole-unasca")
 def test_level_one_first_episode_and_earlier_illness_in_window() -> None:
     """The first ninety 30-day-convention days are full, later days half."""
     ccnl = load_ccnl("autoscuole-unasca")

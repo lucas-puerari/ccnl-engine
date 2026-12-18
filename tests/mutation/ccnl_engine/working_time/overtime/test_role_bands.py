@@ -24,6 +24,7 @@ _NIGHT = OvertimeEvent(
 )
 
 
+@pytest.mark.census("autoscuole-unasca")
 @pytest.mark.parametrize(
     ("roles", "multiplier"),
     [
@@ -56,6 +57,7 @@ def test_a_ccnl_without_role_bands_ignores_the_roles() -> None:
     )
 
 
+@pytest.mark.census("autoscuole-unasca")
 def test_the_weekly_overtime_table() -> None:
     """Hours 40-43 of the week: 15% + 15% + 25% + 30% = 10 x 4.85 = 48.50."""
     event = OvertimeEvent(
