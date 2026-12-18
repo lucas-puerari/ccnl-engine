@@ -1297,9 +1297,12 @@
       "discriminant": "additional_hours",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model supplementary hours with contractual limits and applicable rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "part_time_elastic_hours_premium",
@@ -1312,9 +1315,11 @@
       "discriminant": "elastic_hours_premium",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply premium and annual 30% ceiling for elastic part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[added]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "part_time_flexible_elastic_annual_indemnity",
@@ -1327,9 +1332,9 @@
       "discriminant": "flexible_elastic_annual_indemnity",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model elected alternative annual indemnity to hourly premium."
+      "remediation": "Art. 76 c. 2 (PDF p. 99): 'in alternativa alle maggiorazioni dell'1,5%' the parties 'possono concordare un'indennità annua in ogni caso pari ad almeno 120 euro non cumulabili', paid in monthly quotas: an amount set by an individual agreement, not by the CCNL. The engine pays the 1.5% of arts. 74-75 by default; where the parties chose the indemnity, the caller states its monthly quota as an IndividualElement (maintainer decision of 2026-12-06, general criteria: options pay by default, rare cases through the closest existing input). The 30% ceiling of art. 75 c. 1 is a limit on the agreement, not an amount"
     },
     {
       "id": "part_time_flexible_hours_premium",
@@ -1342,9 +1347,11 @@
       "discriminant": "flexible_hours_premium",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate premium for changed placement of ordinary part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_elastic_clause_hours[moved]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "part_time_supplemental_hours_accrual_30pct",
@@ -1357,9 +1364,12 @@
       "discriminant": "supplementary hours whose related leave, bonus and TFR accrual is settled by lump percentage",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model 30% flat supplement on supplemental-hours compensation in settlement of thirteenth, fourteenth, leave and TFR; check double counting and later changes."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-25.10]",
+        "tests/knowledge/ccnl_engine/employment/test_turismo_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.76]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 70 and 74-76 when the text changes"
     },
     {
       "id": "paternity_leave_mandatory_ten_days_inps_100pct",
