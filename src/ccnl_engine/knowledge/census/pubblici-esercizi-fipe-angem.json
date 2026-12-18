@@ -28,9 +28,9 @@
       "discriminant": "catering_transfer_guarantee",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/catering_transfer_guarantee per Articolo 230, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 230 (PDF p. 156) is in the title of the cambi di gestione, which art. 231 c. 1 confines to 'la materia dei cambi di gestione nel settore della ristorazione collettiva': the contracted catering of art. 1 c. 1 par. II, which runs on the ccnl_id pubblici-esercizi-fipe-angem-ristorazione-collettiva; this ccnl_id covers the pubblici esercizi. Pointers: base_salary_catering_transfer_guarantee and seniority_catering_transfer of that census"
     },
     {
       "id": "base_salary_collective_catering",
@@ -415,9 +415,9 @@
       "discriminant": "catering_transfer",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company_supplement/catering_transfer per Articolo 232, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 232 (PDF p. 157) applies 'per il settore della ristorazione collettiva (mense)' and hands its integrative pay to provincial or territorial agreements, which set the amounts: the sector runs on the ccnl_id pubblici-esercizi-fipe-angem-ristorazione-collettiva. Pointer: company_supplement_catering_territorial of that census"
     },
     {
       "id": "company_supplement_company",
@@ -1438,9 +1438,11 @@
       "discriminant": "weekend",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for part_time/weekend; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_a_weekend_part_time_of_eight_hours_is_paid_by_its_share"
+      ],
+      "remediation": "Recheck the linked test against art. 84 c. 1 (PDF p. 82) when the text changes: the clause admits weekend part time of at least eight hours a week below the 15 hours of art. 78 c. 2; the eligible workers (students, income-support recipients) are a hiring condition, not a payroll amount"
     },
     {
       "id": "pension_fund_employer_contribution",
@@ -1755,7 +1757,7 @@
       "calculation": "termination_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for termination_pay/contract_catering_change; collect a specific test."
+      "remediation": "Mislabelled: art. 238 (PDF p. 161) is not a catering change of contractor but the caffè ristoratori of the FS stations: 'il riconoscimento, a tutti gli effetti, al personale dipendente, dell'anzianità di servizio prestato in via continuativa nello stesso caffè ristoratore' and 'i trattamenti di fine rapporto del personale suddetto dovranno essere accantonati, mediante polizza di capitalizzazione da stipularsi nei modi e nei termini stabiliti dal Regolamento sottoscritto dalle Organizzazioni stipulanti in data 21 novembre 1972'. The seniority is stated by SeniorityFact (recognised_from); the TFR vehicle and any yield of the policy follow the regulation of 21 November 1972, which is not in the national text: acquire it, then model the station-cafe TFR funding and collect a test"
     },
     {
       "id": "termination_pay_seniority_exclusion_2018_2021",
@@ -1853,7 +1855,7 @@
       "calculation": "training_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement training_fund/quadrifor per Articolo 155, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 155 (PDF pp. 114-115): 'Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell'azienda ed euro 25,00 a carico del Quadro' but 'La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria'. No FIPE-Quadrifor convention or start date was found (2026 research; the Quadrifor regulation covers the CCNL Terziario only) and the 2024 renewal does not touch art. 155: acquire the convention and its start date, then add the fund for Qa and Qb and collect a test"
     },
     {
       "id": "travel_reimbursement_alberghi_diurni_return",
@@ -2199,9 +2201,13 @@
       "discriminant": "multiperiod",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test working_time/multiperiod with article 117 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_hours_past_the_programme_are_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[weekday]"
+      ],
+      "remediation": "Recheck the linked tests against art. 117 cc. 4-8 (PDF pp. 96-97) when the text changes: band OT_PLURISETTIMANALE at 0% for the programme hours, overtime of art. 126 past them"
     },
     {
       "id": "working_time_weekly",

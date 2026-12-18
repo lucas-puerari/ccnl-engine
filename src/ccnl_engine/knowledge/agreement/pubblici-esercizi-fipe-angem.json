@@ -4682,7 +4682,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "783d08382f4c1d3e8c074d0291b95a5e3a1ea9400743dfe9d4f6fddeda7aac1a",
+    "source_hash": "11dbe8574ca8911d60e9183355d1800c5c7fbdec8e82ef3a5585790aec232b53",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5055,6 +5055,52 @@
               "review_id": "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic"
             },
             "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi."
+          }
+        },
+        {
+          "code": "OT_PLURISETTIMANALE",
+          "description": "Ore dell'orario multiperiodale oltre l'orario contrattuale (art. 117): nessuna maggiorazione",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "value": "0",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "96-97",
+              "section": "Articolo 117 cc. 4, 5, 7 e 8 - Distribuzione multi periodale dell'orario di lavoro",
+              "quote": "l'Azienda potrà realizzare diversi regimi di orario, rispetto all'articolazione prescelta, con il superamento dell'orario contrattuale in particolari periodi dell'anno sino al limite di 48 ore settimanali, per un massimo di 20 settimane. (5) Per altrettante settimane, ci sarà una pari riduzione dell'orario di lavoro [...] (7) I lavoratori interessati percepiranno la retribuzione relativa all'orario settimanale contrattuale, sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale. (8) [...] per quanto riguarda il lavoro straordinario, nel caso di ricorso a regimi di orario plurisettimanale, esso decorre dalla prima ora successiva all'orario definito per il medesimo periodo."
+            },
+            "transformation": "The hours of a programme week above the contractual week (up to 48 hours, at most 20 weeks, offset by as many shorter weeks) are paid by the monthly pay of the contractual week and carry no premium: the plurisettimanale kinds take a 0% band and post nothing more. The hours past the hours of the programme are overtime of art. 126, which the caller states as weekday, night or holiday overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-multiperiod-schedule"
+            }
           }
         }
       ],
@@ -6892,6 +6938,28 @@
           "Art. 75 c. 3 sends the third-level apprentice to the percentages of art. 68, c. 4 reserves the final levels A, B and 1 to the alta formazione.",
           "Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading).",
           "The 10% of the training at the employer is read on the qualified pay of the destination level, the worker-favourable reading of 'di quella che gli sarebbe dovuta' (D.Lgs. 81/2015 art. 43 c. 7, art. 45 c. 3), as for Commercio."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-multiperiod-schedule",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the hours of the multi-period schedule (art. 117)",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands.OT_PLURISETTIMANALE"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 117 cc. 4-5 (PDF p. 96) allow weeks up to 48 hours for at most 20 weeks, offset by as many shorter weeks; c. 7 pays the contractual week in both, so the hours above it carry no premium.",
+          "Art. 117 c. 8 (PDF p. 97) starts the overtime from the first hour past the hours of the programme, paid by art. 126 (30% by day)."
         ]
       },
       {
