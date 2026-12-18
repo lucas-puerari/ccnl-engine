@@ -90,6 +90,7 @@ def test_bands_of_the_text(
     assert _bands(slug, subsector) == {k: Decimal(v) for k, v in expected.items()}
 
 
+@pytest.mark.census("metalmeccanico-artigianato")
 def test_artisan_saturday_overtime_doubles_after_three_hours() -> None:
     """Area Meccanica (2021 text, PDF p. 84): 25% for the first 3 hours, 50% after."""
     rules = load_ccnl("metalmeccanico-artigianato").work_rules

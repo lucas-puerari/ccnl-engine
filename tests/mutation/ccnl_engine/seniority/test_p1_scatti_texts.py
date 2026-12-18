@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
@@ -35,6 +37,7 @@ def test_operai_agricoli_scatti_are_biennial() -> None:
     assert (si.cadence_months, si.maximum_count) == (24, 5)
 
 
+@pytest.mark.census("metalmeccanico-artigianato")
 def test_artisan_scatti_amounts() -> None:
     """The fixed amounts for the workers hired after 27 November 1997."""
     ccnl = load_ccnl("metalmeccanico-artigianato")

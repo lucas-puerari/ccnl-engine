@@ -121,6 +121,17 @@
       ]
     },
     {
+      "id": "annual_leave",
+      "variant": "termination_unused_or_excess_balance",
+      "clause": "Text 0 page 135",
+      "text": 0,
+      "page": 135,
+      "quote": "Parimenti, verrà effettuata in occasione della liquidazione delle competenze di fine rapporto, la trattenuta retributiva per la eventuale parte di ore di ferie fruite in eccedenza rispetto al maturato.",
+      "requirement_ids": [
+        "annual_leave_termination_unused_or_excess_balance"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "apprentice_over_fifty",
       "clause": "CCNL 2021 p. 16",
@@ -151,6 +162,17 @@
       "quote": "non inferiore al 45% della retribuzione di riferimento spettante per il livello di",
       "requirement_ids": [
         "base_salary_apprentice_type_one"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "cartotecnico_continuous_table_c_until_march_2026",
+      "clause": "Text 0 page 32",
+      "text": 0,
+      "page": 32,
+      "quote": "Con decorrenza dal 1° gennaio 2013 è definita una tabella C) - aggiuntiva alle tabelle A) e B) - integrativa dei minimi per i lavoratori delle aziende cartotecniche che lavorano a ciclo continuo di 7 giorni su 7.",
+      "requirement_ids": [
+        "base_salary_cartotecnico_continuous_table_c_until_march_2026"
       ]
     },
     {
@@ -250,6 +272,17 @@
       "quote": "L'impiegato trasferito conserva il trattamento economico goduto precedentemente, escluse quelle indennità e competenze che siano inerenti alle condizioni locali o alle particolari prestazioni presso lo stabilimento di origine e che non ricorrano nella nuova destinazione.",
       "requirement_ids": [
         "base_salary_impiegati_transfer_pay_protection"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "parameter_scale_thirteen_levels",
+      "clause": "Text 0 page 93",
+      "text": 0,
+      "page": 93,
+      "quote": "L'incremento dei minimi concordato per il livello baricentro è determinato per gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+      "requirement_ids": [
+        "base_salary_parameter_scale_thirteen_levels"
       ]
     },
     {
@@ -606,6 +639,17 @@
     },
     {
       "id": "overtime",
+      "variant": "impiegati_variable_pay_fixed_base",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "Per gli impiegati, ove la retribuzione sia costituita in tutto o in parte di elementi variabili, si prenderà per base di computo la parte fissa, col rispetto in ogni caso del minimo tabellare del livello retributivo di appartenenza.",
+      "requirement_ids": [
+        "overtime_impiegati_variable_pay_fixed_base"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "indifferible_annual_72_hours",
       "clause": "Text 2 page 3",
       "text": 2,
@@ -635,6 +679,17 @@
       "quote": "b) se notturno, con un minimo di quattro ore di retribuzione: 55%;",
       "requirement_ids": [
         "overtime_ordinary_night_fifty_five_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "premiums_non_cumulative",
+      "clause": "Text 0 page 36",
+      "text": 0,
+      "page": 36,
+      "quote": "Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore.",
+      "requirement_ids": [
+        "overtime_premiums_non_cumulative"
       ]
     },
     {
@@ -1134,6 +1189,28 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "continuous_turnist_holiday_on_rest_day",
+      "clause": "Text 0 page 59",
+      "text": 0,
+      "page": 59,
+      "quote": "Identico trattamento sarà riconosciuto ai turnisti a ciclo continuo in caso di festività coincidente con i giorni di riposo.",
+      "requirement_ids": [
+        "sunday_holiday_continuous_turnist_holiday_on_rest_day"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_during_suspension_over_two_weeks",
+      "clause": "Text 0 page 60",
+      "text": 0,
+      "page": 60,
+      "quote": "Il trattamento economico del presente articolo non sarà peraltro corrisposto, per le festività di cui al punto c), nei periodi di sospensione del lavoro in atto da oltre due settimane.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_during_suspension_over_two_weeks"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "impiegati_changed_rest_short_notice",
       "clause": "Text 0 page 76",
       "text": 0,
@@ -1141,6 +1218,17 @@
       "quote": "In caso di modificazione dei turni di riposo l'impiegato sarà preavvisato entro il terzo giorno precedente a quello fissato per il riposo stesso, con diritto, in difetto - per il giorno in cui avrebbe dovuto avere il riposo - ad una maggiorazione pari a quella fissata per il lavoro festivo.",
       "requirement_ids": [
         "sunday_holiday_impiegati_changed_rest_short_notice"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "impiegati_holiday_on_compensatory_rest",
+      "clause": "Text 0 page 78",
+      "text": 0,
+      "page": 78,
+      "quote": "fermo restando che non è dovuto alcun compenso nel caso di coincidenza della festività col giorno di riposo compensativo.",
+      "requirement_ids": [
+        "sunday_holiday_impiegati_holiday_on_compensatory_rest"
       ]
     },
     {
@@ -1163,6 +1251,17 @@
       "quote": "1) nel caso di festività godute coincidenti con un giorno per il quale è prevista una prestazione lavorativa, il trattamento per la festività sarà ragguagliato a 6,66 ore di normale retribuzione;",
       "requirement_ids": [
         "sunday_holiday_operai_holiday_six_point_six_six_hours"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_six_day_holiday_one_sixth_week",
+      "clause": "Text 0 page 59",
+      "text": 0,
+      "page": 59,
+      "quote": "A) nel caso di distribuzione dell'orario di lavoro su 6 giorni, sia per la festività goduta che per quella lavorata, l'operaio avrà diritto alla normale retribuzione corrispondente a 1/6 dell'orario settimanale contrattuale;",
+      "requirement_ids": [
+        "sunday_holiday_operai_six_day_holiday_one_sixth_week"
       ]
     },
     {
@@ -1196,6 +1295,17 @@
       "quote": "Nel caso in cui una delle festività di cui alle lettere b) e c) cada di domenica, è dovuto in aggiunta al\nnormale trattamento economico, un importo pari a un ventiseiesimo della normale retribuzione\nmensile.",
       "requirement_ids": [
         "sunday_holiday_sunday_festival_one_twenty_sixth"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "turnist_holiday_recovery_premium",
+      "clause": "Text 1 page 35",
+      "text": 1,
+      "page": 35,
+      "quote": "Per i turnisti il recupero potrà avvenire anche nei giorni festivi con il riconoscimento della relativa maggiorazione.",
+      "requirement_ids": [
+        "sunday_holiday_turnist_holiday_recovery_premium"
       ]
     },
     {
@@ -1321,6 +1431,17 @@
     },
     {
       "id": "termination_tfr",
+      "variant": "payment_month_after_termination",
+      "clause": "Text 0 page 51",
+      "text": 0,
+      "page": 51,
+      "quote": "Il t.f.r. viene calcolato una volta acquisito il coefficiente mensile applicabile e corrisposto non oltre il mese successivo a quello della risoluzione del rapporto.",
+      "requirement_ids": [
+        "termination_tfr_payment_month_after_termination"
+      ]
+    },
+    {
+      "id": "termination_tfr",
       "variant": "pre_1982_cartotecnico_operai",
       "clause": "Allegato 4, Art. 27",
       "text": 0,
@@ -1361,6 +1482,17 @@
       "quote": "Tale maggiorazione compete invece sul t.f.r.",
       "requirement_ids": [
         "termination_tfr_sunday_premium"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "worked_and_indemnified_notice_base",
+      "clause": "Text 0 page 41",
+      "text": 0,
+      "page": 41,
+      "quote": "La retribuzione corrisposta in caso di preavviso lavorato o a titolo di indennità sostitutiva del preavviso viene computata nella retribuzione annua ai fini del trattamento di fine rapporto.",
+      "requirement_ids": [
+        "termination_tfr_worked_and_indemnified_notice_base"
       ]
     },
     {
@@ -1409,6 +1541,28 @@
     },
     {
       "id": "thirteenth_month",
+      "variant": "operai_payment_timing",
+      "clause": "Text 0 page 65",
+      "text": 0,
+      "page": 65,
+      "quote": "Il pagamento avverrà di norma alla vigilia di Natale e comunque, in casi eccezionali, il saldo deve avvenire non oltre il 31 gennaio successivo.",
+      "requirement_ids": [
+        "thirteenth_month_operai_payment_timing"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "operai_qualifying_absences",
+      "clause": "Text 0 page 65",
+      "text": 0,
+      "page": 65,
+      "quote": "Dal relativo importo non sarà effettuata alcuna detrazione di quanto corrisposto dall'INPS o dall'INAIL per i casi di malattia o di infortunio sul lavoro.",
+      "requirement_ids": [
+        "thirteenth_month_operai_qualifying_absences"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
       "variant": "service_fraction_fifteen_days",
       "clause": "Text 0 page 86",
       "text": 0,
@@ -1438,6 +1592,17 @@
       "quote": "Per i lavoratori inseriti nelle turnazioni a ciclo continuo nello stesso trimestre non può essere superato il limite complessivo di 56 ore tra utilizzo della banca ore e dello straordinario obbligatorio.",
       "requirement_ids": [
         "time_bank_continuous_quarterly_combined_56_hours"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "employer_advance_over_64_forfeiture",
+      "clause": "Text 1 page 23",
+      "text": 1,
+      "page": 23,
+      "quote": "Qualora a fine anno il saldo orario anticipato dall’Azienda dovesse eccedere le 64 ore, la differenza rispetto al saldo non verrà riportata nell’anno successivo e resterà pertanto a carico dell’Azienda.",
+      "requirement_ids": [
+        "time_bank_employer_advance_over_64_forfeiture"
       ]
     },
     {
@@ -1766,5 +1931,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "all 206 pages are read and logged, but 44 logged institute/variant pairs still lack a census row or a recorded exclusion"
+  "perimeter_reason": "all 206 pages are read and logged, but 9 logged institute/variant pairs still lack a census row or a recorded exclusion"
 }

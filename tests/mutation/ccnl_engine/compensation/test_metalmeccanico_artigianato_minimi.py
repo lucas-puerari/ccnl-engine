@@ -28,6 +28,7 @@ _TABLE = (
 )
 
 
+@pytest.mark.census("metalmeccanico-artigianato")
 @pytest.mark.parametrize(("level", "before", "increases"), _TABLE)
 def test_each_tranche_adds_the_printed_increase(
     level: str, before: str, increases: tuple[str, ...]
