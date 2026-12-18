@@ -1,0 +1,1248 @@
+{
+  "ccnl_id": "ceramica-industria-confindustria",
+  "texts": [
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+      "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d",
+      "version": "Rinnovo 22 luglio 2024",
+      "signed_on": "2024-07-22"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
+      "sha256": "9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5",
+      "version": "Tabelle rinnovo 22 luglio 2024",
+      "signed_on": "2024-07-22"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+      "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126",
+      "version": "CCNL signed 28 August 2014 (CNEL 482)",
+      "signed_on": "2014-08-28"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+      "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+      "version": "Testo coordinato CNEL 2014",
+      "signed_on": "2014-07-28"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_hours_bonus",
+      "variant": "discontinuous_2530_threshold",
+      "clause": "CNEL 2014 pp. 47",
+      "text": 2,
+      "page": 47,
+      "quote": "2024 ore (2530 per i lavoratori discontinui",
+      "requirement_ids": [
+        "annual_hours_bonus_discontinuous_2530_threshold"
+      ]
+    },
+    {
+      "id": "annual_hours_bonus",
+      "variant": "first_120_over_2024",
+      "clause": "Rinnovo, art. 21",
+      "text": 0,
+      "page": 4,
+      "quote": "un importo pari al 30% della retribuzione relativa alle sole prime 120\nore prestate oltre il limite globale annuo convenzionalmente stabilito in 2024 ore",
+      "requirement_ids": [
+        "annual_hours_bonus_first_120_over_2024"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati_seniority",
+      "clause": "CNEL 2014 p. 54",
+      "text": 2,
+      "page": 54,
+      "quote": "4 settimane più un giorno di calendario per anzianità di oltre 8 e fino a 15 anni compiuti;",
+      "requirement_ids": [
+        "annual_leave_impiegati_seniority"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_seniority",
+      "clause": "CNEL 2014 p. 54",
+      "text": 2,
+      "page": 54,
+      "quote": "— 4 settimane di calendario per anzianità fino a 15 anni compiuti;",
+      "requirement_ids": [
+        "annual_leave_operai_seniority"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_vertical",
+      "clause": "Parte V - Lavoro a tempo parziale",
+      "text": 2,
+      "page": 20,
+      "quote": "b) part-time verticale: il periodo previsto dal CCNL dovrà essere riproporzionato In relazione alla prestazione concordata.",
+      "requirement_ids": [
+        "annual_leave_part_time_vertical"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_payout",
+      "clause": "CNEL 2014 p. 54",
+      "text": 2,
+      "page": 54,
+      "quote": "La frazione di mese superiore ai 15 giorni sarà considerata a questi effetti come mese intero.",
+      "requirement_ids": [
+        "annual_leave_termination_payout"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_95_percent",
+      "clause": "CNEL 2014 Art. 7",
+      "text": 2,
+      "page": 40,
+      "quote": "viene fissato nella\nmisura del 95% del livello salariale (minimo di categoria più indennità di posizione organizzativa)",
+      "requirement_ids": [
+        "base_salary_apprentice_95_percent"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "force_majeure_interruption_paid",
+      "clause": "CNEL 2014 p. 52",
+      "text": 2,
+      "page": 52,
+      "quote": "quando queste — nel loro complesso — non superino i 60 minuti nella giornata.",
+      "requirement_ids": [
+        "base_salary_force_majeure_interruption_paid"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor_173",
+      "clause": "CNEL 2014 p. 74",
+      "text": 2,
+      "page": 74,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile di fatto per 173.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor_173"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "late_payment_interest",
+      "clause": "CNEL 2014 p. 77",
+      "text": 2,
+      "page": 77,
+      "quote": "decorreranno di pieno diritto gli interessi nella misura del 2% in più del tasso ufficiale di sconto",
+      "requirement_ids": [
+        "base_salary_late_payment_interest"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_pro_rata",
+      "clause": "Parte V - Lavoro a tempo parziale",
+      "text": 2,
+      "page": 19,
+      "quote": "La retribuzione mensile spettante ai lavoratori part-time si ottiene applicando la seguente formula:",
+      "requirement_ids": [
+        "base_salary_part_time_pro_rata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pay_base_composition",
+      "clause": "CNEL 2014 p. 74",
+      "text": 2,
+      "page": 74,
+      "quote": "per retribuzione di fatto si intende quella scaturente dal computo dei seguenti elementi retributi",
+      "requirement_ids": [
+        "base_salary_pay_base_composition"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "temporary_higher_grade",
+      "clause": "CNEL 2014 p. 51",
+      "text": 2,
+      "page": 51,
+      "quote": "un importo pari alla differenza intercorrente tra il totale di minimo ed IPO",
+      "requirement_ids": [
+        "base_salary_temporary_higher_grade"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tiles_and_refractories_levels",
+      "clause": "Tabelle, nuovi minimi",
+      "text": 1,
+      "page": 3,
+      "quote": "NUOVI MINIMI + IPO A PARTIRE DA SETTEMBRE 2024",
+      "requirement_ids": [
+        "base_salary_tiles_and_refractories_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "unpaid_hour_deduction_1_over_173",
+      "clause": "CNEL 2014 p. 76",
+      "text": 2,
+      "page": 76,
+      "quote": "verrà detratta una quota pari ad 1/173 della retribuzione mensile",
+      "requirement_ids": [
+        "base_salary_unpaid_hour_deduction_1_over_173"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "company_canteen_existing",
+      "clause": "CNEL 2014 Art. 5",
+      "text": 2,
+      "page": 35,
+      "quote": "per le mense aziendali o indennità sostitutiva saranno mantenute le situazioni esistenti",
+      "requirement_ids": [
+        "board_lodging_company_canteen_existing"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company_productivity",
+      "clause": "CNEL 2014 Art. 6",
+      "text": 2,
+      "page": 36,
+      "quote": "In ciascuna unità produttiva viene definito o rinnovato, attraverso contrattazione con la RSU, un premio aziendale",
+      "requirement_ids": [
+        "bonus_pdr_company_productivity"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "impiegati_8_percent",
+      "clause": "CNEL 2014 p. 64",
+      "text": 2,
+      "page": 64,
+      "quote": "particolare indennità mensile parì all'8% del minimo ed IPO.",
+      "requirement_ids": [
+        "cash_handling_impiegati_8_percent"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_company_bargaining",
+      "clause": "CNEL 2014 Art. 6",
+      "text": 2,
+      "page": 36,
+      "quote": "è riconosciuta con le competenze del mese di giugno dell'anno successivo un importo di € 100,00 lordi",
+      "requirement_ids": [
+        "equalisation_element_no_company_bargaining"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "ipo_levels",
+      "clause": "Tabelle, nuovi minimi IPO",
+      "text": 1,
+      "page": 3,
+      "quote": "Categoria       da SETTEMBRE 2024             da LUGLIO 2025              da LUGLIO 2026              da GIUGNO 2027",
+      "requirement_ids": [
+        "fixed_allowance_ipo_levels"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "quadri_ear_77_47",
+      "clause": "CNEL 2014 p. 76",
+      "text": 2,
+      "page": 76,
+      "quote": "un importo\nmensile pari ad euro 77,47.",
+      "requirement_ids": [
+        "fixed_allowance_quadri_ear_77_47"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "temporary_higher_position",
+      "clause": "CNEL 2014 p. 51",
+      "text": 2,
+      "page": 51,
+      "quote": "la differenza tra le relative indennità di posizione organizzativa",
+      "requirement_ids": [
+        "fixed_allowance_temporary_higher_position"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "fasie_annual",
+      "clause": "Parte IX Welfare di settore",
+      "text": 2,
+      "page": 27,
+      "quote": "= euro 140,00 a carico dell'azienda;",
+      "requirement_ids": [
+        "health_fund_fasie_annual"
+      ]
+    },
+    {
+      "id": "holiday_bonus",
+      "variant": "july_12_percent",
+      "clause": "CNEL 2014 p. 58",
+      "text": 2,
+      "page": 58,
+      "quote": "nella misura del 12% del totale di minimo\ncontrattuale e IPO,",
+      "requirement_ids": [
+        "holiday_bonus_july_12_percent"
+      ]
+    },
+    {
+      "id": "holiday_bonus",
+      "variant": "november_fourth_8_over_173",
+      "clause": "CNEL 2014 p. 53",
+      "text": 2,
+      "page": 53,
+      "quote": "un trattamento aggiuntivo pari a 8/173 (otto centosettantatreesimi) della\nretribuzione di fatto.",
+      "requirement_ids": [
+        "holiday_bonus_november_fourth_8_over_173"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "seventeen_days",
+      "clause": "CNEL 2014 p. 57",
+      "text": 2,
+      "page": 57,
+      "quote": "un periodo di congedo di 17 giorni consecutivi di calendario con diritto alla retribuzione di fatto.",
+      "requirement_ids": [
+        "marriage_leave_seventeen_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "first_five_months_full_pay",
+      "clause": "CNEL 2014 p. 57",
+      "text": 2,
+      "page": 57,
+      "quote": "fino a raggiungere il 100% della normale retribuzione\nglobale di fatto per i primi cinque mesi di assenza.",
+      "requirement_ids": [
+        "maternity_first_five_months_full_pay"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_bands",
+      "clause": "CNEL 2014 pp. 49",
+      "text": 2,
+      "page": 49,
+      "quote": "8) lavoro nottumo compreso in tre turni avvicendati 38%",
+      "requirement_ids": [
+        "night_work_shift_bands"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_40_to_48_and_48_to_60",
+      "clause": "CNEL 2014 pp. 48",
+      "text": 2,
+      "page": 48,
+      "quote": "saranno compensate con quote orarie di retribuzione di fatto se non eccedono l'orario settimanale di 48 ore",
+      "requirement_ids": [
+        "overtime_discontinuous_40_to_48_and_48_to_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati_bands",
+      "clause": "CNEL 2014 pp. 49",
+      "text": 2,
+      "page": 49,
+      "quote": "3) lavoro straordinario nottumo 72%",
+      "requirement_ids": [
+        "overtime_impiegati_bands"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "multweek_12_percent",
+      "clause": "CNEL 2014 pp. 47",
+      "text": 2,
+      "page": 47,
+      "quote": "compensate con la maggiorazione del 12%.",
+      "requirement_ids": [
+        "overtime_multweek_12_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai_bands",
+      "clause": "CNEL 2014 pp. 48",
+      "text": 2,
+      "page": 48,
+      "quote": "1) lavoro straordinario diurno. 26%",
+      "requirement_ids": [
+        "overtime_operai_bands"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_flexible_short_notice",
+      "clause": "Parte V - Lavoro a tempo parziale",
+      "text": 2,
+      "page": 19,
+      "quote": "sarà riconosciuta al lavoratore la maggiorazione del 20% comprensiva dell'incidenza degli istituti retributivi contrattuali e legali,",
+      "requirement_ids": [
+        "overtime_part_time_flexible_short_notice"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplementary",
+      "clause": "Parte V - Lavoro a tempo parziale",
+      "text": 2,
+      "page": 19,
+      "quote": "Le prestazioni supplementari, comprese nei limiti quantitativi di cuì al precedente comma, saranno retribuite con la",
+      "requirement_ids": [
+        "overtime_part_time_supplementary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "time_bank_options",
+      "clause": "CNEL 2014 pp. 46",
+      "text": 2,
+      "page": 46,
+      "quote": "-50% di quote orarie retributive e 50% di riposi compensativi;",
+      "requirement_ids": [
+        "overtime_time_bank_options"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "continuous_oven_and_shift",
+      "clause": "CNEL 2014 pp. 46",
+      "text": 2,
+      "page": 46,
+      "quote": "sarà concessa mezz'ora di riposo intermedia da\nretribuirsi con minimo ed IPO",
+      "requirement_ids": [
+        "paid_break_continuous_oven_and_shift"
+      ]
+    },
+    {
+      "id": "paid_downtime",
+      "variant": "force_majeure_retained_over_60",
+      "clause": "Art. 30",
+      "text": 3,
+      "page": 57,
+      "quote": "questi avrà diritto alla corresponsione della retribuzione per tutte le ore di presenza.",
+      "requirement_ids": [
+        "paid_downtime_force_majeure_retained_over_60"
+      ]
+    },
+    {
+      "id": "paid_downtime",
+      "variant": "force_majeure_under_60",
+      "clause": "Art. 30",
+      "text": 3,
+      "page": 56,
+      "quote": "non si terrà conto delle interruzioni stesse, quando queste — nel loro complesso — non\nsuperino i 60 minuti nella giornata.",
+      "requirement_ids": [
+        "paid_downtime_force_majeure_under_60"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "assembly_10_hours",
+      "clause": "CNEL 2014 pp. 43",
+      "text": 2,
+      "page": 43,
+      "quote": "limitato a 10 ore all'anno. compensate con la retribuzione di\nfatto",
+      "requirement_ids": [
+        "paid_leave_assembly_10_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "assembly_small_8_hours",
+      "clause": "CNEL 2014 pp. 44",
+      "text": 2,
+      "page": 44,
+      "quote": "un massimo di 8 ore annue\nretribuite",
+      "requirement_ids": [
+        "paid_leave_assembly_small_8_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bone_marrow_donor_three_days",
+      "clause": "CNEL 2014 p. 52",
+      "text": 2,
+      "page": 52,
+      "quote": "per tre giorni di permesso a partire",
+      "requirement_ids": [
+        "paid_leave_bone_marrow_donor_three_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "childbirth_one_day",
+      "clause": "CNEL 2014 p. 57",
+      "text": 2,
+      "page": 57,
+      "quote": "un giorno di permesso retribuito da fruire entro 3 giorni",
+      "requirement_ids": [
+        "paid_leave_childbirth_one_day"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disabled_family_half_pay_three_days",
+      "clause": "CNEL 2014 p. 52",
+      "text": 2,
+      "page": 52,
+      "quote": "retribuire tali permessi in ragione del 50% e fino",
+      "requirement_ids": [
+        "paid_leave_disabled_family_half_pay_three_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "ex_holiday_four_days",
+      "clause": "CNEL 2014 p. 53",
+      "text": 2,
+      "page": 53,
+      "quote": "hanno diritto di\ngodere annualmente di 4 giornate di riposo",
+      "requirement_ids": [
+        "paid_leave_ex_holiday_four_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "foncer_assembly",
+      "clause": "Parte IX Welfare di settore",
+      "text": 2,
+      "page": 26,
+      "quote": "riconosciuti, compatibilmente con le esigenze di servizio, permessi retribuiti fino ad un giorno per ogni assemblea.",
+      "requirement_ids": [
+        "paid_leave_foncer_assembly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rlssa_40_hours",
+      "clause": "Art. 2 RLSSA",
+      "text": 3,
+      "page": 33,
+      "quote": "permessi retribuiti, come disciplinati dall'art. 14 del CCNL, pari a 40 ore annue per ogni rappresentante",
+      "requirement_ids": [
+        "paid_leave_rlssa_40_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rlssa_annual_training_8h",
+      "clause": "CNEL 2014 Art. 2",
+      "text": 2,
+      "page": 31,
+      "quote": "Per la realizzazione dell'attività formativa congiunta di 8 ore sulle tematiche ambientali di cui sopra sono riconosciuti",
+      "requirement_ids": [
+        "paid_leave_rlssa_annual_training_8h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rlssa_by_company_size",
+      "clause": "Rinnovo, Capitolo II, art. 2",
+      "text": 0,
+      "page": 3,
+      "quote": "24ore per le imprese che occupano fino a 5 lavoratori;",
+      "requirement_ids": [
+        "paid_leave_rlssa_by_company_size"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rol_dayworker_64h",
+      "clause": "CNEL 2014 p. 53",
+      "text": 2,
+      "page": 53,
+      "quote": "64 ore complessive (di cui 40 ore",
+      "requirement_ids": [
+        "paid_leave_rol_dayworker_64h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rol_shift_68_or_76h",
+      "clause": "CNEL 2014 p. 53",
+      "text": 2,
+      "page": 53,
+      "quote": "68 ore complessive (di cui 40 ore",
+      "requirement_ids": [
+        "paid_leave_rol_shift_68_or_76h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rsu_annual_2_5_per_worker",
+      "clause": "CNEL 2014 pp. 42",
+      "text": 2,
+      "page": 42,
+      "quote": "la RSU disporrà di permessi retribuiti per un monte ore annuo globale in\nragione di 2,5 ore per dipendente",
+      "requirement_ids": [
+        "paid_leave_rsu_annual_2_5_per_worker"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "shift_calendar_28_5_days",
+      "clause": "Art. 21 commi 20-21",
+      "text": 3,
+      "page": 51,
+      "quote": "pari a 232,5 giornate lavorative annue.",
+      "requirement_ids": [
+        "paid_leave_shift_calendar_28_5_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exam_secondary",
+      "clause": "CNEL 2014 Art. 5",
+      "text": 2,
+      "page": 35,
+      "quote": "A tali lavoratori saranno concessi tanti giorni di permesso retribuito quanti sono i giorni degli esami di diploma.",
+      "requirement_ids": [
+        "paid_leave_student_exam_secondary"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exam_university",
+      "clause": "CNEL 2014 Art. 5",
+      "text": 2,
+      "page": 35,
+      "quote": "A tali lavoratori sarà concesso un giorno di permesso retribuito per ogni esame sostenuto.",
+      "requirement_ids": [
+        "paid_leave_student_exam_university"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_150_hours",
+      "clause": "CNEL 2014 Art. 5",
+      "text": 2,
+      "page": 35,
+      "quote": "potranno usufruire a richiesta di permessi retribuiti nella misura massima di 150",
+      "requirement_ids": [
+        "paid_leave_study_150_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officer_30_hours_semester",
+      "clause": "CNEL 2014 pp. 43",
+      "text": 2,
+      "page": 43,
+      "quote": "fino ad un massimo di 30 ore semestrali",
+      "requirement_ids": [
+        "paid_leave_union_officer_30_hours_semester"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "violence_survivor_two_months",
+      "clause": "Rinnovo, Capitolo I, Parte I, punto 4",
+      "text": 0,
+      "page": 2,
+      "quote": "l'azienda riconoscerà, a fronte di comprovante\ncertificazione rilasciata dai servizi competenti, due mesi di congedo retribuito.",
+      "requirement_ids": [
+        "paid_leave_violence_survivor_two_months"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "employer_2027",
+      "clause": "Rinnovo, Capitolo I, Parte IX, FONCER",
+      "text": 0,
+      "page": 6,
+      "quote": "Piastrelle: a decorrere dal 1 gennaio 2027 incremento dello 0,15%, da calcolarsi",
+      "requirement_ids": [
+        "pension_contribution_employer_2027"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "foncer_signup",
+      "clause": "Parte IX Welfare di settore",
+      "text": 2,
+      "page": 26,
+      "quote": "Per ciascun socio è previsto il pagamento una tantum di una quota di iscrizione pari ad euro 16,00 di cui euro 12,00 a",
+      "requirement_ids": [
+        "pension_contribution_foncer_signup"
+      ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "foncer_standard",
+      "clause": "Parte IX Welfare di settore",
+      "text": 2,
+      "page": 26,
+      "quote": "- 1,8% a carico dell'impresa.",
+      "requirement_ids": [
+        "pension_contribution_foncer_standard"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "former_pieceworker_guarantee",
+      "clause": "CNEL 2014 pp. 50",
+      "text": 2,
+      "page": 50,
+      "quote": "sarà riconosciuto “ad personam\" un importo corrispondente al\n50%",
+      "requirement_ids": [
+        "piecework_former_pieceworker_guarantee"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "four_percent_minimum",
+      "clause": "CNEL 2014 pp. 50",
+      "text": 2,
+      "page": 50,
+      "quote": "un utile di cottimo non inferiore al 4% del totale di minimo e IPO.",
+      "requirement_ids": [
+        "piecework_four_percent_minimum"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "older_worker_50_percent_loss",
+      "clause": "Art. 26",
+      "text": 3,
+      "page": 55,
+      "quote": "un importo corrispondente al 50% dell'eventuale conseguente perdita di guadagno,",
+      "requirement_ids": [
+        "piecework_older_worker_50_percent_loss"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "trainee_minor_35_55_70",
+      "clause": "CNEL 2014 p. 51",
+      "text": 2,
+      "page": 51,
+      "quote": "per il primo anno il 35% del guadagno di cottimo",
+      "requirement_ids": [
+        "piecework_trainee_minor_35_55_70"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_conversion",
+      "clause": "Art. 7 comma 9",
+      "text": 3,
+      "page": 43,
+      "quote": "L'anzianità di servizio sarà computata, in caso di conferma del rapporto a tempo indeterminato, dalla",
+      "requirement_ids": [
+        "seniority_apprentice_conversion"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "five_biennial_increments",
+      "clause": "CNEL 2014 p. 59",
+      "text": 2,
+      "page": 59,
+      "quote": "Il numero massimo maturabile di aumenti periodici di anzianità è cinque.",
+      "requirement_ids": [
+        "seniority_five_biennial_increments"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "former_shift_55_or_30year",
+      "clause": "CNEL 2014 pp. 48",
+      "text": 2,
+      "page": 48,
+      "quote": "manterrà, “ad personam” ed in cifra fissa, tanti quindicesimi dell'indennità",
+      "requirement_ids": [
+        "shift_allowance_former_shift_55_or_30year"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "two_shift_1_5_percent",
+      "clause": "CNEL 2014 pp. 49",
+      "text": 2,
+      "page": 49,
+      "quote": "una maggiorazione pari all'1,5% del totale di minimo ed IPO",
+      "requirement_ids": [
+        "shift_allowance_two_shift_1_5_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_three_bands_and_net",
+      "clause": "CNEL 2014 p. 55",
+      "text": 2,
+      "page": 55,
+      "quote": "= primo caso: alla retribuzione di fatto netta per | primi 3 mesi; al 66% peri 3 mesi successivi e al 50% per gli ultimi 2",
+      "requirement_ids": [
+        "sickness_seniority_three_bands_and_net"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness_comporto",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 4,
+      "quote": "non saranno tenuti in considerazione, per i lavoratori affetti da patologie oncologiche,\nSclerosi Laterale Amiotrofica (SLA), Parkinson e Alzheimer i giorni di assenza per\nmalattia, anche non continuativi, richiesti per terapie salvavita",
+      "requirement_ids": [
+        "sickness_serious_illness_comporto"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "local_patron_saint",
+      "clause": "CNEL 2014 p. 53",
+      "text": 2,
+      "page": 53,
+      "quote": "S. Patrono della località dove ha sede lo stabilimento",
+      "requirement_ids": [
+        "sunday_holiday_local_patron_saint"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_shift_rest_changed_short_notice",
+      "clause": "CNEL 2014 p. 63",
+      "text": 2,
+      "page": 63,
+      "quote": "maggiorazione pari a quella fissata per il favoro festivo.",
+      "requirement_ids": [
+        "sunday_holiday_operai_shift_rest_changed_short_notice"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "shift_and_holiday_bands",
+      "clause": "CNEL 2014 pp. 49",
+      "text": 2,
+      "page": 49,
+      "quote": "12) lavoro nei giorni domenicali a turni avvicendati anche a ciclo | 20%",
+      "requirement_ids": [
+        "sunday_holiday_shift_and_holiday_bands"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_falling_holiday",
+      "clause": "CNEL 2014 p. 53",
+      "text": 2,
+      "page": 53,
+      "quote": "una giornata di retribuzione di\nfatto calcolata secondo le norme",
+      "requirement_ids": [
+        "sunday_holiday_sunday_falling_holiday"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end_15_days",
+      "clause": "CNEL 2014 Art. 7",
+      "text": 2,
+      "page": 38,
+      "quote": "Le parti potranno recedere dal contratto dando un preavviso, ai sensi di quanto disposto dall'art.2118 del codice civile, di",
+      "requirement_ids": [
+        "termination_notice_apprentice_end_15_days"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_category_seniority",
+      "clause": "CNEL 2014 p. 60",
+      "text": 2,
+      "page": 60,
+      "quote": "fino a 5 anni non compiuti 1 mese 1 mese e 1/2 3 mesi",
+      "requirement_ids": [
+        "termination_notice_impiegati_category_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_seniority",
+      "clause": "CNEL 2014 p. 60",
+      "text": 2,
+      "page": 60,
+      "quote": "= 6 giorni di calendario per anzianità di servizio fino a 5 anni compiuti;",
+      "requirement_ids": [
+        "termination_notice_operai_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "pay_in_lieu",
+      "clause": "CNEL 2014 p. 59",
+      "text": 2,
+      "page": 59,
+      "quote": "un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso,",
+      "requirement_ids": [
+        "termination_notice_pay_in_lieu"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "quadro_company_transfer",
+      "clause": "Art. 61",
+      "text": 3,
+      "page": 69,
+      "quote": "procedano alla risoluzione del rapporto di lavoro senza\neffettuazione del preavviso.",
+      "requirement_ids": [
+        "termination_notice_quadro_company_transfer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "trial_no_notice",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 49,
+      "quote": "ad iniziativa di ciascuna delle due parti senza preavviso.",
+      "requirement_ids": [
+        "termination_notice_trial_no_notice"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_pay_elements",
+      "clause": "CNEL 2014 p. 77",
+      "text": 2,
+      "page": 77,
+      "quote": "La retribuzione annua da prendere in considerazione agli effetti del trattamento di fine rapporto è quella",
+      "requirement_ids": [
+        "termination_tfr_included_pay_elements"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "quadri_ownership_change_extra",
+      "clause": "CNEL 2014 p. 64",
+      "text": 2,
+      "page": 64,
+      "quote": "pari ad un terzo dell'indennità sostitutiva del preavviso spettante in caso di licenziamento",
+      "requirement_ids": [
+        "termination_tfr_quadri_ownership_change_extra"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "second_advance",
+      "clause": "CNEL 2014 p. 77",
+      "text": 2,
+      "page": 77,
+      "quote": "può chiedere all'impresa per una seconda volta un'anticipazione sul",
+      "requirement_ids": [
+        "termination_tfr_second_advance"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "shift_piecework_proration",
+      "clause": "CNEL 2014 p. 58",
+      "text": 2,
+      "page": 58,
+      "quote": "Per i cottimisti si farà riferimento al guadagno medio degli ultimi 3 mesi.",
+      "requirement_ids": [
+        "thirteenth_month_shift_piecework_proration"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "family_status",
+      "clause": "CNEL 2014 p. 58",
+      "text": 2,
+      "page": 58,
+      "quote": "commisurata a metà\ndella retribuzione di fatto mensile",
+      "requirement_ids": [
+        "transfer_allowance_family_status"
+      ]
+    },
+    {
+      "id": "transport_allowance",
+      "variant": "remote_plant",
+      "clause": "CNEL 2014 p. 61",
+      "text": 2,
+      "page": 61,
+      "quote": "corrisponderà un adeguato indennizzo.",
+      "requirement_ids": [
+        "transport_allowance_remote_plant"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "impiegati_15_percent",
+      "clause": "CNEL 2014 p. 58",
+      "text": 2,
+      "page": 58,
+      "quote": "un'indennità pari al 15% della retribuzione giornaliera calcolata su minimo ed IPO.",
+      "requirement_ids": [
+        "travel_allowance_impiegati_15_percent"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "operai",
+      "clause": "CNEL 2014 p. 57",
+      "text": 2,
+      "page": 57,
+      "quote": "un'indennità pari al 50% della retribuzione oraria",
+      "requirement_ids": [
+        "travel_allowance_operai"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "one_percent_minimum_ipo",
+      "clause": "CNEL 2014 pp. 44",
+      "text": 2,
+      "page": 44,
+      "quote": "della percentuale\ndell'1% da calcolare sul minimo tabellare e IPO",
+      "requirement_ids": [
+        "union_dues_one_percent_minimum_ipo"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_duration_levels",
+      "clause": "Art. 7 comma 2",
+      "text": 3,
+      "page": 41,
+      "quote": "Figure professionali inquadrate in categoria E 12/24 mesi",
+      "requirement_ids": [
+        "worker_category_apprentice_duration_levels"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_exclude_f",
+      "clause": "Art. 7",
+      "text": 3,
+      "page": 40,
+      "quote": "Non potrà essere costituito il rapporto di apprendistato per lo svolgimento delle mansioni previste nella categoria F.",
+      "requirement_ids": [
+        "worker_category_apprentice_exclude_f"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "degree_minimum_category",
+      "clause": "Art. 47",
+      "text": 3,
+      "page": 64,
+      "quote": "non potranno essere assegnati a categorie inferiori, rispettivamente, alla C o alla D anche se",
+      "requirement_ids": [
+        "worker_category_degree_minimum_category"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "refractory_a_to_c_profiles",
+      "clause": "CNEL 2014 p. 70",
+      "text": 2,
+      "page": 70,
+      "quote": "SISTEMA GLASSIFICATORIO SETTORE REFRATTARI",
+      "requirement_ids": [
+        "worker_category_refractory_a_to_c_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "refractory_c_profiles",
+      "clause": "CNEL 2014 p. 71",
+      "text": 2,
+      "page": 71,
+      "quote": "Posizione organizzativa C 2",
+      "requirement_ids": [
+        "worker_category_refractory_c_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "refractory_d_profiles",
+      "clause": "CNEL 2014 p. 72",
+      "text": 2,
+      "page": 72,
+      "quote": "Posizione organizzativa D1",
+      "requirement_ids": [
+        "worker_category_refractory_d_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "refractory_e_f_profiles",
+      "clause": "CNEL 2014 p. 73",
+      "text": 2,
+      "page": 73,
+      "quote": "Posizione organizzativa E1",
+      "requirement_ids": [
+        "worker_category_refractory_e_f_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "tiles_a_to_c_profiles",
+      "clause": "CNEL 2014 p. 66",
+      "text": 2,
+      "page": 66,
+      "quote": "Ai suddetti lavoratori ai sensi della legge 13 maggio 1985, n: 190 è attribuita la qualifica di quadro,",
+      "requirement_ids": [
+        "worker_category_tiles_a_to_c_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "tiles_d1_to_d3_profiles",
+      "clause": "CNEL 2014 p. 68",
+      "text": 2,
+      "page": 68,
+      "quote": "Posizione organizzativa D 2",
+      "requirement_ids": [
+        "worker_category_tiles_d1_to_d3_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "tiles_e_to_f_profiles",
+      "clause": "CNEL 2014 p. 69",
+      "text": 2,
+      "page": 69,
+      "quote": "Posizione organizzativa E1",
+      "requirement_ids": [
+        "worker_category_tiles_e_to_f_profiles"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "continuous_oven_paid_half_hour",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 50,
+      "quote": "sarà\nconcessa mezz'ora di riposo intermedio da retribuirsi con minimo ed IPO",
+      "requirement_ids": [
+        "working_time_continuous_oven_paid_half_hour"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "forty_hours_week",
+      "clause": "CNEL 2014 pp. 45",
+      "text": 2,
+      "page": 45,
+      "quote": "la durata settimanale dell'orario contrattuale di lavoro è fissata in 40 ore,",
+      "requirement_ids": [
+        "working_time_forty_hours_week"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "other_shift_paid_twenty_minutes",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 51,
+      "quote": "saranno concessi 20 minuti di riposo giornaliero intermedio da retribuirsi con minimo",
+      "requirement_ids": [
+        "working_time_other_shift_paid_twenty_minutes"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "integration_by_seniority",
+      "clause": "CNEL 2014 p. 56",
+      "text": 2,
+      "page": 56,
+      "quote": "= per anzianità di servizio fino a 3 anni compiuti: alla retribuzione di fatto netta per i primi 3 mesi;",
+      "requirement_ids": [
+        "workplace_injury_integration_by_seniority"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "una tantum ottobre 2024",
+      "clause": "Rinnovo, Una Tantum",
+      "reason": "Paid in October 2024 only, not owed in 2026–2027.",
+      "text": 0,
+      "page": 6,
+      "quote": "sarà erogato con la busta paga di competenza del mese di ottobre 2024."
+    },
+    {
+      "institute": "ceramica sanitaria e stoviglieria tables",
+      "clause": "Tabelle, sezione sanitaria",
+      "reason": "Different subsection and sibling CCNL id, outside the tiles/refractory bundle.",
+      "text": 1,
+      "page": 3,
+      "quote": "CERAMICA SANITARIA E STOVIGLIERIA"
+    },
+    {
+      "institute": "classification commission",
+      "clause": "Rinnovo art. 62",
+      "reason": "Future classification procedure, not itself a payable amount.",
+      "text": 0,
+      "page": 5,
+      "quote": "Gli esiti dei lavori della Commissione costituiranno una utile base"
+    },
+    {
+      "institute": "contratto di inserimento",
+      "clause": "Parte IV, norma transitoria",
+      "reason": "Law abolished insertion contracts since 2013; no new payable insertion cohort for 2026–2027.",
+      "text": 2,
+      "page": 18,
+      "quote": "relativi al\ncontratto di inserimento sono abrogati a partire dal 1° gennaio 2013."
+    },
+    {
+      "institute": "capitolo VII sanitario",
+      "clause": "Capitolo VII",
+      "reason": "Explicitly limited to sanitary/tableware/technical ceramics, a different sibling bundle.",
+      "text": 2,
+      "page": 78,
+      "quote": "A valere ESCLUSIVAMENTE per gli addetti all'industria delle imprese produttrici di ceramica sanitaria"
+    },
+    {
+      "institute": "apprenticeship curriculum",
+      "clause": "Tabelle PROFILI/QUALIFICHE",
+      "reason": "Competency matrices describe apprenticeship training, not separate payable amounts.",
+      "text": 3,
+      "page": 126,
+      "quote": "Tabelle PROFILI/QUALIFICHE"
+    },
+    {
+      "institute": "safety training program",
+      "clause": "Protocollo di intesa 19 dicembre 2002",
+      "reason": "Safety course syllabus, not a payroll rate or a new worker allowance.",
+      "text": 3,
+      "page": 261,
+      "quote": "La durata complessiva di svolgimento del programma definito è pari a 32 ore di allivtà didattica,"
+    },
+    {
+      "institute": "interconfederal representation",
+      "clause": "Protocollo di intesa 28 giugno 2011",
+      "reason": "Procedures for union representation and collective bargaining, not an additional fixed wage.",
+      "text": 3,
+      "page": 243,
+      "quote": "Accordo Interconfederale su Rappresentatività e Contrattazione"
+    },
+    {
+      "institute": "safety technical protocols",
+      "clause": "Protocollo di intesa 18 luglio 2008",
+      "reason": "Silica exposure preventive measures are safety rules, not a hazard wage premium.",
+      "text": 3,
+      "page": 279,
+      "quote": "le migliori tecniche disponibili individuate e definite tra le parti"
+    },
+    {
+      "institute": "sanitary sector apprentice skills",
+      "clause": "Allegati Capitolo VII",
+      "reason": "Apprenticeship profiles expressly belong to sanitary/porcelain/technical ceramics, a different sibling bundle.",
+      "text": 3,
+      "page": 144,
+      "quote": "IMPRESE PRODUTTRICI DI CERAMICA SANITARIA, DI PORCELLANE"
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "Every individually logged page and institute pair reconciled with a requirement or a recorded exclusion; this does not assert engine completeness."
+}
