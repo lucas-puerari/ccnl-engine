@@ -1,5 +1,1407 @@
 {
   "schema_version": 1,
   "ccnl_id": "gomma-plastica-federazione-gomma-plastica",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice_under_16",
+      "institute": "annual_leave",
+      "variant": "apprentice_under_16",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 2 c. 10"
+      },
+      "discriminant": "apprentice_under_16",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 2 c. 10 for annual_leave_apprentice_under_16 with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "annual_leave_category_seniority",
+      "institute": "annual_leave",
+      "variant": "category_seniority",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "category_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 16 c. 1 variant category_seniority and collect specific test."
+    },
+    {
+      "id": "annual_leave_termination_and_cohort",
+      "institute": "annual_leave",
+      "variant": "termination_and_cohort",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 9; Norma transitoria"
+      },
+      "discriminant": "termination_and_cohort",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 16 c. 9; Norma transitoria variant termination_and_cohort and collect specific test."
+    },
+    {
+      "id": "base_salary_damage_deduction_limit",
+      "institute": "base_salary",
+      "variant": "damage_deduction_limit",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 29 c. 2"
+      },
+      "discriminant": "damage_deduction_limit",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 29 c. 2 variant damage_deduction_limit and collect specific test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 6 c. 2"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 6 c. 2 for base_salary_higher_duties with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 18"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "base_salary_late_arrival",
+      "institute": "base_salary",
+      "variant": "late_arrival",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 47 c. 2"
+      },
+      "discriminant": "late_arrival",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 47 c. 2 variant late_arrival and collect specific test."
+    },
+    {
+      "id": "base_salary_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "levels_2026_2027",
+      "source": {
+        "document_id": "filctem-rinnovo-2026-2028-tabella",
+        "section": "Art. 17 minimi per livello dal 1 gennaio 2026 e 1 aprile 2027"
+      },
+      "discriminant": "level and effective date",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "base_salary_partial_month",
+      "institute": "base_salary",
+      "variant": "partial_month",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 20 cc. 6-10"
+      },
+      "discriminant": "partial_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 20 cc. 6-10 variant partial_month and collect specific test."
+    },
+    {
+      "id": "base_salary_pay_components",
+      "institute": "base_salary",
+      "variant": "pay_components",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 19 c. 2"
+      },
+      "discriminant": "pay_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 19 c. 2 variant pay_components and collect specific test."
+    },
+    {
+      "id": "base_salary_probation_termination",
+      "institute": "base_salary",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 3 cc. 3-4"
+      },
+      "discriminant": "probation_termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 3 cc. 3-4 for base_salary_probation_termination with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "base_salary_production_i_to_h",
+      "institute": "base_salary",
+      "variant": "production_i_to_h",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 4 c. 17"
+      },
+      "discriminant": "production_i_to_h",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 4 c. 17 for base_salary_production_i_to_h with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "base_salary_quadro_allowance",
+      "institute": "base_salary",
+      "variant": "quadro_allowance",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 28 c. 5"
+      },
+      "discriminant": "quadro_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[Q].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "base_salary_unpaid_absence",
+      "institute": "base_salary",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 50 c. 2"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 50 c. 2 variant unpaid_absence and collect specific test."
+    },
+    {
+      "id": "base_salary_work_interruption",
+      "institute": "base_salary",
+      "variant": "work_interruption",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 32 cc. 1-3"
+      },
+      "discriminant": "work_interruption",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 32 cc. 1-3 variant work_interruption and collect specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 24 cc. 2-3"
+      },
+      "discriminant": "company",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 24 cc. 2-3 variant company and collect specific test."
+    },
+    {
+      "id": "bonus_pdr_legacy_cohorts",
+      "institute": "bonus_pdr",
+      "variant": "legacy_cohorts",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 24 Nota a verbale"
+      },
+      "discriminant": "legacy_cohorts",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 24 Nota a verbale variant legacy_cohorts and collect specific test."
+    },
+    {
+      "id": "bonus_pdr_substitute",
+      "institute": "bonus_pdr",
+      "variant": "substitute",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 24 cc. 5-6"
+      },
+      "discriminant": "substitute",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 24 cc. 5-6 variant substitute and collect specific test."
+    },
+    {
+      "id": "bonus_pdr_substitute_levels",
+      "institute": "bonus_pdr",
+      "variant": "substitute_levels",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Allegato 1"
+      },
+      "discriminant": "substitute_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Allegato 1 variant substitute_levels and collect specific test."
+    },
+    {
+      "id": "cash_handling_group_1",
+      "institute": "cash_handling",
+      "variant": "group_1",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 27 a"
+      },
+      "discriminant": "group_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 27 a variant group_1 and collect specific test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_suspension",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 52 c. 1"
+      },
+      "discriminant": "fine_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 52 c. 1 variant fine_suspension and collect specific test."
+    },
+    {
+      "id": "domestic_violence_leave_extra_two_months",
+      "institute": "domestic_violence_leave",
+      "variant": "extra_two_months",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 34 c. 5-quater"
+      },
+      "discriminant": "extra_two_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "domestic_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 34 c. 5-quater variant extra_two_months and collect specific test."
+    },
+    {
+      "id": "hardship_location_group_1",
+      "institute": "hardship_location",
+      "variant": "group_1",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 27 b"
+      },
+      "discriminant": "group_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "hardship_location",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 27 b variant group_1 and collect specific test."
+    },
+    {
+      "id": "healthcare_contribution_company_scheme",
+      "institute": "healthcare_contribution",
+      "variant": "company_scheme",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Titolo IV par. C cc. 6-8"
+      },
+      "discriminant": "company_scheme",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+    },
+    {
+      "id": "healthcare_contribution_employer_2024_14",
+      "institute": "healthcare_contribution",
+      "variant": "employer_2024_14",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Titolo IV par. C cc. 6-8"
+      },
+      "discriminant": "employer_2024_14",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+    },
+    {
+      "id": "healthcare_contribution_optional_employee_7",
+      "institute": "healthcare_contribution",
+      "variant": "optional_employee_7",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Titolo IV par. C cc. 6-8"
+      },
+      "discriminant": "optional_employee_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "healthcare_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+    },
+    {
+      "id": "late_pay_interest_employer_delay",
+      "institute": "late_pay_interest",
+      "variant": "employer_delay",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 20 c. 2"
+      },
+      "discriminant": "employer_delay",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "late_pay_interest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 20 c. 2 variant employer_delay and collect specific test."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 36 c. 1"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 36 c. 1 variant all and collect specific test."
+    },
+    {
+      "id": "maternity_leave_first_five_months",
+      "institute": "maternity_leave",
+      "variant": "first_five_months",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 40 c. 3"
+      },
+      "discriminant": "first_five_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 40 c. 3 variant first_five_months and collect specific test."
+    },
+    {
+      "id": "maternity_leave_thirteenth_integration",
+      "institute": "maternity_leave",
+      "variant": "thirteenth_integration",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 40 Chiarimento a verbale"
+      },
+      "discriminant": "thirteenth_integration",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 40 Chiarimento a verbale variant thirteenth_integration and collect specific test."
+    },
+    {
+      "id": "night_work_categories",
+      "institute": "night_work",
+      "variant": "categories",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 cc. 2, 4"
+      },
+      "discriminant": "categories",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "night_work_continuous_cycle",
+      "institute": "night_work",
+      "variant": "continuous_cycle",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 13 c. 2"
+      },
+      "discriminant": "continuous_cycle",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "night_work_fixed_shift_levels",
+      "institute": "night_work",
+      "variant": "fixed_shift_levels",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 5"
+      },
+      "discriminant": "fixed_shift_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "night_work_guards",
+      "institute": "night_work",
+      "variant": "guards",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 11 c. 6"
+      },
+      "discriminant": "guards",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 11 c. 6 variant guards and collect specific test."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 11 cc. 3-4"
+      },
+      "discriminant": "discontinuous",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 11 cc. 3-4 variant discontinuous and collect specific test."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 8 cc. 14-16"
+      },
+      "discriminant": "time_bank",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 8 cc. 14-16 for overtime_time_bank with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "overtime_weekday_41_48",
+      "institute": "overtime",
+      "variant": "weekday_41_48",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "weekday overtime 41st to 48th weekly hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-40-1-11.80-codes1]"
+      ],
+      "remediation": "Retest when art. 12 changes."
+    },
+    {
+      "id": "overtime_weekday_49_plus",
+      "institute": "overtime",
+      "variant": "weekday_49_plus",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "weekday_49_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-47-3-37.80-codes0]"
+      ],
+      "remediation": "Retest when art. 12 changes."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 9 c. 1"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 9 c. 1 variant abolished_holidays and collect specific test."
+    },
+    {
+      "id": "paid_leave_donated_hours",
+      "institute": "paid_leave",
+      "variant": "donated_hours",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 8 cc. 25-31"
+      },
+      "discriminant": "donated_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 8 cc. 25-31 variant donated_hours and collect specific test."
+    },
+    {
+      "id": "paid_leave_fund_assembly",
+      "institute": "paid_leave",
+      "variant": "fund_assembly",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Titolo III Permessi per i componenti dell’Assemblea"
+      },
+      "discriminant": "elected pension-fund assembly member and attendance",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one paid day for fund assembly attendance with specific pytest scenario."
+    },
+    {
+      "id": "paid_leave_marrow_donor_extended",
+      "institute": "paid_leave",
+      "variant": "marrow_donor_extended",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 34 c. 7"
+      },
+      "discriminant": "marrow_donor_extended",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 34 c. 7 variant marrow_donor_extended and collect specific test."
+    },
+    {
+      "id": "paid_leave_rol_accrual_paternity_104",
+      "institute": "paid_leave",
+      "variant": "rol_accrual_paternity_104",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 9 c. 4"
+      },
+      "discriminant": "rol_accrual_paternity_104",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 9 c. 4 variant rol_accrual_paternity_104 and collect specific test."
+    },
+    {
+      "id": "paid_leave_rol_profiles",
+      "institute": "paid_leave",
+      "variant": "rol_profiles",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 9 cc. 1-4"
+      },
+      "discriminant": "rol_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 9 cc. 1-4 variant rol_profiles and collect specific test."
+    },
+    {
+      "id": "paid_leave_safety_representatives_2023",
+      "institute": "paid_leave",
+      "variant": "safety_representatives_2023",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 41 c. 11"
+      },
+      "discriminant": "safety_representatives_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 41 c. 11 variant safety_representatives_2023 and collect specific test."
+    },
+    {
+      "id": "paid_leave_school_exams",
+      "institute": "paid_leave",
+      "variant": "school_exams",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 43 par. A"
+      },
+      "discriminant": "school_exams",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 43 par. A variant school_exams and collect specific test."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 43 par. B"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 43 par. B variant study_150_hours and collect specific test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 61 cc. 8-10"
+      },
+      "discriminant": "union_assembly",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 61 cc. 8-10 variant union_assembly and collect specific test."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 63 cc. 1-3"
+      },
+      "discriminant": "union_officers",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 63 cc. 1-3 variant union_officers and collect specific test."
+    },
+    {
+      "id": "paid_leave_union_representatives",
+      "institute": "paid_leave",
+      "variant": "union_representatives",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 60 cc. 10-12"
+      },
+      "discriminant": "union_representatives",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 60 cc. 10-12 variant union_representatives and collect specific test."
+    },
+    {
+      "id": "paid_leave_university_exam",
+      "institute": "paid_leave",
+      "variant": "university_exam",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 43 c. 3"
+      },
+      "discriminant": "university_exam",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 43 c. 3 variant university_exam and collect specific test."
+    },
+    {
+      "id": "parental_leave_hourly_groups",
+      "institute": "parental_leave",
+      "variant": "hourly_groups",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 34 c. 5-bis"
+      },
+      "discriminant": "hourly_groups",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 34 c. 5-bis variant hourly_groups and collect specific test."
+    },
+    {
+      "id": "part_time_elastic_10_20",
+      "institute": "part_time",
+      "variant": "elastic_10_20",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 10 cc. 5-6"
+      },
+      "discriminant": "elastic_10_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 10 cc. 5-6 variant elastic_10_20 and collect specific test."
+    },
+    {
+      "id": "part_time_supplemental_16_50",
+      "institute": "part_time",
+      "variant": "supplemental_16_50",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 10 c. 11"
+      },
+      "discriminant": "supplemental_16_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 10 c. 11 variant supplemental_16_50 and collect specific test."
+    },
+    {
+      "id": "pension_contribution_aderenti",
+      "institute": "pension_contribution",
+      "variant": "aderenti",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Titolo III Contribuzioni c. 4"
+      },
+      "discriminant": "pension membership and TFR base",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1.56% employee and employer TFR-base contributions, selectable TFR transfer and one-time joining fee; collect specific tests."
+    },
+    {
+      "id": "piecework_adjustment_90_percent",
+      "institute": "piecework",
+      "variant": "adjustment_90_percent",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 c. 17"
+      },
+      "discriminant": "adjustment_90_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 22 c. 17 variant adjustment_90_percent and collect specific test."
+    },
+    {
+      "id": "piecework_minimum_8_percent",
+      "institute": "piecework",
+      "variant": "minimum_8_percent",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 c. 2"
+      },
+      "discriminant": "minimum_8_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 22 c. 2 variant minimum_8_percent and collect specific test."
+    },
+    {
+      "id": "piecework_pre_2000_cohort",
+      "institute": "piecework",
+      "variant": "pre_2000_cohort",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 Norma transitoria"
+      },
+      "discriminant": "pre_2000_cohort",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 22 Norma transitoria variant pre_2000_cohort and collect specific test."
+    },
+    {
+      "id": "piecework_retained_80_percent",
+      "institute": "piecework",
+      "variant": "retained_80_percent",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 c. 22"
+      },
+      "discriminant": "retained_80_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 22 c. 22 variant retained_80_percent and collect specific test."
+    },
+    {
+      "id": "seniority_biennial_levels",
+      "institute": "seniority",
+      "variant": "biennial_levels",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 23 cc. 1-5"
+      },
+      "discriminant": "biennial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 23 cc. 1-5 variant biennial_levels and collect specific test."
+    },
+    {
+      "id": "seniority_qualification_transfer",
+      "institute": "seniority",
+      "variant": "qualification_transfer",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 7 c. 3"
+      },
+      "discriminant": "qualification_transfer",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 7 c. 3 for seniority_qualification_transfer with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "shift_work_average_for_leave",
+      "institute": "shift_work",
+      "variant": "average_for_leave",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 14 c. 1"
+      },
+      "discriminant": "average_for_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 14 c. 1 variant average_for_leave and collect specific test."
+    },
+    {
+      "id": "shift_work_cumulation",
+      "institute": "shift_work",
+      "variant": "cumulation",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 9"
+      },
+      "discriminant": "cumulation",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 12 c. 9 variant cumulation and collect specific test."
+    },
+    {
+      "id": "shift_work_day_night",
+      "institute": "shift_work",
+      "variant": "day_night",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "day_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "shift_work_flexible_saturday",
+      "institute": "shift_work",
+      "variant": "flexible_saturday",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 11"
+      },
+      "discriminant": "flexible_saturday",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 12 c. 11 variant flexible_saturday and collect specific test."
+    },
+    {
+      "id": "shift_work_minor_paid_break",
+      "institute": "shift_work",
+      "variant": "minor_paid_break",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 12 c. 10"
+      },
+      "discriminant": "minor on rotating shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay minors 30-minute break while absorbing 4% day-shift supplement; collect test."
+    },
+    {
+      "id": "shift_work_retained_80_percent",
+      "institute": "shift_work",
+      "variant": "retained_80_percent",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 26"
+      },
+      "discriminant": "retained_80_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 26 variant retained_80_percent and collect specific test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 2 c. 12"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 2 c. 12 for sickness_apprentice with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "sickness_comporto_bands",
+      "institute": "sickness",
+      "variant": "comporto_bands",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 39 c. 8"
+      },
+      "discriminant": "comporto_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 2 c. 26"
+      },
+      "discriminant": "fixed_term_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 2 c. 26 for sickness_fixed_term_comporto with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "sickness_impiegati_quadri",
+      "institute": "sickness",
+      "variant": "impiegati_quadri",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 39 c. 9"
+      },
+      "discriminant": "impiegati_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules_by_category",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "sickness_operai",
+      "institute": "sickness",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 39 c. 9"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "sickness_rolling_36_months",
+      "institute": "sickness",
+      "variant": "rolling_36_months",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 39 Chiarimenti a verbale"
+      },
+      "discriminant": "rolling_36_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "sickness_serious_lifesaving",
+      "institute": "sickness",
+      "variant": "serious_lifesaving",
+      "source": {
+        "document_id": "filctem-rinnovo-2023",
+        "section": "Art. 39 c. 8"
+      },
+      "discriminant": "serious_lifesaving",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 39 c. 8 variant serious_lifesaving and collect specific test."
+    },
+    {
+      "id": "sickness_thirteenth_integration",
+      "institute": "sickness",
+      "variant": "thirteenth_integration",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 39 Chiarimenti a verbale c. 3"
+      },
+      "discriminant": "sickness during thirteenth-month accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contribution to thirteenth-month sickness integration and collect specific test."
+    },
+    {
+      "id": "sunday_holiday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "coincidence",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 15 c. 2"
+      },
+      "discriminant": "coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "sunday_holiday_holidays",
+      "institute": "sunday_holiday",
+      "variant": "holidays",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 15 c. 1"
+      },
+      "discriminant": "holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "sunday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "work",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "work",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 12 c. 4 variant work and collect specific test."
+    },
+    {
+      "id": "termination_notice_e_over_10_dismissal",
+      "institute": "termination_notice",
+      "variant": "e_over_10_dismissal",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 56 cc. 3-7"
+      },
+      "discriminant": "level E dismissal after over ten years",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[gomma-plastica-federazione-gomma-plastica-E-2-0-2026-03-16-2026-05-15]"
+      ],
+      "remediation": "Only E, over 10 years, dismissal has a specific test; other bands remain unverified."
+    },
+    {
+      "id": "termination_notice_no_notice_for_cause",
+      "institute": "termination_notice",
+      "variant": "no_notice_for_cause",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 54 c. 1"
+      },
+      "discriminant": "no_notice_for_cause",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 54 c. 1 with proper eligibility and collected test."
+    },
+    {
+      "id": "termination_notice_other_bands",
+      "institute": "termination_notice",
+      "variant": "other_bands",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 56 cc. 6-7"
+      },
+      "discriminant": "other_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific tests of all bands in this variant."
+    },
+    {
+      "id": "termination_tfr_denominator_and_legacy",
+      "institute": "termination_tfr",
+      "variant": "denominator_and_legacy",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 57 c. 4; Nota a verbale"
+      },
+      "discriminant": "denominator_and_legacy",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 57 c. 4; Nota a verbale variant denominator_and_legacy and collect specific test."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 57 c. 2"
+      },
+      "discriminant": "included_elements",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 57 c. 2 variant included_elements and collect specific test."
+    },
+    {
+      "id": "termination_tfr_legacy_cohorts",
+      "institute": "termination_tfr",
+      "variant": "legacy_cohorts",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 57 Nota a verbale"
+      },
+      "discriminant": "legacy_cohorts",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 57 Nota a verbale with proper eligibility and collected test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 25"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "thirteenth_month_pro_rata_termination",
+      "institute": "thirteenth_month",
+      "variant": "pro_rata_termination",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 25 cc. 3-4"
+      },
+      "discriminant": "hire/termination date and confirmed probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1/12 per service month, >15-day fraction rounds to full month and confirmed probation counts; collect test."
+    },
+    {
+      "id": "transfer_allowance_family_single",
+      "institute": "transfer_allowance",
+      "variant": "family_single",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 31 c. 5"
+      },
+      "discriminant": "family_single",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 31 c. 5 variant family_single and collect specific test."
+    },
+    {
+      "id": "travel_allowance_daily_30_20",
+      "institute": "travel_allowance",
+      "variant": "daily_30_20",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 30 cc. 1-4"
+      },
+      "discriminant": "daily_30_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "union_dues_voluntary_percent",
+      "institute": "union_dues",
+      "variant": "voluntary_percent",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 65"
+      },
+      "discriminant": "voluntary_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 65 variant voluntary_percent and collect specific test."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 2 cc. 8-9"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+    },
+    {
+      "id": "worker_category_group_qualifications",
+      "institute": "worker_category",
+      "variant": "group_qualifications",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 4 par. C"
+      },
+      "discriminant": "qualification group and classification",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check group 2 qualifiche speciali separately from impiegati and operai and collect group-specific tests."
+    },
+    {
+      "id": "working_hours_shift_17_18_21",
+      "institute": "working_hours",
+      "variant": "shift_17_18_21",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "shift_17_18_21",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 8 c. 3 for working_hours_shift_17_18_21 with variant-specific calculation and collected pytest test."
+    },
+    {
+      "id": "workplace_injury_all",
+      "institute": "workplace_injury",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 38 cc. 4-5"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 38 cc. 4-5 variant all and collect specific test."
+    }
+  ]
 }
