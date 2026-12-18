@@ -32,6 +32,9 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.pay_item.facade import SeniorityEarning
 
+pytestmark = pytest.mark.census("noleggio-autobus-conducente-anav")
+
+
 _CCNL = "noleggio-autobus-conducente-anav"
 
 

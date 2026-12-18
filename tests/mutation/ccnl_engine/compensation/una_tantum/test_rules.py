@@ -205,6 +205,7 @@ def _january_2026(hired: date) -> PeriodCalculationRequest:
     )
 
 
+@pytest.mark.census("noleggio-autobus-conducente-anav")
 @pytest.mark.parametrize(
     ("hired", "amounts"),
     [
