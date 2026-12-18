@@ -1,5 +1,3378 @@
 {
   "schema_version": 1,
   "ccnl_id": "metalmeccanica-cooperative",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_anzianita_5_16_22",
+      "institute": "annual_leave",
+      "variant": "anzianita_5_16_22",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "anzianita_5_16_22",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/anzianita_5_16_22 from Art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_apprendista_primo_livello",
+      "institute": "annual_leave",
+      "variant": "apprendista_primo_livello",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 6"
+      },
+      "discriminant": "apprendista_primo_livello",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/apprendista_primo_livello from Allegato 11, art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_coorte_2007",
+      "institute": "annual_leave",
+      "variant": "coorte_2007",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10, norme transitorie"
+      },
+      "discriminant": "coorte_2007",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/coorte_2007 from Art. 10, norme transitorie with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_cottimisti",
+      "institute": "annual_leave",
+      "variant": "cottimisti",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "cottimisti",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/cottimisti from Art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_ferie_solidali",
+      "institute": "annual_leave",
+      "variant": "ferie_solidali",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10 bis"
+      },
+      "discriminant": "ferie_solidali",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/ferie_solidali from Art. 10 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_liquidazione",
+      "institute": "annual_leave",
+      "variant": "liquidazione",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "liquidazione",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/liquidazione from Art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_quattro_settimane",
+      "institute": "annual_leave",
+      "variant": "quattro_settimane",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "quattro_settimane",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "annual_leave_sospensione_malattia",
+      "institute": "annual_leave",
+      "variant": "sospensione_malattia",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "sospensione_malattia",
+      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/sospensione_malattia from Titolo VI, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_alta_formazione",
+      "institute": "apprenticeship",
+      "variant": "alta_formazione",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 12, art. 1"
+      },
+      "discriminant": "alta_formazione",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/alta_formazione from Allegato 12, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_alta_formazione_percentuali",
+      "institute": "apprenticeship",
+      "variant": "alta_formazione_percentuali",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 12, art. 5"
+      },
+      "discriminant": "alta_formazione_percentuali",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/alta_formazione_percentuali from Allegato 12, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_malattia",
+      "institute": "apprenticeship",
+      "variant": "malattia",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 10"
+      },
+      "discriminant": "malattia",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/malattia from Allegato 10, art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_percentuali_destinazione",
+      "institute": "apprenticeship",
+      "variant": "percentuali_destinazione",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 8"
+      },
+      "discriminant": "percentuali_destinazione",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#apprenticeship[].destination_levels",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Destination levels and pay percentages are present; collect a destination-level payroll test."
+    },
+    {
+      "id": "apprenticeship_primo_livello_durata",
+      "institute": "apprenticeship",
+      "variant": "primo_livello_durata",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 2"
+      },
+      "discriminant": "primo_livello_durata",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/primo_livello_durata from Allegato 11, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_primo_livello_formazione_10",
+      "institute": "apprenticeship",
+      "variant": "primo_livello_formazione_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 5"
+      },
+      "discriminant": "primo_livello_formazione_10",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/primo_livello_formazione_10 from Allegato 11, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_primo_livello_lavoro",
+      "institute": "apprenticeship",
+      "variant": "primo_livello_lavoro",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 5"
+      },
+      "discriminant": "primo_livello_lavoro",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/primo_livello_lavoro from Allegato 11, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_24",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_24",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 2"
+      },
+      "discriminant": "professionalizzante_24",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "apprenticeship_professionalizzante_30",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_30",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 2"
+      },
+      "discriminant": "professionalizzante_30",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "apprenticeship_professionalizzante_36",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_36",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 2"
+      },
+      "discriminant": "professionalizzante_36",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "apprenticeship_proroga_assenza",
+      "institute": "apprenticeship",
+      "variant": "proroga_assenza",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 11"
+      },
+      "discriminant": "proroga_assenza",
+      "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship/proroga_assenza from Allegato 10, art. 11 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "apprenticeship_tredicesima",
+      "institute": "apprenticeship",
+      "variant": "tredicesima",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 9"
+      },
+      "discriminant": "tredicesima",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.additional_months",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 months is stored; apprentice-specific thirteenth-month accrual still needs a test."
+    },
+    {
+      "id": "base_salary_assorbimento_merito",
+      "institute": "base_salary",
+      "variant": "assorbimento_merito",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "assorbimento_merito",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/assorbimento_merito from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_autisti_fuori_sede",
+      "institute": "base_salary",
+      "variant": "autisti_fuori_sede",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 VIII"
+      },
+      "discriminant": "autisti_fuori_sede",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/autisti_fuori_sede from Art. 7 VIII with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_coorte_2008",
+      "institute": "base_salary",
+      "variant": "coorte_2008",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 3, norma transitoria"
+      },
+      "discriminant": "coorte_2008",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/coorte_2008 from Art. 3, norma transitoria with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_discontinui_44_48",
+      "institute": "base_salary",
+      "variant": "discontinui_44_48",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 II-III"
+      },
+      "discriminant": "discontinui_44_48",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/discontinui_44_48 from Art. 7 II-III with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_divisore_173",
+      "institute": "base_salary",
+      "variant": "divisore_173",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "divisore_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_hourly_divisor"
+      ],
+      "remediation": "Recheck the 173 hourly divisor and its collected test on renewal."
+    },
+    {
+      "id": "base_salary_interruzioni_60",
+      "institute": "base_salary",
+      "variant": "interruzioni_60",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo III, art. 3"
+      },
+      "discriminant": "interruzioni_60",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/interruzioni_60 from Titolo III, art. 3 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_ipca_2026_2027",
+      "institute": "base_salary",
+      "variant": "ipca_2026_2027",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "ipca_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Stored dated minima, not an IPCA adjustment algorithm; test the index and signed dates."
+    },
+    {
+      "id": "base_salary_livelli_d_c_b_a",
+      "institute": "base_salary",
+      "variant": "livelli_d_c_b_a",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "livelli_d_c_b_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "base_salary_mensilizzazione_173",
+      "institute": "base_salary",
+      "variant": "mensilizzazione_173",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 3"
+      },
+      "discriminant": "mensilizzazione_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "173 is stored, but the quoted hourly calculation needs an exact CCNL payroll test."
+    },
+    {
+      "id": "base_salary_minimi_2026_2027",
+      "institute": "base_salary",
+      "variant": "minimi_2026_2027",
+      "source": {
+        "document_id": "verbale-2026-06-23",
+        "section": "Verbale 23 giugno 2026, tabella"
+      },
+      "discriminant": "minimi_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "base_salary_orario_40",
+      "institute": "base_salary",
+      "variant": "orario_40",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "orario_40",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/orario_40 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 A"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/part_time from Art. 4 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_prova",
+      "institute": "base_salary",
+      "variant": "prova",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 2"
+      },
+      "discriminant": "prova",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/prova from Art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_ritardo",
+      "institute": "base_salary",
+      "variant": "ritardo",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo III, art. 1"
+      },
+      "discriminant": "ritardo",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/ritardo from Titolo III, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_somministrato",
+      "institute": "base_salary",
+      "variant": "somministrato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 C"
+      },
+      "discriminant": "somministrato",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/somministrato from Art. 4 C with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_tabella_2026_2027",
+      "institute": "base_salary",
+      "variant": "tabella_2026_2027",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5, tabella"
+      },
+      "discriminant": "tabella_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "base_salary_tabella_allegato_2026_2027",
+      "institute": "base_salary",
+      "variant": "tabella_allegato_2026_2027",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 1"
+      },
+      "discriminant": "tabella_allegato_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "base_salary_tempo_determinato",
+      "institute": "base_salary",
+      "variant": "tempo_determinato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "tempo_determinato",
+      "rule": "ccnl/metalmeccanica-cooperative:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/tempo_determinato from Art. 4 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "board_lodging_custodi_alloggio",
+      "institute": "board_lodging",
+      "variant": "custodi_alloggio",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 IX"
+      },
+      "discriminant": "custodi_alloggio",
+      "rule": "ccnl/metalmeccanica-cooperative:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/custodi_alloggio from Art. 7 IX with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "board_lodging_mensa_esclusione_tfr",
+      "institute": "board_lodging",
+      "variant": "mensa_esclusione_tfr",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "mensa_esclusione_tfr",
+      "rule": "ccnl/metalmeccanica-cooperative:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/mensa_esclusione_tfr from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_aziendale",
+      "institute": "bonus_pdr",
+      "variant": "aziendale",
+      "source": {
+        "document_id": "242519",
+        "section": "Premessa E"
+      },
+      "discriminant": "aziendale",
+      "rule": "ccnl/metalmeccanica-cooperative:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agreement-specific company result bonus and eligibility; collect a specific test."
+    },
+    {
+      "id": "bonus_pdr_consolidato_1994",
+      "institute": "bonus_pdr",
+      "variant": "consolidato_1994",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 12"
+      },
+      "discriminant": "consolidato_1994",
+      "rule": "ccnl/metalmeccanica-cooperative:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/consolidato_1994 from Art. 12 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_risultato_aziendale",
+      "institute": "bonus_pdr",
+      "variant": "risultato_aziendale",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 12"
+      },
+      "discriminant": "risultato_aziendale",
+      "rule": "ccnl/metalmeccanica-cooperative:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/risultato_aziendale from Art. 12 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_senza_rsu",
+      "institute": "bonus_pdr",
+      "variant": "senza_rsu",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione terza, art. 1 ter"
+      },
+      "discriminant": "senza_rsu",
+      "rule": "ccnl/metalmeccanica-cooperative:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/senza_rsu from Sezione terza, art. 1 ter with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_somministrato",
+      "institute": "bonus_pdr",
+      "variant": "somministrato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 C"
+      },
+      "discriminant": "somministrato",
+      "rule": "ccnl/metalmeccanica-cooperative:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/somministrato from Art. 4 C with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_tempo_determinato",
+      "institute": "bonus_pdr",
+      "variant": "tempo_determinato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "tempo_determinato",
+      "rule": "ccnl/metalmeccanica-cooperative:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/tempo_determinato from Art. 4 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "cash_handling_sei_percento",
+      "institute": "cash_handling",
+      "variant": "sei_percento",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 11"
+      },
+      "discriminant": "sei_percento",
+      "rule": "ccnl/metalmeccanica-cooperative:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling/sei_percento from Art. 11 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_fine_tre_ore",
+      "institute": "disciplinary_fine",
+      "variant": "tre_ore",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "tre_ore",
+      "rule": "ccnl/metalmeccanica-cooperative:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_fine/tre_ore from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_base_500",
+      "institute": "equalisation_element",
+      "variant": "base_500",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 13"
+      },
+      "discriminant": "base_500",
+      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/base_500 from Art. 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_differenziale_650_850",
+      "institute": "equalisation_element",
+      "variant": "differenziale_650_850",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 13"
+      },
+      "discriminant": "differenziale_650_850",
+      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/differenziale_650_850 from Art. 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_differenziale_fino_650",
+      "institute": "equalisation_element",
+      "variant": "differenziale_fino_650",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 13"
+      },
+      "discriminant": "differenziale_fino_650",
+      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/differenziale_fino_650 from Art. 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "family_leave_lutto_infermita_3_giorni",
+      "institute": "family_leave",
+      "variant": "lutto_infermita_3_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "lutto_infermita_3_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement family_leave/lutto_infermita_3_giorni from Art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_conguaglio",
+      "institute": "flex_hours",
+      "variant": "conguaglio",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5 bis"
+      },
+      "discriminant": "conguaglio",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/conguaglio from Art. 5 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_feriali_10",
+      "institute": "flex_hours",
+      "variant": "feriali_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5 bis"
+      },
+      "discriminant": "feriali_10",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/feriali_10 from Art. 5 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_impiegati_operai",
+      "institute": "flex_hours",
+      "variant": "impiegati_operai",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5 bis"
+      },
+      "discriminant": "impiegati_operai",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/impiegati_operai from Art. 5 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_plurisettimanale_feriali_10",
+      "institute": "flex_hours",
+      "variant": "plurisettimanale_feriali_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "plurisettimanale_feriali_10",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/plurisettimanale_feriali_10 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_plurisettimanale_sabato_25",
+      "institute": "flex_hours",
+      "variant": "plurisettimanale_sabato_25",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "plurisettimanale_sabato_25",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/plurisettimanale_sabato_25 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_recupero_mancante_50",
+      "institute": "flex_hours",
+      "variant": "recupero_mancante_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "recupero_mancante_50",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/recupero_mancante_50 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "flex_hours_sabato_15",
+      "institute": "flex_hours",
+      "variant": "sabato_15",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5 bis"
+      },
+      "discriminant": "sabato_15",
+      "rule": "ccnl/metalmeccanica-cooperative:flex_hours",
+      "calculation": "flex_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex_hours/sabato_15 from Art. 5 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "hazardous_work_alta_montagna_sottosuolo",
+      "institute": "hazardous_work",
+      "variant": "alta_montagna_sottosuolo",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 9"
+      },
+      "discriminant": "alta_montagna_sottosuolo",
+      "rule": "ccnl/metalmeccanica-cooperative:hazardous_work",
+      "calculation": "hazardous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hazardous_work/alta_montagna_sottosuolo from Art. 9 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_azienda_2026_215_4",
+      "institute": "health_fund",
+      "variant": "azienda_2026_215_4",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 6"
+      },
+      "discriminant": "azienda_2026_215_4",
+      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/azienda_2026_215_4 from Allegato 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_azienda_2027_243",
+      "institute": "health_fund",
+      "variant": "azienda_2027_243",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 6"
+      },
+      "discriminant": "azienda_2027_243",
+      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/azienda_2027_243 from Allegato 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_somministrati_termine_5",
+      "institute": "health_fund",
+      "variant": "somministrati_termine_5",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 16"
+      },
+      "discriminant": "somministrati_termine_5",
+      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/somministrati_termine_5 from Art. 16 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "higher_duties_supplemento",
+      "institute": "higher_duties",
+      "variant": "supplemento",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4"
+      },
+      "discriminant": "supplemento",
+      "rule": "ccnl/metalmeccanica-cooperative:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher_duties/supplemento from Art. 4 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "late_payment_interessi_5",
+      "institute": "late_payment",
+      "variant": "interessi_5",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4"
+      },
+      "discriminant": "interessi_5",
+      "rule": "ccnl/metalmeccanica-cooperative:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement late_payment/interessi_5 from Art. 4 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "late_payment_interessi_5_punti",
+      "institute": "late_payment",
+      "variant": "interessi_5_punti",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo IV, art. 4"
+      },
+      "discriminant": "interessi_5_punti",
+      "rule": "ccnl/metalmeccanica-cooperative:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement late_payment/interessi_5_punti per art. 4: 5 punti oltre tasso ufficiale su paga oltre 15 giorni, oppure indennità di mancato preavviso in caso di risoluzione; add variant-specific collected pytest scenario."
+    },
+    {
+      "id": "marriage_leave_quindici_giorni",
+      "institute": "marriage_leave",
+      "variant": "quindici_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 3"
+      },
+      "discriminant": "quindici_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/quindici_giorni from Titolo VI, art. 3 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_congedo_5_mesi",
+      "institute": "maternity",
+      "variant": "congedo_5_mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 4"
+      },
+      "discriminant": "congedo_5_mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/congedo_5_mesi from Titolo VI, art. 4 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "night_work_definizione",
+      "institute": "night_work",
+      "variant": "definizione",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "definizione",
+      "rule": "ccnl/metalmeccanica-cooperative:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "night_work_impiantisti_22_06",
+      "institute": "night_work",
+      "variant": "impiantisti_22_06",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "impiantisti_22_06",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "night_work_turnisti",
+      "institute": "night_work",
+      "variant": "turnisti",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "turnisti",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "on_call_chiamata_5",
+      "institute": "on_call",
+      "variant": "chiamata_5",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "chiamata_5",
+      "rule": "ccnl/metalmeccanica-cooperative:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/chiamata_5 from Art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "on_call_giorno_16_24",
+      "institute": "on_call",
+      "variant": "giorno_16_24",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "giorno_16_24",
+      "rule": "ccnl/metalmeccanica-cooperative:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/giorno_16_24 from Art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "on_call_settimana_6_giorni",
+      "institute": "on_call",
+      "variant": "settimana_6_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "settimana_6_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/settimana_6_giorni from Art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "on_call_tabella_2026",
+      "institute": "on_call",
+      "variant": "tabella_2026",
+      "source": {
+        "document_id": "verbale-2026-06-23",
+        "section": "Verbale 23 giugno 2026, reperibilità"
+      },
+      "discriminant": "tabella_2026",
+      "rule": "ccnl/metalmeccanica-cooperative:on_call",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 2026 on-call 16h, 24h, holidays and weekly rates by three level groups from signed verbale; collect tests."
+    },
+    {
+      "id": "on_call_trasferta_chiamata_85",
+      "institute": "on_call",
+      "variant": "trasferta_chiamata_85",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "trasferta_chiamata_85",
+      "rule": "ccnl/metalmeccanica-cooperative:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on_call/trasferta_chiamata_85 from Art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_banca_ore_50",
+      "institute": "overtime",
+      "variant": "banca_ore_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "banca_ore_50",
+      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/banca_ore_50 from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_discontinui",
+      "institute": "overtime",
+      "variant": "discontinui",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 IV"
+      },
+      "discriminant": "discontinui",
+      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/discontinui from Art. 7 IV with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_intervento_reperibile",
+      "institute": "overtime",
+      "variant": "intervento_reperibile",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "intervento_reperibile",
+      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "overtime_prime_2_25",
+      "institute": "overtime",
+      "variant": "prime_2_25",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "prime_2_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "25% weekday overtime is stored without the two-hour boundary; encode the threshold and collect an exact CCNL test."
+    },
+    {
+      "id": "overtime_sabato_oltre_2_50",
+      "institute": "overtime",
+      "variant": "sabato_oltre_2_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "sabato_oltre_2_50",
+      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "overtime_siderurgia_extra_turno",
+      "institute": "overtime",
+      "variant": "siderurgia_extra_turno",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8 2"
+      },
+      "discriminant": "siderurgia_extra_turno",
+      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/siderurgia_extra_turno from Art. 8 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_sostituzione_turno",
+      "institute": "overtime",
+      "variant": "sostituzione_turno",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "sostituzione_turno",
+      "rule": "ccnl/metalmeccanica-cooperative:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/sostituzione_turno from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_successive_30",
+      "institute": "overtime",
+      "variant": "successive_30",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "successive_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "A 30% night overtime band is not the 30% for subsequent weekday hours; encode the hour threshold and collect an exact CCNL test."
+    },
+    {
+      "id": "paid_break_turnisti_30",
+      "institute": "paid_break",
+      "variant": "turnisti_30",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "turnisti_30",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_break/turnisti_30 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_banca_ore_solidale",
+      "institute": "paid_leave",
+      "variant": "banca_ore_solidale",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 12"
+      },
+      "discriminant": "banca_ore_solidale",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/banca_ore_solidale from Art. 12 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_figli_sotto_3_24",
+      "institute": "paid_leave",
+      "variant": "figli_sotto_3_24",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "figli_sotto_3_24",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/figli_sotto_3_24 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_genitori_stesso_ccnl_50",
+      "institute": "paid_leave",
+      "variant": "genitori_stesso_ccnl_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "genitori_stesso_ccnl_50",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/genitori_stesso_ccnl_50 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_par_104",
+      "institute": "paid_leave",
+      "variant": "par_104",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "par_104",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/par_104 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_par_liquidazione_24mesi",
+      "institute": "paid_leave",
+      "variant": "par_liquidazione_24mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "par_liquidazione_24mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/par_liquidazione_24mesi from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_ricerca_occupazione",
+      "institute": "paid_leave",
+      "variant": "ricerca_occupazione",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "ricerca_occupazione",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/ricerca_occupazione from Art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_siderurgici_124",
+      "institute": "paid_leave",
+      "variant": "siderurgici_124",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "siderurgici_124",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/siderurgici_124 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_siderurgici_festivi_oltre_7",
+      "institute": "paid_leave",
+      "variant": "siderurgici_festivi_oltre_7",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "siderurgici_festivi_oltre_7",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/siderurgici_festivi_oltre_7 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_sottosettore_coorte_2012",
+      "institute": "paid_leave",
+      "variant": "sottosettore_coorte_2012",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "sottosettore_coorte_2012",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/sottosettore_coorte_2012 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_turni_15",
+      "institute": "paid_leave",
+      "variant": "turni_15",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "turni_15",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/turni_15 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_turni_21_2026",
+      "institute": "paid_leave",
+      "variant": "turni_21_2026",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "turni_21_2026",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/turni_21_2026 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_visite_over_50_8",
+      "institute": "paid_leave",
+      "variant": "visite_over_50_8",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "visite_over_50_8",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/visite_over_50_8 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_training_costi_300",
+      "institute": "paid_training",
+      "variant": "costi_300",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "costi_300",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/costi_300 from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_training_ore_24_triennio",
+      "institute": "paid_training",
+      "variant": "ore_24_triennio",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "ore_24_triennio",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/24_ore_triennio from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "paid_training_rls_8_ore",
+      "institute": "paid_training",
+      "variant": "rls_8_ore",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo V, art. 1"
+      },
+      "discriminant": "rls_8_ore",
+      "rule": "ccnl/metalmeccanica-cooperative:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_training/rls_8_ore from Titolo V, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "parental_leave_orario",
+      "institute": "parental_leave",
+      "variant": "orario",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 5"
+      },
+      "discriminant": "orario",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "parental_leave_orario_divisore_173",
+      "institute": "parental_leave",
+      "variant": "orario_divisore_173",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "orario_divisore_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.hourly_divisor",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The general hourly divisor is 173, but parental-leave hourly equivalence is not encoded; implement and test the specific leave rule."
+    },
+    {
+      "id": "parental_leave_primi_due_mesi_100",
+      "institute": "parental_leave",
+      "variant": "primi_due_mesi_100",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "primi_due_mesi_100",
+      "rule": "ccnl/metalmeccanica-cooperative:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/primi_due_mesi_100 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_aumento_15",
+      "institute": "part_time_elastic",
+      "variant": "aumento_15",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 A"
+      },
+      "discriminant": "aumento_15",
+      "rule": "ccnl/metalmeccanica-cooperative:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/aumento_15 from Art. 4 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_collocazione_10",
+      "institute": "part_time_elastic",
+      "variant": "collocazione_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 A"
+      },
+      "discriminant": "collocazione_10",
+      "rule": "ccnl/metalmeccanica-cooperative:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_elastic/collocazione_10 from Art. 4 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental_entro_limite_10",
+      "institute": "part_time_supplemental",
+      "variant": "entro_limite_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 A"
+      },
+      "discriminant": "entro_limite_10",
+      "rule": "ccnl/metalmeccanica-cooperative:part_time_supplemental",
+      "calculation": "part_time_supplemental",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_supplemental/entro_limite_10 from Art. 4 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental_oltre_limite_20",
+      "institute": "part_time_supplemental",
+      "variant": "oltre_limite_20",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 A"
+      },
+      "discriminant": "oltre_limite_20",
+      "rule": "ccnl/metalmeccanica-cooperative:part_time_supplemental",
+      "calculation": "part_time_supplemental",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_supplemental/oltre_limite_20 from Art. 4 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_azienda_2_3",
+      "institute": "pension_fund",
+      "variant": "azienda_2_3",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 15"
+      },
+      "discriminant": "azienda_2_3",
+      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/azienda_2_3 from Art. 15 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_lavoratore_1_2",
+      "institute": "pension_fund",
+      "variant": "lavoratore_1_2",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 15"
+      },
+      "discriminant": "lavoratore_1_2",
+      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/lavoratore_1_2 from Art. 15 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_under_35_50",
+      "institute": "pension_fund",
+      "variant": "under_35_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 15"
+      },
+      "discriminant": "under_35_50",
+      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/under_35_50 from Art. 15 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "personal_allowance_ad_personam",
+      "institute": "personal_allowance",
+      "variant": "ad_personam",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione terza, art. 1 bis"
+      },
+      "discriminant": "ad_personam",
+      "rule": "ccnl/metalmeccanica-cooperative:personal_allowance",
+      "calculation": "personal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement personal_allowance/ad_personam from Sezione terza, art. 1 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_siderurgia_fermata",
+      "institute": "piecework",
+      "variant": "siderurgia_fermata",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8 1.B"
+      },
+      "discriminant": "siderurgia_fermata",
+      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/siderurgia_fermata from Art. 8 1.B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_siderurgia_interruzione_85",
+      "institute": "piecework",
+      "variant": "siderurgia_interruzione_85",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8 1.A"
+      },
+      "discriminant": "siderurgia_interruzione_85",
+      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/siderurgia_interruzione_85 from Art. 8 1.A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_siderurgia_sostituzione",
+      "institute": "piecework",
+      "variant": "siderurgia_sostituzione",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "siderurgia_sostituzione",
+      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/siderurgia_sostituzione from Art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_trasferta",
+      "institute": "piecework",
+      "variant": "trasferta",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "trasferta",
+      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/trasferta from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_cinque_bienni",
+      "institute": "seniority",
+      "variant": "cinque_bienni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "cinque_bienni",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.seniority_increments.maximum_count",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_seniority_cadence"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "seniority_coorte_1979",
+      "institute": "seniority",
+      "variant": "coorte_1979",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6, norme transitorie"
+      },
+      "discriminant": "coorte_1979",
+      "rule": "ccnl/metalmeccanica-cooperative:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/coorte_1979 from Art. 6, norme transitorie with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_importi_livello",
+      "institute": "seniority",
+      "variant": "importi_livello",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6, tabella"
+      },
+      "discriminant": "importi_livello",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "seniority_infortunio",
+      "institute": "seniority",
+      "variant": "infortunio",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 1"
+      },
+      "discriminant": "infortunio",
+      "rule": "ccnl/metalmeccanica-cooperative:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/infortunio from Titolo VI, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_sospensione",
+      "institute": "seniority",
+      "variant": "sospensione",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 11"
+      },
+      "discriminant": "sospensione",
+      "rule": "ccnl/metalmeccanica-cooperative:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/sospensione from Art. 11 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_steps_alta_formazione_65",
+      "institute": "seniority_steps",
+      "variant": "alta_formazione_65",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 12, art. 7"
+      },
+      "discriminant": "alta_formazione_65",
+      "rule": "ccnl/metalmeccanica-cooperative:seniority_steps",
+      "calculation": "seniority_steps",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority_steps/alta_formazione_65 from Allegato 12, art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_steps_apprendista_primo_livello_50",
+      "institute": "seniority_steps",
+      "variant": "apprendista_primo_livello_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 7"
+      },
+      "discriminant": "apprendista_primo_livello_50",
+      "rule": "ccnl/metalmeccanica-cooperative:seniority_steps",
+      "calculation": "seniority_steps",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority_steps/apprendista_primo_livello_50 from Allegato 11, art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_steps_apprendistato_65_percento",
+      "institute": "seniority_steps",
+      "variant": "apprendistato_65_percento",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 13"
+      },
+      "discriminant": "apprendistato_65_percento",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "seniority_steps",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Apprentice amount is zero, not the quoted 65% service credit; implement the post-apprenticeship service rule and test it."
+    },
+    {
+      "id": "seniority_tempo_determinato",
+      "institute": "seniority",
+      "variant": "tempo_determinato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "tempo_determinato",
+      "rule": "ccnl/metalmeccanica-cooperative:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/tempo_determinato from Art. 4 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_comporto_breve",
+      "institute": "sickness",
+      "variant": "comporto_breve",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "comporto_breve",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "sickness_comporto_prolungato",
+      "institute": "sickness",
+      "variant": "comporto_prolungato",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "comporto_prolungato",
+      "rule": "ccnl/metalmeccanica-cooperative:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/comporto_prolungato from Titolo VI, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_computo_ricovero_malattia_meta",
+      "institute": "sickness",
+      "variant": "computo_ricovero_malattia_meta",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "computo_ricovero_malattia_meta",
+      "rule": "ccnl/metalmeccanica-cooperative:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/computo_ricovero_malattia_meta from Titolo VI, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_disabilita_180_90",
+      "institute": "sickness",
+      "variant": "disabilita_180_90",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "disabilita_180_90",
+      "rule": "ccnl/metalmeccanica-cooperative:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/disabilita_180_90 from Titolo VI, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_eventi_brevi_doppi",
+      "institute": "sickness",
+      "variant": "eventi_brevi_doppi",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "eventi_brevi_doppi",
+      "rule": "ccnl/metalmeccanica-cooperative:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/eventi_brevi_doppi from Titolo VI, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sickness_fasce_100_80",
+      "institute": "sickness",
+      "variant": "fasce_100_80",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "fasce_100_80",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "sickness_ricovero_oltre_10",
+      "institute": "sickness",
+      "variant": "ricovero_oltre_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "ricovero_oltre_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.sickness_rules.cumulation.hospital_stay",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "sickness_tempo_determinato",
+      "institute": "sickness",
+      "variant": "tempo_determinato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4 B"
+      },
+      "discriminant": "tempo_determinato",
+      "rule": "ccnl/metalmeccanica-cooperative:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/tempo_determinato from Art. 4 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_alfabetizzazione_250",
+      "institute": "study_leave",
+      "variant": "alfabetizzazione_250",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8, tabella"
+      },
+      "discriminant": "alfabetizzazione_250",
+      "rule": "ccnl/metalmeccanica-cooperative:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/alfabetizzazione_250 from Art. 8, tabella with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_esami_16",
+      "institute": "study_leave",
+      "variant": "esami_16",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "esami_16",
+      "rule": "ccnl/metalmeccanica-cooperative:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/esami_16 from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_interesse_impresa",
+      "institute": "study_leave",
+      "variant": "interesse_impresa",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "interesse_impresa",
+      "rule": "ccnl/metalmeccanica-cooperative:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/interesse_impresa from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_istruzione_150",
+      "institute": "study_leave",
+      "variant": "istruzione_150",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8, tabella"
+      },
+      "discriminant": "istruzione_150",
+      "rule": "ccnl/metalmeccanica-cooperative:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/istruzione_150 from Art. 8, tabella with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_monte_ore_7_triennio",
+      "institute": "study_leave",
+      "variant": "monte_ore_7_triennio",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "monte_ore_7_triennio",
+      "rule": "ccnl/metalmeccanica-cooperative:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/monte_ore_7_triennio from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "study_leave_rimborsi_800",
+      "institute": "study_leave",
+      "variant": "rimborsi_800",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "rimborsi_800",
+      "rule": "ccnl/metalmeccanica-cooperative:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/rimborsi_800 from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_festivita_domenica_1_26",
+      "institute": "sunday_holiday",
+      "variant": "festivita_domenica_1_26",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 9"
+      },
+      "discriminant": "festivita_domenica_1_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.sunday_holidays.divisor",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "sunday_holiday_festivita_infrasettimanale",
+      "institute": "sunday_holiday",
+      "variant": "festivita_infrasettimanale",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 9"
+      },
+      "discriminant": "festivita_infrasettimanale",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Holiday dates are stored, but the monthly-pay inclusion of weekday holidays needs a CCNL test."
+    },
+    {
+      "id": "sunday_holiday_festivita_malattia",
+      "institute": "sunday_holiday",
+      "variant": "festivita_malattia",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 9"
+      },
+      "discriminant": "festivita_malattia",
+      "rule": "ccnl/metalmeccanica-cooperative:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/festivita_malattia from Art. 9 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_festivo_50",
+      "institute": "sunday_holiday",
+      "variant": "festivo_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "festivo_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "sunday_holiday_riposo_spostato",
+      "institute": "sunday_holiday",
+      "variant": "riposo_spostato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "riposo_spostato",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "termination_notice_alta_formazione_15_giorni",
+      "institute": "termination_notice",
+      "variant": "alta_formazione_15_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 12, art. 7"
+      },
+      "discriminant": "alta_formazione_15_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/alta_formazione_15_giorni from Allegato 12, art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprendista_15_giorni",
+      "institute": "termination_notice",
+      "variant": "apprendista_15_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 13"
+      },
+      "discriminant": "apprendista_15_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprendista_15_giorni from Allegato 10, art. 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprendista_prova",
+      "institute": "termination_notice",
+      "variant": "apprendista_prova",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 10, art. 7"
+      },
+      "discriminant": "apprendista_prova",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprendista_prova from Allegato 10, art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_cambio_appalto",
+      "institute": "termination_notice",
+      "variant": "cambio_appalto",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 9 bis"
+      },
+      "discriminant": "cambio_appalto",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/cambio_appalto from Art. 9 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_decesso",
+      "institute": "termination_notice",
+      "variant": "decesso",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4"
+      },
+      "discriminant": "decesso",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/decesso from Art. 4 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_indennita_sostitutiva",
+      "institute": "termination_notice",
+      "variant": "indennita_sostitutiva",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "indennita_sostitutiva",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "termination_notice_licenziamento_senza_preavviso",
+      "institute": "termination_notice",
+      "variant": "licenziamento_senza_preavviso",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10 B"
+      },
+      "discriminant": "licenziamento_senza_preavviso",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/licenziamento_senza_preavviso from Art. 10 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_primo_livello_15_giorni",
+      "institute": "termination_notice",
+      "variant": "primo_livello_15_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 7"
+      },
+      "discriminant": "primo_livello_15_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/primo_livello_15_giorni from Allegato 11, art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_primo_livello_prova",
+      "institute": "termination_notice",
+      "variant": "primo_livello_prova",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 11, art. 4"
+      },
+      "discriminant": "primo_livello_prova",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/primo_livello_prova from Allegato 11, art. 4 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_prova",
+      "institute": "termination_notice",
+      "variant": "prova",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 2"
+      },
+      "discriminant": "prova",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/prova from Art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_ritardo_paga",
+      "institute": "termination_notice",
+      "variant": "ritardo_paga",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo IV, art. 4"
+      },
+      "discriminant": "ritardo_paga",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/ritardo_paga per art. 4: 5 punti oltre tasso ufficiale su paga oltre 15 giorni, oppure indennità di mancato preavviso in caso di risoluzione; add variant-specific collected pytest scenario."
+    },
+    {
+      "id": "termination_notice_sospensione_15",
+      "institute": "termination_notice",
+      "variant": "sospensione_15",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo III, art. 3"
+      },
+      "discriminant": "sospensione_15",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/sospensione_15 from Titolo III, art. 3 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_tabella_livelli_anzianita",
+      "institute": "termination_notice",
+      "variant": "tabella_livelli_anzianita",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "tabella_livelli_anzianita",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "termination_tfr_destinazione_previdenza",
+      "institute": "termination_tfr",
+      "variant": "destinazione_previdenza",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 15"
+      },
+      "discriminant": "destinazione_previdenza",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/destinazione_previdenza from Art. 15 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_esclusione_reperibilita",
+      "institute": "termination_tfr",
+      "variant": "esclusione_reperibilita",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "esclusione_reperibilita",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/esclusione_reperibilita from Art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_esclusione_straordinario",
+      "institute": "termination_tfr",
+      "variant": "esclusione_straordinario",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "esclusione_straordinario",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/esclusione_straordinario from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_perequativo_escluso",
+      "institute": "termination_tfr",
+      "variant": "perequativo_escluso",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 13"
+      },
+      "discriminant": "perequativo_escluso",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/perequativo_escluso from Art. 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_rivalutazione",
+      "institute": "termination_tfr",
+      "variant": "rivalutazione",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "rivalutazione",
+      "rule": "ccnl/metalmeccanica-cooperative:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/rivalutazione from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_mensilita",
+      "institute": "thirteenth_month",
+      "variant": "mensilita",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "mensilita",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_additional_months"
+      ],
+      "remediation": "Recheck 13 monthly instalments; accrual fractions require separate verification."
+    },
+    {
+      "id": "thirteenth_month_rateo_oltre_15",
+      "institute": "thirteenth_month",
+      "variant": "rateo_oltre_15",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "rateo_oltre_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "travel_allowance_alta_montagna_sottosuolo",
+      "institute": "travel_allowance",
+      "variant": "alta_montagna_sottosuolo",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 B"
+      },
+      "discriminant": "alta_montagna_sottosuolo",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/alta_montagna_sottosuolo from Art. 7 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_esclusione_base",
+      "institute": "travel_allowance",
+      "variant": "esclusione_base",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 B"
+      },
+      "discriminant": "esclusione_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.tfr_base",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "travel_allowance_forfait_2025",
+      "institute": "travel_allowance",
+      "variant": "forfait_2025",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7 B"
+      },
+      "discriminant": "forfait_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle still uses 2024 €49.68/€12.89/€23.90 instead of the signed 2025 amounts; correct dated quotas and collect a 2025 CCNL test."
+    },
+    {
+      "id": "travel_allowance_forfait_2026",
+      "institute": "travel_allowance",
+      "variant": "forfait_2026",
+      "source": {
+        "document_id": "verbale-2026-06-23",
+        "section": "Verbale 23 giugno 2026, trasferta"
+      },
+      "discriminant": "forfait_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle still uses 2024 quotas, not signed 2026 €51.68/€13.40/€24.86; update quotas and collect a 2026 CCNL test."
+    },
+    {
+      "id": "travel_allowance_pasti_pernottamento",
+      "institute": "travel_allowance",
+      "variant": "pasti_pernottamento",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "pasti_pernottamento",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.quotas",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "travel_allowance_ricovero",
+      "institute": "travel_allowance",
+      "variant": "ricovero",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "ricovero",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/ricovero from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_rientro_ferie",
+      "institute": "travel_allowance",
+      "variant": "rientro_ferie",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "rientro_ferie",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/rientro_ferie from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_sede_disagiata",
+      "institute": "travel_allowance",
+      "variant": "sede_disagiata",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 10"
+      },
+      "discriminant": "sede_disagiata",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance/sede_disagiata from Art. 10 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_trasferta_pernottamento",
+      "institute": "travel_allowance",
+      "variant": "trasferta_pernottamento",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "trasferta_pernottamento",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.quotas",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+    },
+    {
+      "id": "travel_leave_oltre_quattro_mesi",
+      "institute": "travel_leave",
+      "variant": "oltre_quattro_mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "oltre_quattro_mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_leave",
+      "calculation": "travel_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_leave/oltre_quattro_mesi from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "travel_time_oltre_orario_85",
+      "institute": "travel_time",
+      "variant": "oltre_orario_85",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "oltre_orario_85",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_time",
+      "calculation": "travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_time/oltre_orario_85 from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "travel_time_orario_ordinario",
+      "institute": "travel_time",
+      "variant": "orario_ordinario",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 7"
+      },
+      "discriminant": "orario_ordinario",
+      "rule": "ccnl/metalmeccanica-cooperative:travel_time",
+      "calculation": "travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_time/orario_ordinario from Art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_delega",
+      "institute": "union_dues",
+      "variant": "delega",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione seconda, art. 7"
+      },
+      "discriminant": "delega",
+      "rule": "ccnl/metalmeccanica-cooperative:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/delega from Sezione seconda, art. 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_quota_straordinaria_2026_2027",
+      "institute": "union_dues",
+      "variant": "quota_straordinaria_2026_2027",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 3"
+      },
+      "discriminant": "quota_straordinaria_2026_2027",
+      "rule": "ccnl/metalmeccanica-cooperative:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/quota_straordinaria_2026_2027 from Allegato 3 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_assemblea_generale",
+      "institute": "union_leave",
+      "variant": "assemblea_generale",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione seconda, art. 1"
+      },
+      "discriminant": "assemblea_generale",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/assemblea_generale from Sezione seconda, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_assemblea_sotto_15",
+      "institute": "union_leave",
+      "variant": "assemblea_sotto_15",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione seconda, art. 1"
+      },
+      "discriminant": "assemblea_sotto_15",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/assemblea_sotto_15 from Sezione seconda, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_commissione_elettorale",
+      "institute": "union_leave",
+      "variant": "commissione_elettorale",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 4, punto 13"
+      },
+      "discriminant": "commissione_elettorale",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/commissione_elettorale from Allegato 4, punto 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_ctc_aziendale",
+      "institute": "union_leave",
+      "variant": "ctc_aziendale",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "ctc_aziendale",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agreed paid CTC leave hours where an aziendale agreement exists; collect a specific test."
+    },
+    {
+      "id": "union_leave_dirigente_sindacale",
+      "institute": "union_leave",
+      "variant": "dirigente_sindacale",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione seconda, art. 5"
+      },
+      "discriminant": "dirigente_sindacale",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/dirigente_sindacale from Sezione seconda, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_liquidazione",
+      "institute": "union_leave",
+      "variant": "liquidazione",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione seconda, art. 5"
+      },
+      "discriminant": "liquidazione",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/liquidazione from Sezione seconda, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rls_da_50",
+      "institute": "union_leave",
+      "variant": "rls_da_50",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 5, art. 5"
+      },
+      "discriminant": "rls_da_50",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rls_da_50 from Allegato 5, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rls_dimensione",
+      "institute": "union_leave",
+      "variant": "rls_dimensione",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo V, art. 1 E"
+      },
+      "discriminant": "rls_dimensione",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rls_dimensione from Titolo V, art. 1 E with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rls_fino_49",
+      "institute": "union_leave",
+      "variant": "rls_fino_49",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 5, art. 5"
+      },
+      "discriminant": "rls_fino_49",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rls_fino_49 from Allegato 5, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "242519",
+        "section": "Sezione seconda, art. 5"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu from Sezione seconda, art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu_30_minuti_70",
+      "institute": "union_leave",
+      "variant": "rsu_30_minuti_70",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 4, punti 4-5"
+      },
+      "discriminant": "rsu_30_minuti_70",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_30_minuti_70 from Allegato 4, punti 4-5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "union_leave_rsu_organizzazioni",
+      "institute": "union_leave",
+      "variant": "rsu_organizzazioni",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 4, punto 5"
+      },
+      "discriminant": "rsu_organizzazioni",
+      "rule": "ccnl/metalmeccanica-cooperative:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_organizzazioni from Allegato 4, punto 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_aspettativa_anzianita",
+      "institute": "unpaid_leave",
+      "variant": "aspettativa_anzianita",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 11 A"
+      },
+      "discriminant": "aspettativa_anzianita",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/aspettativa_anzianita from Art. 11 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_familiare_disabile",
+      "institute": "unpaid_leave",
+      "variant": "familiare_disabile",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6 A"
+      },
+      "discriminant": "familiare_disabile",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/familiare_disabile from Art. 6 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_familiare_riabilitazione_4_mesi",
+      "institute": "unpaid_leave",
+      "variant": "familiare_riabilitazione_4_mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 12"
+      },
+      "discriminant": "familiare_riabilitazione_4_mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/familiare_riabilitazione_4_mesi from Art. 12 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_familiare_tossicodipendente",
+      "institute": "unpaid_leave",
+      "variant": "familiare_tossicodipendente",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6 B"
+      },
+      "discriminant": "familiare_tossicodipendente",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/familiare_tossicodipendente from Art. 6 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_figli_3_12_40",
+      "institute": "unpaid_leave",
+      "variant": "figli_3_12_40",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 5"
+      },
+      "discriminant": "figli_3_12_40",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/figli_3_12_40 from Art. 5 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_formazione_11_mesi",
+      "institute": "unpaid_leave",
+      "variant": "formazione_11_mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 9"
+      },
+      "discriminant": "formazione_11_mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/formazione_11_mesi from Art. 9 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_gravi_motivi_familiari",
+      "institute": "unpaid_leave",
+      "variant": "gravi_motivi_familiari",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 11 B"
+      },
+      "discriminant": "gravi_motivi_familiari",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/gravi_motivi_familiari from Art. 11 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_malattia_4_42_mesi",
+      "institute": "unpaid_leave",
+      "variant": "malattia_4_42_mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 2"
+      },
+      "discriminant": "malattia_4_42_mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/malattia_4_42_mesi from Titolo VI, art. 2 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_permesso_breve",
+      "institute": "unpaid_leave",
+      "variant": "permesso_breve",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 13"
+      },
+      "discriminant": "permesso_breve",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/permesso_breve from Art. 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_sospensione_tre_giorni",
+      "institute": "unpaid_leave",
+      "variant": "sospensione_tre_giorni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "sospensione_tre_giorni",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/sospensione_tre_giorni from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_studenti_120",
+      "institute": "unpaid_leave",
+      "variant": "studenti_120",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 8"
+      },
+      "discriminant": "studenti_120",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/studenti_120 from Art. 8 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_tossicodipendenza_3_anni",
+      "institute": "unpaid_leave",
+      "variant": "tossicodipendenza_3_anni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 12"
+      },
+      "discriminant": "tossicodipendenza_3_anni",
+      "rule": "ccnl/metalmeccanica-cooperative:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/tossicodipendenza_3_anni from Art. 12 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "violence_leave_sei_mesi_retribuiti",
+      "institute": "violence_leave",
+      "variant": "sei_mesi_retribuiti",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 12 bis"
+      },
+      "discriminant": "sei_mesi_retribuiti",
+      "rule": "ccnl/metalmeccanica-cooperative:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement violence_leave/sei_mesi_retribuiti from Art. 12 bis with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "wage_deduction_danni_10",
+      "institute": "wage_deduction",
+      "variant": "danni_10",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "danni_10",
+      "rule": "ccnl/metalmeccanica-cooperative:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement wage_deduction/danni_10 from Art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_anno_2026_230",
+      "institute": "welfare",
+      "variant": "anno_2026_230",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 17"
+      },
+      "discriminant": "anno_2026_230",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/2026_230 from Art. 17 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_anno_2027_240",
+      "institute": "welfare",
+      "variant": "anno_2027_240",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 17"
+      },
+      "discriminant": "anno_2027_240",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/2027_240 from Art. 17 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_conversione_premio_120",
+      "institute": "welfare",
+      "variant": "conversione_premio_120",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 13"
+      },
+      "discriminant": "conversione_premio_120",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/conversione_premio_120 from Allegato 13 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_non_monetario",
+      "institute": "welfare",
+      "variant": "non_monetario",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 7"
+      },
+      "discriminant": "non_monetario",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/non_monetario from Allegato 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_part_time_non_riproporzionato",
+      "institute": "welfare",
+      "variant": "part_time_non_riproporzionato",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 17"
+      },
+      "discriminant": "part_time_non_riproporzionato",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/part_time_non_riproporzionato from Art. 17 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_rimborso_familiari",
+      "institute": "welfare",
+      "variant": "rimborso_familiari",
+      "source": {
+        "document_id": "242519",
+        "section": "Allegato 7"
+      },
+      "discriminant": "rimborso_familiari",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/rimborso_familiari from Allegato 7 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_scadenza_30_giugno",
+      "institute": "welfare",
+      "variant": "scadenza_30_giugno",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 17, dichiarazione"
+      },
+      "discriminant": "scadenza_30_giugno",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/scadenza_30_giugno from Art. 17, dichiarazione with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "welfare_termine_3_mesi",
+      "institute": "welfare",
+      "variant": "termine_3_mesi",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 17"
+      },
+      "discriminant": "termine_3_mesi",
+      "rule": "ccnl/metalmeccanica-cooperative:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare/termine_3_mesi from Art. 17 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_cumulo_mansioni",
+      "institute": "worker_category",
+      "variant": "cumulo_mansioni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 6"
+      },
+      "discriminant": "cumulo_mansioni",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/cumulo_mansioni from Art. 6 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_domicilio",
+      "institute": "worker_category",
+      "variant": "domicilio",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 11, dichiarazione comune"
+      },
+      "discriminant": "domicilio",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/domicilio from Art. 11, dichiarazione comune with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_livelli_b",
+      "institute": "worker_category",
+      "variant": "livelli_b",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1.1"
+      },
+      "discriminant": "livelli_b",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/livelli_b from Art. 1.1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_livelli_d_c",
+      "institute": "worker_category",
+      "variant": "livelli_d_c",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1.1"
+      },
+      "discriminant": "livelli_d_c",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/livelli_d_c from Art. 1.1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_operaio_impiegato_quadro",
+      "institute": "worker_category",
+      "variant": "operaio_impiegato_quadro",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1"
+      },
+      "discriminant": "operaio_impiegato_quadro",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/operaio_impiegato_quadro from Art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_passaggio_mansioni",
+      "institute": "worker_category",
+      "variant": "passaggio_mansioni",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 4"
+      },
+      "discriminant": "passaggio_mansioni",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/passaggio_mansioni from Art. 4 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_progressione_impiegati",
+      "institute": "worker_category",
+      "variant": "progressione_impiegati",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1.2 B"
+      },
+      "discriminant": "progressione_impiegati",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/progressione_impiegati from Art. 1.2 B with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_progressione_operai_d2",
+      "institute": "worker_category",
+      "variant": "progressione_operai_d2",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1.2 A"
+      },
+      "discriminant": "progressione_operai_d2",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/progressione_operai_d2 from Art. 1.2 A with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_quadro_a1",
+      "institute": "worker_category",
+      "variant": "quadro_a1",
+      "source": {
+        "document_id": "242519",
+        "section": "Art. 1.1"
+      },
+      "discriminant": "quadro_a1",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/quadro_a1 from Art. 1.1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_socio_lavoratore",
+      "institute": "worker_category",
+      "variant": "socio_lavoratore",
+      "source": {
+        "document_id": "242519",
+        "section": "Premessa C"
+      },
+      "discriminant": "socio_lavoratore",
+      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine socio-lavoratore entitlement under collective agreement; collect a specific test."
+    },
+    {
+      "id": "workplace_injury_integrazione_netto",
+      "institute": "workplace_injury",
+      "variant": "integrazione_netto",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 1"
+      },
+      "discriminant": "integrazione_netto",
+      "rule": "ccnl/metalmeccanica-cooperative:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/integrazione_netto from Titolo VI, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_primo_giorno",
+      "institute": "workplace_injury",
+      "variant": "primo_giorno",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 1"
+      },
+      "discriminant": "primo_giorno",
+      "rule": "ccnl/metalmeccanica-cooperative:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/primo_giorno from Titolo VI, art. 1 with applicable inputs and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_soccorso_oltre_orario",
+      "institute": "workplace_injury",
+      "variant": "soccorso_oltre_orario",
+      "source": {
+        "document_id": "242519",
+        "section": "Titolo VI, art. 1"
+      },
+      "discriminant": "soccorso_oltre_orario",
+      "rule": "ccnl/metalmeccanica-cooperative:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/soccorso_oltre_orario from Titolo VI, art. 1 with applicable inputs and collect a variant-specific test."
+    }
+  ]
 }
