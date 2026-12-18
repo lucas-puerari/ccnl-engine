@@ -4848,7 +4848,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "890ba6e8fc1610a551bdbaa3dddea4b8522501fbf6687f96fe695771e2226925",
+    "source_hash": "42a4c67ec7623b02327bfa7ad0fad802da86ad24a8a28cf7fccd831ff394ea4b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6102,7 +6102,7 @@
                 "quote": "il lavoratore che usufruirà delle somministrazioni dei pasti e dell'alloggio corrisponderà il relativo prezzo all'azienda fornitrice"
               },
               "transformation": "The price of a lunch or dinner: the first column of the table from 1 July 2024, the second from 1 January 2026.",
-              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read by OCR, whose '4° luglio 2024' column header reads '1° luglio 2024' as in the nota a verbale below it.",
+              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (columns '1° luglio 2024' and '1° gennaio 2026'; un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read on the page image. Higher provincial prices in force are raised by at most the amounts of the nota a verbale (from 1 January 2026: 0,20 / 0,03 / 0,17): they are the caller's prices.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6135,7 +6135,7 @@
                 "quote": "il lavoratore che usufruirà delle somministrazioni dei pasti e dell'alloggio corrisponderà il relativo prezzo all'azienda fornitrice"
               },
               "transformation": "The price of a lunch or dinner: the first column of the table from 1 July 2024, the second from 1 January 2026.",
-              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read by OCR, whose '4° luglio 2024' column header reads '1° luglio 2024' as in the nota a verbale below it.",
+              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (columns '1° luglio 2024' and '1° gennaio 2026'; un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read on the page image. Higher provincial prices in force are raised by at most the amounts of the nota a verbale (from 1 January 2026: 0,20 / 0,03 / 0,17): they are the caller's prices.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6172,7 +6172,7 @@
                 "quote": "il lavoratore che usufruirà delle somministrazioni dei pasti e dell'alloggio corrisponderà il relativo prezzo all'azienda fornitrice"
               },
               "transformation": "The price of a breakfast: the first column of the table from 1 July 2024, the second from 1 January 2026.",
-              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read by OCR, whose '4° luglio 2024' column header reads '1° luglio 2024' as in the nota a verbale below it.",
+              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (columns '1° luglio 2024' and '1° gennaio 2026'; un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read on the page image. Higher provincial prices in force are raised by at most the amounts of the nota a verbale (from 1 January 2026: 0,20 / 0,03 / 0,17): they are the caller's prices.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6205,7 +6205,7 @@
                 "quote": "il lavoratore che usufruirà delle somministrazioni dei pasti e dell'alloggio corrisponderà il relativo prezzo all'azienda fornitrice"
               },
               "transformation": "The price of a breakfast: the first column of the table from 1 July 2024, the second from 1 January 2026.",
-              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read by OCR, whose '4° luglio 2024' column header reads '1° luglio 2024' as in the nota a verbale below it.",
+              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (columns '1° luglio 2024' and '1° gennaio 2026'; un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read on the page image. Higher provincial prices in force are raised by at most the amounts of the nota a verbale (from 1 January 2026: 0,20 / 0,03 / 0,17): they are the caller's prices.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6242,7 +6242,7 @@
                 "quote": "il lavoratore che usufruirà delle somministrazioni dei pasti e dell'alloggio corrisponderà il relativo prezzo all'azienda fornitrice"
               },
               "transformation": "The price of an overnight stay: the first column of the table from 1 July 2024, the second from 1 January 2026.",
-              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read by OCR, whose '4° luglio 2024' column header reads '1° luglio 2024' as in the nota a verbale below it.",
+              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (columns '1° luglio 2024' and '1° gennaio 2026'; un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read on the page image. Higher provincial prices in force are raised by at most the amounts of the nota a verbale (from 1 January 2026: 0,20 / 0,03 / 0,17): they are the caller's prices.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6275,7 +6275,7 @@
                 "quote": "il lavoratore che usufruirà delle somministrazioni dei pasti e dell'alloggio corrisponderà il relativo prezzo all'azienda fornitrice"
               },
               "transformation": "The price of an overnight stay: the first column of the table from 1 July 2024, the second from 1 January 2026.",
-              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read by OCR, whose '4° luglio 2024' column header reads '1° luglio 2024' as in the nota a verbale below it.",
+              "note": "The 2024 ipotesi is a scan without text layer: the quote and the table (columns '1° luglio 2024' and '1° gennaio 2026'; un pranzo 0,95 / 1,05; una prima colazione 0,17 / 0,19; un pernottamento 1,09 / 1,17) are read on the page image. Higher provincial prices in force are raised by at most the amounts of the nota a verbale (from 1 January 2026: 0,20 / 0,03 / 0,17): they are the caller's prices.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",

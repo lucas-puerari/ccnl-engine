@@ -102,9 +102,10 @@ def test_the_turismo_board_comes_off_the_net_only() -> None:
 
 @pytest.mark.census("turismo-federalberghi")
 def test_a_higher_provincial_price_stands_in_for_the_ccnl_one() -> None:
-    """Allegato 1 nota a verbale: a province with a higher price keeps it.
+    """Allegato 1 nota a verbale: a higher provincial price stays the price.
 
-    A lunch at 1.25 (1.05 plus the 0.20 cap): 10 x 1.25 + 10 x 0.19 = 14.40.
+    It is raised by at most 0.20 a lunch from 2026; a provincial lunch at
+    1.25 with the national breakfast: 10 x 1.25 + 10 x 0.19 = 14.40.
     """
     event = BoardTakenEvent(_DAY, meals=10, breakfasts=10, meal_price=Decimal("1.25"))
 
