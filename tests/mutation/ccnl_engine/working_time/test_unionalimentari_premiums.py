@@ -39,6 +39,8 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 
+pytestmark = pytest.mark.census("alimentari-pmi-unionalimentari")
+
 _OVERTIME = OvertimeEvent(date(2026, 3, 10), hours=Decimal(10))
 _HOLIDAY = HolidayWorkEvent(
     date(2026, 3, 19), hours=Decimal(8), kind=HolidayWorkKind.HOLIDAY

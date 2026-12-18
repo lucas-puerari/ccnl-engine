@@ -135,6 +135,7 @@ def test_ancpl_adds_the_days_too() -> None:
     assert inputs["notice_days"] == "59"
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_an_ancpl_operaio_has_a_week_from_the_day_after() -> None:
     """ANCPL art. 72: one calendar week up to three years."""
     amount, inputs = _indemnity(

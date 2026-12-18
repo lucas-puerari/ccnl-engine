@@ -23,6 +23,8 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
 
 def _base(month: int, subsector: str | None) -> Decimal | None:
     result = calculate_period(

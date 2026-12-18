@@ -1,0 +1,1986 @@
+{
+  "ccnl_id": "alimentari-pmi-unionalimentari",
+  "texts": [
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+      "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae",
+      "version": "CCNL 2024-2028, coordinato e firmato 18 marzo 2026",
+      "signed_on": "2026-03-18"
+    },
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-Unionalimentari-Confapi-Verbale-di-rettifica-28-06-25.pdf",
+      "sha256": "0ab3ecf2d31a037aa18fb77aca31c5e97a1b1015487f5b068e9ca073224b4a17",
+      "version": "Verbale di accordo 28 maggio 2025 e rettifica 6 giugno 2025",
+      "signed_on": "2025-05-28"
+    },
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-CONFAPI-definitivo-2020-2024.pdf",
+      "sha256": "854af7c917ba2bf1491d79a816f78220b378f9cb10756f954b0bd8fe3bd51278",
+      "version": "CCNL 2020-2024",
+      "signed_on": "2021-07-12"
+    },
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CONFAPI-CONTRATTO-DEFINITIVO-2016-2020.pdf",
+      "sha256": "c3a2f50016c2d659cbeaf4dddfecf7c2e352922b606a393cabea9b21c2dc7021",
+      "version": "CCNL 2016-2020",
+      "signed_on": "2016-09-16"
+    },
+    {
+      "url": "https://www.faicisl.it/attachments/article/2354/CCNL%20Piccola%20e%20media%20industria%20alimentare%202013.pdf",
+      "sha256": "55e1579703ca5cadfc56c4ae079da0820d4f760fa2812fd842a2fcd9f4e34418",
+      "version": "CCNL 2013-2016",
+      "signed_on": "2013-11-28"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "apprentice_proration",
+      "clause": "art. 14, ferie",
+      "text": 0,
+      "page": 69,
+      "quote": "La frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero.",
+      "requirement_ids": [
+        "annual_leave_apprentice_proration"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_week_22_days",
+      "clause": "art. 32",
+      "text": 0,
+      "page": 121,
+      "quote": "22 giorni lavorativi (173 ore ai fini della mensilizzazione): in caso di distribuzione",
+      "requirement_ids": [
+        "annual_leave_five_day_week_22_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term_daily_accrual",
+      "clause": "art. 8, fixed-term accrual",
+      "text": 0,
+      "page": 37,
+      "quote": "Per i rapporti di lavoro a tempo determinato, le ferie, la tredicesima e la quattordicesima",
+      "requirement_ids": [
+        "annual_leave_fixed_term_daily_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day_week_26_days",
+      "clause": "art. 32",
+      "text": 0,
+      "page": 121,
+      "quote": "26 giorni lavorativi (173 ore ai fini della mensilizzazione): in caso di distribuzione",
+      "requirement_ids": [
+        "annual_leave_six_day_week_26_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "bakery_2026_2027_levels",
+      "clause": "art. 47 panificazione",
+      "text": 0,
+      "page": 145,
+      "quote": "70,00 euro lordi decorrenti dal 01.04.2027",
+      "requirement_ids": [
+        "base_salary_bakery_2026_2027_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "non_bakery_2026_2027_levels",
+      "clause": "art. 47 minimi mensili",
+      "text": 0,
+      "page": 144,
+      "quote": "70,00 euro lordi decorrenti dal 01.01.2026",
+      "requirement_ids": [
+        "base_salary_non_bakery_2026_2027_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "trainee_only_ccnl_components",
+      "clause": "art. 9",
+      "text": 0,
+      "page": 48,
+      "quote": "per la durata del tirocinio, la retribuzione è composta unicamente dagli elementi previsti",
+      "requirement_ids": [
+        "base_salary_trainee_only_ccnl_components"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "enfea_45_or_425",
+      "clause": "art. 61.B",
+      "text": 0,
+      "page": 162,
+      "quote": "Euro 4,5/mese x lavoratore a tempo pieno",
+      "requirement_ids": [
+        "bilateral_funds_enfea_45_or_425"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_member_ear_25_euros_thirteen_months",
+      "clause": "art. 61.A",
+      "text": 0,
+      "page": 162,
+      "quote": "Euro 25,00 lordi, mensili per tredici mensilità.",
+      "requirement_ids": [
+        "bilateral_funds_non_member_ear_25_euros_thirteen_months"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "opnc_15_or_05",
+      "clause": "art. 61.B",
+      "text": 0,
+      "page": 162,
+      "quote": "Euro 1,5/mese x lavoratore di azienda priva di RLS",
+      "requirement_ids": [
+        "bilateral_funds_opnc_15_or_05"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "agency_workers_company_bonus",
+      "clause": "art. 8 bis, premio per obiettivi",
+      "text": 0,
+      "page": 39,
+      "quote": "Per i lavoratori assunti con contratto di somministrazione, il premio per obiettivi matura",
+      "requirement_ids": [
+        "bonus_agency_workers_company_bonus"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "daily_by_level",
+      "clause": "art. 52",
+      "text": 0,
+      "page": 148,
+      "quote": "per ogni giornata di effettiva presenza pari a:",
+      "requirement_ids": [
+        "cash_handling_daily_by_level"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "salespeople_daily_rates",
+      "clause": "art. 67",
+      "text": 0,
+      "page": 169,
+      "quote": "1° cat./3° liv 4,91",
+      "requirement_ids": [
+        "cash_handling_salespeople_daily_rates"
+      ]
+    },
+    {
+      "id": "contingency_pay",
+      "variant": "bakery_levels",
+      "clause": "art. 47 bis",
+      "text": 0,
+      "page": 145,
+      "quote": "ART. 47 BIS - INDENNITÀ DI CONTINGENZA PANIFICAZIONE",
+      "requirement_ids": [
+        "contingency_pay_bakery_levels"
+      ]
+    },
+    {
+      "id": "contingency_pay",
+      "variant": "non_bakery_levels",
+      "clause": "art. 46",
+      "text": 0,
+      "page": 143,
+      "quote": "Quadri 546,43",
+      "requirement_ids": [
+        "contingency_pay_non_bakery_levels"
+      ]
+    },
+    {
+      "id": "damage_withholding",
+      "variant": "maximum_ten_percent_net",
+      "clause": "art. 55",
+      "text": 0,
+      "page": 156,
+      "quote": "non superiori al 10% della retribuzione",
+      "requirement_ids": [
+        "damage_withholding_maximum_ten_percent_net"
+      ]
+    },
+    {
+      "id": "disciplinary_withholding",
+      "variant": "maximum_three_hours",
+      "clause": "art. 56",
+      "text": 0,
+      "page": 156,
+      "quote": "multa non superiore all'importo di 3 ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_withholding_maximum_three_hours"
+      ]
+    },
+    {
+      "id": "discomfort_allowance",
+      "variant": "cold_below_five_6_percent",
+      "clause": "art. 51",
+      "text": 0,
+      "page": 148,
+      "quote": "percentuale pari al 6% della paga base oraria.",
+      "requirement_ids": [
+        "discomfort_allowance_cold_below_five_6_percent"
+      ]
+    },
+    {
+      "id": "discomfort_allowance",
+      "variant": "heat_above_thirty_eight_6_percent",
+      "clause": "art. 51",
+      "text": 0,
+      "page": 148,
+      "quote": "percentuale pari al 6% della paga base oraria.",
+      "requirement_ids": [
+        "discomfort_allowance_heat_above_thirty_eight_6_percent"
+      ]
+    },
+    {
+      "id": "discomfort_allowance",
+      "variant": "humidity_above_ninety_five_6_percent",
+      "clause": "art. 51",
+      "text": 0,
+      "page": 148,
+      "quote": "percentuale pari al 6% della paga base oraria.",
+      "requirement_ids": [
+        "discomfort_allowance_humidity_above_ninety_five_6_percent"
+      ]
+    },
+    {
+      "id": "education_leave",
+      "variant": "adult_literacy_250_hours",
+      "clause": "art. 42",
+      "text": 0,
+      "page": 138,
+      "quote": "pro-capite nel triennio è elevato a 250 ore.",
+      "requirement_ids": [
+        "education_leave_adult_literacy_250_hours"
+      ]
+    },
+    {
+      "id": "education_leave",
+      "variant": "exam_days_and_two_prior",
+      "clause": "art. 41",
+      "text": 0,
+      "page": 135,
+      "quote": "permessi retribuiti per tutti i giorni di esame",
+      "requirement_ids": [
+        "education_leave_exam_days_and_two_prior"
+      ]
+    },
+    {
+      "id": "education_leave",
+      "variant": "outside_hours_training_normal_pay",
+      "clause": "art. 42, nota",
+      "text": 0,
+      "page": 138,
+      "quote": "tali ore verranno retribuite a regime ordinario.",
+      "requirement_ids": [
+        "education_leave_outside_hours_training_normal_pay"
+      ]
+    },
+    {
+      "id": "education_leave",
+      "variant": "study_150_hours_2026",
+      "clause": "art. 42 from September 2026",
+      "text": 0,
+      "page": 137,
+      "quote": "nella misura massima di 150 ore triennali",
+      "requirement_ids": [
+        "education_leave_study_150_hours_2026"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "bereavement_four_days",
+      "clause": "art. 13.1",
+      "text": 0,
+      "page": 55,
+      "quote": "quattro giorni complessivi di permesso retribuito all'anno",
+      "requirement_ids": [
+        "family_leave_bereavement_four_days"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "birth_one_paid_day",
+      "clause": "art. 13.2.B",
+      "text": 0,
+      "page": 57,
+      "quote": "Al lavoratore padre è concesso un giorno di permesso retribuito",
+      "requirement_ids": [
+        "family_leave_birth_one_paid_day"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "child_illness_age_three_to_twelve",
+      "clause": "art. 13.2.C",
+      "text": 0,
+      "page": 58,
+      "quote": "di cui un giorno retribuito e i restanti non retribuiti",
+      "requirement_ids": [
+        "family_leave_child_illness_age_three_to_twelve"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "child_severe_illness_two_days",
+      "clause": "art. 13.1",
+      "text": 0,
+      "page": 56,
+      "quote": "ulteriori due giorni complessivi di",
+      "requirement_ids": [
+        "family_leave_child_severe_illness_two_days"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "disabled_relative_30_percent_up_to_24_hours",
+      "clause": "art. 38",
+      "text": 0,
+      "page": 133,
+      "quote": "permessi retribuiti in",
+      "requirement_ids": [
+        "family_leave_disabled_relative_30_percent_up_to_24_hours"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "elderly_parent_twelve_hours",
+      "clause": "art. 13.2.F bis",
+      "text": 0,
+      "page": 60,
+      "quote": "tre mezze giornate di permesso retribuito all'anno (per un totale di 12 ore annue)",
+      "requirement_ids": [
+        "family_leave_elderly_parent_twelve_hours"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "large_company_extra_day",
+      "clause": "art. 13.1",
+      "text": 0,
+      "page": 56,
+      "quote": "giorni di cui al comma precedente, abbia usato tutte le ore di riduzione dell'orario",
+      "requirement_ids": [
+        "family_leave_large_company_extra_day"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "nursery_insertion_eight_hours",
+      "clause": "art. 13.2.A quater",
+      "text": 0,
+      "page": 57,
+      "quote": "potrà usufruire di permessi retribuiti fino ad un massimo di 8 ore",
+      "requirement_ids": [
+        "family_leave_nursery_insertion_eight_hours"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "bakery_sunday_thirty_percent",
+      "clause": "art. 24 panificazione",
+      "text": 0,
+      "page": 101,
+      "quote": "retribuite con la maggiorazione del 30% sulla retribuzione normale.",
+      "requirement_ids": [
+        "flexibility_bakery_sunday_thirty_percent"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "collective_first_85_hours_20_percent",
+      "clause": "art. 24.1",
+      "text": 0,
+      "page": 100,
+      "quote": "del 20% per le prime 85 ore e del 25% per le ore successive",
+      "requirement_ids": [
+        "flexibility_collective_first_85_hours_20_percent"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "individual_25_percent",
+      "clause": "art. 24.2",
+      "text": 0,
+      "page": 102,
+      "quote": "pari al 25%.",
+      "requirement_ids": [
+        "flexibility_individual_25_percent"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "parent_25_percent_over_forty",
+      "clause": "art. 24.2 bis",
+      "text": 0,
+      "page": 102,
+      "quote": "pari al 25%",
+      "requirement_ids": [
+        "flexibility_parent_25_percent_over_forty"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "fixed_term_daily_accrual",
+      "clause": "art. 8, fixed-term accrual",
+      "text": 0,
+      "page": 37,
+      "quote": "Per i rapporti di lavoro a tempo determinato, le ferie, la tredicesima e la quattordicesima",
+      "requirement_ids": [
+        "fourteenth_month_fixed_term_daily_accrual"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "monthly_normal_pay",
+      "clause": "art. 49",
+      "text": 0,
+      "page": 146,
+      "quote": "una quattordicesima mensilità pari alla retribuzione normale mensile",
+      "requirement_ids": [
+        "fourteenth_month_monthly_normal_pay"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "salesperson_base_contingency_seniority",
+      "clause": "art. 49, viaggiatore",
+      "text": 0,
+      "page": 146,
+      "quote": "sarà computata sul minimo",
+      "requirement_ids": [
+        "fourteenth_month_salesperson_base_contingency_seniority"
+      ]
+    },
+    {
+      "id": "guarantee_element",
+      "variant": "bakery_no_second_level_2026_2027",
+      "clause": "art. 53, panificazione",
+      "text": 0,
+      "page": 154,
+      "quote": "in sostituzione del premio per obiettivi",
+      "requirement_ids": [
+        "guarantee_element_bakery_no_second_level_2026_2027"
+      ]
+    },
+    {
+      "id": "guarantee_element",
+      "variant": "no_second_level_2026_2027",
+      "clause": "art. 53, elemento garanzia retributiva",
+      "text": 0,
+      "page": 153,
+      "quote": "sono erogati per 12 mensilità",
+      "requirement_ids": [
+        "guarantee_element_no_second_level_2026_2027"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "enfea_salute_ten_monthly",
+      "clause": "art. 61.C",
+      "text": 0,
+      "page": 163,
+      "quote": "euro 120,00 anno (Euro 10,00",
+      "requirement_ids": [
+        "health_fund_enfea_salute_ten_monthly"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "availability_25_percent",
+      "clause": "art. 16.2, indennità di disponibilità",
+      "text": 0,
+      "page": 84,
+      "quote": "l'importo dell'indennità mensile di disponibilità è determinato nel 25%",
+      "requirement_ids": [
+        "intermittent_work_availability_25_percent"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "prorated_work_and_leave",
+      "clause": "art. 16.4",
+      "text": 0,
+      "page": 85,
+      "quote": "riproporzionato, in ragione della prestazione lavorativa effettivamente eseguita",
+      "requirement_ids": [
+        "intermittent_work_prorated_work_and_leave"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "weekend_only_if_called",
+      "clause": "art. 16.3",
+      "text": 0,
+      "page": 85,
+      "quote": "corrisposta al prestatore di lavoro solo in caso di effettiva chiamata da parte dell'azienda.",
+      "requirement_ids": [
+        "intermittent_work_weekend_only_if_called"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "abolished_holidays_32_hours",
+      "clause": "art. 31, festività abolite",
+      "text": 0,
+      "page": 120,
+      "quote": "i lavoratori fruiscono di 32 ore di permessi individuali retribuiti.",
+      "requirement_ids": [
+        "leave_abolished_holidays_32_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "bakery_flexibility_nine_hours",
+      "clause": "art. 24 panificazione",
+      "text": 0,
+      "page": 101,
+      "quote": "ulteriori 9 ore di permessi retribuiti annuali",
+      "requirement_ids": [
+        "leave_bakery_flexibility_nine_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "cig_ordinary_hours_proration",
+      "clause": "art. 28",
+      "text": 0,
+      "page": 106,
+      "quote": "esclusivamente in proporzione alle ore di lavoro ordinario effettivamente prestate.",
+      "requirement_ids": [
+        "leave_cig_ordinary_hours_proration"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "fixed_term_rol_ex_holidays_accrual",
+      "clause": "art. 8, fixed-term accrual",
+      "text": 0,
+      "page": 37,
+      "quote": "Tale sistema sarà applicato anche per calcolare il trattamento economico dei ratei",
+      "requirement_ids": [
+        "leave_fixed_term_rol_ex_holidays_accrual"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_day_workers_76_hours",
+      "clause": "art. 25.A",
+      "text": 0,
+      "page": 103,
+      "quote": "c - 76 ore dal 1.6.1995",
+      "requirement_ids": [
+        "leave_rol_day_workers_76_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_maternity_and_paid_absences",
+      "clause": "art. 25",
+      "text": 0,
+      "page": 103,
+      "quote": "maturando anche per le",
+      "requirement_ids": [
+        "leave_rol_maternity_and_paid_absences"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_rotating_3x6_2027_104_hours",
+      "clause": "art. 25.B",
+      "text": 0,
+      "page": 103,
+      "quote": "104 ore dal 1.1.2027",
+      "requirement_ids": [
+        "leave_rol_rotating_3x6_2027_104_hours"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_rotating_3x7_2027_100_hours",
+      "clause": "art. 25.C",
+      "text": 0,
+      "page": 103,
+      "quote": "100 ore dal 1.1.2027",
+      "requirement_ids": [
+        "leave_rol_rotating_3x7_2027_100_hours"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_calendar_days",
+      "clause": "art. 33",
+      "text": 0,
+      "page": 122,
+      "quote": "compete un periodo di congedo di 15 giorni consecutivi di",
+      "requirement_ids": [
+        "marriage_leave_fifteen_calendar_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "first_five_months_full_net",
+      "clause": "art. 12",
+      "text": 0,
+      "page": 55,
+      "quote": "fino a raggiungere il 100% della retribuzione mensile di",
+      "requirement_ids": [
+        "maternity_first_five_months_full_net"
+      ]
+    },
+    {
+      "id": "meal_break",
+      "variant": "no_break_production_65_percent",
+      "clause": "art. 27",
+      "text": 0,
+      "page": 106,
+      "quote": "una maggiorazione del 6,50 per cento",
+      "requirement_ids": [
+        "meal_break_no_break_production_65_percent"
+      ]
+    },
+    {
+      "id": "meal_break",
+      "variant": "paid_half_hour_women_minors",
+      "clause": "art. 27",
+      "text": 0,
+      "page": 105,
+      "quote": "computata ai fini",
+      "requirement_ids": [
+        "meal_break_paid_half_hour_women_minors"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_bakery_21_to_04",
+      "clause": "art. 29, panificazione",
+      "text": 0,
+      "page": 119,
+      "quote": "5) Lavoro notturno (inteso per tale quello prestato dalle 21.00 alle 4.00)* 65% 65%",
+      "requirement_ids": [
+        "night_work_table_bakery_21_to_04"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_carni_dolciari_general",
+      "clause": "art. 29, carni dolciari etc",
+      "text": 0,
+      "page": 109,
+      "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turni 40% 40% 40%",
+      "requirement_ids": [
+        "night_work_table_carni_dolciari_general"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_conserve_ittiche",
+      "clause": "art. 29, conserve ittiche",
+      "text": 0,
+      "page": 117,
+      "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turni 35% 35% 40%",
+      "requirement_ids": [
+        "night_work_table_conserve_ittiche"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_conserve_vegetali_night_holiday",
+      "clause": "art. 29, conserve vegetali",
+      "text": 0,
+      "page": 114,
+      "quote": "10) Lavoro notturno festivo 45% 45% 45%",
+      "requirement_ids": [
+        "night_work_table_conserve_vegetali_night_holiday"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_distillatori_categories",
+      "clause": "art. 29, distillatori",
+      "text": 0,
+      "page": 113,
+      "quote": "55% _ 50%",
+      "requirement_ids": [
+        "night_work_table_distillatori_categories"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_industrie_varie",
+      "clause": "art. 29, industrie alimentari varie",
+      "text": 0,
+      "page": 115,
+      "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turi 50% 50% 50%",
+      "requirement_ids": [
+        "night_work_table_industrie_varie"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_mugnai_pastai",
+      "clause": "art. 29, mugnai pastai",
+      "text": 0,
+      "page": 116,
+      "quote": "5) Lavoro notturno non compreso in turni 40% 40% 50%",
+      "requirement_ids": [
+        "night_work_table_mugnai_pastai"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "table_risiera",
+      "clause": "art. 29, risiera",
+      "text": 0,
+      "page": 117,
+      "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in tumi 45% 45% 45%",
+      "requirement_ids": [
+        "night_work_table_risiera"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_over_48_hours_15_percent",
+      "clause": "art. 22",
+      "text": 0,
+      "page": 97,
+      "quote": "Le ore",
+      "requirement_ids": [
+        "overtime_discontinuous_over_48_hours_15_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "microflex_over_forty_weekly_hours",
+      "clause": "art. 23, microflessibilità",
+      "text": 0,
+      "page": 98,
+      "quote": "sarà conteggiato come straordinario in caso di superamento su base settimanale delle 40 ore",
+      "requirement_ids": [
+        "overtime_microflex_over_forty_weekly_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_over_forty_hours",
+      "clause": "art. 29",
+      "text": 0,
+      "page": 106,
+      "quote": "È considerato straordinario il lavoro prestato oltre la quarantesima ora settimanale",
+      "requirement_ids": [
+        "overtime_ordinary_over_forty_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "table_avicoli_saturday",
+      "clause": "art. 29, avicoli",
+      "text": 0,
+      "page": 118,
+      "quote": "5) Lavoro eseguito il sabato o il sesto giorno 65% 65% 65%",
+      "requirement_ids": [
+        "overtime_table_avicoli_saturday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "table_birra_malto_saturday",
+      "clause": "art. 29, birra malto",
+      "text": 0,
+      "page": 114,
+      "quote": "10) Lavoro effettuato il sabato o il sesto giorno 50% 50% 50%",
+      "requirement_ids": [
+        "overtime_table_birra_malto_saturday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "table_carni_dolciari_general",
+      "clause": "art. 29, carni dolciari etc",
+      "text": 0,
+      "page": 110,
+      "quote": "1) Lavoro oltre le 40 ore settimanali diurno 45% 45% 45%",
+      "requirement_ids": [
+        "overtime_table_carni_dolciari_general"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly_four_hour_minimum",
+      "clause": "art. 13.2.A bis",
+      "text": 0,
+      "page": 57,
+      "quote": "4ore giornaliere, previa comunicazione",
+      "requirement_ids": [
+        "parental_leave_hourly_four_hour_minimum"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_2_day_notice_20_percent",
+      "clause": "art. 10, clausole elastiche",
+      "text": 0,
+      "page": 50,
+      "quote": "20% della retribuzione oraria, calcolata con i criteri di cui all'art. 29",
+      "requirement_ids": [
+        "part_time_elastic_2_day_notice_20_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_5_day_notice_15_percent",
+      "clause": "art. 10, clausole elastiche",
+      "text": 0,
+      "page": 50,
+      "quote": "15% della retribuzione oraria, calcolata con i criteri di cui all'art. 29",
+      "requirement_ids": [
+        "part_time_elastic_5_day_notice_15_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_pay",
+      "clause": "art. 10",
+      "text": 0,
+      "page": 49,
+      "quote": "con l'applicazione del",
+      "requirement_ids": [
+        "part_time_proportional_pay"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_above_size_band_30",
+      "clause": "art. 10, prestazioni supplementari",
+      "text": 0,
+      "page": 53,
+      "quote": "In tal caso il lavoro supplementare è compensato con una maggiorazione del 30%",
+      "requirement_ids": [
+        "part_time_supplementary_above_size_band_30"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_within_size_band_15",
+      "clause": "art. 10, prestazioni supplementari",
+      "text": 0,
+      "page": 53,
+      "quote": "In tali casi il lavoro supplementare è compensato con una maggiorazione del 15%",
+      "requirement_ids": [
+        "part_time_supplementary_within_size_band_15"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fondapi_employer_2027_150_percent",
+      "clause": "art. 60",
+      "text": 0,
+      "page": 161,
+      "quote": "dal 1.1,2027 all'1,50%.",
+      "requirement_ids": [
+        "pension_fund_fondapi_employer_2027_150_percent"
+      ]
+    },
+    {
+      "id": "production_bonus",
+      "variant": "bakery_national_fixed",
+      "clause": "art. 53, panificazione",
+      "text": 0,
+      "page": 153,
+      "quote": "Il premio di produzione nazionale è determinato in cifra",
+      "requirement_ids": [
+        "production_bonus_bakery_national_fixed"
+      ]
+    },
+    {
+      "id": "sales_commission",
+      "variant": "completed_deals_and_indirect_deals",
+      "clause": "art. 64",
+      "text": 0,
+      "page": 168,
+      "quote": "La provvigione è dovuta anche sugli affari conclusi",
+      "requirement_ids": [
+        "sales_commission_completed_deals_and_indirect_deals"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "apprentice_one_third_service",
+      "clause": "art. 14, aumenti periodici",
+      "text": 0,
+      "page": 63,
+      "quote": "viene considerata per un periodo equivalente ad un terzo",
+      "requirement_ids": [
+        "seniority_increments_apprentice_one_third_service"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "bakery_five_biennia_fixed",
+      "clause": "art. 50, panificazione",
+      "text": 0,
+      "page": 147,
+      "quote": "cinque aumenti biennali di",
+      "requirement_ids": [
+        "seniority_increments_bakery_five_biennia_fixed"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "non_bakery_five_biennia",
+      "clause": "art. 50",
+      "text": 0,
+      "page": 146,
+      "quote": "un massimo di 5",
+      "requirement_ids": [
+        "seniority_increments_non_bakery_five_biennia"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_sixty_percent_six_months",
+      "clause": "art. 14, malattia",
+      "text": 0,
+      "page": 69,
+      "quote": "percentuale di cui sopra viene incrementata al 60%.",
+      "requirement_ids": [
+        "sickness_apprentice_sixty_percent_six_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "bakery_first_three_days_full",
+      "clause": "art. 36, panificazione",
+      "text": 0,
+      "page": 129,
+      "quote": "il 100% della paga globale come se lavorasse.",
+      "requirement_ids": [
+        "sickness_bakery_first_three_days_full"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "bakery_ten_year_tiers",
+      "clause": "art. 36, panificazione",
+      "text": 0,
+      "page": 129,
+      "quote": "nel caso di anzianità di servizio oltre 10 anni,",
+      "requirement_ids": [
+        "sickness_bakery_ten_year_tiers"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disabled_extra_90_days_unpaid",
+      "clause": "art. 36, nota a verbale",
+      "text": 0,
+      "page": 127,
+      "quote": "sono aumentati di 90 giorni.",
+      "requirement_ids": [
+        "sickness_disabled_extra_90_days_unpaid"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_four_month_cap",
+      "clause": "art. 36, prima nota",
+      "text": 0,
+      "page": 128,
+      "quote": "limitata al periodo massimo di 4 mesi",
+      "requirement_ids": [
+        "sickness_fixed_term_four_month_cap"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "full_net_180_half_185",
+      "clause": "art. 36, trattamento economico",
+      "text": 0,
+      "page": 128,
+      "quote": "raggiungere il 100% o il 50% della retribuzione normale netta.",
+      "requirement_ids": [
+        "sickness_full_net_180_half_185"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary_180_or_365_days",
+      "clause": "art. 36, conservazione",
+      "text": 0,
+      "page": 126,
+      "quote": "a) anzianità fino a 5 anni compiuti: 180 giorni di calendario;",
+      "requirement_ids": [
+        "sickness_ordinary_180_or_365_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "vertical_part_time_comporto",
+      "clause": "art. 10, non-discrimination",
+      "text": 0,
+      "page": 54,
+      "quote": "la durata del periodo di conservazione del posto di lavoro in caso di malattia si intende",
+      "requirement_ids": [
+        "sickness_vertical_part_time_comporto"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "bakery_bread_sunday_90_percent",
+      "clause": "art. 29, panificazione",
+      "text": 0,
+      "page": 119,
+      "quote": "3) Lavoro domenicale (personale addetto alla produzione,",
+      "requirement_ids": [
+        "sunday_holiday_bakery_bread_sunday_90_percent"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "saint_francis_october_four",
+      "clause": "Verbale 18 marzo 2026; art. 31",
+      "text": 0,
+      "page": 1,
+      "quote": "convengono di recepire la suddetta festività all’interno dell’ART. 31 - GIORNI FESTIVI del",
+      "requirement_ids": [
+        "sunday_holiday_saint_francis_october_four"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_coincidence_one_twenty_sixth",
+      "clause": "art. 31",
+      "text": 0,
+      "page": 120,
+      "quote": "pari ad 1/26° della retribuzione normale di fatto.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_coincidence_one_twenty_sixth"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "table_acque_minerali_categories",
+      "clause": "art. 29, acque minerali",
+      "text": 0,
+      "page": 112,
+      "quote": "48% 48% 65%",
+      "requirement_ids": [
+        "sunday_holiday_table_acque_minerali_categories"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "table_vini_liquori_category",
+      "clause": "art. 29, vini liquori",
+      "text": 0,
+      "page": 110,
+      "quote": "4) Lavoro eseguito nelle festività nazionali e infrasettimanali 50% 65% 65%",
+      "requirement_ids": [
+        "sunday_holiday_table_vini_liquori_category"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end_fifteen_days",
+      "clause": "art. 14, disciplina generale",
+      "text": 0,
+      "page": 62,
+      "quote": "di 15 giorni. Nel periodo di preavviso",
+      "requirement_ids": [
+        "termination_notice_apprentice_end_fifteen_days"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_levels_and_seniority",
+      "clause": "art. 58",
+      "text": 0,
+      "page": 159,
+      "quote": "Fino a 4 anni 2 mesi*** 1 mese** 1/2 mese***",
+      "requirement_ids": [
+        "termination_notice_impiegati_levels_and_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_five_and_ten_year_bands",
+      "clause": "art. 58",
+      "text": 0,
+      "page": 159,
+      "quote": "6 giorni (40 ore) fino al 5° anno",
+      "requirement_ids": [
+        "termination_notice_operai_five_and_ten_year_bands"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_no_notice",
+      "clause": "art. 7, probation",
+      "text": 0,
+      "page": 33,
+      "quote": "Durante il periodo di prova ciascuna delle Parti può, in qualsiasi momento, risolvere il",
+      "requirement_ids": [
+        "termination_notice_probation_no_notice"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_70_percent",
+      "clause": "art. 59",
+      "text": 0,
+      "page": 160,
+      "quote": "70% del T.F.R. maturato",
+      "requirement_ids": [
+        "termination_tfr_advance_70_percent"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_elements",
+      "clause": "art. 59",
+      "text": 0,
+      "page": 160,
+      "quote": "Gli istituti da prendere a base per la determinazione annua",
+      "requirement_ids": [
+        "termination_tfr_included_elements"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fixed_term_daily_accrual",
+      "clause": "art. 8, fixed-term accrual",
+      "text": 0,
+      "page": 37,
+      "quote": "Per i rapporti di lavoro a tempo determinato, le ferie, la tredicesima e la quattordicesima",
+      "requirement_ids": [
+        "thirteenth_month_fixed_term_daily_accrual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "monthly_normal_pay",
+      "clause": "art. 48",
+      "text": 0,
+      "page": 146,
+      "quote": "una tredicesima mensilità pari alla retribuzione normale mensile",
+      "requirement_ids": [
+        "thirteenth_month_monthly_normal_pay"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "avian_200_or_100_hours",
+      "clause": "art. 35, avicoli",
+      "text": 0,
+      "page": 124,
+      "quote": "pari a 200 o 100 ore di normale",
+      "requirement_ids": [
+        "transfer_allowance_avian_200_or_100_hours"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "with_family_one_month",
+      "clause": "art. 35",
+      "text": 0,
+      "page": 124,
+      "quote": "una indennità pari ad una mensilità di retribuzione",
+      "requirement_ids": [
+        "transfer_allowance_with_family_one_month"
+      ]
+    },
+    {
+      "id": "transfer_allowance",
+      "variant": "without_family_half_month",
+      "clause": "art. 35",
+      "text": 0,
+      "page": 124,
+      "quote": "a mezza mensilità se non avente carichi di famiglia",
+      "requirement_ids": [
+        "transfer_allowance_without_family_half_month"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "salespeople_fixed_per_diem_half_wage",
+      "clause": "art. 69",
+      "text": 0,
+      "page": 169,
+      "quote": "costituirà ad ogni effetto per il 50% parte",
+      "requirement_ids": [
+        "travel_allowance_salespeople_fixed_per_diem_half_wage"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "salespeople_no_trip_two_fifths",
+      "clause": "art. 69",
+      "text": 0,
+      "page": 169,
+      "quote": "nella misura di",
+      "requirement_ids": [
+        "travel_allowance_salespeople_no_trip_two_fifths"
+      ]
+    },
+    {
+      "id": "travel_pay",
+      "variant": "travel_normal_hours_100_percent",
+      "clause": "art. 34",
+      "text": 0,
+      "page": 123,
+      "quote": "da retribuire al 100% della retribuzione normale",
+      "requirement_ids": [
+        "travel_pay_travel_normal_hours_100_percent"
+      ]
+    },
+    {
+      "id": "travel_pay",
+      "variant": "travel_outside_normal_hours_65_percent",
+      "clause": "art. 34",
+      "text": 0,
+      "page": 123,
+      "quote": "sono quelle non coincidenti con il normale orario di lavoro.",
+      "requirement_ids": [
+        "travel_pay_travel_outside_normal_hours_65_percent"
+      ]
+    },
+    {
+      "id": "union_contributions",
+      "variant": "delegated_085_percent",
+      "clause": "art. 5, versamento contributi sindacali",
+      "text": 0,
+      "page": 27,
+      "quote": "Per le deleghe esistenti e per quelle future il valore del contributo è fissato nello 0,85%",
+      "requirement_ids": [
+        "union_contributions_delegated_085_percent"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly_10_or_6_hours",
+      "clause": "art. 5, assemblea",
+      "text": 0,
+      "page": 25,
+      "quote": "Lo svolgimento delle assemblee durante l'orario di lavoro è limitato a 10 ore l'anno,",
+      "requirement_ids": [
+        "union_leave_assembly_10_or_6_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsu_paid_permits",
+      "clause": "art. 5, permessi per cariche sindacali",
+      "text": 0,
+      "page": 27,
+      "quote": "I permessi sindacali retribuiti spettanti alla RSU, comprensivi di quanto già previsto per i",
+      "requirement_ids": [
+        "union_leave_rsu_paid_permits"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "safety_delegate_forty_hours",
+      "clause": "art. 62.5",
+      "text": 0,
+      "page": 165,
+      "quote": "40 ore annue di permessi",
+      "requirement_ids": [
+        "union_leave_safety_delegate_forty_hours"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_education_training_10_percent",
+      "clause": "art. 14, apprenticeship qualification",
+      "text": 0,
+      "page": 63,
+      "quote": "una retribuzione pari al",
+      "requirement_ids": [
+        "worker_category_apprentice_education_training_10_percent"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_paid_training_80_hours",
+      "clause": "art. 14, formazione",
+      "text": 0,
+      "page": 66,
+      "quote": "La formazione professionalizzante sarà non inferiore a 80 ore medie annue retribuite",
+      "requirement_ids": [
+        "worker_category_apprentice_paid_training_80_hours"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_professionalizing_levels",
+      "clause": "art. 14.2",
+      "text": 0,
+      "page": 64,
+      "quote": "La durata massima del periodo di apprendistato, espressa in mesi di calendario",
+      "requirement_ids": [
+        "worker_category_apprentice_professionalizing_levels"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "bakery_apprentice_three_pay_phases",
+      "clause": "art. 14, panificazione trattamento economico",
+      "text": 0,
+      "page": 71,
+      "quote": "per il primo periodo della tabella sottoindicata: due livelli inferiori rispetto a quello di",
+      "requirement_ids": [
+        "worker_category_bakery_apprentice_three_pay_phases"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_duties_absence_twenty_days",
+      "clause": "art. 21",
+      "text": 0,
+      "page": 96,
+      "quote": "in tal caso il compenso di cui sopra spetterà dopo venti giorni",
+      "requirement_ids": [
+        "worker_category_higher_duties_absence_twenty_days"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_duties_three_months",
+      "clause": "art. 21",
+      "text": 0,
+      "page": 96,
+      "quote": "dovrà essere corrisposto un compenso di importo pari alla differenza",
+      "requirement_ids": [
+        "worker_category_higher_duties_three_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_8_to_7_after_six_months",
+      "clause": "art. 18, livello 7",
+      "text": 0,
+      "page": 90,
+      "quote": "che passano dall'8° al 7° livello dopo 6 mesi di",
+      "requirement_ids": [
+        "worker_category_level_8_to_7_after_six_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "polyfunctional_company_allowance",
+      "clause": "art. 18, polifunzionalità",
+      "text": 0,
+      "page": 93,
+      "quote": "nell'ambito di un importo massimo pari al 50% del differenziale economico",
+      "requirement_ids": [
+        "worker_category_polyfunctional_company_allowance"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "seasonal_level_8_to_7",
+      "clause": "art. 8, stagionali",
+      "text": 0,
+      "page": 37,
+      "quote": "I lavoratori addetti alle attività stagionali di cui alla normativa vigente, passeranno dall'8° al",
+      "requirement_ids": [
+        "worker_category_seasonal_level_8_to_7"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "trainee_levels_and_seniority",
+      "clause": "art. 9",
+      "text": 0,
+      "page": 48,
+      "quote": "AI fine di agevolarne l'inserimento nelle realtà produttive, i lavoratori privi di esperienza",
+      "requirement_ids": [
+        "worker_category_trainee_levels_and_seniority"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "bakery_40_hours_six_days",
+      "clause": "art. 23, panificazione",
+      "text": 0,
+      "page": 100,
+      "quote": "Ai soli fini contrattuali l'orario di lavoro settimanale è fissato in 40 ore e articolato su sei giorni.",
+      "requirement_ids": [
+        "working_time_bakery_40_hours_six_days"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "general_39_hours_and_rol_offset",
+      "clause": "art. 23",
+      "text": 0,
+      "page": 97,
+      "quote": "la prestazione normale dei lavoratori giornalieri non",
+      "requirement_ids": [
+        "working_time_general_39_hours_and_rol_offset"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "interruptions_up_to_fifty_minutes",
+      "clause": "art. 28",
+      "text": 0,
+      "page": 106,
+      "quote": "non superino i 50 minuti nella giornata.",
+      "requirement_ids": [
+        "working_time_interruptions_up_to_fifty_minutes"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice_inail_full_topup",
+      "clause": "art. 14, infortunio",
+      "text": 0,
+      "page": 70,
+      "quote": "In caso di infortunio sul lavoro l'azienda integrerà il trattamento INAIL fino al 100%",
+      "requirement_ids": [
+        "workplace_injury_apprentice_inail_full_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_net_inail_topup",
+      "clause": "art. 37",
+      "text": 0,
+      "page": 132,
+      "quote": "fino al raggiungimento del normale trattamento economico",
+      "requirement_ids": [
+        "workplace_injury_full_net_inail_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "salespeople_death_or_invalidity_capital",
+      "clause": "art. 68",
+      "text": 0,
+      "page": 169,
+      "quote": "per morte: euro 35.000,00 elevati a euro 38.000,00 dal 1° gennaio 2022;",
+      "requirement_ids": [
+        "workplace_injury_salespeople_death_or_invalidity_capital"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "apprenticeship_training_forms",
+      "clause": "art. 14, allegato formativo, pp. 72-80",
+      "text": 0,
+      "page": 73,
+      "quote": "SEGUE ALLEGATO",
+      "reason": "Profiles, training plan templates and signature fields; no additional pay amount beyond the paid-training entitlement in art. 14."
+    },
+    {
+      "institute": "apprenticeship_training_forms",
+      "clause": "art. 14, pp. 81-83",
+      "text": 0,
+      "page": 81,
+      "quote": "NOTE APPLICATIVE",
+      "reason": "Explanatory notes, training attestation forms and tutor fields, not independent payable amounts."
+    },
+    {
+      "institute": "apprenticeship_training_procedures",
+      "clause": "art. 14, pp. 61-70, except separately listed pay rules",
+      "text": 0,
+      "page": 61,
+      "quote": "NORME GENERALI",
+      "reason": "Age, quotas, tutor, training curricula, and document procedures do not create independent payroll amounts; paid training and apprentice rates listed separately."
+    },
+    {
+      "institute": "back_matter",
+      "clause": "pp. 191-192",
+      "text": 0,
+      "page": 191,
+      "quote": "LEGGI E ACCORDI",
+      "reason": "Directory of websites and contact details, not a payroll entitlement."
+    },
+    {
+      "institute": "classification_declaratories",
+      "clause": "art. 18, pp. 91-95",
+      "text": 0,
+      "page": 91,
+      "quote": "5° Livello (ex impiegati - ex operai - viaggiatori o piazzisti)",
+      "reason": "Occupational descriptions alone are classification guidance; salary and payable level changes are inventoried separately."
+    },
+    {
+      "institute": "company_level_bargaining",
+      "clause": "art. 53, pp. 149-150",
+      "text": 0,
+      "page": 149,
+      "quote": "Partecipazione alla Governance",
+      "reason": "Negotiation and governance provisions alone do not set a national amount; the element of guarantee must be examined in the following pages."
+    },
+    {
+      "institute": "company_relations",
+      "clause": "art. 54, pp. 155-156",
+      "text": 0,
+      "page": 155,
+      "quote": "ART. 54 - RAPPORTI IN AZIENDA",
+      "reason": "Duties and code of conduct; no pay rule."
+    },
+    {
+      "institute": "disciplinary_procedure",
+      "clause": "art. 56, pp. 156-158",
+      "text": 0,
+      "page": 157,
+      "quote": "B - RIMPROVERO SCRITTO",
+      "reason": "Lists misconduct and hearing procedure; economic fine and suspension limits separately inventoried."
+    },
+    {
+      "institute": "employment_policy",
+      "clause": "art. 26, p. 105",
+      "text": 0,
+      "page": 105,
+      "quote": "ART. 26 - OCCUPAZIONE ED ORARIO DI LAVORO",
+      "reason": "Consultation about reductions, staff surplus and reskilling; not a nationally calculable payment."
+    },
+    {
+      "institute": "enfea_historical_payment_schedule",
+      "clause": "Allegato 4, p. 179",
+      "text": 0,
+      "page": 179,
+      "quote": "ALLEGATO 4 - ENFEA SALUTE",
+      "reason": "Signed 2019 transitional arrears schedule applies only during 2019; current monthly contributions inventoried at art. 61."
+    },
+    {
+      "institute": "fixed_term_and_agency_procedures",
+      "clause": "arts. 8-8 bis, pp. 41-45",
+      "text": 0,
+      "page": 41,
+      "quote": "ART. 8 - CONTRATTO A TEMPO DETERMINATO",
+      "reason": "Conditions, limits, precedence and agency procedures do not create an additional pay amount; daily accrual and seasonal progression separately inventoried on p. 43."
+    },
+    {
+      "institute": "front_matter",
+      "clause": "pp. 2-10",
+      "text": 0,
+      "page": 1,
+      "quote": "UNIONALIMENTARI - CONFAPI",
+      "reason": "Title page, contents and index: navigation only, no separate payable clause."
+    },
+    {
+      "institute": "harassment_and_mobbing_guidelines",
+      "clause": "Linee guida molestie e mobbing, pp. 188-190",
+      "text": 0,
+      "page": 188,
+      "quote": "LINEE GUIDA PER IL CONTRASTO DELLE MOLESTIE SESSUALI E DEL MOBBING",
+      "reason": "Prevention, ethical commitments and sample declaration, no payroll amount."
+    },
+    {
+      "institute": "hiring_and_fixed_term_procedures",
+      "clause": "arts. 6-8 bis, pp. 32-40 (except economic rules separately listed)",
+      "text": 0,
+      "page": 32,
+      "quote": "ART. 6 - ASSUNZIONE",
+      "reason": "Hiring documents, trial length, fixed-term eligibility, agency quotas and succession limits govern employment, not a separate payment; economic exceptions listed as institutes."
+    },
+    {
+      "institute": "historical_apprentice_cohort",
+      "clause": "p. 159, allegato 2 (2016)",
+      "text": 3,
+      "page": 159,
+      "quote": "per i contratti stipulati dal 1 marzo 2006 al 31 ottobre 2010.",
+      "reason": "Closed 2006-2010 apprenticeship cohort cannot remain in apprenticeship in 2026-2027."
+    },
+    {
+      "institute": "historical_front_matter",
+      "clause": "2021 CCNL pp. 1-8",
+      "text": 2,
+      "page": 3,
+      "quote": "12 luglio 2021",
+      "reason": "Old edition cover, parties, scope and term; overridden for 2026–2027 by signed coordinated 2026 contract."
+    },
+    {
+      "institute": "historical_industrial_relations",
+      "clause": "2021 CCNL art. 1, pp. 9-10",
+      "text": 2,
+      "page": 9,
+      "quote": "Art. 1 - Relazioni Industriali",
+      "reason": "Old edition industrial consultation and committee procedures, neither current 2026 payroll amounts nor independent economic entitlement."
+    },
+    {
+      "institute": "historical_salary_table",
+      "clause": "pp. 123-126, art. 47 (2016)",
+      "text": 3,
+      "page": 125,
+      "quote": "Per il quadriennio 2016 – 2020 le paghe base del settore panificazione industriale",
+      "reason": "Historical minima superseded by later signed renewals; 2026-2027 tables independently inventoried from the current signed agreement."
+    },
+    {
+      "institute": "historical_scope_and_term",
+      "clause": "pp. 3-5 (2013)",
+      "text": 4,
+      "page": 4,
+      "quote": "il presente contratto entra in vigore il 1° maggio 2013 e sarà valido",
+      "reason": "The 2013-2016 contract term is superseded, not an amount payable in 2026-2027."
+    },
+    {
+      "institute": "historical_second_level_guidelines",
+      "clause": "pp. 160-164, linee guida (2016)",
+      "text": 3,
+      "page": 160,
+      "quote": "Le seguenti Linee Guida, redatte dalla Commissione bilaterale prevista dall’art. 53",
+      "reason": "Illustrative bargaining metrics, not a predetermined award amount; current company/territorial awards are separately inventoried."
+    },
+    {
+      "institute": "historical_training_forms",
+      "clause": "pp. 61-69, allegati 1-3 art. 14 (2016)",
+      "text": 3,
+      "page": 63,
+      "quote": "APPRENDISTATO PROFESSIONALIZZANTE: PIANO FORMATIVO INDIVIDUALE",
+      "reason": "Administrative training-plan and curriculum templates, not a payroll entitlement; the 2026 signed text controls any current paid training."
+    },
+    {
+      "institute": "historical_training_procedure",
+      "clause": "2021 art. 2",
+      "text": 2,
+      "page": 19,
+      "quote": "ai ROL nel limite massimo di 24 ore annue",
+      "reason": "2021 edition training application and ROL usage, not a new independent entitlement; current 2026 clauses control."
+    },
+    {
+      "institute": "historical_union_assembly",
+      "clause": "2021 art. 5",
+      "text": 2,
+      "page": 20,
+      "quote": "Il diritto di assemblea viene esteso alle unità produttive con almeno 10 dipendenti",
+      "reason": "Historical art. 5 repeats 2026 paid union assembly threshold; counted under current signed edition, not twice."
+    },
+    {
+      "institute": "historical_union_election",
+      "clause": "pp. 154-158, allegato 1 (2016)",
+      "text": 3,
+      "page": 154,
+      "quote": "Disciplina della elezione della rappresentanza sindacale unitaria",
+      "reason": "Election and ballot administration has no computable employee pay; current paid union permits are separately inventoried."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "art. 1, pp. 15-20",
+      "text": 0,
+      "page": 15,
+      "quote": "ART. 1- RELAZIONI INDUSTRIALI",
+      "reason": "Commissions, monitoring, sustainability, equal opportunity and consultation procedures; no payable amount or entitlement is prescribed."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "art. 1, pp. 21-23",
+      "text": 0,
+      "page": 21,
+      "quote": "Nell'ambito dell'Osservatorio sono istituite:",
+      "reason": "Committees, information obligations and corporate consultation are not payable payroll clauses."
+    },
+    {
+      "institute": "intermittent_work_eligibility",
+      "clause": "art. 16.1 and 16.5, pp. 83-86",
+      "text": 0,
+      "page": 83,
+      "quote": "ART. 16 - LAVORO INTERMITTENTE",
+      "reason": "Hiring eligibility and documentation, not payroll; availability allowance and prorated entitlements separately listed."
+    },
+    {
+      "institute": "liability_insurance",
+      "clause": "arts. 19-20, pp. 94-95",
+      "text": 0,
+      "page": 95,
+      "quote": "L'azienda è tenuta ad assicurare il quadro",
+      "reason": "Employer liability coverage for third-party civil risk is insurance protection, not direct payroll."
+    },
+    {
+      "institute": "obsolete_apprentice_table",
+      "clause": "Allegato 2, pp. 175-176",
+      "text": 0,
+      "page": 176,
+      "quote": "per i contratti stipulati dal",
+      "reason": "Applies only to contracts signed March 2006 through October 2010; no new accrual for 2026-2027 hires."
+    },
+    {
+      "institute": "part_time_precedence",
+      "clause": "art. 10, pp. 51-52",
+      "text": 0,
+      "page": 51,
+      "quote": "PRECEDENZE",
+      "reason": "Information and precedence for changing working hours do not themselves create pay."
+    },
+    {
+      "institute": "pay_statement_procedure",
+      "clause": "art. 44, p. 142",
+      "text": 0,
+      "page": 142,
+      "quote": "ART. 44 - CORRESPONSIONE DELLA RETRIBUZIONE",
+      "reason": "Payslip format and payment timing are procedure, not an additional amount."
+    },
+    {
+      "institute": "qualification_table_and_appalti",
+      "clause": "art. 42 annex and art. 43, pp. 139-140",
+      "text": 0,
+      "page": 140,
+      "quote": "ART. 43 - APPALTI",
+      "reason": "Education qualification taxonomy and subcontracting constraints, not direct payroll."
+    },
+    {
+      "institute": "remote_work",
+      "clause": "arts. 17-17 bis, pp. 86-89",
+      "text": 0,
+      "page": 86,
+      "quote": "ART. 17 - LAVORO AGILE",
+      "reason": "Remote-work arrangements and supplied equipment are contractual/expense procedures; possible indemnities are set by company or individual agreement, no national amount."
+    },
+    {
+      "institute": "remote_work_agreement_template",
+      "clause": "Allegato 5, p. 180",
+      "text": 0,
+      "page": 180,
+      "quote": "ALLEGATO 5 SCHEMA CONTRATTO INDIVIDUALE DI LAVORO AGILE",
+      "reason": "Blank individual agreement template; no separate national amount."
+    },
+    {
+      "institute": "remote_work_agreement_template",
+      "clause": "Allegato 5, pp. 181-182",
+      "text": 0,
+      "page": 181,
+      "quote": "Oneri aggiuntivi",
+      "reason": "Blank individual remote-work contract and employer equipment expenses; no national fixed payroll amount."
+    },
+    {
+      "institute": "renewal_family_leave_restatement",
+      "clause": "art. 13, pp. 16-18",
+      "text": 1,
+      "page": 16,
+      "quote": "ART. 13 - CONGEDI",
+      "reason": "Amended paid family-leave entitlements are inventoried against the signed consolidated edition, pp. 55-60; do not double count identical entitlement."
+    },
+    {
+      "institute": "renewal_fixed_term_eligibility",
+      "clause": "art. 8, pp. 8-10",
+      "text": 1,
+      "page": 7,
+      "quote": "ART. 8 - CONTRATTO A TEMPO DETERMINATO",
+      "reason": "Eligibility, written term, quotas, succession and precedence are employment conditions, not independently payable payroll amounts; economic rules in consolidated text indexed separately."
+    },
+    {
+      "institute": "renewal_fixed_term_eligibility",
+      "clause": "arts. 8-8 bis, pp. 11-15",
+      "text": 1,
+      "page": 11,
+      "quote": "Nell'arco dello stesso ciclo di attività stagionale",
+      "reason": "Seasonal eligibility, precedence and agency quotas: no separate pay calculation; signed consolidated version takes effect June 2026."
+    },
+    {
+      "institute": "renewal_initial_salary_table_superseded",
+      "clause": "art. 47, pp. 26-27",
+      "text": 1,
+      "page": 26,
+      "quote": "ART. 47 - TABELLA MINIMI MENSILI (ESCLUSA PANIFICAZIONE)",
+      "reason": "Initial 28 May 2025 salary schedule is superseded for the bakery by the signed 6 June 2025 rectification on p. 28; authoritative values indexed from 2026 signed text."
+    },
+    {
+      "institute": "renewal_restated_economic_rules",
+      "clause": "arts. 29, 36, 42, 53, 60, pp. 21-25",
+      "text": 1,
+      "page": 22,
+      "quote": "ART. 36 - MALATTIA E INFORTUNIO NON SUL LAVORO",
+      "reason": "Amendments to existing clauses are indexed once against signed 2026 coordinated text, not counted as duplicate entitlements."
+    },
+    {
+      "institute": "renewal_rol_restatement",
+      "clause": "arts. 23-25, pp. 18-20",
+      "text": 1,
+      "page": 19,
+      "quote": "ART. 25 - RIDUZIONE DELL'ORARIO DI LAVORO",
+      "reason": "Microflex and ROL are inventoried against signed coordinated text; deleted and inserted wording in signed renewal is not a second payment."
+    },
+    {
+      "institute": "renewal_scope_and_industrial_relations",
+      "clause": "pp. 1-7",
+      "text": 1,
+      "page": 2,
+      "quote": "Il presente contratto si applica altresì alle imprese che operano nel settore della IV e V",
+      "reason": "Signed renewal repeats scope, sustainability, equal opportunity, consultation and union procedure; no independent pay changes in this range."
+    },
+    {
+      "institute": "resignation_procedure",
+      "clause": "art. 57, p. 159",
+      "text": 0,
+      "page": 159,
+      "quote": "ART. 57 - DIMISSIONI",
+      "reason": "Telematic submission of resignation, not an amount."
+    },
+    {
+      "institute": "right_to_disconnect",
+      "clause": "art. 17 ter, p. 90",
+      "text": 0,
+      "page": 90,
+      "quote": "ART. 17 TER - DIRITTO ALLA DISCONNESSIONE",
+      "reason": "Right not to respond outside scheduled hours, no standalone pay calculation."
+    },
+    {
+      "institute": "rsu_elections_annex",
+      "clause": "Allegato 1, pp. 171-174",
+      "text": 0,
+      "page": 171,
+      "quote": "ALLEGATO 1 DISCIPLINA DELLA ELEZIONE DELLA RAPPRESENTANZA SINDACALE",
+      "reason": "Rules for nomination, ballots and counting, not a payroll entitlement; existing union permit balance used for election duty."
+    },
+    {
+      "institute": "safety_rep_elections",
+      "clause": "art. 62, pp. 163-166, except paid permits",
+      "text": 0,
+      "page": 164,
+      "quote": "MODALITÀ DI ELEZIONE DEL RAPPRESENTANTE",
+      "reason": "Election and occupational health procedure, no direct wage calculation; forty paid hours separately inventoried."
+    },
+    {
+      "institute": "salespeople_actual_expense_refund",
+      "clause": "art. 69, p. 170",
+      "text": 0,
+      "page": 170,
+      "quote": "le spese sostenute e documentate",
+      "reason": "Refund of documented lodging/food expenses, not salary; fixed per diem/pay treatment separately inventoried."
+    },
+    {
+      "institute": "salespeople_auto_repair",
+      "clause": "art. 66, p. 167",
+      "text": 0,
+      "page": 168,
+      "quote": "le spese di riparazione automezzo",
+      "reason": "Employer pays vehicle repair bills under insurance/expense policy; not payroll."
+    },
+    {
+      "institute": "scope_and_term",
+      "clause": "pp. 11-14, preamble",
+      "text": 0,
+      "page": 13,
+      "quote": "Il presente contratto si applica alle aziende industriali produttrici e trasformatrici di alimenti",
+      "reason": "Scope, signature, industrial-relations declarations and contract dates do not themselves establish a payroll amount; a possible future renewal lump sum is not defined."
+    },
+    {
+      "institute": "second_level_bargaining_guidelines",
+      "clause": "Linee guida contrattazione II livello, pp. 183-187",
+      "text": 0,
+      "page": 183,
+      "quote": "LINEE GUIDA PER LA CONTRATTAZIONE DI II LIVELLO",
+      "reason": "Illustrative bargaining metrics and optional locally agreed bonus designs, not fixed national pay; guarantee element in art. 53 is listed."
+    },
+    {
+      "institute": "sickness_notification",
+      "clause": "art. 36, pp. 125-126 and 129-130",
+      "text": 0,
+      "page": 125,
+      "quote": "Fermo restando gli obblighi di comunicazione",
+      "reason": "Certification, reporting and medical-control procedure, not an independent entitlement; sickness pay and forfeiture require separate rules."
+    },
+    {
+      "institute": "solidarity_leave_transfer",
+      "clause": "art. 13 bis, p. 59",
+      "text": 0,
+      "page": 60,
+      "quote": "ART. 13 BIS - CESSIONE SOLIDALE DI ROL E FERIE",
+      "reason": "May be agreed by company; voluntary transfer of already accrued leave at no cost does not set a national amount."
+    },
+    {
+      "institute": "subcontracting_and_site_community",
+      "clause": "arts. 43-43 bis, p. 141",
+      "text": 0,
+      "page": 141,
+      "quote": "ART. 43 BIS COMUNITÀ DI SITO",
+      "reason": "Consultation and access to site facilities for other employers, not a payroll entitlement of this bundle."
+    },
+    {
+      "institute": "substance_dependency_leave",
+      "clause": "art. 39, pp. 133-134",
+      "text": 0,
+      "page": 134,
+      "quote": "Durante i suddetti periodi di aspettativa",
+      "reason": "Leave is explicitly unpaid and does not accrue service seniority."
+    },
+    {
+      "institute": "training_and_contract_distribution",
+      "clause": "arts. 2-4, pp. 23-25",
+      "text": 0,
+      "page": 23,
+      "quote": "ART. 2 - FORMAZIONE",
+      "reason": "Training policy and contract distribution procedures; references to existing paid permits are governed by arts. 41-42, not a new independent rate."
+    },
+    {
+      "institute": "training_certificate_template",
+      "clause": "Allegato 3, pp. 176-178",
+      "text": 0,
+      "page": 177,
+      "quote": "ATTESTAZIONE DELL'ATTIVITA' FORMATIVA",
+      "reason": "Example attestation form with no independent wage rate."
+    },
+    {
+      "institute": "travel_and_transfer_expenses",
+      "clause": "arts. 34-35, pp. 123-124",
+      "text": 0,
+      "page": 123,
+      "quote": "sarà rimborsato",
+      "reason": "Documented out-of-pocket travel, meals, lodging and relocation costs are reimbursed as expenses; separate pay for travel hours and transfer indemnity listed."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "art. 5, pp. 28-30",
+      "text": 0,
+      "page": 28,
+      "quote": "“RAPPRESENTANZA SINDACALE UNITARIA”",
+      "reason": "Election and organization of representation, not a payroll entitlement."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "art. 5, p. 31",
+      "text": 0,
+      "page": 31,
+      "quote": "Nota a verbale",
+      "reason": "Representation, elections and future coordination have no payroll computation."
+    },
+    {
+      "institute": "unpaid_family_leave",
+      "clause": "art. 13.2.D-F, pp. 58-59",
+      "text": 0,
+      "page": 59,
+      "quote": "Durante il periodo di congedo di cui al presente punto E) il lavoratore conserva il posto di",
+      "reason": "Unpaid family leave, conditions and procedural obligations; no payable entitlement beyond separately inventoried paid permits."
+    },
+    {
+      "institute": "weekly_rest_and_travel_expense",
+      "clause": "art. 30, p. 119",
+      "text": 0,
+      "page": 119,
+      "quote": "ART. 30 - RIPOSO SETTIMANALE",
+      "reason": "Rest scheduling and reimbursement of documented travel costs for salespeople do not establish a separate wage supplement; supplements in art. 29 listed separately."
+    },
+    {
+      "institute": "women_and_adolescents",
+      "clause": "art. 11, p. 55",
+      "text": 0,
+      "page": 55,
+      "quote": "ART. 11 - DONNE - ADOLESCENTI",
+      "reason": "Prohibitions and eligibility for night shifts are normative, not a supplement rate."
+    },
+    {
+      "institute": "workplace_environment",
+      "clause": "art. 40, pp. 134-135",
+      "text": 0,
+      "page": 134,
+      "quote": "ART. 40 - AMBIENTE DI LAVORO",
+      "reason": "Health and safety monitoring, employer-paid environmental investigations, not wage computation."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "All 749 pages of the five cited signed texts individually read and recorded in read.log; 131 institute variants and 63 exclusions quoted and verified against extracted pages. This verifies documentary coverage only, not implementation or exhaustive collected-test coverage."
+}
