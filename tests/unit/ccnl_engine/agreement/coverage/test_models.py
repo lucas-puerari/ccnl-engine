@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.agreement.coverage.models import required_series
+from ccnl_engine.agreement.coverage.rules import required_series
 from ccnl_engine.agreement.facade import CCNL
 from tests.unit.ccnl_engine.builders import TEST_PROV, make_ccnl_dict
 

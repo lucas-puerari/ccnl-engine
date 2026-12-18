@@ -11,7 +11,7 @@ from collections import Counter
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.coverage.models import required_series
+from ccnl_engine.agreement.coverage.rules import required_series
 from ccnl_engine.agreement.validity.rules import SalaryGapKind, SeriesGapError
 from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
 

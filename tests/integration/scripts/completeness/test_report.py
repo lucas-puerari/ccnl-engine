@@ -371,6 +371,7 @@ def test_the_complete_ccnls() -> None:
         "edilizia-ance-impiegati",
         "elettrico-elettricita-futura",
         "funzioni-centrali-aran",
+        "funzioni-locali-aran",
         "gas-acqua-utilitalia",
         "gomma-plastica-federazione-gomma-plastica",
         "lavoro-domestico-convivente",

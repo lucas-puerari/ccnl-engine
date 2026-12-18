@@ -31,7 +31,7 @@ inventory.
 | Today | Target |
 |---|---|
 | `contract/identity/models_coverage.py` | `agreement/coverage/models.py` |
-| `contract/identity/models_series_coverage.py` | `agreement/coverage/models.py` |
+| `contract/identity/models_series_coverage.py` | `agreement/coverage/rules.py` |
 | `contract/identity/facade.py` | `agreement/facade.py` |
 | `contract/identity/models_meta.py` | `agreement/metadata/models.py` |
 | `contract/identity/models.py` | `agreement/models.py` |
