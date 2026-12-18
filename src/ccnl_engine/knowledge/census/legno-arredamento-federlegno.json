@@ -1120,9 +1120,11 @@
       "discriminant": "operai_40_days",
       "rule": "ccnl/legno-arredamento-federlegno:higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/operai_40_days per Art. 68 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[legno-arredamento-federlegno-operaio]"
+      ],
+      "remediation": "Art. 68: the days of higher duties are paid at the higher level from the first day (the month paid by stretches); after 40 days the passage is definitive, a level change the caller states from that day, paid as the full month of the higher level the same test asserts. The engine does not count the 40 days: the caller records the promotion. Recheck at the next renewal"
     },
     {
       "id": "home_work_leave_holidays_thirteenth_22pct",

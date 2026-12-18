@@ -2148,9 +2148,11 @@
       "discriminant": "higher_duties_promotion",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Promote after 3 continuous or 6 intermittent months over 3 years; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[metalmeccanico-artigianato]"
+      ],
+      "remediation": "Art. 32: the higher duties are paid at the higher category for their time (the month paid by stretches); after 3 continuous or 6 intermittent months in 3 years the promotion is definitive, a level change the caller states from that day, paid as the full month of the higher level the same test asserts. The engine does not count the months: the caller records the promotion. Recheck at the next renewal"
     },
     {
       "id": "worker_category_higher_duties_temporary",
