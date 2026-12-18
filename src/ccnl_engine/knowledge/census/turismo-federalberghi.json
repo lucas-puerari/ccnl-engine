@@ -284,9 +284,15 @@
       "discriminant": "small_hotels",
       "rule": "levels[].base_salary; small-hotels bundle",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 152 comma 2 against the text and link a marked test. Candidate tests (unmarked): test_the_small_hotels_pay_the_lower_table[4-1688.98-1695.69], test_the_small_hotels_pay_the_lower_table[7-1407.44-1412.60]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2024-07-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2025-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2026-05-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-04-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_small_hotels_text.py::test_the_small_hotels_table[2027-11-01]"
+      ],
+      "remediation": "Recheck the linked tests against art. 152 c. 2 when the text changes"
     },
     {
       "id": "bilateral_funds_employer_nonpayment_060_edr",
@@ -583,9 +589,13 @@
       "discriminant": "maternity_paternity",
       "rule": "parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect maternity and paternity extra-month scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[paternity]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_a_parental_leave_keeps_the_13th_and_cuts_the_14th"
+      ],
+      "remediation": "Recheck the linked ratei tests against art. 161 c. 6 of the 2024 ipotesi (PDF p. 46) when the text changes"
     },
     {
       "id": "fourteenth_month_ordinary_july_payment",
@@ -1665,9 +1675,11 @@
       "discriminant": "public holiday during mandatory maternity leave",
       "rule": "ccnl/turismo-federalberghi:sunday_holidays",
       "calculation": "sunday_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model employer supplementary holiday allowance on top of INPS indemnity during mandatory maternity leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_maternity_holidays_text.py::test_the_leave_holidays_are_covered_by_the_daily_integration"
+      ],
+      "remediation": "Art. 127 c. 5 states no measure: the art. 179 integration to 100% of the net daily pay covers every calendar day of the compulsory leave, holidays included; recheck the linked test when either clause changes"
     },
     {
       "id": "sunday_holidays_november_fourth",
@@ -1715,9 +1727,13 @@
       "discriminant": "fonte_contributions",
       "rule": "parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has FONTE 0.55% employer/employee and pension-fund computation path; verify enrollment, TFR portion, one-time subscription and scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[minimum]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[raised-to-2]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_a_share_below_the_minimum_is_refused"
+      ],
+      "remediation": "Recheck the linked tests against art. 162 c. 4-6 and the Fon.Te. table when either changes; the one-off enrolment fee (15.50) is not modelled"
     },
     {
       "id": "termination_notice_ordinary_all_levels",
@@ -1813,9 +1829,13 @@
       "discriminant": "parental_and_maternity",
       "rule": "parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect leave-specific accrual and settlement scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_the_leave_keeps_both_extra_months[paternity]",
+        "tests/knowledge/ccnl_engine/absence/test_turismo_leave_extra_months_text.py::test_a_parental_leave_keeps_the_13th_and_cuts_the_14th"
+      ],
+      "remediation": "Recheck the linked ratei tests against art. 160 c. 4 of the 2024 ipotesi (PDF p. 45) when the text changes"
     },
     {
       "id": "training_fund_historical_quadrifor_quadro",
