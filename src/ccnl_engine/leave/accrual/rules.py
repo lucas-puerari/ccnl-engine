@@ -99,6 +99,9 @@ class AccrualFacts:
             with permits, ``None`` when it keeps the holiday.
         apprentice_half: Whether an apprentice has served half the
             apprenticeship; ``None`` for any other worker.
+        apprenticeship_over: Whether the worker is an apprentice whose
+            training has ended (the run continues it as a permanent
+            contract).
     """
 
     year: int
@@ -117,6 +120,7 @@ class AccrualFacts:
     seasonal_term: bool | None = False
     patron: PatronDay | None = None
     apprentice_half: bool | None = None
+    apprenticeship_over: bool = False
 
     @property
     def last_day(self) -> date:

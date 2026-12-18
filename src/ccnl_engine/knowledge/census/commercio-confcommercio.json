@@ -631,7 +631,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_commercio_apprentice_leave_text.py::test_the_apprentice_permits_of_art_53"
+        "tests/knowledge/ccnl_engine/leave/test_commercio_apprentice_leave_text.py::test_the_apprentice_permits_of_art_53",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_rol_after_apprenticeship_text.py::test_the_rol_of_the_month[apprenticeship-over]"
       ],
       "remediation": "Recheck the linked test against art. 53 when the text changes"
     },
