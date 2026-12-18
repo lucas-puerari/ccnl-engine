@@ -369,9 +369,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/turismo-federalberghi:classification_pay",
       "calculation": "classification_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher-duty rate and handle reassignment after six months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_text.py::test_the_turismo_month_pays_the_higher_level_for_its_days"
+      ],
+      "remediation": "Recheck the linked test against art. 51 c. 2 when the text changes. The higher duties are paid by month_segments at the daily quota of 1/26; after six months (not when replacing a worker) the assignment becomes definitive and the caller states the higher level"
     },
     {
       "id": "contract_increase_modulation_territorial_crisis_agreement",

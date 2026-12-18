@@ -23,6 +23,7 @@ from typing import TYPE_CHECKING, NoReturn
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.compensation.proration.hourly_rules import selected_hourly_rate
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
@@ -92,7 +93,8 @@ def segment_shares(
     """
     segments = request.month_segments
     what = _changed(segments)
-    method = _method(ccnl, what)
+    levels = tuple(s.level_code for s in segments)
+    method = _method(ccnl, request, levels, what)
     first, last = _span(request)
     total = payable_days(method, first, last)
     if not total:
@@ -160,7 +162,7 @@ def month_change(
         or promotion.effective_on.day == 1
     ):
         return None
-    method = _method(ccnl)
+    method = _method(ccnl, request, (promotion.from_level, request.level_code))
     first, last = _span(request)
     total = payable_days(method, first, last)
     after = payable_days(method, max(first, promotion.effective_on), last)
@@ -191,14 +193,46 @@ def _changed(segments: tuple[MonthSegment, ...]) -> tuple[str, str]:
 _PROMOTION = ("a change of level", "SeniorityFact.promotion")
 
 
-def _method(ccnl: CCNL, what: tuple[str, str] = _PROMOTION) -> DailyDivisorMethod:
+def _method(
+    ccnl: CCNL,
+    request: PeriodCalculationRequest,
+    levels: tuple[str, ...],
+    what: tuple[str, str] = _PROMOTION,
+) -> DailyDivisorMethod:
     rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
     method = None if rules is None else rules.daily_divisor_method
-    if ccnl.parameters.hourly_pay is not None:
-        _reject("a CCNL that pays a category by the hour has one monthly total", what)
+    if _by_the_hour(ccnl, request, levels):
+        _reject("a worker paid by the hour has one monthly total", what)
     if method is None:
         _reject("the CCNL sets no daily quota whose payable days split the month", what)
     return method
+
+
+def _by_the_hour(
+    ccnl: CCNL, request: PeriodCalculationRequest, levels: tuple[str, ...]
+) -> bool:
+    """Return whether the CCNL may pay the worker of ``request`` by the hour.
+
+    A rate selected by the stated roles at a level of the month, or a
+    category the CCNL pays by the hour that is the stated one or may be it
+    (``None``), pays by the hour; a CCNL whose hourly pay is only for other
+    roles or categories (Turismo's extras) still splits the month of a
+    worker paid by the month.
+
+    Returns:
+        ``True`` when any stretch of the month may be paid by the hour.
+    """
+    spec = ccnl.parameters.hourly_pay
+    if spec is None:
+        return False
+    selected = any(
+        selected_hourly_rate(spec, request.roles, level) is not None for level in levels
+    )
+    category = request.category
+    hourly_category = bool(spec.categories) and (
+        category is None or category in spec.categories
+    )
+    return selected or hourly_category
 
 
 def _span(request: PeriodCalculationRequest) -> tuple[date, date]:

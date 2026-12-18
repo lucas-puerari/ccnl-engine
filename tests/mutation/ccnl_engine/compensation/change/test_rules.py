@@ -12,12 +12,14 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.change.rules import (
     MonthSegment,
+    _by_the_hour,
     blended,
     month_change,
     segment_shares,
 )
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     SeniorityFact,
@@ -91,6 +93,9 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
             ),
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            level_code="4",
+            roles=None,
+            category=None,
         ),
     )
     change = month_change(
@@ -110,7 +115,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
         ),
         (
             "edilizia-ance",
-            "a CCNL that pays a category by the hour has one monthly total",
+            "a worker paid by the hour has one monthly total",
         ),
     ],
 )
@@ -128,6 +133,9 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
             ),
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            level_code="4",
+            roles=None,
+            category=None,
         ),
     )
     with pytest.raises(InvalidInputError) as error:
@@ -179,9 +187,38 @@ def test_the_rejection_names_what_the_stretches_change(
             month_segments=stretches,
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            roles=None,
+            category=None,
         ),
     )
     with pytest.raises(InvalidInputError) as error:
         segment_shares(request, _loaded("edilizia-ance"))
     assert str(error.value).startswith(f"{change} inside the month")
     assert error.value.field == "CompetenceYearPlan.employment_changes"
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "roles", "category", "hourly"),
+    [
+        ("commercio-confcommercio", None, None, False),
+        ("turismo-federalberghi", None, WorkerCategory.IMPIEGATO, False),
+        ("turismo-federalberghi", frozenset({"extra"}), None, True),
+        ("edilizia-ance", None, WorkerCategory.IMPIEGATO, False),
+        ("edilizia-ance", None, WorkerCategory.OPERAIO, True),
+        ("edilizia-ance", None, None, True),
+    ],
+    ids=["no-hourly-pay", "extras-only", "extra", "clerk", "operaio", "unstated"],
+)
+def test_only_a_worker_paid_by_the_hour_keeps_one_monthly_total(
+    ccnl: str,
+    roles: frozenset[str] | None,
+    category: WorkerCategory | None,
+    hourly: bool,
+) -> None:
+    """Turismo's extras or Edilizia's operai do not stop a clerk's split month."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(roles=roles, category=category),
+    )
+
+    assert _by_the_hour(load_ccnl(ccnl), request, ("5", "4")) is hourly
