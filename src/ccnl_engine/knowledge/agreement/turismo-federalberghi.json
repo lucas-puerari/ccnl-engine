@@ -4913,7 +4913,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "cb82f6bb04f46481cf5abb6c7b639149e67ff9a0ba06445fe134b567d167bde7",
+    "source_hash": "c86397cda34b4527257ce752ca7d49124dde611c9a708a522ebdf58cb47c904c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5313,26 +5313,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-turismo-2010",
-            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+            "document_id": "ccnl-turismo-2014-01-18",
+            "title": "Ipotesi di accordo 18 gennaio 2014 per il rinnovo del CCNL Turismo, versione guida (Federalberghi)",
             "kind": "associazione",
-            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
-            "published_on": "2010-02-20",
-            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
           },
-          "page": "120",
-          "section": "Parte generale, Titolo V, Art. 123 - Riposi compensativi",
-          "quote": "(1) Le prestazioni lavorative straordinarie eccedenti il normale orario di lavoro settimanale potranno dare luogo, per i lavoratori stagionali, anziché al trattamento economico di cui all'articolo 122, al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine che in tal caso deve intendersi automaticamente prorogato. [...] (3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto. (5) Il dipendente che non intenda avvalersi di quanto previsto dal presente articolo è tenuto a darne comunicazione scritta al datore di lavoro all'atto dell'assunzione."
+          "page": "15-16",
+          "section": "Titolo V, Capo III, Art. 114 bis - Orario medio in regime di flessibilità, comma 5",
+          "quote": "(5) Al fine di perseguire l'obiettivo di prolungare la durata dei rapporti di lavoro fino ed oltre le 13 settimane, per i lavoratori stagionali nonché per i lavoratori assunti con contratto a tempo determinato (con esclusione dei contratti stipulati per ragioni sostitutive e dei contratti a termine di durata superiore a 12 mesi), le compensazioni di cui ai commi precedenti potranno avvenire lungo tutto l'arco del rapporto di lavoro. Il contratto individuale potrà consentire che la data esatta di scadenza sia determinata tenendo conto di eventuali riposi compensativi di cui al comma 4 del presente articolo e di eventuali permessi di cui all'articolo 111 non goduti. In tal caso, in luogo del trattamento di cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto di legge e contrattuale."
         },
-        "transformation": "The overtime a seasonal (fixed-term) worker rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 122, hour and premium (overtime_bank_share 0); the bank is for fixed-term workers only (overtime_bank_fixed_term_only). The rest is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. The ratei of the 13th, 14th and ferie of the part month already go by 26ths in this CCNL (arts. 160-161 as renewed in 2024, art. 225), as c. 3 asks; the TFR keeps its own rule (c. 4). A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by art. 122.",
+        "transformation": "The overtime a seasonal or fixed-term worker rests at the term (OvertimeEvent.banked) pays nothing in the month: under the individual contract's clause the rest replaces the treatment of art. 122 and of c. 4, hour and premium (overtime_bank_share 0); the bank is for fixed-term workers only (overtime_bank_fixed_term_only). The clause is opt-in by the individual contract ('Il contratto individuale potrà consentire'): an overtime hour not banked is paid by art. 122, the engine's default; a banked hour and a last day past FixedTerm.term_ends_on are the caller stating the clause. Unused art. 111 permits absorbed by the extension are recorded by the caller as taken (LeaveTakenEvent), so they are not paid twice. The CCNL excludes substitution contracts and terms over 12 months, and c. 9 limits the article to hotels, open-air complexes, ports and mountain huts: the caller states the clause only where it applies.",
         "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "method": "manual",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2014-01-18",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T10:00:00Z",
+          "verified_at": "2026-12-19T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-19-ai-turismo-federalberghi-seasonal-compensatory-rest"
+          "review_id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis"
         }
       },
       "overtime_bank_fixed_term_only": true,
@@ -5546,6 +5546,32 @@
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-turismo-federalberghi-elastic-allowance"
           }
+        }
+      },
+      "rest_extension_ratei_only": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2014-01-18",
+            "title": "Ipotesi di accordo 18 gennaio 2014 per il rinnovo del CCNL Turismo, versione guida (Federalberghi)",
+            "kind": "associazione",
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "15-16",
+          "section": "Titolo V, Capo III, Art. 114 bis - Orario medio in regime di flessibilità, comma 5",
+          "quote": "(5) Al fine di perseguire l'obiettivo di prolungare la durata dei rapporti di lavoro fino ed oltre le 13 settimane, per i lavoratori stagionali nonché per i lavoratori assunti con contratto a tempo determinato (con esclusione dei contratti stipulati per ragioni sostitutive e dei contratti a termine di durata superiore a 12 mesi), le compensazioni di cui ai commi precedenti potranno avvenire lungo tutto l'arco del rapporto di lavoro. Il contratto individuale potrà consentire che la data esatta di scadenza sia determinata tenendo conto di eventuali riposi compensativi di cui al comma 4 del presente articolo e di eventuali permessi di cui all'articolo 111 non goduti. In tal caso, in luogo del trattamento di cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto di legge e contrattuale."
+        },
+        "transformation": "A fixed term ended past its agreed term is extended by the rest: the days of the extension are paid as ordinary pay (INPS and IRPEF bases unchanged, the CCNL sets only the TFR base, art. 2120 c. 2 c.c.) and accrue the ferie, the 13th and the 14th by 26ths, but neither the permits of art. 111 (suspended on the extension days) nor the TFR: the TFR base of the run leaves out the ordinary pay of the extension days and the share of the 13th, 14th and ferie settled on them.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2014-01-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis"
         }
       }
     },
@@ -7305,6 +7331,30 @@
         ],
         "findings": [
           "Accord of 17 April 2012 art. 6 c. 3 (p. 4) and CCNL 2010 art. 59 c. 5 (p. 92, page image): training held outside the shift is paid and does not count in the working time. No rate is set: the ordinary hourly pay of the apprentice, no premium."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The compensatory rest of a seasonal or fixed-term worker at the term and the extension it brings, art. 114 bis c. 5 of the 2014 renewal",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_fixed_term_only",
+          "work_rules.time_supplements.rest_extension_ratei_only"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          }
+        ],
+        "findings": [
+          "Art. 114 bis c. 12 (p. 17: 'Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati') abrogated art. 123, on which the rest was sourced: re-sourced on art. 114 bis c. 5 (pp. 15-16).",
+          "C. 5 makes the extension opt-in by the individual contract (no written opt-out at hire as in art. 123 c. 5) and counts the longer duration 'ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto': the TFR no longer accrues on the extension, nor do the permits of art. 111."
         ]
       }
     ],

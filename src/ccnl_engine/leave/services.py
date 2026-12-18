@@ -11,8 +11,7 @@ account the closing state carries, in one fixed order:
 3. the run that closes the employment pays the residual
    (:func:`~ccnl_engine.leave.settlement.services.settle_leave`).
 
-A run closes once, so its month is credited once over the employment; the
-residual is paid once, since the settlement settles the balances.
+A run closes once: its month is credited and its residual paid once.
 """
 
 from __future__ import annotations
@@ -27,6 +26,7 @@ from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveE
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
+from ccnl_engine.compensation.rest_extension.ratei.rules import permit_service
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -117,18 +117,16 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         for event in leave
         for i in range((event.ended_on - event.started_on).days + 1)
     )
-    month = request.period_id
-    period = request.employment_period
+    month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
+    known = all(e.suspends_accrual is not None for e in absences)
+    competence, ccnl = ctx.contract.tctx.competence, ctx.contract.ccnl
     return AccrualFacts(
         year=month.year,
         month=month.month,
-        service=month_service(
-            month.year,
-            month.month,
-            period,
-            suspended,
-            known=all(e.suspends_accrual is not None for e in absences),
+        service=month_service(month.year, month.month, period, suspended, known=known),
+        permit_service=permit_service(
+            ccnl, request.contract_type, period, competence, suspended, known=known
         ),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,

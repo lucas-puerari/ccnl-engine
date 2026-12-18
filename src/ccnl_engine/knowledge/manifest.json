@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "cb82f6bb04f46481cf5abb6c7b639149e67ff9a0ba06445fe134b567d167bde7",
+      "source_hash": "c86397cda34b4527257ce752ca7d49124dde611c9a708a522ebdf58cb47c904c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"

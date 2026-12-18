@@ -156,21 +156,19 @@ class TimeSupplements(BaseModel):
     istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57).
 
     ``hourly_base_yearly_payments`` adds to the base of the overtime hour
-    the rateo of the further monthly payments: the monthly elements times
-    the payments over 12 (Sanità art. 47 c. 7: "La misura oraria dei
-    compensi per lavoro straordinario [...] dividendo per 156 la
-    retribuzione base mensile [...] comprensiva del rateo di tredicesima
-    mensilità"); the maggiorazioni of night, holiday and shift work stay on
-    the monthly elements.
+    the rateo of the further monthly payments, the monthly elements times
+    the payments over 12 (Sanità art. 47 c. 7); the maggiorazioni of night,
+    holiday and shift work stay on the monthly elements.
 
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
     paid immediately when the worker elects rest instead of payment; it does
     not value the deferred base hours or track a rest balance. Its provenance
     identifies the bank clause, apart from the band; a share of 0 pays nothing
-    (Turismo art. 123: rest "anziché al trattamento economico").  With
-    ``overtime_bank_fixed_term_only`` only a fixed-term worker banks; with
-    ``rest_extension_26ths`` a fixed term extended past its term by the rest
-    counts ratei and ferie in 26ths (Pubblici esercizi art. 127 c. 3).
+    (Turismo art. 114 bis c. 5).  With ``overtime_bank_fixed_term_only``
+    only a fixed-term worker banks; with ``rest_extension_26ths`` a fixed
+    term extended past its term by the rest counts ratei and ferie in 26ths
+    (Pubblici esercizi art. 127 c. 3); with ``rest_extension_ratei_only``
+    the extension counts for those ratei alone, not the permits nor the TFR.
     ``overtime_bands`` is an ordered list of :class:`OvertimeBand` entries.
     All applicable bands accumulate (no "first match wins" truncation) unless
     a CCNL note says otherwise; ``supplement_bands`` are the supplements of
@@ -202,6 +200,7 @@ class TimeSupplements(BaseModel):
     overtime_bank_provenance: RuleProvenance | None = None
     overtime_bank_fixed_term_only: bool = False
     rest_extension_26ths: RuleProvenance | None = None
+    rest_extension_ratei_only: RuleProvenance | None = None
     supplement_bands: tuple[SupplementBand, ...] = Field(default=())
     overtime_exempt_quota: OvertimeExemptQuota | None = None
     supplementary_excess: SupplementaryExcess | None = None
