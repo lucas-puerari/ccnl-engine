@@ -1,0 +1,103 @@
+"""Federalberghi signed CCNL 47f71f5f3f9e, working-time clauses.
+
+Art. 216, p. 181: "Le ore di lavoro notturno svolto dalle ore ventiquattro
+alle ore sei verranno retribuite con la retribuzione oraria maggiorata del
+25 per cento" (scan, OCR corrected); night qualifications receive 12%.
+Art. 219, p. 181: "Il lavoro straordinario diurno è compensato con la
+retribuzione ragguagliata ad ore maggiorata del trenta per cento"
+(scan, OCR corrected); night overtime is 60%.
+Art. 220, p. 182: "le ore di servizio effettivamente prestate, con la
+maggiorazione del venti per cento per lavoro festivo" (scan, OCR corrected).
+Art. 127(4), p. 123: a holiday falling on the rest day takes one daily
+share, i.e. monthly pay / 26 (scan, OCR corrected).
+Art. 187, p. 158: notice bands for A/B are 4, 5, 6 months; level 1 is
+2, 3, 4 months; levels 2/3 are 1 month, 45 days, 2 months for service
+up to 60, 120, then over 120 months (scan, OCR corrected).
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+from ccnl_engine.catalog.loaders import load_ccnl
+
+
+def _work() -> CCNLWorkRules:
+    work = load_ccnl("turismo-federalberghi").work_rules
+    if work is None:
+        pytest.fail("missing work rules")
+    return work
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_festive_hours_carry_20_percent_on_top() -> None:
+    """Hours actually worked on holidays carry a separate 20% supplement."""
+    supplements = _work().time_supplements
+    if supplements is None:
+        pytest.fail("missing time supplements")
+    band = next(b for b in supplements.supplement_bands if b.code == "TUR_FESTIVO")
+    assert band.rate.value_at(date(2026, 6, 1)) == Decimal(".20")
+    assert band.hours_paid_apart
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_night_hours_carry_25_percent_or_12_for_night_qualifications() -> None:
+    """Night hours from midnight to six carry 25%, 12% for night qualifications."""
+    supplements = _work().time_supplements
+    if supplements is None:
+        pytest.fail("missing time supplements")
+    assert {
+        b.code: b.rate.value_at(date(2026, 6, 1))
+        for b in supplements.supplement_bands
+        if b.code in {"TUR_NOTTURNO", "TUR_NOTTURNO_QUALIFICA"}
+    } == {"TUR_NOTTURNO": Decimal(".25"), "TUR_NOTTURNO_QUALIFICA": Decimal(".12")}
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_day_and_night_overtime_carry_30_and_60_percent() -> None:
+    """Day overtime carries 30%, night overtime 60%."""
+    supplements = _work().time_supplements
+    if supplements is None:
+        pytest.fail("missing time supplements")
+    assert {
+        b.code: b.rate.value_at(date(2026, 6, 1))
+        for b in supplements.overtime_bands
+        if b.code in {"OT_DIURNO", "OT_NOTTURNO"}
+    } == {"OT_DIURNO": Decimal(".30"), "OT_NOTTURNO": Decimal(".60")}
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_holiday_on_rest_day_uses_one_twenty_sixth() -> None:
+    """A holiday on the rest day pays an additional 1/26 of monthly wages."""
+    holidays = _work().sunday_holidays
+    if holidays is None:
+        pytest.fail("missing holiday rules")
+    assert holidays.on_rest_day
+    assert holidays.divisor == Decimal(26)
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_notice_rises_with_seniority_by_level() -> None:
+    """Notice for A/B rises 4-6 months; for level 1, 2-4 months."""
+    notice = _work().notice
+    if notice is None:
+        pytest.fail("missing notice")
+    assert [
+        (b.levels, b.up_to_months, b.months, b.days)
+        for b in notice.bands
+        if b.levels in {("A", "B"), ("1",), ("2", "3"), ("4", "5")}
+        and (b.levels != ("4", "5") or b.up_to_months == 60)
+    ] == [
+        (("A", "B"), 60, 4, 0),
+        (("A", "B"), 120, 5, 0),
+        (("A", "B"), None, 6, 0),
+        (("1",), 60, 2, 0),
+        (("1",), 120, 3, 0),
+        (("1",), None, 4, 0),
+        (("2", "3"), 60, 1, 0),
+        (("2", "3"), 120, 0, 45),
+        (("2", "3"), None, 2, 0),
+        (("4", "5"), 60, 0, 20),
+    ]
