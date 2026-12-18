@@ -1,5 +1,1553 @@
 {
   "schema_version": 1,
   "ccnl_id": "vigilanza-privata-assiv-sf",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_day_week",
+      "institute": "annual_leave",
+      "variant": "five_day_week",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 19"
+      },
+      "discriminant": "five_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[5-22]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "annual_leave_six_day_week",
+      "institute": "annual_leave",
+      "variant": "six_day_week",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 19"
+      },
+      "discriminant": "six_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[6-26]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 87"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_ferie_accrue_and_settle[vigilanza-privata-assiv-sf-5-22]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "base_salary_daily_divisor_five_day",
+      "institute": "base_salary",
+      "variant": "daily_divisor_five_day",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 10"
+      },
+      "discriminant": "daily_divisor_five_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules.week_days_methods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[5-by_22]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "base_salary_daily_divisor_six_day",
+      "institute": "base_salary",
+      "variant": "daily_divisor_six_day",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 10"
+      },
+      "discriminant": "daily_divisor_six_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[None-by_26]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "base_salary_gpg_levels",
+      "institute": "base_salary",
+      "variant": "gpg_levels",
+      "source": {
+        "document_id": "uiltucs-it-wp-content-uploads-2024-07-tabelle-ccnl-16-2-2024_firmato-2023-2026-p",
+        "section": "GPG pay table"
+      },
+      "discriminant": "gpg_levels",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "GPG pay table concerns guardie particolari giurate, not this SF bundle; use the separate GPG CCNL."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 10"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add specific collected 173-divisor test."
+    },
+    {
+      "id": "base_salary_level_a_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_a_2026_2027",
+      "source": {
+        "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
+        "section": "SF table A"
+      },
+      "discriminant": "level_a_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test A €2,003.05 from April 2026, €2,032.24 from December 2026."
+    },
+    {
+      "id": "base_salary_level_b_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_b_2026_2027",
+      "source": {
+        "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
+        "section": "SF signed pay table"
+      },
+      "discriminant": "level_b_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test B €1,822.65 from April 2026, €1,849.18 from December 2026."
+    },
+    {
+      "id": "base_salary_level_c_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_c_2026_2027",
+      "source": {
+        "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
+        "section": "SF table C"
+      },
+      "discriminant": "level_c_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test C €1,534.00 from April 2026, €1,556.29 from December 2026."
+    },
+    {
+      "id": "base_salary_level_d_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_d_2026_2027",
+      "source": {
+        "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
+        "section": "SF signed pay table"
+      },
+      "discriminant": "level_d_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test D €1,281.43 from April 2026, €1,300.00 from December 2026."
+    },
+    {
+      "id": "base_salary_level_e_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_e_2026_2027",
+      "source": {
+        "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
+        "section": "SF signed pay table"
+      },
+      "discriminant": "level_e_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test E €1,188.57 from April 2026, €1,207.14 from December 2026."
+    },
+    {
+      "id": "base_salary_sf_historical_levels",
+      "institute": "base_salary",
+      "variant": "sf_historical_levels",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF arts. 23-24"
+      },
+      "discriminant": "sf_historical_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for base_salary_sf_historical_levels and check the quoted value."
+    },
+    {
+      "id": "base_salary_sf_levels",
+      "institute": "base_salary",
+      "variant": "sf_levels",
+      "source": {
+        "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
+        "section": "SF signed pay tables"
+      },
+      "discriminant": "sf_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify every 2026/2027 level and effective date against legible table and add a table test."
+    },
+    {
+      "id": "base_salary_sf_normal_pay_basis",
+      "institute": "base_salary",
+      "variant": "sf_normal_pay_basis",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 111-113"
+      },
+      "discriminant": "sf_normal_pay_basis",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for base_salary_sf_normal_pay_basis and check the quoted value."
+    },
+    {
+      "id": "bilateral_funds_employee_employer",
+      "institute": "bilateral_funds",
+      "variant": "employee_employer",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 8; SF art. 31"
+      },
+      "discriminant": "employee_employer",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted bilateral funds employee employer clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "bonus_pdr_territorial",
+      "institute": "bonus_pdr",
+      "variant": "territorial",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 10-11"
+      },
+      "discriminant": "territorial",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "company_supplement_territorial",
+      "institute": "company_supplement",
+      "variant": "territorial",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 8-10"
+      },
+      "discriminant": "territorial",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "equalisation_element_bilateral_nonpayment",
+      "institute": "equalisation_element",
+      "variant": "bilateral_nonpayment",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 8; SF art. 31"
+      },
+      "discriminant": "bilateral_nonpayment",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted equalisation element bilateral nonpayment clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "equalisation_element_sf_healthcare_unpaid",
+      "institute": "equalisation_element",
+      "variant": "sf_healthcare_unpaid",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 32"
+      },
+      "discriminant": "sf_healthcare_unpaid",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted equalisation element sf healthcare unpaid clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "fourteenth_month_sf_from_2024",
+      "institute": "fourteenth_month",
+      "variant": "sf_from_2024",
+      "source": {
+        "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+        "section": "SF art. 26 as amended"
+      },
+      "discriminant": "sf_from_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add test of July payment, July-to-June accrual and >15-day fractions."
+    },
+    {
+      "id": "function_allowance_territorial",
+      "institute": "function_allowance",
+      "variant": "territorial",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 10-11"
+      },
+      "discriminant": "territorial",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "maternity_compulsory_period",
+      "institute": "maternity",
+      "variant": "compulsory_period",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 132-133"
+      },
+      "discriminant": "compulsory_period",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "maternity_holiday_during_leave",
+      "institute": "maternity",
+      "variant": "holiday_during_leave",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 129-130"
+      },
+      "discriminant": "holiday_during_leave",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "maternity_mandatory_full_net",
+      "institute": "maternity",
+      "variant": "mandatory_full_net",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 133; SF art. 33"
+      },
+      "discriminant": "mandatory_full_net",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted maternity mandatory full net clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "overtime_holiday_50_60",
+      "institute": "overtime",
+      "variant": "holiday_50_60",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "holiday_50_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add holiday day/night overtime test at 50/60%."
+    },
+    {
+      "id": "overtime_holiday_day_50",
+      "institute": "overtime",
+      "variant": "holiday_day_50",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "holiday_day_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add exact collected holiday overtime day test."
+    },
+    {
+      "id": "overtime_holiday_night_60",
+      "institute": "overtime",
+      "variant": "holiday_night_60",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "holiday_night_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add exact collected holiday overtime night test."
+    },
+    {
+      "id": "overtime_night_35",
+      "institute": "overtime",
+      "variant": "night_35",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "night_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact SF nocturnal-overtime calculation test."
+    },
+    {
+      "id": "overtime_weekday_above_48",
+      "institute": "overtime",
+      "variant": "weekday_above_48",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "weekday_above_48",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_overtime_beyond_the_48th_hour"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "overtime_weekday_to_48_25",
+      "institute": "overtime",
+      "variant": "weekday_to_48_25",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "weekday_to_48_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add exact collected weekday overtime <=48th-hour test."
+    },
+    {
+      "id": "paid_leave_blood_donor",
+      "institute": "paid_leave",
+      "variant": "blood_donor",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 96"
+      },
+      "discriminant": "blood_donor",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave blood donor clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_disability",
+      "institute": "paid_leave",
+      "variant": "disability",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 93-95"
+      },
+      "discriminant": "disability",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "paid_leave_education_150_hours",
+      "institute": "paid_leave",
+      "variant": "education_150_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 92"
+      },
+      "discriminant": "education_150_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave education 150 hours clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_family_three_days",
+      "institute": "paid_leave",
+      "variant": "family_three_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 94"
+      },
+      "discriminant": "family_three_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave family three days clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_marriage_15_days",
+      "institute": "paid_leave",
+      "variant": "marriage_15_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 91"
+      },
+      "discriminant": "marriage_15_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave marriage 15 days clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_nursing_breaks",
+      "institute": "paid_leave",
+      "variant": "nursing_breaks",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "art. 132"
+      },
+      "discriminant": "nursing_breaks",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "paid_leave_prenatal_examinations",
+      "institute": "paid_leave",
+      "variant": "prenatal_examinations",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 129; SF art. 33"
+      },
+      "discriminant": "prenatal_examinations",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave prenatal examinations clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_sf_ex_holidays",
+      "institute": "paid_leave",
+      "variant": "sf_ex_holidays",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 16"
+      },
+      "discriminant": "sf_ex_holidays",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave sf ex holidays clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_student_exam_six_days",
+      "institute": "paid_leave",
+      "variant": "student_exam_six_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 93"
+      },
+      "discriminant": "student_exam_six_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave student exam six days clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_union_assembly_13_hours",
+      "institute": "paid_leave",
+      "variant": "union_assembly_13_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 20; SF art. 33"
+      },
+      "discriminant": "union_assembly_13_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave union assembly 13 hours clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "paid_leave_union_national_70_hours",
+      "institute": "paid_leave",
+      "variant": "union_national_70_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 16; SF art. 33"
+      },
+      "discriminant": "union_national_70_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted paid leave union national 70 hours clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "parental_leave_adopted_parent",
+      "institute": "parental_leave",
+      "variant": "adopted_parent",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 129-130"
+      },
+      "discriminant": "adopted_parent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "parental_leave_adoption_30_percent",
+      "institute": "parental_leave",
+      "variant": "adoption_30_percent",
+      "source": {
+        "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+        "section": "arts. 130-132"
+      },
+      "discriminant": "adoption_30_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "parental_leave_no_accrual",
+      "institute": "parental_leave",
+      "variant": "no_accrual",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "art. 132"
+      },
+      "discriminant": "no_accrual",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "parental_leave_optional_30_percent",
+      "institute": "parental_leave",
+      "variant": "optional_30_percent",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "art. 132"
+      },
+      "discriminant": "optional_30_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "part_time_elastic_20_percent",
+      "institute": "part_time",
+      "variant": "elastic_20_percent",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 59"
+      },
+      "discriminant": "elastic_20_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted part time elastic 20 percent clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "part_time_excess_supplement_50_percent",
+      "institute": "part_time",
+      "variant": "excess_supplement_50_percent",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 61"
+      },
+      "discriminant": "excess_supplement_50_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted part time excess supplement 50 percent clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "part_time_horizontal_vertical_mixed",
+      "institute": "part_time",
+      "variant": "horizontal_vertical_mixed",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 35-55"
+      },
+      "discriminant": "horizontal_vertical_mixed",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "part_time_proportional_salary",
+      "institute": "part_time",
+      "variant": "proportional_salary",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 55-56"
+      },
+      "discriminant": "proportional_salary",
+      "rule": "",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
+    },
+    {
+      "id": "part_time_prorated_leave",
+      "institute": "part_time",
+      "variant": "prorated_leave",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 63-67"
+      },
+      "discriminant": "prorated_leave",
+      "rule": "",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
+    },
+    {
+      "id": "part_time_supplement_38_percent",
+      "institute": "part_time",
+      "variant": "supplement_38_percent",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF part time table"
+      },
+      "discriminant": "supplement_38_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_supplementary_hours_of_part_time"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "part_time_supplemental_120_hours",
+      "institute": "part_time",
+      "variant": "supplemental_120_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 59-61"
+      },
+      "discriminant": "supplemental_120_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "paternity_legal_indemnity",
+      "institute": "paternity",
+      "variant": "legal_indemnity",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "art. 132"
+      },
+      "discriminant": "legal_indemnity",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "rest_recovery_daily_delayed_15",
+      "institute": "rest_recovery",
+      "variant": "daily_delayed_15",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 13"
+      },
+      "discriminant": "daily_delayed_15",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted rest recovery daily delayed 15 clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "seniority_base_pay_components",
+      "institute": "seniority",
+      "variant": "base_pay_components",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF arts. 23-24"
+      },
+      "discriminant": "base_pay_components",
+      "rule": "",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
+    },
+    {
+      "id": "seniority_level_e_no_increment",
+      "institute": "seniority",
+      "variant": "level_e_no_increment",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 25"
+      },
+      "discriminant": "level_e_no_increment",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.seniority_increments.amount_by_level.E",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The SF art. 25 table does not list E; confirm 0 against applicable renewal and test."
+    },
+    {
+      "id": "seniority_levels_a_to_d",
+      "institute": "seniority",
+      "variant": "levels_a_to_d",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 25"
+      },
+      "discriminant": "levels_a_to_d",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a level-specific collected test for A=21, B=19, C=17, D=15 and six triennia."
+    },
+    {
+      "id": "seniority_tender_transfer",
+      "institute": "seniority",
+      "variant": "tender_transfer",
+      "source": {
+        "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+        "section": "SF arts. 4-5"
+      },
+      "discriminant": "tender_transfer",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "sickness_comporto_multiple_240_days",
+      "institute": "sickness",
+      "variant": "comporto_multiple_240_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 125; SF art. 30"
+      },
+      "discriminant": "comporto_multiple_240_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules.max_duration_days",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add collected test spanning year and relapse periods proving calendar-year 240-day cap."
+    },
+    {
+      "id": "sickness_paid_180_days",
+      "institute": "sickness",
+      "variant": "paid_180_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 124; SF art. 30"
+      },
+      "discriminant": "paid_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv-sf]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sickness_same_illness_300_days",
+      "institute": "sickness",
+      "variant": "same_illness_300_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 125; SF art. 30"
+      },
+      "discriminant": "same_illness_300_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[6] (limitation only; work_rules.sickness_rules.max_duration_days=240)",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add a certified same-illness 300-day comporto branch to the sickness engine and bundle; test the SF distinction against the 240-day multiple-episode rule."
+    },
+    {
+      "id": "sixth_day_day_and_night",
+      "institute": "sixth_day",
+      "variant": "day_and_night",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "day_and_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sixth_day",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_sixth_day_premium"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_holiday_day_40",
+      "institute": "sunday_holiday",
+      "variant": "holiday_day_40",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "holiday_day_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event2-SF_FESTIVO_DIURNO-23.36]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_holiday_during_leave",
+      "institute": "sunday_holiday",
+      "variant": "holiday_during_leave",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 85-87"
+      },
+      "discriminant": "holiday_during_leave",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "sunday_holiday_holiday_night_50",
+      "institute": "sunday_holiday",
+      "variant": "holiday_night_50",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 11"
+      },
+      "discriminant": "holiday_night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event3-SF_FESTIVO_NOTTURNO-29.20]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_holiday_nonworked",
+      "institute": "sunday_holiday",
+      "variant": "holiday_nonworked",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 88-89"
+      },
+      "discriminant": "holiday_nonworked",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_holiday_nonworked and check the quoted value."
+    },
+    {
+      "id": "sunday_holiday_holiday_rest_collision",
+      "institute": "sunday_holiday",
+      "variant": "holiday_rest_collision",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 18"
+      },
+      "discriminant": "holiday_rest_collision",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_ognissanti_on_the_sunday_rest[5-58.25-22]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_holiday_worked",
+      "institute": "sunday_holiday",
+      "variant": "holiday_worked",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 88-89"
+      },
+      "discriminant": "holiday_worked",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands[2:4]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_holiday_worked and check the quoted value."
+    },
+    {
+      "id": "sunday_holiday_nonworking_collision",
+      "institute": "sunday_holiday",
+      "variant": "nonworking_collision",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF arts. 17-22"
+      },
+      "discriminant": "nonworking_collision",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_nonworking_collision and check the quoted value."
+    },
+    {
+      "id": "sunday_holiday_rest_day_late_recovery",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_late_recovery",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 14"
+      },
+      "discriminant": "rest_day_late_recovery",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered_after_seven_days-SF_RIPOSO_SETTIMANALE_OLTRE_7-7.29]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_rest_day_recovered",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_recovered",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 14"
+      },
+      "discriminant": "rest_day_recovered",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered-SF_RIPOSO_SETTIMANALE-4.86]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_statutory_dates",
+      "institute": "sunday_holiday",
+      "variant": "statutory_dates",
+      "source": {
+        "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+        "section": "arts. 87-88"
+      },
+      "discriminant": "statutory_dates",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the indicated value and the engine reads this field; collect an exact vigilanza-privata-assiv-sf test for sunday_holiday_statutory_dates and check the quoted value."
+    },
+    {
+      "id": "sunday_holiday_sunday_day_2025",
+      "institute": "sunday_holiday",
+      "variant": "sunday_day_2025",
+      "source": {
+        "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+        "section": "SF art. 11 renewed"
+      },
+      "discriminant": "sunday_day_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_DIURNO-day3-0.15]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "sunday_holiday_sunday_night_2025",
+      "institute": "sunday_holiday",
+      "variant": "sunday_night_2025",
+      "source": {
+        "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+        "section": "SF art. 11 renewed"
+      },
+      "discriminant": "sunday_night_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_NOTTURNO-day7-0.20]"
+      ],
+      "remediation": "Recheck the linked test against the signed clause when the text changes"
+    },
+    {
+      "id": "supplementary_healthcare_sf_contribution",
+      "institute": "supplementary_healthcare",
+      "variant": "sf_contribution",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 32"
+      },
+      "discriminant": "sf_contribution",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted supplementary healthcare sf contribution clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "supplementary_pension_voluntary",
+      "institute": "supplementary_pension",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 28"
+      },
+      "discriminant": "voluntary",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted supplementary pension voluntary clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "termination_notice_five_to_ten_years",
+      "institute": "termination_notice",
+      "variant": "five_to_ten_years",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 137-139"
+      },
+      "discriminant": "five_to_ten_years",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "General art. 139 service-tenure tiers are displaced for SF employees by SF art. 29 (A 40, B 30, C–E 15 calendar days), so they cannot set SF notice in 2026–2027."
+    },
+    {
+      "id": "termination_notice_general",
+      "institute": "termination_notice",
+      "variant": "general",
+      "source": {
+        "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+        "section": "arts. 137-139"
+      },
+      "discriminant": "general",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "termination_notice_maternal_resignation",
+      "institute": "termination_notice",
+      "variant": "maternal_resignation",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 128-129"
+      },
+      "discriminant": "maternal_resignation",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "termination_notice_over_ten_quadri",
+      "institute": "termination_notice",
+      "variant": "over_ten_quadri",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 137-139"
+      },
+      "discriminant": "over_ten_quadri",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "General art. 139 service-tenure tiers are displaced for SF employees by SF art. 29 (A 40, B 30, C–E 15 calendar days), so they cannot set SF notice in 2026–2027."
+    },
+    {
+      "id": "termination_notice_sf_a_b_c_to_e",
+      "institute": "termination_notice",
+      "variant": "sf_a_b_c_to_e",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 29"
+      },
+      "discriminant": "sf_a_b_c_to_e",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[8] (missing capability; no notice durations encoded)",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode A 40/B 30/C–E 15 calendar days and notice start dates in the bundle and engine; collect an SF-specific notice test."
+    },
+    {
+      "id": "termination_notice_substitute_payment",
+      "institute": "termination_notice",
+      "variant": "substitute_payment",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 139-141"
+      },
+      "discriminant": "substitute_payment",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "termination_notice_under_five_years",
+      "institute": "termination_notice",
+      "variant": "under_five_years",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 137-139"
+      },
+      "discriminant": "under_five_years",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "General art. 139 service-tenure tiers are displaced for SF employees by SF art. 29 (A 40, B 30, C–E 15 calendar days), so they cannot set SF notice in 2026–2027."
+    },
+    {
+      "id": "termination_tfr_fourteenth_from_2024",
+      "institute": "termination_tfr",
+      "variant": "fourteenth_from_2024",
+      "source": {
+        "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+        "section": "SF arts. 26 (2024), 28 (2013)"
+      },
+      "discriminant": "fourteenth_from_2024",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted termination tfr fourteenth from 2024 clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "termination_tfr_post_1990_components",
+      "institute": "termination_tfr",
+      "variant": "post_1990_components",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 141-142"
+      },
+      "discriminant": "post_1990_components",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 68-70"
+      },
+      "discriminant": "probation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
+    },
+    {
+      "id": "termination_tfr_sf_base",
+      "institute": "termination_tfr",
+      "variant": "sf_base",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 28"
+      },
+      "discriminant": "sf_base",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted termination tfr sf base clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "thirteenth_month_probation",
+      "institute": "thirteenth_month",
+      "variant": "probation",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "arts. 68-70"
+      },
+      "discriminant": "probation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add an explicit SF calculation of this clause, including eligibility and proration, to bundle and engine; collect a CCNL-specific test. Related generic parameters do not encode this clause."
+    },
+    {
+      "id": "thirteenth_month_sf",
+      "institute": "thirteenth_month",
+      "variant": "sf",
+      "source": {
+        "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+        "section": "SF art. 26 as amended"
+      },
+      "discriminant": "sf",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test accrual amount and 20 December due date."
+    },
+    {
+      "id": "travel_allowance_domestic_mission",
+      "institute": "travel_allowance",
+      "variant": "domestic_mission",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "art. 100"
+      },
+      "discriminant": "domestic_mission",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "travel_reimbursement_mileage_sf",
+      "institute": "travel_reimbursement",
+      "variant": "mileage_sf",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 21"
+      },
+      "discriminant": "mileage_sf",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted travel reimbursement mileage sf clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "travel_reimbursement_overnight_meals_lodging",
+      "institute": "travel_reimbursement",
+      "variant": "overnight_meals_lodging",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 22"
+      },
+      "discriminant": "overnight_meals_lodging",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted travel reimbursement overnight meals lodging clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "union_dues_authorized_one_percent",
+      "institute": "union_dues",
+      "variant": "authorized_one_percent",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 22; SF art. 33"
+      },
+      "discriminant": "authorized_one_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the quoted union dues authorized one percent clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General title VI, apprenticeship annex reference"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Obtain referenced missing apprenticeship annex; current 100% destination-level rate is a maintainer decision, not a quoted signed rate; test."
+    },
+    {
+      "id": "worker_category_legacy_level_f",
+      "institute": "worker_category",
+      "variant": "legacy_level_f",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "SF art. 6 (2013); renewed 2024 table"
+      },
+      "discriminant": "legacy_level_f",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels (A–E only; historical F not present)",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify whether any pre-2023 F cohort retains F pay in 2026–2027; if so encode grandfathering and collect an exact SF test, otherwise document abolition and mark not_applicable."
+    },
+    {
+      "id": "worker_category_level_a_b_c",
+      "institute": "worker_category",
+      "variant": "level_a_b_c",
+      "source": {
+        "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+        "section": "SF art. 6"
+      },
+      "discriminant": "level_a_b_c",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode this distinct payroll clause and value in the SF bundle and engine, then collect a CCNL-specific test; no matching executable bundle value was found."
+    },
+    {
+      "id": "worker_category_level_d_e_f_old",
+      "institute": "worker_category",
+      "variant": "level_d_e_f_old",
+      "source": {
+        "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+        "section": "SF art. 6"
+      },
+      "discriminant": "level_d_e_f_old",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels (A–E only; historical F not present)",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify whether any pre-2023 F cohort retains F pay in 2026–2027; if so encode grandfathering and collect an exact SF test, otherwise document abolition and mark not_applicable."
+    },
+    {
+      "id": "worker_category_level_e_entry",
+      "institute": "worker_category",
+      "variant": "level_e_entry",
+      "source": {
+        "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+        "section": "SF renewed level E"
+      },
+      "discriminant": "level_e_entry",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*]",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify that E persists for first nine months then D; add cohort-specific test."
+    },
+    {
+      "id": "worker_category_level_f_abolished_from_june_2023",
+      "institute": "worker_category",
+      "variant": "level_f_abolished_from_june_2023",
+      "source": {
+        "document_id": "assiv-accordo-vigilanza-2023-eee0861e",
+        "section": "2023 agreement, Servizi di Sicurezza"
+      },
+      "discriminant": "level_f_abolished_from_june_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle omits F, consistent with June 2023 elimination; add collected SF classification test; confirm whether protected grandfathered F employees exist."
+    },
+    {
+      "id": "workplace_injury_full_net_pay",
+      "institute": "workplace_injury",
+      "variant": "full_net_pay",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "General art. 127; SF art. 33"
+      },
+      "discriminant": "full_net_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify injury rule and offset of INAIL indemnity with exact SF test."
+    }
+  ]
 }

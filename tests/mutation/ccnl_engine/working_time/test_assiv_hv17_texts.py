@@ -46,6 +46,7 @@ _GPG = "vigilanza-privata-assiv"
 _SF = "vigilanza-privata-assiv-sf"
 
 
+@pytest.mark.census("vigilanza-privata-assiv-sf")
 @pytest.mark.parametrize(("days", "annual"), [(None, "26"), (5, "22"), (6, "26")])
 def test_the_sf_ferie_of_the_week(days: int | None, annual: str) -> None:
     """Art. 19: 22 days on five days, 26 on six or when the week is unstated."""
@@ -59,6 +60,7 @@ def test_the_sf_ferie_of_the_week(days: int | None, annual: str) -> None:
     assert leave.annual_days(36, date(2026, 3, 1)) == Decimal(annual)
 
 
+@pytest.mark.census("vigilanza-privata-assiv-sf")
 @pytest.mark.parametrize(
     ("days", "method"),
     [(None, DailyDivisorMethod.BY_26), (5, DailyDivisorMethod.BY_22)],
@@ -141,6 +143,7 @@ def _run(events: tuple[object, ...]) -> PeriodResult:
     return result
 
 
+@pytest.mark.census("vigilanza-privata-assiv-sf")
 def test_the_sixth_day_premium() -> None:
     """Art. 11: 'INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%', 8 h x 0.73 = 5.84."""
     event = HolidayWorkEvent(
@@ -158,6 +161,7 @@ def test_the_sixth_day_premium() -> None:
     )
 
 
+@pytest.mark.census("vigilanza-privata-assiv-sf")
 def test_the_supplementary_hours_of_part_time() -> None:
     """Titolo III: 'LAVORO SUPPLEMENTARE DIURNO 38% forfettizzato'."""
     event = OvertimeEvent(

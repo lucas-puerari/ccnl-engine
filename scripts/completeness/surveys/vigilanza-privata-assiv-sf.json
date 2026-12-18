@@ -1,0 +1,1560 @@
+{
+  "ccnl_id": "vigilanza-privata-assiv-sf",
+  "texts": [
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
+      "sha256": "8299597cccb79517c35a08a236ea5d773b42fea365dbebfdeeff9de12060eb76",
+      "version": "Tabelle 16 febbraio 2024",
+      "signed_on": "2024-02-16"
+    },
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+      "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee",
+      "version": "Ipotesi 16 febbraio 2024",
+      "signed_on": "2024-02-16"
+    },
+    {
+      "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+      "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79",
+      "version": "CCNL 8 aprile 2013",
+      "signed_on": "2013-04-08"
+    },
+    {
+      "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+      "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef",
+      "version": "ANIVP/ASSVIGILANZA/UNIV CCNL signed 28 February 2014",
+      "signed_on": "2014-02-28"
+    },
+    {
+      "url": "https://www.assiv.it/wp-content/uploads/2023/08/Accordo-Vigilanza-Privata-e-Servizi-di-Sicurezza-30-Maggio-2023-Filcams-Fisascat-e-Uiltucs.pdf",
+      "sha256": "eee0861e39b5cb3709d92c3586ba1b7b4033f5d94b787f087be38f13c9cb752d",
+      "version": "Ipotesi di accordo 30 maggio 2023 (three-page ASSIV copy)",
+      "signed_on": "2023-05-30"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "five_day_week",
+      "clause": "SF art. 19",
+      "text": 2,
+      "page": 115,
+      "quote": "Il lavoratore ha diritto ad un periodo di ferie di 22 giorni lavorativi per l’orario di lavoro articolato su 5 giorni settimanali e di 26 giorni lavorativi per l’orario di lavoro articolato su 6 giorni settimanali.",
+      "requirement_ids": [
+        "annual_leave_five_day_week"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day_week",
+      "clause": "SF art. 19",
+      "text": 2,
+      "page": 115,
+      "quote": "Il lavoratore ha diritto ad un periodo di ferie di 22 giorni lavorativi per l’orario di lavoro articolato su 5 giorni settimanali e di 26 giorni lavorativi per l’orario di lavoro articolato su 6 giorni settimanali.",
+      "requirement_ids": [
+        "annual_leave_six_day_week"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_accrual",
+      "clause": "General art. 87",
+      "text": 2,
+      "page": 61,
+      "quote": "In caso di risoluzione del rapporto di lavoro, spetteranno al lavoratore tanti dodicesimi del periodo di ferie quanti sono i mesi di effettivo servizio prestato per l’anno di competenza.",
+      "requirement_ids": [
+        "annual_leave_termination_accrual"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor_five_day",
+      "clause": "SF art. 10",
+      "text": 2,
+      "page": 111,
+      "quote": "22 o 26 per la determinazione della retribuzione giornaliera.",
+      "requirement_ids": [
+        "base_salary_daily_divisor_five_day"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor_six_day",
+      "clause": "SF art. 10",
+      "text": 2,
+      "page": 111,
+      "quote": "22 o 26 per la determinazione della retribuzione giornaliera.",
+      "requirement_ids": [
+        "base_salary_daily_divisor_six_day"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "SF art. 10",
+      "text": 2,
+      "page": 111,
+      "quote": "I divisori convenzionali mensili vengono stabiliti in 173 per la determinazione della retribuzione oraria e 22 o 26 per la determinazione della retribuzione giornaliera.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_a_2026_2027",
+      "clause": "SF table A",
+      "text": 0,
+      "page": 2,
+      "quote": "200305 | 2032,24",
+      "requirement_ids": [
+        "base_salary_level_a_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_b_2026_2027",
+      "clause": "SF signed pay table",
+      "text": 0,
+      "page": 2,
+      "quote": "1822,65 1849,18",
+      "requirement_ids": [
+        "base_salary_level_b_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_c_2026_2027",
+      "clause": "SF table C",
+      "text": 0,
+      "page": 2,
+      "quote": "153400 | 1556,29",
+      "requirement_ids": [
+        "base_salary_level_c_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_d_2026_2027",
+      "clause": "SF signed pay table",
+      "text": 0,
+      "page": 2,
+      "quote": "1281,43 | 1300,00",
+      "requirement_ids": [
+        "base_salary_level_d_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_e_2026_2027",
+      "clause": "SF signed pay table",
+      "text": 0,
+      "page": 2,
+      "quote": "1188,57 | 120714",
+      "requirement_ids": [
+        "base_salary_level_e_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sf_levels",
+      "clause": "SF signed pay tables",
+      "text": 0,
+      "page": 2,
+      "quote": "E | 944,00 1021,43",
+      "requirement_ids": [
+        "base_salary_sf_levels"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employee_employer",
+      "clause": "General art. 8; SF art. 31",
+      "text": 2,
+      "page": 19,
+      "quote": "0,45% della paga tabellare conglobata mensile per dipendente",
+      "requirement_ids": [
+        "bilateral_funds_employee_employer"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "bilateral_nonpayment",
+      "clause": "General art. 8; SF art. 31",
+      "text": 2,
+      "page": 20,
+      "quote": "un elemento distinto della retribuzione di pari importo.",
+      "requirement_ids": [
+        "equalisation_element_bilateral_nonpayment"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "sf_healthcare_unpaid",
+      "clause": "SF art. 32",
+      "text": 2,
+      "page": 120,
+      "quote": "un elemento distinto della retribuzione non assorbibile di importo pari ad euro 30 lordi mensili",
+      "requirement_ids": [
+        "equalisation_element_sf_healthcare_unpaid"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "sf_from_2024",
+      "clause": "SF art. 26 as amended",
+      "text": 1,
+      "page": 2,
+      "quote": "Ogni anno, entro il 15 Luglio, deve essere corrisposto al lavoratore un importo pari ad una mensilità",
+      "requirement_ids": [
+        "fourteenth_month_sf_from_2024"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "mandatory_full_net",
+      "clause": "General art. 133; SF art. 33",
+      "text": 2,
+      "page": 94,
+      "quote": "retribuzione netta mensile di cui all’art. 105",
+      "requirement_ids": [
+        "maternity_mandatory_full_net"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_50_60",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "STRAORDINARIO",
+      "requirement_ids": [
+        "overtime_holiday_50_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_day_50",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "DIURNO                                         50%",
+      "requirement_ids": [
+        "overtime_holiday_day_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_night_60",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "NOTTURNO                                       60%",
+      "requirement_ids": [
+        "overtime_holiday_night_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_35",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "NOTTURNO                                     35%",
+      "requirement_ids": [
+        "overtime_night_35"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_above_48",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "fino 48a ora settimanale 25% - dalla 49a ora 30%",
+      "requirement_ids": [
+        "overtime_weekday_above_48"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_to_48_25",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "fino 48a ora settimanale 25%",
+      "requirement_ids": [
+        "overtime_weekday_to_48_25"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "blood_donor",
+      "clause": "General art. 96",
+      "text": 2,
+      "page": 67,
+      "quote": "normale retribuzione.",
+      "requirement_ids": [
+        "paid_leave_blood_donor"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "education_150_hours",
+      "clause": "General art. 92",
+      "text": 2,
+      "page": 64,
+      "quote": "un massimo di 150 ore",
+      "requirement_ids": [
+        "paid_leave_education_150_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_three_days",
+      "clause": "General art. 94",
+      "text": 2,
+      "page": 65,
+      "quote": "giorni 3 (tre) lavorativi all’anno;",
+      "requirement_ids": [
+        "paid_leave_family_three_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_15_days",
+      "clause": "General art. 91",
+      "text": 2,
+      "page": 63,
+      "quote": "quindici giorni di calendario senza decurtazione della retribuzione",
+      "requirement_ids": [
+        "paid_leave_marriage_15_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "prenatal_examinations",
+      "clause": "General art. 129; SF art. 33",
+      "text": 2,
+      "page": 87,
+      "quote": "Le lavoratrici gestanti hanno diritto a permessi retribuiti per l’effettuazione di esami prenatali,",
+      "requirement_ids": [
+        "paid_leave_prenatal_examinations"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sf_ex_holidays",
+      "clause": "SF art. 16",
+      "text": 2,
+      "page": 114,
+      "quote": "le cinque ex festività religiose e nazionali",
+      "requirement_ids": [
+        "paid_leave_sf_ex_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exam_six_days",
+      "clause": "General art. 93",
+      "text": 2,
+      "page": 65,
+      "quote": "altri sei giorni retribuiti all’anno",
+      "requirement_ids": [
+        "paid_leave_student_exam_six_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly_13_hours",
+      "clause": "General art. 20; SF art. 33",
+      "text": 2,
+      "page": 27,
+      "quote": "Le riunioni potranno essere tenute fuori dall’orario di lavoro nonché, entro il limite di 13 ore annue, regolarmente retribuite, durante l’orario di lavoro, compatibilmente con le esigenze di servizio.",
+      "requirement_ids": [
+        "paid_leave_union_assembly_13_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_national_70_hours",
+      "clause": "General art. 16; SF art. 33",
+      "text": 2,
+      "page": 26,
+      "quote": "I componenti dei consigli o comitati di cui alla lettera a) del precedente articolo hanno diritto ai necessari permessi o congedi retribuiti per partecipare alle riunioni degli organi suddetti nella misura massima di settanta ore annue.",
+      "requirement_ids": [
+        "paid_leave_union_national_70_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_20_percent",
+      "clause": "General art. 59",
+      "text": 2,
+      "page": 49,
+      "quote": "nella misura del 20%.",
+      "requirement_ids": [
+        "part_time_elastic_20_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "excess_supplement_50_percent",
+      "clause": "General art. 61",
+      "text": 2,
+      "page": 50,
+      "quote": "una ulteriore maggiorazione del 50%",
+      "requirement_ids": [
+        "part_time_excess_supplement_50_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplement_38_percent",
+      "clause": "SF part time table",
+      "text": 2,
+      "page": 106,
+      "quote": "38% forfettizzato",
+      "requirement_ids": [
+        "part_time_supplement_38_percent"
+      ]
+    },
+    {
+      "id": "rest_recovery",
+      "variant": "daily_delayed_15",
+      "clause": "SF art. 13",
+      "text": 2,
+      "page": 112,
+      "quote": "una indennità pari al 15% della quota oraria della normale retribuzione.",
+      "requirement_ids": [
+        "rest_recovery_daily_delayed_15"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_e_no_increment",
+      "clause": "SF art. 25",
+      "text": 2,
+      "page": 117,
+      "quote": "livello D",
+      "requirement_ids": [
+        "seniority_level_e_no_increment"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "levels_a_to_d",
+      "clause": "SF art. 25",
+      "text": 2,
+      "page": 117,
+      "quote": "al personale addetto ai servizi fiduciari, spettano un numero di sei scatti triennali, per ciascun livello di inquadramento nelle seguenti misure:",
+      "requirement_ids": [
+        "seniority_levels_a_to_d"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_multiple_240_days",
+      "clause": "General art. 125; SF art. 30",
+      "text": 2,
+      "page": 83,
+      "quote": "fino a 240 ( duecentoquaranta) giorni",
+      "requirement_ids": [
+        "sickness_comporto_multiple_240_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "paid_180_days",
+      "clause": "General art. 124; SF art. 30",
+      "text": 2,
+      "page": 83,
+      "quote": "ha diritto alla normale retribuzione netta mensile di cui all’art. 105 per un periodo massimo di 180 giorni",
+      "requirement_ids": [
+        "sickness_paid_180_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "same_illness_300_days",
+      "clause": "General art. 125; SF art. 30",
+      "text": 2,
+      "page": 84,
+      "quote": "fino a 300 (trecento) giorni di malattia",
+      "requirement_ids": [
+        "sickness_same_illness_300_days"
+      ]
+    },
+    {
+      "id": "sixth_day",
+      "variant": "day_and_night",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "INDENNITA' SESTO",
+      "requirement_ids": [
+        "sixth_day_day_and_night"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_day_40",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "DIURNO                                         40%",
+      "requirement_ids": [
+        "sunday_holiday_holiday_day_40"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_night_50",
+      "clause": "SF art. 11",
+      "text": 2,
+      "page": 112,
+      "quote": "NOTTURNO                                       50%",
+      "requirement_ids": [
+        "sunday_holiday_holiday_night_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_rest_collision",
+      "clause": "SF art. 18",
+      "text": 2,
+      "page": 115,
+      "quote": "spetterà al lavoratore, in aggiunta alla normale retribuzione mensile, un ulteriore importo pari alla quota giornaliera di tale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_rest_collision"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_late_recovery",
+      "clause": "SF art. 14",
+      "text": 2,
+      "page": 113,
+      "quote": "pari al 15% della normale retribuzione giornaliera.",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_late_recovery"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_recovered",
+      "clause": "SF art. 14",
+      "text": 2,
+      "page": 113,
+      "quote": "ad un compenso pari al 10% della quota giornaliera della normale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_recovered"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_day_2025",
+      "clause": "SF art. 11 renewed",
+      "text": 1,
+      "page": 3,
+      "quote": "Lavoro Domenicale Diurno 25,0% 20,0% 15,0%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_day_2025"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_night_2025",
+      "clause": "SF art. 11 renewed",
+      "text": 1,
+      "page": 3,
+      "quote": "Lavoro Domenicale Notturno 30,0% 25,0% 20,0%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_night_2025"
+      ]
+    },
+    {
+      "id": "supplementary_healthcare",
+      "variant": "sf_contribution",
+      "clause": "SF art. 32",
+      "text": 2,
+      "page": 119,
+      "quote": "è dovuto un contributo a carico dell’azienda pari a 12 Euro/mese",
+      "requirement_ids": [
+        "supplementary_healthcare_sf_contribution"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "voluntary",
+      "clause": "General art. 28",
+      "text": 2,
+      "page": 33,
+      "quote": "una quota di pertinenza dell’impresa nella misura dello 0,50% della retribuzione utile per il",
+      "requirement_ids": [
+        "supplementary_pension_voluntary"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sf_a_b_c_to_e",
+      "clause": "SF art. 29",
+      "text": 2,
+      "page": 119,
+      "quote": "giorni quindici di calendario per il personale inquadrato ai livelli C,D, E ed F;",
+      "requirement_ids": [
+        "termination_notice_sf_a_b_c_to_e"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "fourteenth_from_2024",
+      "clause": "SF arts. 26 (2024), 28 (2013)",
+      "text": 1,
+      "page": 2,
+      "quote": "introduzione della quattordicesima mensilità",
+      "requirement_ids": [
+        "termination_tfr_fourteenth_from_2024"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sf_base",
+      "clause": "SF art. 28",
+      "text": 2,
+      "page": 118,
+      "quote": "retribuzione dovuta per l’anno stesso divisa per 13,5.",
+      "requirement_ids": [
+        "termination_tfr_sf_base"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sf",
+      "clause": "SF art. 26 as amended",
+      "text": 1,
+      "page": 2,
+      "quote": "Ogni anno, entro il 20 dicembre ai lavoratori deve essere corrisposto un importo pari ad una mensilità",
+      "requirement_ids": [
+        "thirteenth_month_sf"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "mileage_sf",
+      "clause": "SF art. 21",
+      "text": 2,
+      "page": 115,
+      "quote": "nella misura di 0,30 Euro/km.",
+      "requirement_ids": [
+        "travel_reimbursement_mileage_sf"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "overnight_meals_lodging",
+      "clause": "SF art. 22",
+      "text": 2,
+      "page": 115,
+      "quote": "quelle sostenute per il vitto e alloggio.",
+      "requirement_ids": [
+        "travel_reimbursement_overnight_meals_lodging"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "authorized_one_percent",
+      "clause": "General art. 22; SF art. 33",
+      "text": 2,
+      "page": 28,
+      "quote": "dell’ 1% sulla paga tabellare conglobata per 14 mensilità.",
+      "requirement_ids": [
+        "union_dues_authorized_one_percent"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice",
+      "clause": "General title VI, apprenticeship annex reference",
+      "text": 2,
+      "page": 46,
+      "quote": "Riordino della disciplina del rapporto di apprendistato",
+      "requirement_ids": [
+        "worker_category_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "legacy_level_f",
+      "clause": "SF art. 6 (2013); renewed 2024 table",
+      "text": 2,
+      "page": 108,
+      "quote": "Livello F:",
+      "requirement_ids": [
+        "worker_category_legacy_level_f"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_e_entry",
+      "clause": "SF renewed level E",
+      "text": 1,
+      "page": 2,
+      "quote": "livello E per i primi 9 mesi",
+      "requirement_ids": [
+        "worker_category_level_e_entry"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_f_abolished_from_june_2023",
+      "clause": "2023 agreement, Servizi di Sicurezza",
+      "text": 4,
+      "page": 2,
+      "quote": "Livello F eliminato dal 1 di giugno 2023",
+      "requirement_ids": [
+        "worker_category_level_f_abolished_from_june_2023"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_net_pay",
+      "clause": "General art. 127; SF art. 33",
+      "text": 2,
+      "page": 85,
+      "quote": "una indennità pari alla normale retribuzione netta mensile",
+      "requirement_ids": [
+        "workplace_injury_full_net_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "gpg_levels",
+      "clause": "GPG pay table",
+      "text": 0,
+      "page": 1,
+      "quote": "ss Paga Congiobata al 1/3/2016 | Page Congiohata 01/06/23 | Page Conglobata 01/06/23 [pie Congi",
+      "requirement_ids": [
+        "base_salary_gpg_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sf_historical_levels",
+      "clause": "SF arts. 23-24",
+      "text": 2,
+      "page": 116,
+      "quote": "lare conglobata\nLIVELLO                    Paga conglobata al Pag",
+      "requirement_ids": [
+        "base_salary_sf_historical_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sf_normal_pay_basis",
+      "clause": "SF art. 23 (normal pay basis); general arts. 111–113",
+      "text": 2,
+      "page": 116,
+      "quote": "Art. 23 - Retribuzione normale\nPer normale retribuzione si intende a tutti gli effetti previsti dal prese",
+      "requirement_ids": [
+        "base_salary_sf_normal_pay_basis"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "territorial",
+      "clause": "arts. 10-11",
+      "text": 2,
+      "page": 21,
+      "quote": "lavoro;\n\n    l) premio di produzione che dovrà essere correlato",
+      "requirement_ids": [
+        "bonus_pdr_territorial"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "territorial",
+      "clause": "arts. 8-10",
+      "text": 2,
+      "page": 20,
+      "quote": "-Contrattazione integrativa di secondo livello -Livello territoriale",
+      "requirement_ids": [
+        "company_supplement_territorial"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "territorial",
+      "clause": "arts. 10-11",
+      "text": 2,
+      "page": 21,
+      "quote": "le indennità di funzione/mansione finalizzate al miglioramento del",
+      "requirement_ids": [
+        "function_allowance_territorial"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "compulsory_period",
+      "clause": "arts. 132-133",
+      "text": 2,
+      "page": 93,
+      "quote": "-   durante i due mesi precedenti la data presunta del parto ind",
+      "requirement_ids": [
+        "maternity_compulsory_period"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "holiday_during_leave",
+      "clause": "arts. 129-130",
+      "text": 2,
+      "page": 87,
+      "quote": "ntarsi.\n\nPer le festività cadenti nel periodo di assenza obbliga",
+      "requirement_ids": [
+        "maternity_holiday_during_leave"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disability",
+      "clause": "arts. 93-95",
+      "text": 2,
+      "page": 65,
+      "quote": "- Permessi per handicap\nLa lavoratrice madre o, in alternativa, i",
+      "requirement_ids": [
+        "paid_leave_disability"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "nursing_breaks",
+      "clause": "art. 132",
+      "text": 2,
+      "page": 95,
+      "quote": "Art. 135 - Allattamento\nIl datore di lavoro deve consentire alle lavoratrici madri, dura",
+      "requirement_ids": [
+        "paid_leave_nursing_breaks"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "adopted_parent",
+      "clause": "arts. 129-130",
+      "text": 2,
+      "page": 87,
+      "quote": "ento, ovvero di adozione;\n\n4.3. copia del documento rilasciato da",
+      "requirement_ids": [
+        "parental_leave_adopted_parent"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "adoption_30_percent",
+      "clause": "arts. 130-132",
+      "text": 3,
+      "page": 85,
+      "quote": "ti.\n\nArt, 130 - Adozione e/o affidamento\n\n1 genitori adottivi o a",
+      "requirement_ids": [
+        "parental_leave_adoption_30_percent"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "no_accrual",
+      "clause": "art. 132",
+      "text": 2,
+      "page": 91,
+      "quote": "alle ferie, alle",
+      "requirement_ids": [
+        "parental_leave_no_accrual"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "optional_30_percent",
+      "clause": "art. 132",
+      "text": 2,
+      "page": 90,
+      "quote": "ino          al 30% della              fino al terzo anno",
+      "requirement_ids": [
+        "parental_leave_optional_30_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "horizontal_vertical_mixed",
+      "clause": "arts. 35-55",
+      "text": 2,
+      "page": 46,
+      "quote": "tate:\n\ndi tipo “Orizzontale”, quello in cui la riduzione di orario, r",
+      "requirement_ids": [
+        "part_time_horizontal_vertical_mixed"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_salary",
+      "clause": "arts. 55-56",
+      "text": 2,
+      "page": 47,
+      "quote": "ondo criteri di proporzionalità all’entità della\nprestazione lavorat",
+      "requirement_ids": [
+        "part_time_proportional_salary"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "prorated_leave",
+      "clause": "arts. 63-67",
+      "text": 2,
+      "page": 51,
+      "quote": " i criteri di calcolo delle competenze indirette e differite previste dalla contrattazione",
+      "requirement_ids": [
+        "part_time_prorated_leave"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_120_hours",
+      "clause": "arts. 59-61",
+      "text": 2,
+      "page": 49,
+      "quote": "nella misura di 120 ore annue.\n\nCCNL per i dipendenti da Istituti",
+      "requirement_ids": [
+        "part_time_supplemental_120_hours"
+      ]
+    },
+    {
+      "id": "paternity",
+      "variant": "legal_indemnity",
+      "clause": "art. 132",
+      "text": 2,
+      "page": 95,
+      "quote": "Art. 134 - Astensione del padre\nIl diritto di assentarsi dal lavoro, trascorso il periodo di ast",
+      "requirement_ids": [
+        "paternity_legal_indemnity"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "base_pay_components",
+      "clause": "SF arts. 23-24",
+      "text": 2,
+      "page": 116,
+      "quote": "tuali scatti di anzianità di cui al successivo art. 25.\n\nArt. 24 -",
+      "requirement_ids": [
+        "seniority_base_pay_components"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "tender_transfer",
+      "clause": "SF arts. 4-5",
+      "text": 3,
+      "page": 101,
+      "quote": "nno mantenuti l'anzianità convenzionale e gli scatti di anzianità m",
+      "requirement_ids": [
+        "seniority_tender_transfer"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_during_leave",
+      "clause": "arts. 85-87",
+      "text": 2,
+      "page": 61,
+      "quote": "godimento delle ferie\nnon modifica la programmazione dei turni",
+      "requirement_ids": [
+        "sunday_holiday_holiday_during_leave"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_nonworked",
+      "clause": "arts. 88-89",
+      "text": 2,
+      "page": 62,
+      "quote": "Nessuna decurtazione sarà operata sulla normale retribuzione mensile, in conseguenza della\ngiustif",
+      "requirement_ids": [
+        "sunday_holiday_holiday_nonworked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_worked",
+      "clause": "arts. 88-89",
+      "text": 2,
+      "page": 63,
+      "quote": "retribuzione mensile di fatto di cui all’art. 112, la quota giornaliera od oraria di",
+      "requirement_ids": [
+        "sunday_holiday_holiday_worked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "nonworking_collision",
+      "clause": "SF arts. 17-22",
+      "text": 2,
+      "page": 115,
+      "quote": "lo.\n\nIn caso di coincidenza di una festività nazionale ed infrase",
+      "requirement_ids": [
+        "sunday_holiday_nonworking_collision"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "statutory_dates",
+      "clause": "arts. 87-88",
+      "text": 3,
+      "page": 61,
+      "quote": "fe: nazion:\n\nil 25 aprile — (festa della liberazione)\nIl 1° maggio",
+      "requirement_ids": [
+        "sunday_holiday_statutory_dates"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "five_to_ten_years",
+      "clause": "arts. 137-139",
+      "text": 2,
+      "page": 96,
+      "quote": "b) oltre i cinque anni e fino a dieci anni di servizio compiuti:\n\n    -   mesi tre per il Quadro e il pri",
+      "requirement_ids": [
+        "termination_notice_five_to_ten_years"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "general",
+      "clause": "arts. 137-139",
+      "text": 3,
+      "page": 93,
+      "quote": "fino a cinque anni di servizio compiuti:\n\n- mesi due per il Quadro e il primo livello;\n- mesi uno per il",
+      "requirement_ids": [
+        "termination_notice_general"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "maternal_resignation",
+      "clause": "arts. 128-129",
+      "text": 2,
+      "page": 95,
+      "quote": "indennità di preavviso e al trattamento di fine rapporto.\n\nPer quanto non previsto dal",
+      "requirement_ids": [
+        "termination_notice_maternal_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "over_ten_quadri",
+      "clause": "arts. 137-139",
+      "text": 2,
+      "page": 96,
+      "quote": "oltre i dieci anni di servizio: mesi quattro per il Quadro e il primo livello.",
+      "requirement_ids": [
+        "termination_notice_over_ten_quadri"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "substitute_payment",
+      "clause": "arts. 139-141",
+      "text": 2,
+      "page": 96,
+      "quote": "in caso di mancato preavviso il recedente, datore di lavoro\no lavoratore, dovrà corrispondere",
+      "requirement_ids": [
+        "termination_notice_substitute_payment"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "under_five_years",
+      "clause": "arts. 137-139",
+      "text": 2,
+      "page": 96,
+      "quote": "a) fino a cinque anni di servizio compiuti:\n\n    -   mesi due per il Quadro e il primo",
+      "requirement_ids": [
+        "termination_notice_under_five_years"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "post_1990_components",
+      "clause": "arts. 141-142",
+      "text": 2,
+      "page": 98,
+      "quote": "to in base alla retribuzione di cui\nall’art. 112 in atto a tale moment",
+      "requirement_ids": [
+        "termination_tfr_post_1990_components"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation",
+      "clause": "arts. 68-70",
+      "text": 2,
+      "page": 53,
+      "quote": "69 - Periodo di prova\nLa durata massima del periodo di prova no",
+      "requirement_ids": [
+        "termination_tfr_probation"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation",
+      "clause": "arts. 68-70",
+      "text": 2,
+      "page": 53,
+      "quote": "ai ratei\ndelle mensilità supplementari e delle ferie.\n\nTrascorso il periodo di prova senza che nessuna de",
+      "requirement_ids": [
+        "thirteenth_month_probation"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "domestic_mission",
+      "clause": "art. 100",
+      "text": 2,
+      "page": 69,
+      "quote": "sia inviato in missione temporanea per servizio oltre la giurisdi",
+      "requirement_ids": [
+        "travel_allowance_domestic_mission"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_a_b_c",
+      "clause": "SF art. 6",
+      "text": 3,
+      "page": 103,
+      "quote": "NICO OPERATIVO\n\nLivello A: (Direzione e\ncontrollo\n\nin condizioni di",
+      "requirement_ids": [
+        "worker_category_level_a_b_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_d_e_f_old",
+      "clause": "SF art. 6",
+      "text": 3,
+      "page": 104,
+      "quote": ";\n\ndl s204 N =\n\nLivello F_— (Livello di\ningresso)\n\nAppartengono a q",
+      "requirement_ids": [
+        "worker_category_level_d_e_f_old"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "cover",
+      "clause": "pp. 1-1",
+      "text": 2,
+      "page": 1,
+      "quote": "CCNL per Dipendenti da Istituti",
+      "reason": "Title page only; no payable obligation."
+    },
+    {
+      "institute": "indices",
+      "clause": "pp. 2-7",
+      "text": 2,
+      "page": 2,
+      "quote": "Sommario",
+      "reason": "Table of contents; economic provisions examined on operative pages."
+    },
+    {
+      "institute": "preamble",
+      "clause": "pp. 12-12",
+      "text": 2,
+      "page": 12,
+      "quote": "PREMESSA",
+      "reason": "Sector background without amount or entitlement."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Artt. 3-6",
+      "text": 2,
+      "page": 14,
+      "quote": "Commissione Paritetica Nazionale",
+      "reason": "Commission and information procedures; no payable worker sum."
+    },
+    {
+      "institute": "classification_gpg",
+      "clause": "Art. 31",
+      "text": 2,
+      "page": 36,
+      "quote": "RUOLO DEL PERSONALE AMMINISTRATIVO",
+      "reason": "GPG and administrative classification belongs to other contract profile, not SF section."
+    },
+    {
+      "institute": "overtime_gpg",
+      "clause": "Artt. 71-84",
+      "text": 2,
+      "page": 54,
+      "quote": "Guardie Particolari Giurate",
+      "reason": "GPG-only rostering, premiums and leaves; SF has its own articles 10-19."
+    },
+    {
+      "institute": "salary_gpg",
+      "clause": "Artt. 105-119",
+      "text": 2,
+      "page": 73,
+      "quote": "Quadro",
+      "reason": "GPG-specific pay table and allowances, not SF levels A-E."
+    },
+    {
+      "institute": "legacy_2013_2015_pay",
+      "clause": "SF art. 24",
+      "text": 2,
+      "page": 116,
+      "quote": "Euro 870,00",
+      "reason": "2013-2015 rates superseded by signed 2024 tables and not owed in 2026-27."
+    },
+    {
+      "institute": "old_tfr_pre_1982",
+      "clause": "Art. 141",
+      "text": 2,
+      "page": 97,
+      "quote": "Per i periodi di servizio prestato sino al 31 Maggio 1982",
+      "reason": "Historical accrual only, not earned in 2026-27; legacy vested balances remain individualized."
+    },
+    {
+      "institute": "commute",
+      "clause": "SF art. 20",
+      "text": 2,
+      "page": 115,
+      "quote": "non competono ai lavoratori compensi od indennità.",
+      "reason": "Ordinary commute receives no additional reimbursement."
+    },
+    {
+      "institute": "night_ordinary",
+      "clause": "SF art. 15",
+      "text": 2,
+      "page": 113,
+      "quote": "Si intende per lavoro notturno ogni prestazione effettuata dalle ore 22 alla ore 06.",
+      "reason": "Defines night hours but no separate SF ordinary-night premium; overtime and Sunday night have specific premiums."
+    },
+    {
+      "institute": "time_bank",
+      "clause": "SF art. 12",
+      "text": 2,
+      "page": 112,
+      "quote": "le parti demandano a livello territoriale",
+      "reason": "Only potential territorial bargaining; no nationwide amount to compute."
+    },
+    {
+      "institute": "old_2013_harmonisation",
+      "clause": "SF art. 27",
+      "text": 2,
+      "page": 118,
+      "quote": "In sede di prima applicazione del presente contratto",
+      "reason": "Transitional 2013 cohort individualized award, no nationally due 2026-27 sum."
+    },
+    {
+      "institute": "sf_tender",
+      "clause": "SF Artt. 2-5",
+      "text": 2,
+      "page": 103,
+      "quote": "CAMBIO D’APPALTO E/O AFFIDAMENTO DI SERVIZIO",
+      "reason": "Tender handover and consultation; retained scatti are surveyed separately."
+    },
+    {
+      "institute": "consultation_2024",
+      "clause": "2024 ipotesi, initiatives",
+      "text": 1,
+      "page": 3,
+      "quote": "Le parti si impegnano a rivedersi entro il 30/4/24",
+      "reason": "Una tantum is not specified in the signed 16 February text; cannot assume a payable amount."
+    },
+    {
+      "institute": "annex_missing",
+      "clause": "Title VI, apprenticeship",
+      "text": 2,
+      "page": 46,
+      "quote": "Riordino della disciplina del rapporto di apprendistato",
+      "reason": "Referenced apprenticeship annex not included in downloaded 2013 PDFs; this is a documentary gap, not grounds to discard apprentice pay."
+    },
+    {
+      "institute": "signatories",
+      "clause": "pp. 8-11",
+      "text": 2,
+      "page": 9,
+      "quote": "COSTITUZIONE DELLE PARTI",
+      "reason": "Identity/signatures only; no worker-pay provision."
+    },
+    {
+      "institute": "arbitration",
+      "clause": "General arts. 11-12",
+      "text": 2,
+      "page": 23,
+      "quote": "Art. 12 - Collegio Arbitrale",
+      "reason": "Arbitral procedure is not a payroll calculation."
+    },
+    {
+      "institute": "gpg_tender",
+      "clause": "General arts. 24-27",
+      "text": 2,
+      "page": 29,
+      "quote": "Art. 24 - Cambio di appalto e/o affidamento di servizio",
+      "reason": "GPG tenders are out of SF scope, and tender procedure itself is not remuneration."
+    },
+    {
+      "institute": "one_off_2013",
+      "clause": "General art. 142",
+      "text": 2,
+      "page": 100,
+      "quote": "Euro 150",
+      "reason": "2013-2015-only one-off no longer owed in 2026-27."
+    },
+    {
+      "institute": "parental_2015",
+      "clause": "General art. 133",
+      "text": 2,
+      "page": 94,
+      "quote": "Durante il periodo di astensione facoltativa",
+      "reason": "Historical statutory parental benefit rate cannot substitute for current law; CCNL does not add a separate fixed top-up."
+    },
+    {
+      "institute": "scope_and_collective_relations",
+      "clause": "pp. 5-14",
+      "text": 2,
+      "page": 5,
+      "quote": "Art. 95 - Permessi per handicap",
+      "reason": "Index, signatures, preamble, scope and bilateral interpretation procedures; no payroll entitlement stated on these pages."
+    },
+    {
+      "institute": "bilateral_entity_procedures",
+      "clause": "pp. 15-18",
+      "text": 2,
+      "page": 15,
+      "quote": "La Commissione Paritetica Nazionale è composta da Membri designati dalle Associazioni degli Istituti di Vigilanza Privata",
+      "reason": "Organizational rules and declarations do not establish an individual payroll payment."
+    },
+    {
+      "institute": "local_agreement_and_disputes",
+      "clause": "pp. 19-24",
+      "text": 2,
+      "page": 21,
+      "quote": "premio di produzione che dovrà essere correlato agli incrementi di produttività, di qualità e di redditività",
+      "reason": "Only possible locally negotiated variable awards, no nationally calculable amount; other provisions govern information, arbitration and collection procedures."
+    },
+    {
+      "institute": "gpg_tender_rules",
+      "clause": "pp. 29-32, arts. 23-27",
+      "text": 2,
+      "page": 29,
+      "quote": "Art. 24 - Cambio di appalto e/o affidamento di servizio",
+      "reason": "General GPG tender procedure is not a payroll entitlement of the SF bundle; separate SF tender provisions already inventoried."
+    },
+    {
+      "institute": "gpg_healthcare_historical_rate",
+      "clause": "General art. 29, p. 34",
+      "text": 2,
+      "page": 34,
+      "quote": "10 euro mensili per ciascun iscritto",
+      "reason": "GPG healthcare figures superseded by specific SF art. 32 and 2024 renewal for SF."
+    },
+    {
+      "institute": "union_organizational_procedures",
+      "clause": "pp. 25-28, arts. 14-21",
+      "text": 2,
+      "page": 25,
+      "quote": "modalità di svolgimento dell’attività dei patronati;",
+      "reason": "Local bargaining topics, union elections and representation procedures are not independently calculable wage amounts."
+    },
+    {
+      "institute": "gpg_classification_and_allowances",
+      "clause": "pp. 36-42, arts. 31-32",
+      "text": 2,
+      "page": 36,
+      "quote": "RUOLO DEL PERSONALE AMMINISTRATIVO",
+      "reason": "GPG roles, promotion rules and table B function allowances apply to GPG, not to the SF bundle; SF art. 6 has its own category/pay classification."
+    },
+    {
+      "institute": "gpg_quadri_and_producers",
+      "clause": "pp. 43-44, arts. 33-34",
+      "text": 2,
+      "page": 43,
+      "quote": "Norme speciali per i Quadri",
+      "reason": "GPG quadro QUAS contribution and commissioned producers have no SF profile under the separate SF classification."
+    },
+    {
+      "institute": "equal_opportunities_program",
+      "clause": "General art. 30, p. 35",
+      "text": 2,
+      "page": 35,
+      "quote": "predisporre schemi di progetti di Azioni Positive.",
+      "reason": "Planning and research program, not a payroll entitlement."
+    },
+    {
+      "institute": "market_work_and_part_time_procedures",
+      "clause": "pp. 45-49",
+      "text": 2,
+      "page": 48,
+      "quote": "Art. 57 - Criteri di computo dei lavoratori a tempo parziale",
+      "reason": "Market-work program, staffing computation and consent/reporting procedures do not create an additional wage payment; 20% and 38%/50% premiums inventoried separately."
+    },
+    {
+      "institute": "gpg_hiring_and_working_time",
+      "clause": "pp. 52-54, arts. 68-71",
+      "text": 2,
+      "page": 54,
+      "quote": "del Ruolo tecnico Operativo delle Guardie Particolari Giurate.",
+      "reason": "Specific GPG decree, probation and working-time rules; SF arts. 7-15 govern SF instead."
+    },
+    {
+      "institute": "gpg_roster_and_rest_pay",
+      "clause": "pp. 55-60, arts. 72-84",
+      "text": 2,
+      "page": 55,
+      "quote": "indennità pari al 40% della quota oraria",
+      "reason": "GPG roster/rest premiums and 5+1 or 6+1+1 leave are not SF; SF arts. 10-19 define different roster, rest and leave."
+    },
+    {
+      "institute": "gpg_annual_leave",
+      "clause": "General art. 85, pp. 60-61",
+      "text": 2,
+      "page": 60,
+      "quote": "25 giorni di lavoro quando si applica il sistema 5 + 1",
+      "reason": "GPG 25/23-day leave regimes are replaced by SF art. 19 22/26-day leave."
+    },
+    {
+      "institute": "statutory_holiday_calendar",
+      "clause": "General art. 88, p. 62",
+      "text": 2,
+      "page": 62,
+      "quote": "Le festività nazionali",
+      "reason": "Calendar reproduces statutory holidays; any SF pay due on holidays is inventoried under SF art. 18."
+    },
+    {
+      "institute": "statutory_disability_and_unpaid_family_leave",
+      "clause": "pp. 65-68, arts. 95, 97-98",
+      "text": 2,
+      "page": 66,
+      "quote": "tre giorni di permesso ogni mese o in alternativa una riduzione di orario mensile corrispondente, indennizzati a carico dell’INPS.",
+      "reason": "Statutory INPS disability compensation and unpaid family care leave, rather than a separately specified CCNL-funded SF payment."
+    },
+    {
+      "institute": "gpg_mission_per_diem",
+      "clause": "General arts. 99-100, pp. 68-70",
+      "text": 2,
+      "page": 69,
+      "quote": "indennità di trasferta pari al 30% della quota giornaliera",
+      "reason": "GPG mission/per-diem rules not SF: SF arts. 20-22 set distinct SF mileage and expense reimbursement."
+    },
+    {
+      "institute": "gpg_pay_table_and_service_rates",
+      "clause": "pp. 71-74, arts. 101-108",
+      "text": 2,
+      "page": 73,
+      "quote": "Gli importi della paga base tabellare conglobata",
+      "reason": "GPG discipline, 2013-15 salary table and GPG daily night/risk rates are not SF 2026-27 entitlements; SF specific table and provisions apply."
+    },
+    {
+      "institute": "gpg_pay_components",
+      "clause": "pp. 75-82, arts. 108-121",
+      "text": 2,
+      "page": 75,
+      "quote": "INDENNITÀ DI LAVORO DOMENICALE",
+      "reason": "GPG daily Sunday and night indemnities, 2016 advance, historical third element, seniority amounts, divisors, 13th/14th and armed guard expenses not applicable to SF rates."
+    },
+    {
+      "institute": "medical_certification_procedure",
+      "clause": "pp. 82-84, arts. 122-125",
+      "text": 2,
+      "page": 82,
+      "quote": "Ai fini della percezione delle indennità economiche relative al periodo di malattia",
+      "reason": "Certification/inspection and unpaid leave beyond comporto do not add a contractual wage rate; sickness compensation and 240/300-day limits inventoried separately."
+    },
+    {
+      "institute": "statutory_parental_adoption_nursing_rules",
+      "clause": "pp. 86-94, arts. 129-133 (excluding maternity salary integration)",
+      "text": 2,
+      "page": 90,
+      "quote": "I periodi di astensione obbligatoria devono essere computati nell’anzianità di servizio a tutti gli effetti contrattualmente previsti compresi quelli relativi alle mensilità supplementari e ferie.",
+      "reason": "Statutory maternity/adoption/parental rules (some obsolete); no separately fixed SF employer rate for parental leave. Mandatory maternity full-net top-up is separately inventoried."
+    },
+    {
+      "institute": "gpg_notice_and_pre_1990_tfr",
+      "clause": "pp. 96-99, General arts. 139-141",
+      "text": 2,
+      "page": 97,
+      "quote": "personale con mansioni non impiegatizie:",
+      "reason": "GPG notice and historical pre-1990 TFR accrual schedules are not current SF accrual rules; SF arts. 28-29 govern."
+    },
+    {
+      "institute": "sf_scope_and_tender",
+      "clause": "pp. 102-104, SF arts. 1-5 (excluding seniority transfer)",
+      "text": 2,
+      "page": 103,
+      "quote": "TITOLO I - Validità e sfera di applicazione",
+      "reason": "SF cover, scope, contract transfer procedure and tender staffing, not independently computed wages; SF transferred seniority inventoried separately."
+    },
+    {
+      "institute": "sf_tender_and_hiring_procedure",
+      "clause": "SF arts. 5, 7",
+      "text": 2,
+      "page": 105,
+      "quote": "Nel caso in cui l’impresa uscente non applichi il presente contratto",
+      "reason": "Tender handover and hire/uniform return are procedural; SF service seniority preserved separately, actual uniform deduction requires employee-specific price not nationally fixed."
+    },
+    {
+      "institute": "sf_night_work_eligibility",
+      "clause": "SF art. 15, p. 113",
+      "text": 2,
+      "page": 113,
+      "quote": "Si intende per lavoro notturno ogni prestazione effettuata dalle ore 22 alla ore 06.",
+      "reason": "Night hours definition and exemptions alone do not set a separate ordinary-night premium; SF art. 11 specifies night overtime rates."
+    },
+    {
+      "institute": "sf_mission_commute",
+      "clause": "SF art. 20, p. 115",
+      "text": 2,
+      "page": 115,
+      "quote": "non competono ai lavoratori compensi od indennità.",
+      "reason": "Ordinary travel to work is not reimbursable; exceptional travel and overnight mission are inventoried separately."
+    },
+    {
+      "institute": "sf_general_cross_reference",
+      "clause": "SF art. 33, p. 120",
+      "text": 2,
+      "page": 120,
+      "quote": "allo stesso personale si applicano per il resto le norme della parte generale del Contratto",
+      "reason": "Cross-reference itself establishes no additional quantified pay; applicability of general arts. 16, 22, 28, 91-98, 127-129 requires evaluation individually; art. 128 expressly referenced."
+    },
+    {
+      "institute": "insurance_policy_death_disability",
+      "clause": "General art. 128; SF art. 33",
+      "text": 2,
+      "page": 86,
+      "quote": "€ 51.650,00 per il caso di morte;",
+      "reason": "SF art. 33 expressly refers to the general injury insurance policy, but insurer-paid death/disability indemnification is a policy claim, not wages computed by payroll; employer must procure coverage."
+    },
+    {
+      "institute": "document_cover",
+      "clause": "p. 1",
+      "text": 4,
+      "page": 1,
+      "quote": "IPOTESI DI ACCORDO",
+      "reason": "Document cover; no payroll clause."
+    },
+    {
+      "institute": "una_tantum_gpg",
+      "clause": "2023 accordo, Una tantum",
+      "text": 4,
+      "page": 2,
+      "quote": "Per GPG 400 euro in 3 tranches al 4 livello GpG",
+      "reason": "Explicitly applies to GPG, not to this SF bundle; payments also ended in 2025."
+    },
+    {
+      "institute": "contract_renewal_procedure",
+      "clause": "p. 3",
+      "text": 4,
+      "page": 3,
+      "quote": "le parti si incontreranno pertanto con periodicità semestrale",
+      "reason": "Future negotiation procedure, not an earned payroll amount."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 253 pages of the available signed texts read page by page; the texts the 2023 renewal refers to and its apprenticeship annex are not acquired, so the perimeter is not certified."
+}

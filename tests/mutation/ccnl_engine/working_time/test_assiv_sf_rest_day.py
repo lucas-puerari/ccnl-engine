@@ -83,6 +83,7 @@ def _decision(result: PeriodResult) -> CalculationDecision:
     return decision
 
 
+@pytest.mark.census("vigilanza-privata-assiv-sf")
 @pytest.mark.parametrize(
     ("service", "band", "amount"),
     [

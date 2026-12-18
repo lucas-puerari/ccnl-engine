@@ -44,6 +44,9 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 
+pytestmark = pytest.mark.census("vigilanza-privata-assiv-sf")
+
+
 _SLUG = "vigilanza-privata-assiv-sf"
 _HOURS = Decimal(8)
 
