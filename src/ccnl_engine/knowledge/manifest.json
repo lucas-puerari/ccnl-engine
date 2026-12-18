@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "98ae466b144fd2b98de6bf4747211d20984d5cdbf9f87d497a5128b2f2e76d00",
+      "source_hash": "ce6ae1ef2713523db776712ba487534445d528d94bb1fee472a7600f2c52417b",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
