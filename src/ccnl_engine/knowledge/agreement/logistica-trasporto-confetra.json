@@ -3118,7 +3118,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "099a6099e1cecadaf029b9cdec34311c215b1fe14070d2208a5ae7b54b9d5b8f",
+    "source_hash": "fc135e9ea643288a419f19893d03a924d6057ac9724945dfa656e520b7a7da92",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4861,6 +4861,44 @@
           }
         },
         "advanced": true,
+        "carenza_rate": "1",
+        "net_basis": false,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 241,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 151,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 361,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
         "provenance": {
           "status": "verified",
           "location": {
@@ -4871,20 +4909,20 @@
               "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
               "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
             },
-            "page": "89",
-            "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9–10",
-            "quote": "In caso di infortunio sul lavoro all’azienda che non si avvalga del sistema di compensazione diretta con l’Istituto assicuratore, è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta, ovvero al momento della liquidazione da parte dell’Istituto assicuratore."
+            "page": "88-89",
+            "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9-10, and lettera A) c. 12",
+            "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A)."
           },
-          "transformation": "Section-one employer advances INAIL indemnity; recovery is conditional. No permanent-only restriction. Injury target and duration vary by seniority under Art. 63(B)(5 bis) and (A)(12).",
+          "transformation": "Section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240); 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. The employer advances the INAIL indemnity and may recover it (B c. 10). Section two (art. 77) and the cooperative section are not modelled here.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-18T21:00:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_at": "2026-12-18T21:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-logistica-trasporto-confetra-insured-absence"
+            "review_id": "2026-12-18-ai-logistica-staff-injury"
           }
         }
       }

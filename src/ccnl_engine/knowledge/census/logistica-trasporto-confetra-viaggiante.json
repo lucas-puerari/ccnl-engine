@@ -1413,9 +1413,11 @@
       "discriminant": "junior_seniority (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck art. 63 A and B at the next renewal"
     },
     {
       "id": "sickness_recurrent_pre_rest",
@@ -1443,9 +1445,11 @@
       "discriminant": "senior_seniority (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck art. 63 A and B at the next renewal"
     },
     {
       "id": "sickness_serious_disease",
@@ -1458,9 +1462,11 @@
       "discriminant": "serious_disease (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck art. 63 A and B at the next renewal"
     },
     {
       "id": "sickness_thermal_cures",

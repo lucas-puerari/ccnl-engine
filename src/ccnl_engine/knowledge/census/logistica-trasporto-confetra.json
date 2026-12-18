@@ -1079,9 +1079,11 @@
       "discriminant": "section_one_tenure",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence: match all amounts, scope and dates against text 0 p. 88; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_sickness_bands_of_section_one[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck art. 63 A and B at the next renewal"
     },
     {
       "id": "sickness_thermal_cures",
@@ -1396,9 +1398,13 @@
       "discriminant": "section_one",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence: match all amounts, scope and dates against text 0 p. 89; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_pays_the_full_monthly_pay[march-junior]",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_staff_injury_pays_the_full_monthly_pay[may-senior]",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_sickness_injury_text.py::test_the_junior_staff_injury_after_three_months_is_inail_alone"
+      ],
+      "remediation": "Recheck art. 63 A and B at the next renewal"
     }
   ]
 }
