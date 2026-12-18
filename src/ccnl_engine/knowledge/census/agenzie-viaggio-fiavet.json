@@ -1,5 +1,1892 @@
 {
   "schema_version": 1,
   "ccnl_id": "agenzie-viaggio-fiavet",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "additional_months_supplementary_conguaglio",
+      "institute": "additional_months",
+      "variant": "supplementary_conguaglio",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 78 comma 5"
+      },
+      "discriminant": "supplementary_conguaglio",
+      "rule": "",
+      "calculation": "src/ccnl_engine: additional_months",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+    },
+    {
+      "id": "annual_leave_paid_and_accrual",
+      "institute": "annual_leave",
+      "variant": "paid_and_accrual",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 125"
+      },
+      "discriminant": "paid_and_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "annual_leave_parental_leave_accrual",
+      "institute": "annual_leave",
+      "variant": "parental_leave_accrual",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 125 comma 9"
+      },
+      "discriminant": "parental_leave_accrual",
+      "rule": "",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual leave continues to accrue through parental leave; collect exact test."
+    },
+    {
+      "id": "annual_leave_supplementary_conguaglio",
+      "institute": "annual_leave",
+      "variant": "supplementary_conguaglio",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 78 comma 5"
+      },
+      "discriminant": "supplementary_conguaglio",
+      "rule": "",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+    },
+    {
+      "id": "annual_leave_twenty_six_days",
+      "institute": "annual_leave",
+      "variant": "twenty_six_days",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 124"
+      },
+      "discriminant": "twenty_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.default_annual_days needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "base_salary_current_levels_2024_2027",
+      "institute": "base_salary",
+      "variant": "current_levels_2024_2027",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 147 tabella"
+      },
+      "discriminant": "current_levels_2024_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[*].base_salary reproduces table including QA 2395.44 on Sep 2026 and 7 1400.10; collect exact test for every level/tranche."
+    },
+    {
+      "id": "base_salary_daily_divisor_26",
+      "institute": "base_salary",
+      "variant": "daily_divisor_26",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 145"
+      },
+      "discriminant": "daily_divisor_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.daily_divisor_method needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "base_salary_extra_and_surroga",
+      "institute": "base_salary",
+      "variant": "extra_and_surroga",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 152"
+      },
+      "discriminant": "extra_and_surroga",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level-specific minimum hourly extra-work rates (€13.80/13.15/12.58/12.42/11.63 for levels 4–7), minimum four hours, including deferred compensation and TFR; collect test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 56"
+      },
+      "discriminant": "higher_duties",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher duties level, and absorbability of retained excess; collect exact test."
+    },
+    {
+      "id": "base_salary_hourly_divisor_172_192",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_172_192",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 146"
+      },
+      "discriminant": "hourly_divisor_172_192",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes 172 for 40-hour staff but lacks 192 for 45-hour discontinuous staff; add category-specific divisor and a FIAVET test covering both cases. The collected loader test only checks 172."
+    },
+    {
+      "id": "base_salary_minor_agency_contingency",
+      "institute": "base_salary",
+      "variant": "minor_agency_contingency",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 148 comma 3"
+      },
+      "discriminant": "minor_agency_contingency",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apply minor-agency contingency values; collect exact test."
+    },
+    {
+      "id": "base_salary_minor_agency_reduction",
+      "institute": "base_salary",
+      "variant": "minor_agency_reduction",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 148"
+      },
+      "discriminant": "minor_agency_reduction",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement subtract minor-agency level-specific reductions from current minimum; collect exact test."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 77"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "base_salary_post_partum_part_time",
+      "institute": "base_salary",
+      "variant": "post_partum_part_time",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 180"
+      },
+      "discriminant": "post_partum_part_time",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement prorate salary during post-partum agreed part time; collect exact test."
+    },
+    {
+      "id": "base_salary_probation_floor",
+      "institute": "base_salary",
+      "variant": "probation_floor",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 105 comma 3"
+      },
+      "discriminant": "probation_floor",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement enforce minimum in probation; collect exact test."
+    },
+    {
+      "id": "base_salary_student_local_agreement",
+      "institute": "base_salary",
+      "variant": "student_local_agreement",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 100"
+      },
+      "discriminant": "student_local_agreement",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement read local student rate and compute short fixed-term pay; collect exact test."
+    },
+    {
+      "id": "base_salary_weekend_part_time",
+      "institute": "base_salary",
+      "variant": "weekend_part_time",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 83"
+      },
+      "discriminant": "weekend_part_time",
+      "rule": "",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement weekend reduced-hours pay; collect exact test."
+    },
+    {
+      "id": "bilateral_funds_contribution",
+      "institute": "bilateral_funds",
+      "variant": "contribution",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 22 comma 1"
+      },
+      "discriminant": "base salary plus contingency, fourteen instalments",
+      "rule": "",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 0.20% employee and 0.20% employer contribution on pay plus contingency for 14 payments; collect test."
+    },
+    {
+      "id": "bilateral_funds_nonpayment_edr",
+      "institute": "bilateral_funds",
+      "variant": "nonpayment_edr",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 22 comma 3"
+      },
+      "discriminant": "employer does not remit bilateral contributions",
+      "rule": "",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay nonabsorbable 0.60% EDR for 14 payments upon nonpayment; collect test."
+    },
+    {
+      "id": "bilateral_income_support_pass_through_employer",
+      "institute": "bilateral_income_support",
+      "variant": "pass_through_employer",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato fondo sostegno reddito, punti 12-15"
+      },
+      "discriminant": "pass_through_employer",
+      "rule": "",
+      "calculation": "src/ccnl_engine: bilateral_income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pass through EBNT-granted 60% of monthly gross pay up to three months, 20% if integrating unemployment; collect exact test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 11"
+      },
+      "discriminant": "company negotiated results agreement",
+      "rule": "",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agreement-driven variable results award and verify with a collected test."
+    },
+    {
+      "id": "cash_handling_responsible_cashier",
+      "institute": "cash_handling",
+      "variant": "responsible_cashier",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 159"
+      },
+      "discriminant": "responsible_cashier",
+      "rule": "",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5% minimum for responsible cashiers; collect exact test."
+    },
+    {
+      "id": "company_supplement_provincial_existing",
+      "institute": "company_supplement",
+      "variant": "provincial_existing",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 149"
+      },
+      "discriminant": "provincial_existing",
+      "rule": "",
+      "calculation": "src/ccnl_engine: company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement add existing regional/provincial supplement; collect exact test."
+    },
+    {
+      "id": "company_supplement_territorial_conglobamento",
+      "institute": "company_supplement",
+      "variant": "territorial_conglobamento",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 16"
+      },
+      "discriminant": "local supplementary agreement opting for monthly deferred-pay conglobamento",
+      "rule": "",
+      "calculation": "src/ccnl_engine: company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support locally agreed monthly conglobamento without folding TFR or flat-rate overtime; collect test."
+    },
+    {
+      "id": "equalisation_element_no_integrative_agreement",
+      "institute": "equalisation_element",
+      "variant": "no_integrative_agreement",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 13"
+      },
+      "discriminant": "absence of company or regional supplementary agreement; applicable premium trigger",
+      "rule": "",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement premium bands, eligibility, pro-rating, absorption and exceptions; collect a test."
+    },
+    {
+      "id": "equalisation_element_november_2027_fallback",
+      "institute": "equalisation_element",
+      "variant": "november_2027_fallback",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 13 comma 10"
+      },
+      "discriminant": "november_2027_fallback",
+      "rule": "",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 186/158/140/112 in November 2027 if agreement not reached by Oct 2026; collect exact test."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 158"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "fourteenth_month_maternity_paternity_full",
+      "institute": "fourteenth_month",
+      "variant": "maternity_paternity_full",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 158 comma 6"
+      },
+      "discriminant": "maternity_paternity_full",
+      "rule": "",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 14th accrual for maternity/paternity from July 2024; collect exact test."
+    },
+    {
+      "id": "fourteenth_month_parental_from_dec_2027",
+      "institute": "fourteenth_month",
+      "variant": "parental_from_dec_2027",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 158 comma 6"
+      },
+      "discriminant": "parental_from_dec_2027",
+      "rule": "",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 14th parental-leave accrual starting December 2027; collect exact test."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 140"
+      },
+      "discriminant": "quadri",
+      "rule": "",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 75 A / EUR 70 B absorbable allowance; collect exact test."
+    },
+    {
+      "id": "gender_violence_leave_employer_extra_3_months",
+      "institute": "gender_violence_leave",
+      "variant": "employer_extra_3_months",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Congedi vittime violenza comma 7"
+      },
+      "discriminant": "employer_extra_3_months",
+      "rule": "",
+      "calculation": "src/ccnl_engine: gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three extra paid employer-funded months subject to documented eligibility; collect exact test."
+    },
+    {
+      "id": "gender_violence_leave_inps_100_and_accrual",
+      "institute": "gender_violence_leave",
+      "variant": "inps_100_and_accrual",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Congedi vittime violenza commi 5-6"
+      },
+      "discriminant": "inps_100_and_accrual",
+      "rule": "",
+      "calculation": "src/ccnl_engine: gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement advance full fixed continuous earnings through INPS and accrue 13th, 14th, leave, TFR; collect exact test."
+    },
+    {
+      "id": "gender_violence_leave_protected_3_months",
+      "institute": "gender_violence_leave",
+      "variant": "protected_3_months",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Congedi per le donne vittime di violenza di genere"
+      },
+      "discriminant": "protected_3_months",
+      "rule": "",
+      "calculation": "src/ccnl_engine: gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three-month protected leave and corresponding statutory allowance; collect exact test."
+    },
+    {
+      "id": "health_fund_fixed_term_opt_in",
+      "institute": "health_fund",
+      "variant": "fixed_term_opt_in",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 161 comma 7"
+      },
+      "discriminant": "fixed_term_opt_in",
+      "rule": "",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement optional fixed-term enrollment and recovery of unworked-month dues; collect exact test."
+    },
+    {
+      "id": "health_fund_nonpayment_edr",
+      "institute": "health_fund",
+      "variant": "nonpayment_edr",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 161 comma 12"
+      },
+      "discriminant": "nonpayment_edr",
+      "rule": "",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 16 EDR for 14 instalments if employer fails to remit; collect exact test."
+    },
+    {
+      "id": "health_fund_ordinary_and_part_time",
+      "institute": "health_fund",
+      "variant": "ordinary_and_part_time",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 161 commi 2-4"
+      },
+      "discriminant": "ordinary_and_part_time",
+      "rule": "",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Fondo EST contributions EUR 10 employer EUR 2 worker for 12 months and joining fee; collect exact test."
+    },
+    {
+      "id": "health_fund_quadri",
+      "institute": "health_fund",
+      "variant": "quadri",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 139"
+      },
+      "discriminant": "quadri",
+      "rule": "",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement QuAS annual and joining contributions; collect exact test."
+    },
+    {
+      "id": "maternity_holiday_integration",
+      "institute": "maternity",
+      "variant": "holiday_integration",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 121"
+      },
+      "discriminant": "holiday_integration",
+      "rule": "",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement integrate maternity statutory holiday allowance; collect exact test."
+    },
+    {
+      "id": "maternity_leave_inps_80",
+      "institute": "maternity",
+      "variant": "leave_inps_80",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 174 comma 9"
+      },
+      "discriminant": "leave_inps_80",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.capability_basis",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle capability basis does not encode 80% statutory INPS maternity indemnity; implement and test."
+    },
+    {
+      "id": "maternity_net_100_five_months",
+      "institute": "maternity",
+      "variant": "net_100_five_months",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 175"
+      },
+      "discriminant": "net_100_five_months",
+      "rule": "",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement top up five maternity months to 100% net including 13th; collect exact test."
+    },
+    {
+      "id": "night_work_night_interval",
+      "institute": "night_work",
+      "variant": "night_interval",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 114"
+      },
+      "discriminant": "night_interval",
+      "rule": "",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement identify night-work hours; collect exact test."
+    },
+    {
+      "id": "nursing_breaks_inps_paid",
+      "institute": "nursing_breaks",
+      "variant": "inps_paid",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 177"
+      },
+      "discriminant": "inps_paid",
+      "rule": "",
+      "calculation": "src/ccnl_engine: nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement advance reimbursed paid nursing breaks; collect exact test."
+    },
+    {
+      "id": "overtime_holiday_40",
+      "institute": "overtime",
+      "variant": "holiday_40",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 116 comma 2"
+      },
+      "discriminant": "holiday_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "overtime_multiperiod_exemption",
+      "institute": "overtime",
+      "variant": "multiperiod_exemption",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 110 comma 4"
+      },
+      "discriminant": "multiperiod_exemption",
+      "rule": "",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement exclude up to 48 hours for 20 scheduled weeks of flexitime; collect exact test."
+    },
+    {
+      "id": "overtime_multiperiod_threshold",
+      "institute": "overtime",
+      "variant": "multiperiod_threshold",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 110 comma 8"
+      },
+      "discriminant": "multiperiod_threshold",
+      "rule": "",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apply programmed period threshold; collect exact test."
+    },
+    {
+      "id": "overtime_night_50",
+      "institute": "overtime",
+      "variant": "night_50",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 116 comma 3"
+      },
+      "discriminant": "night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "overtime_part_time_supplementary_30",
+      "institute": "overtime",
+      "variant": "part_time_supplementary_30",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 78 comma 5"
+      },
+      "discriminant": "part_time_supplementary_30",
+      "rule": "",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30% supplementary rate inclusive of 13th, 14th, leave and TFR accrual; collect exact test."
+    },
+    {
+      "id": "overtime_seasonal_compensatory_rest",
+      "institute": "overtime",
+      "variant": "seasonal_compensatory_rest",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 117 comma 1"
+      },
+      "discriminant": "seasonal_compensatory_rest",
+      "rule": "",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seasonal rest instead of overtime pay, including accrued deferred wages; collect exact test."
+    },
+    {
+      "id": "overtime_weekday_30",
+      "institute": "overtime",
+      "variant": "weekday_30",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 116 comma 1"
+      },
+      "discriminant": "weekday_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "paid_permits_annual_104",
+      "institute": "paid_permits",
+      "variant": "annual_104",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 108"
+      },
+      "discriminant": "annual_104",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement accrue 104 annual paid reduced-hours permits; collect exact test."
+    },
+    {
+      "id": "paid_permits_anti_violence_assembly_1",
+      "institute": "paid_permits",
+      "variant": "anti_violence_assembly_1",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 8 rinnovo 2024"
+      },
+      "discriminant": "anti_violence_assembly_1",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one additional paid annual assembly hour; collect exact test."
+    },
+    {
+      "id": "paid_permits_bereavement_5_plus_3",
+      "institute": "paid_permits",
+      "variant": "bereavement_5_plus_3",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 129"
+      },
+      "discriminant": "bereavement_5_plus_3",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to 5 paid days plus 3 for travel distance; collect exact test."
+    },
+    {
+      "id": "paid_permits_dismissal_job_search",
+      "institute": "paid_permits",
+      "variant": "dismissal_job_search",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 189"
+      },
+      "discriminant": "dismissal_job_search",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement two daily search hours during dismissal notice; collect exact test."
+    },
+    {
+      "id": "paid_permits_election_duty",
+      "institute": "paid_permits",
+      "variant": "election_duty",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 130"
+      },
+      "discriminant": "election_duty",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement treat election-office attendance as worked days; collect exact test."
+    },
+    {
+      "id": "paid_permits_marriage_15_days",
+      "institute": "paid_permits",
+      "variant": "marriage_15_days",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 128"
+      },
+      "discriminant": "marriage_15_days",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 paid marriage/civil-union days except probation; collect exact test."
+    },
+    {
+      "id": "paid_permits_parental_leave_accrual",
+      "institute": "paid_permits",
+      "variant": "parental_leave_accrual",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 108 comma 7"
+      },
+      "discriminant": "parental_leave_accrual",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement accrue 104 annual hours through maternity paternity and parental leave; collect exact test."
+    },
+    {
+      "id": "paid_permits_rsu",
+      "institute": "paid_permits",
+      "variant": "rsu",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato RSU, art. 7 bis"
+      },
+      "discriminant": "rsu",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid leave for union delegates under workforce-specific quotas; collect exact test."
+    },
+    {
+      "id": "paid_permits_safety_representative_functions",
+      "institute": "paid_permits",
+      "variant": "safety_representative_functions",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato sicurezza punto 9"
+      },
+      "discriminant": "safety_representative_functions",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement count eligible safety representative functions as paid time; collect exact test."
+    },
+    {
+      "id": "paid_permits_safety_representative_over_15",
+      "institute": "paid_permits",
+      "variant": "safety_representative_over_15",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato sicurezza punto 4 bis"
+      },
+      "discriminant": "safety_representative_over_15",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 or 40 hours according to workforce, seasonally prorated; collect exact test."
+    },
+    {
+      "id": "paid_permits_safety_representative_up_to_15",
+      "institute": "paid_permits",
+      "variant": "safety_representative_up_to_15",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato sicurezza punto 6 bis"
+      },
+      "discriminant": "safety_representative_up_to_15",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12, 16 or 24 hours according to workforce, seasonally prorated; collect exact test."
+    },
+    {
+      "id": "paid_permits_study_150_hours",
+      "institute": "paid_permits",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 131"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study leave up to 150 hours over three years subject to 50-employee threshold; collect exact test."
+    },
+    {
+      "id": "paid_permits_union_assembly",
+      "institute": "paid_permits",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 49 comma 3"
+      },
+      "discriminant": "union_assembly",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pay up to ten assembly hours annually; collect exact test."
+    },
+    {
+      "id": "paid_permits_union_representative",
+      "institute": "paid_permits",
+      "variant": "union_representative",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articoli 45-46"
+      },
+      "discriminant": "union_representative",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement track paid union representative leave by role and workforce size; collect exact test."
+    },
+    {
+      "id": "paid_permits_unused_and_prorated",
+      "institute": "paid_permits",
+      "variant": "unused_and_prorated",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 108 commi 5-7"
+      },
+      "discriminant": "unused_and_prorated",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pay unused permits and prorate short employment, excluding unpaid absences; collect exact test."
+    },
+    {
+      "id": "paid_training_apprentice_outside_shift",
+      "institute": "paid_training",
+      "variant": "apprentice_outside_shift",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 65 comma 4"
+      },
+      "discriminant": "apprentice_outside_shift",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement remuneration for apprentice training beyond roster; collect exact test."
+    },
+    {
+      "id": "paid_training_safety_representative_32",
+      "institute": "paid_training",
+      "variant": "safety_representative_32",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato sicurezza punto 10"
+      },
+      "discriminant": "safety_representative_32",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 32 additional paid training hours for safety delegates; collect exact test."
+    },
+    {
+      "id": "parental_leave_inps_30",
+      "institute": "parental_leave",
+      "variant": "inps_30",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 174 comma 9"
+      },
+      "discriminant": "inps_30",
+      "rule": "",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement advance statutory parental indemnity subject to current law; collect exact test."
+    },
+    {
+      "id": "part_time_elastic_annual_allowance",
+      "institute": "part_time_elastic",
+      "variant": "annual_allowance",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 82 comma 2"
+      },
+      "discriminant": "annual_allowance",
+      "rule": "",
+      "calculation": "src/ccnl_engine: part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement alternative annual allowance at least EUR 120 in monthly instalments; collect exact test."
+    },
+    {
+      "id": "part_time_elastic_increase_31_5",
+      "institute": "part_time_elastic",
+      "variant": "increase_31_5",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 81 comma 7"
+      },
+      "discriminant": "increase_31_5",
+      "rule": "",
+      "calculation": "src/ccnl_engine: part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 31.5% increase-of-hours premium; collect exact test."
+    },
+    {
+      "id": "part_time_elastic_shift_1_5",
+      "institute": "part_time_elastic",
+      "variant": "shift_1_5",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 81 comma 6"
+      },
+      "discriminant": "shift_1_5",
+      "rule": "",
+      "calculation": "src/ccnl_engine: part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1.5% changed scheduling premium; collect exact test."
+    },
+    {
+      "id": "paternity_alternative_maternity_topup",
+      "institute": "paternity",
+      "variant": "alternative_maternity_topup",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 174 comma 2 lettera b"
+      },
+      "discriminant": "alternative paternity due to death, illness, abandonment or exclusive care",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply maternity treatment to alternative paternal leave; collect exact test."
+    },
+    {
+      "id": "paternity_obligatory_100",
+      "institute": "paternity",
+      "variant": "obligatory_100",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 174 comma 2 lettera c"
+      },
+      "discriminant": "10 working days or 20 for multiple birth",
+      "rule": "",
+      "calculation": "src/ccnl_engine: paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance INPS-funded 100% wage for 10 or 20 days and verify by collected test."
+    },
+    {
+      "id": "pension_fund_fonte",
+      "institute": "pension_fund",
+      "variant": "fonte",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 160"
+      },
+      "discriminant": "fonte",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.employer_funds[FONTE]",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.employer_funds[FONTE] needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "relocation_family_head",
+      "institute": "relocation",
+      "variant": "family_head",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 185"
+      },
+      "discriminant": "family_head",
+      "rule": "",
+      "calculation": "src/ccnl_engine: relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one month wages plus travel, goods and up to six months lost rent for family head; collect exact test."
+    },
+    {
+      "id": "relocation_without_dependents",
+      "institute": "relocation",
+      "variant": "without_dependents",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 185 comma 2"
+      },
+      "discriminant": "without_dependents",
+      "rule": "",
+      "calculation": "src/ccnl_engine: relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half-month relocation indemnity plus documented expenses; collect exact test."
+    },
+    {
+      "id": "seniority_military_recall",
+      "institute": "seniority",
+      "variant": "military_recall",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 183"
+      },
+      "discriminant": "military_recall",
+      "rule": "",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement credit military recall to seniority increments and notice; collect exact test."
+    },
+    {
+      "id": "seniority_pre_1990_eight",
+      "institute": "seniority",
+      "variant": "pre_1990_eight",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 156"
+      },
+      "discriminant": "pre_1990_eight",
+      "rule": "",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eight increment legacy cohort with specific old-rate revaluation; collect exact test."
+    },
+    {
+      "id": "seniority_six_triennial",
+      "institute": "seniority",
+      "variant": "six_triennial",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 155"
+      },
+      "discriminant": "six_triennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "seniority_war_veteran_credit",
+      "institute": "seniority",
+      "variant": "war_veteran_credit",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 200"
+      },
+      "discriminant": "war_veteran_credit",
+      "rule": "",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement legacy protected cohorts receive up to 36 months deemed service for notice and TFR; collect exact test."
+    },
+    {
+      "id": "sickness_comporto_180",
+      "institute": "sickness",
+      "variant": "comporto_180",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 169"
+      },
+      "discriminant": "comporto_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_of_the_calendar_year[agenzie-viaggio-fiavet]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against the signed text on amendment."
+    },
+    {
+      "id": "sickness_day_21_plus",
+      "institute": "sickness",
+      "variant": "day_21_plus",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 165"
+      },
+      "discriminant": "day_21_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sickness_rules.day_bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fiavet_sickness_bands_text.py::test_the_targets_of_art_165"
+      ],
+      "remediation": "Recheck art. 165 at the next renewal."
+    },
+    {
+      "id": "sickness_days_1_to_20",
+      "institute": "sickness",
+      "variant": "days_1_to_20",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 165"
+      },
+      "discriminant": "days_1_to_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sickness_rules.day_bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fiavet_sickness_bands_text.py::test_the_targets_of_art_165"
+      ],
+      "remediation": "Recheck art. 165 at the next renewal."
+    },
+    {
+      "id": "sickness_oncological_extra",
+      "institute": "sickness",
+      "variant": "oncological_extra",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 171"
+      },
+      "discriminant": "oncological_extra",
+      "rule": "",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement oncology-specific unpaid extension beyond 120 days; collect exact test."
+    },
+    {
+      "id": "sickness_tuberculosis_seniority",
+      "institute": "sickness",
+      "variant": "tuberculosis_seniority",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 173"
+      },
+      "discriminant": "tuberculosis_seniority",
+      "rule": "",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to 180 days tuberculosis service credit; collect exact test."
+    },
+    {
+      "id": "sickness_unpaid_extra_120",
+      "institute": "sickness",
+      "variant": "unpaid_extra_120",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 170"
+      },
+      "discriminant": "unpaid_extra_120",
+      "rule": "",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to 120 additional unpaid days with no accrual; collect exact test."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 123"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "sunday_holiday_paid_holiday",
+      "institute": "sunday_holiday",
+      "variant": "paid_holiday",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 121"
+      },
+      "discriminant": "paid_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "sunday_holiday_sunday_10",
+      "institute": "sunday_holiday",
+      "variant": "sunday_10",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 120"
+      },
+      "discriminant": "sunday_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_1]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle U_SUNDAY_1 provides 10% on Sunday ordinary hours with alternative weekly rest, read by working_time/supplement; collect a FIAVET-specific test checking the base (paga base plus contingenza), hours and rest condition."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday_40",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday_40",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 122"
+      },
+      "discriminant": "worked_holiday_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_0]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle U_HOLIDAY_0 computes ordinary festive hours at 40% extra with hours paid apart; collect a FIAVET-specific test checking normal holiday pay plus the worked hours at 140%, distinct from festive overtime."
+    },
+    {
+      "id": "telework_expenses_communication_costs",
+      "institute": "telework_expenses",
+      "variant": "communication_costs",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Allegato accordo telelavoro art. 6"
+      },
+      "discriminant": "regular telework actual communication costs",
+      "rule": "",
+      "calculation": "src/ccnl_engine: telework_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reimbursement for actual telework communications costs subject to agreement; collect exact test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 59 comma 4"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30-day apprentice-end notice and substitute indemnity; collect exact test."
+    },
+    {
+      "id": "termination_notice_good_cause_resignation",
+      "institute": "termination_notice",
+      "variant": "good_cause_resignation",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 192"
+      },
+      "discriminant": "good_cause_resignation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement notice indemnity upon just-cause resignation; collect exact test."
+    },
+    {
+      "id": "termination_notice_level_and_tenure",
+      "institute": "termination_notice",
+      "variant": "level_and_tenure",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 189"
+      },
+      "discriminant": "level_and_tenure",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle notice bands match the text and collected tests exercise over-ten-years levels 1, 2 and 4, but no exact test covers all 15 level/tenure bands; collect the others."
+    },
+    {
+      "id": "termination_notice_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "maternity_resignation",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 174 comma 5"
+      },
+      "discriminant": "maternity_resignation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement notice indemnity on eligible parental resignation; collect exact test."
+    },
+    {
+      "id": "termination_notice_no_notice_after_comporto",
+      "institute": "termination_notice",
+      "variant": "no_notice_after_comporto",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 169"
+      },
+      "discriminant": "no_notice_after_comporto",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement no notice indemnity after sick-leave protection expiry; collect exact test."
+    },
+    {
+      "id": "termination_notice_substitute_and_deduction",
+      "institute": "termination_notice",
+      "variant": "substitute_and_deduction",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 190"
+      },
+      "discriminant": "substitute_and_deduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "termination_tfr_general",
+      "institute": "termination_tfr",
+      "variant": "general",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 198"
+      },
+      "discriminant": "general",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement calculate TFR on every termination under statute; collect exact test."
+    },
+    {
+      "id": "termination_tfr_marriage_resignation",
+      "institute": "termination_tfr",
+      "variant": "marriage_resignation",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 194"
+      },
+      "discriminant": "marriage_resignation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR but no notice indemnity on marriage resignation; collect exact test."
+    },
+    {
+      "id": "termination_tfr_military_service_revaluation",
+      "institute": "termination_tfr",
+      "variant": "military_service_revaluation",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 182"
+      },
+      "discriminant": "military_service_revaluation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR revaluation during mandatory service; collect exact test."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 198 comma 3"
+      },
+      "discriminant": "pre_1982",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical pre-June 1982 amounts and monthly rounding; collect exact test."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 105 comma 2"
+      },
+      "discriminant": "probation",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pay TFR on termination during probation; collect exact test."
+    },
+    {
+      "id": "termination_tfr_supplementary_conguaglio",
+      "institute": "termination_tfr",
+      "variant": "supplementary_conguaglio",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 78 comma 5"
+      },
+      "discriminant": "supplementary_conguaglio",
+      "rule": "",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 157"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "thirteenth_month_maternity_paternity_parental_full",
+      "institute": "thirteenth_month",
+      "variant": "maternity_paternity_parental_full",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 157 comma 4"
+      },
+      "discriminant": "maternity_paternity_parental_full",
+      "rule": "",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full 13th accrual and payment for maternity, paternity and parental leave; collect exact test."
+    },
+    {
+      "id": "training_fund_quadrifor",
+      "institute": "training_fund",
+      "variant": "quadrifor",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 141"
+      },
+      "discriminant": "quadrifor",
+      "rule": "",
+      "calculation": "src/ccnl_engine: training_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Quadrifor EUR 50 employer and EUR 25 quadro; collect exact test."
+    },
+    {
+      "id": "travel_allowance_domestic_full_day",
+      "institute": "travel_allowance",
+      "variant": "domestic_full_day",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 184 comma 2"
+      },
+      "discriminant": "domestic_full_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "travel_allowance_domestic_partial_day",
+      "institute": "travel_allowance",
+      "variant": "domestic_partial_day",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 184 comma 2"
+      },
+      "discriminant": "domestic_partial_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "travel_allowance_habitual_traveller",
+      "institute": "travel_allowance",
+      "variant": "habitual_traveller",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 184 comma 3"
+      },
+      "discriminant": "habitual_traveller",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.habitual_discount",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.habitual_discount needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "travel_allowance_international",
+      "institute": "travel_allowance",
+      "variant": "international",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 184 comma 6"
+      },
+      "discriminant": "international",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.abroad_rate",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rule at src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.abroad_rate needs an exact collected scenario checking the signed text values and all variant conditions."
+    },
+    {
+      "id": "travel_reimbursement_mission_expenses",
+      "institute": "travel_reimbursement",
+      "variant": "mission_expenses",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 184 comma 2"
+      },
+      "discriminant": "mission_expenses",
+      "rule": "",
+      "calculation": "src/ccnl_engine: travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement actual travel, lodging and meal costs on work missions; collect exact test."
+    },
+    {
+      "id": "travel_reimbursement_probation_out_of_province",
+      "institute": "travel_reimbursement",
+      "variant": "probation_out_of_province",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 105 comma 8"
+      },
+      "discriminant": "probation_out_of_province",
+      "rule": "",
+      "calculation": "src/ccnl_engine: travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reimburse round-trip travel for out-of-province dismissal during probation; collect exact test."
+    },
+    {
+      "id": "travel_reimbursement_recalled_from_leave",
+      "institute": "travel_reimbursement",
+      "variant": "recalled_from_leave",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 125 comma 13"
+      },
+      "discriminant": "recalled_from_leave",
+      "rule": "",
+      "calculation": "src/ccnl_engine: travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reimburse recall travel expenses; collect exact test."
+    },
+    {
+      "id": "travel_reimbursement_transfer_return",
+      "institute": "travel_reimbursement",
+      "variant": "transfer_return",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 186"
+      },
+      "discriminant": "transfer_return",
+      "rule": "",
+      "calculation": "src/ccnl_engine: travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement return trip if relocated employee dismissed and returns within six months; collect exact test."
+    },
+    {
+      "id": "union_contributions_covelco",
+      "institute": "union_contributions",
+      "variant": "covelco",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articoli 38-41"
+      },
+      "discriminant": "covelco",
+      "rule": "",
+      "calculation": "src/ccnl_engine: union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement calculate optional union assistance levy and opt-out; collect exact test."
+    },
+    {
+      "id": "union_contributions_member_authorized",
+      "institute": "union_contributions",
+      "variant": "member_authorized",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 53"
+      },
+      "discriminant": "member_authorized",
+      "rule": "",
+      "calculation": "src/ccnl_engine: union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement calculate authorized union membership deduction; collect exact test."
+    },
+    {
+      "id": "welfare_benefits_fallback_2027",
+      "institute": "welfare_benefits",
+      "variant": "fallback_2027",
+      "source": {
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 13 comma 12"
+      },
+      "discriminant": "fallback_2027",
+      "rule": "",
+      "calculation": "src/ccnl_engine: welfare_benefits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 140 agreed welfare alternative to 2027 fallback, part-time prorated; collect exact test."
+    },
+    {
+      "id": "worker_category_apprentice_duration_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_levels",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 68"
+      },
+      "discriminant": "apprentice_duration_levels",
+      "rule": "",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level-specific apprenticeship duration; collect exact test."
+    },
+    {
+      "id": "worker_category_apprentice_higher_education",
+      "institute": "worker_category",
+      "variant": "apprentice_higher_education",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 71 comma 3"
+      },
+      "discriminant": "apprentice_higher_education",
+      "rule": "",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professionalizing rate for higher education apprentice hours; collect exact test."
+    },
+    {
+      "id": "worker_category_apprentice_professionalizing",
+      "institute": "worker_category",
+      "variant": "apprentice_professionalizing",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 64"
+      },
+      "discriminant": "apprentice_professionalizing",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#apprenticeship[standard].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fiavet_apprentice_pay_text.py::test_the_year_of_the_apprenticeship_sets_the_share[first-year-80]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fiavet_apprentice_pay_text.py::test_the_year_of_the_apprenticeship_sets_the_share[fourth-year-95]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fiavet_apprentice_pay_text.py::test_the_year_of_the_apprenticeship_sets_the_share[second-year-85]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fiavet_apprentice_pay_text.py::test_the_year_of_the_apprenticeship_sets_the_share[third-year-90]"
+      ],
+      "remediation": "Recheck art. 64 at the next renewal."
+    },
+    {
+      "id": "worker_category_apprentice_qualification_diploma",
+      "institute": "worker_category",
+      "variant": "apprentice_qualification_diploma",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 71 comma 1"
+      },
+      "discriminant": "apprentice_qualification_diploma",
+      "rule": "",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50/50/65/70% qualifying apprentice pay for qualifying employer work hours; collect exact test."
+    },
+    {
+      "id": "worker_category_mixed_duties",
+      "institute": "worker_category",
+      "variant": "mixed_duties",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 57"
+      },
+      "discriminant": "mixed_duties",
+      "rule": "",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement resolve prevailing mixed duties for pay level; collect exact test."
+    },
+    {
+      "id": "worker_category_quadri_and_impiegati",
+      "institute": "worker_category",
+      "variant": "quadri_and_impiegati",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articoli 54-55"
+      },
+      "discriminant": "quadri_and_impiegati",
+      "rule": "",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement select appropriate category and level from professional duties; collect exact test."
+    },
+    {
+      "id": "working_time_discontinuous_45",
+      "institute": "working_time",
+      "variant": "discontinuous_45",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 106 comma 4"
+      },
+      "discriminant": "discontinuous_45",
+      "rule": "",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement distinguish 45-hour discontinuous roles from ordinary 40 hours; collect exact test."
+    },
+    {
+      "id": "workplace_injury_carenza_60",
+      "institute": "workplace_injury",
+      "variant": "carenza_60",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 166"
+      },
+      "discriminant": "carenza_60",
+      "rule": "",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100% accident day and 60% following three days; collect exact test."
+    },
+    {
+      "id": "workplace_injury_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "inail_advance",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 168"
+      },
+      "discriminant": "inail_advance",
+      "rule": "",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement advance INAIL benefit and recover if refused; collect exact test."
+    }
+  ]
 }
