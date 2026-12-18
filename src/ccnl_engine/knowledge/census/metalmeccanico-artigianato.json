@@ -1,5 +1,2231 @@
 {
   "schema_version": 1,
   "ccnl_id": "metalmeccanico-artigianato",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice",
+      "institute": "annual_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §15"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify applicable operai/impiegati leave rates are applied to apprentices, including seniority; collect apprentice-specific test."
+    },
+    {
+      "id": "annual_leave_impiegati_payout",
+      "institute": "annual_leave",
+      "variant": "impiegati_payout",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_payout",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify payout of unused employee leave on termination with twelfths and full global wage; test."
+    },
+    {
+      "id": "annual_leave_impiegati_prorata",
+      "institute": "annual_leave",
+      "variant": "impiegati_prorata",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Ferie"
+      },
+      "discriminant": "impiegati_prorata",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 1/12 per service month and the >15-day threshold for impiegati leave."
+    },
+    {
+      "id": "annual_leave_impiegati_senior",
+      "institute": "annual_leave",
+      "variant": "impiegati_senior",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Ferie"
+      },
+      "discriminant": "impiegati_senior",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add a >18-year impiegati/quadri tier of 25 days; the bundle currently has only 20 days at every tenure; add boundary tests."
+    },
+    {
+      "id": "annual_leave_impiegati_standard",
+      "institute": "annual_leave",
+      "variant": "impiegati_standard",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Ferie"
+      },
+      "discriminant": "impiegati_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the category and tenure input and collect a test for four weeks at <=18 years."
+    },
+    {
+      "id": "annual_leave_operai",
+      "institute": "annual_leave",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Ferie"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "annual_leave_operai_160",
+      "institute": "annual_leave",
+      "variant": "operai_160",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_160",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check operative 160-hour/four-week leave and test hours vs days."
+    },
+    {
+      "id": "annual_leave_operai_payout",
+      "institute": "annual_leave",
+      "variant": "operai_payout",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai_payout",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify payout of accrued operative leave on dismissal/resignation and test."
+    },
+    {
+      "id": "annual_leave_operai_prorata",
+      "institute": "annual_leave",
+      "variant": "operai_prorata",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Ferie"
+      },
+      "discriminant": "operai_prorata",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Prove proportional accrued and unused operai leave on termination with a specific test."
+    },
+    {
+      "id": "base_salary_afac_meccanica_levels",
+      "institute": "base_salary",
+      "variant": "afac_meccanica_levels",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Tabelle AFAC"
+      },
+      "discriminant": "afac_meccanica_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare importi e condizioni, implementare se assente, raccogliere un test specifico."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 28"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare formula/condizioni e aggiungere un test puntuale."
+    },
+    {
+      "id": "base_salary_itinerant_30",
+      "institute": "base_salary",
+      "variant": "itinerant_30",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30 XI"
+      },
+      "discriminant": "itinerant_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Increase the contractual minimum by 30% for specifically hired continuously itinerant line-installation workers, not all travelers; test."
+    },
+    {
+      "id": "base_salary_meccanica_levels_2024_2026",
+      "institute": "base_salary",
+      "variant": "meccanica_levels_2024_2026",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Retribuzione tabellare"
+      },
+      "discriminant": "meccanica_levels_2024_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]"
+      ],
+      "remediation": "Verificare importi e condizioni, implementare se assente, raccogliere un test specifico."
+    },
+    {
+      "id": "base_salary_meccanica_tranches",
+      "institute": "base_salary",
+      "variant": "meccanica_tranches",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Aumenti retributivi"
+      },
+      "discriminant": "meccanica_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "base_salary_probation_minimum",
+      "institute": "base_salary",
+      "variant": "probation_minimum",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 16"
+      },
+      "discriminant": "probation_minimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce category minimum for actual hours worked during probation; test classification and shorter periods."
+    },
+    {
+      "id": "bilateral_funds_ear_25",
+      "institute": "bilateral_funds",
+      "variant": "ear_25",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 11"
+      },
+      "discriminant": "ear_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "bilateral_funds_ear_30_non_member",
+      "institute": "bilateral_funds",
+      "variant": "ear_30_non_member",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 11"
+      },
+      "discriminant": "ear_30_non_member",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2022+ nonmember alternative 30 EUR gross for thirteen months; test against 25 EUR older provision."
+    },
+    {
+      "id": "bilateral_funds_employer_139_80",
+      "institute": "bilateral_funds",
+      "variant": "employer_139_80",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 11"
+      },
+      "discriminant": "employer_139_80",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check title I D.Lgs.148/2015 employer applicability and 11.65 EUR monthly bilateral contribution; test."
+    },
+    {
+      "id": "bilateral_funds_fsba_2023_headcount_rates",
+      "institute": "bilateral_funds",
+      "variant": "fsba_2023_headcount_rates",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Accordo FSBA 2022, Art. 3"
+      },
+      "discriminant": "fsba_2023_headcount_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Manually transcribe illegible headcount contribution-rate table from PDF image and reconcile with 2016 rates; implement each employer/worker tier and test."
+    },
+    {
+      "id": "bilateral_funds_fsba_employee",
+      "institute": "bilateral_funds",
+      "variant": "fsba_employee",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 11"
+      },
+      "discriminant": "fsba_employee",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.solidarity_fund",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare ritenuta lavoratore 0,15% con test specifico e contributo sopra soglia."
+    },
+    {
+      "id": "bilateral_funds_part_time_under_20h",
+      "institute": "bilateral_funds",
+      "variant": "part_time_under_20h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 11"
+      },
+      "discriminant": "part_time_under_20h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine whether pre-2022 part-time reduction still applies; check subsequent agreements and test."
+    },
+    {
+      "id": "cash_handling_all",
+      "institute": "cash_handling",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Indennità di maneggio denaro"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "deductions_absence_fine",
+      "institute": "deductions",
+      "variant": "absence_fine",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 63"
+      },
+      "discriminant": "absence_fine",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate unjustified absence fine at 5–20% of missed hours capped at four hours of base pay; test."
+    },
+    {
+      "id": "deductions_damaged_tools",
+      "institute": "deductions",
+      "variant": "damaged_tools",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo - Consegna e conservazione degli utensili personali"
+      },
+      "discriminant": "damaged_tools",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contested, objectively assessed damage deductions, installment and final-pay statutory limits; test."
+    },
+    {
+      "id": "deductions_disciplinary_fine",
+      "institute": "deductions",
+      "variant": "disciplinary_fine",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 34"
+      },
+      "discriminant": "disciplinary_fine",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Limit disciplinary fines to three hours pay, send proceeds to INPS, and test."
+    },
+    {
+      "id": "flexible_hours_compensatory_120h",
+      "institute": "flexible_hours",
+      "variant": "compensatory_120h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 19"
+      },
+      "discriminant": "compensatory_120h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 120 annual flexible hours, corresponding rest within six months, unchanged normal pay; test."
+    },
+    {
+      "id": "flexible_hours_premium_10",
+      "institute": "flexible_hours",
+      "variant": "premium_10",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 19"
+      },
+      "discriminant": "premium_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 10% premium on flexible hours over contractual hours, conditional on written agreement; test."
+    },
+    {
+      "id": "function_allowance_impiegati_direttivi_50",
+      "institute": "function_allowance",
+      "variant": "impiegati_direttivi_50",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "impiegati_direttivi_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#levels[1].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_artigianato_quadri_allowances.py::test_monthly_allowances_require_the_contractual_level_and_duties[1-roles1-IND_FUNZIONI_DIRETTIVE-expected1]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "function_allowance_quadri_70",
+      "institute": "function_allowance",
+      "variant": "quadri_70",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "quadri_70",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#levels[1Q].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_artigianato_quadri_allowances.py::test_monthly_allowances_require_the_contractual_level_and_duties[1Q-roles0-IND_QUADRI-expected0]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "health_fund_ear_25_not_enrolled",
+      "institute": "health_fund",
+      "variant": "ear_25_not_enrolled",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 12"
+      },
+      "discriminant": "ear_25_not_enrolled",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 25 EUR SAN.ARTI. alternative and reconcile with Art. 11 EAR 30; test."
+    },
+    {
+      "id": "health_fund_employer_sanarti_10_42",
+      "institute": "health_fund",
+      "variant": "employer_sanarti_10_42",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 12"
+      },
+      "discriminant": "employer_sanarti_10_42",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check fund rules and include 10.42 EUR for 12 months for covered workers; test."
+    },
+    {
+      "id": "health_fund_fixed_term_12_months",
+      "institute": "health_fund",
+      "variant": "fixed_term_12_months",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 12"
+      },
+      "discriminant": "fixed_term_12_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed-term initial duration >=12-month eligibility; exclude subsequent extensions; test."
+    },
+    {
+      "id": "health_fund_omitted_benefits_liability",
+      "institute": "health_fund",
+      "variant": "omitted_benefits_liability",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato 10, §10"
+      },
+      "discriminant": "omitted_benefits_liability",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify damaged OCR against the signed image, then compensate eligible worker for lost SAN.ARTI. benefits when the employer omits contributions; test liability and avoid double payment."
+    },
+    {
+      "id": "maternity_leave_100_net",
+      "institute": "maternity",
+      "variant": "leave_100_net",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 54"
+      },
+      "discriminant": "leave_100_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare la variante e raccogliere un test specifico."
+    },
+    {
+      "id": "night_work_night_15",
+      "institute": "night_work",
+      "variant": "night_15",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "night_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.time_supplements.night_work",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare il 15% della maggiorazione notturna ordinaria con test distinto; la prova della fascia straordinaria notturna 55% non è pertinente."
+    },
+    {
+      "id": "on_call_daily_16h",
+      "institute": "on_call",
+      "variant": "daily_16h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 31"
+      },
+      "discriminant": "daily_16h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confermare le condizioni con un test specifico."
+    },
+    {
+      "id": "on_call_daily_24h",
+      "institute": "on_call",
+      "variant": "daily_24h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 31"
+      },
+      "discriminant": "daily_24h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confermare le condizioni con un test specifico."
+    },
+    {
+      "id": "overtime_compensatory_20",
+      "institute": "overtime",
+      "variant": "compensatory_20",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "compensatory_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 230 annual overtime hours and 20% unpaid compensatory rest; test."
+    },
+    {
+      "id": "overtime_night_55",
+      "institute": "overtime",
+      "variant": "night_55",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "night_55",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.work_rules.overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "overtime_on_call_intervention",
+      "institute": "overtime",
+      "variant": "on_call_intervention",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 31"
+      },
+      "discriminant": "on_call_intervention",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check separate compensation of work performed during on-call, not included in availability allowance; test."
+    },
+    {
+      "id": "overtime_ordinary_25",
+      "institute": "overtime",
+      "variant": "ordinary_25",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "ordinary_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.work_rules.overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "overtime_saturday_25_50",
+      "institute": "overtime",
+      "variant": "saturday_25_50",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "saturday_25_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.work_rules.overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime_texts.py::test_artisan_saturday_overtime_doubles_after_three_hours"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "paid_leave_assembly",
+      "institute": "paid_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 5-10"
+      },
+      "discriminant": "assembly",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "paid_leave_bereavement_3d",
+      "institute": "paid_leave",
+      "variant": "bereavement_3d",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 43"
+      },
+      "discriminant": "bereavement_3d",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant three paid working days for death of covered relative or cohabitant; test."
+    },
+    {
+      "id": "paid_leave_epiphany_nonfixed",
+      "institute": "paid_leave",
+      "variant": "epiphany_nonfixed",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Festività"
+      },
+      "discriminant": "epiphany_nonfixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement year-end 1h20 Epiphany supplement for workers not paid at a fixed rate, and test eligibility and rate."
+    },
+    {
+      "id": "paid_leave_ex_holidays_32h",
+      "institute": "paid_leave",
+      "variant": "ex_holidays_32h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 18"
+      },
+      "discriminant": "ex_holidays_32h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 32 paid hours in twelfths, use through following 30 April and pay unused hours; test."
+    },
+    {
+      "id": "paid_leave_ex_holidays_roma",
+      "institute": "paid_leave",
+      "variant": "ex_holidays_roma",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 18"
+      },
+      "discriminant": "ex_holidays_roma",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Rome 29 June variant while preserving four replacement days; test."
+    },
+    {
+      "id": "paid_leave_flex_16h",
+      "institute": "paid_leave",
+      "variant": "flex_16h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 19"
+      },
+      "discriminant": "flessibilità",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare 16 ore retribuite all’anno, dodicesimi per frazioni, e test."
+    },
+    {
+      "id": "paid_leave_flex_extra_8h",
+      "institute": "paid_leave",
+      "variant": "flex_extra_8h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 19"
+      },
+      "discriminant": "flex_extra_8h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant eight hours when individual metalmeccanica flexibility exceeds 40 hours, distinct from 16 hours; test."
+    },
+    {
+      "id": "paid_leave_marriage_15d",
+      "institute": "paid_leave",
+      "variant": "marriage_15d",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 52"
+      },
+      "discriminant": "marriage_15d",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 consecutive days marriage leave inclusive of INPS; test."
+    },
+    {
+      "id": "paid_leave_rls_company_40h",
+      "institute": "paid_leave",
+      "variant": "rls_company_40h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato accordo sicurezza 81/2008, 2.2.3"
+      },
+      "discriminant": "rls_company_40h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 40 annual paid hours for elected company safety representative, net of absorbed existing hours; OCR verify image and test."
+    },
+    {
+      "id": "paid_leave_shift_meal_break",
+      "institute": "paid_leave",
+      "variant": "shift_meal_break",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 18"
+      },
+      "discriminant": "shift_meal_break",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid 30-minute rotating-shift meal break; test shift eligibility."
+    },
+    {
+      "id": "paid_leave_students_20h",
+      "institute": "paid_leave",
+      "variant": "students_20h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 44"
+      },
+      "discriminant": "students_20h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 20 paid hours annually for certified working students and exam days; test."
+    },
+    {
+      "id": "paid_leave_study_150h",
+      "institute": "paid_leave",
+      "variant": "study_150h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 45"
+      },
+      "discriminant": "study_150h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 150 paid study hours per 3 years subject to company pool; test."
+    },
+    {
+      "id": "paid_leave_travel_return_day",
+      "institute": "paid_leave",
+      "variant": "travel_return_day",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30 VIII"
+      },
+      "discriminant": "travel_return_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant after four consecutive months traveling at least three days including one paid, plus travel time, fares and meal allowance; test."
+    },
+    {
+      "id": "paid_leave_union_officer_5h",
+      "institute": "paid_leave",
+      "variant": "union_officer_5h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 9"
+      },
+      "discriminant": "union_officer_5h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 5 paid hours/month, quarterly aggregation, for qualifying union officers in companies with at least eight employees including apprentices; test."
+    },
+    {
+      "id": "paid_training_continuous_16h_triennium",
+      "institute": "paid_training",
+      "variant": "continuous_16h_triennium",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Art. 48"
+      },
+      "discriminant": "continuous_16h_triennium",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 16 paid training hours per three years, usable within following two years if unused; test eligibility and expiry."
+    },
+    {
+      "id": "paid_training_continuous_25h",
+      "institute": "paid_training",
+      "variant": "continuous_25h",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 5-10"
+      },
+      "discriminant": "continuous_25h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "part_time_elastic_10",
+      "institute": "part_time",
+      "variant": "elastic_10",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 24"
+      },
+      "discriminant": "elastic_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.part_time",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare o dimostrare formula con test specifico."
+    },
+    {
+      "id": "part_time_proportional_pay",
+      "institute": "part_time",
+      "variant": "proportional_pay",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 24"
+      },
+      "discriminant": "proportional_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement prorated pay by contracted/full-time hours; test each schedule."
+    },
+    {
+      "id": "part_time_supplemental",
+      "institute": "part_time",
+      "variant": "supplemental",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Art. 24"
+      },
+      "discriminant": "ore supplementari entro orario ordinario",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare maggiorazione 10% fino a 40 ore settimanali, maggiore straordinario oltre, con test."
+    },
+    {
+      "id": "part_time_vertical_overtime",
+      "institute": "part_time",
+      "variant": "vertical_overtime",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 24"
+      },
+      "discriminant": "vertical_overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply full-time overtime premium on vertical part-time extra daily hours; test."
+    },
+    {
+      "id": "pension_fund_apprentice_fixed_term",
+      "institute": "pension_fund",
+      "variant": "apprentice_fixed_term",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 42"
+      },
+      "discriminant": "apprentice_fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow apprentices and fixed-term members to receive Fon.Te. contributions; test."
+    },
+    {
+      "id": "pension_fund_employee_1",
+      "institute": "pension_fund",
+      "variant": "employee_1",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 42"
+      },
+      "discriminant": "employee_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.pension_fund",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confermare le condizioni con un test specifico."
+    },
+    {
+      "id": "pension_fund_employer_1",
+      "institute": "pension_fund",
+      "variant": "employer_1",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 42"
+      },
+      "discriminant": "employer_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.pension_fund",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confermare le condizioni con un test specifico."
+    },
+    {
+      "id": "pension_fund_fonte_new_hire_full_tfr",
+      "institute": "pension_fund",
+      "variant": "fonte_new_hire_full_tfr",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato 9"
+      },
+      "discriminant": "fonte_new_hire_full_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transfer all accruing TFR for members first employed after 28 April 1993 to Fon.Te.; test cohort boundary."
+    },
+    {
+      "id": "pension_fund_fonte_only_employer_contribution",
+      "institute": "pension_fund",
+      "variant": "fonte_only_employer_contribution",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato 9"
+      },
+      "discriminant": "adesione a Fon.Te. anziché a fondo pensione alternativo",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#contributions",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pagare contributo datoriale solo quando iscritto a Fon.Te.; verificare come l'Art. 12 e la normativa vigente interagiscono con il trasferimento del TFR; aggiungere test per fondo alternativo."
+    },
+    {
+      "id": "piecework_minimum_5",
+      "institute": "piecework",
+      "variant": "minimum_5",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 51"
+      },
+      "discriminant": "minimum_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare la variante e raccogliere un test specifico."
+    },
+    {
+      "id": "piecework_travel_average",
+      "institute": "piecework",
+      "variant": "travel_average",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30 II"
+      },
+      "discriminant": "travel_average",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay traveling pieceworkers their prior-quarter average piecework increment when assigned non-piecework; test."
+    },
+    {
+      "id": "regional_variation_second_level_agreements",
+      "institute": "regional_variation",
+      "variant": "second_level_agreements",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Accordo relazioni industriali §e"
+      },
+      "discriminant": "second_level_agreements",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: regional_variation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain applicable regional agreements before overriding national payroll figures; verify OCR against PDF image and test territorial applicability."
+    },
+    {
+      "id": "seniority_after_promotion",
+      "institute": "seniority",
+      "variant": "after_promotion",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 60"
+      },
+      "discriminant": "after_promotion",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify already accrued steps recalculate against new category minimum; test."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Art. 27"
+      },
+      "discriminant": "apprendista dal 2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Raccogliere test specifico con valore 10 euro."
+    },
+    {
+      "id": "seniority_fixed_term_prior_service",
+      "institute": "seniority",
+      "variant": "fixed_term_prior_service",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 25"
+      },
+      "discriminant": "fixed_term_prior_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include prior equivalent fixed-term service with gaps no longer than 12 months; test."
+    },
+    {
+      "id": "seniority_max_5",
+      "institute": "seniority",
+      "variant": "max_5",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 60"
+      },
+      "discriminant": "max_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify five biennia ceiling including old cohort; test."
+    },
+    {
+      "id": "seniority_old_cohort",
+      "institute": "seniority",
+      "variant": "old_cohort",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 71"
+      },
+      "discriminant": "old_cohort",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode frozen €1.55 historical supplements and 1997 cohort ceilings for employee steps; test."
+    },
+    {
+      "id": "seniority_post_1997_fixed",
+      "institute": "seniority",
+      "variant": "post_1997_fixed",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 60"
+      },
+      "discriminant": "post_1997_fixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_p1_scatti_texts.py::test_artisan_scatti_amounts"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "seniority_pre_1979_impiegati",
+      "institute": "seniority",
+      "variant": "pre_1979_impiegati",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 71"
+      },
+      "discriminant": "pre_1979_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve up to twelve historical biennial steps for employee cohort employed 25 July 1979; test."
+    },
+    {
+      "id": "seniority_pre_1997_max",
+      "institute": "seniority",
+      "variant": "pre_1997_max",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 60"
+      },
+      "discriminant": "pre_1997_max",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model retained pre-1997 cohort ceiling by level and frozen earlier elements; test."
+    },
+    {
+      "id": "seniority_pre_1997_percentage",
+      "institute": "seniority",
+      "variant": "pre_1997_percentage",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 60"
+      },
+      "discriminant": "pre_1997_percentage",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare la variante e raccogliere un test specifico."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §17"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify apprentice non-work sickness uses operai/impiegati rules; collect test for both categories."
+    },
+    {
+      "id": "sickness_apprentice_probation",
+      "institute": "sickness",
+      "variant": "apprentice_probation",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §4"
+      },
+      "discriminant": "apprentice_probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve the apprentice job for at most one month of illness during probation; test month boundary and payment of actually worked days."
+    },
+    {
+      "id": "sickness_impiegati_over_5",
+      "institute": "sickness",
+      "variant": "impiegati_over_5",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 73"
+      },
+      "discriminant": "impiegati_over_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sickness_rules_by_category.impiegato.cumulation.bands[1]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle pays full 90 days then half through 240 and encodes 300-day aggregate; check 60/61-month seniority transition and test."
+    },
+    {
+      "id": "sickness_impiegati_under_5",
+      "institute": "sickness",
+      "variant": "impiegati_under_5",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 73"
+      },
+      "discriminant": "impiegati_under_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sickness_rules_by_category.impiegato.cumulation.bands[0]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle pays full 60 days then half through 180, and encodes 300-day aggregate comporto; test each boundary and probation exclusion."
+    },
+    {
+      "id": "sickness_impiegati_unpaid_expectation",
+      "institute": "sickness",
+      "variant": "impiegati_unpaid_expectation",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 73"
+      },
+      "discriminant": "impiegati_unpaid_expectation",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add unpaid and non-accruing employee illness leave up to twelve months after comporto; test."
+    },
+    {
+      "id": "sickness_operai_150_days",
+      "institute": "sickness",
+      "variant": "operai_150_days",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai_150_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confermare le condizioni con un test specifico."
+    },
+    {
+      "id": "sickness_operai_comporto",
+      "institute": "sickness",
+      "variant": "operai_comporto",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify nine months single illness and ten months in rolling 24 months; test."
+    },
+    {
+      "id": "sickness_patron_absence",
+      "institute": "sickness",
+      "variant": "patron_absence",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Festività"
+      },
+      "discriminant": "patron_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate statutory sickness, injury and maternity benefits on patron-saint holiday to normal pay; test without double payment."
+    },
+    {
+      "id": "sunday_holiday_festive_45",
+      "institute": "sunday_holiday",
+      "variant": "festive_45",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 22"
+      },
+      "discriminant": "festive_45",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.work_rules.overtime",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "sunday_holiday_impiegati_1_26",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_1_26",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 68"
+      },
+      "discriminant": "impiegati_1_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check one daily 1/26 wage supplement when holiday coincides with Sunday for impiegati; test."
+    },
+    {
+      "id": "sunday_holiday_impiegati_sunday",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_sunday",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Festività"
+      },
+      "discriminant": "impiegati_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sunday_holidays.divisor",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an impiegati-specific 1/26 Sunday holiday pay test, including patron and compensatory day."
+    },
+    {
+      "id": "sunday_holiday_operai_1_6",
+      "institute": "sunday_holiday",
+      "variant": "operai_1_6",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 56"
+      },
+      "discriminant": "operai_1_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify Sunday-coincident holiday amount for hourly operai is one sixth of contractual weekly hours; test."
+    },
+    {
+      "id": "sunday_holiday_operai_sunday",
+      "institute": "sunday_holiday",
+      "variant": "operai_sunday",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Festività"
+      },
+      "discriminant": "operai_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sunday_holidays.by_category.operaio.week_hours_divisor",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an operai-specific holiday-on-Sunday pay test for 1/6 of weekly hours."
+    },
+    {
+      "id": "termination_notice_bankruptcy",
+      "institute": "termination_notice",
+      "variant": "bankruptcy",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 40"
+      },
+      "discriminant": "bankruptcy",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain notice compensation on insolvency or closure and test."
+    },
+    {
+      "id": "termination_notice_dismissal_for_cause_zero",
+      "institute": "termination_notice",
+      "variant": "dismissal_for_cause_zero",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 36"
+      },
+      "discriminant": "dismissal_for_cause_zero",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement no-notice dismissal for just cause subject to specified conditions, and test."
+    },
+    {
+      "id": "termination_notice_impiegati_1_2",
+      "institute": "termination_notice",
+      "variant": "impiegati_1_2",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 76"
+      },
+      "discriminant": "impiegati_1_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement category 1–2 notice 1.5/2/2.5 months, checking supersession; test all bands."
+    },
+    {
+      "id": "termination_notice_impiegati_3_6",
+      "institute": "termination_notice",
+      "variant": "impiegati_3_6",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 76"
+      },
+      "discriminant": "impiegati_3_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement category 3–6 notice 1/1.5/2 months, checking supersession; test all bands."
+    },
+    {
+      "id": "termination_notice_operai_meccanica",
+      "institute": "termination_notice",
+      "variant": "operai_meccanica",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Art. 66"
+      },
+      "discriminant": "operai_meccanica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implementare Art. 66 per livello e anzianità in mesi/giorni di calendario, incluse indennità sostitutive; raccogliere test."
+    },
+    {
+      "id": "termination_tfr_death",
+      "institute": "termination_tfr",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 41"
+      },
+      "discriminant": "death",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Distribute TFR and notice indemnity to Article 2122 CC beneficiaries; test."
+    },
+    {
+      "id": "termination_tfr_exclude_overtime",
+      "institute": "termination_tfr",
+      "variant": "exclude_overtime",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 67"
+      },
+      "discriminant": "straordinario oltre orario normale",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare esclusione della maggiorazione e della retribuzione straordinaria dalla base TFR con test."
+    },
+    {
+      "id": "termination_tfr_impiegati_prior_1982",
+      "institute": "termination_tfr",
+      "variant": "impiegati_prior_1982",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 77"
+      },
+      "discriminant": "impiegati_prior_1982",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Account for preserved pre-June 1982 indemnity if old cohort still applicable; test."
+    },
+    {
+      "id": "termination_tfr_operai_post_1982",
+      "institute": "termination_tfr",
+      "variant": "operai_post_1982",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_post_1982",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify Article 2120 post-June-1982 operative TFR and overtime exclusion; test."
+    },
+    {
+      "id": "termination_tfr_operai_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "operai_pre_1982",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_pre_1982",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add preserved pre-June 1982 historical operative severance bands for eligible cohorts; test."
+    },
+    {
+      "id": "thirteenth_month_apprentice",
+      "institute": "thirteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §16"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 173-hour apprentice Christmas bonus and twelfths on hire or exit; collect apprentice-specific test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Tredicesima mensilità / Gratifica natalizia"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test impiegati 13th at global actual remuneration, not only tabular minimum."
+    },
+    {
+      "id": "thirteenth_month_impiegati_prorata",
+      "institute": "thirteenth_month",
+      "variant": "impiegati_prorata",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Tredicesima mensilità / Gratifica natalizia"
+      },
+      "discriminant": "impiegati_prorata",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 1/12 per qualifying month including confirmed probation and >15-day fraction."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Gratifica Natalizia"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "thirteenth_month_operai_173",
+      "institute": "thirteenth_month",
+      "variant": "operai_173",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 59"
+      },
+      "discriminant": "operai_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 173-hour Christmas bonus including global actual pay and test."
+    },
+    {
+      "id": "thirteenth_month_operai_prorata",
+      "institute": "thirteenth_month",
+      "variant": "operai_prorata",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo Tredicesima mensilità / Gratifica natalizia"
+      },
+      "discriminant": "operai_prorata",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test operai 1/12 per service month and strictly >15-day fraction on termination."
+    },
+    {
+      "id": "time_bank_bonus_5",
+      "institute": "time_bank",
+      "variant": "bonus_5",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 21"
+      },
+      "discriminant": "bonus_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Credit extra 5% paid leave to workers electing overtime recovery; test."
+    },
+    {
+      "id": "time_bank_voluntary_recovery",
+      "institute": "time_bank",
+      "variant": "voluntary_recovery",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 21"
+      },
+      "discriminant": "voluntary_recovery",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement voluntarily agreed overtime time bank, 12-month recovery or payout at then-current pay; test."
+    },
+    {
+      "id": "travel_allowance_illness_hospital",
+      "institute": "travel_allowance",
+      "variant": "illness_hospital",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "illness_hospital",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to ten illness days and one-third daily allowance during up to fifteen hospital days; test."
+    },
+    {
+      "id": "travel_allowance_itinerant_sickness",
+      "institute": "travel_allowance",
+      "variant": "itinerant_sickness",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "itinerant_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eligible itinerant workers 30% of base minimum during sickness/injury subject to limits; test."
+    },
+    {
+      "id": "travel_allowance_mountain_10",
+      "institute": "travel_allowance",
+      "variant": "mountain_10",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "mountain_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implementare o dimostrare formula con test specifico."
+    },
+    {
+      "id": "travel_allowance_operai_daily_36_75",
+      "institute": "travel_allowance",
+      "variant": "operai_daily_36_75",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "operai_daily_36_75",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance.quotas.whole",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implementare o dimostrare formula con test specifico."
+    },
+    {
+      "id": "travel_allowance_operai_meal_third",
+      "institute": "travel_allowance",
+      "variant": "operai_meal_third",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "operai_meal_third",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance.quotas.meal",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implementare o dimostrare formula con test specifico."
+    },
+    {
+      "id": "travel_allowance_reimbursed_expenses",
+      "institute": "travel_allowance",
+      "variant": "reimbursed_expenses",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "reimbursed_expenses",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented travel-related expenses distinct from allowance; test."
+    },
+    {
+      "id": "travel_allowance_travel_home",
+      "institute": "travel_allowance",
+      "variant": "travel_home",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30 XII"
+      },
+      "discriminant": "travel_home",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse home-trip fares and travel time when collective leave interrupts assignment; test."
+    },
+    {
+      "id": "travel_time_outside_hours_85",
+      "institute": "travel_time",
+      "variant": "outside_hours_85",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 30"
+      },
+      "discriminant": "outside_hours_85",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verificare formula/condizioni e aggiungere un test puntuale."
+    },
+    {
+      "id": "union_fee_delegated",
+      "institute": "union_fee",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 5-10"
+      },
+      "discriminant": "delegated",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: union_fee",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+    },
+    {
+      "id": "unpaid_absence_addiction_caregiver",
+      "institute": "unpaid_absence",
+      "variant": "addiction_caregiver",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato 1, §3"
+      },
+      "discriminant": "addiction_caregiver",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recognize discretionary unpaid leave or adjusted schedule for parents or tutors of persons in documented addiction therapy when employer grants it; test no-pay treatment and avoid automatic entitlement."
+    },
+    {
+      "id": "unpaid_absence_addiction_rehabilitation",
+      "institute": "unpaid_absence",
+      "variant": "addiction_rehabilitation",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato 1, §2"
+      },
+      "discriminant": "addiction_rehabilitation",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add unpaid addiction-rehabilitation leave beyond sickness comporto, with seniority preserved; test."
+    },
+    {
+      "id": "unpaid_absence_after_comporto",
+      "institute": "unpaid_absence",
+      "variant": "after_comporto",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 61"
+      },
+      "discriminant": "after_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "After comporto grant up to twelve months unpaid, non-accruing leave upon written request; test."
+    },
+    {
+      "id": "unpaid_absence_irregular_resignation",
+      "institute": "unpaid_absence",
+      "variant": "irregular_resignation",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 37"
+      },
+      "discriminant": "irregular_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid disciplinary suspension after irregular abandonment, capped at six months; test."
+    },
+    {
+      "id": "unpaid_absence_irregular_resignation_accruals",
+      "institute": "unpaid_absence",
+      "variant": "irregular_resignation_accruals",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 37"
+      },
+      "discriminant": "irregular_resignation_accruals",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Stop accrual of indirect and deferred entitlements in Art. 37 suspension, with tests."
+    },
+    {
+      "id": "unpaid_absence_territorial_safety_representative",
+      "institute": "unpaid_absence",
+      "variant": "territorial_safety_representative",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Allegato 2, §2.1.18"
+      },
+      "discriminant": "territorial_safety_representative",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide unpaid leave and preservation of employment for employee territorial safety representatives throughout mandate; do not charge employer for fund-covered pay and contributions; test."
+    },
+    {
+      "id": "unpaid_absence_training_leave",
+      "institute": "unpaid_absence",
+      "variant": "training_leave",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 46"
+      },
+      "discriminant": "training_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid training leave up to eleven months in lifetime, with seniority frozen; verify column-interleaved OCR and test."
+    },
+    {
+      "id": "unpaid_absence_unauthorized",
+      "institute": "unpaid_absence",
+      "variant": "unauthorized",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Nuovo articolo - Assenze per Operai"
+      },
+      "discriminant": "unauthorized",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode unpaid absences for operai and impiegati without deducting authorized paid leave; test both categories."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-area-meccanica-rinnovo-2024",
+        "section": "Art. 27"
+      },
+      "discriminant": "semestre e categoria finale",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confrontare progressioni e raccogliere test specifico."
+    },
+    {
+      "id": "worker_category_apprentice_admin_semesters",
+      "institute": "worker_category",
+      "variant": "apprentice_admin_semesters",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27"
+      },
+      "discriminant": "apprentice_admin_semesters",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#apprenticeship[name=impiegati].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The six semester rates 70/70/75/80/85/90 match; test all boundaries with the administrative category."
+    },
+    {
+      "id": "worker_category_apprentice_cap",
+      "institute": "worker_category",
+      "variant": "apprentice_cap",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §9"
+      },
+      "discriminant": "apprentice_cap",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap apprentice net effective pay at qualified worker net pay and exclude piecework; test cap with contribution differences."
+    },
+    {
+      "id": "worker_category_apprentice_centralinists_semesters",
+      "institute": "worker_category",
+      "variant": "apprentice_centralinists_semesters",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27"
+      },
+      "discriminant": "apprentice_centralinists_semesters",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#apprenticeship[name=impiegati_centralinisti].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The four semester rates 70/70/75/80 match; test all boundaries for centralinisti."
+    },
+    {
+      "id": "worker_category_apprentice_duration_group",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_group",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §7"
+      },
+      "discriminant": "apprentice_duration_group",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 5-year group durations, administrative employees 3 years, switchboard 2 years, education reductions and dual-credit conversion; test."
+    },
+    {
+      "id": "worker_category_apprentice_education_reduction",
+      "institute": "worker_category",
+      "variant": "apprentice_education_reduction",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27"
+      },
+      "discriminant": "apprentice_education_reduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Shorten apprenticeship by 6 or 12 months for relevant qualifications; test."
+    },
+    {
+      "id": "worker_category_apprentice_suspension_progression",
+      "institute": "worker_category",
+      "variant": "apprentice_suspension_progression",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27"
+      },
+      "discriminant": "apprentice_suspension_progression",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Extend term for qualifying suspension without freezing pay progression; test thresholds."
+    },
+    {
+      "id": "worker_category_apprenticeship_prior_employer",
+      "institute": "worker_category",
+      "variant": "apprenticeship_prior_employer",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 27 §5"
+      },
+      "discriminant": "apprenticeship_prior_employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recognize prior same-activity apprenticeships of at least 12 months, separated by no more than one year; reduce duration by six months and test cutoffs."
+    },
+    {
+      "id": "worker_category_dual_advancement_held",
+      "institute": "worker_category",
+      "variant": "dual_advancement_held",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 26"
+      },
+      "discriminant": "dual_advancement_held",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship[0].school_objectives_hold",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine apprenticeship/dual/held.py supports retained rate; collect a failed-objectives scenario test."
+    },
+    {
+      "id": "worker_category_dual_company_training_10",
+      "institute": "worker_category",
+      "variant": "dual_company_training_10",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 26"
+      },
+      "discriminant": "dual_company_training_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship[*].company_training_rate",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle sets 0.10 on work pay for both tracks, engine apprenticeship/dual/share.py computes it; collect a variant-specific test of company hours."
+    },
+    {
+      "id": "worker_category_dual_first_level",
+      "institute": "worker_category",
+      "variant": "dual_first_level",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 26"
+      },
+      "discriminant": "dual_first_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[metalmeccanico-artigianato-3-None-47-3-0.70]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "worker_category_dual_first_level_years",
+      "institute": "worker_category",
+      "variant": "dual_first_level_years",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 26 - tabella apprendistato primo livello"
+      },
+      "discriminant": "dual_first_level_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test first-level dual-apprentice school-year pay percentages 45%, 55%, 60%, 70% by applicable school/training year; existing first-level row verifies only the initial 45%."
+    },
+    {
+      "id": "worker_category_dual_school_unpaid",
+      "institute": "worker_category",
+      "variant": "dual_school_unpaid",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 26"
+      },
+      "discriminant": "dual_school_unpaid",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship[*].work_elements",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine apprenticeship/dual/share.py excludes school hours; test the exclusion from direct, indirect and deferred pay."
+    },
+    {
+      "id": "worker_category_dual_third_level",
+      "institute": "worker_category",
+      "variant": "dual_third_level",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 26"
+      },
+      "discriminant": "dual_third_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[metalmeccanico-artigianato-3-11-24-0-0.70]"
+      ],
+      "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "worker_category_higher_duties_promotion",
+      "institute": "worker_category",
+      "variant": "higher_duties_promotion",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 32"
+      },
+      "discriminant": "higher_duties_promotion",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Promote after 3 continuous or 6 intermittent months over 3 years; test."
+    },
+    {
+      "id": "worker_category_higher_duties_temporary",
+      "institute": "worker_category",
+      "variant": "higher_duties_temporary",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 32"
+      },
+      "discriminant": "higher_duties_temporary",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher-category rate during temporary higher duties; test."
+    },
+    {
+      "id": "worker_category_sixth_to_fifth",
+      "institute": "worker_category",
+      "variant": "sixth_to_fifth",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 17"
+      },
+      "discriminant": "sixth_to_fifth",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level-6 to level-5 conversion after 12 months for ex-impiegati and after 24 for ex-operai; test each boundary."
+    },
+    {
+      "id": "workplace_injury_impiegati",
+      "institute": "workplace_injury",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 73"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement impiegati workplace-injury/professional-disease continuation and non-cumulation; test."
+    },
+    {
+      "id": "workplace_injury_operai_100",
+      "institute": "workplace_injury",
+      "variant": "operai_100",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confermare le condizioni con un test specifico."
+    },
+    {
+      "id": "workplace_injury_operai_comporto",
+      "institute": "workplace_injury",
+      "variant": "operai_comporto",
+      "source": {
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify job preservation to certified clinical recovery for workplace injury; test."
+    }
+  ]
 }

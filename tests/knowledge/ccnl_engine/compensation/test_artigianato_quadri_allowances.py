@@ -11,6 +11,7 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
 
 
+@pytest.mark.census("metalmeccanico-artigianato")
 @pytest.mark.parametrize(
     ("level", "roles", "code", "expected"),
     [

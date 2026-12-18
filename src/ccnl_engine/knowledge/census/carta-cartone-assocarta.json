@@ -138,6 +138,21 @@
       "remediation": "work_rules.leave_rules.default_annual_days is 20 (160h), signed text 176h (22 days); correct and test."
     },
     {
+      "id": "annual_leave_termination_unused_or_excess_balance",
+      "institute": "annual_leave",
+      "variant": "termination_unused_or_excess_balance",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 135"
+      },
+      "discriminant": "termination_unused_or_excess_balance",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Settle unused accrued leave and deduct leave taken in excess of accrued hours upon termination, with normal-pay valuation."
+    },
+    {
       "id": "base_salary_apprentice_over_fifty",
       "institute": "base_salary",
       "variant": "apprentice_over_fifty",
@@ -181,6 +196,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement or verify base_salary/apprentice_type_one per clause on page 15; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_cartotecnico_continuous_table_c_until_march_2026",
+      "institute": "base_salary",
+      "variant": "cartotecnico_continuous_table_c_until_march_2026",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 32"
+      },
+      "discriminant": "cartotecnico_continuous_table_c_until_march_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply cartotecnico continuous-cycle table C only through March 2026, before its April 2026 abolition; recover the level-specific amounts and test boundary dates."
     },
     {
       "id": "base_salary_changed_duties_protection",
@@ -316,6 +346,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Preserve pay on transfer excluding previous-site or task-specific elements."
+    },
+    {
+      "id": "base_salary_parameter_scale_thirteen_levels",
+      "institute": "base_salary",
+      "variant": "parameter_scale_thirteen_levels",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 93"
+      },
+      "discriminant": "parameter_scale_thirteen_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the contractual thirteen-level parameter scale to allocate negotiated C1-centred salary increases; check each 2026–2028 tranche against the actual renewal table."
     },
     {
       "id": "base_salary_quadri_annual_guarantee_seven_percent",
@@ -798,6 +843,21 @@
       "remediation": "Implement or verify overtime/flexible_night per clause on page 31; collect a variant-specific test."
     },
     {
+      "id": "overtime_impiegati_variable_pay_fixed_base",
+      "institute": "overtime",
+      "variant": "impiegati_variable_pay_fixed_base",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "impiegati_variable_pay_fixed_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate impiegati supplements on fixed remuneration, with the contractual minimum as a floor when compensation includes variable elements."
+    },
+    {
       "id": "overtime_indifferible_annual_72_hours",
       "institute": "overtime",
       "variant": "indifferible_annual_72_hours",
@@ -841,6 +901,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay 55-percent unconnected night overtime with the four-hour minimum, distinguishing shift-worker night overtime."
+    },
+    {
+      "id": "overtime_premiums_non_cumulative",
+      "institute": "overtime",
+      "variant": "premiums_non_cumulative",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 36"
+      },
+      "discriminant": "premiums_non_cumulative",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply only the highest overlapping overtime, night and holiday percentage rather than summing them."
     },
     {
       "id": "overtime_shift_extension_first_third",
@@ -1518,6 +1593,36 @@
       "remediation": "Implement or verify study_leave/three_years per clause on page 44; collect a variant-specific test."
     },
     {
+      "id": "sunday_holiday_continuous_turnist_holiday_on_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "continuous_turnist_holiday_on_rest_day",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 59"
+      },
+      "discriminant": "continuous_turnist_holiday_on_rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 6.66 ordinary hours on a holiday falling on a continuous-cycle turnist rest day, in addition to the distinct Sunday coincidence rule."
+    },
+    {
+      "id": "sunday_holiday_holiday_during_suspension_over_two_weeks",
+      "institute": "sunday_holiday",
+      "variant": "holiday_during_suspension_over_two_weeks",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 60"
+      },
+      "discriminant": "holiday_during_suspension_over_two_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suppress qualifying point-c holiday pay during work suspension already lasting more than two weeks, distinguishing national holidays."
+    },
+    {
       "id": "sunday_holiday_impiegati_changed_rest_short_notice",
       "institute": "sunday_holiday",
       "variant": "impiegati_changed_rest_short_notice",
@@ -1531,6 +1636,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay holiday-rate supplement on previously scheduled impiegato rest day if changed without three-day notice."
+    },
+    {
+      "id": "sunday_holiday_impiegati_holiday_on_compensatory_rest",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_holiday_on_compensatory_rest",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 78"
+      },
+      "discriminant": "impiegati_holiday_on_compensatory_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Do not pay the additional Sunday/holiday coincidence amount when the holiday instead coincides with the compensatory rest day, subject to the controlling harmonised renewal wording."
     },
     {
       "id": "sunday_holiday_october_four",
@@ -1561,6 +1681,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Apply 6.66 ordinary wage hours for qualifying operai holidays on scheduled workdays and worked holidays."
+    },
+    {
+      "id": "sunday_holiday_operai_six_day_holiday_one_sixth_week",
+      "institute": "sunday_holiday",
+      "variant": "operai_six_day_holiday_one_sixth_week",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 59"
+      },
+      "discriminant": "operai_six_day_holiday_one_sixth_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Value both worked and unworked holidays at one sixth of the contractual weekly hours on a six-day operaio schedule; test separately from the 6.66-hour five-day schedule."
     },
     {
       "id": "sunday_holiday_paid_during_qualified_absence",
@@ -1606,6 +1741,21 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Bundle work_rules.sunday_holidays.divisor=26; collect exact test for 1/26 when listed holiday falls on Sunday, including rest-day exclusion."
+    },
+    {
+      "id": "sunday_holiday_turnist_holiday_recovery_premium",
+      "institute": "sunday_holiday",
+      "variant": "turnist_holiday_recovery_premium",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 35"
+      },
+      "discriminant": "turnist_holiday_recovery_premium",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay the applicable holiday premium on recovered hours worked by shift workers on holidays, separate from Sunday-with-compensatory-rest premium."
     },
     {
       "id": "sunday_holiday_worked_holiday_fifty_five_percent",
@@ -1785,6 +1935,21 @@
       "remediation": "Implement TFR accrual fraction rounding at 15 days."
     },
     {
+      "id": "termination_tfr_payment_month_after_termination",
+      "institute": "termination_tfr",
+      "variant": "payment_month_after_termination",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 51"
+      },
+      "discriminant": "payment_month_after_termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay TFR no later than the month following termination, once the applicable monthly revaluation coefficient is known."
+    },
+    {
       "id": "termination_tfr_pre_1982_cartotecnico_operai",
       "institute": "termination_tfr",
       "variant": "pre_1982_cartotecnico_operai",
@@ -1843,6 +2008,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement or verify termination_tfr/sunday_premium per clause on page 49; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_worked_and_indemnified_notice_base",
+      "institute": "termination_tfr",
+      "variant": "worked_and_indemnified_notice_base",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 41"
+      },
+      "discriminant": "worked_and_indemnified_notice_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include both worked notice wages and notice-in-lieu indemnity in the annual TFR salary base; test each termination mode."
     },
     {
       "id": "termination_tfr_yearly_divisor",
@@ -1905,6 +2085,36 @@
       "remediation": "Compute 200 normal-pay hours for operai rather than assuming a generic additional monthly amount."
     },
     {
+      "id": "thirteenth_month_operai_payment_timing",
+      "institute": "thirteenth_month",
+      "variant": "operai_payment_timing",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 65"
+      },
+      "discriminant": "operai_payment_timing",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay operai Christmas bonus by Christmas Eve ordinarily and no later than January 31; test payment deadline."
+    },
+    {
+      "id": "thirteenth_month_operai_qualifying_absences",
+      "institute": "thirteenth_month",
+      "variant": "operai_qualifying_absences",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-0",
+        "section": "Page 65"
+      },
+      "discriminant": "operai_qualifying_absences",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count qualifying sickness and injury within job-protection limits, compulsory maternity and regular brief permits for operai Christmas bonus accrual; apply the statutory INPS suspension treatment."
+    },
+    {
       "id": "thirteenth_month_service_fraction_fifteen_days",
       "institute": "thirteenth_month",
       "variant": "service_fraction_fifteen_days",
@@ -1948,6 +2158,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Enforce the combined 56-hour per-quarter ceiling for compulsory overtime and bank-of-hours usage by continuous-cycle workers."
+    },
+    {
+      "id": "time_bank_employer_advance_over_64_forfeiture",
+      "institute": "time_bank",
+      "variant": "employer_advance_over_64_forfeiture",
+      "source": {
+        "document_id": "carta-cartone-assocarta-text-1",
+        "section": "Page 23"
+      },
+      "discriminant": "employer_advance_over_64_forfeiture",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Forgive employer-advanced bank-hours balances above 64 at year end, subject to the exception for objectively impossible employee recovery scheduling."
     },
     {
       "id": "time_bank_individual_time_account_company",
