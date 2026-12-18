@@ -2374,7 +2374,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "80919db233e386489b3cf4b9ad0afcc8ff9023d89db7b451f627f634db60fd64",
+    "source_hash": "42fbc43485432386749ef3a1964c41009c0e0afc95b6a46ca37473973e5af761",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3217,6 +3217,47 @@
         },
         "note": "The caller states the role old_age_pension_eligible, or an empty set of roles, for the notice to be computed. Not modelled: the recipient's early end without indemnity (c. 6), the employer's exemption from service (c. 9); sickness does not interrupt a resignation notice (c. 8), as the default."
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2017-04-06",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-gas-acqua-2025-integrale",
+                  "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale (pubblicato da SMA Torino)",
+                  "kind": "associazione",
+                  "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                  "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+                  "published_on": "2025-05-08"
+                },
+                "page": "28",
+                "section": "Art. 8 c. 3 - Trattenute dei contributi sindacali",
+                "quote": "la percentuale della trattenuta sindacale    ammonta all’1% sui minimi tabellari integrati"
+              },
+              "transformation": "1% of the minimi tabellari integrati (the bundle base salary), withheld monthly ('La trattenuta viene effettuata di norma mensilmente').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T14:00:00Z",
+                "effective_from": "2017-04-06",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T14:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              },
+              "note": "The share is the one the signatory unions communicated on 6 April 2017, as the 2025 text records; the text names no extra-month payment."
+            }
+          }
+        ]
+      },
+      "reference": "month",
+      "payments": 12
     }
   },
   "verification": {

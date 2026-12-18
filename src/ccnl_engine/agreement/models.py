@@ -7,11 +7,8 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.agreement.coverage.models import (
-    CCNLCoverage,
-    CCNLWorkRules,
-    assert_series_coverage,
-)
+from ccnl_engine.agreement.coverage.models import CCNLCoverage, CCNLWorkRules
+from ccnl_engine.agreement.coverage.rules import assert_series_coverage
 from ccnl_engine.agreement.metadata.models import (
     CCNLMeta,
     CCNLVerification,

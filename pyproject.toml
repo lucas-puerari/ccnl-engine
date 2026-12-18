@@ -141,6 +141,7 @@ max-public-methods = 15
 "src/ccnl_engine/employer/**" = ["TCH"]
 "src/ccnl_engine/employment/**" = ["TCH"]
 "src/ccnl_engine/pay_item/**" = ["TCH"]
+"src/ccnl_engine/personal_withholding/union/models.py" = ["TCH"]
 "src/ccnl_engine/seniority/**" = ["TCH"]
 "src/ccnl_engine/working_time/**" = ["TCH"]
 "src/ccnl_engine/provenance/ruleset/models.py" = ["TCH"]

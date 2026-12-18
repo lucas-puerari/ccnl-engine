@@ -1,5 +1,2536 @@
 {
   "schema_version": 1,
   "ccnl_id": "funzioni-locali-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_cashout_basis",
+      "institute": "annual_leave",
+      "variant": "cashout_basis",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(18)"
+      },
+      "discriminant": "cashout_basis",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/cashout_basis identified (checked Art. 28(18)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/cashout_basis from Art. 28(18) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_donated",
+      "institute": "annual_leave",
+      "variant": "donated",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 31(1)"
+      },
+      "discriminant": "donated",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/donated identified (checked Art. 31(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/donated from Art. 31(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_first_three_years",
+      "institute": "annual_leave",
+      "variant": "first_three_years",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(4)"
+      },
+      "discriminant": "first_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
+      "calculation": "Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "annual_leave_five_day",
+      "institute": "annual_leave",
+      "variant": "five_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(2)"
+      },
+      "discriminant": "five_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 28 working days (five-day schedule); collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 52(1)(a)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day annual entitlement prorated by service in src/ccnl_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/fixed_term; 28/26-day annual entitlement prorated by service in src/ccnl_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "annual_leave_four_day_week",
+      "institute": "annual_leave",
+      "variant": "four_day_week",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 22(3)"
+      },
+      "discriminant": "four_day_week",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/four_day_week identified (checked Art. 22(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/four_day_week from Art. 22(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_hourly_regions",
+      "institute": "annual_leave",
+      "variant": "hourly_regions",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 39(2)"
+      },
+      "discriminant": "hourly_regions",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/hourly_regions identified (checked Art. 39(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/hourly_regions from Art. 39(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_part_time_horizontal",
+      "institute": "annual_leave",
+      "variant": "part_time_horizontal",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(9)"
+      },
+      "discriminant": "part_time_horizontal",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Five-day leave days remain 26/28; part-time hours are scaled in src/ccnl_engine/leave/accrual/rules.py; test horizontal part-time day count",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/part_time_horizontal; Five-day leave days remain 26/28; part-time hours are scaled in src/ccnl_engine/leave/accrual/rules.py; test horizontal part-time day count. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(9-bis)(a)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/part_time_vertical identified (checked Art. 55(9-bis)(a)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/part_time_vertical from Art. 55(9-bis)(a) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_prior_allowance_3_euro",
+      "institute": "annual_leave",
+      "variant": "prior_allowance_3_euro",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 30(1-bis)"
+      },
+      "discriminant": "prior_allowance_3_euro",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/prior_allowance_3_euro identified (checked Art. 30(1-bis)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/prior_allowance_3_euro from Art. 30(1-bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_six_day",
+      "institute": "annual_leave",
+      "variant": "six_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(3)"
+      },
+      "discriminant": "six_day",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/six_day identified (checked Art. 28(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/six_day from Art. 28(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_suppressed_holidays",
+      "institute": "annual_leave",
+      "variant": "suppressed_holidays",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(6)"
+      },
+      "discriminant": "suppressed_holidays",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/suppressed_holidays identified (checked Art. 28(6)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/suppressed_holidays from Art. 28(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "annual_leave_termination_proration",
+      "institute": "annual_leave",
+      "variant": "termination_proration",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(7)"
+      },
+      "discriminant": "termination_proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/termination_proration; 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "annual_leave_unused_exit",
+      "institute": "annual_leave",
+      "variant": "unused_exit",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(11)"
+      },
+      "discriminant": "unused_exit",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/unused_exit identified (checked Art. 28(11)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model annual_leave/unused_exit from Art. 28(11) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "base_salary_2024_levels",
+      "institute": "base_salary",
+      "variant": "levels_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 56(2)"
+      },
+      "discriminant": "2024_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods/1 — 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/levels_2024; 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "base_salary_2025_2027_tranches",
+      "institute": "base_salary",
+      "variant": "tranches_2025_2027",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 35(2)"
+      },
+      "discriminant": "2025_2027_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
+      "calculation": "Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_clinical_clothing_time",
+      "institute": "base_salary",
+      "variant": "clinical_clothing_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 105(1)"
+      },
+      "discriminant": "clinical_clothing_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/clinical_clothing_time identified (checked Art. 105(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model base_salary/clinical_clothing_time from Art. 105(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "base_salary_conglobamento",
+      "institute": "base_salary",
+      "variant": "conglobamento",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Tabella B col. 2"
+      },
+      "discriminant": "conglobamento",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/conglobamento identified (checked Tabella B col. 2).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model base_salary/conglobamento from Tabella B col. 2 (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 74(3-4)"
+      },
+      "discriminant": "hourly_daily_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor and #/work_rules/absence_rules/daily_divisor_method",
+      "calculation": "Hourly divisor 156 and daily divisor 26 match Art. 74(3-4); the hourly rate is used by working_time, the daily divisor by absence calculation.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific test exercising both 156 hourly and 26 daily divisors including shortened-hours adjustment."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(10)"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Level base salary read and scaled by part-time fraction in src/ccnl_engine/compensation/proration/services.py; contract-specific part-time salary test missing",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/part_time; Level base salary read and scaled by part-time fraction in src/ccnl_engine/compensation/proration/services.py; contract-specific part-time salary test missing. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "base_salary_part_time_minimum_30pct",
+      "institute": "base_salary",
+      "variant": "part_time_minimum_30pct",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(1)"
+      },
+      "discriminant": "part_time_minimum_30pct",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/part_time_minimum_30pct identified (checked Art. 55(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model base_salary/part_time_minimum_30pct from Art. 55(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "base_salary_promoted_area",
+      "institute": "base_salary",
+      "variant": "promoted_area",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 13(3)"
+      },
+      "discriminant": "promoted_area",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — New area level salary is available; promotion change of level and effective-date test missing",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/promoted_area; New area level salary is available; promotion change of level and effective-date test missing. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "base_salary_reconstituted_employment",
+      "institute": "base_salary",
+      "variant": "reconstituted_employment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 26(3)"
+      },
+      "discriminant": "reconstituted_employment",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/reconstituted_employment identified (checked Art. 26(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model base_salary/reconstituted_employment from Art. 26(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "base_salary_weekly_36_hours",
+      "institute": "base_salary",
+      "variant": "weekly_36_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 29(1)"
+      },
+      "discriminant": "weekly_36_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/weekly_36_hours identified (checked Art. 29(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model base_salary/weekly_36_hours from Art. 29(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_assembly_meal_eligibility",
+      "institute": "board_lodging",
+      "variant": "assembly_meal_eligibility",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 11(4)"
+      },
+      "discriminant": "assembly_meal_eligibility",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/assembly_meal_eligibility identified (checked Art. 11(4)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/assembly_meal_eligibility from Art. 11(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_free_supervision",
+      "institute": "board_lodging",
+      "variant": "free_supervision",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 27(5)"
+      },
+      "discriminant": "free_supervision",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/free_supervision identified (checked Art. 27(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/free_supervision from Art. 27(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_smart_work",
+      "institute": "board_lodging",
+      "variant": "smart_work",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 41(3 bis)"
+      },
+      "discriminant": "smart_work",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/smart_work identified (checked Art. 41(3 bis)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/smart_work from Art. 41(3 bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_special_shift",
+      "institute": "board_lodging",
+      "variant": "special_shift",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 27(10)"
+      },
+      "discriminant": "special_shift",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/special_shift identified (checked Art. 27(10)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/special_shift from Art. 27(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_split_shift",
+      "institute": "board_lodging",
+      "variant": "split_shift",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 27(2)"
+      },
+      "discriminant": "split_shift",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/split_shift identified (checked Art. 27(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/split_shift from Art. 27(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_training",
+      "institute": "board_lodging",
+      "variant": "training",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 37(6)"
+      },
+      "discriminant": "training",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/training identified (checked Art. 37(6)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/training from Art. 37(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "board_lodging_travel_under_eight_hours",
+      "institute": "board_lodging",
+      "variant": "travel_under_eight_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 57(1)(e)"
+      },
+      "discriminant": "travel_under_eight_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for board_lodging/travel_under_eight_hours identified (checked Art. 57(1)(e)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model board_lodging/travel_under_eight_hours from Art. 57(1)(e) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "bonus_pdr_high_performer",
+      "institute": "bonus_pdr",
+      "variant": "high_performer",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 48(2)"
+      },
+      "discriminant": "high_performer",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/high_performer identified (checked Art. 48(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model bonus_pdr/high_performer from Art. 48(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "bonus_pdr_organizational_individual",
+      "institute": "bonus_pdr",
+      "variant": "organizational_individual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 59(2)"
+      },
+      "discriminant": "organizational_individual",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/organizational_individual identified (checked Art. 59(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model bonus_pdr/organizational_individual from Art. 59(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "bonus_pdr_part_time",
+      "institute": "bonus_pdr",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(11)"
+      },
+      "discriminant": "part_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/part_time identified (checked Art. 55(11)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model bonus_pdr/part_time from Art. 55(11) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "bonus_pdr_police_road_safety",
+      "institute": "bonus_pdr",
+      "variant": "police_road_safety",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 98(1)(c)"
+      },
+      "discriminant": "police_road_safety",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/police_road_safety identified (checked Art. 98(1)(c)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model bonus_pdr/police_road_safety from Art. 98(1)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "company_supplement_convenzione",
+      "institute": "company_supplement",
+      "variant": "convenzione",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 18(3)"
+      },
+      "discriminant": "convenzione",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for company_supplement/convenzione identified (checked Art. 18(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company_supplement/convenzione from Art. 18(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "disability_allowance_blind_switchboard",
+      "institute": "disability_allowance",
+      "variant": "blind_switchboard",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 49(1)"
+      },
+      "discriminant": "blind_switchboard",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disability_allowance/blind_switchboard identified (checked Art. 49(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model disability_allowance/blind_switchboard from Art. 49(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_acquittal_reconciliation",
+      "institute": "disciplinary_suspension",
+      "variant": "acquittal_reconciliation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 50(8)"
+      },
+      "discriminant": "acquittal_reconciliation",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/acquittal_reconciliation identified (checked Art. 50(8)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model disciplinary_suspension/acquittal_reconciliation from Art. 50(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_fines",
+      "institute": "disciplinary_suspension",
+      "variant": "fines",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 72(3)"
+      },
+      "discriminant": "fines",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/fines identified (checked Art. 72(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model disciplinary_suspension/fines from Art. 72(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_half_pay",
+      "institute": "disciplinary_suspension",
+      "variant": "half_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 50(7)"
+      },
+      "discriminant": "half_pay",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/half_pay identified (checked Art. 50(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model disciplinary_suspension/half_pay from Art. 50(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "disciplinary_suspension_no_pay",
+      "institute": "disciplinary_suspension",
+      "variant": "no_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 50(1)"
+      },
+      "discriminant": "no_pay",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/no_pay identified (checked Art. 50(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "education_allowance_educator_plus_200",
+      "institute": "education_allowance",
+      "variant": "educator_plus_200",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 94(2)"
+      },
+      "discriminant": "educator_plus_200",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/educator_plus_200 identified (checked Art. 94(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model education_allowance/educator_plus_200 from Art. 94(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "education_allowance_enhanced_time",
+      "institute": "education_allowance",
+      "variant": "enhanced_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 94(3)"
+      },
+      "discriminant": "enhanced_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/enhanced_time identified (checked Art. 94(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model education_allowance/enhanced_time from Art. 94(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "education_allowance_kindergarten_reduced_hours",
+      "institute": "education_allowance",
+      "variant": "kindergarten_reduced_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 86(5)"
+      },
+      "discriminant": "kindergarten_reduced_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/kindergarten_reduced_hours identified (checked Art. 86(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model education_allowance/kindergarten_reduced_hours from Art. 86(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "educational_incentive_kindergarten_extra_weeks",
+      "institute": "educational_incentive",
+      "variant": "kindergarten_extra_weeks",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 86(7)"
+      },
+      "discriminant": "kindergarten_extra_weeks",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/kindergarten_extra_weeks identified (checked Art. 86(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model educational_incentive/kindergarten_extra_weeks from Art. 86(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "educational_incentive_nursery_extra_weeks",
+      "institute": "educational_incentive",
+      "variant": "nursery_extra_weeks",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 87(5)"
+      },
+      "discriminant": "nursery_extra_weeks",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/nursery_extra_weeks identified (checked Art. 87(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model educational_incentive/nursery_extra_weeks from Art. 87(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "educational_incentive_school_extra_weeks",
+      "institute": "educational_incentive",
+      "variant": "school_extra_weeks",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 88(5)"
+      },
+      "discriminant": "school_extra_weeks",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/school_extra_weeks identified (checked Art. 88(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model educational_incentive/school_extra_weeks from Art. 88(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "educational_incentive_support_extra_weeks",
+      "institute": "educational_incentive",
+      "variant": "support_extra_weeks",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 89(3)"
+      },
+      "discriminant": "support_extra_weeks",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/support_extra_weeks identified (checked Art. 89(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model educational_incentive/support_extra_weeks from Art. 89(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_extra_electoral_emergency_vigilance",
+      "institute": "eq_extra",
+      "variant": "electoral_emergency_vigilance",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 17(1)"
+      },
+      "discriminant": "electoral_emergency_vigilance",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_extra/electoral_emergency_vigilance identified (checked Art. 17(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_extra/electoral_emergency_vigilance from Art. 17(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_extra_statutory_incentives",
+      "institute": "eq_extra",
+      "variant": "statutory_incentives",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 17(1)(h)"
+      },
+      "discriminant": "statutory_incentives",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_extra/statutory_incentives identified (checked Art. 17(1)(h)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_extra/statutory_incentives from Art. 17(1)(h) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_lower_area",
+      "institute": "eq_position",
+      "variant": "lower_area",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 16(3)"
+      },
+      "discriminant": "lower_area",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/lower_area identified (checked Art. 16(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/lower_area from Art. 16(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_no_management_instructor",
+      "institute": "eq_position",
+      "variant": "no_management_instructor",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 19(4)"
+      },
+      "discriminant": "no_management_instructor",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/no_management_instructor identified (checked Art. 19(4)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/no_management_instructor from Art. 19(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_ordinary",
+      "institute": "eq_position",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 16(2)"
+      },
+      "discriminant": "ordinary",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/ordinary identified (checked Art. 16(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/ordinary from Art. 16(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_part_time",
+      "institute": "eq_position",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 19(7)"
+      },
+      "discriminant": "part_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/part_time identified (checked Art. 19(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/part_time from Art. 19(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_shared_appointment",
+      "institute": "eq_position",
+      "variant": "shared_appointment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 18(5)"
+      },
+      "discriminant": "shared_appointment",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/shared_appointment identified (checked Art. 18(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/shared_appointment from Art. 18(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_shared_travel_supplement",
+      "institute": "eq_position",
+      "variant": "shared_travel_supplement",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 18(5)"
+      },
+      "discriminant": "shared_travel_supplement",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/shared_travel_supplement identified (checked Art. 18(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/shared_travel_supplement from Art. 18(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_position_termination_on_revocation",
+      "institute": "eq_position",
+      "variant": "termination_on_revocation",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 21(5)"
+      },
+      "discriminant": "termination_on_revocation",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_position/termination_on_revocation identified (checked Art. 21(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_position/termination_on_revocation from Art. 21(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_result_annual",
+      "institute": "eq_result",
+      "variant": "annual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 16(4)"
+      },
+      "discriminant": "annual",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/annual identified (checked Art. 16(4)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_result/annual from Art. 16(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "eq_result_interim",
+      "institute": "eq_result",
+      "variant": "interim",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 16(5)"
+      },
+      "discriminant": "interim",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/interim identified (checked Art. 16(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model eq_result/interim from Art. 16(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "external_service_minimum_two_euro",
+      "institute": "external_service",
+      "variant": "minimum_two_euro",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 59(3-bis)"
+      },
+      "discriminant": "minimum_two_euro",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/minimum_two_euro identified (checked Art. 59(3-bis)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model external_service/minimum_two_euro from Art. 59(3-bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "external_service_vigilanza",
+      "institute": "external_service",
+      "variant": "vigilanza",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 47(1)"
+      },
+      "discriminant": "vigilanza",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/vigilanza identified (checked Art. 47(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model external_service/vigilanza from Art. 47(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "fixed_allowance_compartment",
+      "institute": "fixed_allowance",
+      "variant": "compartment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Tabella C col. 4"
+      },
+      "discriminant": "compartment",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
+      "calculation": "Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "fixed_allowance_compartment_2027",
+      "institute": "fixed_allowance",
+      "variant": "compartment_2027",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 36-bis(1)"
+      },
+      "discriminant": "compartment_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
+      "calculation": "Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 35(2)"
+      },
+      "discriminant": "full_pay",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/full_pay identified (checked Art. 35(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model maternity/full_pay from Art. 35(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "maternity_part_time_vertical",
+      "institute": "maternity",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(9-bis)(d)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/part_time_vertical identified (checked Art. 55(9-bis)(d)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model maternity/part_time_vertical from Art. 55(9-bis)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "military_leave_salary_difference",
+      "institute": "military_leave",
+      "variant": "salary_difference",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 53(2)"
+      },
+      "discriminant": "salary_difference",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for military_leave/salary_difference identified (checked Art. 53(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model military_leave/salary_difference from Art. 53(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "night_work_holiday_shift",
+      "institute": "night_work",
+      "variant": "holiday_shift",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 25(5)(c)"
+      },
+      "discriminant": "holiday_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_HOLIDAY_SHIFT_6",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 50%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 26(5)"
+      },
+      "discriminant": "ordinary",
+      "rule": "20%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*20%=18.43",
+      "calculation": "20%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*20%=18.43",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-night]"
+      ],
+      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+    },
+    {
+      "id": "night_work_shift",
+      "institute": "night_work",
+      "variant": "shift",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 25(5)(b)"
+      },
+      "discriminant": "shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_SHIFT_5",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 30%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "on_call_all",
+      "institute": "on_call",
+      "variant": "all",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 59(2)(d)"
+      },
+      "discriminant": "all",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for on_call/all identified (checked Art. 59(2)(d)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model on_call/all from Art. 59(2)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "overtime_daytime",
+      "institute": "overtime",
+      "variant": "daytime",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 32(5)"
+      },
+      "discriminant": "daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 15%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "overtime_hourly_basis",
+      "institute": "overtime",
+      "variant": "hourly_basis",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 32(4)"
+      },
+      "discriminant": "hourly_basis",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 156; hourly_base_method=minimo_tabellare; full Art. 74 pay-base match still needs checking; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "overtime_midweek_holiday",
+      "institute": "overtime",
+      "variant": "midweek_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 26(2)"
+      },
+      "discriminant": "midweek_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_FESTIVO — 30% holiday overtime band; test the midweek holiday entitlement and payment",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for overtime/midweek_holiday; 30% holiday overtime band; test the midweek holiday entitlement and payment. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 32(5)"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO_FESTIVO",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 50%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "overtime_night_or_holiday",
+      "institute": "overtime",
+      "variant": "night_or_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 32(5)"
+      },
+      "discriminant": "night_or_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO / OT_FESTIVO",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 30%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "overtime_nonworking_weekday",
+      "institute": "overtime",
+      "variant": "nonworking_weekday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 26(3)"
+      },
+      "discriminant": "nonworking_weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO — 15% weekday overtime band; test a nonworking weekday and eligibility",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for overtime/nonworking_weekday; 15% weekday overtime band; test a nonworking weekday and eligibility. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "overtime_part_time_above_full",
+      "institute": "overtime",
+      "variant": "part_time_above_full",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(7)"
+      },
+      "discriminant": "part_time_above_full",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/part_time_above_full identified (checked Art. 55(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model overtime/part_time_above_full from Art. 55(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "overtime_supplemental_excess",
+      "institute": "overtime",
+      "variant": "supplemental_excess",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(6)"
+      },
+      "discriminant": "supplemental_excess",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_excess identified (checked Art. 55(6)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model overtime/supplemental_excess from Art. 55(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "overtime_supplemental_standard",
+      "institute": "overtime",
+      "variant": "supplemental_standard",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(5)"
+      },
+      "discriminant": "supplemental_standard",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_standard identified (checked Art. 55(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model overtime/supplemental_standard from Art. 55(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 33(1)"
+      },
+      "discriminant": "time_bank",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/time_bank identified (checked Art. 33(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model overtime/time_bank from Art. 33(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_assembly_all",
+      "institute": "paid_assembly",
+      "variant": "all",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 11(1)"
+      },
+      "discriminant": "all",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_assembly/all identified (checked Art. 11(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_assembly/all from Art. 11(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_brief_recovery",
+      "institute": "paid_leave",
+      "variant": "brief_recovery",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 42(3)"
+      },
+      "discriminant": "brief_recovery",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/brief_recovery identified (checked Art. 42(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/brief_recovery from Art. 42(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_exam_bereavement",
+      "institute": "paid_leave",
+      "variant": "exam_bereavement",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 31(1)"
+      },
+      "discriminant": "exam_bereavement",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/exam_bereavement identified (checked Art. 31(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/exam_bereavement from Art. 31(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_fixed_term_six_months",
+      "institute": "paid_leave",
+      "variant": "fixed_term_six_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 52(1)(d)"
+      },
+      "discriminant": "fixed_term_six_months",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/fixed_term_six_months identified (checked Art. 52(1)(d)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/fixed_term_six_months from Art. 52(1)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 31(2)"
+      },
+      "discriminant": "marriage",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/marriage identified (checked Art. 31(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/marriage from Art. 31(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_oncology_ten_hours",
+      "institute": "paid_leave",
+      "variant": "oncology_ten_hours",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 28(5)"
+      },
+      "discriminant": "oncology_ten_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/oncology_ten_hours identified (checked Art. 28(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/oncology_ten_hours from Art. 28(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_personal_18h",
+      "institute": "paid_leave",
+      "variant": "personal_18h",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 32(1)"
+      },
+      "discriminant": "personal_18h",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/personal_18h identified (checked Art. 32(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/personal_18h from Art. 32(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_personal_part_time",
+      "institute": "paid_leave",
+      "variant": "personal_part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 32(5)"
+      },
+      "discriminant": "personal_part_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/personal_part_time identified (checked Art. 32(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/personal_part_time from Art. 32(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "study",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study identified (checked Art. 34(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/study from Art. 34(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_study_fixed_term",
+      "institute": "paid_leave",
+      "variant": "study_fixed_term",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 34(2)"
+      },
+      "discriminant": "study_fixed_term",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_fixed_term identified (checked Art. 34(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/study_fixed_term from Art. 34(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "paid_leave_study_part_time_student",
+      "institute": "paid_leave",
+      "variant": "study_part_time_student",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 34(10)"
+      },
+      "discriminant": "study_part_time_student",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_part_time_student identified (checked Art. 34(10)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid_leave/study_part_time_student from Art. 34(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "parental_leave_child_sick",
+      "institute": "parental_leave",
+      "variant": "child_sick",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 35(4)"
+      },
+      "discriminant": "child_sick",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/child_sick identified (checked Art. 35(4)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model parental_leave/child_sick from Art. 35(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 35(3)"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/first_thirty_days identified (checked Art. 35(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model parental_leave/first_thirty_days from Art. 35(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "parental_leave_full_thirteenth_accrual",
+      "institute": "parental_leave",
+      "variant": "full_thirteenth_accrual",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 29(2 bis)"
+      },
+      "discriminant": "full_thirteenth_accrual",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/full_thirteenth_accrual identified (checked Art. 29(2 bis)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model parental_leave/full_thirteenth_accrual from Art. 29(2 bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 35(8)"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records 6 hours per day full-time; prorated part-time from 2026-10-29; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "pension_contribution_police_road_fines",
+      "institute": "pension_contribution",
+      "variant": "police_road_fines",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 98(1)(a)"
+      },
+      "discriminant": "police_road_fines",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for pension_contribution/police_road_fines identified (checked Art. 98(1)(a)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model pension_contribution/police_road_fines from Art. 98(1)(a) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "police_function_functionary",
+      "institute": "police_function",
+      "variant": "functionary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 97(2)"
+      },
+      "discriminant": "functionary",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/functionary identified (checked Art. 97(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model police_function/functionary from Art. 97(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "police_function_instructor",
+      "institute": "police_function",
+      "variant": "instructor",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 97(2)"
+      },
+      "discriminant": "instructor",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/instructor identified (checked Art. 97(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model police_function/instructor from Art. 97(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "protected_leave_violence",
+      "institute": "protected_leave",
+      "variant": "violence",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 43(3)"
+      },
+      "discriminant": "violence",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for protected_leave/violence identified (checked Art. 43(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model protected_leave/violence from Art. 43(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "responsibility_allowance_all",
+      "institute": "responsibility_allowance",
+      "variant": "all",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 59(2)(e)"
+      },
+      "discriminant": "all",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/all identified (checked Art. 59(2)(e)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model responsibility_allowance/all from Art. 59(2)(e) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "responsibility_allowance_functionaries_4000",
+      "institute": "responsibility_allowance",
+      "variant": "functionaries_4000",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 84(1)"
+      },
+      "discriminant": "functionaries_4000",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/functionaries_4000 identified (checked Art. 84(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model responsibility_allowance/functionaries_4000 from Art. 84(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "responsibility_allowance_ordinary",
+      "institute": "responsibility_allowance",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 84(1)"
+      },
+      "discriminant": "ordinary",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/ordinary identified (checked Art. 84(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model responsibility_allowance/ordinary from Art. 84(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_educator_instructor_350",
+      "institute": "seniority",
+      "variant": "educator_instructor_350",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 92(1)"
+      },
+      "discriminant": "educator_instructor_350",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/educator_instructor_350 identified (checked Art. 92(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/educator_instructor_350 from Art. 92(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_fixed_term_prior_service",
+      "institute": "seniority",
+      "variant": "fixed_term_prior_service",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 52(7)"
+      },
+      "discriminant": "fixed_term_prior_service",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/fixed_term_prior_service identified (checked Art. 52(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/fixed_term_prior_service from Art. 52(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_legacy_differentials",
+      "institute": "seniority",
+      "variant": "legacy_differentials",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 78(3)(b)"
+      },
+      "discriminant": "legacy_differentials",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/legacy_differentials identified (checked Art. 78(3)(b)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/legacy_differentials from Art. 78(3)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_licensed_functionary_200",
+      "institute": "seniority",
+      "variant": "licensed_functionary_200",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 102(1)"
+      },
+      "discriminant": "licensed_functionary_200",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/licensed_functionary_200 identified (checked Art. 102(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/licensed_functionary_200 from Art. 102(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_licensed_instructor_150",
+      "institute": "seniority",
+      "variant": "licensed_instructor_150",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 102(1)"
+      },
+      "discriminant": "licensed_instructor_150",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/licensed_instructor_150 identified (checked Art. 102(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/licensed_instructor_150 from Art. 102(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_police_coordinator_350",
+      "institute": "seniority",
+      "variant": "police_coordinator_350",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 96(1)"
+      },
+      "discriminant": "police_coordinator_350",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/police_coordinator_350 identified (checked Art. 96(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/police_coordinator_350 from Art. 96(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_progression_differentials",
+      "institute": "seniority",
+      "variant": "progression_differentials",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 14(1)"
+      },
+      "discriminant": "progression_differentials",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/progression_differentials identified (checked Art. 14(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/progression_differentials from Art. 14(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_progression_table_a",
+      "institute": "seniority",
+      "variant": "progression_table_a",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Tabella A"
+      },
+      "discriminant": "progression_table_a",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/progression_table_a identified (checked Tabella A).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/progression_table_a from Tabella A (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "seniority_ria",
+      "institute": "seniority",
+      "variant": "ria",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 73(1)(b)"
+      },
+      "discriminant": "ria",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for seniority/ria identified (checked Art. 73(1)(b)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seniority/ria from Art. 73(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "shift_work_day",
+      "institute": "shift_work",
+      "variant": "day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 25(5)(a)"
+      },
+      "discriminant": "day",
+      "rule": "10%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*10%=9.21",
+      "calculation": "10%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*10%=9.21",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-shift]"
+      ],
+      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+    },
+    {
+      "id": "shift_work_rotating",
+      "institute": "shift_work",
+      "variant": "rotating",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 25(1-2)"
+      },
+      "discriminant": "rotating",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2)",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for shift_work/rotating; 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2). Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "sickness_final_six_months",
+      "institute": "sickness",
+      "variant": "final_six_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 36(11)(c)"
+      },
+      "discriminant": "final_six_months",
+      "rule": "day 361 within three-year window: 50%",
+      "calculation": "day 361 within three-year window: 50%",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day5-0.5]"
+      ],
+      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+    },
+    {
+      "id": "sickness_first_nine_months",
+      "institute": "sickness",
+      "variant": "first_nine_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 36(11)(a)"
+      },
+      "discriminant": "first_nine_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/full_pay_days — 270 days at full pay; test the first nine months including accessory-pay exclusion",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for sickness/first_nine_months; 270 days at full pay; test the first nine months including accessory-pay exclusion. Verify the complete text conditions, not just the stored rate."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 52(1)(b)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/fixed_term identified (checked Art. 52(1)(b)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/fixed_term from Art. 52(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_lifesaving",
+      "institute": "sickness",
+      "variant": "lifesaving",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 30(1)"
+      },
+      "discriminant": "lifesaving",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/lifesaving identified (checked Art. 30(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/lifesaving from Art. 30(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_medical_visit_daily",
+      "institute": "sickness",
+      "variant": "medical_visit_daily",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 33(6)"
+      },
+      "discriminant": "medical_visit_daily",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_daily identified (checked Art. 33(6)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/medical_visit_daily from Art. 33(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_medical_visit_hourly",
+      "institute": "sickness",
+      "variant": "medical_visit_hourly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 33(3)(b)"
+      },
+      "discriminant": "medical_visit_hourly",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_hourly identified (checked Art. 33(3)(b)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/medical_visit_hourly from Art. 33(3)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_next_three_months",
+      "institute": "sickness",
+      "variant": "next_three_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 36(11)(b)"
+      },
+      "discriminant": "next_three_months",
+      "rule": "day 271 within three-year window: 90%",
+      "calculation": "day 271 within three-year window: 90%",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day4-0.9]"
+      ],
+      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+    },
+    {
+      "id": "sickness_ordinary_comporto",
+      "institute": "sickness",
+      "variant": "ordinary_comporto",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 36(1)"
+      },
+      "discriminant": "ordinary_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/comporto_days — Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
+      "calculation": "Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_part_time_vertical",
+      "institute": "sickness",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(9-bis)(c)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/part_time_vertical identified (checked Art. 55(9-bis)(c)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/part_time_vertical from Art. 55(9-bis)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 21(4-5)"
+      },
+      "discriminant": "probation",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/probation identified (checked Art. 21(4-5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/probation from Art. 21(4-5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_third_party_recovery",
+      "institute": "sickness",
+      "variant": "third_party_recovery",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 36(17)"
+      },
+      "discriminant": "third_party_recovery",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/third_party_recovery identified (checked Art. 36(17)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/third_party_recovery from Art. 36(17) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sickness_unpaid_extension",
+      "institute": "sickness",
+      "variant": "unpaid_extension",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 36(11)(d)"
+      },
+      "discriminant": "unpaid_extension",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/unpaid_extension identified (checked Art. 36(11)(d)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model sickness/unpaid_extension from Art. 36(11)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "strike_deduction_hourly",
+      "institute": "strike_deduction",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 83(1)"
+      },
+      "discriminant": "hourly",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for strike_deduction/hourly identified (checked Art. 83(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model strike_deduction/hourly from Art. 83(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "sunday_holiday_midweek_shift",
+      "institute": "sunday_holiday",
+      "variant": "midweek_shift",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 25(5)(d)"
+      },
+      "discriminant": "midweek_shift",
+      "rule": "No matching clause-specific value or computing path in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json: Art. 25(5)(d) calls for 100%; the bundle holiday/shift bands are 20/50%, not a 100% midweek-shift band.",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add sunday_holiday/midweek_shift clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+    },
+    {
+      "id": "sunday_holiday_ordinary",
+      "institute": "sunday_holiday",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 26(5)"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_HOLIDAY_1",
+      "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands.py reads supplement bands.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact ordinary-holiday 20% pytest node and check eligibility and hourly base."
+    },
+    {
+      "id": "sunday_holiday_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 26(1)"
+      },
+      "discriminant": "rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_REST_DAY_3",
+      "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands.py reads supplement bands.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact rest-day 50% pytest node; check rest eligibility and compensatory rest separately."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 39(8)"
+      },
+      "discriminant": "death",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/death identified (checked Art. 39(8)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/death from Art. 39(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_disciplinary_with_notice",
+      "institute": "termination_notice",
+      "variant": "disciplinary_with_notice",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 72(9)(1)"
+      },
+      "discriminant": "disciplinary_with_notice",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_with_notice identified (checked Art. 72(9)(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/disciplinary_with_notice from Art. 72(9)(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_disciplinary_without_notice",
+      "institute": "termination_notice",
+      "variant": "disciplinary_without_notice",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 72(9)(2)"
+      },
+      "discriminant": "disciplinary_without_notice",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_without_notice identified (checked Art. 72(9)(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/disciplinary_without_notice from Art. 72(9)(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_employer_service_bands",
+      "institute": "termination_notice",
+      "variant": "employer_service_bands",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 39(1)"
+      },
+      "discriminant": "employer_service_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records up to 60 months: 2 months; up to 120: 3; thereafter: 4; dismissal only; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+    },
+    {
+      "id": "termination_notice_fixed_term_early",
+      "institute": "termination_notice",
+      "variant": "fixed_term_early",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 52(4)"
+      },
+      "discriminant": "fixed_term_early",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_early identified (checked Art. 52(4)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/fixed_term_early from Art. 52(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_fixed_term_expiry",
+      "institute": "termination_notice",
+      "variant": "fixed_term_expiry",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 51(10)"
+      },
+      "discriminant": "fixed_term_expiry",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_expiry identified (checked Art. 51(10)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/fixed_term_expiry from Art. 51(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_indemnity_basis",
+      "institute": "termination_notice",
+      "variant": "indemnity_basis",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 39(9)"
+      },
+      "discriminant": "indemnity_basis",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/indemnity_basis identified (checked Art. 39(9)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/indemnity_basis from Art. 39(9) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_part_time_vertical",
+      "institute": "termination_notice",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 55(9-ter)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/part_time_vertical identified (checked Art. 55(9-ter)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/part_time_vertical from Art. 55(9-ter) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 21(6)"
+      },
+      "discriminant": "probation",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/probation identified (checked Art. 21(6)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/probation from Art. 21(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_notice_resignation_half",
+      "institute": "termination_notice",
+      "variant": "resignation_half",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 39(2)"
+      },
+      "discriminant": "resignation_half",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/resignation_half identified (checked Art. 39(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_notice/resignation_half from Art. 39(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "termination_tfr_salary_tranches",
+      "institute": "termination_tfr",
+      "variant": "salary_tranches",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 57(2)"
+      },
+      "discriminant": "salary_tranches",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_tfr/salary_tranches identified (checked Art. 57(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model termination_tfr/salary_tranches from Art. 57(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "thirteenth_month_daily_accrual",
+      "institute": "thirteenth_month",
+      "variant": "daily_accrual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 75(3)"
+      },
+      "discriminant": "daily_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
+      "calculation": "service_days_365 is used by src/ccnl_engine/extra_month/qualification/services.py and extra_month/models.py: 45 service days produce 45*12/365 accrued monthly portions in December 2026.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/extra_month/test_day_based_clauses.py::test_hire_in_november_accrues_by_days[funzioni-locali-aran-accrued2]"
+      ],
+      "remediation": "Recheck the linked 365ths test when the text changes; paid and reduced-pay absence qualification still needs separate evidence."
+    },
+    {
+      "id": "thirteenth_month_eq_position",
+      "institute": "thirteenth_month",
+      "variant": "eq_position",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 75(6)"
+      },
+      "discriminant": "eq_position",
+      "rule": "No matching clause-specific value or computing path in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode the EQ appointment-specific daily accrual.",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add thirteenth_month/eq_position clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+    },
+    {
+      "id": "thirteenth_month_part_year",
+      "institute": "thirteenth_month",
+      "variant": "part_year",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 75(5)"
+      },
+      "discriminant": "part_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
+      "calculation": "Bundle service_days_365; extra_month/models.py prorates by qualifying service days over 365; no exact contract-specific collected test.",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect part-year service-day and exclusion scenarios for this CCNL; check proration against the clause."
+    },
+    {
+      "id": "thirteenth_month_reduced_absence",
+      "institute": "thirteenth_month",
+      "variant": "reduced_absence",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 75(9)"
+      },
+      "discriminant": "reduced_absence",
+      "rule": "No matching clause-specific value or computing path in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode proportional reduction by reduced pay.",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add thirteenth_month/reduced_absence clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+    },
+    {
+      "id": "travel_between_offices_work_time",
+      "institute": "travel",
+      "variant": "between_offices_work_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 29(10)"
+      },
+      "discriminant": "between_offices_work_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/between_offices_work_time identified (checked Art. 29(10)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/between_offices_work_time from Art. 29(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_cap_240_days",
+      "institute": "travel",
+      "variant": "cap_240_days",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 57(8)"
+      },
+      "discriminant": "cap_240_days",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/cap_240_days identified (checked Art. 57(8)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/cap_240_days from Art. 57(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_convenzione",
+      "institute": "travel",
+      "variant": "convenzione",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 18(4)"
+      },
+      "discriminant": "convenzione",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/convenzione identified (checked Art. 18(4)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/convenzione from Art. 18(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_driver_time",
+      "institute": "travel",
+      "variant": "driver_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 57(2)"
+      },
+      "discriminant": "driver_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/driver_time identified (checked Art. 57(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/driver_time from Art. 57(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_interrupted_leave",
+      "institute": "travel",
+      "variant": "interrupted_leave",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 28(13)"
+      },
+      "discriminant": "interrupted_leave",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/interrupted_leave identified (checked Art. 28(13)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/interrupted_leave from Art. 28(13) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_meals_eight_twelve_hours",
+      "institute": "travel",
+      "variant": "meals_eight_twelve_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 57(1)(d)"
+      },
+      "discriminant": "meals_eight_twelve_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours identified (checked Art. 57(1)(d)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/meals_eight_twelve_hours from Art. 57(1)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_meals_eight_twelve_hours_2026",
+      "institute": "travel",
+      "variant": "meals_eight_twelve_hours_2026",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 44(1)"
+      },
+      "discriminant": "meals_eight_twelve_hours_2026",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours_2026 identified (checked Art. 44(1)).",
+      "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 24.48, distinct from flat allowance.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/meals_eight_twelve_hours_2026 from Art. 44(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_meals_over_twelve_hours",
+      "institute": "travel",
+      "variant": "meals_over_twelve_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 57(1)(c)"
+      },
+      "discriminant": "meals_over_twelve_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours identified (checked Art. 57(1)(c)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/meals_over_twelve_hours from Art. 57(1)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_meals_over_twelve_hours_2026",
+      "institute": "travel",
+      "variant": "meals_over_twelve_hours_2026",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 44(1)"
+      },
+      "discriminant": "meals_over_twelve_hours_2026",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours_2026 identified (checked Art. 44(1)).",
+      "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 48.68, distinct from flat allowance.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/meals_over_twelve_hours_2026 from Art. 44(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_remote_flat_rate",
+      "institute": "travel",
+      "variant": "remote_flat_rate",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 57(5)"
+      },
+      "discriminant": "remote_flat_rate",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/remote_flat_rate identified (checked Art. 57(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/remote_flat_rate from Art. 57(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "travel_training",
+      "institute": "travel",
+      "variant": "training",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 37(7)"
+      },
+      "discriminant": "training",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/training identified (checked Art. 37(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model travel/training from Art. 37(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "union_detachment_effective_2027",
+      "institute": "union_detachment",
+      "variant": "effective_2027",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 12(8)"
+      },
+      "discriminant": "effective_2027",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/effective_2027 identified (checked Art. 12(8)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union_detachment/effective_2027 from Art. 12(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "union_detachment_guarantee",
+      "institute": "union_detachment",
+      "variant": "guarantee",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 46(1)(b)"
+      },
+      "discriminant": "guarantee",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/guarantee identified (checked Art. 46(1)(b)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union_detachment/guarantee from Art. 46(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "union_detachment_part_time",
+      "institute": "union_detachment",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 46(6)"
+      },
+      "discriminant": "part_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/part_time identified (checked Art. 46(6)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union_detachment/part_time from Art. 46(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "union_detachment_pre_2025_cohort",
+      "institute": "union_detachment",
+      "variant": "pre_2025_cohort",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 12(5)"
+      },
+      "discriminant": "pre_2025_cohort",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for union_detachment/pre_2025_cohort identified (checked Art. 12(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union_detachment/pre_2025_cohort from Art. 12(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "unpaid_leave_disability_24_months",
+      "institute": "unpaid_leave",
+      "variant": "disability_24_months",
+      "source": {
+        "document_id": "aran-fl-2025-2027",
+        "section": "Art. 27(5)"
+      },
+      "discriminant": "disability_24_months",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/disability_24_months identified (checked Art. 27(5)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid_leave/disability_24_months from Art. 27(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "unpaid_leave_doctorate",
+      "institute": "unpaid_leave",
+      "variant": "doctorate",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 51(2)"
+      },
+      "discriminant": "doctorate",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/doctorate identified (checked Art. 51(2)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid_leave/doctorate from Art. 51(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "unpaid_leave_family_two_years",
+      "institute": "unpaid_leave",
+      "variant": "family_two_years",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 51(3)"
+      },
+      "discriminant": "family_two_years",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/family_two_years identified (checked Art. 51(3)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid_leave/family_two_years from Art. 51(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "unpaid_leave_training",
+      "institute": "unpaid_leave",
+      "variant": "training",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 47(7)"
+      },
+      "discriminant": "training",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/training identified (checked Art. 47(7)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model unpaid_leave/training from Art. 47(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "vigilance_allowance_plus_200",
+      "institute": "vigilance_allowance",
+      "variant": "plus_200",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 99(1)"
+      },
+      "discriminant": "plus_200",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for vigilance_allowance/plus_200 identified (checked Art. 99(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model vigilance_allowance/plus_200 from Art. 99(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "welfare_employer_program",
+      "institute": "welfare",
+      "variant": "employer_program",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 45(1)"
+      },
+      "discriminant": "employer_program",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for welfare/employer_program identified (checked Art. 45(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model welfare/employer_program from Art. 45(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "working_conditions_all",
+      "institute": "working_conditions",
+      "variant": "all",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 59(2)(c)"
+      },
+      "discriminant": "all",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/all identified (checked Art. 59(2)(c)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model working_conditions/all from Art. 59(2)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "working_conditions_daily_maximum",
+      "institute": "working_conditions",
+      "variant": "daily_maximum",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 84-bis(1)"
+      },
+      "discriminant": "daily_maximum",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/daily_maximum identified (checked Art. 84-bis(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model working_conditions/daily_maximum from Art. 84-bis(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    },
+    {
+      "id": "workplace_injury_all",
+      "institute": "workplace_injury",
+      "variant": "all",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+        "section": "Art. 29(1)"
+      },
+      "discriminant": "all",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for workplace_injury/all identified (checked Art. 29(1)).",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model workplace_injury/all from Art. 29(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+    }
+  ]
 }

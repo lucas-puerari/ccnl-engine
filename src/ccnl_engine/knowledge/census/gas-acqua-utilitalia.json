@@ -1204,9 +1204,11 @@
       "discriminant": "one_percent",
       "rule": "",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement authorized union dues of 1% of integrated minima; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[gas-acqua-utilitalia]"
+      ],
+      "remediation": "Recheck work_rules.union_dues against art. 8 c. 3 (p. 28: 1% of the minimi tabellari integrati as the unions communicated on 6 April 2017) when the unions communicate another share"
     },
     {
       "id": "worker_category_advanced_level_2027",

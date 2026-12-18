@@ -138,6 +138,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "Employment.individual_elements": absence_is_fact("no element above the minimo"),
     "Employment.personal_withholdings": absence_is_fact("no order notified"),
+    "Employment.union_dues_from": absence_is_fact("no union delegation signed"),
     "Employment.tax_returns": absence_is_fact("no 730-4 statement received"),
     "Employment.impatriati": absence_is_fact("no impatriati regime requested"),
     "ImpatriatiRegime.minor_child": requires_fact(

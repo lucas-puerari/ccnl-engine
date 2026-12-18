@@ -162,6 +162,7 @@ ACCOUNT_CAPABILITIES: dict[AccountKind, frozenset[str]] = {
         "personal_withholdings",
         "termination_notice",
         "board_price",
+        "union_dues",
     }),
 }
 
