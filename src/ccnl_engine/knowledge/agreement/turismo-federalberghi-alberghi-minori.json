@@ -537,6 +537,17 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2014-07-01",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          }
+        },
         "provenance": {
           "status": "derived",
           "location": {
@@ -548,7 +559,7 @@
               "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
             },
             "page": "47",
-            "quote": "A decorrere dal 1° luglio 2015, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili per ciascun iscritto, di cui 10,00 euro a carico del datore di lavoro e 2,00 euro a carico del lavoratore. A decorrere dal 1° luglio 2027, per il finanziamento del fondo è dovuto un contributo pari a 15,00 euro mensili per ciascun iscritto, di cui 13,00 euro a carico del datore di lavoro e 2,00 euro a carico del lavoratore. [...] (10) Conseguentemente, il datore di lavoro che ometta il versamento della suddetta quota è tenuto a corrispondere al lavoratore, per quattordici mensilità, un elemento distinto della retribuzione, non assorbibile, pari a 14,00 euro lordi, che rientra nella retribuzione di cui all'articolo 148 del presente Contratto, fermo restando il diritto al lavoratore al risarcimento del maggior danno subito. Tale elemento è utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto."
+            "quote": "(5) All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una tantum. A decorrere dal 1° luglio 2014, tale quota è pari a euro 15,00 per ciascun lavoratore iscritto, a carico del datore di lavoro. [...] A decorrere dal 1° luglio 2015, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili per ciascun iscritto, di cui 10,00 euro a carico del datore di lavoro e 2,00 euro a carico del lavoratore. A decorrere dal 1° luglio 2027, per il finanziamento del fondo è dovuto un contributo pari a 15,00 euro mensili per ciascun iscritto, di cui 13,00 euro a carico del datore di lavoro e 2,00 euro a carico del lavoratore. [...] (10) Conseguentemente, il datore di lavoro che ometta il versamento della suddetta quota è tenuto a corrispondere al lavoratore, per quattordici mensilità, un elemento distinto della retribuzione, non assorbibile, pari a 14,00 euro lordi, che rientra nella retribuzione di cui all'articolo 148 del presente Contratto, fermo restando il diritto al lavoratore al risarcimento del maggior danno subito. Tale elemento è utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto."
           },
           "note": "Comma 10 is italic (new 2024 wording); before it the 2014 text only provided liability for lost benefits (turismo2014 p. 20, c. 9), no fixed EDR. EDR valid_from = ipotesi date, effective date not stated. Unconfirmed: Effective date of the new 14 EUR EDR not stated; ipotesi date 2024-07-05 used."
         }
@@ -4498,7 +4509,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1cfba9c4bc4a9f520e2ea6351cf05f813ac87ddef0eb341f90abea702e1c49cf",
+    "source_hash": "f14422e5f7b09e6a16adfcbee4b1d1e1281e19256dce2d03170e07077104ed49",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -6182,6 +6193,27 @@
         "checked": [
           "apprenticeship",
           "coverage.notes.apprenticeship_durations"
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-turismo-federalberghi-alberghi-minori-fast-enrolment-fee",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The FAST enrolment fee of art. 163 c. 5, ipotesi 5 luglio 2024, p. 47.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Art. 163 c. 5: 'All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una tantum [...] pari a euro 15,00 per ciascun lavoratore iscritto, a carico del datore di lavoro', from 1 July 2014; the bundle had no fee."
         ]
       }
     ]
