@@ -96,6 +96,7 @@ def _run(level: str, track: str, province: str = "IT-MI") -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("edilizia-ance")
 @pytest.mark.parametrize("level", ["2", "3"])
 def test_the_diploma_apprentice_weighs_its_and_evr(level: str) -> None:
     """Level 2 amounts at the share: ITS 93.98, EVR 20.19, Cassa on 804.32."""
@@ -115,6 +116,7 @@ def test_the_destination_does_not_change_the_pay() -> None:
     assert _run("2", "diploma_ifts")["gross"] == Decimal("1328.50")
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_qualifica_apprentice_takes_the_level_one_amounts() -> None:
     """Conventional level 1: ITS 1.16 and EVR 0.25 at the share."""
     pay = _run("3", "qualifica_altri")

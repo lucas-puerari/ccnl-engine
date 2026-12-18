@@ -299,6 +299,7 @@ def test_fipe_pays_the_normale_retribuzione_of_its_days() -> None:
     )
 
 
+@pytest.mark.census("edilizia-ance")
 def test_an_edilizia_operaio_has_ten_working_days() -> None:
     """Edilizia ANCE operaio level 2, over three years, dismissed on 10 March.
 

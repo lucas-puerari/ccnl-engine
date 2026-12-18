@@ -30,6 +30,7 @@ _TABLE = (
 )
 
 
+@pytest.mark.census("edilizia-ance")
 @pytest.mark.parametrize(("level", "monthly", "hourly"), _TABLE)
 def test_each_tranche_of_the_national_table(
     level: str, monthly: tuple[str, ...], hourly: tuple[str, ...]
