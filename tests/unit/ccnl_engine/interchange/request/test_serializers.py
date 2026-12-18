@@ -34,6 +34,7 @@ from ccnl_engine.balance.serializers import STATE_TYPES
 from ccnl_engine.calendar.inputs import CalendarOverride, CalendarOverrideReason
 from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
+from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
@@ -197,6 +198,7 @@ _EVENTS: dict[type, WorkEvent] = {
         NursingRestEvent((LeaveHours(_DAY, Decimal(2)),), date(2026, 1, 15)),
         BoardLodgingEvent(_DAY, 5),
         MealIndennityEvent(_DAY, 5),
+        BoardTakenEvent(_DAY, meals=2, meal_price=Decimal("1.50")),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),

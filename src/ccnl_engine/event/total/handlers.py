@@ -11,6 +11,7 @@ from ccnl_engine.event.facade import (
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
+    BoardTakenEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
     FlexibilityWeekEvent,
@@ -85,6 +86,7 @@ EVENT_FEATURES: dict[type, str] = {
     LeaveTakenEvent: "leave",
     FlexibilityWeekEvent: "leave",
     BoardLodgingEvent: "board_lodging",
+    BoardTakenEvent: "board_price",
     MealIndennityEvent: "meal_indennity",
     HardshipWorkEvent: "hardship_allowance",
 }

@@ -3163,9 +3163,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/terziario-confesercenti:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher duties immediately and make assignment permanent after level-specific 3–6 continuous months. Collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[terziario-confesercenti]"
+      ],
+      "remediation": "Recheck art. 116 (the pay of the duties done, definitive after 3 to 6 months by level); the promotion after the months the clause sets is a new level the caller states"
     },
     {
       "id": "worker_category_ict_ecf",

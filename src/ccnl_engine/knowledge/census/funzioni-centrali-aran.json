@@ -1,5 +1,2494 @@
 {
   "schema_version": 1,
   "ccnl_id": "funzioni-centrali-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "administration_allowance_agency_ministry",
+      "institute": "administration_allowance",
+      "variant": "agency_ministry",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 51(1)"
+      },
+      "discriminant": "agency_ministry",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agency/ministry allowance using dated table E and applicable residual table G. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_agid_qualification",
+      "institute": "administration_allowance",
+      "variant": "agid_qualification",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 91(1)"
+      },
+      "discriminant": "agid_qualification",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "AGID prior qualification and individual allowance preserved; prior source needed. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_cnel",
+      "institute": "administration_allowance",
+      "variant": "cnel",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 59(1)"
+      },
+      "discriminant": "cnel",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute CNEL administration allowance. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_cnel_2022",
+      "institute": "administration_allowance",
+      "variant": "cnel_2022",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella G - CNEL"
+      },
+      "discriminant": "cnel_2022",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay CNEL monthly converted area allowances. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_defence_interior_transport",
+      "institute": "administration_allowance",
+      "variant": "defence_interior_transport",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella E"
+      },
+      "discriminant": "defence_interior_transport",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ministry-specific allowance increments by inherited position and year. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_enac_professional_aeronautical",
+      "institute": "administration_allowance",
+      "variant": "enac_professional_aeronautical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 90(1)"
+      },
+      "discriminant": "enac_professional_aeronautical",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "ENAC pre-existing professional, aeronautical, entity and blind-switchboard allowances preserved; prior source values required. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_fiscal_2022",
+      "institute": "administration_allowance",
+      "variant": "fiscal_2022",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella G - Agenzie fiscali"
+      },
+      "discriminant": "fiscal_2022",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay converted monthly agency rates: Entrate 677.38/Dogane 468.61 functionaries and other areas. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_fiscal_agencies",
+      "institute": "administration_allowance",
+      "variant": "fiscal_agencies",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 57(1)(a)"
+      },
+      "discriminant": "fiscal_agencies",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute preserved agency administration allowance. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_ministries",
+      "institute": "administration_allowance",
+      "variant": "ministries",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 56(1)(a)"
+      },
+      "discriminant": "ministries",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute preserved ministry administration allowance for each legacy administration/level. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "administration_allowance_ministry_conversion_2022",
+      "institute": "administration_allowance",
+      "variant": "ministry_conversion_2022",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella G - Ministeri"
+      },
+      "discriminant": "ministry_conversion_2022",
+      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "calculation": "administration_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reconstruct converted monthly ministry allowance from prior employer amount and area adjustments. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_donated_days",
+      "institute": "annual_leave",
+      "variant": "donated_days",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 22"
+      },
+      "discriminant": "donated_days",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track donated days and receiving balance after own leave exhaustion. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_five_day",
+      "institute": "annual_leave",
+      "variant": "five_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(2)"
+      },
+      "discriminant": "five_day",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 28-day default is present; no exact five-day entitlement test."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 30(1)(a)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_four_day_week",
+      "institute": "annual_leave",
+      "variant": "four_day_week",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 18(3)"
+      },
+      "discriminant": "four_day_week",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_holiday_recovery",
+      "institute": "annual_leave",
+      "variant": "holiday_recovery",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(4)"
+      },
+      "discriminant": "holiday_recovery",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four suppressed-holiday recovery days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_new_public_hire_five_days_2026",
+      "institute": "annual_leave",
+      "variant": "new_public_hire_five_days_2026",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 21(4)"
+      },
+      "discriminant": "new_public_hire_five_days_2026",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "26-day tier ends 2027-01-01; engine uses employer seniority rather than service at any PA; correct seniority and add exact test."
+    },
+    {
+      "id": "annual_leave_new_public_hire_six_days_2026",
+      "institute": "annual_leave",
+      "variant": "new_public_hire_six_days_2026",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 21(4)"
+      },
+      "discriminant": "new_public_hire_six_days_2026",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "26-day tier is for five-day weeks only; six-day 30-day tier is missing; add it and an exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_part_time_horizontal",
+      "institute": "annual_leave",
+      "variant": "part_time_horizontal",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(9)"
+      },
+      "discriminant": "part_time_horizontal",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(10)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_payout_involuntary",
+      "institute": "annual_leave",
+      "variant": "payout_involuntary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Dichiarazione congiunta n. 5"
+      },
+      "discriminant": "payout_involuntary",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Limit unused leave termination payout to involuntary inability. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_shift_allowance",
+      "institute": "annual_leave",
+      "variant": "shift_allowance",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(1-bis)"
+      },
+      "discriminant": "shift_allowance",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute shift allowance on leave using preceding year shifts /12/26 with €5 daily minimum. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_six_day",
+      "institute": "annual_leave",
+      "variant": "six_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(3)"
+      },
+      "discriminant": "six_day",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(12)"
+      },
+      "discriminant": "termination_payout",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate accrued unused leave at termination subject to statutory limits. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "attendance_late_unrecovered",
+      "institute": "attendance",
+      "variant": "late_unrecovered",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 24(2)"
+      },
+      "discriminant": "late_unrecovered",
+      "rule": "ccnl/funzioni-centrali-aran:attendance (no bundle value/reader)",
+      "calculation": "attendance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct unrecovered late time from base and supplements. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "base_salary_agency_annual",
+      "institute": "base_salary",
+      "variant": "agency_annual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Tabella 4"
+      },
+      "discriminant": "agency_annual",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Agency profiles have no exact collected value test; the Art. 35 row additionally requires both tables."
+    },
+    {
+      "id": "base_salary_agency_increases",
+      "institute": "base_salary",
+      "variant": "agency_increases",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Tabella 2"
+      },
+      "discriminant": "agency_increases",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Increments can be derived by comparing dated salary periods; no direct increment value test exists."
+    },
+    {
+      "id": "base_salary_ep_position_min_max",
+      "institute": "base_salary",
+      "variant": "ep_position_min_max",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 35(4)"
+      },
+      "discriminant": "ep_position_min_max",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The tabellare is present, but the EP position package limits are not modelled; add limits and an exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "base_salary_four_area_annual",
+      "institute": "base_salary",
+      "variant": "four_area_annual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Tabella 3"
+      },
+      "discriminant": "four_area_annual",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
+        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
+        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
+        "tests/mutation/ccnl_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]"
+      ],
+      "remediation": "Verified dated values 2025–27 in bundle and exact archive test for each of four areas."
+    },
+    {
+      "id": "base_salary_four_area_increases",
+      "institute": "base_salary",
+      "variant": "four_area_increases",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Tabella 1"
+      },
+      "discriminant": "four_area_increases",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Increments can be derived by comparing dated salary periods; no direct increment value test exists."
+    },
+    {
+      "id": "base_salary_four_areas_2025_2027",
+      "institute": "base_salary",
+      "variant": "four_areas_2025_2027",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 35"
+      },
+      "discriminant": "four_areas_2025_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Agency profiles have no exact collected value test; the Art. 35 row additionally requires both tables."
+    },
+    {
+      "id": "bilingualism_all_certificates_2024",
+      "institute": "bilingualism",
+      "variant": "all_certificates_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Tabella 8"
+      },
+      "discriminant": "all_certificates_2024",
+      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €16 per month from 2024 (and an additional €16 from 2027) to bilingualism for all certificate levels. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "bilingualism_all_certificates_2027",
+      "institute": "bilingualism",
+      "variant": "all_certificates_2027",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Tabella 6"
+      },
+      "discriminant": "all_certificates_2027",
+      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply increment 16 monthly for 12 months to all four certificate levels from 2027. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "bilingualism_bolzano_2027",
+      "institute": "bilingualism",
+      "variant": "bolzano_2027",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "bolzano_2027",
+      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 16 euros per month from 2027 for qualifying ministries and fiscal agencies. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "bilingualism_by_certificate_2022",
+      "institute": "bilingualism",
+      "variant": "by_certificate_2022",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella I"
+      },
+      "discriminant": "by_certificate_2022",
+      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve graded 2022 increments 18.11,15.11,12.11,10.88, added to earlier rate. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "child_sickness_first_30_days",
+      "institute": "child_sickness",
+      "variant": "first_30_days",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 26(4)"
+      },
+      "discriminant": "first_30_days",
+      "rule": "ccnl/funzioni-centrali-aran:child_sickness (no bundle value/reader)",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay thirty days per year shared between parents until child turns three. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "daily_divisor_thirty",
+      "institute": "daily_divisor",
+      "variant": "thirty",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 29(4)"
+      },
+      "discriminant": "thirty",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules/daily_divisor_method",
+      "calculation": "daily_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "by_30 is read for daily absence pay; no exact CCNL-specific daily divisor test."
+    },
+    {
+      "id": "disciplinary_deduction_acquittal_backpay",
+      "institute": "disciplinary_deduction",
+      "variant": "acquittal_backpay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 64(8)"
+      },
+      "discriminant": "acquittal_backpay",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Settle back pay on acquittal excluding presence-linked sums. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_criminal_half_pay",
+      "institute": "disciplinary_deduction",
+      "variant": "criminal_half_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 64(7)"
+      },
+      "discriminant": "criminal_half_pay",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% tabellare plus eligible RIA and family benefit for suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_criminal_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "criminal_suspension",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 64(1)"
+      },
+      "discriminant": "criminal_suspension",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold full salary on criminal custodial suspension pending benefits under paragraph 7. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_four_hours_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "four_hours_fine",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 43(3)"
+      },
+      "discriminant": "four_hours_fine",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct disciplinary fine up to 4 hours of pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_precautionary",
+      "institute": "disciplinary_deduction",
+      "variant": "precautionary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 63(1-2)"
+      },
+      "discriminant": "precautionary",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay precautionary suspension; offset pay if subsequently disciplinary suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_reinstatement_backpay",
+      "institute": "disciplinary_deduction",
+      "variant": "reinstatement_backpay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 65(4)"
+      },
+      "discriminant": "reinstatement_backpay",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reinstate back pay excluding presence-linked allowances after overturned disciplinary dismissal. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_six_months",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_six_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 43(8)"
+      },
+      "discriminant": "suspension_six_months",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay for 11 days to six months suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_ten_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_ten_days",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 43(4)"
+      },
+      "discriminant": "suspension_ten_days",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold pay for disciplinary suspension up to ten days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "entity_allowance_epne_2022",
+      "institute": "entity_allowance",
+      "variant": "epne_2022",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella G - Enti pubblici"
+      },
+      "discriminant": "epne_2022",
+      "rule": "ccnl/funzioni-centrali-aran:entity_allowance (no bundle value/reader)",
+      "calculation": "entity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EPNE allowance 146.06,127.06,87.59 for three areas. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "entity_allowance_non_economic",
+      "institute": "entity_allowance",
+      "variant": "non_economic",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 58(1)(a)"
+      },
+      "discriminant": "non_economic",
+      "rule": "ccnl/funzioni-centrali-aran:entity_allowance (no bundle value/reader)",
+      "calculation": "entity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute entity allowances for non-economic entities. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "ep_position_appointed",
+      "institute": "ep_position",
+      "variant": "appointed",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 16(6)"
+      },
+      "discriminant": "appointed",
+      "rule": "ccnl/funzioni-centrali-aran:ep_position (no bundle value/reader)",
+      "calculation": "ep_position",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay appointed EP position annual 11000-29000 gross including thirteenth, monthly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "ep_result_evaluated",
+      "institute": "ep_result",
+      "variant": "evaluated",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 16(8)"
+      },
+      "discriminant": "evaluated",
+      "rule": "ccnl/funzioni-centrali-aran:ep_result (no bundle value/reader)",
+      "calculation": "ep_result",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay evaluated EP result, absorbing other supplements and overtime. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "ep_result_interim",
+      "institute": "ep_result",
+      "variant": "interim",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 16(9)"
+      },
+      "discriminant": "interim",
+      "rule": "ccnl/funzioni-centrali-aran:ep_result (no bundle value/reader)",
+      "calculation": "ep_result",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate interim EP award up to 20% of substituted role position pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "ep_result_minimum_fund_share",
+      "institute": "ep_result",
+      "variant": "minimum_fund_share",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 53(5)"
+      },
+      "discriminant": "minimum_fund_share",
+      "rule": "ccnl/funzioni-centrali-aran:ep_result (no bundle value/reader)",
+      "calculation": "ep_result",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ensure at least 15% of position+result fund reserved to EP result. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "hour_bank_accrued",
+      "institute": "hour_bank",
+      "variant": "accrued",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 27(2)"
+      },
+      "discriminant": "accrued",
+      "rule": "ccnl/funzioni-centrali-aran:hour_bank (no bundle value/reader)",
+      "calculation": "hour_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue authorised hours in bank until next year and show monthly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "hour_bank_supplement_next_month",
+      "institute": "hour_bank",
+      "variant": "supplement_next_month",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 27(3)"
+      },
+      "discriminant": "supplement_next_month",
+      "rule": "ccnl/funzioni-centrali-aran:hour_bank (no bundle value/reader)",
+      "calculation": "hour_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay overtime premiums next month regardless of bank redemption. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "hourly_divisor_reduced_151",
+      "institute": "hourly_divisor",
+      "variant": "reduced_151",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 29(3)"
+      },
+      "discriminant": "reduced_151",
+      "rule": "ccnl/funzioni-centrali-aran:hourly_divisor (no bundle value/reader)",
+      "calculation": "hourly_divisor",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only 156 standard divisor exists; reduced-week 35 hours/151 divisor missing; add conditional rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "hourly_divisor_standard_156",
+      "institute": "hourly_divisor",
+      "variant": "standard_156",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 29(3)"
+      },
+      "discriminant": "standard_156",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/hourly_divisor/periods",
+      "calculation": "hourly_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "156 is present and read by hourly calculation; no exact CCNL-specific divisor assertion."
+    },
+    {
+      "id": "maternity_full_pay",
+      "institute": "maternity",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 26(2)"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/funzioni-centrali-aran:maternity (no bundle value/reader)",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full fixed salary and 13th plus recurring supplements on maternity/paternity. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "maternity_vertical_part_time",
+      "institute": "maternity",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(10)(d)"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/funzioni-centrali-aran:maternity (no bundle value/reader)",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay whole maternity period for vertical part-time. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "meal_benefit_agile_day",
+      "institute": "meal_benefit",
+      "variant": "agile_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 14(3-bis)"
+      },
+      "discriminant": "agile_day",
+      "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use scheduled hours in meal voucher eligibility on smart-work day. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "meal_benefit_assembly_eligibility",
+      "institute": "meal_benefit",
+      "variant": "assembly_eligibility",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 10 comma 4"
+      },
+      "discriminant": "assembly_eligibility",
+      "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count assembly up to three hours in eligibility for meal voucher. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "meal_benefit_local_value",
+      "institute": "meal_benefit",
+      "variant": "local_value",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "local_value",
+      "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use employer-determined voucher value subject to legacy minimum. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "meal_benefit_short_trip",
+      "institute": "meal_benefit",
+      "variant": "short_trip",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(1)(e)"
+      },
+      "discriminant": "short_trip",
+      "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Voucher on trips <8h where ordinary criteria met. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "meal_voucher_seven_euros",
+      "institute": "meal_voucher",
+      "variant": "seven_euros",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL-definitivo-Funzioni-centrali-",
+        "section": "Art. 86(1-3)"
+      },
+      "discriminant": "seven_euros",
+      "rule": "ccnl/funzioni-centrali-aran:meal_voucher (no bundle value/reader)",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "When the administration provides vouchers instead of a canteen and the inherited eligibility conditions apply, award a non-cash voucher with nominal value EUR 7.00; add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "meal_voucher_temporary_assignment",
+      "institute": "meal_voucher",
+      "variant": "temporary_assignment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 86(5)"
+      },
+      "discriminant": "temporary_assignment",
+      "rule": "ccnl/funzioni-centrali-aran:meal_voucher (no bundle value/reader)",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Host administration provides meal voucher or canteen to temporarily assigned worker. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "medical_leave_daily_reduction",
+      "institute": "medical_leave",
+      "variant": "daily_reduction",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 23(6)"
+      },
+      "discriminant": "daily_reduction",
+      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply first-ten-days accessory salary deduction for daily medical leave, not hourly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "medical_leave_oncology_10_hours",
+      "institute": "medical_leave",
+      "variant": "oncology_10_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 27(5)"
+      },
+      "discriminant": "oncology_10_hours",
+      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant annual ten hours to qualified oncology/chronic disability. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "medical_leave_over_60",
+      "institute": "medical_leave",
+      "variant": "over_60",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 23(1-bis)"
+      },
+      "discriminant": "over_60",
+      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add two hours from age 60. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "medical_leave_part_time",
+      "institute": "medical_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 23(7)"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate hours for part-time. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "medical_leave_standard",
+      "institute": "medical_leave",
+      "variant": "standard",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 23(1)"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute annual medical leave allowance 18 hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "military_leave_differential",
+      "institute": "military_leave",
+      "variant": "differential",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 48(2)"
+      },
+      "discriminant": "differential",
+      "rule": "ccnl/funzioni-centrali-aran:military_leave (no bundle value/reader)",
+      "calculation": "military_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay difference between usual and military salary where legal full treatment does not apply. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "mobility_incentive_assigned_temporary",
+      "institute": "mobility_incentive",
+      "variant": "assigned_temporary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 51(10)"
+      },
+      "discriminant": "assigned_temporary",
+      "rule": "ccnl/funzioni-centrali-aran:mobility_incentive (no bundle value/reader)",
+      "calculation": "mobility_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay host administration accessory compensation for temporaries. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "mobility_incentive_territorial",
+      "institute": "mobility_incentive",
+      "variant": "territorial",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 33(2)(h)"
+      },
+      "discriminant": "territorial",
+      "rule": "ccnl/funzioni-centrali-aran:mobility_incentive (no bundle value/reader)",
+      "calculation": "mobility_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate applicable negotiated relocation incentive. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "night_work_non_shift_20",
+      "institute": "night_work",
+      "variant": "non_shift_20",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 21(4)"
+      },
+      "discriminant": "non_shift_20",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_0]/rate/periods",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-night]"
+      ],
+      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+    },
+    {
+      "id": "night_work_non_shift_holiday_30",
+      "institute": "night_work",
+      "variant": "non_shift_holiday_30",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 21(4)"
+      },
+      "discriminant": "non_shift_holiday_30",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_2]/rate/periods",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No exact non-shift night-holiday test."
+    },
+    {
+      "id": "on_call_shorter_shift",
+      "institute": "on_call",
+      "variant": "shorter_shift",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 20(6)"
+      },
+      "discriminant": "shorter_shift",
+      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate proportionately plus 10% for shorter >=4h shifts. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "on_call_twelve_hours",
+      "institute": "on_call",
+      "variant": "twelve_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 20(6)"
+      },
+      "discriminant": "twelve_hours",
+      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €10 for 12-hour availability shift with no overlap worked hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "overtime_agile_excluded",
+      "institute": "overtime",
+      "variant": "agile_excluded",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 14(3)"
+      },
+      "discriminant": "agile_excluded",
+      "rule": "ccnl/funzioni-centrali-aran:overtime (no bundle value/reader)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude overtime on smart-work days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "overtime_daytime_15",
+      "institute": "overtime",
+      "variant": "daytime_15",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 25(5)(a)"
+      },
+      "discriminant": "daytime_15",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_DIURNO]/rate/periods",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
+      ],
+      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+    },
+    {
+      "id": "overtime_night_holiday_30",
+      "institute": "overtime",
+      "variant": "night_holiday_30",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 25(5)(b)"
+      },
+      "discriminant": "night_holiday_30",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO,OT_FESTIVO]/rate/periods",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Both 30% bands exist but the CCNL-specific test covers only weekday overtime; add night and holiday tests."
+    },
+    {
+      "id": "overtime_night_holiday_50",
+      "institute": "overtime",
+      "variant": "night_holiday_50",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 25(5)(c)"
+      },
+      "discriminant": "night_holiday_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO_FESTIVO]/rate/periods",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No exact CCNL-specific night-holiday overtime test."
+    },
+    {
+      "id": "overtime_thirteenth_in_base",
+      "institute": "overtime",
+      "variant": "thirteenth_in_base",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 25(4)"
+      },
+      "discriminant": "thirteenth_in_base",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/hourly_base_yearly_payments",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
+      ],
+      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 24(1)(b)"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant three days bereavement for eligible relatives. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_disability_104",
+      "institute": "paid_leave",
+      "variant": "disability_104",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 33(1)"
+      },
+      "discriminant": "disability_104",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide three days or 18 monthly hours, accruing leave and 13th. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_exams",
+      "institute": "paid_leave",
+      "variant": "exams",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 24(1)(a)"
+      },
+      "discriminant": "exams",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant eight paid exam/competition days yearly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_family_18_hours",
+      "institute": "paid_leave",
+      "variant": "family_18_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 25(1)"
+      },
+      "discriminant": "family_18_hours",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant 18 hours of paid personal/family leave at full salary. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_family_part_time",
+      "institute": "paid_leave",
+      "variant": "family_part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 25(4)"
+      },
+      "discriminant": "family_part_time",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate family leave hours for part-time. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_fixed_term_six_months",
+      "institute": "paid_leave",
+      "variant": "fixed_term_six_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 30(1)(d-e)"
+      },
+      "discriminant": "fixed_term_six_months",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply >=6 month eligibility and prorate paid leave on contract duration. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 24(2)"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant 15 consecutive paid marriage leave days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "paid_leave_recoverable_hours",
+      "institute": "paid_leave",
+      "variant": "recoverable_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 34(3)"
+      },
+      "discriminant": "recoverable_hours",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold unrecovered recoverable leave of maximum 36h yearly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "parental_leave_first_30_days",
+      "institute": "parental_leave",
+      "variant": "first_30_days",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 26(3)"
+      },
+      "discriminant": "first_30_days",
+      "rule": "ccnl/funzioni-centrali-aran:parental_leave (no bundle value/reader)",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay first thirty shared days at full pay including weekend calculation. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 26(7)"
+      },
+      "discriminant": "hourly",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/parental_hourly/day_hours",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Six-hour conversion is present; add exact CCNL-specific hourly/part-time test."
+    },
+    {
+      "id": "parental_leave_seniority_accrual",
+      "institute": "parental_leave",
+      "variant": "seniority_accrual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Dichiarazione congiunta n. 2"
+      },
+      "discriminant": "seniority_accrual",
+      "rule": "ccnl/funzioni-centrali-aran:parental_leave (no bundle value/reader)",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep leave and thirteenth accrual through parental leave. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "park_guard_allowance",
+      "institute": "park_guard",
+      "variant": "allowance",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 58(1)(c)"
+      },
+      "discriminant": "allowance",
+      "rule": "ccnl/funzioni-centrali-aran:park_guard (no bundle value/reader)",
+      "calculation": "park_guard",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute park guard allowance under preserved 2007 agreement. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "part_time_fixed_pay",
+      "institute": "part_time",
+      "variant": "fixed_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(13)"
+      },
+      "discriminant": "fixed_pay",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Base salary is read; check exact part-time prorating and date with CCNL-specific test."
+    },
+    {
+      "id": "part_time_supplementary_15",
+      "institute": "part_time",
+      "variant": "supplementary_15",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(5)"
+      },
+      "discriminant": "supplementary_15",
+      "rule": "ccnl/funzioni-centrali-aran:part_time (no bundle value/reader)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 15% above global actual hourly wage on supplementary work. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "part_time_supplementary_excess_25",
+      "institute": "part_time",
+      "variant": "supplementary_excess_25",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(6)"
+      },
+      "discriminant": "supplementary_excess_25",
+      "rule": "ccnl/funzioni-centrali-aran:part_time (no bundle value/reader)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute excess supplementary hours at 25%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "pay_date_monthly_20_last",
+      "institute": "pay_date",
+      "variant": "monthly_20_last",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL_L_C_FC_2022_2024-pdf",
+        "section": "Art. 29(1)"
+      },
+      "discriminant": "monthly_20_last",
+      "rule": "ccnl/funzioni-centrali-aran:pay_date (no bundle value/reader)",
+      "calculation": "pay_date",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Schedule ordinary monthly pay on employer-selected day from 20th to month end; move weekends/holidays to preceding business day; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "performance_pay_agency_workers",
+      "institute": "performance_pay",
+      "variant": "agency_workers",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 56(4)"
+      },
+      "discriminant": "temporary agency worker contributed to target",
+      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "calculation": "performance_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eligible agency temporary worker performance/indemnity according to integrative agreement; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "performance_pay_agid_ep",
+      "institute": "performance_pay",
+      "variant": "agid_ep",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "agid_ep",
+      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "calculation": "performance_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate negotiated AGID EP result allowance based on fund allocation. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "performance_pay_individual",
+      "institute": "performance_pay",
+      "variant": "individual",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 33(2)(b)"
+      },
+      "discriminant": "individual",
+      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "calculation": "performance_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept agreed award tied to individual assessment and fund. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "performance_pay_sickness_discretionary",
+      "institute": "performance_pay",
+      "variant": "sickness_discretionary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(10)(e)"
+      },
+      "discriminant": "sickness_discretionary",
+      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "calculation": "performance_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use performance evaluation rather than automatic day prorating for sickness. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "performance_pay_top_bonus_min30",
+      "institute": "performance_pay",
+      "variant": "top_bonus_min30",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL-definitivo-Funzioni-centrali-",
+        "section": "Art. 78(1-2)"
+      },
+      "discriminant": "top_bonus_min30",
+      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "calculation": "performance_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate the additional individual performance award for top-rated staff from locally agreed terms, enforcing a minimum of 30% of the mean per-capita award for positively rated staff; add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "position_allowance_fiscal_agency_budget",
+      "institute": "position_allowance",
+      "variant": "fiscal_agency_budget",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 57(2)(b)"
+      },
+      "discriminant": "fiscal_agency_budget",
+      "rule": "ccnl/funzioni-centrali-aran:position_allowance (no bundle value/reader)",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Handle fiscal agency position allowance funded over previous minimum 2500 up to 9000. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "position_allowance_functionary",
+      "institute": "position_allowance",
+      "variant": "functionary",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 17(2)"
+      },
+      "discriminant": "functionary",
+      "rule": "ccnl/funzioni-centrali-aran:position_allowance (no bundle value/reader)",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute position allowance 1200-3500 gross annually over thirteen months for appointed functionaries. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "position_allowance_negotiated_ceiling",
+      "institute": "position_allowance",
+      "variant": "negotiated_ceiling",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 17(3)"
+      },
+      "discriminant": "negotiated_ceiling",
+      "rule": "ccnl/funzioni-centrali-aran:position_allowance (no bundle value/reader)",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept local negotiated ceiling and whether allowance absorbs overtime. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "rehabilitation_leave_treatment",
+      "institute": "rehabilitation_leave",
+      "variant": "treatment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 45(1)(a)"
+      },
+      "discriminant": "treatment",
+      "rule": "ccnl/funzioni-centrali-aran:rehabilitation_leave (no bundle value/reader)",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay sickness-scale wage during certified addiction recovery; unpaid beyond 18 months. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "rehabilitation_leave_two_hours",
+      "institute": "rehabilitation_leave",
+      "variant": "two_hours",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 45(1)(b)"
+      },
+      "discriminant": "two_hours",
+      "rule": "ccnl/funzioni-centrali-aran:rehabilitation_leave (no bundle value/reader)",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide up to two paid daily hours during treatment. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "rest_day_non_shift_50",
+      "institute": "rest_day",
+      "variant": "non_shift_50",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 21(1)"
+      },
+      "discriminant": "non_shift_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_REST_DAY_3]/rate/periods",
+      "calculation": "rest_day",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No exact rest-day CCNL-specific test."
+    },
+    {
+      "id": "salary_base_annual_global",
+      "institute": "salary_base",
+      "variant": "annual_global",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL_L_C_FC_2022_2024-pdf",
+        "section": "Art. 29(2)(c)"
+      },
+      "discriminant": "annual_global",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
+      "calculation": "salary_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Thirteenth parameter exists; individual monthly pay and variable annual elements are not fully modelled; add them and exact test."
+    },
+    {
+      "id": "salary_base_monthly_definition",
+      "institute": "salary_base",
+      "variant": "monthly_definition",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL_L_C_FC_2022_2024-pdf",
+        "section": "Art. 29(2)(a)"
+      },
+      "discriminant": "monthly_definition",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "salary_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Tabellare is computed but individual differentials are not included in this bundle; implement acquired differential inclusion and add exact test."
+    },
+    {
+      "id": "salary_base_monthly_individual",
+      "institute": "salary_base",
+      "variant": "monthly_individual",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL_L_C_FC_2022_2024-pdf",
+        "section": "Art. 29(2)(b)"
+      },
+      "discriminant": "monthly_individual",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "salary_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Tabellare component exists; RIA and continuing allowances are not bundled; add those components and exact test."
+    },
+    {
+      "id": "salary_differential_area",
+      "institute": "salary_differential",
+      "variant": "area",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 16(1)"
+      },
+      "discriminant": "area",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_assistants_1250",
+      "institute": "salary_differential",
+      "variant": "assistants_1250",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella 1"
+      },
+      "discriminant": "assistants_1250",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_effective_january",
+      "institute": "salary_differential",
+      "variant": "effective_january",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 16(3)"
+      },
+      "discriminant": "effective_january",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply awarded progression retroactively to 1 January of integrated agreement year. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_functionaries_2250",
+      "institute": "salary_differential",
+      "variant": "functionaries_2250",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella 1"
+      },
+      "discriminant": "functionaries_2250",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_historical_position",
+      "institute": "salary_differential",
+      "variant": "historical_position",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 52(4)"
+      },
+      "discriminant": "historical_position",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep 2022 conversion differences from pre-reform salary/allowances. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_historical_retention_promotion",
+      "institute": "salary_differential",
+      "variant": "historical_retention_promotion",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 52(5)"
+      },
+      "discriminant": "historical_retention_promotion",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve enough historical differential on promotion to prevent reduction in annual fixed pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_operators_800",
+      "institute": "salary_differential",
+      "variant": "operators_800",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Tabella 1"
+      },
+      "discriminant": "operators_800",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "salary_differential_retain_ria_promotion",
+      "institute": "salary_differential",
+      "variant": "retain_ria_promotion",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 17(2)"
+      },
+      "discriminant": "retain_ria_promotion",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain RIA on promotion between areas. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "screening_leave_over_50_2027",
+      "institute": "screening_leave",
+      "variant": "over_50_2027",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "over_50_2027",
+      "rule": "ccnl/funzioni-centrali-aran:screening_leave (no bundle value/reader)",
+      "calculation": "screening_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant seven hours every five years from 2027 to eligible 50+ workers. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "seniority_ria_acquired",
+      "institute": "seniority",
+      "variant": "ria_acquired",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 44(2)"
+      },
+      "discriminant": "ria_acquired",
+      "rule": "ccnl/funzioni-centrali-aran:seniority (no bundle value/reader)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry acquired RIA in monthly individual pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "shift_work_daytime",
+      "institute": "shift_work",
+      "variant": "daytime",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 28(5)(a)"
+      },
+      "discriminant": "daytime",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_DAY_SHIFT_4]/rate/periods",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-shift]"
+      ],
+      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+    },
+    {
+      "id": "shift_work_midweek_holiday",
+      "institute": "shift_work",
+      "variant": "midweek_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 28(5)(d)"
+      },
+      "discriminant": "midweek_holiday",
+      "rule": "ccnl/funzioni-centrali-aran:shift_work (no bundle value/reader)",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate midweek holiday shift 100%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "shift_work_night_holiday",
+      "institute": "shift_work",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 28(5)(c)"
+      },
+      "discriminant": "night_holiday",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_SHIFT_6]/rate/periods",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No exact holiday-night shift test."
+    },
+    {
+      "id": "shift_work_night_or_holiday",
+      "institute": "shift_work",
+      "variant": "night_or_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 28(5)(b)"
+      },
+      "discriminant": "night_or_holiday",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5]/rate/periods",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No exact night/holiday shift test."
+    },
+    {
+      "id": "sickness_additional_unpaid",
+      "institute": "sickness",
+      "variant": "additional_unpaid",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(10)(d)"
+      },
+      "discriminant": "additional_unpaid",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Comporto ends at 540 days; additional unpaid leave eligibility/payment is not modelled; add rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "sickness_first_nine_months",
+      "institute": "sickness",
+      "variant": "first_nine_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(10)(a)"
+      },
+      "discriminant": "first_nine_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 30(1)(b)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply fixed-term sickness rules including first two months at 100%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "sickness_life_saving",
+      "institute": "sickness",
+      "variant": "life_saving",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 27(1)"
+      },
+      "discriminant": "life_saving",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude qualifying lifesaving treatment and adverse effects from comporto and pay full salary. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "sickness_next_six_months",
+      "institute": "sickness",
+      "variant": "next_six_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(10)(c)"
+      },
+      "discriminant": "next_six_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+    },
+    {
+      "id": "sickness_next_three_months",
+      "institute": "sickness",
+      "variant": "next_three_months",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(10)(b)"
+      },
+      "discriminant": "next_three_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+    },
+    {
+      "id": "sickness_part_time_vertical",
+      "institute": "sickness",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(10)(c)"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count only theoretical work days in sickness certificate. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "sickness_recognized_service_cause",
+      "institute": "sickness",
+      "variant": "recognized_service_cause",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 39(4)"
+      },
+      "discriminant": "recognized_service_cause",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full pay for previously recognised service-cause illness over comporto. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "sickness_rolling_comporto",
+      "institute": "sickness",
+      "variant": "rolling_comporto",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(1)"
+      },
+      "discriminant": "rolling_comporto",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+    },
+    {
+      "id": "special_responsibility_assistants",
+      "institute": "special_responsibility",
+      "variant": "assistants",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 54(1)"
+      },
+      "discriminant": "assistants",
+      "rule": "ccnl/funzioni-centrali-aran:special_responsibility (no bundle value/reader)",
+      "calculation": "special_responsibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay appointed assistants allowance up to 1000 per year per negotiated amount. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "strike_deduction_minimum_hour",
+      "institute": "strike_deduction",
+      "variant": "minimum_hour",
+      "source": {
+        "document_id": "www-aranagenzia-it-wp-content-uploads-2025-01-CCNL-definitivo-Funzioni-centrali-",
+        "section": "Art. 81(1)"
+      },
+      "discriminant": "minimum_hour",
+      "rule": "ccnl/funzioni-centrali-aran:strike_deduction (no bundle value/reader)",
+      "calculation": "strike_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For a partial-day strike deduct the actual stoppage, with a one-hour minimum, at the hourly rate of individual monthly pay under Art. 70(2)(b); add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "study_leave_hours_150",
+      "institute": "study_leave",
+      "variant": "hours_150",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 26(1)"
+      },
+      "discriminant": "hours_150",
+      "rule": "ccnl/funzioni-centrali-aran:study_leave (no bundle value/reader)",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 150 paid study hours per year subject to employer 3% limit. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "study_leave_part_time_student",
+      "institute": "study_leave",
+      "variant": "part_time_student",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 26(9)"
+      },
+      "discriminant": "part_time_student",
+      "rule": "ccnl/funzioni-centrali-aran:study_leave (no bundle value/reader)",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate hours for part-time university students. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "sunday_holiday_patron_saint",
+      "institute": "sunday_holiday",
+      "variant": "patron_saint",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 29(1)"
+      },
+      "discriminant": "patron_saint",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sunday_holidays/holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Patron-saint holiday is in the calendar; test the locally selected patron day for this CCNL."
+    },
+    {
+      "id": "termination_notice_death_or_incapacity",
+      "institute": "termination_notice",
+      "variant": "death_or_incapacity",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 28(8)"
+      },
+      "discriminant": "death_or_incapacity",
+      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Notice bands exist; death/incapacity indemnity event is not modelled; implement and test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 30(4)"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute one notice day per 15 contracted days, maximum 30, half for resignations. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "termination_notice_fixed_term_expiry_zero",
+      "institute": "termination_notice",
+      "variant": "fixed_term_expiry_zero",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 54(10)"
+      },
+      "discriminant": "fixed_term_expiry_zero",
+      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No notice pay when fixed-term contract naturally expires or substitute returns. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "termination_notice_indemnity_basis",
+      "institute": "termination_notice",
+      "variant": "indemnity_basis",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 28(9)"
+      },
+      "discriminant": "indemnity_basis",
+      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Notice months are modelled; fixed/accessory indemnity basis is not fully modelled; add basis and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "termination_notice_over_10_years",
+      "institute": "termination_notice",
+      "variant": "over_10_years",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 28(1)(c)"
+      },
+      "discriminant": "over_10_years",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 12(6)"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude notice indemnity for probationary exit after half period. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "termination_notice_statutory_retirement_zero",
+      "institute": "termination_notice",
+      "variant": "statutory_retirement_zero",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 68(2)"
+      },
+      "discriminant": "statutory_retirement_zero",
+      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No notice for mandatory statutory retirement. Add collected variant test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "termination_notice_up_to_10_years",
+      "institute": "termination_notice",
+      "variant": "up_to_10_years",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 28(1)(b)"
+      },
+      "discriminant": "up_to_10_years",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+    },
+    {
+      "id": "termination_notice_up_to_5_years",
+      "institute": "termination_notice",
+      "variant": "up_to_5_years",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 28(1)(a)"
+      },
+      "discriminant": "up_to_5_years",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+    },
+    {
+      "id": "termination_notice_vertical_part_time",
+      "institute": "termination_notice",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(11)"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Dismissal bands exist; no exact part-time non-reduction test."
+    },
+    {
+      "id": "termination_tfr_salary_increase",
+      "institute": "termination_tfr",
+      "variant": "salary_increase",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 36(1)"
+      },
+      "discriminant": "salary_increase",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Tabellare increases exist; test TFR base reflecting those increases for this CCNL."
+    },
+    {
+      "id": "thirteenth_month_ep_position",
+      "institute": "thirteenth_month",
+      "variant": "ep_position",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 45(3)"
+      },
+      "discriminant": "ep_position",
+      "rule": "ccnl/funzioni-centrali-aran:thirteenth_month (no bundle value/reader)",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EP 13th based on December tabellare, RIA and position. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "thirteenth_month_salary_increase",
+      "institute": "thirteenth_month",
+      "variant": "salary_increase",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 36(1)"
+      },
+      "discriminant": "salary_increase",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 monthly payments are configured; add an exact 2026–27 increased tabellare thirteenth calculation test."
+    },
+    {
+      "id": "travel_allowance_hardship_25_82",
+      "institute": "travel_allowance",
+      "variant": "hardship_25_82",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 82(5)"
+      },
+      "discriminant": "hardship_25_82",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "25.82 EUR daily when food/lodging unavailable in designated operations. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "travel_allowance_hourly",
+      "institute": "travel_allowance",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(1)(h)"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 22.66 per 24h and proportional part hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "travel_allowance_operational_flat_2840",
+      "institute": "travel_allowance",
+      "variant": "operational_flat_2840",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(5)"
+      },
+      "discriminant": "operational_flat_2840",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate alternative operational flat 28.40 per day. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "travel_allowance_reduced_70",
+      "institute": "travel_allowance",
+      "variant": "reduced_70",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(6)"
+      },
+      "discriminant": "reduced_70",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reduce eligible allowance 70% if meals/lodging or voucher reimbursed. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "travel_allowance_statutory_20_60",
+      "institute": "travel_allowance",
+      "variant": "statutory_20_60",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 82(1)(h)"
+      },
+      "discriminant": "statutory_20_60",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Statutorily eligible travel per diem, prorated by hour. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "travel_allowance_statutory_eligible",
+      "institute": "travel_allowance",
+      "variant": "statutory_eligible",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(1)(h)"
+      },
+      "discriminant": "statutory_eligible",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/capability_basis/travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Travel capability exists but eligibility/contractual daily amount is not bundled; add entitlement and exact test."
+    },
+    {
+      "id": "union_contributions_membership_delegated",
+      "institute": "union_contributions",
+      "variant": "membership_delegated",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 11"
+      },
+      "discriminant": "written union delegation and revocation",
+      "rule": "ccnl/funzioni-centrali-aran:union_contributions (no bundle value/reader)",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold member-set quota monthly from written delegation effective following month; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "union_detachment_guarantee",
+      "institute": "union_detachment",
+      "variant": "guarantee",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 11 commi 1-5"
+      },
+      "discriminant": "guarantee",
+      "rule": "ccnl/funzioni-centrali-aran:union_detachment (no bundle value/reader)",
+      "calculation": "union_detachment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement negotiated 60-90% guarantee on prior year eligible fund pay, including pre-2025 detachment cohort. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "union_detachment_part_time",
+      "institute": "union_detachment",
+      "variant": "part_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 11 comma 6"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/funzioni-centrali-aran:union_detachment (no bundle value/reader)",
+      "calculation": "union_detachment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate union detachment guarantee to fraction of detachment. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "violence_leave_days_90",
+      "institute": "violence_leave",
+      "variant": "days_90",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 27(1-4)"
+      },
+      "discriminant": "days_90",
+      "rule": "ccnl/funzioni-centrali-aran:violence_leave (no bundle value/reader)",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 90 workdays over 3 years at maternity salary incl 13th. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "violence_leave_hourly",
+      "institute": "violence_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 27(5)"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/funzioni-centrali-aran:violence_leave (no bundle value/reader)",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Convert hourly violence leave at half preceding-month average hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "welfare_employer_negotiated",
+      "institute": "welfare",
+      "variant": "employer_negotiated",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "employer_negotiated",
+      "rule": "ccnl/funzioni-centrali-aran:welfare (no bundle value/reader)",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer-negotiated welfare benefits where taxable wage benefits are due. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "working_time_reduced_35",
+      "institute": "working_time",
+      "variant": "reduced_35",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 18(1)"
+      },
+      "discriminant": "reduced_35",
+      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only 156 standard divisor exists; reduced-week 35 hours/151 divisor missing; add conditional rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "working_time_weekly_36",
+      "institute": "working_time",
+      "variant": "weekly_36",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 17(1)"
+      },
+      "discriminant": "weekly_36",
+      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "156 divisor implies standard 36-hour week but weekly hours are not explicit; add 36-hour rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 39(2)"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/funzioni-centrali-aran:workplace_injury (no bundle value/reader)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full eligible base and accessory amounts until certified clinical recovery. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+    }
+  ]
 }

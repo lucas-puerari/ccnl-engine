@@ -4492,7 +4492,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "be2fe46e22db366d8ad9906561ba4e72df9c1c7267aba1e06fbca3a2bc63f820",
+    "source_hash": "c42d4ab67f2288a431a2a03d56ccc54512e800a2d8134e65d8baf70e295e3696",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5834,6 +5834,144 @@
             "review_id": "2026-12-04-ai-pubblici-esercizi-fipe-angem-shift-minori"
           }
         }
+      }
+    },
+    "board_prices": {
+      "meal": {
+        "periods": [
+          {
+            "valid_from": "2018-01-01",
+            "valid_until": "2019-01-01",
+            "value": "1.05",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.05 from 2018-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "effective_from": "2018-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              }
+            }
+          },
+          {
+            "valid_from": "2019-01-01",
+            "valid_until": "2020-01-01",
+            "value": "1.25",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.25 from 2019-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              }
+            }
+          },
+          {
+            "valid_from": "2020-01-01",
+            "valid_until": "2021-01-01",
+            "value": "1.45",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.45 from 2020-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "effective_from": "2020-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              }
+            }
+          },
+          {
+            "valid_from": "2021-01-01",
+            "valid_until": null,
+            "value": "1.65",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.65 from 2021-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "effective_from": "2021-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              }
+            }
+          }
+        ]
       }
     }
   },

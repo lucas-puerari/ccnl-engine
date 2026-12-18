@@ -27,6 +27,7 @@ _TABLE = (
 )
 
 
+@pytest.mark.census("funzioni-centrali-aran")
 @pytest.mark.parametrize(("area", "annual"), _TABLE)
 def test_monthly_tabellare_is_the_annual_over_twelve(
     area: str, annual: tuple[str, ...]
