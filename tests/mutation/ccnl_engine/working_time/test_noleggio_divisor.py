@@ -25,6 +25,8 @@ from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent, WeeklyHours
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
+pytestmark = pytest.mark.census("noleggio-autobus-conducente-anav")
+
 
 def _divisor(week: int | None) -> tuple[Decimal, Decimal]:
     hours = None if week is None else WeeklyHours(Decimal(week))

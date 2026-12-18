@@ -1,5 +1,1325 @@
 {
   "schema_version": 1,
   "ccnl_id": "noleggio-autobus-conducente-anav",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_five_day",
+      "institute": "annual_leave",
+      "variant": "five_day",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 30"
+      },
+      "discriminant": "five_day",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/five_day payment and eligibility under Art. 30; collect variant-specific test."
+    },
+    {
+      "id": "annual_leave_six_day",
+      "institute": "annual_leave",
+      "variant": "six_day",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 30"
+      },
+      "discriminant": "six_day",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/six_day payment and eligibility under Art. 30; collect variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice",
+      "institute": "base_salary",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 21"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "base_salary_august_2026",
+      "institute": "base_salary",
+      "variant": "august_2026",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "Variazione del TEC"
+      },
+      "discriminant": "august_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the August 2026 values, but C4 is €915.65 versus €915.66 calculated from the signed €796.26 plus €160×100/134; resolve signed rounding and correct C4, then collect a CCNL-specific August tranche test."
+    },
+    {
+      "id": "base_salary_july_2025",
+      "institute": "base_salary",
+      "variant": "july_2025",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "Variazione del TEC"
+      },
+      "discriminant": "july_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has the July 2025 values, but C4 is €841.03 versus €841.04 calculated from the signed €796.26 plus €60×100/134; resolve signed rounding and correct C4, then collect a CCNL-specific July tranche test."
+    },
+    {
+      "id": "base_salary_levels",
+      "institute": "base_salary",
+      "variant": "levels",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 43"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "base_salary_levels_2023",
+      "institute": "base_salary",
+      "variant": "levels_2023",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Allegato n. 5"
+      },
+      "discriminant": "levels_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "base_salary_tranches_2022",
+      "institute": "base_salary",
+      "variant": "tranches_2022",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 70"
+      },
+      "discriminant": "tranches_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "2022 tranches historical, retained for signed-table audit; test exact 2023 carried-forward values."
+    },
+    {
+      "id": "base_salary_withdrawn_license",
+      "institute": "base_salary",
+      "variant": "withdrawn_license",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 57"
+      },
+      "discriminant": "withdrawn_license",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test base_salary/withdrawn_license under Art. 57; check exact rates and eligibility."
+    },
+    {
+      "id": "board_lodging_domestic",
+      "institute": "board_lodging",
+      "variant": "domestic",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 51"
+      },
+      "discriminant": "domestic",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "board_lodging_foreign",
+      "institute": "board_lodging",
+      "variant": "foreign",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 51"
+      },
+      "discriminant": "foreign",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "board_lodging_housing",
+      "institute": "board_lodging",
+      "variant": "housing",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 52"
+      },
+      "discriminant": "housing",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test board_lodging/housing under Art. 52; check exact rates and eligibility."
+    },
+    {
+      "id": "board_lodging_impiegati",
+      "institute": "board_lodging",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 51"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented travel and meal/lodging costs for impiegati (Art. 51); mobile-only quotas are not this rule; add a contract-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 4"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-specific result award inputs, eligibility and computation; collect a variant-specific test."
+    },
+    {
+      "id": "cash_handling_impiegati",
+      "institute": "cash_handling",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 50"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test cash_handling/impiegati under Art. 50; check exact rates and eligibility."
+    },
+    {
+      "id": "clothing_allowance_replacement",
+      "institute": "clothing_allowance",
+      "variant": "replacement",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 53"
+      },
+      "discriminant": "replacement",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:clothing_allowance",
+      "calculation": "clothing_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test clothing_allowance/replacement under Art. 53; check exact rates and eligibility."
+    },
+    {
+      "id": "company_supplement_agreement",
+      "institute": "company_supplement",
+      "variant": "agreement",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "Trattamento integrativo"
+      },
+      "discriminant": "agreement",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test company_supplement/agreement under Trattamento integrativo; check exact rates and eligibility."
+    },
+    {
+      "id": "company_supplement_apprentice",
+      "institute": "company_supplement",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 21"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-pay percentages 20/30/50 from months 19/25/31; test."
+    },
+    {
+      "id": "company_supplement_no_agreement",
+      "institute": "company_supplement",
+      "variant": "no_agreement",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "Trattamento integrativo"
+      },
+      "discriminant": "no_agreement",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test company_supplement/no_agreement under Trattamento integrativo; check exact rates and eligibility."
+    },
+    {
+      "id": "daily_divisor_general",
+      "institute": "daily_divisor",
+      "variant": "general",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: daily_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "damage_deduction_drivers",
+      "institute": "damage_deduction",
+      "variant": "drivers",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 56"
+      },
+      "discriminant": "drivers",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test damage_deduction/drivers under Art. 56; check exact rates and eligibility."
+    },
+    {
+      "id": "death_benefit_survivors",
+      "institute": "death_benefit",
+      "variant": "survivors",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 42"
+      },
+      "discriminant": "survivors",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:death_benefit",
+      "calculation": "death_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test death_benefit/survivors under Art. 42; compare exact rates and eligibility with signed text."
+    },
+    {
+      "id": "disciplinary_fine_penalty",
+      "institute": "disciplinary_fine",
+      "variant": "penalty",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 58"
+      },
+      "discriminant": "penalty",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_fine/penalty under Art. 58; check exact rates and eligibility."
+    },
+    {
+      "id": "donated_leave_solidarity",
+      "institute": "donated_leave",
+      "variant": "solidarity",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 37"
+      },
+      "discriminant": "solidarity",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:donated_leave",
+      "calculation": "donated_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test donated_leave/solidarity under Art. 37; compare exact rates and eligibility with signed text."
+    },
+    {
+      "id": "downtime_operai",
+      "institute": "downtime",
+      "variant": "operai",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 35"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:downtime",
+      "calculation": "downtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement downtime/operai payment and eligibility under Art. 35; collect variant-specific test."
+    },
+    {
+      "id": "equalisation_element_company",
+      "institute": "equalisation_element",
+      "variant": "company",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 5 ter entitlement for employees without other supplements; collect a specific test."
+    },
+    {
+      "id": "fixed_allowances_edr_2025",
+      "institute": "fixed_allowances",
+      "variant": "edr_2025",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "EDR 2025"
+      },
+      "discriminant": "edr_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "fixed_allowances_quadri",
+      "institute": "fixed_allowances",
+      "variant": "quadri",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 43"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#levels[].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "fourteenth_month_general",
+      "institute": "fourteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 49"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "health_fund_employer",
+      "institute": "health_fund",
+      "variant": "employer",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 67"
+      },
+      "discriminant": "employer",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test health_fund/employer under Art. 67; check exact rates and eligibility."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 44"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test higher_duties/temporary under Art. 44; compare exact rates and eligibility with signed text."
+    },
+    {
+      "id": "hourly_divisor_schedule",
+      "institute": "hourly_divisor",
+      "variant": "schedule",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 26"
+      },
+      "discriminant": "schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/ccnl_engine: hourly_divisor",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_noleggio_divisor.py::test_the_divisor_of_the_week[44-191]"
+      ],
+      "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
+    },
+    {
+      "id": "maternity_leave_mother",
+      "institute": "maternity_leave",
+      "variant": "mother",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 36"
+      },
+      "discriminant": "mother",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity_leave/mother payment and eligibility under Art. 36; collect variant-specific test."
+    },
+    {
+      "id": "meal_voucher_all",
+      "institute": "meal_voucher",
+      "variant": "all",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 50"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test meal_voucher/all under Art. 50; check exact rates and eligibility."
+    },
+    {
+      "id": "night_work_night_guardian",
+      "institute": "night_work",
+      "variant": "night_guardian",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "night_guardian",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "night_work_shift",
+      "institute": "night_work",
+      "variant": "shift",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "overtime_daytime",
+      "institute": "overtime",
+      "variant": "daytime",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "overtime_mobile",
+      "institute": "overtime",
+      "variant": "mobile",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 26"
+      },
+      "discriminant": "mobile",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/mobile payment and eligibility under Art. 26; collect variant-specific test."
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 28"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "overtime_part_time_excess",
+      "institute": "overtime",
+      "variant": "part_time_excess",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 20"
+      },
+      "discriminant": "part_time_excess",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The Art. 28 overtime bands exist (25/50/65/75%) and have an engine path, but no test for ANAV part-time hours exceeding the Art. 20 threshold: collect an exact CCNL-specific part-time excess test including eligibility and rate."
+    },
+    {
+      "id": "overtime_sixth_day",
+      "institute": "overtime",
+      "variant": "sixth_day",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 26"
+      },
+      "discriminant": "sixth_day",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/sixth_day payment and eligibility under Art. 26; collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 31"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/bereavement payment and eligibility under Art. 31; collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 38"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/marriage under Art. 38; compare exact rates and eligibility with signed text."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 33"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/study payment and eligibility under Art. 33; collect variant-specific test."
+    },
+    {
+      "id": "paid_leave_study_exam",
+      "institute": "paid_leave",
+      "variant": "study_exam",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 33"
+      },
+      "discriminant": "study_exam",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/study_exam payment and eligibility under Art. 33; collect variant-specific test."
+    },
+    {
+      "id": "paid_time_off_integrative_substitution",
+      "institute": "paid_time_off",
+      "variant": "integrative_substitution",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "Trattamento integrativo"
+      },
+      "discriminant": "integrative_substitution",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_time_off/integrative_substitution under Trattamento integrativo; check exact rates and eligibility."
+    },
+    {
+      "id": "paid_time_off_rol",
+      "institute": "paid_time_off",
+      "variant": "rol",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 26"
+      },
+      "discriminant": "rol",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/rol payment and eligibility under Art. 26; collect variant-specific test."
+    },
+    {
+      "id": "paid_time_off_rome",
+      "institute": "paid_time_off",
+      "variant": "rome",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 29"
+      },
+      "discriminant": "rome",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/rome payment and eligibility under Art. 29; collect variant-specific test."
+    },
+    {
+      "id": "paid_time_off_suppressed_holidays",
+      "institute": "paid_time_off",
+      "variant": "suppressed_holidays",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 29"
+      },
+      "discriminant": "suppressed_holidays",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/suppressed_holidays payment and eligibility under Art. 29; collect variant-specific test."
+    },
+    {
+      "id": "paid_union_leave_assembly",
+      "institute": "paid_union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 11"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid assembly absence with ten-hour annual cap; test."
+    },
+    {
+      "id": "paid_union_leave_officer",
+      "institute": "paid_union_leave",
+      "variant": "officer",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 8"
+      },
+      "discriminant": "officer",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union leave for officers and annual limits; collect specific test."
+    },
+    {
+      "id": "paid_union_leave_rls",
+      "institute": "paid_union_leave",
+      "variant": "rls",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 10"
+      },
+      "discriminant": "rls",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RLS paid leave by size; collect specific test."
+    },
+    {
+      "id": "paid_union_leave_rsu",
+      "institute": "paid_union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 9"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid leave hours by company size; collect specific test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 36"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "part_time_elastic_elastic",
+      "institute": "part_time_elastic",
+      "variant": "elastic",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 20"
+      },
+      "discriminant": "elastic",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:part_time_elastic",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5% premium on altered elastic-hour scheduling, with notice conditions; test."
+    },
+    {
+      "id": "pension_fund_mandatory",
+      "institute": "pension_fund",
+      "variant": "mandatory",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 66"
+      },
+      "discriminant": "mandatory",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test pension_fund/mandatory under Art. 66; check exact rates and eligibility."
+    },
+    {
+      "id": "pension_fund_voluntary",
+      "institute": "pension_fund",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 66"
+      },
+      "discriminant": "voluntary",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test pension_fund/voluntary under Art. 66; check exact rates and eligibility."
+    },
+    {
+      "id": "probation_pay_impiegati",
+      "institute": "probation_pay",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 18"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:probation_pay",
+      "calculation": "probation_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination during probation: half-month/end-month pay for qualifying impiegati; test."
+    },
+    {
+      "id": "rest_day_shift",
+      "institute": "rest_day",
+      "variant": "shift",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 27"
+      },
+      "discriminant": "shift",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:rest_day",
+      "calculation": "rest_day",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rest_day/shift payment and eligibility under Art. 27; collect variant-specific test."
+    },
+    {
+      "id": "seasonal_allowance_seasonal",
+      "institute": "seasonal_allowance",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 19"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:seasonal_allowance",
+      "calculation": "seasonal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €25.35–33.10 monthly after 27 effective months of seasonal work and cessation on conversion; test."
+    },
+    {
+      "id": "seniority_levels",
+      "institute": "seniority",
+      "variant": "levels",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 47"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_noleggio_anav.py::test_the_increment_starts_in_its_month_with_more_than_15_days_left[hired0-33.10-33.10]"
+      ],
+      "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 21"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice 50% days 1–3, 100% days 4–180 and comporto; test."
+    },
+    {
+      "id": "sickness_missed_control",
+      "institute": "sickness",
+      "variant": "missed_control",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 39"
+      },
+      "discriminant": "missed_control",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test sickness/missed_control under Art. 39; compare exact rates and eligibility with signed text."
+    },
+    {
+      "id": "sickness_operai",
+      "institute": "sickness",
+      "variant": "operai",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 39"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_anav_ordinary.py::test_quadro_and_conductor_have_the_same_net_targets[C2]"
+      ],
+      "remediation": "No remediation: the collected ANAV C2 conductor case checks 100% net for 180 days and 50% thereafter, as in Art. 39 for operai."
+    },
+    {
+      "id": "sickness_ordinary",
+      "institute": "sickness",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 39"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_anav_ordinary.py::test_quadro_and_conductor_have_the_same_net_targets[C2]"
+      ],
+      "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
+    },
+    {
+      "id": "sunday_holiday_rest_day_festival",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_festival",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 29"
+      },
+      "discriminant": "rest_day_festival",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "sunday_holiday_sunday_allowance",
+      "institute": "sunday_holiday",
+      "variant": "sunday_allowance",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 50"
+      },
+      "discriminant": "sunday_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "superminimum_nonabsorbable",
+      "institute": "superminimum",
+      "variant": "nonabsorbable",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 59"
+      },
+      "discriminant": "nonabsorbable",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:superminimum",
+      "calculation": "superminimum",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test superminimum/nonabsorbable under Art. 59; check exact rates and eligibility."
+    },
+    {
+      "id": "supplemental_hours_part_time",
+      "institute": "supplemental_hours",
+      "variant": "part_time",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 20"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:supplemental_hours",
+      "calculation": "supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplement at 10% and 20% annual-hours / 100h cap; test."
+    },
+    {
+      "id": "termination_notice_dismissal",
+      "institute": "termination_notice",
+      "variant": "dismissal",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 40"
+      },
+      "discriminant": "dismissal",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_notice_of_five_ccnls_over_ten_years[noleggio-autobus-conducente-anav-A2-3-0-2026-03-10-2026-06-09]"
+      ],
+      "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 40"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_models.py::test_the_resignation_and_role_bands_of_five_ccnls[noleggio-autobus-conducente-anav-C4-resignation-None-roles1-10-term1]"
+      ],
+      "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
+    },
+    {
+      "id": "termination_tfr_base",
+      "institute": "termination_tfr",
+      "variant": "base",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 41"
+      },
+      "discriminant": "base",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test termination_tfr/base under Art. 41; compare exact rates and eligibility with signed text."
+    },
+    {
+      "id": "termination_tfr_transfer",
+      "institute": "termination_tfr",
+      "variant": "transfer",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 16"
+      },
+      "discriminant": "transfer",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the Art. 16 transfer-of-undertaking TFR liquidation option and test this contract."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 48"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 55"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test transfer_allowance/family under Art. 55; check exact rates and eligibility."
+    },
+    {
+      "id": "transfer_allowance_single",
+      "institute": "transfer_allowance",
+      "variant": "single",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 55"
+      },
+      "discriminant": "single",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test transfer_allowance/single under Art. 55; check exact rates and eligibility."
+    },
+    {
+      "id": "travel_allowance_domestic",
+      "institute": "travel_allowance",
+      "variant": "domestic",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 51"
+      },
+      "discriminant": "domestic",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "travel_allowance_foreign",
+      "institute": "travel_allowance",
+      "variant": "foreign",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 51"
+      },
+      "discriminant": "foreign",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.travel_allowance.quotas",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this variant; collect a variant-specific test validating the cited signed-text values."
+    },
+    {
+      "id": "travel_extra_multi_day",
+      "institute": "travel_extra",
+      "variant": "multi_day",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 26"
+      },
+      "discriminant": "multi_day",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:travel_extra",
+      "calculation": "travel_extra",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_extra/multi_day payment and eligibility under Art. 26; collect variant-specific test."
+    },
+    {
+      "id": "una_tantum_january_2026",
+      "institute": "una_tantum",
+      "variant": "january_2026",
+      "source": {
+        "document_id": "anav-accordo-rinnovo-2025-05-23",
+        "section": "Una Tantum"
+      },
+      "discriminant": "january_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine: una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/una_tantum/test_rules.py::test_anav_pays_the_months_above_fifteen_days_to_the_staff_in_service[hired0-amounts0]"
+      ],
+      "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
+    },
+    {
+      "id": "union_dues_member",
+      "institute": "union_dues",
+      "variant": "member",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 6"
+      },
+      "discriminant": "member",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement delegated 1% minimum union contribution on table pay and contingency including additional months; collect test."
+    },
+    {
+      "id": "violence_leave_inps_advance",
+      "institute": "violence_leave",
+      "variant": "inps_advance",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 65"
+      },
+      "discriminant": "inps_advance",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test violence_leave/inps_advance under Art. 65; check exact rates and eligibility."
+    },
+    {
+      "id": "working_time_mobile_wait",
+      "institute": "working_time",
+      "variant": "mobile_wait",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 26"
+      },
+      "discriminant": "mobile_wait",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement working_time/mobile_wait payment and eligibility under Art. 26; collect variant-specific test."
+    },
+    {
+      "id": "workplace_injury_comporto",
+      "institute": "workplace_injury",
+      "variant": "comporto",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 39"
+      },
+      "discriminant": "comporto",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unlimited injury job protection through clinical recovery, excluded from sickness comporto, and test this contract."
+    },
+    {
+      "id": "workplace_injury_ordinary",
+      "institute": "workplace_injury",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "anav-ccnl-2022-10-06",
+        "section": "Art. 39"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/noleggio-autobus-conducente-anav:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test workplace_injury/ordinary under Art. 39; compare exact rates and eligibility with signed text."
+    }
+  ]
 }

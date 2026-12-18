@@ -17,6 +17,8 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
 from ccnl_engine.sickness.models import SicknessEpisode
 
+pytestmark = pytest.mark.census("noleggio-autobus-conducente-anav")
+
 
 @pytest.mark.parametrize("level", ["Q1", "C2"])
 def test_quadro_and_conductor_have_the_same_net_targets(level: str) -> None:

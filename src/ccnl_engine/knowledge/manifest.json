@@ -4221,7 +4221,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f9798a0a2d0d1de81d30c20fe63fc4bf521a4b08d5355478a265ff4dbdfc42d7",
+      "source_hash": "a1289fa7e8b1b16f51585e1d098276084b87c27a6a71ed566b0faadf3487e875",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/noleggio-autobus-conducente-anav.json.gz",
