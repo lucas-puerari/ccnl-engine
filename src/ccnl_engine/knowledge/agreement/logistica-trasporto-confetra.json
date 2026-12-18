@@ -539,6 +539,7 @@
           ]
         },
         "contribution_base": "tfr_base",
+        "extra_months": false,
         "provenance": {
           "status": "derived",
           "location": {
@@ -557,11 +558,14 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-15T10:01:33Z",
-            "verification_status": "unverified",
-            "effective_from": "2025-01-01"
+            "extraction_timestamp": "2026-12-18T22:30:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-18T22:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-18-ai-logistica-priamo-monthly"
           },
-          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine computes it on the TFR base, which also holds the extra months: the text names the 'retribuzione mensile' and does not say whether the extra months count, hence derived. The TFR shares (1% of the TFR base for the workers employed by 28 April 1993, the legal share after) follow the enrolment."
+          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine computes it on the TFR base of the twelve monthly payments: no contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The TFR base of the month may hold items the clause does not list (the EDR of art. 60 c. 8): a residual difference of cents."
         }
       }
     ],
@@ -569,7 +573,9 @@
       {
         "code": "sanilog",
         "description": "Sanilog, assistenza sanitaria integrativa, Art. 51",
+        "excludes_probation": true,
         "permanent_only": true,
+        "apprentices_permanent": true,
         "employer": {
           "annual": {
             "periods": [
@@ -597,22 +603,22 @@
             "section": "Art. 51 cc. 2-3, 5 - Sanilog",
             "quote": "Hanno diritto all’erogazione delle prestazioni sanitarie di Sanilog tutti i lavoratori non in prova ai quali si applica il presente contratto in dipendenza di un rapporto di lavoro a tempo indeterminato ivi compreso l’apprendistato [...] il cui importo è di 120 euro annuali a decorrere dall’1 luglio 2011 per ciascun lavoratore (al netto del contributo di solidarietà INPS attualmente stabilito al 10% [...]) [...] incrementata, a partire dal 1° gennaio 2022, di 30 euro annuali."
           },
-          "transformation": "EUR 150 a year from the employer only for each permanent worker, apprentices included, charged a twelfth a month, with the 10% INPS solidarity contribution. The probation is not modelled (the share is due from the start); the CCNL grants no alternative element: an employer that does not pay answers for the lost benefits (c. 5).",
+          "transformation": "EUR 150 a year from the employer only for each permanent worker, apprentices included, charged a twelfth a month, with the 10% INPS solidarity contribution. The months of the probation are left out: c. 2 covers 'tutti i lavoratori non in prova' and c. 3 funds each of them; the CCNL grants no alternative element: an employer that does not pay answers for the lost benefits (c. 5).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T19:00:00Z",
-            "effective_from": "2025-01-01",
+            "extraction_timestamp": "2026-12-19T00:10:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T19:00:00Z",
+            "verified_at": "2026-12-19T00:10:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-05-ai-contractual-funds"
+            "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
           }
         }
       },
       {
         "code": "ebilog",
         "description": "Ebilog, ente bilaterale nazionale, Art. 52",
+        "excludes_probation": true,
         "employer": {
           "monthly": {
             "periods": [
@@ -661,16 +667,15 @@
             "section": "Art. 52 cc. 2-3 - Ebilog",
             "quote": "specifica contribuzione mensile (riferita a 12 mensilità) di 2 euro a carico delle imprese per ciascun lavoratore in forza, non in prova, e di 0,50 euro a carico dei lavoratori [...] incrementata, a partire dal 1° gennaio 2022, di 1,5 euro a solo carico aziendale. [...] non versano il relativo contributo all’Ente Bilaterale (2 euro, incrementati a 3,5 euro [...]) [...] (EAR, “elemento aggiuntivo della retribuzione”) pari ad Euro 8 mensili per dodici mensilità."
           },
-          "transformation": "EUR 3.50 a month from the employer and 0.50 from the worker, on 12 months, for each worker in force; an employer outside the signatory associations that does not pay owes the worker an EAR of EUR 8 a month on 12 months. The EAR is kept out of the TFR: Art. 37 c. 2 (p. 54) lists 'tassativamente' the elements of the TFR base, and the EAR is not among them.",
+          "transformation": "Not due for a month within the probation: c. 2, 'per ciascun lavoratore in forza, non in prova'. EUR 3.50 a month from the employer and 0.50 from the worker, on 12 months, for each worker in force; an employer outside the signatory associations that does not pay owes the worker an EAR of EUR 8 a month on 12 months. The EAR is kept out of the TFR: Art. 37 c. 2 (p. 54) lists 'tassativamente' the elements of the TFR base, and the EAR is not among them.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T19:00:00Z",
-            "effective_from": "2025-01-01",
+            "extraction_timestamp": "2026-12-19T00:10:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T19:00:00Z",
+            "verified_at": "2026-12-19T00:10:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-05-ai-contractual-funds"
+            "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
           }
         }
       }
@@ -3118,7 +3123,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "099a6099e1cecadaf029b9cdec34311c215b1fe14070d2208a5ae7b54b9d5b8f",
+    "source_hash": "4a1d42443997a3f90e733ff99bd98a17361f15e9d816299ca4bc5ab6962f81eb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3451,6 +3456,94 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-17T10:11:39Z",
               "review_id": "2026-10-17-ai-supplementary"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Ore spostate per clausola elastica (art. 56 c. 13), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "70",
+              "section": "Art. 56 cc. 7, 8, 8 bis and 13, clausole elastiche",
+              "quote": "13. Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 15% comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "Hours moved under an elastic clause (cc. 7 and 8 bis) are already in the monthly pay: they take the 15% premium alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Ore aggiunte per clausola elastica (art. 56 c. 13), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "70",
+              "section": "Art. 56 cc. 7, 8, 8 bis and 13, clausole elastiche",
+              "quote": "13. Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 15% comprensivo dell'incidenza degli istituti contrattuali e legali."
+            },
+            "transformation": "Hours added under an elastic clause (cc. 8 and 8 bis) are paid at the hourly quota of the retribuzione globale plus 15%, the incidence of the other institutes included.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T23:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-logistica-part-time"
             }
           }
         }
@@ -4861,6 +4954,44 @@
           }
         },
         "advanced": true,
+        "carenza_rate": "1",
+        "net_basis": false,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 241,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 151,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 361,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
         "provenance": {
           "status": "verified",
           "location": {
@@ -4871,20 +5002,85 @@
               "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
               "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
             },
-            "page": "89",
-            "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9–10",
-            "quote": "In caso di infortunio sul lavoro all’azienda che non si avvalga del sistema di compensazione diretta con l’Istituto assicuratore, è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta, ovvero al momento della liquidazione da parte dell’Istituto assicuratore."
+            "page": "88-89",
+            "section": "Parte speciale, sezione prima, Art. 63, lettera B), commi 5 bis, 9-10, and lettera A) c. 12",
+            "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A)."
           },
-          "transformation": "Section-one employer advances INAIL indemnity; recovery is conditional. No permanent-only restriction. Injury target and duration vary by seniority under Art. 63(B)(5 bis) and (A)(12).",
+          "transformation": "Section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240); 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. The employer advances the INAIL indemnity and may recover it (B c. 10). Section two (art. 77) and the cooperative section are not modelled here.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-18T21:00:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_at": "2026-12-18T21:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-logistica-trasporto-confetra-insured-absence"
+            "review_id": "2026-12-18-ai-logistica-staff-injury"
+          }
+        }
+      },
+      "legacy_section_injury": {
+        "advanced": true,
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione, testo unico (25 September 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "95-96",
+            "section": "Parte speciale, Sezione seconda, Art. 77 cc. 8, 11",
+            "quote": "Nel caso di infortunio sul lavoro, l'azienda integrerà per tutti i lavoratori il trattamento erogato dall'istituto assicuratore fino al cento per cento della retribuzione netta di fatto, dal primo giorno fino alla guarigione clinica"
+          },
+          "transformation": "Art. 77 c. 8 covers 'tutti i lavoratori' of a Sezione seconda employer, staff and travelling alike. Section two (an employer of the legacy section, EmployerProfile.legacy_section_applicable): pay the statutory waiting days in full and integrate INAIL to 100% of actual net pay from the first day after the injury until clinical recovery; advance the insurer share under c. 11 (art. 77 c. 8 and 11).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-18T23:55:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-18T23:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-18-ai-logistica-staff-injury"
+          }
+        },
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "requires_legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione, testo unico (25 September 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "92-93",
+              "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
+              "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
+            },
+            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-09T23:30:20Z",
+              "verified_at": "2026-11-09T23:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "review_id": "2026-11-10-ai-travelling-injury-holiday"
+            }
           }
         }
       }
@@ -5867,6 +6063,97 @@
           "Arts. 18 c. 1 and 19 c. 2 (pp. 41-42): the tredicesima on 16 December and the quattordicesima by 10 July confirmed.",
           "Arts. 24, 9 c. 14, 14 and 61 c. 3 (pp. 28, 40, 45, 86): 22 days of ferie (26 on six days), the month credited over 15 days, the half-day rounding, 40 hours of ROL, four ex festività, the 1/22, 1/26 and 1/168 bases confirmed. The permits lapse at the end of their year and are paid 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo': the engine pays them with the April pay at its rate, which exceeds the December rate when the minimum rises in January (coverage note).",
           "EDR of 18 May 2021 (pp. 82-83): the amount of every level, 13 months and no incidence on the contractual institutes confirmed; it stays in the TFR base (art. 37 c. 2, p. 54). Level 6J ends on 1 January 2026 (art. 10, 'passerà al 6° livello'), so its EDR ends with it."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-staff-injury",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 63 A c. 7-14 and B c. 5 bis-10 (pp. 87-89) and art. 77 c. 8 and 11 (pp. 95-96) of the signed consolidated text of 25 September 2025, read on the page images: the work injury of the staff.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.legacy_section_injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The staff injury rule carried no top-up: an injured worker of section one got INAIL alone, against B c. 5 bis (the total treatment of A c. 12). Added the seniority bands of the travelling bundle.",
+          "A staff worker of a Sezione seconda employer had no art. 77 rule: added legacy_section_injury, INAIL topped up to 100% of the net pay until recovery, as for the travelling staff.",
+          "Open: A c. 14 tops up only against the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity, ratei of the extra months included, with no gross-up, and does not offset the ratei part against the extra months. The monthly top-up and the extra months therefore differ from the text."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-sanilog-apprentices",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 51 and 52 of the signed consolidated text of 25 September 2025 (pp. 64-65), read on the page images: Sanilog, Ebilog and the EAR.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[sanilog]",
+          "parameters.health_funds[ebilog]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sanilog left the apprentices out: art. 51 c. 2 covers the permanent workers 'ivi compreso l'apprendistato'.",
+          "Sanilog and Ebilog were charged in the probation: art. 51 c. 2 covers the workers 'non in prova' and art. 52 c. 2 funds Ebilog 'per ciascun lavoratore in forza, non in prova'."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-priamo-monthly",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 50 (Previdenza complementare, pp. 63-64) of the signed consolidated text of 25 September 2025, read on the page images: the base of the Priamo contributions.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.pension_funds[PRIAMO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Priamo was charged on the 13th and the 14th too: the 1% of each party is 'calcolato sugli elementi della retribuzione mensile', so the extra months now pay none.",
+          "Open: the engine reads the TFR base of the month, which may hold items the clause does not list (the EDR of art. 60 c. 8): a residual difference of cents."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-part-time",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The 15% of the elastic clauses (art. 56 c. 13) was not encoded: an elastic hour had no band and the run asked the caller for the rate. Added for moved hours (premium alone) and added hours (hour plus 15%)."
         ]
       }
     ],

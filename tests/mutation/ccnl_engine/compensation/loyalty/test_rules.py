@@ -353,6 +353,7 @@ def test_manual_milestone_without_hourly_divisor_pays_nothing(
     assert loyalty_premium(cast("RunContext", ctx)).amount == 0
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 def test_cna_agreement_anniversary_is_posted_only_for_clerical_worker() -> None:
     """A 20-year hire anniversary pays one run-chain monthly award, not zero."""
 
