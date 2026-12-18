@@ -389,6 +389,7 @@ def test_the_complete_ccnls() -> None:
         "legno-arredamento-federlegno",
         "logistica-trasporto-confetra",
         "logistica-trasporto-confetra-viaggiante",
+        "marittimi-industria-armatoriale",
         "metalmeccanico-artigianato",
         "metalmeccanico-confapi",
         "metalmeccanico-federmeccanica",
