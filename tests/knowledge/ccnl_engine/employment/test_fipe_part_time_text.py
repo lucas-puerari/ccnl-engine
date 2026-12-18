@@ -1,0 +1,78 @@
+"""FIPE art. 79 c. 5 (CCNL 8 February 2018, PDF p. 80) for part-time workers.
+
+"il conguaglio relativo alla tredicesima mensilità, alla quattordicesima
+mensilità, alla retribuzione del periodo di ferie ed al trattamento di fine
+rapporto avverrà, in via forfetaria, applicando al compenso per il lavoro
+supplementare la maggiorazione percentuale del trenta per cento."  The
+renewal of 5 June 2024 (p. 14) adds only c. 6.  Level 4, 20 of 40 hours,
+March 2026: the hour is 1,652.69 / 172 (art. 160) = 9.6087; two
+supplementary hours with 30% = 24.98.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+)
+
+_HIRED = date(2025, 1, 1)
+
+
+def _supplementary_pay(hours: str) -> list[Decimal]:
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="pubblici-esercizi-fipe-angem",
+                level_code="4",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                weekly_hours=WeeklyHours(Decimal(20)),
+                full_time_weekly_hours=WeeklyHours(Decimal(40)),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(
+                events=(
+                    OvertimeEvent(
+                        date(2026, 3, 10),
+                        Decimal(hours),
+                        kind=OvertimeKind.SUPPLEMENTARY,
+                    ),
+                )
+            ),
+        )
+    )
+    return [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")]
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize(("hours", "amount"), [("2", "24.98"), ("5", "62.46")])
+def test_supplementary_hours_carry_the_flat_thirty_percent(
+    hours: str, amount: str
+) -> None:
+    """The hour at the full-time hourly pay, plus 30% for the deferred items."""
+    assert _supplementary_pay(hours) == [Decimal(amount)]

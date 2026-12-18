@@ -1390,9 +1390,12 @@
       "discriminant": "supplementary_ratei",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Supplementary hours: 30% flat conguaglio for thirteenth, fourteenth, holiday pay and TFR. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-24.98]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.46]"
+      ],
+      "remediation": "Recheck the linked tests against art. 79 c. 5 when the text changes"
     },
     {
       "id": "part_time_weekend",
