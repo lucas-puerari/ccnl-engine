@@ -57,6 +57,7 @@ def _rotation(result: PeriodResult) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 @pytest.mark.parametrize(
     ("roles", "expected"),
     [

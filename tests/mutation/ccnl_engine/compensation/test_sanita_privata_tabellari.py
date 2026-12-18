@@ -28,6 +28,7 @@ _TABLE = (
 )
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 @pytest.mark.parametrize(("position", "annual", "monthly"), _TABLE)
 def test_monthly_tabellare_from_july_2020_still_in_2026(
     position: str, annual: str, monthly: str
