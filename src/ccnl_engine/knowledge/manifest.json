@@ -3621,7 +3621,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "af2272867a7fc651787d00bf2995f956cba417d24d8eb84b9b3299a8ea908fae",
+      "source_hash": "904fb51224ce750e7afeeeefad18cea9c6c5e73576e0d400fe83592ae21b72ac",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/funzioni-centrali-aran.json.gz",
