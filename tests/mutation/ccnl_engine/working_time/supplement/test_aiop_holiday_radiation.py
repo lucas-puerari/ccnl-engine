@@ -71,6 +71,7 @@ def _turn(kind: HolidayWorkKind, service: str | None, day: int = 25) -> PeriodRe
     return _run(12, (event,))
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 @pytest.mark.parametrize(
     ("kind", "service", "day", "amount", "status"),
     [
@@ -128,6 +129,7 @@ def test_a_turn_without_its_share_of_the_shift_is_rejected() -> None:
         _turn(_REST, None)
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 def test_radiation_risk_is_a_monthly_twelfth_of_the_year() -> None:
     """103.29 a month to the role, nothing without it."""
     with_role = _run(7, roles=_RADIATION)

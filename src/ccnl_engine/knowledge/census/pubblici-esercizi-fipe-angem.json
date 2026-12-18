@@ -331,9 +331,9 @@
       "discriminant": "third_elements",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/third_elements per Articolo 165, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 165 c. 1 (PDF pp. 120-121) names as trattamento salariale integrativo 'l'eventuale terzo elemento provinciale e/o l'eventuale terzo elemento aziendale in atto' of art. 55 of the CCNL of 19 October 1973: an amount set by provincial or company agreements, none in the national text, and c. 2 leaves out the alberghi diurni and the stabilimenti balneari. The caller states the element in force as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
     },
     {
       "id": "bilateral_funds_nonpayment_indemnity",
@@ -838,9 +838,12 @@
       "discriminant": "november_fourth",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_pay",
       "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test holiday_pay/november_fourth with article 133 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-the-fourth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_november_fourth_text.py::test_the_fourth_of_november_on_the_rest_day[rest-on-another-day]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "holiday_pay_rest_day",
@@ -953,9 +956,9 @@
       "discriminant": "election_officers",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement leave/election_officers per Articolo 140, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 140 cc. 1-2 (PDF p. 107), restating art. 11 of law 53/1990: the days of absence 'sono considerati, a tutti gli effetti, giorni di attività lavorativa': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as Turismo arts. 133-134)"
     },
     {
       "id": "leave_ex_festivita",
@@ -1232,9 +1235,9 @@
       "discriminant": "night_worker_23_to_24",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test night_work/night_worker_23_to_24 with article 123 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 123 c. 2 (PDF p. 98): 'Per i lavoratori notturni, le maggiorazioni per lavoro notturno sono applicate per le ore di lavoro svolte dalle ore 23:00 alle ore 6:00': the rate is the 25% of art. 124 (band FIPE_NOTTURNO); the clause only widens which hours are night hours for a night worker. The caller states the night hours of each NightShiftEvent (the engine reads no clock times), so a night worker's hour from 23 to 24 is posted as a night hour and pays the same band: nothing of its own to compute"
     },
     {
       "id": "night_work_ordinary",
@@ -1342,9 +1345,11 @@
       "discriminant": "paid_daily_breaks",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/paid_daily_breaks per Articolo 202, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_nursing_text.py::test_the_daily_rests_of_art_202"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
     {
       "id": "parental_leave_renewal_indemnity",
@@ -1372,9 +1377,9 @@
       "discriminant": "elastic_annual_indemnity",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Alternative to elastic 1.5% premiums: annual indemnity at least €120 in monthly instalments. Implement and collect a variant-specific test."
+      "remediation": "Art. 83 c. 2 (PDF p. 82): 'in alternativa alle maggiorazioni dell'1,5%' the parties 'possono concordare un'indennità annuale in ogni caso pari ad almeno 120 euro', paid in monthly quotas: an amount set by an individual agreement, not by the CCNL. The 1.5% of art. 82 c. 6 is the default the engine pays; where the parties chose the indemnity, the caller states its monthly quota as an IndividualElement and posts no ELASTIC_PLACEMENT hours (maintainer decision of 2026-12-06, general criteria: options pay by default, rare cases through the closest existing input)"
     },
     {
       "id": "part_time_elastic_hours",
@@ -1387,9 +1392,12 @@
       "discriminant": "elastic_hours",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for part_time/elastic_hours; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[moved]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_elastic_clause_hours[added]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 82-83 when the text changes"
     },
     {
       "id": "part_time_supplementary_ratei",
@@ -1402,9 +1410,12 @@
       "discriminant": "supplementary_ratei",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Supplementary hours: 30% flat conguaglio for thirteenth, fourteenth, holiday pay and TFR. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[2-24.98]",
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_supplementary_hours_carry_the_flat_thirty_percent[5-62.46]"
+      ],
+      "remediation": "Recheck the linked tests against art. 79 c. 5 when the text changes"
     },
     {
       "id": "part_time_weekend",
@@ -1760,9 +1771,11 @@
       "discriminant": "tfr",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
       "calculation": "termination_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for termination_pay/tfr; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_fipe_tfr_text.py::test_the_month_accrues_the_tfr_of_law_297"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
     {
       "id": "thirteenth_month_all",

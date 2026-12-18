@@ -7,6 +7,8 @@ Legacoopsociali consolidated text, PDF pp. 84, 93, 109-111, sha256
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -45,6 +47,7 @@ def _month(
     return {item.item_id: item.amount for item in result.pay_items}
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_february_2026_fixed_elements_are_paid_only_to_eligible_roles() -> None:
     """D2 1727.83 + nurse 154.94 + stay 77.47 + assignment 50 + cash 30.99 = 2041.23."""
     roles = frozenset({
