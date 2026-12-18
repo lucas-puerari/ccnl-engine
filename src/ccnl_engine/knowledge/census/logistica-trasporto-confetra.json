@@ -1373,9 +1373,11 @@
       "discriminant": "warehouse_mission_per_diem",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section",
       "calculation": "src/ccnl_engine: travel_expenses",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.legacy_section: match all amounts, scope and dates against text 0 p. 96; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_mission_of_section_two"
+      ],
+      "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
     {
       "id": "union_dues_one_percent_extra_months",
