@@ -154,8 +154,9 @@ def test_negative_hours_are_refused() -> None:
 
 
 def test_without_a_period_the_terms_state_nothing() -> None:
-    """No employment period: no end, cause, ground or training."""
+    """No employment period: no end, cause, ground or training, no parent."""
     terms = _period_terms(None)
 
+    assert terms.pop("protected_parent") is False
     assert set(terms.values()) == {None}
     assert "training_hours" in terms

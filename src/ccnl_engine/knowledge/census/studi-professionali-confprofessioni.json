@@ -1648,9 +1648,11 @@
       "discriminant": "parental_resignation",
       "rule": "ccnl/studi-professionali-confprofessioni:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay in lieu for qualifying resignation during maternity/paternity protected period."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[studi-professionali-confprofessioni]"
+      ],
+      "remediation": "Recheck the resignation in the protected period of a parent (EmploymentPeriod.naspi_case protected_maternity: dismissal notice paid, none owed, D.Lgs. 151/2001 art. 55) at the next renewal"
     },
     {
       "id": "termination_notice_part_time",

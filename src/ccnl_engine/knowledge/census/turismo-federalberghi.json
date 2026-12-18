@@ -1366,9 +1366,11 @@
       "discriminant": "father_notice_indemnity",
       "rule": "ccnl/turismo-federalberghi:parental_resignation",
       "calculation": "parental_resignation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "On protected-period resignation recognize father/other adoptive parent TFR and substitute notice pay under stated conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_employer_pays_the_notice_of_a_dismissal"
+      ],
+      "remediation": "Recheck the protected-period resignation (EmploymentPeriod.naspi_case protected_maternity, also for the father who took paternity leave and the adoptive parent) against art. 178 c. 5 and D.Lgs. 151/2001 art. 55 at the next renewal"
     },
     {
       "id": "part_time_additional_hours",

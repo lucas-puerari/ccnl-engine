@@ -3726,9 +3726,11 @@
       "discriminant": "y18_hotel_maternity_resignation",
       "rule": "ccnl/turismo-confesercenti:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/2018_hotel_maternity_resignation per 2018 hotel art. 178 maternal resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[turismo-confesercenti]"
+      ],
+      "remediation": "Recheck the resignation in the protected period of a parent (EmploymentPeriod.naspi_case protected_maternity: dismissal notice paid, none owed, D.Lgs. 151/2001 art. 55) at the next renewal"
     },
     {
       "id": "termination_notice_y18_maternity_resignation_indemnity",
@@ -3741,9 +3743,11 @@
       "discriminant": "y18_maternity_resignation_indemnity",
       "rule": "ccnl/turismo-confesercenti:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/2018_maternity_resignation_indemnity per 2018 art. 178 maternal resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[turismo-confesercenti]"
+      ],
+      "remediation": "Recheck the resignation in the protected period of a parent (EmploymentPeriod.naspi_case protected_maternity: dismissal notice paid, none owed, D.Lgs. 151/2001 art. 55) at the next renewal"
     },
     {
       "id": "termination_notice_y18_travel_employer_early_release",
@@ -3771,9 +3775,11 @@
       "discriminant": "y18_travel_maternity_resignation",
       "rule": "ccnl/turismo-confesercenti:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/2018_travel_maternity_resignation per 2018 travel art. 178 maternal resignation, including eligibility, rates and proportionality; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[turismo-confesercenti]"
+      ],
+      "remediation": "Recheck the resignation in the protected period of a parent (EmploymentPeriod.naspi_case protected_maternity: dismissal notice paid, none owed, D.Lgs. 151/2001 art. 55) at the next renewal"
     },
     {
       "id": "termination_tfr_motorway_concession_advance_on_transfer",
