@@ -61,7 +61,9 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown term: a fixed-term contract ended early under a CCNL that "
         "pays the pay left to the term (Turismo art. 211, Pubblici esercizi "
-        "arts. 96-97) has a missing_fact term_ends_on blocker; other runs do "
-        "not read it",
+        "arts. 96-97) has a missing_fact term_ends_on blocker; a fixed-term "
+        "worker of a seasonal business whose pay the CCNL raises by the length "
+        "of the engagement (Pubblici esercizi art. 95) raises "
+        "MissingRequiredFactError; other runs do not read it",
     ),
 }

@@ -103,8 +103,10 @@ class FixedTerm:
         term_ends_on: Last day of the term agreed in the contract ("termine
             del periodo di ingaggio"), for a CCNL that pays the remaining
             pay of a contract ended before it (Turismo art. 211, Pubblici
-            esercizi arts. 96-97).  ``None`` means not known: the run of
-            such an end has a ``missing_fact`` blocker.
+            esercizi arts. 96-97), or raises the pay by the length of the
+            engagement (Pubblici esercizi art. 95).  ``None`` means not
+            known: the run of such an end has a ``missing_fact`` blocker,
+            a run of such a raise raises ``MissingRequiredFactError``.
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not

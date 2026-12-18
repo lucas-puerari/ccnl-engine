@@ -842,6 +842,48 @@
         }
       }
     },
+    "seasonal_supplement": {
+      "bands": [
+        {
+          "up_to_months": 1,
+          "rate": "0.20"
+        },
+        {
+          "up_to_months": 2,
+          "rate": "0.15"
+        },
+        {
+          "up_to_months": null,
+          "rate": "0.08"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "87",
+          "section": "Titolo IV, Capo IV, Art. 95 c. 1 - Maggiorazione contratti a termine in aziende di stagione",
+          "quote": "(1) Ferme restando le condizioni di miglior favore in atto per effetto degli Accordi Integrativi provinciali, il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata del: - 20 per cento per ingaggio fino ad un mese; - 15 per cento per ingaggio fino a due mesi; - 8 per cento per ingaggio oltre i due mesi fino alla fine della stagione."
+        },
+        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial agreement is not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement"
+        }
+      }
+    },
     "employer_options": {
       "guarantee_element": {
         "choices": [
@@ -4525,7 +4567,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "68be12a3b539abe79a4a09b0acb2ebb311e4ae10e16eb1ce7234cd12d00b71be",
+    "source_hash": "c975d168b5c0f71939056a71b74dd395c0121472e7430e3cb236e6ca3f3f1596",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6755,6 +6797,27 @@
         ],
         "findings": [
           "Art. 89 c. 1 (PDF p. 85) defines the aziende di stagione as those with one or more periods of closing to the public in the year."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The supplement of the fixed-term pay in a seasonal business, art. 95",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seasonal_supplement"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 95 c. 1 (PDF p. 87), read on the page text, raises the pay of the fixed-term staff of a seasonal public establishment by 20% for an engagement up to one month, 15% up to two months and 8% beyond, provincial agreements more favourable kept; the 2024 renewal does not replace it."
         ]
       }
     ],

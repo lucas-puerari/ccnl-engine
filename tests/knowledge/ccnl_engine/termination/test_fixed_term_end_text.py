@@ -26,8 +26,11 @@ September: one month (16 August - 15 September) and 15 days, 1 + 15/30 =
   2,967.4575, EUR 2,967.46.
 - Pubblici esercizi: paga base of level 4 from June 2026 EUR 1,692.69
   (accordo integrativo of 26 June 2024, art. 161); 1,692.69 x 14 / 12 =
-  1,974.805; x 1.5 = 2,962.2075, EUR 2,962.21; the half of art. 96,
-  1,481.10375, EUR 1,481.10.
+  1,974.805; x 1.5 = 2,962.2075, EUR 2,962.21.  The seasonal business of
+  art. 96 also raises the pay of a contract of four months by 8% (art. 95):
+  1,692.69 x 8% = 135.4152, EUR 135.42; (1,692.69 + 135.42) x 14 / 12 =
+  2,132.795; x 1.5 = 3,199.1925; the half of art. 96, 1,599.59625, EUR
+  1,599.60.
 """
 
 from __future__ import annotations
@@ -155,11 +158,11 @@ def test_fipe_pays_the_term_left_on_an_unjustified_early_end() -> None:
 @pytest.mark.parametrize(
     ("ground", "business", "expected"),
     [
-        (DismissalGround.CLOSURE, "seasonal", ("fixed_term_end_indemnity_due", "1481.10")),
+        (DismissalGround.CLOSURE, "seasonal", ("fixed_term_end_indemnity_due", "1599.60")),
         (
             DismissalGround.JUSTIFIED_REASON,
             "seasonal",
-            ("fixed_term_end_indemnity_due", "1481.10"),
+            ("fixed_term_end_indemnity_due", "1599.60"),
         ),
         (DismissalGround.CLOSURE, "ordinary", ("fixed_term_end_not_owed", "0")),
         (None, "seasonal", ("fixed_term_end_not_owed", "0")),
