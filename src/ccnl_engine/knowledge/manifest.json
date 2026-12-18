@@ -2641,7 +2641,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6aa0b271d85ae55dde53f98959f20cd1d63260f23aabcfa6e525bd482baf344d",
+      "source_hash": "f70330401840800c03ecb15efab2929252f4692d9f80cc4120ec6a7260c3b4e5",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autoferrotranvieri-internavigatori.json.gz",
