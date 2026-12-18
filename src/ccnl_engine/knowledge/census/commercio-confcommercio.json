@@ -269,9 +269,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:board_lodging",
       "calculation": "board_lodging",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 183; Art. 186 and confirm the reading for all"
+      "remediation": "Arts. 183 and 186 (PDF pp. 202-204) refund board and lodging 'a piè di lista' in place of the diaria, and the rent lost on a transfer: refunds of costs the worker bore, not pay; the diaria itself is travel_allowance_all"
     },
     {
       "id": "board_lodging_conviventi",
@@ -719,9 +719,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:meal_indennity",
       "calculation": "meal_indennity",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 183 and confirm the reading for all"
+      "remediation": "Art. 183 (PDF p. 202) has no meal allowance of its own: the meals of a mission are in the diaria (travel_allowance_all) or refunded 'a piè di lista', a refund of a cost, not pay"
     },
     {
       "id": "night_work_agenti_immobiliari",
@@ -1644,8 +1644,13 @@
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 146; Art. 166; Art. 183; Art. 186; Art. 187; Appendice 3 – Avviso comune Società Europea – Art. 10; Appendice 3 – A and confirm the reading for all"
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[habitual]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[long-no-night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[night-away]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[no-night]"
+      ],
+      "remediation": "Art. 183 diaria and its discounts are tested. Open: art. 186 b) 4, the transfer diaria owed also 'per ciascun convivente a carico; per i figli conviventi a carico la diaria è ridotta a tre quinti', needs the dependants moved with the worker (the event has no such field). Arts. 146, 166 and 187 and Appendice 3 owe refunds of costs, not pay"
     },
     {
       "id": "travel_allowance_lavoro_agile",
@@ -1721,9 +1726,21 @@
       "discriminant": "the trasporto merci clauses of the text",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 184; Art. 185 for trasporto merci and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[under-9]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[9]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[11]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[past-11]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[16]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[past-16]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_goods_driver_is_paid_by_the_hours_away[24]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_furniture_fitter_is_paid_seventy_percent[overnight]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_the_furniture_fitter_is_paid_seventy_percent[day-trip]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_a_worker_of_neither_role_keeps_the_diaria_of_art_183",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_goods_transport_text.py::test_unknown_roles_take_the_diaria_of_art_183_with_a_notice"
+      ],
+      "remediation": "Recheck the linked tests against arts. 184 and 185 when the text changes"
     },
     {
       "id": "una_tantum_all",
