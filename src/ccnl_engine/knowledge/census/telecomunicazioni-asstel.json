@@ -1,5 +1,2616 @@
 {
   "schema_version": 1,
   "ccnl_id": "telecomunicazioni-asstel",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_accrued_months",
+      "institute": "annual_leave",
+      "variant": "accrued_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31"
+      },
+      "discriminant": "accrued_months",
+      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/accrued_months per Art. 31 page 84; collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_donated",
+      "institute": "annual_leave",
+      "variant": "donated",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31"
+      },
+      "discriminant": "donated",
+      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/donated per Art. 31 page 86; collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_four_weeks",
+      "institute": "annual_leave",
+      "variant": "four_weeks",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31"
+      },
+      "discriminant": "four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "annual_leave_illness_interrupt",
+      "institute": "annual_leave",
+      "variant": "illness_interrupt",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31"
+      },
+      "discriminant": "illness_interrupt",
+      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/illness_interrupt per Art. 31 page 85; collect a variant-specific test."
+    },
+    {
+      "id": "annual_leave_over_ten_years",
+      "institute": "annual_leave",
+      "variant": "over_ten_years",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31"
+      },
+      "discriminant": "over_ten_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31"
+      },
+      "discriminant": "termination_payout",
+      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/termination_payout per Art. 31 page 84; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_first_18_months",
+      "institute": "base_salary",
+      "variant": "apprentice_first_18_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 comma 12"
+      },
+      "discriminant": "apprentice_first_18_months",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice pay two bands below final level for first 18 months. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_graduate_30_months",
+      "institute": "base_salary",
+      "variant": "apprentice_graduate_30_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 comma 12"
+      },
+      "discriminant": "apprentice_graduate_30_months",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement graduate promotion to final band after 30 months. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_second_18_months",
+      "institute": "base_salary",
+      "variant": "apprentice_second_18_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 comma 12"
+      },
+      "discriminant": "apprentice_second_18_months",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice pay one band below final level for second 18 months. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_area_a",
+      "institute": "base_salary",
+      "variant": "area_a",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area A"
+      },
+      "discriminant": "area_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[0:2].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_b",
+      "institute": "base_salary",
+      "variant": "area_b",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area B"
+      },
+      "discriminant": "area_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[2:4].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_b_second_band",
+      "institute": "base_salary",
+      "variant": "area_b_second_band",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area B fascia 2"
+      },
+      "discriminant": "area_b_second_band",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[3].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_c",
+      "institute": "base_salary",
+      "variant": "area_c",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area C"
+      },
+      "discriminant": "area_c",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[4:8].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_c_fourth_band",
+      "institute": "base_salary",
+      "variant": "area_c_fourth_band",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area C fascia 4"
+      },
+      "discriminant": "area_c_fourth_band",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[7].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_c_second_band",
+      "institute": "base_salary",
+      "variant": "area_c_second_band",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area C fascia 2"
+      },
+      "discriminant": "area_c_second_band",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[5].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_c_third_band",
+      "institute": "base_salary",
+      "variant": "area_c_third_band",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area C fascia 3"
+      },
+      "discriminant": "area_c_third_band",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[6].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_area_d_quadri",
+      "institute": "base_salary",
+      "variant": "area_d_quadri",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area D fascia 1"
+      },
+      "discriminant": "area_d_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[8].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_crm_bpo_appalto_b2_floor",
+      "institute": "base_salary",
+      "variant": "crm_bpo_appalto_b2_floor",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 3 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_appalto_b2_floor",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_appalto_b2_floor per Art. 3 Parte speciale CRM/BPO page 135; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_b1",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_b1",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_b1",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_b1 per Art. 4 Parte speciale CRM/BPO page 138; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_b2",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_b2",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_b2",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_b2 per Art. 4 Parte speciale CRM/BPO page 139; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_b3",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_b3",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_b3",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_b3 per Art. 4 Parte speciale CRM/BPO page 139; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_c1",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_c1",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_c1",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_c1 per Art. 4 Parte speciale CRM/BPO page 141; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_c2",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_c2",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_c2",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_c2 per Art. 4 Parte speciale CRM/BPO page 144; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_c3",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_c3",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_c3",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_c3 per Art. 4 Parte speciale CRM/BPO page 145; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_c4",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_c4",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_c4",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_c4 per Art. 4 Parte speciale CRM/BPO page 149; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_area_d1",
+      "institute": "base_salary",
+      "variant": "crm_bpo_area_d1",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_area_d1",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_area_d1 per Art. 4 Parte speciale CRM/BPO page 150; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_increments",
+      "institute": "base_salary",
+      "variant": "crm_bpo_increments",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "crm_bpo_increments",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_increments per Allegato 1 page 155; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_novice_customer_care",
+      "institute": "base_salary",
+      "variant": "crm_bpo_novice_customer_care",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_novice_customer_care",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_novice_customer_care per Art. 4 Parte speciale CRM/BPO page 141; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_crm_bpo_table",
+      "institute": "base_salary",
+      "variant": "crm_bpo_table",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "crm_bpo_table",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/crm_bpo_table per Allegato 1 page 156; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_daily_divisor_26",
+      "institute": "base_salary",
+      "variant": "daily_divisor_26",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 40"
+      },
+      "discriminant": "daily_divisor_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_general_increments_2026_2027",
+      "institute": "base_salary",
+      "variant": "general_increments_2026_2027",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "general_increments_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_general_table",
+      "institute": "base_salary",
+      "variant": "general_table",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "general_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 40"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/hourly_divisor_173 per Art. 40 page 103; collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_novice_customer_care",
+      "institute": "base_salary",
+      "variant": "novice_customer_care",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 nota a verbale"
+      },
+      "discriminant": "novice_customer_care",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement A2 first 12 months then B1 for new customer-care workers. Collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_probation_worked_only",
+      "institute": "base_salary",
+      "variant": "probation_worked_only",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 15 comma 4"
+      },
+      "discriminant": "probation_worked_only",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worked-days-only pay on termination during probation, using the Art. 40 daily divisor; collect a variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 3 comma 10"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/telecomunicazioni-asstel:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreement-specific result bonus inputs and formula; collect a specific test."
+    },
+    {
+      "id": "bonus_pdr_welfare_conversion",
+      "institute": "bonus_pdr",
+      "variant": "welfare_conversion",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 45"
+      },
+      "discriminant": "welfare_conversion",
+      "rule": "ccnl/telecomunicazioni-asstel:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/welfare_conversion per Art. 45 page 108; collect a variant-specific test."
+    },
+    {
+      "id": "congedo_cure_disability_thirty_days",
+      "institute": "congedo_cure",
+      "variant": "disability_thirty_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 39"
+      },
+      "discriminant": "disability_thirty_days",
+      "rule": "ccnl/telecomunicazioni-asstel:congedo_cure",
+      "calculation": "congedo_cure",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement congedo_cure/disability_thirty_days per Art. 39 page 102; collect a variant-specific test."
+    },
+    {
+      "id": "crm_bpo_time_flex_excess_hours",
+      "institute": "crm_bpo_time_flex",
+      "variant": "excess_hours",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 1 Parte speciale CRM/BPO"
+      },
+      "discriminant": "excess_hours",
+      "rule": "ccnl/telecomunicazioni-asstel:crm_bpo_time_flex",
+      "calculation": "crm_bpo_time_flex",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement crm_bpo_time_flex/excess_hours per Art. 1 Parte speciale CRM/BPO page 130; collect a variant-specific test."
+    },
+    {
+      "id": "crm_bpo_time_flex_normal_pay",
+      "institute": "crm_bpo_time_flex",
+      "variant": "normal_pay",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 1 Parte speciale CRM/BPO"
+      },
+      "discriminant": "normal_pay",
+      "rule": "ccnl/telecomunicazioni-asstel:crm_bpo_time_flex",
+      "calculation": "crm_bpo_time_flex",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement crm_bpo_time_flex/normal_pay per Art. 1 Parte speciale CRM/BPO page 130; collect a variant-specific test."
+    },
+    {
+      "id": "crm_bpo_time_flex_residual_15",
+      "institute": "crm_bpo_time_flex",
+      "variant": "residual_15",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 1 Parte speciale CRM/BPO"
+      },
+      "discriminant": "residual_15",
+      "rule": "ccnl/telecomunicazioni-asstel:crm_bpo_time_flex",
+      "calculation": "crm_bpo_time_flex",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement crm_bpo_time_flex/residual_15 per Art. 1 Parte speciale CRM/BPO page 131; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_max_three_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_max_three_hours",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 46"
+      },
+      "discriminant": "fine_max_three_hours",
+      "rule": "ccnl/telecomunicazioni-asstel:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/fine_max_three_hours per Art. 46 page 111; collect a variant-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_three_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_three_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 46"
+      },
+      "discriminant": "suspension_three_days",
+      "rule": "ccnl/telecomunicazioni-asstel:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_deduction/suspension_three_days per Art. 46 page 111; collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_annual_260",
+      "institute": "equalisation_element",
+      "variant": "annual_260",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 56"
+      },
+      "discriminant": "annual_260",
+      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/annual_260 per Art. 56 page 125; collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_exception_crisis",
+      "institute": "equalisation_element",
+      "variant": "exception_crisis",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 56"
+      },
+      "discriminant": "exception_crisis",
+      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/exception_crisis per Art. 56 page 125; collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_part_time",
+      "institute": "equalisation_element",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 56"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/part_time per Art. 56 page 125; collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_c4_59_39",
+      "institute": "fixed_allowance",
+      "variant": "c4_59_39",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "c4_59_39",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[7].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "fixed_allowance_crm_bpo_c4_59_39",
+      "institute": "fixed_allowance",
+      "variant": "crm_bpo_c4_59_39",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "crm_bpo_c4_59_39",
+      "rule": "ccnl/telecomunicazioni-asstel:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/crm_bpo_c4_59_39 per Allegato 1 page 155; collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_crm_bpo_quadri_98_13",
+      "institute": "fixed_allowance",
+      "variant": "crm_bpo_quadri_98_13",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_quadri_98_13",
+      "rule": "ccnl/telecomunicazioni-asstel:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowance/crm_bpo_quadri_98_13 per Art. 4 Parte speciale CRM/BPO page 151; collect a variant-specific test."
+    },
+    {
+      "id": "fixed_allowance_quadri_2026",
+      "institute": "fixed_allowance",
+      "variant": "quadri_2026",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 area D"
+      },
+      "discriminant": "quadri_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[8].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "fixed_allowance_quadri_98_13",
+      "institute": "fixed_allowance",
+      "variant": "quadri_98_13",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 C comma 5"
+      },
+      "discriminant": "quadri_98_13",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[8].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "health_fund_covered_leave",
+      "institute": "health_fund",
+      "variant": "covered_leave",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 55"
+      },
+      "discriminant": "covered_leave",
+      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/covered_leave per Art. 55 page 123; collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_employer_120_annual",
+      "institute": "health_fund",
+      "variant": "employer_120_annual",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 55"
+      },
+      "discriminant": "employer_120_annual",
+      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/employer_120_annual per Art. 55 page 123; collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_legacy_plan_minimum_120",
+      "institute": "health_fund",
+      "variant": "legacy_plan_minimum_120",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 55"
+      },
+      "discriminant": "legacy_plan_minimum_120",
+      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/legacy_plan_minimum_120 per Art. 55 page 124; collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_long_fixed_term",
+      "institute": "health_fund",
+      "variant": "long_fixed_term",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 55"
+      },
+      "discriminant": "long_fixed_term",
+      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/long_fixed_term per Art. 55 page 123; collect a variant-specific test."
+    },
+    {
+      "id": "higher_duties_higher_area",
+      "institute": "higher_duties",
+      "variant": "higher_area",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 24 comma 3"
+      },
+      "discriminant": "higher_area",
+      "rule": "ccnl/telecomunicazioni-asstel:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement difference from normal wage to minimum for higher area and qualifying band. Collect a variant-specific test."
+    },
+    {
+      "id": "higher_duties_higher_band",
+      "institute": "higher_duties",
+      "variant": "higher_band",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 24 comma 4"
+      },
+      "discriminant": "higher_band",
+      "rule": "ccnl/telecomunicazioni-asstel:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher band pay for assignment including six-month consolidation. Collect a variant-specific test."
+    },
+    {
+      "id": "legacy_bonus_crm_225_twice_2021",
+      "institute": "legacy_bonus",
+      "variant": "crm_225_twice_2021",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 7"
+      },
+      "discriminant": "crm_225_twice_2021",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_bonus",
+      "calculation": "legacy_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement CRM two installments, former-supplier liability after appalto transfer or termination; test."
+    },
+    {
+      "id": "legacy_bonus_general_450_2021",
+      "institute": "legacy_bonus",
+      "variant": "general_450_2021",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 1"
+      },
+      "discriminant": "general_450_2021",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_bonus",
+      "calculation": "legacy_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical €450 with eligible tenure, two fiscal year-end dates, part-time and TFR exclusions; test."
+    },
+    {
+      "id": "legacy_pension_telemaco_2021_22",
+      "institute": "legacy_pension",
+      "variant": "telemaco_2021_22",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 4"
+      },
+      "discriminant": "telemaco_2021_22",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_pension",
+      "calculation": "legacy_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement historical employer Telemaco 1.3% then 1.4% on TFR base; test membership and dates."
+    },
+    {
+      "id": "legacy_solidarity_additional_1_5",
+      "institute": "legacy_solidarity",
+      "variant": "additional_1_5",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 5"
+      },
+      "discriminant": "additional_1_5",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_solidarity",
+      "calculation": "legacy_solidarity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Historical agreement proposed a fund, with rates conditional on completion/activation under applicable law. First verify effective start and scope against implementing decree; only then implement effective-dated additional_1_5 and collect scenario-specific tests. Do not apply proposal to current periods."
+    },
+    {
+      "id": "legacy_solidarity_all_0_45",
+      "institute": "legacy_solidarity",
+      "variant": "all_0_45",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 5"
+      },
+      "discriminant": "all_0_45",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_solidarity",
+      "calculation": "legacy_solidarity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Historical agreement proposed a fund, with rates conditional on completion/activation under applicable law. First verify effective start and scope against implementing decree; only then implement effective-dated all_0_45 and collect scenario-specific tests. Do not apply proposal to current periods."
+    },
+    {
+      "id": "legacy_solidarity_non_title_i_0_65",
+      "institute": "legacy_solidarity",
+      "variant": "non_title_i_0_65",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 5"
+      },
+      "discriminant": "non_title_i_0_65",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_solidarity",
+      "calculation": "legacy_solidarity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Historical agreement proposed a fund, with rates conditional on completion/activation under applicable law. First verify effective start and scope against implementing decree; only then implement effective-dated non_title_i_0_65 and collect scenario-specific tests. Do not apply proposal to current periods."
+    },
+    {
+      "id": "legacy_wage_ers_2021_22",
+      "institute": "legacy_wage",
+      "variant": "ers_2021_22",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 1"
+      },
+      "discriminant": "ers_2021_22",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_wage",
+      "calculation": "legacy_wage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement separate historical ERS, test dates and nine grades."
+    },
+    {
+      "id": "legacy_wage_monthly_2021_22",
+      "institute": "legacy_wage",
+      "variant": "monthly_2021_22",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 1"
+      },
+      "discriminant": "monthly_2021_22",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_wage",
+      "calculation": "legacy_wage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep historical old-grade monthly TEM and ERS schedules; test payroll across dates."
+    },
+    {
+      "id": "legacy_wage_tem_2021_22",
+      "institute": "legacy_wage",
+      "variant": "tem_2021_22",
+      "source": {
+        "document_id": "ccnl-tlc-2020-11-12",
+        "section": "Allegato 1"
+      },
+      "discriminant": "tem_2021_22",
+      "rule": "ccnl/telecomunicazioni-asstel:legacy_wage",
+      "calculation": "legacy_wage",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement old-grade TEM at four effective dates, test nine grades."
+    },
+    {
+      "id": "maternity_leave_full_pay_net_inps",
+      "institute": "maternity_leave",
+      "variant": "full_pay_net_inps",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 38"
+      },
+      "discriminant": "full_pay_net_inps",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "night_work_night_22_to_07",
+      "institute": "night_work",
+      "variant": "night_22_to_07",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "night_22_to_07",
+      "rule": "ccnl/telecomunicazioni-asstel:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/22_to_07 per Art. 30 page 81; collect a variant-specific test."
+    },
+    {
+      "id": "night_work_night_holiday",
+      "institute": "night_work",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "night_work_other_32",
+      "institute": "night_work",
+      "variant": "other_32",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "other_32",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "night_work_shift_15",
+      "institute": "night_work",
+      "variant": "shift_15",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "shift_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "on_call_availability",
+      "institute": "on_call",
+      "variant": "availability",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 27 comma 4"
+      },
+      "discriminant": "availability",
+      "rule": "ccnl/telecomunicazioni-asstel:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-specific stand-by allowance with configurable amount. Collect a variant-specific test."
+    },
+    {
+      "id": "on_call_intervention",
+      "institute": "on_call",
+      "variant": "intervention",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 27 comma 4"
+      },
+      "discriminant": "intervention",
+      "rule": "ccnl/telecomunicazioni-asstel:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement distinct noncumulative callout compensation, travel time included. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_coworker_rescue",
+      "institute": "overtime",
+      "variant": "coworker_rescue",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 37"
+      },
+      "discriminant": "coworker_rescue",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/coworker_rescue per Art. 37 page 98; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_daytime_first_two",
+      "institute": "overtime",
+      "variant": "daytime_first_two",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "daytime_first_two",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/daytime_first_two per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_daytime_later",
+      "institute": "overtime",
+      "variant": "daytime_later",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "daytime_later",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/daytime_later per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_exempt_c3_c4_d1",
+      "institute": "overtime",
+      "variant": "exempt_c3_c4_d1",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 nota a verbale"
+      },
+      "discriminant": "exempt_c3_c4_d1",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude C3/C4/D1 managerial excess hours, respecting grandfathered improvements. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_flex_over_45",
+      "institute": "overtime",
+      "variant": "flex_over_45",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 3"
+      },
+      "discriminant": "flex_over_45",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% on weekly hours above 45 in multiweek flexible schedule. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "holiday",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/holiday per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_holiday_rest",
+      "institute": "overtime",
+      "variant": "holiday_rest",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "holiday_rest",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/holiday_rest per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "night_holiday",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/night_holiday per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_night_other",
+      "institute": "overtime",
+      "variant": "night_other",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "night_other",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/night_other per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_night_shift",
+      "institute": "overtime",
+      "variant": "night_shift",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "night_shift",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/night_shift per Art. 30 page 82; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_over_40",
+      "institute": "overtime",
+      "variant": "over_40",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "over_40",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/over_40 per Art. 30 page 81; collect a variant-specific test."
+    },
+    {
+      "id": "overtime_schedule_shift_15",
+      "institute": "overtime",
+      "variant": "schedule_shift_15",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 2"
+      },
+      "discriminant": "schedule_shift_15",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% for changed daily placement, non-stackable. Collect a variant-specific test."
+    },
+    {
+      "id": "overtime_shift_replacement",
+      "institute": "overtime",
+      "variant": "shift_replacement",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 6"
+      },
+      "discriminant": "shift_replacement",
+      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime premium for continuing until replacement arrives. Collect a variant-specific test."
+    },
+    {
+      "id": "paid_break_rotating_shift",
+      "institute": "paid_break",
+      "variant": "rotating_shift",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 7"
+      },
+      "discriminant": "rotating_shift",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30-minute paid daily meal break for qualifying shift workers. Collect a variant-specific test."
+    },
+    {
+      "id": "paid_disability_leave_seniority_accrual",
+      "institute": "paid_disability_leave",
+      "variant": "seniority_accrual",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 39"
+      },
+      "discriminant": "seniority_accrual",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_disability_leave",
+      "calculation": "paid_disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_disability_leave/seniority_accrual per Art. 39 page 101; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_family_emergency_three_days",
+      "institute": "paid_leave",
+      "variant": "family_emergency_three_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "family_emergency_three_days",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/family_emergency_three_days per Art. 32 page 87; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_gender_violence_three_months",
+      "institute": "paid_leave",
+      "variant": "gender_violence_three_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "gender_violence_three_months",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/gender_violence_three_months per Art. 32 page 89; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_marriage_fifteen_days",
+      "institute": "paid_leave",
+      "variant": "marriage_fifteen_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "marriage_fifteen_days",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/marriage_fifteen_days per Art. 32 page 88; collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_violence_accrual",
+      "institute": "paid_leave",
+      "variant": "violence_accrual",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "violence_accrual",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/violence_accrual per Art. 32 page 90; collect a variant-specific test."
+    },
+    {
+      "id": "paid_study_leave_cap_150_hours_triennium",
+      "institute": "paid_study_leave",
+      "variant": "cap_150_hours_triennium",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 33"
+      },
+      "discriminant": "cap_150_hours_triennium",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_study_leave/cap_150_hours_triennium per Art. 33 page 91; collect a variant-specific test."
+    },
+    {
+      "id": "paid_study_leave_secondary_exams",
+      "institute": "paid_study_leave",
+      "variant": "secondary_exams",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 34"
+      },
+      "discriminant": "secondary_exams",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_study_leave/secondary_exams per Art. 34 page 92; collect a variant-specific test."
+    },
+    {
+      "id": "paid_study_leave_university_nine_days",
+      "institute": "paid_study_leave",
+      "variant": "university_nine_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 34"
+      },
+      "discriminant": "university_nine_days",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_study_leave/university_nine_days per Art. 34 page 92; collect a variant-specific test."
+    },
+    {
+      "id": "paid_time_off_abolished_holidays_four_days",
+      "institute": "paid_time_off",
+      "variant": "abolished_holidays_four_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 28 comma 6"
+      },
+      "discriminant": "abolished_holidays_four_days",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four annual paid abolished-holiday days prorated for service. Collect a variant-specific test."
+    },
+    {
+      "id": "paid_time_off_annual_72",
+      "institute": "paid_time_off",
+      "variant": "annual_72",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 9"
+      },
+      "discriminant": "annual_72",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 72 annual paid ROL hours prorated for fractions of year. Collect a variant-specific test."
+    },
+    {
+      "id": "paid_time_off_bank_cashout_18_months",
+      "institute": "paid_time_off",
+      "variant": "bank_cashout_18_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 12"
+      },
+      "discriminant": "bank_cashout_18_months",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cashout after 18 months at pay in month of expiry. Collect a variant-specific test."
+    },
+    {
+      "id": "paid_time_off_rotating_15_turns_extra_8",
+      "institute": "paid_time_off",
+      "variant": "rotating_15_turns_extra_8",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 9"
+      },
+      "discriminant": "rotating_15_turns_extra_8",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional 8 paid hours annually for shifts with >=15 turns/week including night/weekend. Collect a variant-specific test."
+    },
+    {
+      "id": "paid_union_leave_small_unit_assembly",
+      "institute": "paid_union_leave",
+      "variant": "small_unit_assembly",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 10 comma 2"
+      },
+      "discriminant": "small_unit_assembly",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid assembly up to eight hours yearly for units with at least ten workers; collect test."
+    },
+    {
+      "id": "paid_union_leave_union_officer",
+      "institute": "paid_union_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 9 comma 2"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24 paid hours per quarter conditional on elected union office and written request; collect test."
+    },
+    {
+      "id": "parental_leave_hourly_half_day",
+      "institute": "parental_leave",
+      "variant": "hourly_half_day",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 38"
+      },
+      "discriminant": "hourly_half_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "part_time_crm_bpo_supplement_15",
+      "institute": "part_time",
+      "variant": "crm_bpo_supplement_15",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 2 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_supplement_15",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/crm_bpo_supplement_15 per Art. 2 Parte speciale CRM/BPO page 132; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_crm_bpo_supplement_18",
+      "institute": "part_time",
+      "variant": "crm_bpo_supplement_18",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 2 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_supplement_18",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/crm_bpo_supplement_18 per Art. 2 Parte speciale CRM/BPO page 132; collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 18 comma 7"
+      },
+      "discriminant": "elastic_hours",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% uplift on global actual hourly wage for elastic schedule/hours. Collect a variant-specific test."
+    },
+    {
+      "id": "part_time_prorated",
+      "institute": "part_time",
+      "variant": "prorated",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 18 comma 5"
+      },
+      "discriminant": "prorated",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportional pay at reduced hours/full-time hours. Collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental_over_half",
+      "institute": "part_time",
+      "variant": "supplemental_over_half",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 18 comma 8"
+      },
+      "discriminant": "supplemental_over_half",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplemental hours premium 24% beyond 50% of individual schedule in month. Collect a variant-specific test."
+    },
+    {
+      "id": "part_time_supplemental_upto_half",
+      "institute": "part_time",
+      "variant": "supplemental_upto_half",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 18 comma 8"
+      },
+      "discriminant": "supplemental_upto_half",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplemental hours premium 20% within 50% of individual schedule. Collect a variant-specific test."
+    },
+    {
+      "id": "paternity_leave_ten_days_full_pay",
+      "institute": "paternity_leave",
+      "variant": "ten_days_full_pay",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 38"
+      },
+      "discriminant": "ten_days_full_pay",
+      "rule": "ccnl/telecomunicazioni-asstel:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paternity_leave/ten_days_full_pay per Art. 38 page 100; collect a variant-specific test."
+    },
+    {
+      "id": "paternity_leave_twins_twenty_days",
+      "institute": "paternity_leave",
+      "variant": "twins_twenty_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 38"
+      },
+      "discriminant": "twins_twenty_days",
+      "rule": "ccnl/telecomunicazioni-asstel:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paternity_leave/twins_twenty_days per Art. 38 page 100; collect a variant-specific test."
+    },
+    {
+      "id": "pension_contribution_crm_bpo_employer_1_6_percent",
+      "institute": "pension_contribution",
+      "variant": "crm_bpo_employer_1_6_percent",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "crm_bpo_employer_1_6_percent",
+      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/crm_bpo_employer_1_6_percent per Allegato 1 page 156; collect a variant-specific test."
+    },
+    {
+      "id": "pension_contribution_employer_1_6_percent",
+      "institute": "pension_contribution",
+      "variant": "employer_1_6_percent",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "employer_1_6_percent",
+      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/employer_1_6_percent per Allegato 1 page 154; collect a variant-specific test."
+    },
+    {
+      "id": "pension_contribution_no_private_fund_portability",
+      "institute": "pension_contribution",
+      "variant": "no_private_fund_portability",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 10"
+      },
+      "discriminant": "no_private_fund_portability",
+      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/no_private_fund_portability per Allegato 10 page 205; collect a variant-specific test."
+    },
+    {
+      "id": "pension_contribution_telemaco_members_only",
+      "institute": "pension_contribution",
+      "variant": "telemaco_members_only",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 10"
+      },
+      "discriminant": "telemaco_members_only",
+      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "calculation": "pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contribution/telemaco_members_only per Allegato 10 page 204; collect a variant-specific test."
+    },
+    {
+      "id": "sector_element_ers_crm_bpo",
+      "institute": "sector_element",
+      "variant": "ers_crm_bpo",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "ers_crm_bpo",
+      "rule": "ccnl/telecomunicazioni-asstel:sector_element",
+      "calculation": "sector_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sector_element/ers_crm_bpo per Allegato 1 page 156; collect a variant-specific test."
+    },
+    {
+      "id": "sector_element_ers_general",
+      "institute": "sector_element",
+      "variant": "ers_general",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 1"
+      },
+      "discriminant": "ers_general",
+      "rule": "ccnl/telecomunicazioni-asstel:sector_element",
+      "calculation": "sector_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sector_element/ers_general per Allegato 1 page 153; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_crm_bpo_appalto_continuity",
+      "institute": "seniority",
+      "variant": "crm_bpo_appalto_continuity",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 3 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_appalto_continuity",
+      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/crm_bpo_appalto_continuity per Art. 3 Parte speciale CRM/BPO page 134; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_crm_bpo_biennial",
+      "institute": "seniority",
+      "variant": "crm_bpo_biennial",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 41"
+      },
+      "discriminant": "crm_bpo_biennial",
+      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/crm_bpo_biennial per Art. 41 page 104; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_general_biennial",
+      "institute": "seniority",
+      "variant": "general_biennial",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 41"
+      },
+      "discriminant": "general_biennial",
+      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/general_biennial per Art. 41 page 104; collect a variant-specific test."
+    },
+    {
+      "id": "seniority_legacy_cohort",
+      "institute": "seniority",
+      "variant": "legacy_cohort",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 42"
+      },
+      "discriminant": "legacy_cohort",
+      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/legacy_cohort per Art. 42 page 105; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_continuous_extra_120",
+      "institute": "sickness",
+      "variant": "continuous_extra_120",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "continuous_extra_120",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/continuous_extra_120 per Art. 36 page 96; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_full_180_half_185",
+      "institute": "sickness",
+      "variant": "full_180_half_185",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "full_180_half_185",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "sickness_lifesaving_extra_120_half",
+      "institute": "sickness",
+      "variant": "lifesaving_extra_120_half",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "lifesaving_extra_120_half",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/lifesaving_extra_120_half per Art. 36 page 96; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_long_episode_60_cap_90",
+      "institute": "sickness",
+      "variant": "long_episode_60_cap_90",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "long_episode_60_cap_90",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/long_episode_60_cap_90 per Art. 36 page 97; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_no_pay_during_unpaid_leave",
+      "institute": "sickness",
+      "variant": "no_pay_during_unpaid_leave",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "no_pay_during_unpaid_leave",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/no_pay_during_unpaid_leave per Art. 36 page 97; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_protected_hospital_60",
+      "institute": "sickness",
+      "variant": "protected_hospital_60",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "protected_hospital_60",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/protected_hospital_60 per Art. 36 page 97; collect a variant-specific test."
+    },
+    {
+      "id": "sickness_rolling_three_years",
+      "institute": "sickness",
+      "variant": "rolling_three_years",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36"
+      },
+      "discriminant": "rolling_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.window_years",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "solidarity_fund_earnings_80_percent",
+      "institute": "solidarity_fund",
+      "variant": "earnings_80_percent",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 5"
+      },
+      "discriminant": "earnings_80_percent",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/earnings_80_percent per Allegato 5 page 173; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_employer_additional_2_5_cig",
+      "institute": "solidarity_fund",
+      "variant": "employer_additional_2_5_cig",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 6"
+      },
+      "discriminant": "employer_additional_2_5_cig",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/employer_additional_2_5_cig per Allegato 6 page 179; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_employer_additional_2_5_naspi",
+      "institute": "solidarity_fund",
+      "variant": "employer_additional_2_5_naspi",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 6"
+      },
+      "discriminant": "employer_additional_2_5_naspi",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/employer_additional_2_5_naspi per Allegato 6 page 179; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_employer_additional_3",
+      "institute": "solidarity_fund",
+      "variant": "employer_additional_3",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 6"
+      },
+      "discriminant": "employer_additional_3",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/employer_additional_3 per Allegato 6 page 178; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_extraordinary_pension",
+      "institute": "solidarity_fund",
+      "variant": "extraordinary_pension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 5"
+      },
+      "discriminant": "extraordinary_pension",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/extraordinary_pension per Allegato 5 page 173; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_ordinary_0_75",
+      "institute": "solidarity_fund",
+      "variant": "ordinary_0_75",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 6"
+      },
+      "discriminant": "ordinary_0_75",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/ordinary_0_75 per Allegato 6 page 178; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_outside_title_i_0_80",
+      "institute": "solidarity_fund",
+      "variant": "outside_title_i_0_80",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 6"
+      },
+      "discriminant": "outside_title_i_0_80",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/outside_title_i_0_80 per Allegato 6 page 177; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_termination_integration",
+      "institute": "solidarity_fund",
+      "variant": "termination_integration",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 5"
+      },
+      "discriminant": "termination_integration",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/termination_integration per Allegato 5 page 172; collect a variant-specific test."
+    },
+    {
+      "id": "solidarity_fund_wage_integration",
+      "institute": "solidarity_fund",
+      "variant": "wage_integration",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 5"
+      },
+      "discriminant": "wage_integration",
+      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement solidarity_fund/wage_integration per Allegato 5 page 172; collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_festivo_50",
+      "institute": "sunday_holiday",
+      "variant": "festivo_50",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "festivo_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "sunday_holiday_festivo_rest_15",
+      "institute": "sunday_holiday",
+      "variant": "festivo_rest_15",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "festivo_rest_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "sunday_holiday_festivo_worked",
+      "institute": "sunday_holiday",
+      "variant": "festivo_worked",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 28 comma 3"
+      },
+      "discriminant": "festivo_worked",
+      "rule": "ccnl/telecomunicazioni-asstel:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hourly wage plus holiday premium for public-holiday hours. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 28 comma 7"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "sunday_holiday_substitute_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "substitute_rest_day",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 29 comma 2"
+      },
+      "discriminant": "substitute_rest_day",
+      "rule": "ccnl/telecomunicazioni-asstel:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Treat designated replacement rest day as holiday instead of Sunday. Collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 28 comma 4"
+      },
+      "discriminant": "sunday_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sunday_holidays.divisor",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "telework_costs_employer_paid",
+      "institute": "telework_costs",
+      "variant": "employer_paid",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 22 comma 11"
+      },
+      "discriminant": "employer_paid",
+      "rule": "ccnl/telecomunicazioni-asstel:telework_costs",
+      "calculation": "telework_costs",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer reimbursement of directly incurred telework costs per actual expenses. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 comma 8"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 days at end of apprenticeship and in-lieu amount. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_areas_a_b",
+      "institute": "termination_notice",
+      "variant": "areas_a_b",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 50"
+      },
+      "discriminant": "areas_a_b",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/areas_a_b per Art. 50 page 116; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_areas_c_d",
+      "institute": "termination_notice",
+      "variant": "areas_c_d",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 50"
+      },
+      "discriminant": "areas_c_d",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/areas_c_d per Art. 50 page 116; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_crm_bpo_appalto_dismissal_15",
+      "institute": "termination_notice",
+      "variant": "crm_bpo_appalto_dismissal_15",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 3 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_appalto_dismissal_15",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/crm_bpo_appalto_dismissal_15 per Art. 3 Parte speciale CRM/BPO page 136; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_crm_bpo_appalto_resignation_3",
+      "institute": "termination_notice",
+      "variant": "crm_bpo_appalto_resignation_3",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 3 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_appalto_resignation_3",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/crm_bpo_appalto_resignation_3 per Art. 3 Parte speciale CRM/BPO page 136; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_dismissal_for_cause_exempt",
+      "institute": "termination_notice",
+      "variant": "dismissal_for_cause_exempt",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 48"
+      },
+      "discriminant": "dismissal_for_cause_exempt",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/dismissal_for_cause_exempt per Art. 48 page 113; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_indemnity_in_lieu",
+      "institute": "termination_notice",
+      "variant": "indemnity_in_lieu",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 50"
+      },
+      "discriminant": "indemnity_in_lieu",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/indemnity_in_lieu per Art. 50 page 116; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_military_call_exempt",
+      "institute": "termination_notice",
+      "variant": "military_call_exempt",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 35"
+      },
+      "discriminant": "military_call_exempt",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/military_call_exempt per Art. 35 page 94; collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 15 comma 3"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude notice indemnity during probation; test this exception. Collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_overtime_excluded",
+      "institute": "termination_tfr",
+      "variant": "overtime_excluded",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 51"
+      },
+      "discriminant": "overtime_excluded",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/overtime_excluded per Art. 51 page 117; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_statutory_accrual",
+      "institute": "termination_tfr",
+      "variant": "statutory_accrual",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 51"
+      },
+      "discriminant": "statutory_accrual",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/statutory_accrual per Art. 51 page 117; collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_violence_advance_70",
+      "institute": "termination_tfr",
+      "variant": "violence_advance_70",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "violence_advance_70",
+      "rule": "ccnl/telecomunicazioni-asstel:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/violence_advance_70 per Art. 32 page 90; collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_accrual_more_than_15_days",
+      "institute": "thirteenth_month",
+      "variant": "accrual_more_than_15_days",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 43"
+      },
+      "discriminant": "accrual_more_than_15_days",
+      "rule": "ccnl/telecomunicazioni-asstel:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/accrual_more_than_15_days per Art. 43 page 106; collect a variant-specific test."
+    },
+    {
+      "id": "thirteenth_month_annual_full_pay",
+      "institute": "thirteenth_month",
+      "variant": "annual_full_pay",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 43"
+      },
+      "discriminant": "annual_full_pay",
+      "rule": "ccnl/telecomunicazioni-asstel:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/annual_full_pay per Art. 43 page 106; collect a variant-specific test."
+    },
+    {
+      "id": "time_bank_overtime_rest_choice",
+      "institute": "time_bank",
+      "variant": "overtime_rest_choice",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30"
+      },
+      "discriminant": "overtime_rest_choice",
+      "rule": "ccnl/telecomunicazioni-asstel:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement time_bank/overtime_rest_choice per Art. 30 page 83; collect a variant-specific test."
+    },
+    {
+      "id": "travel_allowance_company_daily",
+      "institute": "travel_allowance",
+      "variant": "company_daily",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 44"
+      },
+      "discriminant": "company_daily",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.capability_basis.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    },
+    {
+      "id": "travel_reimbursement_expenses",
+      "institute": "travel_reimbursement",
+      "variant": "expenses",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 44"
+      },
+      "discriminant": "expenses",
+      "rule": "ccnl/telecomunicazioni-asstel:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/expenses per Art. 44 page 107; collect a variant-specific test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 13 comma 2"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/telecomunicazioni-asstel:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement optional 1% monthly deduction from minimum plus former contingency over 13 months. Collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_absence_unjustified",
+      "institute": "unpaid_absence",
+      "variant": "unjustified",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "unjustified",
+      "rule": "ccnl/telecomunicazioni-asstel:unpaid_absence",
+      "calculation": "unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_absence/unjustified per Art. 32 page 87; collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 39"
+      },
+      "discriminant": "rehabilitation",
+      "rule": "ccnl/telecomunicazioni-asstel:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/rehabilitation per Art. 39 page 101; collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_leave_serious_family_reasons",
+      "institute": "unpaid_leave",
+      "variant": "serious_family_reasons",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32"
+      },
+      "discriminant": "serious_family_reasons",
+      "rule": "ccnl/telecomunicazioni-asstel:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_leave/serious_family_reasons per Art. 32 page 89; collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_study_leave_eleven_months",
+      "institute": "unpaid_study_leave",
+      "variant": "eleven_months",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 34"
+      },
+      "discriminant": "eleven_months",
+      "rule": "ccnl/telecomunicazioni-asstel:unpaid_study_leave",
+      "calculation": "unpaid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_study_leave/eleven_months per Art. 34 page 92; collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_study_leave_hours_160",
+      "institute": "unpaid_study_leave",
+      "variant": "hours_160",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 34"
+      },
+      "discriminant": "hours_160",
+      "rule": "ccnl/telecomunicazioni-asstel:unpaid_study_leave",
+      "calculation": "unpaid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_study_leave/160_hours per Art. 34 page 92; collect a variant-specific test."
+    },
+    {
+      "id": "unpaid_study_leave_no_seniority",
+      "institute": "unpaid_study_leave",
+      "variant": "no_seniority",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 34"
+      },
+      "discriminant": "no_seniority",
+      "rule": "ccnl/telecomunicazioni-asstel:unpaid_study_leave",
+      "calculation": "unpaid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid_study_leave/no_seniority per Art. 34 page 93; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_crm_bpo_areas",
+      "institute": "worker_category",
+      "variant": "crm_bpo_areas",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 4 Parte speciale CRM/BPO"
+      },
+      "discriminant": "crm_bpo_areas",
+      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/crm_bpo_areas per Art. 4 Parte speciale CRM/BPO page 137; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_crm_bpo_confluence",
+      "institute": "worker_category",
+      "variant": "crm_bpo_confluence",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 9"
+      },
+      "discriminant": "crm_bpo_confluence",
+      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/crm_bpo_confluence per Allegato 9 page 203; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_general_confluence",
+      "institute": "worker_category",
+      "variant": "general_confluence",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Allegato 9"
+      },
+      "discriminant": "general_confluence",
+      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/general_confluence per Allegato 9 page 203; collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_new_areas_2026",
+      "institute": "worker_category",
+      "variant": "new_areas_2026",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 from 1 July 2026"
+      },
+      "discriminant": "new_areas_2026",
+      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map A-D professional areas, pay bands, historical levels and categories in engine. Collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_operai_impiegati_quadri",
+      "institute": "worker_category",
+      "variant": "operai_impiegati_quadri",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 comma 3"
+      },
+      "discriminant": "operai_impiegati_quadri",
+      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement category-sensitive statutory/collective pay distinctions where relevant. Collect a variant-specific test."
+    },
+    {
+      "id": "working_hours_weekly_40",
+      "institute": "working_hours",
+      "variant": "weekly_40",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 26 comma 1"
+      },
+      "discriminant": "weekly_40",
+      "rule": "ccnl/telecomunicazioni-asstel:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement weekly 40-hour reference and part-time proration. Collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_sick_pay_schedule",
+      "institute": "workplace_injury",
+      "variant": "sick_pay_schedule",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 37"
+      },
+      "discriminant": "sick_pay_schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+    }
+  ]
 }
