@@ -15,9 +15,9 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_annual_leave_is_26_days"
+        "tests/mutation/ccnl_engine/leave/test_services.py::test_turismo_oracle_accrual_balance_and_payout"
       ],
-      "remediation": "Recheck the linked test against Art. 129 when the text changes"
+      "remediation": "Recheck the linked tests against art. 129 c. 1 (2010 text, PDF p. 124: 26 days) and art. 150 (the daily pay over 26) when the text changes"
     },
     {
       "id": "annual_leave_parental_accrual",
@@ -1275,9 +1275,10 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_rol_includes_former_holidays_and_104_or_108_hours"
+        "tests/mutation/ccnl_engine/leave/test_services.py::test_turismo_oracle_accrual_balance_and_payout",
+        "tests/mutation/ccnl_engine/leave/test_services.py::test_turismo_ex_festivita_is_inside_the_pool"
       ],
-      "remediation": "Recheck the linked test against Art. 111 when the text changes"
+      "remediation": "Recheck the linked tests against art. 111 cc. 1-3 (2010 text, PDF p. 114: 104 hours a year, comprising the 32 hours of the abolished holidays) when the text changes"
     },
     {
       "id": "paid_permits_study_150_hours_triennium",
