@@ -368,7 +368,7 @@ def test_the_complete_ccnls() -> None:
         "lavoro-domestico-non-convivente",
         "logistica-trasporto-confetra",
         "metalmeccanico-federmeccanica",
-        "multiservizi-anip ",
+        "multiservizi-anip",
         "pubblici-esercizi-fipe-angem",
         "turismo-federalberghi",
     ]
