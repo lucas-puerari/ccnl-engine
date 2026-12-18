@@ -103,17 +103,22 @@ _ALLOWANCE = FixedAllowanceEarning(
     quantity=Decimal(1),
     amount=Decimal(100),
 )
+_CONTINGENZA = _ALLOWANCE.model_copy(
+    update={"allowance_code": "CONTINGENZA", "amount": Decimal("500.00")}
+)
 
 
 def _dues(
     reference: UnionDuesReference = UnionDuesReference.MONTH,
     payments: int = 12,
     rate: TimeSeries | None = None,
+    allowances: tuple[str, ...] = (),
 ) -> UnionDues:
     return UnionDues(
         rate=rate or _series(("2020-01-01", "0.01")),
         reference=reference,
         payments=payments,  # type: ignore[arg-type]
+        allowances=allowances,
     )
 
 
@@ -207,3 +212,18 @@ def test_dues_beyond_the_net_are_reported() -> None:
     assert decision.amount == Decimal("16.00")
     assert decision.rule == "test:work_rules.union_dues"
     assert decision.rule_version == "2026"
+
+
+def test_the_named_allowances_join_the_base_as_paid() -> None:
+    """1% of 1600.00 and of the 500.00 contingenza: 21.00; no other allowance.
+
+    On a January reference the base is revalued, the allowance is not:
+    1% of 1500.00 and 500.00, 20.00.
+    """
+    items = (_base("1600.00"), _CONTINGENZA, _ALLOWANCE)
+    month = _dues(allowances=("CONTINGENZA",))
+    january = _dues(UnionDuesReference.JANUARY, allowances=("CONTINGENZA",))
+
+    assert union_dues_due(_ctx(month), items) == Decimal("21.00")
+    assert union_dues_due(_ctx(january), items) == Decimal("20.00")
+    assert union_dues_due(_ctx(_dues()), items) == Decimal("16.00")

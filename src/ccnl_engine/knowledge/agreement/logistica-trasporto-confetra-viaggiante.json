@@ -3619,7 +3619,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "735a509a34a8ebc607f43a9289c758a9d170ed41e2d213ed21d70af1044ba65a",
+    "source_hash": "3b015944bb06008f7a7f6ab08ea6ba227f564361025fe5c80e636f5e65a903fd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4840,6 +4840,47 @@
         },
         "note": "Not modelled: the receiving party may end the employment at once (c. 5); job-search permits during the notice (c. 6)."
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "58",
+                "section": "Art. 41 parte III c. 2-3 - Contributi sindacali",
+                "quote": "l’importo percentuale della trattenuta che non potrà essere inferiore all’1% del minimo tabellare conglobato"
+              },
+              "transformation": "At least 1% of the minimo tabellare conglobato (the bundle base salary), withheld monthly; c. 3 on p. 59: 'su tutte le mensilità (comprese 13ª e 14ª)'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T16:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              },
+              "note": "Read on the page images of pp. 58-59. The 1% is the floor: a higher share the delegation states is not modelled. The rule starts with the bundle's first pay table (2025); the revocation takes effect the month after the company receives it."
+            }
+          }
+        ]
+      },
+      "reference": "month",
+      "payments": 14
     }
   },
   "verification": {

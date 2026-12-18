@@ -19,7 +19,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.pay_item.models import BaseSalaryEarning
+from ccnl_engine.pay_item.models import BaseSalaryEarning, FixedAllowanceEarning
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.personal_withholding.net.services import (
     NetDeduction,
@@ -73,7 +73,8 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
 
     Returns:
         The rate of the CCNL times the base salary the run pays, valued at
-        the reference date, rounded to the cent; zero without a delegation
+        the reference date, and the allowances the rule names, rounded to
+        the cent; zero without a delegation
         in force, a rule of the CCNL or a payment that bears the dues.
     """
     rules = ctx.contract.ccnl.work_rules
@@ -97,7 +98,16 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal:
     now = _table(ctx, day)
     on = date(day.year, 1, 1) if dues.reference is UnionDuesReference.JANUARY else day
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)
-    base = paid * _table(ctx, on) / now if now else _ZERO
+    extra = sum(
+        (
+            i.amount
+            for i in items
+            if isinstance(i, FixedAllowanceEarning)
+            and i.allowance_code in dues.allowances
+        ),
+        _ZERO,
+    )
+    base = (paid * _table(ctx, on) / now if now else _ZERO) + extra
     return money(Decimal(rate.value) * base)
 
 
