@@ -22,6 +22,8 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 
+pytestmark = pytest.mark.census("rsa-aiop")
+
 
 def _pay(day: date, hours: int) -> Decimal | None:
     result = calculate_period(

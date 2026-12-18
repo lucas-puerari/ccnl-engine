@@ -25,6 +25,9 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
+pytestmark = pytest.mark.census("rsa-aiop")
+
+
 _ENGINE = PayrollEngine.bundled()
 
 

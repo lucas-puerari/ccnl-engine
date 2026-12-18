@@ -20,6 +20,8 @@ from ccnl_engine.inputs import (
 )
 from tests.knowledge.ccnl_engine.support import regular_period
 
+pytestmark = pytest.mark.census("rsa-aiop")
+
 
 def _run(level_since: date | None, *, year: int = 2027) -> PeriodResult:
     hired = date(2004, 1, 1)
