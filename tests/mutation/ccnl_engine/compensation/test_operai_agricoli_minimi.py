@@ -19,6 +19,8 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
 _CCNL = load_ccnl("operai-agricoli-florovivaisti")
 #: Area, salary in force on 28 May 2026, minimo of Allegato n. 1.
 _TABLE = (

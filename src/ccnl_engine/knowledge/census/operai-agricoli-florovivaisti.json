@@ -1,5 +1,1153 @@
 {
   "schema_version": 1,
   "ccnl_id": "operai-agricoli-florovivaisti",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "abolished_holidays_agricultural_oti",
+      "institute": "abolished_holidays",
+      "variant": "agricultural_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 41"
+      },
+      "discriminant": "agricultural_oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:abolished_holidays",
+      "calculation": "abolished_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 41 abolished_holidays/agricultural_oti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "abolished_holidays_florovivaisti_oti",
+      "institute": "abolished_holidays",
+      "variant": "florovivaisti_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 42"
+      },
+      "discriminant": "florovivaisti_oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:abolished_holidays",
+      "calculation": "abolished_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 42 abolished_holidays/florovivaisti_oti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_ot_employment_fraction",
+      "institute": "annual_leave",
+      "variant": "ot_employment_fraction",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 36"
+      },
+      "discriminant": "ot_employment_fraction",
+      "rule": "ccnl/operai-agricoli-florovivaisti:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 36 annual_leave/ot_employment_fraction value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_oti",
+      "institute": "annual_leave",
+      "variant": "oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 36"
+      },
+      "discriminant": "oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:annual_leave",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_operai_agricoli_leave_and_comporto"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.default_annual_days against Art. 36."
+    },
+    {
+      "id": "base_salary_agricultural_oti",
+      "institute": "base_salary",
+      "variant": "agricultural_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "agricultural_oti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
+      ],
+      "remediation": "Monthly OTI Area2 pay is asserted for this CCNL. Recheck the cited bundle path against Art. 21."
+    },
+    {
+      "id": "base_salary_florovivaisti_oti",
+      "institute": "base_salary",
+      "variant": "florovivaisti_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 22"
+      },
+      "discriminant": "florovivaisti_oti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary_by_subsector.florovivaisti.periods",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2026-table]"
+      ],
+      "remediation": "Florovivaisti monthly salary is asserted for this CCNL. Recheck the cited bundle path against Art. 22."
+    },
+    {
+      "id": "base_salary_tranches_2026_2027",
+      "institute": "base_salary",
+      "variant": "tranches_2026_2027",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "tranches_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains national minima with a single June 2026 5.1% step, not separate 3.4% June 2026 and 1.7% January 2027 provincial-contractual salary tranches; implement the provincial tranche schedule and test both dates and territorial basis."
+    },
+    {
+      "id": "benefit_advances_oti",
+      "institute": "benefit_advances",
+      "variant": "oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 65"
+      },
+      "discriminant": "oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:benefit_advances",
+      "calculation": "benefit_advances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 65 benefit_advances/oti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "bilateral_funds_nonmember_allowance",
+      "institute": "bilateral_funds",
+      "variant": "nonmember_allowance",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "nonmember_allowance",
+      "rule": "ccnl/operai-agricoli-florovivaisti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 50 bilateral_funds/nonmember_allowance value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "bilateral_funds_territorial",
+      "institute": "bilateral_funds",
+      "variant": "territorial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 8"
+      },
+      "discriminant": "territorial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 8 bilateral_funds/territorial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "bilateral_funds_territorial_nonmember_allowance",
+      "institute": "bilateral_funds",
+      "variant": "territorial_nonmember_allowance",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "territorial_nonmember_allowance",
+      "rule": "ccnl/operai-agricoli-florovivaisti:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 50 bilateral_funds/territorial_nonmember_allowance value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "board_lodging_oti",
+      "institute": "board_lodging",
+      "variant": "oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 50 board_lodging/oti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "daily_divisor_oti",
+      "institute": "daily_divisor",
+      "variant": "oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "oti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "daily_divisor",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]"
+      ],
+      "remediation": "Area2 daily salary is computed as 1398.09/26 = 53.77. Recheck the cited bundle path against Art. 50."
+    },
+    {
+      "id": "elastic_clauses_part_time",
+      "institute": "elastic_clauses",
+      "variant": "part_time",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 17"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/operai-agricoli-florovivaisti:elastic_clauses",
+      "calculation": "elastic_clauses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 17 elastic_clauses/part_time value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "fourteenth_month_agricultural_otd",
+      "institute": "fourteenth_month",
+      "variant": "agricultural_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "agricultural_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0]",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 8.33% fourteenth share is only in the provenance of the aggregate 30.44% terzo elemento; add an exact CCNL OTD test of the fourth-month component or its 30.44% aggregate and absence of separate quattordicesima."
+    },
+    {
+      "id": "fourteenth_month_florovivaisti_otd",
+      "institute": "fourteenth_month",
+      "variant": "florovivaisti_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 22"
+      },
+      "discriminant": "florovivaisti_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0]",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 8.33% fourteenth share is only in the provenance of the aggregate 30.44% terzo elemento; add a florovivaisti OTD test with the correct hourly base and no separate quattordicesima."
+    },
+    {
+      "id": "hazardous_work_provincial",
+      "institute": "hazardous_work",
+      "variant": "provincial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 68"
+      },
+      "discriminant": "provincial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:hazardous_work",
+      "calculation": "hazardous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 68 hazardous_work/provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "head_worker_premium_agricultural",
+      "institute": "head_worker_premium",
+      "variant": "agricultural",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 31"
+      },
+      "discriminant": "agricultural",
+      "rule": "ccnl/operai-agricoli-florovivaisti:head_worker_premium",
+      "calculation": "head_worker_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 head_worker_premium/agricultural value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "head_worker_premium_florovivaisti",
+      "institute": "head_worker_premium",
+      "variant": "florovivaisti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 31"
+      },
+      "discriminant": "florovivaisti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:head_worker_premium",
+      "calculation": "head_worker_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 head_worker_premium/florovivaisti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "mileage_reimbursement_landscaping_vehicle",
+      "institute": "mileage_reimbursement",
+      "variant": "landscaping_vehicle",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 2, Art. 5"
+      },
+      "discriminant": "landscaping_vehicle",
+      "rule": "ccnl/operai-agricoli-florovivaisti:mileage_reimbursement",
+      "calculation": "mileage_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 2, Art. 5 mileage_reimbursement/landscaping_vehicle value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "national_minimum_agricultural_2025",
+      "institute": "national_minimum",
+      "variant": "agricultural_2025",
+      "source": {
+        "document_id": "agricoli-accordo-2023",
+        "section": "Allegato n. 1, tabella 1"
+      },
+      "discriminant": "agricultural_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary.periods[1]",
+      "calculation": "national_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]"
+      ],
+      "remediation": "2025 Area1 value 1458.61 matches the signed annex. Recheck the cited bundle path against Allegato n. 1, tabella 1."
+    },
+    {
+      "id": "national_minimum_agricultural_area",
+      "institute": "national_minimum",
+      "variant": "agricultural_area",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 1, tabella 1"
+      },
+      "discriminant": "agricultural_area",
+      "rule": "ccnl/operai-agricoli-florovivaisti:national_minimum",
+      "calculation": "national_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary against Allegato n. 1, tabella 1."
+    },
+    {
+      "id": "national_minimum_area",
+      "institute": "national_minimum",
+      "variant": "area",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "area",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary.periods",
+      "calculation": "national_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]"
+      ],
+      "remediation": "National area minimum is read and asserted for this CCNL; local effective-date caveat remains. Recheck the cited bundle path against Art. 50."
+    },
+    {
+      "id": "national_minimum_florovivaisti_2025",
+      "institute": "national_minimum",
+      "variant": "florovivaisti_2025",
+      "source": {
+        "document_id": "agricoli-accordo-2023",
+        "section": "Allegato n. 1, tabella 2"
+      },
+      "discriminant": "florovivaisti_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.hourly_minimum_by_level[*].periods[1]",
+      "calculation": "national_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]"
+      ],
+      "remediation": "2025 florovivaisti Area1 8.83 matches the signed 2023 annex. Recheck the cited bundle path against Allegato n. 1, tabella 2."
+    },
+    {
+      "id": "national_minimum_florovivaisti_area",
+      "institute": "national_minimum",
+      "variant": "florovivaisti_area",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 1, tabella 2"
+      },
+      "discriminant": "florovivaisti_area",
+      "rule": "ccnl/operai-agricoli-florovivaisti:national_minimum",
+      "calculation": "national_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]",
+        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]",
+        "tests/mutation/ccnl_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area3-7.9876-25.56]"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary_by_subsector.florovivaisti against Allegato n. 1, tabella 2."
+    },
+    {
+      "id": "national_minimum_from_2025_plus_5_percent",
+      "institute": "national_minimum",
+      "variant": "from_2025_plus_5_percent",
+      "source": {
+        "document_id": "agricoli-accordo-2023",
+        "section": "Accordo 27 ottobre 2023, punto 3"
+      },
+      "discriminant": "from_2025_plus_5_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].base_salary.periods[1]",
+      "calculation": "national_minimum",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Assert the 2023 5% increase from the prior signed table for each area, with the January 2025 start; current tests assert only the resultant 2025 figures."
+    },
+    {
+      "id": "otd_longevity_element_fourth_year_150_days",
+      "institute": "otd_longevity_element",
+      "variant": "fourth_year_150_days",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 54 bis"
+      },
+      "discriminant": "fourth_year_150_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[1]",
+      "calculation": "otd_longevity_element",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific node asserting 0.4% and eligibility from January 2027 after the fourth-year/150-days condition; current node checks only three completed years."
+    },
+    {
+      "id": "overtime_agricultural_special_night_provincial",
+      "institute": "overtime",
+      "variant": "agricultural_special_night_provincial",
+      "source": {
+        "document_id": "agricoli-verbale-2022",
+        "section": "Art. 42 del verbale 2022 / Art. 43 CCNL"
+      },
+      "discriminant": "agricultural_special_night_provincial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 42 del verbale 2022 / Art. 43 CCNL overtime/agricultural_special_night_provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 39"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/operai-agricoli-florovivaisti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 39 paid_leave/bereavement value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_birth",
+      "institute": "paid_leave",
+      "variant": "birth",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 39"
+      },
+      "discriminant": "birth",
+      "rule": "ccnl/operai-agricoli-florovivaisti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 39 paid_leave/birth value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_education",
+      "institute": "paid_leave",
+      "variant": "education",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 40"
+      },
+      "discriminant": "education",
+      "rule": "ccnl/operai-agricoli-florovivaisti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 40 paid_leave/education value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_elderly_care",
+      "institute": "paid_leave",
+      "variant": "elderly_care",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 39"
+      },
+      "discriminant": "elderly_care",
+      "rule": "ccnl/operai-agricoli-florovivaisti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 39 paid_leave/elderly_care value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_immigration",
+      "institute": "paid_leave",
+      "variant": "immigration",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 39"
+      },
+      "discriminant": "immigration",
+      "rule": "ccnl/operai-agricoli-florovivaisti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 39 paid_leave/immigration value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 39"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/operai-agricoli-florovivaisti:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 39 paid_leave/marriage value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 17"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/operai-agricoli-florovivaisti:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 17 part_time/proportional value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "pension_fund_employee",
+      "institute": "pension_fund",
+      "variant": "employee",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 60"
+      },
+      "discriminant": "employee",
+      "rule": "ccnl/operai-agricoli-florovivaisti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds against Art. 60."
+    },
+    {
+      "id": "pension_fund_employer",
+      "institute": "pension_fund",
+      "variant": "employer",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 60"
+      },
+      "discriminant": "employer",
+      "rule": "ccnl/operai-agricoli-florovivaisti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds against Art. 60."
+    },
+    {
+      "id": "pension_fund_tfr_post_1993",
+      "institute": "pension_fund",
+      "variant": "tfr_post_1993",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 60"
+      },
+      "discriminant": "tfr_post_1993",
+      "rule": "ccnl/operai-agricoli-florovivaisti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 60 pension_fund/tfr_post_1993 value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "pension_fund_tfr_pre_1993",
+      "institute": "pension_fund",
+      "variant": "tfr_pre_1993",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 60"
+      },
+      "discriminant": "tfr_pre_1993",
+      "rule": "ccnl/operai-agricoli-florovivaisti:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 60 pension_fund/tfr_pre_1993 value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "productivity_bonus_provincial",
+      "institute": "productivity_bonus",
+      "variant": "provincial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 2"
+      },
+      "discriminant": "provincial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:productivity_bonus",
+      "calculation": "productivity_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 2 productivity_bonus/provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "provincial_salary_catchup_3_5_percent",
+      "institute": "provincial_salary",
+      "variant": "catchup_3_5_percent",
+      "source": {
+        "document_id": "agricoli-accordo-2023",
+        "section": "Accordo 27 ottobre 2023, punto 5"
+      },
+      "discriminant": "catchup_3_5_percent",
+      "rule": "ccnl/operai-agricoli-florovivaisti:provincial_salary",
+      "calculation": "provincial_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Accordo 27 ottobre 2023, punto 5 provincial_salary/catchup_3_5_percent value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "provincial_salary_landscaping_headquarters",
+      "institute": "provincial_salary",
+      "variant": "landscaping_headquarters",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 2, Art. 4"
+      },
+      "discriminant": "landscaping_headquarters",
+      "rule": "ccnl/operai-agricoli-florovivaisti:provincial_salary",
+      "calculation": "provincial_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 2, Art. 4 provincial_salary/landscaping_headquarters value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "provincial_salary_territorial",
+      "institute": "provincial_salary",
+      "variant": "territorial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 2"
+      },
+      "discriminant": "territorial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:provincial_salary",
+      "calculation": "provincial_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 2 provincial_salary/territorial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "sickness_agricultural_job_protection",
+      "institute": "sickness",
+      "variant": "agricultural_job_protection",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 61"
+      },
+      "discriminant": "agricultural_job_protection",
+      "rule": "ccnl/operai-agricoli-florovivaisti:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_rules.py::test_operai_agricoli_leave_and_comporto"
+      ],
+      "remediation": "Recheck src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sickness_rules.max_duration_days against Art. 61."
+    },
+    {
+      "id": "sickness_florovivaisti_bilateral_substitution",
+      "institute": "sickness",
+      "variant": "florovivaisti_bilateral_substitution",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_bilateral_substitution",
+      "rule": "ccnl/operai-agricoli-florovivaisti:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 62 sickness/florovivaisti_bilateral_substitution value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "sickness_florovivaisti_otd",
+      "institute": "sickness",
+      "variant": "florovivaisti_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules.fixed_term_daily_share",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
+        "tests/mutation/ccnl_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
+      ],
+      "remediation": "The 45-day annual ceiling and payment from employment day 31 are asserted for this CCNL; recheck the bundle path against Art. 62."
+    },
+    {
+      "id": "sickness_florovivaisti_oti",
+      "institute": "sickness",
+      "variant": "florovivaisti_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_oti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules.annual_daily_share",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/day/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
+      ],
+      "remediation": "The 25% florovivaisti OTI daily share and illness threshold are exercised. Recheck the cited bundle path against Art. 62."
+    },
+    {
+      "id": "sunday_holiday_agricultural_otd",
+      "institute": "sunday_holiday",
+      "variant": "agricultural_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 41"
+      },
+      "discriminant": "agricultural_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The terzo elemento includes 5.45% for holidays only in provenance; add an OTD Sunday-holiday test proving no separate entitlement and correct terzo-elemento payment."
+    },
+    {
+      "id": "sunday_holiday_agricultural_oti",
+      "institute": "sunday_holiday",
+      "variant": "agricultural_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 41"
+      },
+      "discriminant": "agricultural_oti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.sunday_holidays.added_from[0]",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]"
+      ],
+      "remediation": "Agricultural OTI 2027 Sunday holiday receives the /26 daily salary. Recheck the cited bundle path against Art. 41."
+    },
+    {
+      "id": "sunday_holiday_florovivaisti_otd",
+      "institute": "sunday_holiday",
+      "variant": "florovivaisti_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 42"
+      },
+      "discriminant": "florovivaisti_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test OTD florovivaisti holiday inclusion (5.45% within 30.44%) with the sector hourly basis and no separate holiday pay."
+    },
+    {
+      "id": "sunday_holiday_florovivaisti_oti",
+      "institute": "sunday_holiday",
+      "variant": "florovivaisti_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 42"
+      },
+      "discriminant": "florovivaisti_oti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test both florovivaisti OTI Sunday holiday with and without work; existing node checks only the non-work daily payment."
+    },
+    {
+      "id": "supplemental_work_over_25_percent",
+      "institute": "supplemental_work",
+      "variant": "over_25_percent",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 17"
+      },
+      "discriminant": "over_25_percent",
+      "rule": "ccnl/operai-agricoli-florovivaisti:supplemental_work",
+      "calculation": "supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 17 supplemental_work/over_25_percent value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "supplemental_work_upto_25_percent",
+      "institute": "supplemental_work",
+      "variant": "upto_25_percent",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 17"
+      },
+      "discriminant": "upto_25_percent",
+      "rule": "ccnl/operai-agricoli-florovivaisti:supplemental_work",
+      "calculation": "supplemental_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 17 supplemental_work/upto_25_percent value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_otd_nonordinary",
+      "institute": "termination_tfr",
+      "variant": "otd_nonordinary",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 58"
+      },
+      "discriminant": "otd_nonordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.overtime_tfr_rate",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 10% nonordinary OTD TFR engine path has an exact test, but the signed quote is OCR-corrupt (1 O); verify signed page image before equating the rate to the text."
+    },
+    {
+      "id": "termination_tfr_otd_ordinary",
+      "institute": "termination_tfr",
+      "variant": "otd_ordinary",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 58"
+      },
+      "discriminant": "otd_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.tfr_rate",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle uses 8.63% and an exact CCNL test exercises it, but the signed quote is OCR-corrupt (8,6 pe); verify the original page image and rate before marking implemented."
+    },
+    {
+      "id": "termination_tfr_otd_payment_timing",
+      "institute": "termination_tfr",
+      "variant": "otd_payment_timing",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 14"
+      },
+      "discriminant": "otd_payment_timing",
+      "rule": "ccnl/operai-agricoli-florovivaisti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 14 termination_tfr/otd_payment_timing value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_oti",
+      "institute": "termination_tfr",
+      "variant": "oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 58"
+      },
+      "discriminant": "oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 58 termination_tfr/oti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_seasonal_monthly_advance",
+      "institute": "termination_tfr",
+      "variant": "seasonal_monthly_advance",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 14, interpretazione autentica"
+      },
+      "discriminant": "seasonal_monthly_advance",
+      "rule": "ccnl/operai-agricoli-florovivaisti:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 14, interpretazione autentica termination_tfr/seasonal_monthly_advance value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "third_element_otd",
+      "institute": "third_element",
+      "variant": "otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50"
+      },
+      "discriminant": "otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0].rate",
+      "calculation": "third_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_an_otd_is_paid_the_hours_and_the_terzo_elemento"
+      ],
+      "remediation": "The exact CCNL test asserts EUR 287.52 = EUR 944.56 × 30.44%; retain the territorial-base check for provincial wages."
+    },
+    {
+      "id": "thirteenth_month_agricultural_otd",
+      "institute": "thirteenth_month",
+      "variant": "agricultural_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 21"
+      },
+      "discriminant": "agricultural_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0]",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected, exact CCNL/variant pytest node asserting the quoted value and eligibility against Art. 21; existing bundle/engine coverage alone is insufficient."
+    },
+    {
+      "id": "thirteenth_month_florovivaisti_otd",
+      "institute": "thirteenth_month",
+      "variant": "florovivaisti_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 22"
+      },
+      "discriminant": "florovivaisti_otd",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay.hourly_pay.percentages[0]",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected, exact CCNL/variant pytest node asserting the quoted value and eligibility against Art. 22; existing bundle/engine coverage alone is insufficient."
+    },
+    {
+      "id": "travel_allowance_aquaculture_provincial",
+      "institute": "travel_allowance",
+      "variant": "aquaculture_provincial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 5, punto 2"
+      },
+      "discriminant": "aquaculture_provincial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 5, punto 2 travel_allowance/aquaculture_provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "travel_allowance_landscaping_distance",
+      "institute": "travel_allowance",
+      "variant": "landscaping_distance",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 2, Art. 5"
+      },
+      "discriminant": "landscaping_distance",
+      "rule": "ccnl/operai-agricoli-florovivaisti:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 2, Art. 5 travel_allowance/landscaping_distance value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "travel_reimbursement_landscaping_expenses",
+      "institute": "travel_reimbursement",
+      "variant": "landscaping_expenses",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 2, Art. 5"
+      },
+      "discriminant": "landscaping_expenses",
+      "rule": "ccnl/operai-agricoli-florovivaisti:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 2, Art. 5 travel_reimbursement/landscaping_expenses value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "wage_supplement_cisoa_employer_10_percent",
+      "institute": "wage_supplement",
+      "variant": "cisoa_employer_10_percent",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 64"
+      },
+      "discriminant": "cisoa_employer_10_percent",
+      "rule": "ccnl/operai-agricoli-florovivaisti:wage_supplement",
+      "calculation": "wage_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 64 wage_supplement/cisoa_employer_10_percent value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "watchkeeping_allowance_aquaculture_provincial",
+      "institute": "watchkeeping_allowance",
+      "variant": "aquaculture_provincial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 5, punto 3"
+      },
+      "discriminant": "aquaculture_provincial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:watchkeeping_allowance",
+      "calculation": "watchkeeping_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 5, punto 3 watchkeeping_allowance/aquaculture_provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_agricultural_area",
+      "institute": "worker_category",
+      "variant": "agricultural_area",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 31"
+      },
+      "discriminant": "agricultural_area",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels[*].code",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Levels Area1/2/3 are coded but professional classification is not tested against Art. 31; add CCNL-specific area/worker-profile tests."
+    },
+    {
+      "id": "worker_category_florovivaisti_levels_a_b",
+      "institute": "worker_category",
+      "variant": "florovivaisti_levels_a_b",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 31"
+      },
+      "discriminant": "florovivaisti_levels_a_b",
+      "rule": "ccnl/operai-agricoli-florovivaisti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 worker_category/florovivaisti_levels_a_b value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_florovivaisti_levels_c_d_e",
+      "institute": "worker_category",
+      "variant": "florovivaisti_levels_c_d_e",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 31"
+      },
+      "discriminant": "florovivaisti_levels_c_d_e",
+      "rule": "ccnl/operai-agricoli-florovivaisti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 worker_category/florovivaisti_levels_c_d_e value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_landscaping",
+      "institute": "worker_category",
+      "variant": "landscaping",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Allegato n. 2, Art. 3"
+      },
+      "discriminant": "landscaping",
+      "rule": "ccnl/operai-agricoli-florovivaisti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato n. 2, Art. 3 worker_category/landscaping value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_multiple_duties_provincial",
+      "institute": "worker_category",
+      "variant": "multiple_duties_provincial",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 28"
+      },
+      "discriminant": "multiple_duties_provincial",
+      "rule": "ccnl/operai-agricoli-florovivaisti:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 28 worker_category/multiple_duties_provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_agricultural_job_protection",
+      "institute": "workplace_injury",
+      "variant": "agricultural_job_protection",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 61"
+      },
+      "discriminant": "agricultural_job_protection",
+      "rule": "ccnl/operai-agricoli-florovivaisti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 61 workplace_injury/agricultural_job_protection value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_florovivaisti_otd",
+      "institute": "workplace_injury",
+      "variant": "florovivaisti_otd",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_otd",
+      "rule": "ccnl/operai-agricoli-florovivaisti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 62 workplace_injury/florovivaisti_otd value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_florovivaisti_oti",
+      "institute": "workplace_injury",
+      "variant": "florovivaisti_oti",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 62"
+      },
+      "discriminant": "florovivaisti_oti",
+      "rule": "ccnl/operai-agricoli-florovivaisti:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 62 workplace_injury/florovivaisti_oti value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
+    }
+  ]
 }

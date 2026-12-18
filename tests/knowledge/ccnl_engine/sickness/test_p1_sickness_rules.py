@@ -56,6 +56,7 @@ def test_sanita_privata_ferie_include_the_festivita_soppresse() -> None:
     assert leave.default_annual_days == Decimal(34)
 
 
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_operai_agricoli_leave_and_comporto() -> None:
     """26 days of ferie, 180 days of comporto, no employer integration."""
     rules = _rules("operai-agricoli-florovivaisti")
