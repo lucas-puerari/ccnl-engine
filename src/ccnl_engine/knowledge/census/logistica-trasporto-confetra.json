@@ -564,9 +564,12 @@
       "discriminant": "section_one",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity",
       "calculation": "src/ccnl_engine: maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity: match all amounts, scope and dates against text 0 p. 90; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_five_months_in_full_and_half_the_sixth[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_inps_and_the_top_up_make_the_monthly_pay[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck art. 64 at the next renewal"
     },
     {
       "id": "meal_allowance_warehouse_six_cents",

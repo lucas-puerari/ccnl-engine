@@ -608,11 +608,14 @@
         "section": "Art. 64 c. 1 b"
       },
       "discriminant": "leave_topup (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for maternity_leave_topup in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_five_months_in_full_and_half_the_sixth[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_inps_and_the_top_up_make_the_monthly_pay[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck art. 64 at the next renewal"
     },
     {
       "id": "meal_voucher_g_municipal",
