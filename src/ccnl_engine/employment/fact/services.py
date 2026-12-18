@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.option_element.issues import option_element_issues
@@ -256,7 +257,8 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     Returns:
         The full time, no-pay, roles, provincial element, company premium,
         option element, INPS sector, CIGO activity, sub-sector, provincial table, patron
-        option and service lodging issues, each ``None`` when not raised.
+        option, service lodging and hire cohort issues, each ``None`` when not
+        raised.
     """
     return (
         benefit_hire_issue(ctx),
@@ -276,4 +278,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *province_issues(ctx),
         patron_option_issue(ctx),
         *lodging_issues(ctx),
+        cohort_issue(ctx),
     )

@@ -15,6 +15,7 @@ from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
@@ -60,6 +61,10 @@ class SubsectorRules(BaseModel):
         standby_rules: The reperibilità of the sub-sector, in place of the
             CCNL's (Commercio, sosta e parcheggi protocol art. 2: the only
             standby of the CCNL).
+        leave_flexibility: The permits a programme of flexibility adds in
+            the sub-sector, in place of the CCNL's (Commercio, agenti
+            immobiliari FIMAA protocol art. 5: 45 minutes a week up to 44
+            hours, 70 up to 48).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -82,3 +87,4 @@ class SubsectorRules(BaseModel):
     notice: NoticeRules | None = None
     additional_months: TimeSeries | None = None
     standby_rules: StandbyRules | None = None
+    leave_flexibility: FlexibilityPermits | None = None
