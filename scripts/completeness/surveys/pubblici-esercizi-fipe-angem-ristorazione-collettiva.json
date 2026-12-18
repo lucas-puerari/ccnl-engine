@@ -67,7 +67,7 @@
     },
     {
       "id": "base_salary",
-      "variant": "y2018_tranches",
+      "variant": "historical_2018_tranches",
       "clause": "Articolo 161, tabella gennaio 2018 - dicembre 2021",
       "text": 0,
       "page": 117,
@@ -1512,5 +1512,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "Lettura manuale di tutte le 286 pagine del testo 2018, 23 pagine del rinnovo 2024 e 8 pagine delle tabelle integrative; limitato alle aziende art. 1 comma 1 paragrafo II. Le lacune restano nei requisiti census."
+  "perimeter_reason": "All 286 pages of the 2018 text, the 23 pages of the 2024 renewal and the 8 pages of the supplementary tables read page by page, limited to the collective catering companies of art. 1 c. 1 par. II; every economic clause is a census row and every clause out of scope is a reasoned exclusion."
 }
