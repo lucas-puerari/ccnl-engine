@@ -2115,9 +2115,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher-level remuneration during assignment, subject to replacement and three-month permanent assignment rule. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_text.py::test_the_fipe_month_pays_the_higher_level_for_its_days"
+      ],
+      "remediation": "Recheck the linked test against art. 58 c. 1 when the text changes. The higher duties are paid by month_segments at the daily quota of 1/26; after at most three months (not when replacing an absent worker) the assignment becomes definitive and the caller states the higher level"
     },
     {
       "id": "worker_category_renewal_level6_to_6s",
