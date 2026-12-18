@@ -1345,9 +1345,11 @@
       "discriminant": "paid_daily_breaks",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/paid_daily_breaks per Articolo 202, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_nursing_text.py::test_the_daily_rests_of_art_202"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
     {
       "id": "parental_leave_renewal_indemnity",
