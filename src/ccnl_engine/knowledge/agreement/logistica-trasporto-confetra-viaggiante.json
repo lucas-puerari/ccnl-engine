@@ -600,6 +600,8 @@
       "order": 1,
       "description": "Lettera I, parametro 110: rider on a bicycle, first 6 months",
       "category": "operaio",
+      "transition_to": "I116",
+      "transition_after_months": 6,
       "base_salary": {
         "periods": [
           {
@@ -803,6 +805,8 @@
       "order": 2,
       "description": "Lettera L, parametro 110: rider on a moped or motorcycle, first 6 months",
       "category": "operaio",
+      "transition_to": "L116",
+      "transition_after_months": 6,
       "base_salary": {
         "periods": [
           {
@@ -1209,6 +1213,8 @@
       "order": 4,
       "description": "Lettera L, parametro 116: rider on a moped or motorcycle, after 6 months",
       "category": "operaio",
+      "transition_to": "L119",
+      "transition_after_months": 9,
       "base_salary": {
         "periods": [
           {
@@ -3620,7 +3626,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "864249a7d7d2895542b3f86577baec035bd96348c0eb30e75aa46e04973a4c7c",
+    "source_hash": "79ac4e439ea6d3d47ef0ffa0bc901255d660c07efd14a8c97ecef96e440117a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5759,6 +5765,29 @@
         "findings": [
           "The travelling bundle had no maternity top-up: a travelling worker on maternity leave got the INPS indemnity alone. Art. 64 c. 1 b) gives the whole retribuzione globale for the first five months and half of it for the sixth, as the staff bundle already modelled.",
           "Open: art. 64 imports the criteria of art. 63 A c. 14, which subtract only the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity, with no gross-up. The monthly top-up differs from the text."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-logistica-rider-steps",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 6 (Rider, p. 26) of the signed consolidated text of 25 September 2025, read on the page: the steps of the parametri 110, 116 and 119.",
+        "independence": "same_process",
+        "checked": [
+          "levels[I110].transition_to",
+          "levels[L110].transition_to",
+          "levels[L116].transition_to"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The rider levels had no step: a rider stated at parametro 110 stayed there. Art. 6: 'Lettera I [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116; Lettera L [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119'. I110 and L110 now pass to 116 after 6 months on the level, L116 to L119 after 9 more."
         ]
       }
     ],

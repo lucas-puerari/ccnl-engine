@@ -13,6 +13,7 @@ from ccnl_engine.compensation.change.rules import (
     segment_shares,
 )
 from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.compensation.entry.step.rules import step_started_on
 from ccnl_engine.compensation.seasonal.rules import with_seasonal_supplement
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.lodging.chain import with_lodging
@@ -113,7 +114,12 @@ def base_chain(
             else request.employment_period.started_on
         ),
         seniority=request.seniority,
-        level_started_on=request.level_started_on,
+        level_started_on=step_started_on(
+            contract.ccnl,
+            contract.ccnl.level_by_code(request.level_code),
+            contract.level,
+            request.level_started_on,
+        ),
         career_months=(
             None
             if request.seniority is None

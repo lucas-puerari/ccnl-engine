@@ -28,7 +28,7 @@ July 2026, a delegation from January:
 - Gas acqua level 3: 1% of 2191.09 = 21.91, none on the tredicesima;
 - Logistica level 5: 1% of 1761.64 = 17.62, also on the quattordicesima;
   the EDR of 2021 is no minimo conglobato;
-- Logistica viaggiante L110: 1% of 1646.32 = 16.46, also on the
+- Logistica viaggiante L119: 1% of 1779.65 = 17.80, also on the
   tredicesima;
 - Tessile SMI operaio level 3: 1% of 1853.17 = 18.53, also on the
   tredicesima;
@@ -111,11 +111,11 @@ _IMP = WorkerCategory.IMPIEGATO
         ("logistica-trasporto-confetra", "5", _IMP, "fourteenth", "17.62", "17.62"),
         (
             "logistica-trasporto-confetra-viaggiante",
-            "L110",
+            "L119",
             _OP,
             "thirteenth",
-            "16.46",
-            "16.46",
+            "17.80",
+            "17.80",
         ),
         ("tessile-smi", "3", _OP, "thirteenth", "18.53", "18.53"),
         ("multiservizi-anip", "3", _OP, "fourteenth", "13.59", "13.59"),

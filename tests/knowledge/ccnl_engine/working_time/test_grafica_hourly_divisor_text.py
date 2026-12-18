@@ -1,0 +1,74 @@
+"""Grafica: the hourly divisor of operai and impiegati (signed 2021 text).
+
+Parte seconda art. 3 (p. 84): "la conversione degli importi da mensili ad
+orari verrà determinata per gli operai dividendo gli importi mensili stessi
+per 173."  Parte terza art. 3 (p. 96): "Per il computo della retribuzione
+normale oraria si dividerà la retribuzione mensile per 170 (centosettanta),
+e per l'orario collegato al turno notturno per 156."
+
+Level D2, March 2026, minimum 1543.15, eight holiday hours at 60%:
+operaio 1543.15 / 173 x 0.60 x 8 = 42.82; impiegato 1543.15 / 170 x 0.60
+x 8 = 43.57.  The night-shift 156 is not modelled.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.event.facade import HolidayWorkEvent
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.results import PeriodResult
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
+
+pytestmark = pytest.mark.census("grafica-editoria-aieg")
+
+
+def _holiday(category: WorkerCategory | None) -> Decimal:
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50)),
+            period_id=PeriodId(year=2026, month=3),
+            payment_date=date(2026, 3, 28),
+            ccnl_id="grafica-editoria-aieg",
+            level_code="D2",
+            category=category,
+            opening_state=PeriodState.zero(),
+            events=(HolidayWorkEvent(date(2026, 3, 10), hours=Decimal(8)),),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    (decision,) = (
+        d
+        for d in result.decisions
+        if d.capability == "holiday_work" and d.reason_code == "ccnl_supplement_applied"
+    )
+    assert decision.amount is not None
+    return decision.amount
+
+
+@pytest.mark.parametrize(
+    ("category", "amount"),
+    [
+        (WorkerCategory.OPERAIO, "42.82"),
+        (WorkerCategory.IMPIEGATO, "43.57"),
+    ],
+    ids=["operaio-173", "impiegato-170"],
+)
+def test_the_hourly_quota_of_the_category(
+    category: WorkerCategory, amount: str
+) -> None:
+    """The operai divide by 173, the impiegati by 170."""
+    assert _holiday(category) == Decimal(amount)

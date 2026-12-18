@@ -5,17 +5,31 @@ annuali nella misura di ventisei giorni lavorativi" and "Nelle ipotesi di
 risoluzione del rapporto di lavoro, l'indennità sostitutiva delle ferie si
 calcola dividendo per ventisei la retribuzione mensile": the 26 days and
 the divisor 26 of art. 162 of the CCNL, which an employer of the
-sub-sector keeps.
+sub-sector keeps.  "Nei confronti dei lavoratori assunti antecedentemente
+al 1.1.2000 che già usufruivano di un periodo di ferie di trenta giorni
+lavorativi verranno mantenute le condizioni di miglior favore": thirty days
+for the whole cohort (the worker-favourable reading; no input states the
+ferie of 1999), 30 twelfths of a day credited in January 2026 against 26 for
+a hire of 1 January 2000.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.inputs import NoPensionFund, Permanent
+from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
 
 
 @pytest.mark.census("commercio-confcommercio")
@@ -33,3 +47,37 @@ def test_a_betting_agency_pays_the_ferie_left_at_one_twenty_sixth() -> None:
     assert not unknown
     assert rules.default_annual_days == Decimal(26)
     assert rules.termination.ferie_divisor == Decimal(26)
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("hired", "twelfths"),
+    [(date(1999, 12, 31), 30), (date(2000, 1, 1), 26)],
+    ids=["hired-1999", "hired-2000"],
+)
+def test_the_thirty_days_of_the_workers_hired_before_2000(
+    hired: date, twelfths: int
+) -> None:
+    """Twelfths of a day of ferie a January 2026 run credits."""
+    employment = Employment(
+        ccnl_id="commercio-confcommercio",
+        level_code="5",
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(hired, None),
+        roles=frozenset(),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    result = regular_period(
+        employment=employment,
+        employer=replace(EMPLOYER, subsector="agenzie_scommesse"),
+    )
+    (ferie,) = (
+        b
+        for b in result.closing_state.accrual.leave.balances
+        if b.bucket is LeaveBucket.FERIE
+    )
+
+    assert Decimal(ferie.accrued_twelfths) == Decimal(twelfths)
