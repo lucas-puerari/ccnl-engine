@@ -358,9 +358,11 @@
       "discriminant": "absent_hours_divisor_173",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.hourly_divisor.periods;work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_hourly_base_text.py::test_unpaid_hours_are_deducted_over_173"
+      ],
+      "remediation": "Recheck the linked full-run test against art. 51 lettera A b) (PDF p. 117) when the text changes"
     },
     {
       "id": "base_salary_contingency_and_edr",
@@ -1154,9 +1156,12 @@
       "discriminant": "quadri_100",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[code=1S].fixed_allowances[code=IND_FUNZIONE_QUADRO]",
       "calculation": "function_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[quadro]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_quadri_allowance_text.py::test_the_quadri_take_100_euro_a_month[impiegato]"
+      ],
+      "remediation": "Recheck the linked tests against art. 23 (PDF p. 64) when the text changes"
     },
     {
       "id": "hardship_allowance_brewery",
@@ -1309,19 +1314,38 @@
       "remediation": "Implement hardship_allowance/sugar_station with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
     },
     {
-      "id": "health_fund_fasa_16_family_2",
+      "id": "health_fund_fasa_16",
       "institute": "health_fund",
-      "variant": "fasa_16_family_2",
+      "variant": "fasa_16",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
         "section": "Art. 74 quater"
       },
-      "discriminant": "fasa_16_family_2",
+      "discriminant": "fasa_16",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[2024]",
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-2025]",
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-june-2029]"
+      ],
+      "remediation": "Recheck the linked tests against art. 74 quater (PDF p. 156) when the text changes"
+    },
+    {
+      "id": "health_fund_fasa_family_2",
+      "institute": "health_fund",
+      "variant": "fasa_family_2",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Art. 74 quater"
+      },
+      "discriminant": "fasa_family_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Confirm full health_fund/fasa_16_family_2 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Art. 74 quater: from 1 January 2022 each dependent family member may join FASA for 2 EUR a month over 12 months; the engine has no input for enrolled family members nor the payer of the 2 EUR (left to the FASA board)"
     },
     {
       "id": "higher_duties_oil_20_days_substitute",
@@ -1454,9 +1478,11 @@
       "discriminant": "employer_30_death_30000",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "life_insurance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full life_insurance/employer_30_death_30000 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_life_insurance_costs_30_euro_a_year"
+      ],
+      "remediation": "Recheck the linked test against art. 74 ter (PDF p. 155) when the text changes; the insured sum of 30,000 is the insurer's, not a payroll amount"
     },
     {
       "id": "long_service_bonus_sugar_25_years",
@@ -1534,9 +1560,14 @@
       "discriminant": "five_months_net_100",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[march]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[july-to-day-150]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[august]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_no_top_up_when_the_indemnity_covers_the_net_pay"
+      ],
+      "remediation": "Recheck the linked tests against art. 46 (PDF p. 107) when the text changes"
     },
     {
       "id": "maternity_sugar_full_pay",
@@ -1654,9 +1685,34 @@
       "discriminant": "twenty_two_to_six",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-impiegato]"
+      ],
+      "remediation": "Recheck the linked tests against art. 31 (PDF pp. 86-92) when the text changes: they read the night premium \"non compreso in turni\" and the night shift premium of every column. The window 22-6 is the caller's: it classifies the hours as night work"
     },
     {
       "id": "overtime_beer_malt",
@@ -1669,9 +1725,14 @@
       "discriminant": "beer_malt",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[birra_malto-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[birra_malto-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[birra_malto-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_carni_dolciari_feed_dairy",
@@ -1684,9 +1745,14 @@
       "discriminant": "carni_dolciari_feed_dairy",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[carni-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[lattiero_caseari-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[carni-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 87) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_casings_category_table",
@@ -1729,9 +1795,14 @@
       "discriminant": "distilleries",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_distillatori_columns[operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_distillatori_columns[impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[distillatori-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_fish_preserves",
@@ -1744,9 +1815,14 @@
       "discriminant": "fish_preserves",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_ittiche-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_ittiche-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_ittiche-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 92) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_hourly_base_173",
@@ -1759,9 +1835,11 @@
       "discriminant": "hourly_base_173",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_hourly_base_text.py::test_overtime_takes_the_quota_over_173"
+      ],
+      "remediation": "Recheck the linked full-run test against art. 31 (PDF p. 85) when the text changes"
     },
     {
       "id": "overtime_meat_slaughter_50",
@@ -1789,9 +1867,14 @@
       "discriminant": "milling_pasta",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[molitoria_pastificazione-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[molitoria_pastificazione-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[molitoria_pastificazione-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 91) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_mineral_water",
@@ -1804,9 +1887,14 @@
       "discriminant": "mineral_water",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[acque_minerali-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[acque_minerali-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[acque_minerali-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_oil_40_to_48_20_over_48_25_35",
@@ -1864,9 +1952,14 @@
       "discriminant": "other_foods",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[alimentari_varie-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[alimentari_varie-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[alimentari_varie-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 90) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_parental_time_bank",
@@ -1894,9 +1987,14 @@
       "discriminant": "poultry",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[avicoli-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[avicoli-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[avicoli-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 92) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_rice",
@@ -1909,9 +2007,14 @@
       "discriminant": "rice",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[risiera-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[risiera-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[risiera-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 91) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_soft_drinks",
@@ -1924,9 +2027,14 @@
       "discriminant": "soft_drinks",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[bevande_gassate-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[bevande_gassate-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[bevande_gassate-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 88) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_sugar_40_50pct",
@@ -2029,9 +2137,14 @@
       "discriminant": "vegetable_preserves",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_vegetali-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[conserve_vegetali-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[conserve_vegetali-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 90) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "overtime_wine_spirits",
@@ -2044,9 +2157,14 @@
       "discriminant": "wine_spirits",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands (ordinary premiums present; full table not yet confirmed)",
       "calculation": "overtime, night_work, sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[vini_liquori-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_overtime_column[vini_liquori-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_overtime_tables_text.py::test_the_ordinary_premiums[vini_liquori-impiegato]"
+      ],
+      "remediation": "Recheck every row of the linked table tests against art. 31 (PDF p. 87) when the text changes; the turnisti row lower than the night overtime stays absorbed under \"quella maggiore assorbe la minore\""
     },
     {
       "id": "paid_rest_fixed_term_365ths",
@@ -2554,9 +2672,26 @@
       "discriminant": "alifond_employer_employee_tfr",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_alifond_contributions_and_the_whole_tfr"
+      ],
+      "remediation": "Recheck the linked test against art. 74 (PDF p. 154) when the text changes"
+    },
+    {
+      "id": "pension_fund_alifond_tfr_quota_2_percent",
+      "institute": "pension_fund",
+      "variant": "alifond_tfr_quota_2_percent",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Art. 74"
+      },
+      "discriminant": "alifond_tfr_quota_2_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
+      "calculation": "pension_fund",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Confirm full pension_fund/alifond_employer_employee_tfr coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Art. 74: workers first employed before 29 April 1993 pay to Alifond a TFR quota of 2% of the TFR base, tfr_share 0.27 (2 x 13.5 / 100). The engine splits the 0.50% IVS reduction pro rata (40.73 to the fund on 2184.22, not 43.68): confirm on a primary source whether the reduction falls first on the TFR kept in the company"
     },
     {
       "id": "pension_fund_pre_1993_optional_full_tfr",
@@ -2814,9 +2949,12 @@
       "discriminant": "feed_day_5",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands[code=ALIM_TURNO_DIURNO_ZOOTECNICI]",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[feed]",
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_feed_day_shift_text.py::test_the_two_day_shifts_take_5_percent[carni]"
+      ],
+      "remediation": "Recheck the linked test against art. 31, third nota a verbale (PDF p. 92), when the text changes"
     },
     {
       "id": "shift_work_oil_age_55_retained",
@@ -3024,9 +3162,12 @@
       "discriminant": "net_topup_100_50",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 point 2 (PDF p. 110: \"il 100 o il 50 per cento della retribuzione normale netta\") when the text changes"
     },
     {
       "id": "sickness_salesman_over_6_years",
@@ -3069,9 +3210,14 @@
       "discriminant": "seniority_full_half_186_179",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[up-to-five-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_a_first_episode_is_paid_in_full[over-five-years]",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_senior_worker_gets_half",
+        "tests/knowledge/ccnl_engine/sickness/test_alimentari_sickness_text.py::test_after_186_days_a_junior_worker_gets_nothing"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 point 2 (PDF p. 109) when the text changes"
     },
     {
       "id": "sickness_sugar_comporto_186_365",
@@ -3444,9 +3590,12 @@
       "discriminant": "sunday_overlap_1_26",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays.divisor",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[all-saints-and-fourth-november]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[december]"
+      ],
+      "remediation": "Recheck the linked test against arts. 30 and 34 (PDF pp. 86 and 94) when the text changes; 4 October on a Sunday stays open (closed list of 2024)"
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -4866,9 +5015,11 @@
       "discriminant": "operai_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_injury_text.py::test_the_injury_reaches_the_whole_net_pay"
+      ],
+      "remediation": "Recheck the linked full-run test against art. 48 (PDF p. 114) when the text changes"
     },
     {
       "id": "workplace_injury_salesman_death_38000_disability_48000",

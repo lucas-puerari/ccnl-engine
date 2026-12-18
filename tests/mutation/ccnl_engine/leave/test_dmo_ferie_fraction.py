@@ -26,6 +26,7 @@ from ccnl_engine.events import LeaveBucket
 from ccnl_engine.inputs import EmploymentPeriod, Permanent
 
 
+@pytest.mark.census("dmo-federdistribuzione")
 @pytest.mark.parametrize(
     ("hired", "accrued"),
     [(date(2026, 1, 17), Decimal(26) / 12), (date(2026, 1, 18), Decimal(0))],

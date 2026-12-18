@@ -49,6 +49,7 @@ def _run(event: object) -> PeriodResult:
     return result
 
 
+@pytest.mark.census("dmo-federdistribuzione")
 @pytest.mark.parametrize(
     ("event", "capability", "band", "amount"),
     [
@@ -120,6 +121,7 @@ def _with_superminimo(event: object) -> PeriodResult:
     return result
 
 
+@pytest.mark.census("dmo-federdistribuzione")
 def test_the_night_premium_is_on_the_actual_pay() -> None:
     """Art. 134: the 15% on the retribuzione di fatto, the superminimo in it.
 

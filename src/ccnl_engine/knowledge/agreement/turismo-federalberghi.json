@@ -4848,7 +4848,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e13db53d67e7a78b70419f6519eb39063e47f4d7b069cdc25206493bc5da76b4",
+    "source_hash": "b21fdd69fe97cc5e47212408b3b7d025d145a3f3f62277a2751041b2765ef547",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5488,7 +5488,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "twenty_sixths",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5500,21 +5500,21 @@
               "published_on": "2010-02-20",
               "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
             },
-            "page": "125",
-            "section": "Art. 130 c.7",
-            "quote": "le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni."
+            "page": "183",
+            "section": "Art. 225 c. 1",
+            "quote": "(1) In caso di prestazione lavorativa ridotta e/o di rapporti di lavoro iniziati e/o conclusi nel corso dell'anno, ai soli fini della determinazione dei ratei di tredicesima, quattordicesima, ferie e permessi, i giorni lavorati — determinati in ventiseiesimi — relativi alle frazioni di mese non interamente lavorato, daranno diritto alla maturazione di un ugual numero di ventiseiesimi di un rateo di tredicesima, quattordicesima, ferie e permessi."
           },
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-19T08:50:55Z",
+            "extraction_timestamp": "2026-12-18T12:00:00Z",
             "effective_from": "2010-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-19T08:50:55Z",
+            "verified_at": "2026-12-18T12:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-10-19-ai-leave"
+            "review_id": "2026-12-18-ai-turismo-federalberghi-leave-twenty-sixths"
           },
-          "note": "Twelfths of the 26 days. The month fractions are cumulated over the year (one rateo per 30 calendar days, a residue of 15 days or more counts), and in alberghi and campeggi the days worked in a partial month accrue in 26ths (Artt. 225 and 277): neither rule is modelled, so a partial month accrues nothing and the balance is marked inexact. Quote read on the OCR of the scan."
+          "note": "Twelfths of the 26 days. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths. A hire on 16 March 2026 serves 14 working days: 14/26 of a twelfth."
         }
       },
       "permits": [
@@ -5532,7 +5532,7 @@
             }
           ],
           "includes_ex_festivita": true,
-          "month_credit": null,
+          "month_credit": "twenty_sixths",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5558,7 +5558,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-19-ai-leave"
             },
-            "note": "One pool of 104 hours holding the 32 hours of the abolished festivities. The month fractions follow the cumulated rule of Art. 111 c.8, not modelled: a partial month accrues nothing and the balance is marked inexact. No new-hire ramp found in the 2010 text, the 2014 version and the 2024 ipotesi. Quote read on the OCR of the scan.",
+            "note": "One pool of 104 hours holding the 32 hours of the abolished festivities. The month fractions follow the cumulated rule of Art. 111 c.8, not modelled: a partial month accrues nothing and the balance is marked inexact. No new-hire ramp found in the 2010 text, the 2014 version and the 2024 ipotesi. Quote read on the OCR of the scan. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths.",
             "transformation": "Art. 111 c.2: 108 hours for the stabilimenti balneari (EmployerProfile.subsector 'stabilimenti_balneari'), read on the OCR of p. 114 on 2026-11-06."
           }
         }
@@ -6646,6 +6646,28 @@
         ],
         "findings": [
           "Art. 70 c. 5 (PDF p. 97): flat 30% on the pay of supplementary hours; art. 74 c. 3 (p. 98): 1.5% alone on moved hours; art. 75 c. 2 (pp. 98-99): the hour plus 31.5% on added hours; art. 76 c. 1 keeps the premiums out of every other institute. The renewals of 2014 and 2024 read do not replace arts. 70-76."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-turismo-federalberghi-leave-twenty-sixths",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "leave accrual of a partial month",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 225 c. 1 (p. 183): the days worked of a partial month accrue in 26ths for ferie and permessi as for the 13th and 14th; the month credit was missing, so a partial month accrued nothing."
         ]
       }
     ],

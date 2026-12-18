@@ -107,7 +107,7 @@ def _bonus(result: PeriodResult) -> Decimal:
         (_INDUSTRIA, "F", "195.07"),
         (_SANITARIA, "A", "327.81"),
     ],
-    ids=["industria-C1", "industria-F", "sanitaria-A"],
+    ids=[f"{_INDUSTRIA}-C1", f"{_INDUSTRIA}-F", f"{_SANITARIA}-A"],
 )
 def test_july_pays_twelve_percent_of_minimo_and_ipo(
     ccnl: str, level: str, amount: str

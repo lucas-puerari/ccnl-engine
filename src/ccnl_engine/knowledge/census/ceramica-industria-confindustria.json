@@ -1,5 +1,1554 @@
 {
   "schema_version": 1,
   "ccnl_id": "ceramica-industria-confindustria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_hours_bonus_discontinuous_2530_threshold",
+      "institute": "annual_hours_bonus",
+      "variant": "discontinuous_2530_threshold",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 47"
+      },
+      "discriminant": "discontinuous_2530_threshold",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: annual_hours_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discontinuous annual threshold 2530."
+    },
+    {
+      "id": "annual_hours_bonus_first_120_over_2024",
+      "institute": "annual_hours_bonus",
+      "variant": "first_120_over_2024",
+      "source": {
+        "document_id": "ceramica.pdf",
+        "section": "Art. 21, rinnovo 2024"
+      },
+      "discriminant": "annual hours over 2024/2530, first 120",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual threshold, eligible paid absences, 30% of first 120 hours and test."
+    },
+    {
+      "id": "annual_leave_impiegati_seniority",
+      "institute": "annual_leave",
+      "variant": "impiegati_seniority",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 54"
+      },
+      "discriminant": "impiegati_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.leave_rules; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "annual_leave_operai_seniority",
+      "institute": "annual_leave",
+      "variant": "operai_seniority",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 54"
+      },
+      "discriminant": "operai_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.leave_rules; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "implement pro-rated vertical part-time vacation and reduced hours; add collected variant test."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 54"
+      },
+      "discriminant": "termination_payout",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave settlement accrued whole months plus >15 days."
+    },
+    {
+      "id": "base_salary_apprentice_95_percent",
+      "institute": "base_salary",
+      "variant": "apprentice_95_percent",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 7"
+      },
+      "discriminant": "apprentice_95_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has apprenticeship; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive. Remove F from destination_levels: Art. 7 disallows apprentices for category F."
+    },
+    {
+      "id": "base_salary_force_majeure_interruption_paid",
+      "institute": "base_salary",
+      "variant": "force_majeure_interruption_paid",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 52"
+      },
+      "discriminant": "force_majeure_interruption_paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid interrupted time thresholds and standby."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 74"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has parameters.hourly_divisor; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 77"
+      },
+      "discriminant": "late_payment_interest",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement default interest after >10 days of employer-attributable payment delay."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "implement part-time monthly fraction and variable hourly divisor; add collected variant test."
+    },
+    {
+      "id": "base_salary_pay_base_composition",
+      "institute": "base_salary",
+      "variant": "pay_base_composition",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 74"
+      },
+      "discriminant": "pay_base_composition",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.time_supplements.hourly_base",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.time_supplements.hourly_base; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "base_salary_temporary_higher_grade",
+      "institute": "base_salary",
+      "variant": "temporary_higher_grade",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 51"
+      },
+      "discriminant": "temporary_higher_grade",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary higher grade difference and promotion timing."
+    },
+    {
+      "id": "base_salary_tiles_and_refractories_levels",
+      "institute": "base_salary",
+      "variant": "tiles_and_refractories_levels",
+      "source": {
+        "document_id": "ceramica-industria-confindustria-tables-9b93ef29",
+        "section": "Tabelle nuovi minimi"
+      },
+      "discriminant": "sector, level and effective month",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare every level/period to source and collect a matching test."
+    },
+    {
+      "id": "base_salary_unpaid_hour_deduction_1_over_173",
+      "institute": "base_salary",
+      "variant": "unpaid_hour_deduction_1_over_173",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 76"
+      },
+      "discriminant": "unpaid_hour_deduction_1_over_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.absence_rules; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "board_lodging_company_canteen_existing",
+      "institute": "board_lodging",
+      "variant": "company_canteen_existing",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 5"
+      },
+      "discriminant": "company_canteen_existing",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model existing company-specific canteen or replacement allowance; input facts required."
+    },
+    {
+      "id": "bonus_pdr_company_productivity",
+      "institute": "bonus_pdr",
+      "variant": "company_productivity",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 6"
+      },
+      "discriminant": "company_productivity",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model local company award parameters and achieved objectives."
+    },
+    {
+      "id": "cash_handling_impiegati_8_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_8_percent",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 64"
+      },
+      "discriminant": "impiegati_8_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 8% monthly minimum+IPO allowance for cash-handling clerks."
+    },
+    {
+      "id": "equalisation_element_no_company_bargaining",
+      "institute": "equalisation_element",
+      "variant": "no_company_bargaining",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 6"
+      },
+      "discriminant": "no_company_bargaining",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and 100 EUR less extra treatment, June payout and termination proration."
+    },
+    {
+      "id": "fixed_allowance_ipo_levels",
+      "institute": "fixed_allowance",
+      "variant": "ipo_levels",
+      "source": {
+        "document_id": "ceramica-industria-confindustria-tables-9b93ef29",
+        "section": "Tabelle nuovi minimi IPO"
+      },
+      "discriminant": "position level and month",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify IPO values and collect exact test node."
+    },
+    {
+      "id": "fixed_allowance_quadri_ear_77_47",
+      "institute": "fixed_allowance",
+      "variant": "quadri_ear_77_47",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 76"
+      },
+      "discriminant": "quadri_ear_77_47",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check ongoing quadro EAR value against later agreements; implement if owed."
+    },
+    {
+      "id": "fixed_allowance_temporary_higher_position",
+      "institute": "fixed_allowance",
+      "variant": "temporary_higher_position",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 51"
+      },
+      "discriminant": "temporary_higher_position",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary position allowance difference."
+    },
+    {
+      "id": "health_fund_fasie_annual",
+      "institute": "health_fund",
+      "variant": "fasie_annual",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte IX"
+      },
+      "discriminant": "fasie_annual",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement FASIE annual EUR 140 employer and EUR 140 employee with 12/6 instalment recovery for eligible subscribers. Add variant-specific collected test."
+    },
+    {
+      "id": "holiday_bonus_july_12_percent",
+      "institute": "holiday_bonus",
+      "variant": "july_12_percent",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 58"
+      },
+      "discriminant": "july_12_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters.holiday_bonus",
+      "calculation": "src/ccnl_engine: holiday_bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-industria-confindustria-C1]",
+        "tests/mutation/ccnl_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-industria-confindustria-F]"
+      ],
+      "remediation": "Recheck July 12% of minimo + IPO against Art. 44 and bundle parameters.holiday_bonus when renewed; sickness accrual requires independent test."
+    },
+    {
+      "id": "holiday_bonus_november_fourth_8_over_173",
+      "institute": "holiday_bonus",
+      "variant": "november_fourth_8_over_173",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 53"
+      },
+      "discriminant": "november_fourth_8_over_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sunday_holidays.ex_november_fourth",
+      "calculation": "src/ccnl_engine: holiday_bonus",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.sunday_holidays.ex_november_fourth; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "marriage_leave_seventeen_days",
+      "institute": "marriage_leave",
+      "variant": "seventeen_days",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 57"
+      },
+      "discriminant": "seventeen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 17 days full-pay marriage leave net of INPS."
+    },
+    {
+      "id": "maternity_first_five_months_full_pay",
+      "institute": "maternity",
+      "variant": "first_five_months_full_pay",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 57"
+      },
+      "discriminant": "first_five_months_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer integration maternity/paternity first five months."
+    },
+    {
+      "id": "night_work_shift_bands",
+      "institute": "night_work",
+      "variant": "shift_bands",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 49"
+      },
+      "discriminant": "shift_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.time_supplements.supplement_bands; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "overtime_discontinuous_40_to_48_and_48_to_60",
+      "institute": "overtime",
+      "variant": "discontinuous_40_to_48_and_48_to_60",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 48"
+      },
+      "discriminant": "discontinuous_40_to_48_and_48_to_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discontinuous hourly pay 40–48 and premium 48–60."
+    },
+    {
+      "id": "overtime_impiegati_bands",
+      "institute": "overtime",
+      "variant": "impiegati_bands",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 49"
+      },
+      "discriminant": "impiegati_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.time_supplements.overtime_bands; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "overtime_multweek_12_percent",
+      "institute": "overtime",
+      "variant": "multweek_12_percent",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 47"
+      },
+      "discriminant": "multweek_12_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement daily >8h or Saturday multiweek premium."
+    },
+    {
+      "id": "overtime_operai_bands",
+      "institute": "overtime",
+      "variant": "operai_bands",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 48"
+      },
+      "discriminant": "operai_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.time_supplements.overtime_bands; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "overtime_part_time_flexible_short_notice",
+      "institute": "overtime",
+      "variant": "part_time_flexible_short_notice",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_flexible_short_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "implement flexible schedule change 10%, and 20% for short notice; add collected variant test."
+    },
+    {
+      "id": "overtime_part_time_supplementary",
+      "institute": "overtime",
+      "variant": "part_time_supplementary",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_supplementary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "implement 10% up to daily-hours dependent annual limit, 50% beyond limit; add collected variant test."
+    },
+    {
+      "id": "overtime_time_bank_options",
+      "institute": "overtime",
+      "variant": "time_bank_options",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 46"
+      },
+      "discriminant": "time_bank_options",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker election 50/50, 100% rest, 100% pay, premiums paid immediately."
+    },
+    {
+      "id": "paid_break_continuous_oven_and_shift",
+      "institute": "paid_break",
+      "variant": "continuous_oven_and_shift",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 46"
+      },
+      "discriminant": "continuous_oven_and_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid break for continuous ovens and 20-minute other shifts."
+    },
+    {
+      "id": "paid_downtime_force_majeure_retained_over_60",
+      "institute": "paid_downtime",
+      "variant": "force_majeure_retained_over_60",
+      "source": {
+        "document_id": "cnel-accordi-68",
+        "section": "Art. 30"
+      },
+      "discriminant": "force_majeure_retained_over_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_downtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full pay for presence retained at establishment after force-majeure downtime exceeding 60 minutes; collect pytest node."
+    },
+    {
+      "id": "paid_downtime_force_majeure_under_60",
+      "institute": "paid_downtime",
+      "variant": "force_majeure_under_60",
+      "source": {
+        "document_id": "cnel-accordi-68",
+        "section": "Art. 30"
+      },
+      "discriminant": "force_majeure_under_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_downtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid force-majeure interruptions totalling up to 60 minutes/day; collect pytest node."
+    },
+    {
+      "id": "paid_leave_assembly_10_hours",
+      "institute": "paid_leave",
+      "variant": "assembly_10_hours",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 43"
+      },
+      "discriminant": "assembly_10_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid assembly ten hours annually."
+    },
+    {
+      "id": "paid_leave_assembly_small_8_hours",
+      "institute": "paid_leave",
+      "variant": "assembly_small_8_hours",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 44"
+      },
+      "discriminant": "assembly_small_8_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid assembly eight hours for units with 10–15 employees."
+    },
+    {
+      "id": "paid_leave_bone_marrow_donor_three_days",
+      "institute": "paid_leave",
+      "variant": "bone_marrow_donor_three_days",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 52"
+      },
+      "discriminant": "bone_marrow_donor_three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement three days integrated to 100%."
+    },
+    {
+      "id": "paid_leave_childbirth_one_day",
+      "institute": "paid_leave",
+      "variant": "childbirth_one_day",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 57"
+      },
+      "discriminant": "childbirth_one_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one paid day within three days of birth."
+    },
+    {
+      "id": "paid_leave_disabled_family_half_pay_three_days",
+      "institute": "paid_leave",
+      "variant": "disabled_family_half_pay_three_days",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 52"
+      },
+      "discriminant": "disabled_family_half_pay_three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to three days per year at half pay for eligible family care."
+    },
+    {
+      "id": "paid_leave_ex_holiday_four_days",
+      "institute": "paid_leave",
+      "variant": "ex_holiday_four_days",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 53"
+      },
+      "discriminant": "ex_holiday_four_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four paid former-holiday days, Rome three."
+    },
+    {
+      "id": "paid_leave_foncer_assembly",
+      "institute": "paid_leave",
+      "variant": "foncer_assembly",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte IX"
+      },
+      "discriminant": "foncer_assembly",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid day per FONCER assembly for elected members. Add variant-specific collected test."
+    },
+    {
+      "id": "paid_leave_rlssa_40_hours",
+      "institute": "paid_leave",
+      "variant": "rlssa_40_hours",
+      "source": {
+        "document_id": "cnel-accordi-68",
+        "section": "Art. 2 RLSSA"
+      },
+      "discriminant": "rlssa_40_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40 paid annual hours per RLSSA in addition to RSU hours; respect offset against existing company treatment; collect dedicated pytest node."
+    },
+    {
+      "id": "paid_leave_rlssa_annual_training_8h",
+      "institute": "paid_leave",
+      "variant": "rlssa_annual_training_8h",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 2"
+      },
+      "discriminant": "rlssa_annual_training_8h",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extra paid RLSSA training hours."
+    },
+    {
+      "id": "paid_leave_rlssa_by_company_size",
+      "institute": "paid_leave",
+      "variant": "rlssa_by_company_size",
+      "source": {
+        "document_id": "ceramica.pdf",
+        "section": "Capitolo II art. 2"
+      },
+      "discriminant": "RLSSA and company size",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24/48/72 annual paid representative hours by workforce size and test."
+    },
+    {
+      "id": "paid_leave_rol_dayworker_64h",
+      "institute": "paid_leave",
+      "variant": "rol_dayworker_64h",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 53"
+      },
+      "discriminant": "rol_dayworker_64h",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual 64 ROL hours day workers."
+    },
+    {
+      "id": "paid_leave_rol_shift_68_or_76h",
+      "institute": "paid_leave",
+      "variant": "rol_shift_68_or_76h",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 53"
+      },
+      "discriminant": "rol_shift_68_or_76h",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 68 hours 2-shift, 76 hours 3-shift annual leave."
+    },
+    {
+      "id": "paid_leave_rsu_annual_2_5_per_worker",
+      "institute": "paid_leave",
+      "variant": "rsu_annual_2_5_per_worker",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 42"
+      },
+      "discriminant": "rsu_annual_2_5_per_worker",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model union paid leave total by workforce."
+    },
+    {
+      "id": "paid_leave_shift_calendar_28_5_days",
+      "institute": "paid_leave",
+      "variant": "shift_calendar_28_5_days",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 21 commi 20-21"
+      },
+      "discriminant": "shift_calendar_28_5_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 232.5 annual working days and 28.5 compensatory rest days for 7-day cycle shift regimes, offset other leave; test."
+    },
+    {
+      "id": "paid_leave_student_exam_secondary",
+      "institute": "paid_leave",
+      "variant": "student_exam_secondary",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 5"
+      },
+      "discriminant": "student_exam_secondary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid diploma examination days."
+    },
+    {
+      "id": "paid_leave_student_exam_university",
+      "institute": "paid_leave",
+      "variant": "student_exam_university",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 5"
+      },
+      "discriminant": "student_exam_university",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1 day per exam, 4 days for university diploma or degree."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 5"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 150 hours per worker per 3 years with company ceiling and qualifying attendance."
+    },
+    {
+      "id": "paid_leave_union_officer_30_hours_semester",
+      "institute": "paid_leave",
+      "variant": "union_officer_30_hours_semester",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 43"
+      },
+      "discriminant": "union_officer_30_hours_semester",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union-officer leave and plant caps."
+    },
+    {
+      "id": "paid_leave_violence_survivor_two_months",
+      "institute": "paid_leave",
+      "variant": "violence_survivor_two_months",
+      "source": {
+        "document_id": "ceramica.pdf",
+        "section": "Capitolo I Parte I punto 4"
+      },
+      "discriminant": "certified protected leave after statutory period",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extra two paid months usable by hour with certification and test."
+    },
+    {
+      "id": "pension_contribution_employer_2027",
+      "institute": "pension_contribution",
+      "variant": "employer_2027",
+      "source": {
+        "document_id": "ceramica.pdf",
+        "section": "FONCER 2027"
+      },
+      "discriminant": "FONCER enrolment, from January 2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model employer +0.15% TFR-base contribution from January 2027 and test."
+    },
+    {
+      "id": "pension_contribution_foncer_signup",
+      "institute": "pension_contribution",
+      "variant": "foncer_signup",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte IX"
+      },
+      "discriminant": "foncer_signup",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters",
+      "calculation": "src/ccnl_engine: pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one-time 12 EUR employer and 4 EUR employee subscription fee. Add variant-specific collected test."
+    },
+    {
+      "id": "pension_contribution_foncer_standard",
+      "institute": "pension_contribution",
+      "variant": "foncer_standard",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Parte IX"
+      },
+      "discriminant": "foncer_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters",
+      "calculation": "src/ccnl_engine: pension_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement FONCER 1.9% employer +0.2% administrative on TFR base, worker 1.4%, enrolment and eligibility. Add variant-specific collected test."
+    },
+    {
+      "id": "piecework_former_pieceworker_guarantee",
+      "institute": "piecework",
+      "variant": "former_pieceworker_guarantee",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 50"
+      },
+      "discriminant": "former_pieceworker_guarantee",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50% loss guarantee after >20 years and age threshold."
+    },
+    {
+      "id": "piecework_four_percent_minimum",
+      "institute": "piecework",
+      "variant": "four_percent_minimum",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 50"
+      },
+      "discriminant": "four_percent_minimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement guaranteed piecework minimum four percent."
+    },
+    {
+      "id": "piecework_older_worker_50_percent_loss",
+      "institute": "piecework",
+      "variant": "older_worker_50_percent_loss",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 26"
+      },
+      "discriminant": "older_worker_50_percent_loss",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 50% of three-year average lost piecework earnings on permanent transfer after 20 years and age threshold; test."
+    },
+    {
+      "id": "piecework_trainee_minor_35_55_70",
+      "institute": "piecework",
+      "variant": "trainee_minor_35_55_70",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 51"
+      },
+      "discriminant": "trainee_minor_35_55_70",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement trainee minor 35/55/70% piecework share."
+    },
+    {
+      "id": "seniority_apprentice_conversion",
+      "institute": "seniority",
+      "variant": "apprentice_conversion",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 7 comma 9"
+      },
+      "discriminant": "apprentice_conversion",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve service seniority from apprenticeship start upon conversion; test scatti and leave accrual."
+    },
+    {
+      "id": "seniority_five_biennial_increments",
+      "institute": "seniority",
+      "variant": "five_biennial_increments",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 59"
+      },
+      "discriminant": "five_biennial_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has parameters.seniority_increments; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "shift_allowance_former_shift_55_or_30year",
+      "institute": "shift_allowance",
+      "variant": "former_shift_55_or_30year",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 48"
+      },
+      "discriminant": "former_shift_55_or_30year",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement retained shift allowance for age 55 or 30 pension-contribution years."
+    },
+    {
+      "id": "shift_allowance_two_shift_1_5_percent",
+      "institute": "shift_allowance",
+      "variant": "two_shift_1_5_percent",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 49"
+      },
+      "discriminant": "two_shift_1_5_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement two-shift premium on minimum+IPO."
+    },
+    {
+      "id": "sickness_seniority_three_bands_and_net",
+      "institute": "sickness",
+      "variant": "seniority_three_bands_and_net",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 55"
+      },
+      "discriminant": "seniority_three_bands_and_net",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.sickness_rules; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "sickness_serious_illness_comporto",
+      "institute": "sickness",
+      "variant": "serious_illness_comporto",
+      "source": {
+        "document_id": "240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+        "section": "Art. 37"
+      },
+      "discriminant": "serious_illness_comporto",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track certified life-saving-therapy absences for four diagnoses, exempt up to 100% of the applicable comporto; test each limit."
+    },
+    {
+      "id": "sunday_holiday_local_patron_saint",
+      "institute": "sunday_holiday",
+      "variant": "local_patron_saint",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 53"
+      },
+      "discriminant": "local_patron_saint",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement local patron holiday (Rome June 29)."
+    },
+    {
+      "id": "sunday_holiday_operai_shift_rest_changed_short_notice",
+      "institute": "sunday_holiday",
+      "variant": "operai_shift_rest_changed_short_notice",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 63"
+      },
+      "discriminant": "operai_shift_rest_changed_short_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday premium on shifted rest if under 24h notice."
+    },
+    {
+      "id": "sunday_holiday_shift_and_holiday_bands",
+      "institute": "sunday_holiday",
+      "variant": "shift_and_holiday_bands",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 49"
+      },
+      "discriminant": "shift_and_holiday_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.time_supplements.supplement_bands; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "sunday_holiday_sunday_falling_holiday",
+      "institute": "sunday_holiday",
+      "variant": "sunday_falling_holiday",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 53"
+      },
+      "discriminant": "sunday_falling_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.sunday_holidays; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "termination_notice_apprentice_end_15_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_end_15_days",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 7"
+      },
+      "discriminant": "apprentice_end_15_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#apprenticeship",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice end 15-day notice."
+    },
+    {
+      "id": "termination_notice_impiegati_category_seniority",
+      "institute": "termination_notice",
+      "variant": "impiegati_category_seniority",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 60"
+      },
+      "discriminant": "impiegati_category_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.notice; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "termination_notice_operai_seniority",
+      "institute": "termination_notice",
+      "variant": "operai_seniority",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 60"
+      },
+      "discriminant": "operai_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has work_rules.notice; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "termination_notice_pay_in_lieu",
+      "institute": "termination_notice",
+      "variant": "pay_in_lieu",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 59"
+      },
+      "discriminant": "pay_in_lieu",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash notice in lieu."
+    },
+    {
+      "id": "termination_notice_quadro_company_transfer",
+      "institute": "termination_notice",
+      "variant": "quadro_company_transfer",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 61"
+      },
+      "discriminant": "quadro_company_transfer",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model qualified quadro resignation within 90 days of ownership change without notice, independently from extra TFR benefit; test."
+    },
+    {
+      "id": "termination_notice_trial_no_notice",
+      "institute": "termination_notice",
+      "variant": "trial_no_notice",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 20"
+      },
+      "discriminant": "trial_no_notice",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suppress notice pay when employment ends during probation; test both parties."
+    },
+    {
+      "id": "termination_tfr_included_pay_elements",
+      "institute": "termination_tfr",
+      "variant": "included_pay_elements",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 77"
+      },
+      "discriminant": "included_pay_elements",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement enumerated TFR components including holiday bonus, 13th and continuous shift premiums."
+    },
+    {
+      "id": "termination_tfr_quadri_ownership_change_extra",
+      "institute": "termination_tfr",
+      "variant": "quadri_ownership_change_extra",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 64"
+      },
+      "discriminant": "quadri_ownership_change_extra",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one-third notice indemnity in addition to TFR for eligible directors resigning within 90 days."
+    },
+    {
+      "id": "termination_tfr_second_advance",
+      "institute": "termination_tfr",
+      "variant": "second_advance",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 77"
+      },
+      "discriminant": "second_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement second TFR advance for specified causes."
+    },
+    {
+      "id": "thirteenth_month_shift_piecework_proration",
+      "institute": "thirteenth_month",
+      "variant": "shift_piecework_proration",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 58"
+      },
+      "discriminant": "shift_piecework_proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has parameters.additional_months; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+    },
+    {
+      "id": "transfer_allowance_family_status",
+      "institute": "transfer_allowance",
+      "variant": "family_status",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 58"
+      },
+      "discriminant": "family_status",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half or full monthly pay by dependent-family relocation plus costs."
+    },
+    {
+      "id": "transport_allowance_remote_plant",
+      "institute": "transport_allowance",
+      "variant": "remote_plant",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 61"
+      },
+      "discriminant": "remote_plant",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-set travel indemnity where no housing/transit and nearest center beyond 5 km."
+    },
+    {
+      "id": "travel_allowance_impiegati_15_percent",
+      "institute": "travel_allowance",
+      "variant": "impiegati_15_percent",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 58"
+      },
+      "discriminant": "impiegati_15_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected E1 example proves 15% for minimum+IPO only. Bundle work_rules.travel_allowance uses pay including seniority/superminimo, while Art. 42 requires minimo+IPO; restrict base and collect test with extra components."
+    },
+    {
+      "id": "travel_allowance_operai",
+      "institute": "travel_allowance",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 57"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle daily 25% and 20% long-mission discount have collected scenario, but travel hours use total CCNL hourly pay rather than Art. 42 minimo+IPO only when worker has seniority/superminimo. Fix travel-hours basis and collect a scenario with those allowances before implemented."
+    },
+    {
+      "id": "union_dues_one_percent_minimum_ipo",
+      "institute": "union_dues",
+      "variant": "one_percent_minimum_ipo",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 44"
+      },
+      "discriminant": "one_percent_minimum_ipo",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement voluntary monthly withholding and territorial override."
+    },
+    {
+      "id": "worker_category_apprentice_duration_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_levels",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 7 comma 2"
+      },
+      "discriminant": "apprentice_duration_levels",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprenticeship duration eligibility by destination category (E 12–24; C/D 12–36; A/B 18–36 months) with collected category tests; bundle only sets a 95% pay rate."
+    },
+    {
+      "id": "worker_category_apprentice_exclude_f",
+      "institute": "worker_category",
+      "variant": "apprentice_exclude_f",
+      "source": {
+        "document_id": "cnel-accordi-68",
+        "section": "Art. 7"
+      },
+      "discriminant": "apprentice_exclude_f",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Disallow apprentice destination category F in apprenticeship eligibility; bundle currently includes F; collect a negative pytest node."
+    },
+    {
+      "id": "worker_category_degree_minimum_category",
+      "institute": "worker_category",
+      "variant": "degree_minimum_category",
+      "source": {
+        "document_id": "68",
+        "section": "Art. 47"
+      },
+      "discriminant": "degree_minimum_category",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Validate university graduates at least C, diploma holders at least D (C after twelve relevant months); test."
+    },
+    {
+      "id": "worker_category_refractory_a_to_c_profiles",
+      "institute": "worker_category",
+      "variant": "refractory_a_to_c_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 70"
+      },
+      "discriminant": "refractory_a_to_c_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map refractory professional profiles to levels."
+    },
+    {
+      "id": "worker_category_refractory_c_profiles",
+      "institute": "worker_category",
+      "variant": "refractory_c_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 71"
+      },
+      "discriminant": "refractory_c_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map refractory C position profiles to payroll level."
+    },
+    {
+      "id": "worker_category_refractory_d_profiles",
+      "institute": "worker_category",
+      "variant": "refractory_d_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 72"
+      },
+      "discriminant": "refractory_d_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map refractory D profiles to payroll level."
+    },
+    {
+      "id": "worker_category_refractory_e_f_profiles",
+      "institute": "worker_category",
+      "variant": "refractory_e_f_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 73"
+      },
+      "discriminant": "refractory_e_f_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map refractory E and F profiles to payroll level."
+    },
+    {
+      "id": "worker_category_tiles_a_to_c_profiles",
+      "institute": "worker_category",
+      "variant": "tiles_a_to_c_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 66"
+      },
+      "discriminant": "tiles_a_to_c_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map tiles A quadri, B/C profiles to rate levels."
+    },
+    {
+      "id": "worker_category_tiles_d1_to_d3_profiles",
+      "institute": "worker_category",
+      "variant": "tiles_d1_to_d3_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 68"
+      },
+      "discriminant": "tiles_d1_to_d3_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map tiles D sublevels to role-specific minimum and IPO."
+    },
+    {
+      "id": "worker_category_tiles_e_to_f_profiles",
+      "institute": "worker_category",
+      "variant": "tiles_e_to_f_profiles",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 69"
+      },
+      "discriminant": "tiles_e_to_f_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map tiles E and F roles to levels and check apprentices cannot be F."
+    },
+    {
+      "id": "working_time_continuous_oven_paid_half_hour",
+      "institute": "working_time",
+      "variant": "continuous_oven_paid_half_hour",
+      "source": {
+        "document_id": "cnel-accordi-68",
+        "section": "Art. 21"
+      },
+      "discriminant": "continuous_oven_paid_half_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid half-hour for 24-hour continuous-furnace workers after qualifying shift; collect pytest node."
+    },
+    {
+      "id": "working_time_forty_hours_week",
+      "institute": "working_time",
+      "variant": "forty_hours_week",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "pp. 45"
+      },
+      "discriminant": "40_hours_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify weekly standard and collect test."
+    },
+    {
+      "id": "working_time_other_shift_paid_twenty_minutes",
+      "institute": "working_time",
+      "variant": "other_shift_paid_twenty_minutes",
+      "source": {
+        "document_id": "cnel-accordi-68",
+        "section": "Art. 21"
+      },
+      "discriminant": "other_shift_paid_twenty_minutes",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid 20-minute qualifying break for other shift workers; collect pytest node."
+    },
+    {
+      "id": "workplace_injury_integration_by_seniority",
+      "institute": "workplace_injury",
+      "variant": "integration_by_seniority",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "p. 56"
+      },
+      "discriminant": "integration_by_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement net full pay three/four/six months by seniority, then statutory INAIL."
+    }
+  ]
 }

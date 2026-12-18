@@ -3,11 +3,14 @@
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.inputs import Apprentice
 
 
+@pytest.mark.census("legno-arredamento-federlegno")
 def test_ae3_to_ae4_third_period_averages_all_tabular_components() -> None:
     """September 2026: (AE3 2161.48 + AE4 2257.04) / 2 = EUR 2209.26.
 
