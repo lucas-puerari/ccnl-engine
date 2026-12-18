@@ -1,0 +1,65 @@
+"""Agreed working days of a vertical or mixed part time (Commercio art. 89).
+
+Hand oracle, 2026, national holidays left out:
+
+- Monday, Wednesday and Friday: 52 weeks and one Thursday give 156 days,
+  less Easter Monday (6 April), 1 May and Christmas (25 December): 153;
+- months January to June on a five-day week: 129 weekdays, less 1 and 6
+  January, 6 April, 1 May and 2 June: 124; on a six-day week 155 days
+  from Monday to Saturday, less those five and 25 April, a Saturday: 149;
+- no pattern: no agreed days; a range that ends before it starts: none.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.employment.fact.inputs import WorkPattern
+from ccnl_engine.period.services import bundled_repository
+from ccnl_engine.sickness.cumulation.worker import SicknessWorker
+from ccnl_engine.sickness.cumulation.year.vertical.rules import agreed_days
+
+_EIGHT, _OFF = Decimal(8), Decimal(0)
+_FIRST, _LAST = date(2026, 1, 1), date(2026, 12, 31)
+
+
+def _worker(
+    pattern: WorkPattern | None, week_days: int | None = None
+) -> SicknessWorker:
+    holidays = bundled_repository().load_national_holidays()
+    return SicknessWorker(work_pattern=pattern, holidays=holidays, week_days=week_days)
+
+
+def test_the_weekday_hours_set_the_agreed_days() -> None:
+    """Monday, Wednesday and Friday: 153 days, Easter Monday out."""
+    pattern = WorkPattern(
+        weekday_hours=(_EIGHT, _OFF, _EIGHT, _OFF, _EIGHT, _OFF, _OFF)
+    )
+
+    days = agreed_days(_worker(pattern), _FIRST, _LAST)
+
+    assert len(days) == 153
+    assert date(2026, 4, 6) not in days
+    assert date(2026, 4, 8) in days
+    assert date(2026, 4, 7) not in days
+
+
+@pytest.mark.parametrize(("week_days", "expected"), [(5, 124), (None, 124), (6, 149)])
+def test_the_months_take_the_full_time_week(
+    week_days: int | None, expected: int
+) -> None:
+    """A pattern of months works the first days of the full-time week."""
+    pattern = WorkPattern(months=frozenset(range(1, 7)))
+
+    assert len(agreed_days(_worker(pattern, week_days), _FIRST, _LAST)) == expected
+
+
+def test_no_pattern_or_an_empty_range_has_no_days() -> None:
+    """Without a pattern or a range there is nothing to count."""
+    pattern = WorkPattern(months=frozenset({1}))
+
+    assert agreed_days(_worker(None), _FIRST, _LAST) == frozenset()
+    assert agreed_days(_worker(pattern), _LAST, _FIRST) == frozenset()

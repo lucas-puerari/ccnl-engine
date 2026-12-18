@@ -1201,9 +1201,11 @@
       "discriminant": "Employment.work_pattern",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 89: in a vertical or mixed part time the post is kept for at most half the working days agreed in the calendar year. The engine applies the 180 calendar days of art. 190: it should count the agreed days from WorkPattern and the sick working days against half of them"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_vertical_comporto_is_half_the_agreed_days"
+      ],
+      "remediation": "Recheck the linked test against art. 89 c. 3 (PDF p. 94) when the text changes; the aspettativa of a serious illness (arts. 196-197) stays counted in calendar days"
     },
     {
       "id": "sickness_patologie_gravi",

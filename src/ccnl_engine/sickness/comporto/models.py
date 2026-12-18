@@ -3,6 +3,7 @@
 import itertools
 from collections.abc import Sequence
 from datetime import date, timedelta
+from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -104,6 +105,10 @@ class ComportoBand(BaseModel):
             illness (ABI Art. 66 c. 4 or Studi Art. 120).
         oncological_comporto_days: Different oncological limit when the
             agreement distinguishes it from other serious diagnoses (ABI).
+        vertical_agreed_share: Share of the working days agreed in the
+            calendar year that is the comporto of a vertical or mixed part
+            time, in place of ``comporto_days`` (Commercio Art. 89: "la
+            metà delle giornate lavorative concordate"); ``None`` for none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -112,6 +117,7 @@ class ComportoBand(BaseModel):
     comporto_days: int = Field(ge=1)
     serious_comporto_days: int | None = Field(default=None, ge=1)
     oncological_comporto_days: int | None = Field(default=None, ge=1)
+    vertical_agreed_share: Decimal | None = Field(default=None, gt=0, le=1)
 
 
 class ComportoWindow(ComportoBand):
