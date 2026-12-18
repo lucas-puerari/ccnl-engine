@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -20,6 +22,8 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+
+pytestmark = pytest.mark.census("distribuzione-cooperativa-ancc")
 
 
 def _funds(level: str, funds: frozenset[str]) -> dict[str, Decimal]:

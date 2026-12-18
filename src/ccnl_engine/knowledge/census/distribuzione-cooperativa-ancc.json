@@ -1,5 +1,1075 @@
 {
   "schema_version": 1,
   "ccnl_id": "distribuzione-cooperativa-ancc",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "base_salary_2019_table",
+      "institute": "base_salary",
+      "variant": "year_2019_table",
+      "source": {
+        "document_id": "cnel-h016-100291",
+        "section": "Art. 185 (rinnovo 2019)"
+      },
+      "discriminant": "year_2019_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for base_salary_2019_table (including dates/eligibility and the quoted amounts)."
+    },
+    {
+      "id": "base_salary_april_2023_advance",
+      "institute": "base_salary",
+      "variant": "april_2023_advance",
+      "source": {
+        "document_id": "cnel-h016-161824",
+        "section": "Art. 185 (protocollo 2022)"
+      },
+      "discriminant": "april_2023_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for base_salary_april_2023_advance (including dates/eligibility and the quoted amounts)."
+    },
+    {
+      "id": "base_salary_classification_2024",
+      "institute": "base_salary",
+      "variant": "classification_2024",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 43(2)"
+      },
+      "discriminant": "classification_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for base_salary_classification_2024 (including dates/eligibility and the quoted amounts)."
+    },
+    {
+      "id": "base_salary_levels_2024_tranches",
+      "institute": "base_salary",
+      "variant": "levels_2024_tranches",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 185"
+      },
+      "discriminant": "levels_2024_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare all nine salary levels at four dates against 2019 base plus 2024 increments and collect tests. Add an exact ANCC clause-specific collected pytest test."
+    },
+    {
+      "id": "contract_vacancy_absorption_after_2027",
+      "institute": "contract_vacancy",
+      "variant": "absorption_after_2027",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 9(A)"
+      },
+      "discriminant": "absorption_after_2027",
+      "rule": "",
+      "calculation": "contract_vacancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test absorption only against minimum increases agreed by the next CCNL after 31 March 2027; a 2027 post-expiry payment could occur."
+    },
+    {
+      "id": "contract_vacancy_fourteen_months_30_ipca",
+      "institute": "contract_vacancy",
+      "variant": "fourteen_months_30_ipca",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 9(A)"
+      },
+      "discriminant": "fourteen_months_30_ipca",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:contract_vacancy",
+      "calculation": "contract_vacancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contract_vacancy/fourteen_months_30_ipca with cohort and effective-date conditions; collect a specific pytest test."
+    },
+    {
+      "id": "health_fund_apprentices",
+      "institute": "health_fund",
+      "variant": "apprentices",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16"
+      },
+      "discriminant": "apprentices",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].apprentices_permanent",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact ANCC pytest test of the bundle value and signed conditions."
+    },
+    {
+      "id": "health_fund_eligible",
+      "institute": "health_fund",
+      "variant": "eligible",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16(2)"
+      },
+      "discriminant": "eligible",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/level exists; add an exact ANCC pytest test of health_fund/eligible and verify the signed conditions."
+    },
+    {
+      "id": "health_fund_enrolment_30",
+      "institute": "health_fund",
+      "variant": "enrolment_30",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16(6)"
+      },
+      "discriminant": "enrolment_30",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/enrolment_30 per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "health_fund_full_time",
+      "institute": "health_fund",
+      "variant": "full_time",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16(2)"
+      },
+      "discriminant": "full_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/level exists; add an exact ANCC pytest test of health_fund/full_time and verify the signed conditions."
+    },
+    {
+      "id": "health_fund_mandatory_enrollment",
+      "institute": "health_fund",
+      "variant": "mandatory_enrollment",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16(2)"
+      },
+      "discriminant": "mandatory_enrollment",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle value/level exists; add an exact ANCC pytest test of health_fund/mandatory_enrollment and verify the signed conditions."
+    },
+    {
+      "id": "health_fund_mandatory_non_quadri",
+      "institute": "health_fund",
+      "variant": "mandatory_non_quadri",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16(2)"
+      },
+      "discriminant": "mandatory_non_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_ancc.py::test_the_quadro_takes_the_quadri_cover_not_coopersalute"
+      ],
+      "remediation": "Collected ANCC test confirms quadro excluded from Coopersalute; add further tests for all eligible worker categories."
+    },
+    {
+      "id": "health_fund_monthly_14",
+      "institute": "health_fund",
+      "variant": "monthly_14",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 16(4)"
+      },
+      "discriminant": "monthly_14",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].employer.monthly",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_ancc.py::test_coopersalute_for_a_level_4_worker"
+      ],
+      "remediation": "2026 level IV employer €14 and €1.40 solidarity asserted by collected ANCC test; add separate part-time/apprentice coverage tests."
+    },
+    {
+      "id": "legal_costs_directive_staff",
+      "institute": "legal_costs",
+      "variant": "directive_staff",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 48"
+      },
+      "discriminant": "directive_staff",
+      "rule": "",
+      "calculation": "legal_costs",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed legal_costs/directive_staff with conditions and an exact ANCC pytest test."
+    },
+    {
+      "id": "maternity_employer_top_up_100_net",
+      "institute": "maternity",
+      "variant": "employer_top_up_100_net",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 169(9)"
+      },
+      "discriminant": "employer_top_up_100_net",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the signed maternity/employer_top_up_100_net clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    },
+    {
+      "id": "maternity_holiday_top_up",
+      "institute": "maternity",
+      "variant": "holiday_top_up",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 173"
+      },
+      "discriminant": "holiday_top_up",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the signed maternity/holiday_top_up clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    },
+    {
+      "id": "maternity_inps_80_percent",
+      "institute": "maternity",
+      "variant": "inps_80_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 169(8)"
+      },
+      "discriminant": "inps_80_percent",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed maternity/inps_80_percent with conditions and an exact ANCC pytest test."
+    },
+    {
+      "id": "maternity_postpartum_five_months",
+      "institute": "maternity",
+      "variant": "postpartum_five_months",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 169"
+      },
+      "discriminant": "postpartum_five_months",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed maternity/postpartum_five_months specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "maternity_seniority_accrual",
+      "institute": "maternity",
+      "variant": "seniority_accrual",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 169"
+      },
+      "discriminant": "seniority_accrual",
+      "rule": "",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the signed maternity/seniority_accrual clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    },
+    {
+      "id": "nursing_breaks_inps_100_percent",
+      "institute": "nursing_breaks",
+      "variant": "inps_100_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 171"
+      },
+      "discriminant": "inps_100_percent",
+      "rule": "",
+      "calculation": "nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed nursing_breaks/inps_100_percent specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "one_off_non_participants_january_2026",
+      "institute": "one_off",
+      "variant": "non_participants_january_2026",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Addendum 29 marzo 2024"
+      },
+      "discriminant": "non_participants_january_2026",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:one_off",
+      "calculation": "one_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement one_off/non_participants_january_2026 per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+    },
+    {
+      "id": "paid_leave_apprentice_exams",
+      "institute": "paid_leave",
+      "variant": "apprentice_exams",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 68"
+      },
+      "discriminant": "apprentice_exams",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed paid_leave/apprentice_exams with conditions and an exact ANCC pytest test."
+    },
+    {
+      "id": "paid_leave_child_sickness",
+      "institute": "paid_leave",
+      "variant": "child_sickness",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 171"
+      },
+      "discriminant": "child_sickness",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed paid_leave/child_sickness with the clause-specific condition and an exact ANCC pytest test."
+    },
+    {
+      "id": "paid_leave_father_additional_ten_days",
+      "institute": "paid_leave",
+      "variant": "father_additional_ten_days",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 172"
+      },
+      "discriminant": "father_additional_ten_days",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/father_additional_ten_days per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+    },
+    {
+      "id": "paid_leave_safety_rep_12_30",
+      "institute": "paid_leave",
+      "variant": "safety_rep_12_30",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 17"
+      },
+      "discriminant": "safety_rep_12_30",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed paid_leave/safety_rep_12_30 specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "paid_leave_small_coops_60",
+      "institute": "paid_leave",
+      "variant": "small_coops_60",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 147"
+      },
+      "discriminant": "small_coops_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has small-unit 60-hour baseline; add exact ANCC Art. 147 test of the 60-hour baseline distinct from the 2025 and 2026 6-hour tranches."
+    },
+    {
+      "id": "paid_leave_small_coops_72",
+      "institute": "paid_leave",
+      "variant": "small_coops_72",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 147(1)"
+      },
+      "discriminant": "small_coops_72",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/small_coops_72 per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "paid_leave_violence_90_inps",
+      "institute": "paid_leave",
+      "variant": "violence_90_inps",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Congedo vittime di violenza"
+      },
+      "discriminant": "violence_90_inps",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave/violence_90_inps per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "paid_leave_violence_extension_90_employer",
+      "institute": "paid_leave",
+      "variant": "violence_extension_90_employer",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Congedo vittime di violenza"
+      },
+      "discriminant": "violence_extension_90_employer",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed paid_leave/violence_extension_90_employer calculation and eligibility."
+    },
+    {
+      "id": "parental_leave_current_inps",
+      "institute": "parental_leave",
+      "variant": "current_inps",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 170"
+      },
+      "discriminant": "current_inps",
+      "rule": "",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed parental_leave/current_inps calculation and eligibility."
+    },
+    {
+      "id": "parental_leave_father_extra_month",
+      "institute": "parental_leave",
+      "variant": "father_extra_month",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Permessi per paternità"
+      },
+      "discriminant": "father_extra_month",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/father_extra_month per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+    },
+    {
+      "id": "parental_leave_full_accrual_2024",
+      "institute": "parental_leave",
+      "variant": "full_accrual_2024",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 170(6)"
+      },
+      "discriminant": "full_accrual_2024",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/full_accrual_2024 per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+    },
+    {
+      "id": "parental_leave_inps_30_percent",
+      "institute": "parental_leave",
+      "variant": "inps_30_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 170"
+      },
+      "discriminant": "inps_30_percent",
+      "rule": "",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed parental_leave/inps_30_percent specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "parental_leave_mother_extra_month_30",
+      "institute": "parental_leave",
+      "variant": "mother_extra_month_30",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Il primo anno con il tuo bambino"
+      },
+      "discriminant": "mother_extra_month_30",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/mother_extra_month_30 per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+    },
+    {
+      "id": "parental_leave_twelve_years",
+      "institute": "parental_leave",
+      "variant": "twelve_years",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 170"
+      },
+      "discriminant": "twelve_years",
+      "rule": "",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed parental_leave/twelve_years calculation and eligibility."
+    },
+    {
+      "id": "part_time_apprentice_min_60_percent",
+      "institute": "part_time",
+      "variant": "apprentice_min_60_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 74"
+      },
+      "discriminant": "apprentice_min_60_percent",
+      "rule": "",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the signed part_time/apprentice_min_60_percent clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    },
+    {
+      "id": "part_time_elastic_36_5_percent",
+      "institute": "part_time",
+      "variant": "elastic_36_5_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 109(5)"
+      },
+      "discriminant": "elastic_36_5_percent",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 36.50% premium on additional elastic hours up to 30% of contracted hours in the absence of a local agreement; collect a specific test."
+    },
+    {
+      "id": "part_time_flexible_1_5_percent",
+      "institute": "part_time",
+      "variant": "flexible_1_5_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 109(4)"
+      },
+      "discriminant": "flexible_1_5_percent",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 1.5% premium on rescheduled normal part-time hours unless the annual allowance is agreed; collect a specific test."
+    },
+    {
+      "id": "part_time_flexible_annual_155",
+      "institute": "part_time",
+      "variant": "flexible_annual_155",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 109(4)"
+      },
+      "discriminant": "flexible_annual_155",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/flexible_annual_155 per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "part_time_prorated_pay",
+      "institute": "part_time",
+      "variant": "prorated_pay",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 106(3)"
+      },
+      "discriminant": "prorated_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "General hourly proration reads the ANCC full-time divisor, but does not establish every Art. 106 pay element; add an exact ANCC part-time pay test."
+    },
+    {
+      "id": "part_time_supplemental_35_percent",
+      "institute": "part_time",
+      "variant": "supplemental_35_percent",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 108(3)"
+      },
+      "discriminant": "supplemental_35_percent",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate a 35% all-inclusive premium on supplemental hours up to full-time weekly hours; collect a specific test."
+    },
+    {
+      "id": "promotion_pay_ad_personam",
+      "institute": "promotion_pay",
+      "variant": "ad_personam",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 45"
+      },
+      "discriminant": "ad_personam",
+      "rule": "",
+      "calculation": "promotion_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed promotion_pay/ad_personam calculation and eligibility."
+    },
+    {
+      "id": "promotion_pay_higher_duties",
+      "institute": "promotion_pay",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 45"
+      },
+      "discriminant": "higher_duties",
+      "rule": "",
+      "calculation": "promotion_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed promotion_pay/higher_duties calculation and eligibility."
+    },
+    {
+      "id": "sickness_oncological_extra_month",
+      "institute": "sickness",
+      "variant": "oncological_extra_month",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 162(3)"
+      },
+      "discriminant": "oncological_extra_month",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay an additional employer-funded month after comporto to workers with oncological illness and at least 50% disability; collect a specific test."
+    },
+    {
+      "id": "supplementary_pension_apprentice",
+      "institute": "supplementary_pension",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 78"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.employer_funds[PREVICOOPER].rate",
+      "calculation": "supplementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has PREVICOOPER 1.55% on TFR base; add an exact ANCC apprentice pension-contribution test including the 0.05% component."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 70"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed termination_notice/apprentice_end calculation and eligibility."
+    },
+    {
+      "id": "union_assembly_paid_rsu_three_of_ten",
+      "institute": "union_assembly_paid",
+      "variant": "rsu_three_of_ten",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 26"
+      },
+      "discriminant": "rsu_three_of_ten",
+      "rule": "",
+      "calculation": "union_assembly_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the signed union_assembly_paid/rsu_three_of_ten clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    },
+    {
+      "id": "union_assembly_paid_twelve_hours_remote",
+      "institute": "union_assembly_paid",
+      "variant": "twelve_hours_remote",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 26(4)"
+      },
+      "discriminant": "twelve_hours_remote",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:union_assembly_paid",
+      "calculation": "union_assembly_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_assembly_paid/twelve_hours_remote per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 18"
+      },
+      "discriminant": "delegated",
+      "rule": "",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed union_dues/delegated specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "union_leave_detachment_paid_200_staff",
+      "institute": "union_leave_detachment",
+      "variant": "paid_200_staff",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 30"
+      },
+      "discriminant": "paid_200_staff",
+      "rule": "",
+      "calculation": "union_leave_detachment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed union_leave_detachment/paid_200_staff calculation and eligibility."
+    },
+    {
+      "id": "union_leave_representatives_eighty_hours",
+      "institute": "union_leave_representatives",
+      "variant": "eighty_hours",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 17"
+      },
+      "discriminant": "eighty_hours",
+      "rule": "",
+      "calculation": "union_leave_representatives",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed union_leave_representatives/eighty_hours calculation and eligibility."
+    },
+    {
+      "id": "union_leave_rsu_15_hours_monthly_over_200",
+      "institute": "union_leave_rsu",
+      "variant": "monthly_15_hours_over_200",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 22(2)"
+      },
+      "discriminant": "monthly_15_hours_over_200",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:union_leave_rsu",
+      "calculation": "union_leave_rsu",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_rsu/15_hours_monthly_over_200 per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "union_leave_rsu_two_hours_per_employee",
+      "institute": "union_leave_rsu",
+      "variant": "two_hours_per_employee",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 22(2)"
+      },
+      "discriminant": "two_hours_per_employee",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:union_leave_rsu",
+      "calculation": "union_leave_rsu",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_rsu/two_hours_per_employee per signed 2024 amendment and collect test."
+    },
+    {
+      "id": "worker_category_apprentice_extended_suspension",
+      "institute": "worker_category",
+      "variant": "apprentice_extended_suspension",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 69"
+      },
+      "discriminant": "apprentice_extended_suspension",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed worker_category/apprentice_extended_suspension calculation and eligibility."
+    },
+    {
+      "id": "worker_category_apprentice_level_5",
+      "institute": "worker_category",
+      "variant": "apprentice_level_5",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 76"
+      },
+      "discriminant": "apprentice_level_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify fifth level apprentice pay level for full duration. Add an exact ANCC clause-specific collected pytest test."
+    },
+    {
+      "id": "worker_category_apprentice_levels_1_to_4",
+      "institute": "worker_category",
+      "variant": "apprentice_levels_1_to_4",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 76"
+      },
+      "discriminant": "apprentice_levels_1_to_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify apprentice level two below for first 24 months and one below thereafter against 2024 renewal. Add an exact ANCC clause-specific collected pytest test."
+    },
+    {
+      "id": "worker_category_apprentice_max_36_months",
+      "institute": "worker_category",
+      "variant": "apprentice_max_36_months",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 80"
+      },
+      "discriminant": "apprentice_max_36_months",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+    },
+    {
+      "id": "worker_category_apprentice_prior_service",
+      "institute": "worker_category",
+      "variant": "apprentice_prior_service",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 72"
+      },
+      "discriminant": "apprentice_prior_service",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+    },
+    {
+      "id": "worker_category_artisan_48_months",
+      "institute": "worker_category",
+      "variant": "artisan_48_months",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 81"
+      },
+      "discriminant": "artisan_48_months",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the signed worker_category/artisan_48_months calculation and eligibility."
+    },
+    {
+      "id": "worker_category_fifth_level_initial",
+      "institute": "worker_category",
+      "variant": "fifth_level_initial",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "fifth_level_initial",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+    },
+    {
+      "id": "worker_category_fourth_ordinary",
+      "institute": "worker_category",
+      "variant": "fourth_ordinary",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "fourth_ordinary",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed worker_category/fourth_ordinary with conditions and an exact ANCC pytest test."
+    },
+    {
+      "id": "worker_category_fourth_super",
+      "institute": "worker_category",
+      "variant": "fourth_super",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44, IV parametro 155"
+      },
+      "discriminant": "fourth_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[4S].base_salary",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for worker_category_fourth_super (including dates/eligibility and the quoted amounts)."
+    },
+    {
+      "id": "worker_category_level_one_profiles",
+      "institute": "worker_category",
+      "variant": "level_one_profiles",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "level_one_profiles",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+    },
+    {
+      "id": "worker_category_level_two_health_profiles",
+      "institute": "worker_category",
+      "variant": "level_two_health_profiles",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "level_two_health_profiles",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+    },
+    {
+      "id": "worker_category_level_two_profiles",
+      "institute": "worker_category",
+      "variant": "level_two_profiles",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "level_two_profiles",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed worker_category/level_two_profiles specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "worker_category_level_two_training_18_months",
+      "institute": "worker_category",
+      "variant": "level_two_training_18_months",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44, II livello, profilo 8"
+      },
+      "discriminant": "level_two_training_18_months",
+      "rule": "ccnl/distribuzione-cooperativa-ancc:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/level_two_training_18_months per signed 2024 classification and collect test."
+    },
+    {
+      "id": "worker_category_sixth_level",
+      "institute": "worker_category",
+      "variant": "sixth_level",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "sixth_level",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+    },
+    {
+      "id": "worker_category_third_ordinary",
+      "institute": "worker_category",
+      "variant": "third_ordinary",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "third_ordinary",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the signed worker_category/third_ordinary specific calculation and eligibility; add an exact ANCC pytest test."
+    },
+    {
+      "id": "worker_category_third_super",
+      "institute": "worker_category",
+      "variant": "third_super",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44, III parametro 180"
+      },
+      "discriminant": "third_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[3S].base_salary",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for worker_category_third_super (including dates/eligibility and the quoted amounts)."
+    },
+    {
+      "id": "worker_category_trento_bolzano_managers",
+      "institute": "worker_category",
+      "variant": "trento_bolzano_managers",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 44"
+      },
+      "discriminant": "trento_bolzano_managers",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed worker_category/trento_bolzano_managers with the clause-specific condition and an exact ANCC pytest test."
+    },
+    {
+      "id": "working_hours_small_coops_40",
+      "institute": "working_hours",
+      "variant": "small_coops_40",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 145"
+      },
+      "discriminant": "small_coops_40",
+      "rule": "",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the signed working_hours/small_coops_40 clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    }
+  ]
 }
