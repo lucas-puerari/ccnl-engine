@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "6e87a75f0a9998453ca9ce08bc05e91a968988f634c88b0d46005b139e6f838f",
+      "source_hash": "c42d4ab67f2288a431a2a03d56ccc54512e800a2d8134e65d8baf70e295e3696",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"

@@ -4492,7 +4492,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6e87a75f0a9998453ca9ce08bc05e91a968988f634c88b0d46005b139e6f838f",
+    "source_hash": "c42d4ab67f2288a431a2a03d56ccc54512e800a2d8134e65d8baf70e295e3696",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5859,7 +5859,7 @@
                 "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
               },
               "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.05 from 2018-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
-              "note": "The part-timers of art. 78 c. 2 took the 2019 increase at the latest from the renewal of the contract (5 June 2024); the series is the full-time one, equal for both since then.",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5892,7 +5892,7 @@
                 "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
               },
               "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.25 from 2019-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
-              "note": "The part-timers of art. 78 c. 2 took the 2019 increase at the latest from the renewal of the contract (5 June 2024); the series is the full-time one, equal for both since then.",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5925,7 +5925,7 @@
                 "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
               },
               "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.45 from 2020-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
-              "note": "The part-timers of art. 78 c. 2 took the 2019 increase at the latest from the renewal of the contract (5 June 2024); the series is the full-time one, equal for both since then.",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5958,7 +5958,7 @@
                 "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
               },
               "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.65 from 2021-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
-              "note": "The part-timers of art. 78 c. 2 took the 2019 increase at the latest from the renewal of the contract (5 June 2024); the series is the full-time one, equal for both since then.",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
