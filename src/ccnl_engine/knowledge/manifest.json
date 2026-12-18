@@ -3261,7 +3261,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f76a3703ac461691c2733e3f56a37953acbacd6a55cf56f51fc586280f6c2d39",
+      "source_hash": "8ec2091c4f999dd5277d01c0d7122f54b50857733effafdd690a3ac2ad1988b1",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/dmo-federdistribuzione.json.gz",
