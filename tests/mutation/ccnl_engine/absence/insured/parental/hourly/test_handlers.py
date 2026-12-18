@@ -346,3 +346,23 @@ def test_no_local_agreement_applies_the_criterion() -> None:
     result = _run(replace(_leave(2, 3), local_hourly_agreement=False))
 
     assert not [i for i in result.issues if i.code.startswith("parental_hourly_agr")]
+
+
+def test_a_ccnl_that_adds_nothing_applies_its_treatment() -> None:
+    """FIPE art. 199 c. 12 owes no employer indemnity: no gap, no top-up."""
+    leave = HourlyParentalLeaveEvent(
+        (
+            LeaveHours(date(2026, 3, 2), Decimal(4)),
+            LeaveHours(date(2026, 3, 3), Decimal(4)),
+        ),
+        date(2022, 6, 1),
+        ParentalLeaveTaken(0, 0, 0),
+        Decimal(8),
+        parental_base_pay=InpsSicknessBase(Decimal(2400), Decimal(0)),
+    )
+    result = _run(leave, ccnl_id="pubblici-esercizi-fipe-angem", level_code="4")
+
+    decision = _parental_decision(result)
+    assert decision.reason_code == "ccnl_treatment_applied"
+    assert decision.inputs["integration"] == Decimal(0)
+    assert NOT_MODELLED not in {i.code for i in result.issues}

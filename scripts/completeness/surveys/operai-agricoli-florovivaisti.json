@@ -1,0 +1,1003 @@
+{
+  "ccnl_id": "operai-agricoli-florovivaisti",
+  "texts": [
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+      "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa",
+      "version": "Verbale di accordo 28 maggio 2026",
+      "signed_on": "2026-05-28"
+    },
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+      "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1",
+      "version": "Accordo 27 ottobre 2023",
+      "signed_on": "2023-10-27"
+    },
+    {
+      "url": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
+      "sha256": "2ef94afdbbd314e024be7131dd583db59cae60409fd8edfa3b96cbd57c80e6cd",
+      "version": "Verbale di accordo 23 maggio 2022",
+      "signed_on": "2022-05-23"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "abolished_holidays",
+      "variant": "agricultural_oti",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 25,
+      "quote": "per le quattro festività soppresse",
+      "requirement_ids": [
+        "abolished_holidays_agricultural_oti"
+      ]
+    },
+    {
+      "id": "abolished_holidays",
+      "variant": "florovivaisti_oti",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 28,
+      "quote": "per le quattro festività soppresse",
+      "requirement_ids": [
+        "abolished_holidays_florovivaisti_oti"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "ot_employment_fraction",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 22,
+      "quote": "tanti dodicesimi delle ferie per quanti sono i mesi di servizio",
+      "requirement_ids": [
+        "annual_leave_ot_employment_fraction"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "oti",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 22,
+      "quote": "un periodo di ferie retribuito pari a 26 giornate lavorative.",
+      "requirement_ids": [
+        "annual_leave_oti"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "agricultural_oti",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 13,
+      "quote": "Detti operai sono retribuiti con paga erogata mensilmente",
+      "requirement_ids": [
+        "base_salary_agricultural_oti"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "florovivaisti_oti",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 15,
+      "quote": "Detti operai sono retribuiti con paga erogata mensilmente",
+      "requirement_ids": [
+        "base_salary_florovivaisti_oti"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranches_2026_2027",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 30,
+      "quote": "a decorrere dal 1 ° giugno 2026 del 3,4 per cento;",
+      "requirement_ids": [
+        "base_salary_tranches_2026_2027"
+      ]
+    },
+    {
+      "id": "benefit_advances",
+      "variant": "oti",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 41,
+      "quote": "Le aziende agricole anticipano agli operai a tempo indeterminato le indennità di legge",
+      "requirement_ids": [
+        "benefit_advances_oti"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "nonmember_allowance",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 30,
+      "quote": "retribuzione esclusa dalla base di calcolo del TFR pari a 13 ,00 euro mensili",
+      "requirement_ids": [
+        "bilateral_funds_nonmember_allowance"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "territorial",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 7,
+      "quote": "I contratti collettivi provinciali di lavoro stabiliscono la misura della contribuzione destinata al",
+      "requirement_ids": [
+        "bilateral_funds_territorial"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "territorial_nonmember_allowance",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 31,
+      "quote": "I contratti provinciali possono prevedere analoghe disposizioni",
+      "requirement_ids": [
+        "bilateral_funds_territorial_nonmember_allowance"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "oti",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 29,
+      "quote": "Per l'alloggio e gli annessi (orto, porcile, pollaio)",
+      "requirement_ids": [
+        "board_lodging_oti"
+      ]
+    },
+    {
+      "id": "daily_divisor",
+      "variant": "oti",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 29,
+      "quote": "quella mensile per 26.",
+      "requirement_ids": [
+        "daily_divisor_oti"
+      ]
+    },
+    {
+      "id": "elastic_clauses",
+      "variant": "part_time",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 11,
+      "quote": "Le ore di lavoro prestate in attuazione delle clausole elastiche sono retribuite con una maggiorazione",
+      "requirement_ids": [
+        "elastic_clauses_part_time"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "agricultural_otd",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 14,
+      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "requirement_ids": [
+        "fourteenth_month_agricultural_otd"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "florovivaisti_otd",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 16,
+      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "requirement_ids": [
+        "fourteenth_month_florovivaisti_otd"
+      ]
+    },
+    {
+      "id": "hazardous_work",
+      "variant": "provincial",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 44,
+      "quote": "le maggiorazioni salariali da corrispondersi agli operai",
+      "requirement_ids": [
+        "hazardous_work_provincial"
+      ]
+    },
+    {
+      "id": "head_worker_premium",
+      "variant": "agricultural",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 18,
+      "quote": "Per i lavoratori ai quali il datore di lavoro conferisce l'incarico di Capo",
+      "requirement_ids": [
+        "head_worker_premium_agricultural"
+      ]
+    },
+    {
+      "id": "head_worker_premium",
+      "variant": "florovivaisti",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 21,
+      "quote": "stabiliranno un'apposita maggiorazione salariale.",
+      "requirement_ids": [
+        "head_worker_premium_florovivaisti"
+      ]
+    },
+    {
+      "id": "mileage_reimbursement",
+      "variant": "landscaping_vehicle",
+      "clause": "Allegato n. 2, Art. 5",
+      "text": 0,
+      "page": 57,
+      "quote": "un rimborso pari a 1/5 del prezzo della benzina",
+      "requirement_ids": [
+        "mileage_reimbursement_landscaping_vehicle"
+      ]
+    },
+    {
+      "id": "national_minimum",
+      "variant": "agricultural_2025",
+      "clause": "Allegato n. 1, tabella 1",
+      "text": 1,
+      "page": 6,
+      "quote": "Area 1 1.458,61",
+      "requirement_ids": [
+        "national_minimum_agricultural_2025"
+      ]
+    },
+    {
+      "id": "national_minimum",
+      "variant": "agricultural_area",
+      "clause": "Allegato n. 1, tabella 1",
+      "text": 0,
+      "page": 52,
+      "quote": "1532,999",
+      "requirement_ids": [
+        "national_minimum_agricultural_area"
+      ]
+    },
+    {
+      "id": "national_minimum",
+      "variant": "area",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 30,
+      "quote": "I minimi salariali di area stabiliti a livello nazionale",
+      "requirement_ids": [
+        "national_minimum_area"
+      ]
+    },
+    {
+      "id": "national_minimum",
+      "variant": "florovivaisti_2025",
+      "clause": "Allegato n. 1, tabella 2",
+      "text": 1,
+      "page": 6,
+      "quote": "Area 1 8,83",
+      "requirement_ids": [
+        "national_minimum_florovivaisti_2025"
+      ]
+    },
+    {
+      "id": "national_minimum",
+      "variant": "florovivaisti_area",
+      "clause": "Allegato n. 1, tabella 2",
+      "text": 0,
+      "page": 52,
+      "quote": "9,28033",
+      "requirement_ids": [
+        "national_minimum_florovivaisti_area"
+      ]
+    },
+    {
+      "id": "national_minimum",
+      "variant": "from_2025_plus_5_percent",
+      "clause": "Accordo 27 ottobre 2023, punto 3",
+      "text": 1,
+      "page": 4,
+      "quote": "i predetti importi dei minimi salariali di area sono incrementati del 5 per cento",
+      "requirement_ids": [
+        "national_minimum_from_2025_plus_5_percent"
+      ]
+    },
+    {
+      "id": "otd_longevity_element",
+      "variant": "fourth_year_150_days",
+      "clause": "Art. 54 bis",
+      "text": 0,
+      "page": 34,
+      "quote": "un elemento aggiuntivo della retribuzione pari a 0,4 per cento",
+      "requirement_ids": [
+        "otd_longevity_element_fourth_year_150_days"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "agricultural_special_night_provincial",
+      "clause": "Art. 42 del verbale 2022 / Art. 43 CCNL",
+      "text": 2,
+      "page": 19,
+      "quote": "i contratti provinciali possono stabilire",
+      "requirement_ids": [
+        "overtime_agricultural_special_night_provincial"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 23,
+      "quote": "un permesso retribuito di giorni tre in caso di decesso",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 23,
+      "quote": "sono riconosciuti al padre due giorni di permesso retribuito.",
+      "requirement_ids": [
+        "paid_leave_birth"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "education",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 24,
+      "quote": "un permesso\nretribuito di 150 ore nell'arco di un triennio",
+      "requirement_ids": [
+        "paid_leave_education"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "elderly_care",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 23,
+      "quote": "8 ore annue di permessi retribuiti per l'assistenza",
+      "requirement_ids": [
+        "paid_leave_elderly_care"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "immigration",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 23,
+      "quote": "quattro ore di permesso retribuito all'anno",
+      "requirement_ids": [
+        "paid_leave_immigration"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 23,
+      "quote": "In caso di matrimonio l'operaio a tempo indeterminato ha diritto ad un permesso retribuito",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 10,
+      "quote": "applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "employee",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 36,
+      "quote": "1 per cento a carico del lavoratore",
+      "requirement_ids": [
+        "pension_fund_employee"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "employer",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 36,
+      "quote": "1 per cento a carico del datore di lavoro",
+      "requirement_ids": [
+        "pension_fund_employer"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "tfr_post_1993",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 36,
+      "quote": "il 100 per cento del TFR maturato",
+      "requirement_ids": [
+        "pension_fund_tfr_post_1993"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "tfr_pre_1993",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 36,
+      "quote": "una quota di TFR pari al 2 per cento",
+      "requirement_ids": [
+        "pension_fund_tfr_pre_1993"
+      ]
+    },
+    {
+      "id": "productivity_bonus",
+      "variant": "provincial",
+      "clause": "Art. 2",
+      "text": 0,
+      "page": 4,
+      "quote": "Le parti, in sede di rinnovo del Contratto provinciale, potranno inoltre prevedere erogazioni strettamente",
+      "requirement_ids": [
+        "productivity_bonus_provincial"
+      ]
+    },
+    {
+      "id": "provincial_salary",
+      "variant": "catchup_3_5_percent",
+      "clause": "Accordo 27 ottobre 2023, punto 5",
+      "text": 1,
+      "page": 4,
+      "quote": "la corrispondente quota retributiva (3,5 per cento) sarà applicata con il rinnovo dei contratti",
+      "requirement_ids": [
+        "provincial_salary_catchup_3_5_percent"
+      ]
+    },
+    {
+      "id": "provincial_salary",
+      "variant": "landscaping_headquarters",
+      "clause": "Allegato n. 2, Art. 4",
+      "text": 0,
+      "page": 57,
+      "quote": "provinciale di lavoro della provincia",
+      "requirement_ids": [
+        "provincial_salary_landscaping_headquarters"
+      ]
+    },
+    {
+      "id": "provincial_salary",
+      "variant": "territorial",
+      "clause": "Art. 2",
+      "text": 0,
+      "page": 4,
+      "quote": "La contrattazione provinciale definisce i salari contrattuali",
+      "requirement_ids": [
+        "provincial_salary_territorial"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "agricultural_job_protection",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 37,
+      "quote": "conservazione del posto per un periodo di 180 giorni.",
+      "requirement_ids": [
+        "sickness_agricultural_job_protection"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_bilateral_substitution",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 39,
+      "quote": "I contratti provinciali possono disporre che le indennità integrative",
+      "requirement_ids": [
+        "sickness_florovivaisti_bilateral_substitution"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_otd",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 38,
+      "quote": "trenta",
+      "requirement_ids": [
+        "sickness_florovivaisti_otd"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "florovivaisti_oti",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 38,
+      "quote": "nella misura del 25 per cento del salario giornaliero",
+      "requirement_ids": [
+        "sickness_florovivaisti_oti"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "agricultural_otd",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 25,
+      "quote": "Nel caso, invece, di prestazione lavorativa, ai predetti operai",
+      "requirement_ids": [
+        "sunday_holiday_agricultural_otd"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "agricultural_oti",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 25,
+      "quote": "A far data dal 1 ° gennaio 2027, per gli operai agricoli a tempo indeterminato",
+      "requirement_ids": [
+        "sunday_holiday_agricultural_oti"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "florovivaisti_otd",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 27,
+      "quote": "Per gli operai a tempo determinato il trattamento economico",
+      "requirement_ids": [
+        "sunday_holiday_florovivaisti_otd"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "florovivaisti_oti",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 27,
+      "quote": "se lavorano è dovuta, oltre alla retribuzione",
+      "requirement_ids": [
+        "sunday_holiday_florovivaisti_oti"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "over_25_percent",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 10,
+      "quote": "le ore di lavoro prestate oltre tale limite sono retribuite con la",
+      "requirement_ids": [
+        "supplemental_work_over_25_percent"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "upto_25_percent",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 10,
+      "quote": "Il lavoro supplementare non deve superare, nell'anno, la misura del 25 per cento",
+      "requirement_ids": [
+        "supplemental_work_upto_25_percent"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "otd_nonordinary",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 35,
+      "quote": "tale misura è elevata al 1 O per cento",
+      "requirement_ids": [
+        "termination_tfr_otd_nonordinary"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "otd_ordinary",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 35,
+      "quote": "pari all'8,6 pe",
+      "requirement_ids": [
+        "termination_tfr_otd_ordinary"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "otd_payment_timing",
+      "clause": "Allegato n. 14",
+      "text": 0,
+      "page": 64,
+      "quote": "l'azienda erogherà il Tfr al termine dell'ultimo rapporto di lavoro",
+      "requirement_ids": [
+        "termination_tfr_otd_payment_timing"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "oti",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 35,
+      "quote": "retribuzione dovuta per l'anno stesso divisa per 13,5.",
+      "requirement_ids": [
+        "termination_tfr_oti"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "seasonal_monthly_advance",
+      "clause": "Allegato n. 14, interpretazione autentica",
+      "text": 0,
+      "page": 64,
+      "quote": "il TFR può essere anticipato e corrisposto\nmensilmente per tutti gli operai a tempo determinato",
+      "requirement_ids": [
+        "termination_tfr_seasonal_monthly_advance"
+      ]
+    },
+    {
+      "id": "third_element",
+      "variant": "otd",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 29,
+      "quote": "totale                                           30,44%",
+      "requirement_ids": [
+        "third_element_otd"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "agricultural_otd",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 14,
+      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "requirement_ids": [
+        "thirteenth_month_agricultural_otd"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "florovivaisti_otd",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 16,
+      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "requirement_ids": [
+        "thirteenth_month_florovivaisti_otd"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "aquaculture_provincial",
+      "clause": "Allegato n. 5, punto 2",
+      "text": 0,
+      "page": 60,
+      "quote": "i contratti provinciali possono disciplinare gli aspetti relativi alle trasferte",
+      "requirement_ids": [
+        "travel_allowance_aquaculture_provincial"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "landscaping_distance",
+      "clause": "Allegato n. 2, Art. 5",
+      "text": 0,
+      "page": 57,
+      "quote": "euro 8,00 fino a 15 chilometri;",
+      "requirement_ids": [
+        "travel_allowance_landscaping_distance"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "landscaping_expenses",
+      "clause": "Allegato n. 2, Art. 5",
+      "text": 0,
+      "page": 57,
+      "quote": "al rimborso delle spese effettuate (viaggio, vitto, alloggio)",
+      "requirement_ids": [
+        "travel_reimbursement_landscaping_expenses"
+      ]
+    },
+    {
+      "id": "wage_supplement",
+      "variant": "cisoa_employer_10_percent",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 40,
+      "quote": "nella misura del 1 O per cento del salario",
+      "requirement_ids": [
+        "wage_supplement_cisoa_employer_10_percent"
+      ]
+    },
+    {
+      "id": "watchkeeping_allowance",
+      "variant": "aquaculture_provincial",
+      "clause": "Allegato n. 5, punto 3",
+      "text": 0,
+      "page": 60,
+      "quote": "eventuali indennità\neconomiche specifiche.",
+      "requirement_ids": [
+        "watchkeeping_allowance_aquaculture_provincial"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "agricultural_area",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 18,
+      "quote": "Gli operai agricoli sono classificati sulla base di \"aree professionali\"",
+      "requirement_ids": [
+        "worker_category_agricultural_area"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "florovivaisti_levels_a_b",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 19,
+      "quote": "Livello \"\" - ex specializzati",
+      "requirement_ids": [
+        "worker_category_florovivaisti_levels_a_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "florovivaisti_levels_c_d_e",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 20,
+      "quote": "Livello \"e\" - ex qualificati super",
+      "requirement_ids": [
+        "worker_category_florovivaisti_levels_c_d_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "landscaping",
+      "clause": "Allegato n. 2, Art. 3",
+      "text": 0,
+      "page": 55,
+      "quote": "la classificazione degli operai",
+      "requirement_ids": [
+        "worker_category_landscaping"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "multiple_duties_provincial",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 17,
+      "quote": "i contratti provinciali di lavoro possono prevedere specifiche forme di inquadramento",
+      "requirement_ids": [
+        "worker_category_multiple_duties_provincial"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "agricultural_job_protection",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 37,
+      "quote": "quindici mesi dall'infortunio.",
+      "requirement_ids": [
+        "workplace_injury_agricultural_job_protection"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "florovivaisti_otd",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 38,
+      "quote": "quarantacinque giornate in un anno",
+      "requirement_ids": [
+        "workplace_injury_florovivaisti_otd"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "florovivaisti_oti",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 38,
+      "quote": "alla differenza tra la indennità di legge e il salario giornaliero",
+      "requirement_ids": [
+        "workplace_injury_florovivaisti_oti"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "contract_structure",
+      "clause": "Art. 2",
+      "text": 0,
+      "page": 4,
+      "quote": "La struttura della contrattazione è articolata su due livelli: nazionale e provinciale.",
+      "reason": "Struttura negoziale, non erogazione individuale."
+    },
+    {
+      "institute": "contract_effectiveness",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 6,
+      "quote": "Le norme del presente contratto sono operanti e dispiegano la loro efficacia direttamente nei confronti",
+      "reason": "Efficacia e interpretazione, non formula paga."
+    },
+    {
+      "institute": "observatories",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 8,
+      "quote": "L'Osservatorio nazionale ha il compito di svolgere iniziative di analisi",
+      "reason": "Organismo di studio, nessuna voce paga."
+    },
+    {
+      "institute": "agency_work",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 12,
+      "quote": "ART. 19- Somministrazione di lavoro",
+      "reason": "Limiti di impiego, non importo della retribuzione."
+    },
+    {
+      "institute": "hiring_programmes",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 17,
+      "quote": "ART. 28- Convenzioni - Programmi di assunzione",
+      "reason": "Programmazione delle assunzioni, non paga."
+    },
+    {
+      "institute": "tec_recital",
+      "clause": "Art. 50 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Le Parti individuano le voci che costituiscono il Trattamento Economico Complessivo (TEC)",
+      "reason": "Elenco riepilogativo di voci censite separatamente; non istituisce pagamento aggiuntivo."
+    },
+    {
+      "institute": "unpaid_oncology_leave",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 37,
+      "quote": "un'aspettativa non retribuita di durata non superiore a nove mesi.",
+      "reason": "Aspettativa espressamente non retribuita."
+    },
+    {
+      "institute": "eban_discretionary_benefits",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 42,
+      "quote": "previa delibera del proprio Comitato di Gestione",
+      "reason": "Prestazioni eventuali deliberate da fondo terzo, non obbligazione retributiva a carico del datore."
+    },
+    {
+      "institute": "disciplinary_fines",
+      "clause": "Art. 79",
+      "text": 0,
+      "page": 47,
+      "quote": "con la multa fino ad un massimo di due ore di paga",
+      "reason": "Sanzione disciplinare, non importo dovuto al dipendente."
+    },
+    {
+      "institute": "union_representation",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 48,
+      "quote": "Le Rappresentanze sindacali unitarie sono disciplinate dal Protocollo",
+      "reason": "Disciplina organizzativa sindacale."
+    },
+    {
+      "institute": "contract_archives",
+      "clause": "Art. 95",
+      "text": 0,
+      "page": 51,
+      "quote": "Esclusività di stampa. Archivi contratti",
+      "reason": "Pubblicazione e deposito dei testi, non retribuzione."
+    },
+    {
+      "institute": "contract_scope_landscaping",
+      "clause": "Allegato n. 2, Art. 1",
+      "text": 0,
+      "page": 54,
+      "quote": "Il presente accordo regola, su tutto il territorio nazionale, i rapporti di lavoro",
+      "reason": "Ambito del contratto senza obbligo economico distinto."
+    },
+    {
+      "institute": "apprentice_training_profiles",
+      "clause": "Allegato n. 10, pp. 62-63",
+      "text": 0,
+      "page": 62,
+      "quote": "Profili formativi del settore agricolo",
+      "reason": "Contenuti didattici, non aliquote retributive."
+    },
+    {
+      "institute": "tfr_reporting_form",
+      "clause": "Allegato n. 14, p. 65",
+      "text": 0,
+      "page": 65,
+      "quote": "MODELLO PER L'INDICAZIONE DELLE SPETTANZE MATURATE",
+      "reason": "Modulo di rendicontazione, non regola di calcolo ulteriore."
+    },
+    {
+      "institute": "union_cover_letter",
+      "clause": "pp. 1-2",
+      "text": 1,
+      "page": 1,
+      "quote": "Roma, 31 ottobre 2023",
+      "reason": "Lettera di accompagnamento non firmata da tutte le parti del contratto, non citata per obblighi."
+    },
+    {
+      "institute": "agrifondo_promotion",
+      "clause": "Accordo 27 ottobre 2023, p. 4",
+      "text": 1,
+      "page": 4,
+      "quote": "di impegnarsi a effettuare una serie di iniziative per favorire l'iscrizione",
+      "reason": "Impegno promozionale non prestazione economica ulteriore."
+    },
+    {
+      "institute": "expired_2022_term",
+      "clause": "Art. 3",
+      "text": 2,
+      "page": 5,
+      "quote": "scade il 31 dicembre\n2025.",
+      "reason": "Durata precedente rinnovata nel 2026."
+    },
+    {
+      "institute": "expired_2022_salary_tranches",
+      "clause": "Art. 49, p. 22",
+      "text": 2,
+      "page": 22,
+      "quote": "Aumenti salariali",
+      "reason": "Tranche 2022-2023 esaurite prima del 2026."
+    },
+    {
+      "institute": "old_2022_area_minima",
+      "clause": "Allegato n. 1, p. 33",
+      "text": 2,
+      "page": 33,
+      "quote": "1.389,15",
+      "reason": "Minimi sostituiti nel 2023 e nel 2026."
+    },
+    {
+      "institute": "clinical_surgery_list",
+      "clause": "pp. 34-38",
+      "text": 2,
+      "page": 34,
+      "quote": "ELENCO ‘GRANDI INTERVENTI CHIRURGICI”",
+      "reason": "Lista diagnostica per requisiti di assenza, non formula paga aggiuntiva."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Signed-text-only perimeter: the 2022 verbale amends a prior agreement without reproducing every continuing clause, and those clauses appear only in the unsigned 2022 publisher edition, which is excluded."
+}

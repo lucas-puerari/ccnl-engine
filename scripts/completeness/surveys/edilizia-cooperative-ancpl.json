@@ -1,0 +1,1739 @@
+{
+  "ccnl_id": "edilizia-cooperative-ancpl",
+  "texts": [
+    {
+      "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+      "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a",
+      "version": "CCNL 9 febbraio 2000",
+      "signed_on": "2000-02-09"
+    },
+    {
+      "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf",
+      "sha256": "f8c32f93abfee56487fc0a7836227c511ff00cd72a5a2ea7f2edc18fa013aa9f",
+      "version": "Rinnovo 21 febbraio 2025",
+      "signed_on": "2025-02-21"
+    },
+    {
+      "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/VERBALE-DI-ACCORDO-CCNL-COOPERATIVE.pdf",
+      "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748",
+      "version": "Rinnovo 26 aprile 2010",
+      "signed_on": "2010-04-26"
+    },
+    {
+      "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+      "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed",
+      "version": "Rinnovo 21 febbraio 2025",
+      "signed_on": "2025-02-21"
+    },
+    {
+      "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+      "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951",
+      "version": "Accordo 24 giugno 2008",
+      "signed_on": "2008-06-24"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_bonus",
+      "variant": "impiegati",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 96,
+      "quote": "un premio annuo nella\nmisura di 1 mensilità",
+      "requirement_ids": [
+        "annual_bonus_impiegati"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati_four_weeks",
+      "clause": "Art. 85",
+      "text": 0,
+      "page": 90,
+      "quote": "ad un periodo di riposo\nferiale pari a 4 settimane",
+      "requirement_ids": [
+        "annual_leave_impiegati_four_weeks"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati_rol",
+      "clause": "Art. 79",
+      "text": 0,
+      "page": 87,
+      "quote": "L'impiegato usufruirà    di   permessi   annui   individuali   pari   a    88   ore",
+      "requirement_ids": [
+        "annual_leave_impiegati_rol"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "migrant_rol_timing",
+      "clause": "Art. 20 (2010)",
+      "text": 2,
+      "page": 29,
+      "quote": "non saranno corrisposti alla scadenza di ciascun periodo di paga",
+      "requirement_ids": [
+        "annual_leave_migrant_rol_timing"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_cassa",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 63,
+      "quote": "per l'8,50% al         trattamento",
+      "requirement_ids": [
+        "annual_leave_operai_cassa"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_four_weeks",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 61,
+      "quote": "un periodo di ferie pari a 4 settimane di calendario",
+      "requirement_ids": [
+        "annual_leave_operai_four_weeks"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_rol",
+      "clause": "Art. 46 bis",
+      "text": 0,
+      "page": 54,
+      "quote": "La percentuale per i riposi annui pari al 4,95%",
+      "requirement_ids": [
+        "annual_leave_operai_rol"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_rol_timing",
+      "clause": "Art. 46 bis (2010)",
+      "text": 2,
+      "page": 30,
+      "quote": "andranno fruiti nei ventiquattro mesi successivi al termine di",
+      "requirement_ids": [
+        "annual_leave_operai_rol_timing"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "cooperative_2026_2027",
+      "clause": "Allegato 10",
+      "text": 1,
+      "page": 33,
+      "quote": "Cooperative:",
+      "requirement_ids": [
+        "base_salary_cooperative_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "directors_allowance",
+      "clause": "Art. 82",
+      "text": 0,
+      "page": 88,
+      "quote": "da un minimo del 10% ad un massimo del 35%",
+      "requirement_ids": [
+        "base_salary_directors_allowance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "discontinuous_guardian",
+      "clause": "Allegato A",
+      "text": 0,
+      "page": 101,
+      "quote": "La retribuzione oraria è determinata calcolando il 90%",
+      "requirement_ids": [
+        "base_salary_discontinuous_guardian"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "graduate_floor",
+      "clause": "Art. 14, Laureati e diplomati",
+      "text": 0,
+      "page": 30,
+      "quote": "non possono essere inquadrati, in sede di",
+      "requirement_ids": [
+        "base_salary_graduate_floor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 53,
+      "quote": "deve essere corrisposta la retribuzione propria delle nuove mansioni",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_operai",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 59,
+      "quote": "I valori orari di paga base e della indennità di\ncontingenza si ottengono dividendo per 173.",
+      "requirement_ids": [
+        "base_salary_hourly_operai"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_higher_duties",
+      "clause": "Art. 94",
+      "text": 0,
+      "page": 95,
+      "quote": "deve essere corrisposto un compenso di importo\nnon inferiore alla differenza",
+      "requirement_ids": [
+        "base_salary_impiegati_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_hourly_divisor",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 88,
+      "quote": "si divide l'importo mensile degli elementi stessi per 173.",
+      "requirement_ids": [
+        "base_salary_impiegati_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 21,
+      "quote": "I lavoratori sono inquadrati in una classificazione unica articolata su 8",
+      "requirement_ids": [
+        "base_salary_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "operai_mixed_duties",
+      "clause": "Art. 45 (rinnovo 2008)",
+      "text": 4,
+      "page": 9,
+      "quote": "L'operaioche sia adibitocon caratteredi continuitàa mansionirelativea diversequalifichesarà",
+      "requirement_ids": [
+        "base_salary_operai_mixed_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadro_function",
+      "clause": "Art. 15(3)",
+      "text": 0,
+      "page": 31,
+      "quote": "un'indennità di funzione nella",
+      "requirement_ids": [
+        "base_salary_quadro_function"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "training_progression",
+      "clause": "Allegato 2 (rinnovo 2025)",
+      "text": 1,
+      "page": 6,
+      "quote": "passaggio da operaio comune a operaio qualificato",
+      "requirement_ids": [
+        "base_salary_training_progression"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ctp_territorial",
+      "clause": "Protocollo sicurezza (2010)",
+      "text": 2,
+      "page": 25,
+      "quote": "un contributo, stabilito dagli accordi stipulati in sede territoriale",
+      "requirement_ids": [
+        "bilateral_funds_ctp_territorial"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "heavy_work_contribution",
+      "clause": "Art. 29 bis (rinnovo 2008)",
+      "text": 4,
+      "page": 49,
+      "quote": "0.10% della rctribuz;one",
+      "requirement_ids": [
+        "bilateral_funds_heavy_work_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "operai_cassa",
+      "clause": "Art. 73",
+      "text": 0,
+      "page": 80,
+      "quote": "delle imprese cooperative e per 1/6 a",
+      "requirement_ids": [
+        "bilateral_funds_operai_cassa"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "operai_cassa_net_accrual",
+      "clause": "Allegato C",
+      "text": 0,
+      "page": 104,
+      "quote": "pari al\n14,2%, computato sulla stessa retribuzione lorda",
+      "requirement_ids": [
+        "bilateral_funds_operai_cassa_net_accrual"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "operai_extra_benefits",
+      "clause": "Allegato 9",
+      "text": 1,
+      "page": 32,
+      "quote": "Le parti territoriali stabiliranno per i lavoratori",
+      "requirement_ids": [
+        "bilateral_funds_operai_extra_benefits"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "training_school",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 83,
+      "quote": "in misura compresa fra lo 0,20%\ne l'1%",
+      "requirement_ids": [
+        "bilateral_funds_training_school"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "transferred_site",
+      "clause": "Allegato 5",
+      "text": 1,
+      "page": 22,
+      "quote": "A decorrere dal primo giorno del quarto periodo di paga",
+      "requirement_ids": [
+        "bilateral_funds_transferred_site"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "impiegati_remote",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 95,
+      "quote": "deve corrispondere un adeguato indennizzo.",
+      "requirement_ids": [
+        "board_lodging_impiegati_remote"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "overnight_site",
+      "clause": "Art. 46 ter",
+      "text": 0,
+      "page": 56,
+      "quote": "un   compenso\nforfettario la cui misura è di £. 1.000 giornaliere.",
+      "requirement_ids": [
+        "board_lodging_overnight_site"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "remote_site",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 35,
+      "quote": "l'impresa   deve   provvedere  ad",
+      "requirement_ids": [
+        "board_lodging_remote_site"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "territorial_meals",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 35,
+      "quote": "Per le mense aziendali e per l'indennità sostitutiva",
+      "requirement_ids": [
+        "board_lodging_territorial_meals"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "impiegati",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 91,
+      "quote": "una maggiorazione dell'8% dello stipendio",
+      "requirement_ids": [
+        "cash_handling_impiegati"
+      ]
+    },
+    {
+      "id": "evr",
+      "variant": "cooperative_company_parameters_2010",
+      "clause": "2010 rinnovo, Allegato 3",
+      "text": 2,
+      "page": 6,
+      "quote": "Qualora solo uno dei suddetti parametri avesse una dinamica negativa",
+      "requirement_ids": [
+        "evr_cooperative_company_parameters_2010"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "caissons",
+      "clause": "Art. 60 C",
+      "text": 0,
+      "page": 67,
+      "quote": "a)   da 0 a 10 metri: 54;",
+      "requirement_ids": [
+        "hardship_allowance_caissons"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "electric_lines",
+      "clause": "Art. 60 E",
+      "text": 0,
+      "page": 68,
+      "quote": "è dovuta un'indennità nella misura del 15%",
+      "requirement_ids": [
+        "hardship_allowance_electric_lines"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "high_mountain",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 73,
+      "quote": "si fa riferimento alle situazioni in atto localmente concordate",
+      "requirement_ids": [
+        "hardship_allowance_high_mountain"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "impiegati_galleria",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 92,
+      "quote": "un'indennità di £. 50.000 mensili.",
+      "requirement_ids": [
+        "hardship_allowance_impiegati_galleria"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "tunnels",
+      "clause": "Art. 60 B",
+      "text": 0,
+      "page": 67,
+      "quote": "Agli operai addetti ai lavori in galleria è dovuta",
+      "requirement_ids": [
+        "hardship_allowance_tunnels"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "underwater",
+      "clause": "Art. 60 D",
+      "text": 0,
+      "page": 68,
+      "quote": "Indennità del 100% da calcolarsi",
+      "requirement_ids": [
+        "hardship_allowance_underwater"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "various_work",
+      "clause": "Art. 60 A",
+      "text": 0,
+      "page": 65,
+      "quote": "lavori eseguiti sotto la pioggia o neve",
+      "requirement_ids": [
+        "hardship_allowance_various_work"
+      ]
+    },
+    {
+      "id": "late_pay",
+      "variant": "impiegati_interest",
+      "clause": "Art. 95 (2010)",
+      "text": 2,
+      "page": 31,
+      "quote": "gli interessi di mora nella misura pari al tasso di",
+      "requirement_ids": [
+        "late_pay_impiegati_interest"
+      ]
+    },
+    {
+      "id": "late_wages_interest",
+      "variant": "office_workers",
+      "clause": "2010 rinnovo, Allegato 18",
+      "text": 2,
+      "page": 31,
+      "quote": "interessi di mora nella misura pari al",
+      "requirement_ids": [
+        "late_wages_interest_office_workers"
+      ]
+    },
+    {
+      "id": "loyalty_bonus",
+      "variant": "historical_cohort",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 97,
+      "quote": "al 30.4.82\navevano conseguito la prescritta anzianità ininterrotta ed effettiva di\nservizio   di 20 anni",
+      "requirement_ids": [
+        "loyalty_bonus_historical_cohort"
+      ]
+    },
+    {
+      "id": "managerial_allowance",
+      "variant": "quadri_2010",
+      "clause": "2010 rinnovo, Allegato 10",
+      "text": 2,
+      "page": 19,
+      "quote": "Euro 170,00",
+      "requirement_ids": [
+        "managerial_allowance_quadri_2010"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "impiegati",
+      "clause": "Art. 102",
+      "text": 0,
+      "page": 100,
+      "quote": "di 15 giorni di calendario",
+      "requirement_ids": [
+        "marriage_leave_impiegati"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "operai",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 78,
+      "quote": "per 72 ore.",
+      "requirement_ids": [
+        "marriage_leave_operai"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_guard",
+      "clause": "Art. 46 ter",
+      "text": 0,
+      "page": 56,
+      "quote": "è riconosciuta una maggiorazione dell'8%",
+      "requirement_ids": [
+        "night_work_night_guard"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "operai_shifts",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 65,
+      "quote": "lavoro notturno compreso in turni regolari avvicendati        10%",
+      "requirement_ids": [
+        "night_work_operai_shifts"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "callout_work",
+      "clause": "Art. 47 bis",
+      "text": 4,
+      "page": 23,
+      "quote": "con le maggiorazioni      previstedal presenteCCNL per icasi di lavorostraordìnario,",
+      "requirement_ids": [
+        "on_call_callout_work"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "territorial_availability",
+      "clause": "Art. 47 bis",
+      "text": 4,
+      "page": 23,
+      "quote": "un compensospecifico,avenlenaturaretributiva,per i tumi di reperibilitàeflettivamente",
+      "requirement_ids": [
+        "on_call_territorial_availability"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati_callback",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 93,
+      "quote": "un\ntrattamento economico pari a 2 ore di lavoro a regime normale",
+      "requirement_ids": [
+        "overtime_impiegati_callback"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati_general",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 93,
+      "quote": "lavoro straordinario diurno                       35%",
+      "requirement_ids": [
+        "overtime_impiegati_general"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai_general",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 64,
+      "quote": "lavoro straordinario diurno                               35%",
+      "requirement_ids": [
+        "overtime_operai_general"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "saturday",
+      "clause": "Art. 46(6)",
+      "text": 0,
+      "page": 54,
+      "quote": "maggiorazione dell'8%, calcolata sugli elementi",
+      "requirement_ids": [
+        "overtime_saturday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "annual_rest_carryover",
+      "clause": "2010 rinnovo, Allegato 17",
+      "text": 2,
+      "page": 30,
+      "quote": "ventiquattro mesi successivi",
+      "requirement_ids": [
+        "paid_leave_annual_rest_carryover"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "migrant_annual_rest_accumulation",
+      "clause": "2010 rinnovo, Allegato 16",
+      "text": 2,
+      "page": 29,
+      "quote": "i riposi annui necessari a tali gestioni",
+      "requirement_ids": [
+        "paid_leave_migrant_annual_rest_accumulation"
+      ]
+    },
+    {
+      "id": "paid_safety_leave",
+      "variant": "rls",
+      "clause": "Art. 29 D",
+      "text": 0,
+      "page": 38,
+      "quote": "Il RLS ha il diritto a permessi retribuiti pari a:",
+      "requirement_ids": [
+        "paid_safety_leave_rls"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "construction_courses",
+      "clause": "2010 rinnovo, Allegato 6",
+      "text": 2,
+      "page": 10,
+      "quote": "le imprese concederanno, nei",
+      "requirement_ids": [
+        "paid_study_leave_construction_courses"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "courses",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 36,
+      "quote": "Il lavoratore potrà chiedere permessi retribuiti per un massimo di 150 ore",
+      "requirement_ids": [
+        "paid_study_leave_courses"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "exams",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 36,
+      "quote": "possono usufruire, su richiesta, di permessi retribuiti",
+      "requirement_ids": [
+        "paid_study_leave_exams"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "assembly",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 19,
+      "quote": "Per le assemblee durante l'orario di lavoro, nel limite complessivo di 12",
+      "requirement_ids": [
+        "paid_union_leave_assembly"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "office",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 20,
+      "quote": "Ai   lavoratori   che siano membri dei Comitati delle Confederazioni",
+      "requirement_ids": [
+        "paid_union_leave_office"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "representative",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 18,
+      "quote": "A tale rappresentante spetta un permesso mensile di 8 ore retribuite",
+      "requirement_ids": [
+        "paid_union_leave_representative"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "extra_hours",
+      "clause": "Art. 30 bis A",
+      "text": 0,
+      "page": 41,
+      "quote": "saranno retribuite\ncon una maggiorazione del 10%.",
+      "requirement_ids": [
+        "part_time_extra_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "flexible_clause",
+      "clause": "Art. 30 bis (2008)",
+      "text": 4,
+      "page": 31,
+      "quote": "sarannorctribuite con  una  maggiorazione    deì 10%",
+      "requirement_ids": [
+        "part_time_flexible_clause"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "flexible_hours",
+      "clause": "Art. 30 bis A",
+      "text": 0,
+      "page": 41,
+      "quote": "saranno retribuite con una maggiorazione del\n5%.",
+      "requirement_ids": [
+        "part_time_flexible_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "operai_supplemental",
+      "clause": "Art. 30 bis (2008)",
+      "text": 4,
+      "page": 31,
+      "quote": "rnaggiorata di una percentuale del 207u,",
+      "requirement_ids": [
+        "part_time_operai_supplemental"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "minimum_23_percent",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 60,
+      "quote": "un utile non inferiore al 23% oltre",
+      "requirement_ids": [
+        "piecework_minimum_23_percent"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "historic_impiegati",
+      "clause": "Art. 83 nota",
+      "text": 0,
+      "page": 89,
+      "quote": "in forza al 31.7.79 resta in vigore il numero di 16",
+      "requirement_ids": [
+        "seniority_historic_impiegati"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "impiegati_scatti",
+      "clause": "Art. 83",
+      "text": 0,
+      "page": 89,
+      "quote": "a 1 scatto biennale per un massimo di 5 scatti",
+      "requirement_ids": [
+        "seniority_impiegati_scatti"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai_ape",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 79,
+      "quote": "Alla copertura degli oneri derivanti dalla disciplina dell'anzianità",
+      "requirement_ids": [
+        "seniority_operai_ape"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "operai_ape_payment",
+      "clause": "Allegato B 1-4",
+      "text": 0,
+      "page": 102,
+      "quote": "La prestazione per l'Anzianità professionale edile è stabilita",
+      "requirement_ids": [
+        "seniority_operai_ape_payment"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "six_day_rotating",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 57,
+      "quote": "l'indennità per lavoro\na turni di cui all'art. 59 viene corrisposta nella misura del 6%",
+      "requirement_ids": [
+        "shift_work_six_day_rotating"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "control_absence",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 34,
+      "quote": "decade dal trattamento economico dovuto",
+      "requirement_ids": [
+        "sickness_control_absence"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati",
+      "clause": "Art. 99",
+      "text": 0,
+      "page": 97,
+      "quote": "per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i",
+      "requirement_ids": [
+        "sickness_impiegati"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_coefficients",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 76,
+      "quote": "a)    per il 1°, 2° e 3° giorno nel caso la malattia superi i 7 giorni:",
+      "requirement_ids": [
+        "sickness_operai_coefficients"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_part_time",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 76,
+      "quote": "In caso di contratto di lavoro a tempo parziale, il trattamento economico",
+      "requirement_ids": [
+        "sickness_operai_part_time"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation_impiegati",
+      "clause": "Art. 78",
+      "text": 0,
+      "page": 86,
+      "quote": "Durante l'assenza per malattia, per infortunio sul lavoro o per malattia",
+      "requirement_ids": [
+        "sickness_probation_impiegati"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "impiegati_sunday_coincidence",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 90,
+      "quote": "dividendo la\nretribuzione mensile per 25.",
+      "requirement_ids": [
+        "sunday_holiday_impiegati_sunday_coincidence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_holidays",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 62,
+      "quote": "nella\nmisura di 8 ore degli emolumenti",
+      "requirement_ids": [
+        "sunday_holiday_operai_holidays"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_shift",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 58,
+      "quote": "è   dovuta   anche   la\nmaggiorazione per lavoro festivo.",
+      "requirement_ids": [
+        "sunday_holiday_rest_shift"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "employer_contribution",
+      "clause": "Art. 36 bis",
+      "text": 0,
+      "page": 47,
+      "quote": "una quota di pertinenza dell'impresa nella misura dell'1%",
+      "requirement_ids": [
+        "supplementary_pension_employer_contribution"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "member_contribution",
+      "clause": "Art. 36 bis",
+      "text": 0,
+      "page": 47,
+      "quote": "una quota di pertinenza del lavoratore nella misura dell'1%",
+      "requirement_ids": [
+        "supplementary_pension_member_contribution"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati",
+      "clause": "Art. 101",
+      "text": 0,
+      "page": 99,
+      "quote": "In caso di dimissioni i termini suddetti sono ridotti alla meta.",
+      "requirement_ids": [
+        "termination_notice_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 80,
+      "quote": "in una settimana di\ncalendario per gli operai con anzianità ininterrotta fino a 3 anni",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "impiegati_base",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 47,
+      "quote": "Impiegati:\n\n-   minimo di stipendio;",
+      "requirement_ids": [
+        "termination_tfr_impiegati_base"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "operai_base",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 47,
+      "quote": "Con decorrenza dall'1.11.85 il TFR per gli operai è pari a 30/30.",
+      "requirement_ids": [
+        "termination_tfr_operai_base"
+      ]
+    },
+    {
+      "id": "territorial_allowance",
+      "variant": "frozen",
+      "clause": "Art. 6 A",
+      "text": 0,
+      "page": 17,
+      "quote": "rimangono congelati in cifra fissa secondo gli importi",
+      "requirement_ids": [
+        "territorial_allowance_frozen"
+      ]
+    },
+    {
+      "id": "territorial_allowance",
+      "variant": "negotiated",
+      "clause": "Art. 6 A",
+      "text": 0,
+      "page": 16,
+      "quote": "L'elemento economico di cui alla lett. d) sarà concordato in sede",
+      "requirement_ids": [
+        "territorial_allowance_negotiated"
+      ]
+    },
+    {
+      "id": "territorial_allowances",
+      "variant": "mountain_tunnel_driving_availability",
+      "clause": "2010 rinnovo, Allegato 3",
+      "text": 2,
+      "page": 5,
+      "quote": "determinazione delle indennità relative ai lavori in alta montagna",
+      "requirement_ids": [
+        "territorial_allowances_mountain_tunnel_driving_availability"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "impiegati",
+      "clause": "Art. 96",
+      "text": 0,
+      "page": 96,
+      "quote": "una 13a mensilità da computarsi",
+      "requirement_ids": [
+        "thirteenth_month_impiegati"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "operai_cassa",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 63,
+      "quote": "del 18,5% calcolata sugli",
+      "requirement_ids": [
+        "thirteenth_month_operai_cassa"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "impiegati_mission",
+      "clause": "Art. 91",
+      "text": 0,
+      "page": 94,
+      "quote": "un'indennità giornaliera del",
+      "requirement_ids": [
+        "travel_allowance_impiegati_mission"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "impiegati_transfer",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 94,
+      "quote": "un'indennità di trasferimento commisurata",
+      "requirement_ids": [
+        "travel_allowance_impiegati_transfer"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "operai_domestic",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 69,
+      "quote": "una diaria del 10% da calcolarsi sugli elementi",
+      "requirement_ids": [
+        "travel_allowance_operai_domestic"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "post_2025_site",
+      "clause": "Allegato 5",
+      "text": 1,
+      "page": 21,
+      "quote": "La disciplina della “trasferta” nazionale entrerà in vigore dal 1° ottobre 2025",
+      "requirement_ids": [
+        "travel_allowance_post_2025_site"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "rail_site",
+      "clause": "Art. 61(2)",
+      "text": 0,
+      "page": 72,
+      "quote": "un'indennità\ndi cantiere ferroviario del 15%",
+      "requirement_ids": [
+        "travel_allowance_rail_site"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "relocation",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 73,
+      "quote": "una somma a titolo d'indennità il cui importo sarà concordato",
+      "requirement_ids": [
+        "travel_allowance_relocation"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "territorial_minimum",
+      "clause": "Art. 61 C",
+      "text": 0,
+      "page": 70,
+      "quote": "corrisposta a titolo di indennità territoriale temporanea.",
+      "requirement_ids": [
+        "travel_allowance_territorial_minimum"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "individual_delegation",
+      "clause": "Art. 74",
+      "text": 0,
+      "page": 82,
+      "quote": "Le   cooperative opereranno mensilmente le trattenute dei contributi",
+      "requirement_ids": [
+        "union_dues_individual_delegation"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "national_contribution",
+      "clause": "Art. 74",
+      "text": 0,
+      "page": 82,
+      "quote": "quota nazionale di adesione contrattuale in misura pari allo 0,15",
+      "requirement_ids": [
+        "union_dues_national_contribution"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "transferred_workers",
+      "clause": "Allegato 5, allegato sindacale",
+      "text": 1,
+      "page": 24,
+      "quote": "Verranno applicate le aliquote e le trattenute previste dalla contrattazione integrativa",
+      "requirement_ids": [
+        "union_dues_transferred_workers"
+      ]
+    },
+    {
+      "id": "variable_pay",
+      "variant": "company_threshold",
+      "clause": "Art. 6 (2010)",
+      "text": 2,
+      "page": 6,
+      "quote": "Qualora solo uno dei suddetti parametri avesse una dinamica negativa, l'azienda dovrà erogare l'EVR",
+      "requirement_ids": [
+        "variable_pay_company_threshold"
+      ]
+    },
+    {
+      "id": "variable_pay",
+      "variant": "impiegati_territorial",
+      "clause": "Art. 81 (2010)",
+      "text": 2,
+      "page": 8,
+      "quote": "fino alla misura massima del 6% dei minimi",
+      "requirement_ids": [
+        "variable_pay_impiegati_territorial"
+      ]
+    },
+    {
+      "id": "variable_pay",
+      "variant": "new_company",
+      "clause": "Art. 6 (2010)",
+      "text": 2,
+      "page": 7,
+      "quote": "Le imprese cooperative di nuova costituzione dovranno erogare l'EVR",
+      "requirement_ids": [
+        "variable_pay_new_company"
+      ]
+    },
+    {
+      "id": "variable_pay",
+      "variant": "operai_territorial",
+      "clause": "Art. 52 (rinnovo 2010)",
+      "text": 2,
+      "page": 3,
+      "quote": "fino alla misura massima del 6% dei minimi in vigore alla data del 1° gennaio 2010",
+      "requirement_ids": [
+        "variable_pay_operai_territorial"
+      ]
+    },
+    {
+      "id": "work_stoppage",
+      "variant": "apprentice_weather",
+      "clause": "Prestazioni aggiuntive apprendisti (2008)",
+      "text": 4,
+      "page": 50,
+      "quote": "all'80%dellaretribuzioncpersadall'apprcndista",
+      "requirement_ids": [
+        "work_stoppage_apprentice_weather"
+      ]
+    },
+    {
+      "id": "work_stoppage",
+      "variant": "weather_over_two_hours",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 58,
+      "quote": "l'impresa è tenuta a corrispondere all'operaio la differenza tra il",
+      "requirement_ids": [
+        "work_stoppage_weather_over_two_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati",
+      "clause": "Art. 100",
+      "text": 0,
+      "page": 98,
+      "quote": "l'impresa è tenuta a corrispondere all'impiegato il 50%",
+      "requirement_ids": [
+        "workplace_injury_impiegati"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 77,
+      "quote": "a)   dal 4° al 90° giorno di assenza: 0,2538",
+      "requirement_ids": [
+        "workplace_injury_operai"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "y2008_expired_duration",
+      "clause": "Art. 41",
+      "text": 4,
+      "page": 46,
+      "quote": "2008al 3l diccmbre201I",
+      "reason": "Historic renewal period superseded by subsequent signed renewals."
+    },
+    {
+      "institute": "y2008_hiring_discipline",
+      "clause": "Artt. 30 bis, 31, 32, 92, pp. 41-44",
+      "text": 4,
+      "page": 41,
+      "quote": "Art.30 bis - B) Contratto di lavoro a tcrúine",
+      "reason": "Hiring quotas, discipline, dismissal reasons and transfer formalities, not a payroll sum."
+    },
+    {
+      "institute": "y2010_bilateral_governance",
+      "clause": "Allegati 8-9",
+      "text": 2,
+      "page": 14,
+      "quote": "RAZIONALIZZAZIONE DELLA GESTIONE",
+      "reason": "Bilateral body management and reporting database, not worker remuneration."
+    },
+    {
+      "institute": "y2010_duration",
+      "clause": "Allegato 19",
+      "text": 2,
+      "page": 32,
+      "quote": "31 dicembre",
+      "reason": "Historical renewal duration, not payable wage."
+    },
+    {
+      "institute": "y2010_historical_salary",
+      "clause": "Allegato 20",
+      "text": 2,
+      "page": 33,
+      "quote": "AUMENTI RETRIBUTIVI",
+      "reason": "2010-2012 salary history, superseded for current payroll by 2025 minima; date-specific reconstruction not established."
+    },
+    {
+      "institute": "y2010_job_exchange",
+      "clause": "Allegato 7",
+      "text": 2,
+      "page": 11,
+      "quote": "BORSA LAVORO",
+      "reason": "Employment matching service, no individual payroll obligation."
+    },
+    {
+      "institute": "y2010_part_time_quota",
+      "clause": "Allegato 5",
+      "text": 2,
+      "page": 9,
+      "quote": "percentuale non superiore al 3%",
+      "reason": "Employer quota and DURC compliance, not calculation of part-time worker wage."
+    },
+    {
+      "institute": "y2010_pension_historical_rates",
+      "clause": "Allegato 14",
+      "text": 2,
+      "page": 27,
+      "quote": "1,10%",
+      "reason": "Historical pension contribution and expired two-year extraordinary funding, replaced by later renewal rates; historical applicability requires dates."
+    },
+    {
+      "institute": "y2010_proposed_unemployment",
+      "clause": "Allegato 11",
+      "text": 2,
+      "page": 20,
+      "quote": "Tale ipotesi è vincolata ad un accordo",
+      "reason": "Proposal contingent on later ministerial agreement; no current payable amount in this clause."
+    },
+    {
+      "institute": "y2010_safety_governance",
+      "clause": "Allegato 12",
+      "text": 2,
+      "page": 22,
+      "quote": "PROTOCOLLO RLST",
+      "reason": "Safety representative responsibilities, not direct payroll rule."
+    },
+    {
+      "institute": "y2010_safety_training",
+      "clause": "Allegato 13",
+      "text": 2,
+      "page": 25,
+      "quote": "FORMAZIONE SICUREZZA SUL LAVORO",
+      "reason": "Safety course administration, no independently specified worker wage rate."
+    },
+    {
+      "institute": "y2025_contract_duration",
+      "clause": "Allegato 11",
+      "text": 1,
+      "page": 34,
+      "quote": "avrà durata fino al 30 giugno 2028.",
+      "reason": "Duration of CCNL and negotiating timetable, not payroll calculation."
+    },
+    {
+      "institute": "y2025_duplicate_overtime",
+      "clause": "Allegato 6",
+      "text": 3,
+      "page": 26,
+      "quote": "250 ore annuali",
+      "reason": "Same annual limit already inventoried from text 1."
+    },
+    {
+      "institute": "y2025_duplicate_reporting",
+      "clause": "Allegato 4, pp. 18-20",
+      "text": 3,
+      "page": 19,
+      "quote": "il nuovo modello di denuncia",
+      "reason": "Alternative signed copy of reporting rules, no additional independent payroll entitlement."
+    },
+    {
+      "institute": "y2025_duplicate_travel",
+      "clause": "Allegato 5, pp. 21-25",
+      "text": 3,
+      "page": 21,
+      "quote": "La disciplina della “trasferta” nazionale",
+      "reason": "Alternative signed copy of travel changes inventoried from text 1; note OCR on this copy says 2028 whereas text 1 says 2025."
+    },
+    {
+      "institute": "y2025_duplicate_wages_and_premiality",
+      "clause": "Allegati 7-11, pp. 27-34",
+      "text": 3,
+      "page": 33,
+      "quote": "Cooperative:",
+      "reason": "Alternative signed copy of 2025 rates and benefits inventoried from text 1; cooperative salary columns agree."
+    },
+    {
+      "institute": "ape_reciprocity_administration",
+      "clause": "Allegato F, pp. 119-120",
+      "text": 0,
+      "page": 119,
+      "quote": "REGOLAMENTO ATTUATIVO DELLA DISCIPLINA DELLA RECIPROCITÀ",
+      "reason": "Transfer of claims between construction funds; worker APE and fund contributions recorded separately."
+    },
+    {
+      "institute": "bargaining_2008_formalities",
+      "clause": "Art. 6, pp. 20-22",
+      "text": 4,
+      "page": 22,
+      "quote": "Le clausoledegli accorditeriloriali difformì",
+      "reason": "Negotiation timing and procedures; amounts delegated to territorial agreements are separate institute gaps."
+    },
+    {
+      "institute": "bilateral_governance_2010",
+      "clause": "Allegato 8, p. 14",
+      "text": 2,
+      "page": 14,
+      "quote": "INTERVENTO DELLE PARTI SOCIALI NAZIONALI",
+      "reason": "Fund operating budgets and financial reporting, not payroll."
+    },
+    {
+      "institute": "bilateral_premiality",
+      "clause": "Allegato 9, pp. 29-30",
+      "text": 1,
+      "page": 29,
+      "quote": "PREMIALITÀ ENTI BILATERALI TERRITORIALI",
+      "reason": "Reduction of bilateral bodies’ contributions and fund administration, not directly owed employee wage."
+    },
+    {
+      "institute": "cassa_debt_collection",
+      "clause": "Art. 73 (rinnovo 2008)",
+      "text": 4,
+      "page": 19,
+      "quote": "Art. 73 - Casseedili",
+      "reason": "Fund mandate to recover unpaid employer deposits is enforcement procedure, not an additional wage."
+    },
+    {
+      "institute": "cassa_governance",
+      "clause": "Art. 73, pp. 80-82",
+      "text": 0,
+      "page": 81,
+      "quote": "L'esercizio finanziario della Cassa edile decorre dal 1° ottobre al 30",
+      "reason": "Governance, accounts, reporting: not individual payroll computations."
+    },
+    {
+      "institute": "classification_commission_2025",
+      "clause": "Allegato 7",
+      "text": 1,
+      "page": 27,
+      "quote": "Commissione Classificazione",
+      "reason": "Commission mandate to revise classification, not a presently payable amount."
+    },
+    {
+      "institute": "discipline_and_disputes",
+      "clause": "Artt. 31-32, 37-38, pp. 44-50",
+      "text": 0,
+      "page": 45,
+      "quote": "essere punite, a seconda della loro gravità, con i seguenti provvedimenti",
+      "reason": "Disciplinary sanction and dispute procedure, not contractually owed salary."
+    },
+    {
+      "institute": "duties_and_termination_formalities",
+      "clause": "Artt. 104, 101, pp. 25-27",
+      "text": 4,
+      "page": 25,
+      "quote": "disciplinaaziendzlc",
+      "reason": "Workplace discipline and notice filing, not additional individual wage."
+    },
+    {
+      "institute": "employer_premiality_2025",
+      "clause": "Allegato 9, pp. 29-31",
+      "text": 1,
+      "page": 31,
+      "quote": "PREMIALITA’",
+      "reason": "Employer contribution discount, not an individual pay entitlement."
+    },
+    {
+      "institute": "expired_2009_training_trial",
+      "clause": "Art. 75, pp. 36-39",
+      "text": 4,
+      "page": 36,
+      "quote": "esclusivamente  per la duratadi due anni",
+      "reason": "Two-year training trial beginning 2009 has no established 2026-27 payment."
+    },
+    {
+      "institute": "expired_cfl_hiring",
+      "clause": "Allegati D-D bis, pp. 105-112",
+      "text": 0,
+      "page": 111,
+      "quote": "La tabella è riferita ai CCNL vigenti alla data di stipula",
+      "reason": "Historic CFL eligibility and hiring procedure, no entitlement for new hires in 2026-27."
+    },
+    {
+      "institute": "expired_training_contracts",
+      "clause": "Allegato D, pp. 105-110",
+      "text": 0,
+      "page": 105,
+      "quote": "ACCORDO QUADRO INTERCONFEDERALE SU CONTRATTI DI FORMAZIONE E LAVORO",
+      "reason": "1995 CFL agreement and obsolete hiring scheme, no new CFL payments due in 2026-27."
+    },
+    {
+      "institute": "fixed_term_and_staffing",
+      "clause": "Art. 30 bis B-D, pp. 42-44",
+      "text": 0,
+      "page": 42,
+      "quote": "l'assunzione di lavoratori con",
+      "reason": "Hiring quotas and secondment procedures are not individual payroll calculations."
+    },
+    {
+      "institute": "fund_databases",
+      "clause": "Allegati 8-9, pp. 14-18",
+      "text": 2,
+      "page": 16,
+      "quote": "LE BANCHE DATI PER LA",
+      "reason": "Bilateral fund governance, construction-site data and DURC compliance, no personal payroll amount."
+    },
+    {
+      "institute": "government_lobbying_requests",
+      "clause": "Allegato 1, pp. 3-5",
+      "text": 1,
+      "page": 3,
+      "quote": "le parti concordano di intervenire urgentemente presso ogni organo istituzionale,",
+      "reason": "Requests for future legislative change, not currently owed pay."
+    },
+    {
+      "institute": "health_safety_trial_2025",
+      "clause": "Allegato 3, pp. 15-17",
+      "text": 1,
+      "page": 15,
+      "quote": "a decorrere dal\n1° gennaio 2025 e fino al 31 dicembre 2025",
+      "reason": "Experimental occupational medical examinations ended in 2025; service reimbursement is to employer, not individual payroll."
+    },
+    {
+      "institute": "hiring_and_arbitration_procedures",
+      "clause": "Artt. 38-43, pp. 50-53",
+      "text": 0,
+      "page": 52,
+      "quote": "Gli operai devono essere assunti secondo le norme di legge.",
+      "reason": "Hiring documents and arbitration procedures do not establish an individual payroll amount."
+    },
+    {
+      "institute": "historic_2010_duration_and_tables",
+      "clause": "Art. 41 e Allegato 20, pp. 32-33",
+      "text": 2,
+      "page": 33,
+      "quote": "AUMENTI RETRIBUTIVI",
+      "reason": "Historical minimum table and period superseded for wages due in 2026-27."
+    },
+    {
+      "institute": "historic_apprenticeship_rates",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 40,
+      "quote": "1° semestre: 60%",
+      "reason": "Percentuali storiche sostituite dai rinnovi successivi; non dovute nel 2026-27."
+    },
+    {
+      "institute": "information_and_subcontracting_procedures",
+      "clause": "Artt. 3-5, pp. 11-15",
+      "text": 0,
+      "page": 14,
+      "quote": "L'azienda darà comunicazione preventiva, almeno 15 giorni prima del",
+      "reason": "Obblighi di informazione, appalti e consultazione, non un calcolo individuale del cedolino."
+    },
+    {
+      "institute": "interconfederal_relations",
+      "clause": "Allegato E, pp. 112-118",
+      "text": 0,
+      "page": 113,
+      "quote": "Il sistema di relazioni sindacali, definito nel presente Protocollo",
+      "reason": "Interconfederal consultation and conflict procedures, not individual payroll."
+    },
+    {
+      "institute": "job_matching_infrastructure",
+      "clause": "Allegato O, pp. 11-13",
+      "text": 2,
+      "page": 11,
+      "quote": "BORSA LAVORO",
+      "reason": "Training/job matching and vocational database, no owed personal payroll amount."
+    },
+    {
+      "institute": "non_payroll_rights",
+      "clause": "Artt. 16-23",
+      "text": 0,
+      "page": 32,
+      "quote": "Per la tutela fisica ed economica delle lavoratrici madri e dei padri",
+      "reason": "Maternità rinviata alla legge; inclusione e aspettativa non retribuita, senza importo nazionale definito."
+    },
+    {
+      "institute": "obsolete_2008_pay_table",
+      "clause": "Allegato 36",
+      "text": 4,
+      "page": 55,
+      "quote": "AUMENTI RETRIBTITII'I",
+      "reason": "Historical minimum table replaced by later renewal tables for 2026-27."
+    },
+    {
+      "institute": "occupational_health_2025_alternate",
+      "clause": "Allegato 3, pp. 15-16",
+      "text": 3,
+      "page": 15,
+      "quote": "fino al 31 dicembre 2025",
+      "reason": "One-year occupational health trial not owed as payroll in 2026-27."
+    },
+    {
+      "institute": "part_time_staffing_quotas",
+      "clause": "Art. 30 bis (2010)",
+      "text": 2,
+      "page": 9,
+      "quote": "I contratti a tempo parziale eccedenti le percentuali sopra riportate impediscono il rilascio del DURC",
+      "reason": "Staffing compliance and DURC issuance rather than individual salary."
+    },
+    {
+      "institute": "productivity_project",
+      "clause": "Dichiarazione congiunta",
+      "text": 4,
+      "page": 48,
+      "quote": "DICHIARJ.ZIONNCONGIUNTA",
+      "reason": "Prospective negotiation of productivity bonus with no individual rate or entitlement."
+    },
+    {
+      "institute": "proposed_unemployment_fund",
+      "clause": "Avviso comune, pp. 20-21",
+      "text": 2,
+      "page": 20,
+      "quote": "Tale ipotesi è vincolata ad un accordo tra le parti sociali",
+      "reason": "Proposal conditional on future ministerial agreement; no established 2026-27 benefit in this signed clause."
+    },
+    {
+      "institute": "prospective_pension_amendment",
+      "clause": "Allegato 8",
+      "text": 1,
+      "page": 28,
+      "quote": "si impegnano a definire, entro il 31 marzo 2025",
+      "reason": "Commitment to negotiate future pension amendment; no rate in this clause."
+    },
+    {
+      "institute": "renewal_2008_formalities",
+      "clause": "Premessa e allegati 1-3, pp. 1-7",
+      "text": 4,
+      "page": 4,
+      "quote": "Letto, confermato e sotfoscr/tfo",
+      "reason": "Signature, index, hiring documents and probation procedures: not an individual pay amount."
+    },
+    {
+      "institute": "rlst_safety_procedures",
+      "clause": "Protocollo RLST, pp. 22-24",
+      "text": 2,
+      "page": 22,
+      "quote": "Il Rlst è designato congiuntamente dalle Organizzazioni Sindacali territoriali dei lavoratori.",
+      "reason": "Safety representative designation, visits and training, not an individual pay formula."
+    },
+    {
+      "institute": "rsu_elections",
+      "clause": "Allegato G, pp. 120-128",
+      "text": 0,
+      "page": 123,
+      "quote": "Titolo II - DISCIPLINA DELLA ELEZIONE DELLA RSU",
+      "reason": "Elections and representative organisation, not a payroll entitlement; paid leaves recorded under Art. 7."
+    },
+    {
+      "institute": "safety_2008_procedures",
+      "clause": "Art. 29, pp. 33-35",
+      "text": 4,
+      "page": 35,
+      "quote": "IPATENTItr\"OPI R lttaCC H INE CONIPLESSE)",
+      "reason": "Safety committees and equipment certification, not payroll."
+    },
+    {
+      "institute": "safety_committees",
+      "clause": "Allegato H, pp. 128-130",
+      "text": 0,
+      "page": 129,
+      "quote": "2. Organismi bilaterali.",
+      "reason": "Safety committees and administration, not individual payroll calculation."
+    },
+    {
+      "institute": "safety_committees_final",
+      "clause": "Allegato H, p. 131",
+      "text": 0,
+      "page": 131,
+      "quote": "3. Attività di conciliazione dei Comitati paritetici.",
+      "reason": "Safety dispute and committee administration, not payroll."
+    },
+    {
+      "institute": "safety_procedures",
+      "clause": "Art. 29, pp. 36-39",
+      "text": 0,
+      "page": 37,
+      "quote": "Tutte le misure di cui sopra dovranno essere apprestate",
+      "reason": "Misure ambientali e consultazione, nessuna somma individuale; permessi RLS rilevati separatamente."
+    },
+    {
+      "institute": "scope_of_application",
+      "clause": "Premessa e protocollo, pp. 1-10",
+      "text": 0,
+      "page": 2,
+      "quote": "il presente CCNL da valere in tutto il territorio nazionale, per tutte le",
+      "reason": "Ambito, rappresentanza, commissioni e indirizzi di politica industriale: nessun importo individuale dovuto in busta paga."
+    },
+    {
+      "institute": "site_badge_and_congruity",
+      "clause": "Allegati 33-35, pp. 51-54",
+      "text": 4,
+      "page": 51,
+      "quote": "CARTEI-LINO DTRf CONOSCIMENTO",
+      "reason": "Identification badge, public consultation and construction-project labour congruity, no individual pay entitlement."
+    },
+    {
+      "institute": "training_catalogue_content",
+      "clause": "Allegato 2, pp. 7-10",
+      "text": 1,
+      "page": 7,
+      "quote": "è approvato l'allegato Catalogo Formativo",
+      "reason": "Training syllabus and eligibility documentation; actual pay progression recorded separately."
+    },
+    {
+      "institute": "training_governance",
+      "clause": "Artt. 75-77, pp. 83-85",
+      "text": 0,
+      "page": 84,
+      "quote": "Viene   istituita   una Commissione tecnica paritetica",
+      "reason": "Training management and hiring documentation; separate training contribution recorded as institute."
+    },
+    {
+      "institute": "training_safety_2010",
+      "clause": "Protocollo sicurezza, pp. 25-26",
+      "text": 2,
+      "page": 26,
+      "quote": "La durata minima dei corsi di formazione dei Rappresentanti",
+      "reason": "Safety training requirements; CTP contribution separately recorded."
+    },
+    {
+      "institute": "training_syllabus_2025",
+      "clause": "Allegato 2, pp. 11-14",
+      "text": 1,
+      "page": 13,
+      "quote": "CORSI DI FORMAZIONE OBBLIGATORI IN MATERIA DI SALUTE E SICUREZZA",
+      "reason": "Course syllabus and training provider fees, not owed individual payroll remuneration."
+    },
+    {
+      "institute": "training_table_alternate_2025",
+      "clause": "Allegato 2, pp. 7-14",
+      "text": 3,
+      "page": 7,
+      "quote": "Catalogo Formativo",
+      "reason": "Alternative signed copy of 2025 syllabus: no per-person wage amount; progression separately recorded from text 1."
+    },
+    {
+      "institute": "unified_construction_reporting",
+      "clause": "Allegato 4, pp. 18-20",
+      "text": 1,
+      "page": 19,
+      "quote": "il nuovo modello di denuncia",
+      "reason": "Cassa Edile reporting field and software specification, not entitlement; underlying holiday/EVR rights inventoried separately."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The 2000, 2008, 2010 and 2025 instruments refer to the 2014, 2018 and 3 March 2022 renewals, which were not available as signed primary documents."
+}

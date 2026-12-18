@@ -50,6 +50,8 @@ from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 from ccnl_engine.sickness.pay.handlers import episode_pay
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 

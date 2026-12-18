@@ -28,9 +28,9 @@
       "discriminant": "catering_transfer_guarantee",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/catering_transfer_guarantee per Articolo 230, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 230 (PDF p. 156) is in the title of the cambi di gestione, which art. 231 c. 1 confines to 'la materia dei cambi di gestione nel settore della ristorazione collettiva': the contracted catering of art. 1 c. 1 par. II, which runs on the ccnl_id pubblici-esercizi-fipe-angem-ristorazione-collettiva; this ccnl_id covers the pubblici esercizi. Pointers: base_salary_catering_transfer_guarantee and seniority_catering_transfer of that census"
     },
     {
       "id": "base_salary_collective_catering",
@@ -316,9 +316,13 @@
       "discriminant": "small_firms_renewal_table",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/small_firms_renewal_table per Articolo 161, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2026-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-12-01]"
+      ],
+      "remediation": "Recheck the linked tests against the reduced tables of the aziende minori (accordo integrativo of 26 June 2024, pp. 5-6) when the text changes"
     },
     {
       "id": "base_salary_third_elements",
@@ -411,9 +415,9 @@
       "discriminant": "catering_transfer",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company_supplement/catering_transfer per Articolo 232, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 232 (PDF p. 157) applies 'per il settore della ristorazione collettiva (mense)' and hands its integrative pay to provincial or territorial agreements, which set the amounts: the sector runs on the ccnl_id pubblici-esercizi-fipe-angem-ristorazione-collettiva. Pointer: company_supplement_catering_territorial of that census"
     },
     {
       "id": "company_supplement_company",
@@ -1384,11 +1388,13 @@
         "section": "Articolo 201"
       },
       "discriminant": "renewal_indemnity",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/renewal_indemnity per Articolo 201, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_takes_the_statutory_indemnity_only"
+      ],
+      "remediation": "The quoted indemnity is art. 199 cc. 2 d), 9 and 12 of the 2024 renewal (pp. 19-21), which restate D.Lgs. 151/2001 art. 34 as of June 2024 and owe no employer indemnity (work_rules.insured_absence.parental_none): the run pays the statutory indemnity of the run date. Recheck the linked test when the text or art. 34 changes"
     },
     {
       "id": "part_time_elastic_annual_indemnity",
@@ -1452,9 +1458,11 @@
       "discriminant": "weekend",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for part_time/weekend; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_part_time_text.py::test_a_weekend_part_time_of_eight_hours_is_paid_by_its_share"
+      ],
+      "remediation": "Recheck the linked test against art. 84 c. 1 (PDF p. 82) when the text changes: the clause admits weekend part time of at least eight hours a week below the 15 hours of art. 78 c. 2; the eligible workers (students, income-support recipients) are a hiring condition, not a payroll amount"
     },
     {
       "id": "pension_fund_employer_contribution",
@@ -1503,7 +1511,7 @@
       "calculation": "pension_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pension_fund/renewal_fixed_term per Articolo 185, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Mislabelled: the 2024 renewal does not touch art. 185 (Fon.Te.); the quoted text is art. 186 c. 8 (p. 18), Fondo Est: 'E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta [...] assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto'. Implement in health_funds: an opt-in coverage of the fixed terms whose stated initial term exceeds three months (Employment.fund_opt_ins; minimum_fixed_term_months counts whole months, 'superiore a tre mesi' needs a strict bound), the monthly 12 EUR (15 EUR from 2027) and the enrolment fee of c. 3-4 by the employer on the months worked, and the worker's share of the unworked months of the year withheld from the final settlement, which has no engine home yet; collect a test of each"
     },
     {
       "id": "seniority_increments_all_levels",
@@ -1769,7 +1777,7 @@
       "calculation": "termination_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for termination_pay/contract_catering_change; collect a specific test."
+      "remediation": "Mislabelled: art. 238 (PDF p. 161) is not a catering change of contractor but the caffè ristoratori of the FS stations: 'il riconoscimento, a tutti gli effetti, al personale dipendente, dell'anzianità di servizio prestato in via continuativa nello stesso caffè ristoratore' and 'i trattamenti di fine rapporto del personale suddetto dovranno essere accantonati, mediante polizza di capitalizzazione da stipularsi nei modi e nei termini stabiliti dal Regolamento sottoscritto dalle Organizzazioni stipulanti in data 21 novembre 1972'. The seniority is stated by SeniorityFact (recognised_from); the TFR vehicle and any yield of the policy follow the regulation of 21 November 1972, which is not in the national text: acquire it, then model the station-cafe TFR funding and collect a test"
     },
     {
       "id": "termination_pay_seniority_exclusion_2018_2021",
@@ -1850,7 +1858,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/extra_month/parental/test_turismo_fourteenth.py::test_a_month_of_parental_leave_takes_a_twelfth_of_the_fourteenth[pubblici-esercizi-fipe-angem-2026-1692.69-1551.63]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_keeps_the_whole_thirteenth"
       ],
       "remediation": "Recheck parameters.parental_leave_accrual against arts. 183 c. 4 and 184 c. 6 (tredicesima from the signature, quattordicesima from 1 December 2027) at the next renewal"
     },
@@ -1867,7 +1875,7 @@
       "calculation": "training_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement training_fund/quadrifor per Articolo 155, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 155 (PDF pp. 114-115): 'Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell'azienda ed euro 25,00 a carico del Quadro' but 'La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria'. No FIPE-Quadrifor convention or start date was found (2026 research; the Quadrifor regulation covers the CCNL Terziario only) and the 2024 renewal does not touch art. 155: acquire the convention and its start date, then add the fund for Qa and Qb and collect a test"
     },
     {
       "id": "travel_reimbursement_alberghi_diurni_return",
@@ -2115,7 +2123,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay apprentice training outside work shift, excluded from working-hours count. Implement and collect a variant-specific test."
+      "remediation": "Art. 65 c. 3 (PDF p. 72): 'Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro.' The hours are paid at the ordinary hourly pay (art. 160) without a premium and outside the working time: the engine has no event for paid hours that are not working time (an OvertimeEvent would count them toward the overtime limits and the tourism overtime benefit). Add a paid-training-hours fact or event kind outside the overtime counts, paid at the hourly base of art. 160, and collect a test"
     },
     {
       "id": "worker_category_educational_apprentice",
@@ -2128,9 +2136,12 @@
       "discriminant": "educational_apprentice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Educational apprenticeship paid 50%, 50%, 65%, 70% for extra-curricular employer hours; higher education instead follows article 68. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[first-level-third-year]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[third-level-second-year]"
+      ],
+      "remediation": "Recheck the linked tests against art. 75 cc. 1-4 (PDF p. 77) and art. 68 c. 1 when the text changes"
     },
     {
       "id": "worker_category_higher_duties",
@@ -2160,9 +2171,9 @@
       "discriminant": "renewal_level6_to_6s",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement worker_category/renewal_level6_to_6s per Articolo 54; collect a specific pytest node."
+      "remediation": "Art. 54 of the 2024 renewal (pp. 13-14): the 6S profile 'addetto servizi mensa con almeno 15 mesi di anzianità nel settore' and the transitional passage of the level-6 staff 'con anzianità di settore pari o superiore a 12 mesi' grandfather the one-year rule of the same mensa profile in the 2018 text (PDF p. 64: 'addetto servizi mensa [...] attrezzature della mensa, che abbia compiuto un anno di anzianità nel settore'). The profile works in the mense of the ristorazione collettiva (art. 1 c. 1 par. II), which runs on the ccnl_id pubblici-esercizi-fipe-angem-ristorazione-collettiva; this ccnl_id covers the pubblici esercizi. Pointer: worker_category_catering_level_six_cohort of that census. Every passage of the transitional clause falls by mid-2025, before the 2026-2027 window"
     },
     {
       "id": "worker_category_seasonal_apprentice",
@@ -2175,9 +2186,12 @@
       "discriminant": "seasonal_apprentice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for worker_category/seasonal_apprentice; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[fourth-season]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[second-season]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 68 c. 1 and 74 (PDF pp. 74 and 76) when the text changes; the year of the path counts from the first hire, the gaps between seasons included (worker-favourable reading)"
     },
     {
       "id": "working_time_balneari_non_impiegati",
@@ -2207,9 +2221,13 @@
       "discriminant": "multiperiod",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test working_time/multiperiod with article 117 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_hours_past_the_programme_are_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_multiperiod_text.py::test_the_programme_hours_are_paid_by_the_contractual_week[weekday]"
+      ],
+      "remediation": "Recheck the linked tests against art. 117 cc. 4-8 (PDF pp. 96-97) when the text changes: band OT_PLURISETTIMANALE at 0% for the programme hours, overtime of art. 126 past them"
     },
     {
       "id": "working_time_weekly",

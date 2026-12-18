@@ -61,6 +61,7 @@ def _seniority(
     )
 
 
+@pytest.mark.census("edilizia-cooperative-ancpl")
 @pytest.mark.parametrize(
     ("category", "amount"),
     [(WorkerCategory.IMPIEGATO, "28.86"), (WorkerCategory.OPERAIO, "0")],

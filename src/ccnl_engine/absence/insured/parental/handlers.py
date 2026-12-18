@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import ParentalTopUp
     from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
     from ccnl_engine.absence.insured.parental.rules import ParentalDays
+    from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = [
@@ -82,6 +83,17 @@ def _cohort_issue() -> CalculationIssue:
         capability=PARENTAL,
         fact="protection_ended_on",
     )
+
+
+def _stated(terms: InsuredTerms, *found: object) -> bool:
+    """Return whether a rule of ``found`` or ``parental_none`` is recorded.
+
+    Returns:
+        True when the bundle records what the CCNL adds, nothing included.
+    """
+    if any(rule is not None for rule in found):
+        return True
+    return terms.rules is not None and terms.rules.parental_none is not None
 
 
 def _top_up_days(
@@ -164,7 +176,7 @@ def _handle_parental_leave(
     )
     integration += sixth_month_integration(sixth_days, days.rates, daily, sixth)
     holiday = parental_target(maternity)
-    has_rule = rules is not None or sixth is not None or holiday is not None
+    has_rule = _stated(terms, rules, sixth, holiday)
     holiday_days = covered_parental_holidays(
         holiday,
         *span,

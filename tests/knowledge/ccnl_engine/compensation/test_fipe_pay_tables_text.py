@@ -1,7 +1,8 @@
 """Pubblici esercizi FIPE art. 161, the pay tables of the 2024 renewal.
 
 Accordo integrativo of 26 June 2024, pp. 1-2: "Totale" of each level, paga
-base nazionale and contingenza, by tranche.  The bundle holds the totals.
+base nazionale and contingenza, by tranche; pp. 4-6: the same of the aziende
+minori of art. 162, on the "Paga base ridotta".  The bundle holds the totals.
 """
 
 from __future__ import annotations
@@ -51,6 +52,36 @@ _MINORI = {
 def test_the_aziende_minori_of_art_162(day: date) -> None:
     """The reduced paga base, from 5.68 EUR less at Qa to 2.58 at level 7 (p. 4)."""
     totals = dict(zip(_ORDER, map(Decimal, _MINORI[day].split()), strict=True))
+
+    assert {
+        code: _LEVELS[code].base_salary_by_subsector["aziende_minori"].value_at(day)
+        for code in _ORDER
+    } == totals
+
+
+_MINORI_RENEWAL = {
+    date(2026, 6, 1): "2457.28 2266.45 2102.52 1911.96 1796.86 1689.33 1576.99 1511.99 "
+    "1488.73 1387.62",
+    date(2027, 6, 1): "2506.62 2311.00 2142.88 1947.53 1829.55 1719.33 1604.16 1537.53 "
+    "1513.68 1410.01",
+    date(
+        2027, 12, 1
+    ): "2572.39 2370.40 2196.69 1994.97 1873.13 1759.33 1640.40 1571.58 "
+    "1546.94 1439.87",
+}
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize("day", sorted(_MINORI_RENEWAL), ids=lambda d: d.isoformat())
+def test_the_aziende_minori_renewal_tranches(day: date) -> None:
+    """The later tranches of the reduced table (pp. 5-6), the cut kept.
+
+    Each total is the contingenza plus the "Paga base ridotta" of the
+    tranche: level 7 in December 2027, 518.45 + 921.42 = 1439.87, the
+    general 1442.45 less 2.58; Qa 542.70 + 2029.69 = 2572.39, 2578.07 less
+    5.68.
+    """
+    totals = dict(zip(_ORDER, map(Decimal, _MINORI_RENEWAL[day].split()), strict=True))
 
     assert {
         code: _LEVELS[code].base_salary_by_subsector["aziende_minori"].value_at(day)

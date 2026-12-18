@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 76 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -88,6 +88,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 79 c. 5 supplementary hours of part-time workers | confirmed | Art. 79 c. 5 (PDF p. 80) applies a flat 30% to the pay of the supplementary hours for the thirteenth, fourteenth, ferie and TFR; the renewal of 5 June 2024 (p. 14) adds only c. 6 on consolidating continuous supplementary work. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 82-83 elastic clauses of part-time workers | confirmed | Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay of the first- and third-level apprentices (art. 75) and of the apprenticeship in seasonal cycles (arts. 68 and 74) | confirmed | Art. 75 c. 1 (PDF p. 77) pays the hours at the employer beyond the training plan of a first-level apprentice 50%, 50%, 65% and 70% of the qualified worker of the same level, the 70% only for programmes longer than 36 months, and keeps art. 43 c. 7 D.Lgs. 81/2015 for the training hours (10% at the employer, school hours unpaid).<br>Art. 75 c. 3 sends the third-level apprentice to the percentages of art. 68, c. 4 reserves the final levels A, B and 1 to the alta formazione.<br>Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading).<br>The 10% of the training at the employer is read on the qualified pay of the destination level, the worker-favourable reading of 'di quella che gli sarebbe dovuta' (D.Lgs. 81/2015 art. 43 c. 7, art. 45 c. 3), as for Commercio. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay of the hours of the multi-period schedule (art. 117) | confirmed | Art. 117 cc. 4-5 (PDF p. 96) allow weeks up to 48 hours for at most 20 weeks, offset by as many shorter weeks; c. 7 pays the contractual week in both, so the hours above it carry no premium.<br>Art. 117 c. 8 (PDF p. 97) starts the overtime from the first hour past the hours of the programme, paid by art. 126 (30% by day). |
+| 2026-12-19 | claude-opus-5-5 (ai) | The employer's share of the parental leave | confirmed | Art. 199 c. 9 of the 2024 renewal (p. 21) restates the INPS indemnity of the parental leave of D.Lgs. 151/2001 art. 34 as of June 2024; c. 12 owes no employer indemnity during the parental leave, the extra months of arts. 183-184 apart. The census row labels the clause art. 201. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The pay left to the term of a fixed-term contract ended early, arts. 96-97 | confirmed | Art. 96 c. 1 and art. 97 c. 1 (PDF pp. 87-88), read on the page text: the whole pay from the end to the agreed term on an unjustified early end, half of it when a seasonal business closes or reduces the staff for just cause, nothing when the employer gives another like occupation; the 2024 renewal does not replace arts. 95-97. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The seasonal business of art. 89 c. 1 | confirmed | Art. 89 c. 1 (PDF p. 85) defines the aziende di stagione as those with one or more periods of closing to the public in the year. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The supplement of the fixed-term pay in a seasonal business, art. 95 | confirmed | Art. 95 c. 1 (PDF p. 87), read on the page text, raises the pay of the fixed-term staff of a seasonal public establishment by 20% for an engagement up to one month, 15% up to two months and 8% beyond, provincial agreements more favourable kept; the 2024 renewal does not replace it. |
@@ -145,6 +148,10 @@ percentage: 1.00
 **professionalizzante_42_mesi** (type: `percentage`)  
 Destination levels: `4`  
 percentage: 1.00
+
+**professionalizzante_stagionale** (type: `percentage`)  
+Destination levels: `2`, `3`, `4`, `5`, `6s`, `6`  
+percentage: 0.95
 
 ## Known simplifications
 
@@ -310,7 +317,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027).
 
 !!! note ""
-    APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (apprenticeship for qualification or diploma) is out of scope.
+    APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not destinations of the professionalizzante; the quadri and level 1 are destinations of the alta formazione only (art. 75 c. 4). Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% of the qualified pay on the training at the employer (worker-favourable reading of 'di quella che gli sarebbe dovuta', D.Lgs. 81/2015 art. 43 c. 7), nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).
 
 ## Sources
 

@@ -96,3 +96,37 @@ def test_supplementary_hours_carry_the_flat_thirty_percent(
 def test_elastic_clause_hours(kind: OvertimeKind, amount: str) -> None:
     """Moved hours take the 1.5% alone; added hours the hour plus 31.5%."""
     assert _supplementary_pay("2", kind) == [Decimal(amount)]
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_a_weekend_part_time_of_eight_hours_is_paid_by_its_share() -> None:
+    """Eight weekend hours of level 6 in March 2026: 1,458.31 x 8 / 40 = 291.66.
+
+    Art. 84 c. 1 (PDF p. 82): "contratti di lavoro a tempo parziale della
+    durata di almeno otto ore settimanali, per il fine settimana" with
+    students and recipients of income support, below the 15-hour floor of
+    art. 78 c. 2; the pay follows the share of the 40-hour week.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="pubblici-esercizi-fipe-angem",
+                level_code="6",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                weekly_hours=WeeklyHours(Decimal(8)),
+                full_time_weekly_hours=WeeklyHours(Decimal(40)),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(),
+        )
+    )
+
+    assert [
+        i.amount for i in result.pay_items if i.item_id.startswith("base_salary")
+    ] == [Decimal("291.66")]
