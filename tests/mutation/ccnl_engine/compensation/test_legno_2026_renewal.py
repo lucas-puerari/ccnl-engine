@@ -36,6 +36,7 @@ if TYPE_CHECKING:
 _LEGNO = load_ccnl("legno-arredamento-federlegno")
 
 
+@pytest.mark.census("legno-arredamento-federlegno")
 @pytest.mark.parametrize(
     ("level", "base"),
     [("AE1", "1330.69"), ("AS1", "1767.95"), ("AD3", "2746.28")],
@@ -47,6 +48,7 @@ def test_the_39_euro_of_january_2027(level: str, base: str) -> None:
     assert salary.value_at(date(2026, 12, 1)) < Decimal(base)
 
 
+@pytest.mark.census("legno-arredamento-federlegno")
 @pytest.mark.parametrize(
     ("hired", "hours", "amount"),
     [

@@ -1,0 +1,64 @@
+"""Alimentari arts. 30 and 34, PDF pp. 86 and 94: holidays on a Sunday.
+
+Art. 34: "Nel solo caso in cui una delle giornate festive sopra indicate
+cada di domenica ai lavoratori è dovuto, in aggiunta al normale trattamento
+economico, un importo pari ad una quota giornaliera della retribuzione di
+fatto.  Il predetto importo sarà determinato sulla base di 1/26 della
+retribuzione mensile fissa."  4 November, celebrated on the first Sunday of
+November (L. 54/1977 art. 1 c. 2), takes the same quota.
+
+Level 3 operaio, monthly 2184.22: on Sunday 1 November 2026 both All
+Saints and the 4 November fall, two quotas of 2184.22 / 26 = 84.01, 168.02;
+December 2026 has no holiday on a Sunday.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.inputs import EmploymentPeriod
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.results import PeriodResult
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("month", "paid"),
+    [(11, [(Decimal("168.02"), Decimal(2))]), (12, [])],
+    ids=["all-saints-and-fourth-november", "december"],
+)
+def test_a_holiday_on_sunday_pays_a_26th(
+    month: int, paid: list[tuple[Decimal, Decimal]]
+) -> None:
+    """One 26th of the fixed monthly pay for each holiday on a Sunday."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50), subsector="carni"),
+            period_id=PeriodId(year=2026, month=month),
+            payment_date=date(2026, month, 27),
+            ccnl_id="alimentari-federalimentare",
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+
+    assert [
+        (i.amount, i.quantity)
+        for i in result.pay_items
+        if i.item_id.startswith("sunday_holiday_")
+    ] == paid
