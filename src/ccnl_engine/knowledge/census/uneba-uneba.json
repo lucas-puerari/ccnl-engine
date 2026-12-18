@@ -1,5 +1,2888 @@
 {
   "schema_version": 1,
   "ccnl_id": "uneba-uneba",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_late",
+      "institute": "absence_deduction",
+      "variant": "late",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 71"
+      },
+      "discriminant": "late",
+      "rule": "ccnl/uneba-uneba:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the exact clause-specific entitlement/deduction, connect its engine calculation and collect a UNEBA payroll test; a generic divisor, pay level or sickness rate is insufficient."
+    },
+    {
+      "id": "agency_work_parity_pay",
+      "institute": "agency_work",
+      "variant": "parity_pay",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "Art. 19"
+      },
+      "discriminant": "parity_pay",
+      "rule": "ccnl/uneba-uneba:agency_work",
+      "calculation": "agency_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for agency_work/parity_pay."
+    },
+    {
+      "id": "annual_leave_ferie",
+      "institute": "annual_leave",
+      "variant": "ferie",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 55"
+      },
+      "discriminant": "ferie",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect annual_leave/ferie text test."
+    },
+    {
+      "id": "annual_leave_ferie_hours",
+      "institute": "annual_leave",
+      "variant": "ferie_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 55"
+      },
+      "discriminant": "ferie_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect annual_leave/ferie_hours text test."
+    },
+    {
+      "id": "annual_leave_rol_eight_days",
+      "institute": "annual_leave",
+      "variant": "rol_eight_days",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 50-52"
+      },
+      "discriminant": "rol_eight_days",
+      "rule": "ccnl/uneba-uneba:annual_leave",
+      "calculation": "annual_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount superseded by the current nine-day ROL or €50 coordination allowance respectively; not independently payable in 2026–2027."
+    },
+    {
+      "id": "annual_leave_rol_nine_days",
+      "institute": "annual_leave",
+      "variant": "rol_nine_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 50"
+      },
+      "discriminant": "rol_nine_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 9 days / 57.66 hours annual ROL entitlement (Art. 50) to the bundle and engine leave calculation; collect a payroll test."
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 55-56"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "ccnl/uneba-uneba:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for annual_leave/termination_accrual."
+    },
+    {
+      "id": "apprenticeship_administrative_24_months",
+      "institute": "apprenticeship",
+      "variant": "administrative_24_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "administrative_24_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test eligibility/duration of apprenticeship/administrative_24_months."
+    },
+    {
+      "id": "apprenticeship_animator_36_months",
+      "institute": "apprenticeship",
+      "variant": "animator_36_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profile 1 and 4"
+      },
+      "discriminant": "animator_36_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_animator_36_months."
+    },
+    {
+      "id": "apprenticeship_animator_helper_18_months",
+      "institute": "apprenticeship",
+      "variant": "animator_helper_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 16-17"
+      },
+      "discriminant": "animator_helper_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_animator_helper_18_months."
+    },
+    {
+      "id": "apprenticeship_aux_coordinator_24_months",
+      "institute": "apprenticeship",
+      "variant": "aux_coordinator_24_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "aux_coordinator_24_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test eligibility/duration of apprenticeship/aux_coordinator_24_months."
+    },
+    {
+      "id": "apprenticeship_auxiliary_18_months",
+      "institute": "apprenticeship",
+      "variant": "auxiliary_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "auxiliary_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test apprenticeship/auxiliary_18_months duration and destination level."
+    },
+    {
+      "id": "apprenticeship_care_worker_18_months",
+      "institute": "apprenticeship",
+      "variant": "care_worker_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "care_worker_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test apprenticeship/care_worker_18_months duration and destination level."
+    },
+    {
+      "id": "apprenticeship_childcare_24_months",
+      "institute": "apprenticeship",
+      "variant": "childcare_24_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 11-12"
+      },
+      "discriminant": "childcare_24_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_childcare_24_months."
+    },
+    {
+      "id": "apprenticeship_clerical_36_months",
+      "institute": "apprenticeship",
+      "variant": "clerical_36_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 4-5"
+      },
+      "discriminant": "clerical_36_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_clerical_36_months."
+    },
+    {
+      "id": "apprenticeship_clerk_18_months",
+      "institute": "apprenticeship",
+      "variant": "clerk_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profile 20"
+      },
+      "discriminant": "clerk_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_clerk_18_months."
+    },
+    {
+      "id": "apprenticeship_cook_24_months",
+      "institute": "apprenticeship",
+      "variant": "cook_24_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "cook_24_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test apprenticeship/cook_24_months duration and destination level."
+    },
+    {
+      "id": "apprenticeship_driver_18_months",
+      "institute": "apprenticeship",
+      "variant": "driver_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "driver_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test apprenticeship/driver_18_months duration and destination level."
+    },
+    {
+      "id": "apprenticeship_educator_24_months",
+      "institute": "apprenticeship",
+      "variant": "educator_24_months",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "Art. 22"
+      },
+      "discriminant": "educator_24_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for apprenticeship/educator_24_months."
+    },
+    {
+      "id": "apprenticeship_educator_general_36_months",
+      "institute": "apprenticeship",
+      "variant": "educator_general_36_months",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "All. 5 profile 7"
+      },
+      "discriminant": "educator_general_36_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_educator_general_36_months."
+    },
+    {
+      "id": "apprenticeship_eligible_levels",
+      "institute": "apprenticeship",
+      "variant": "eligible_levels",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 21-22"
+      },
+      "discriminant": "eligible_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the eligibility/classification against the current text and add an exact collected uneba-uneba payroll test for apprenticeship_eligible_levels."
+    },
+    {
+      "id": "apprenticeship_excluded_health_professions",
+      "institute": "apprenticeship",
+      "variant": "excluded_health_professions",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 22"
+      },
+      "discriminant": "excluded_health_professions",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_excluded_health_professions."
+    },
+    {
+      "id": "apprenticeship_first_band",
+      "institute": "apprenticeship",
+      "variant": "first_band",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "first_band",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle percentage and collect variant-specific test."
+    },
+    {
+      "id": "apprenticeship_head_cook_36_months",
+      "institute": "apprenticeship",
+      "variant": "head_cook_36_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 6-8"
+      },
+      "discriminant": "head_cook_36_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_head_cook_36_months."
+    },
+    {
+      "id": "apprenticeship_kitchen_aide_18_months",
+      "institute": "apprenticeship",
+      "variant": "kitchen_aide_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "kitchen_aide_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test apprenticeship/kitchen_aide_18_months duration and destination level."
+    },
+    {
+      "id": "apprenticeship_lifeguard_18_months",
+      "institute": "apprenticeship",
+      "variant": "lifeguard_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 21-22"
+      },
+      "discriminant": "lifeguard_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_lifeguard_18_months."
+    },
+    {
+      "id": "apprenticeship_managerial_36_months",
+      "institute": "apprenticeship",
+      "variant": "managerial_36_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profile 1 and 4"
+      },
+      "discriminant": "managerial_36_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_managerial_36_months."
+    },
+    {
+      "id": "apprenticeship_oss_18_months",
+      "institute": "apprenticeship",
+      "variant": "oss_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "oss_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test eligibility/duration of apprenticeship/oss_18_months."
+    },
+    {
+      "id": "apprenticeship_oss_4s",
+      "institute": "apprenticeship",
+      "variant": "oss_4s",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "oss_4s",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship[oss_4S]",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle OSS 4S 85% months 1–9, 90% months 10–18 agrees; collect engine payroll test."
+    },
+    {
+      "id": "apprenticeship_paid_training",
+      "institute": "apprenticeship",
+      "variant": "paid_training",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 22"
+      },
+      "discriminant": "paid_training",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_paid_training."
+    },
+    {
+      "id": "apprenticeship_qualified_worker_18_months",
+      "institute": "apprenticeship",
+      "variant": "qualified_worker_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 17-18"
+      },
+      "discriminant": "qualified_worker_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_qualified_worker_18_months."
+    },
+    {
+      "id": "apprenticeship_second_band",
+      "institute": "apprenticeship",
+      "variant": "second_band",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "second_band",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify bundle percentage and collect variant-specific test."
+    },
+    {
+      "id": "apprenticeship_secretary_level_2",
+      "institute": "apprenticeship",
+      "variant": "secretary_level_2",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 4 percorso formativo"
+      },
+      "discriminant": "secretary_level_2",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test eligibility/duration of apprenticeship/secretary_level_2."
+    },
+    {
+      "id": "apprenticeship_specialised_worker_24_months",
+      "institute": "apprenticeship",
+      "variant": "specialised_worker_24_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 13-14"
+      },
+      "discriminant": "specialised_worker_24_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_specialised_worker_24_months."
+    },
+    {
+      "id": "apprenticeship_switchboard_18_months",
+      "institute": "apprenticeship",
+      "variant": "switchboard_18_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 18-19"
+      },
+      "discriminant": "switchboard_18_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_switchboard_18_months."
+    },
+    {
+      "id": "apprenticeship_workshop_master_36_months",
+      "institute": "apprenticeship",
+      "variant": "workshop_master_36_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 4 profiles 8-9"
+      },
+      "discriminant": "workshop_master_36_months",
+      "rule": "ccnl/uneba-uneba:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for apprenticeship_workshop_master_36_months."
+    },
+    {
+      "id": "base_salary_contractor_transfer",
+      "institute": "base_salary",
+      "variant": "contractor_transfer",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 75"
+      },
+      "discriminant": "contractor_transfer",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the exact clause-specific entitlement/deduction, connect its engine calculation and collect a UNEBA payroll test; a generic divisor, pay level or sickness rate is insufficient."
+    },
+    {
+      "id": "base_salary_conversion_hourly",
+      "institute": "base_salary",
+      "variant": "conversion_hourly",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 5, applicazione di altri CCNL"
+      },
+      "discriminant": "conversion_hourly",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement old weekly hours and compensating hourly ad-personam or deduction."
+    },
+    {
+      "id": "base_salary_conversion_protected",
+      "institute": "base_salary",
+      "variant": "conversion_protected",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 5, applicazione di altri CCNL"
+      },
+      "discriminant": "conversion_protected",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contract transition, previous pay comparison and protected excess."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 42"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of base_salary/daily_divisor to text, correct differences, collect test."
+    },
+    {
+      "id": "base_salary_disability_protected",
+      "institute": "base_salary",
+      "variant": "disability_protected",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 41"
+      },
+      "discriminant": "disability_protected",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/disability_protected and add a text-specific test."
+    },
+    {
+      "id": "base_salary_general_levels_2026",
+      "institute": "base_salary",
+      "variant": "general_levels_2026",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "general_levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of base_salary/general_levels_2026 to text, correct differences, collect test."
+    },
+    {
+      "id": "base_salary_graduality_2026",
+      "institute": "base_salary",
+      "variant": "graduality_2026",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "graduality_2026",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/graduality_2026 and add a text-specific test."
+    },
+    {
+      "id": "base_salary_grandfathered_ermt",
+      "institute": "base_salary",
+      "variant": "grandfathered_ermt",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "grandfathered_ermt",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/grandfathered_ermt and add a text-specific test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 38"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test base_salary/higher_duties, with specific eligibility and formula."
+    },
+    {
+      "id": "base_salary_historical_2020",
+      "institute": "base_salary",
+      "variant": "historical_2020",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 43"
+      },
+      "discriminant": "historical_2020",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount or pay table superseded before 2026; no independent 2026–2027 obligation at this historical rate."
+    },
+    {
+      "id": "base_salary_historical_2022",
+      "institute": "base_salary",
+      "variant": "historical_2022",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 43"
+      },
+      "discriminant": "historical_2022",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount or pay table superseded before 2026; no independent 2026–2027 obligation at this historical rate."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 42"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of base_salary/hourly_divisor to text, correct differences, collect test."
+    },
+    {
+      "id": "base_salary_promotion_ad_personam",
+      "institute": "base_salary",
+      "variant": "promotion_ad_personam",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. -2"
+      },
+      "discriminant": "promotion_ad_personam",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test base_salary/promotion_ad_personam with eligibility and rate from Art. -2."
+    },
+    {
+      "id": "base_salary_quadri_allowance",
+      "institute": "base_salary",
+      "variant": "quadri_allowance",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "quadri_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 43 quadri allowance of €100 per monthly payment, including additional months, to bundle and engine; collect a payroll test."
+    },
+    {
+      "id": "base_salary_regional_table_b",
+      "institute": "base_salary",
+      "variant": "regional_table_b",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "regional_table_b",
+      "rule": "ccnl/uneba-uneba:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/regional_table_b and add a text-specific test."
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 64"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/uneba-uneba:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test bereavement_leave/three_days."
+    },
+    {
+      "id": "board_lodging_lodging",
+      "institute": "board_lodging",
+      "variant": "lodging",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 49"
+      },
+      "discriminant": "lodging",
+      "rule": "ccnl/uneba-uneba:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test board_lodging/lodging, with specific eligibility and formula."
+    },
+    {
+      "id": "board_lodging_meal",
+      "institute": "board_lodging",
+      "variant": "meal",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 49"
+      },
+      "discriminant": "meal",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 49 €1.60 meal and €23 monthly lodging rules, their eligibility and engine calculation; collect a payroll test."
+    },
+    {
+      "id": "bonus_pdr_regional",
+      "institute": "bonus_pdr",
+      "variant": "regional",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 5"
+      },
+      "discriminant": "regional",
+      "rule": "ccnl/uneba-uneba:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Regional performance agreements and variable award formulas are required."
+    },
+    {
+      "id": "call_back_within_24_hours",
+      "institute": "call_back",
+      "variant": "within_24_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 57"
+      },
+      "discriminant": "within_24_hours",
+      "rule": "ccnl/uneba-uneba:call_back",
+      "calculation": "call_back",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test call_back/within_24_hours."
+    },
+    {
+      "id": "child_sickness_father_unpaid",
+      "institute": "child_sickness",
+      "variant": "father_unpaid",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "father_unpaid",
+      "rule": "ccnl/uneba-uneba:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test child_sickness/father_unpaid under applicable statutory provisions."
+    },
+    {
+      "id": "child_sickness_leave_five_days_three_to_eight",
+      "institute": "child_sickness_leave",
+      "variant": "five_days_three_to_eight",
+      "source": {
+        "document_id": "fpcgil-ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "five_days_three_to_eight",
+      "rule": "ccnl/uneba-uneba:child_sickness_leave",
+      "calculation": "child_sickness_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for child_sickness_leave/five_days_three_to_eight."
+    },
+    {
+      "id": "child_sickness_leave_unlimited_under_three",
+      "institute": "child_sickness_leave",
+      "variant": "unlimited_under_three",
+      "source": {
+        "document_id": "fpcgil-ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "unlimited_under_three",
+      "rule": "ccnl/uneba-uneba:child_sickness_leave",
+      "calculation": "child_sickness_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for child_sickness_leave/unlimited_under_three."
+    },
+    {
+      "id": "child_sickness_unpaid",
+      "institute": "child_sickness",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/uneba-uneba:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test child_sickness/unpaid under applicable statutory provisions."
+    },
+    {
+      "id": "contractual_service_contribution_01pct",
+      "institute": "contractual_service_contribution",
+      "variant": "y01pct",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 81-82"
+      },
+      "discriminant": "01pct",
+      "rule": "ccnl/uneba-uneba:contractual_service_contribution",
+      "calculation": "contractual_service_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for contractual_service_contribution/01pct."
+    },
+    {
+      "id": "coordination_allowance_historical_4132",
+      "institute": "coordination_allowance",
+      "variant": "historical_4132",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 43-44"
+      },
+      "discriminant": "historical_4132",
+      "rule": "ccnl/uneba-uneba:coordination_allowance",
+      "calculation": "coordination_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount superseded by the current nine-day ROL or €50 coordination allowance respectively; not independently payable in 2026–2027."
+    },
+    {
+      "id": "coordination_allowance_written_assignment",
+      "institute": "coordination_allowance",
+      "variant": "written_assignment",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 43"
+      },
+      "discriminant": "written_assignment",
+      "rule": "ccnl/uneba-uneba:coordination_allowance",
+      "calculation": "coordination_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement coordination_allowance/written_assignment and add a text-specific test."
+    },
+    {
+      "id": "disability_leave_parental_extension",
+      "institute": "disability_leave",
+      "variant": "parental_extension",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "parental_extension",
+      "rule": "ccnl/uneba-uneba:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disability_leave/parental_extension."
+    },
+    {
+      "id": "disability_leave_three_days",
+      "institute": "disability_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/uneba-uneba:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disability_leave/three_days."
+    },
+    {
+      "id": "disciplinary_fine_remitted_inps",
+      "institute": "disciplinary_fine",
+      "variant": "remitted_inps",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 72"
+      },
+      "discriminant": "remitted_inps",
+      "rule": "ccnl/uneba-uneba:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for disciplinary_fine/remitted_inps."
+    },
+    {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 72"
+      },
+      "discriminant": "three_hours",
+      "rule": "ccnl/uneba-uneba:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_fine/three_hours."
+    },
+    {
+      "id": "disciplinary_suspension_precautionary",
+      "institute": "disciplinary_suspension",
+      "variant": "precautionary",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 72"
+      },
+      "discriminant": "precautionary",
+      "rule": "ccnl/uneba-uneba:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_suspension/precautionary."
+    },
+    {
+      "id": "disciplinary_suspension_ten_days",
+      "institute": "disciplinary_suspension",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 72"
+      },
+      "discriminant": "ten_days",
+      "rule": "ccnl/uneba-uneba:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test disciplinary_suspension/ten_days."
+    },
+    {
+      "id": "donation_leave_paid",
+      "institute": "donation_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 28-33"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/uneba-uneba:donation_leave",
+      "calculation": "donation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for donation_leave_paid."
+    },
+    {
+      "id": "election_leave_three_days",
+      "institute": "election_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 65"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/uneba-uneba:election_leave",
+      "calculation": "election_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test election_leave/three_days, with specific eligibility and formula."
+    },
+    {
+      "id": "family_allowance_cua_exempt",
+      "institute": "family_allowance",
+      "variant": "cua_exempt",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 47"
+      },
+      "discriminant": "cua_exempt",
+      "rule": "ccnl/uneba-uneba:family_allowance",
+      "calculation": "family_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement family_allowance/cua_exempt and add a text-specific test."
+    },
+    {
+      "id": "family_leave_illness",
+      "institute": "family_leave",
+      "variant": "illness",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 64"
+      },
+      "discriminant": "illness",
+      "rule": "ccnl/uneba-uneba:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test family_leave/illness."
+    },
+    {
+      "id": "fixed_term_extension_20pct_40pct",
+      "institute": "fixed_term_extension",
+      "variant": "y20pct_40pct",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 18"
+      },
+      "discriminant": "20pct_40pct",
+      "rule": "ccnl/uneba-uneba:fixed_term_extension",
+      "calculation": "fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for fixed_term_extension_20pct_40pct."
+    },
+    {
+      "id": "fixed_term_overrun",
+      "institute": "fixed_term",
+      "variant": "overrun",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 18 lett. g"
+      },
+      "discriminant": "overrun",
+      "rule": "ccnl/uneba-uneba:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 20%/40% daily supplement on overrun."
+    },
+    {
+      "id": "fixed_term_proportional_seniority",
+      "institute": "fixed_term",
+      "variant": "proportional_seniority",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 18-19"
+      },
+      "discriminant": "proportional_seniority",
+      "rule": "ccnl/uneba-uneba:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for fixed_term_proportional_seniority."
+    },
+    {
+      "id": "fourteenth_month_annual",
+      "institute": "fourteenth_month",
+      "variant": "annual",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 46"
+      },
+      "discriminant": "annual",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the precise clause against the bundle and add a collected uneba-uneba payroll test for fourteenth_month_annual."
+    },
+    {
+      "id": "fourteenth_month_offset",
+      "institute": "fourteenth_month",
+      "variant": "offset",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 46"
+      },
+      "discriminant": "offset",
+      "rule": "ccnl/uneba-uneba:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/offset and add a text-specific test."
+    },
+    {
+      "id": "fourteenth_month_tep_repealed_2025",
+      "institute": "fourteenth_month",
+      "variant": "tep_repealed_2025",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 80"
+      },
+      "discriminant": "tep_repealed_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and test fourteenth_month/tep_repealed_2025, especially 2025 repeal of TEP."
+    },
+    {
+      "id": "health_fund_employee_share",
+      "institute": "health_fund",
+      "variant": "employee_share",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 78"
+      },
+      "discriminant": "employee_share",
+      "rule": "ccnl/uneba-uneba:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test health_fund/employee_share."
+    },
+    {
+      "id": "health_fund_employer_2026",
+      "institute": "health_fund",
+      "variant": "employer_2026",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 78"
+      },
+      "discriminant": "employer_2026",
+      "rule": "ccnl/uneba-uneba:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test health_fund/employer_2026."
+    },
+    {
+      "id": "health_fund_nonpayment_compensation",
+      "institute": "health_fund",
+      "variant": "nonpayment_compensation",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 78"
+      },
+      "discriminant": "nonpayment_compensation",
+      "rule": "ccnl/uneba-uneba:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test health_fund/nonpayment_compensation."
+    },
+    {
+      "id": "healthcare_fund_employer_5_historical",
+      "institute": "healthcare_fund",
+      "variant": "employer_5_historical",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "Art. 76-77"
+      },
+      "discriminant": "employer_5_historical",
+      "rule": "ccnl/uneba-uneba:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount or pay table superseded before 2026; no independent 2026–2027 obligation at this historical rate."
+    },
+    {
+      "id": "healthcare_fund_employer_6_employee_1_historical",
+      "institute": "healthcare_fund",
+      "variant": "employer_6_employee_1_historical",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 78-79"
+      },
+      "discriminant": "employer_6_employee_1_historical",
+      "rule": "ccnl/uneba-uneba:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount or pay table superseded before 2026; no independent 2026–2027 obligation at this historical rate."
+    },
+    {
+      "id": "home_care_allowance_new_hires",
+      "institute": "home_care_allowance",
+      "variant": "new_hires",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 23"
+      },
+      "discriminant": "new_hires",
+      "rule": "ccnl/uneba-uneba:home_care_allowance",
+      "calculation": "home_care_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test home_care_allowance/new_hires with eligibility and rate from Art. 23."
+    },
+    {
+      "id": "hours_bank_annual_settlement",
+      "institute": "hours_bank",
+      "variant": "annual_settlement",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 66"
+      },
+      "discriminant": "annual_settlement",
+      "rule": "ccnl/uneba-uneba:hours_bank",
+      "calculation": "hours_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test hours_bank/annual_settlement."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 63"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/uneba-uneba:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test marriage_leave/fifteen_days."
+    },
+    {
+      "id": "maternity_annex_2025_100",
+      "institute": "maternity",
+      "variant": "annex_2025_100",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "annex_2025_100",
+      "rule": "ccnl/uneba-uneba:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test maternity/annex_2025_100 under applicable statutory provisions."
+    },
+    {
+      "id": "maternity_compulsory_100",
+      "institute": "maternity",
+      "variant": "compulsory_100",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "compulsory_100",
+      "rule": "ccnl/uneba-uneba:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test maternity/compulsory_100."
+    },
+    {
+      "id": "maternity_leave_mandatory_five_months",
+      "institute": "maternity_leave",
+      "variant": "mandatory_five_months",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 62"
+      },
+      "discriminant": "mandatory_five_months",
+      "rule": "ccnl/uneba-uneba:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for maternity_leave_mandatory_five_months."
+    },
+    {
+      "id": "maternity_leave_thirteenth_20pct",
+      "institute": "maternity_leave",
+      "variant": "thirteenth_20pct",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 62"
+      },
+      "discriminant": "thirteenth_20pct",
+      "rule": "ccnl/uneba-uneba:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for maternity_leave/thirteenth_20pct."
+    },
+    {
+      "id": "maternity_prenatal_exams",
+      "institute": "maternity",
+      "variant": "prenatal_exams",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "prenatal_exams",
+      "rule": "ccnl/uneba-uneba:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test maternity/prenatal_exams."
+    },
+    {
+      "id": "military_leave_callup",
+      "institute": "military_leave",
+      "variant": "callup",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 61"
+      },
+      "discriminant": "callup",
+      "rule": "ccnl/uneba-uneba:military_leave",
+      "calculation": "military_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test military_leave/callup."
+    },
+    {
+      "id": "night_work_shift",
+      "institute": "night_work",
+      "variant": "shift",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 53"
+      },
+      "discriminant": "shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of night_work/shift to text, correct differences, collect test."
+    },
+    {
+      "id": "night_work_unplanned",
+      "institute": "night_work",
+      "variant": "unplanned",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 53"
+      },
+      "discriminant": "unplanned",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.supplement_bands[U_NIGHT_1]",
+      "calculation": "src/ccnl_engine/working_time: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[uneba-uneba-6S-event7-night_work-17.02]"
+      ],
+      "remediation": "Recheck the 25% premium when the text changes."
+    },
+    {
+      "id": "on_call_active_night",
+      "institute": "on_call",
+      "variant": "active_night",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 56"
+      },
+      "discriminant": "active_night",
+      "rule": "ccnl/uneba-uneba:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test on_call/active_night."
+    },
+    {
+      "id": "on_call_passive_night",
+      "institute": "on_call",
+      "variant": "passive_night",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 56"
+      },
+      "discriminant": "passive_night",
+      "rule": "ccnl/uneba-uneba:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test on_call/passive_night."
+    },
+    {
+      "id": "on_call_standby",
+      "institute": "on_call",
+      "variant": "standby",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 56"
+      },
+      "discriminant": "standby",
+      "rule": "ccnl/uneba-uneba:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test on_call/standby."
+    },
+    {
+      "id": "overtime_day",
+      "institute": "overtime",
+      "variant": "day",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 52"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of overtime/day to text, correct differences, collect test."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 52"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of overtime/holiday to text, correct differences, collect test."
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 52"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of overtime/night to text, correct differences, collect test."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 52"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of overtime/night_holiday to text, correct differences, collect test."
+    },
+    {
+      "id": "parental_leave_30pct",
+      "institute": "parental_leave",
+      "variant": "y30pct",
+      "source": {
+        "document_id": "fpcgil-ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "30pct",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for parental_leave/30pct."
+    },
+    {
+      "id": "parental_leave_annex_father_30",
+      "institute": "parental_leave",
+      "variant": "annex_father_30",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "annex_father_30",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test parental_leave/annex_father_30 under applicable statutory provisions."
+    },
+    {
+      "id": "parental_leave_annex_mother_30",
+      "institute": "parental_leave",
+      "variant": "annex_mother_30",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "annex_mother_30",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test parental_leave/annex_mother_30 under applicable statutory provisions."
+    },
+    {
+      "id": "parental_leave_historical_30pct",
+      "institute": "parental_leave",
+      "variant": "historical_30pct",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 62"
+      },
+      "discriminant": "historical_30pct",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historic amount or pay table superseded before 2026; no independent 2026–2027 obligation at this historical rate."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect parental_leave/hourly text test."
+    },
+    {
+      "id": "parental_leave_nursing_breaks",
+      "institute": "parental_leave",
+      "variant": "nursing_breaks",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "nursing_breaks",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect parental_leave/nursing_breaks text test."
+    },
+    {
+      "id": "parental_leave_nursing_multiple",
+      "institute": "parental_leave",
+      "variant": "nursing_multiple",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "nursing_multiple",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test parental_leave/nursing_multiple under applicable statutory provisions."
+    },
+    {
+      "id": "parental_leave_single_parent_10_months",
+      "institute": "parental_leave",
+      "variant": "single_parent_10_months",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "single_parent_10_months",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test parental_leave/single_parent_10_months under applicable statutory provisions."
+    },
+    {
+      "id": "parental_leave_total_10_11_months",
+      "institute": "parental_leave",
+      "variant": "total_10_11_months",
+      "source": {
+        "document_id": "fpcgil-ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "total_10_11_months",
+      "rule": "ccnl/uneba-uneba:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for parental_leave/total_10_11_months."
+    },
+    {
+      "id": "part_time_elastic_increase",
+      "institute": "part_time",
+      "variant": "elastic_increase",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "elastic_increase",
+      "rule": "ccnl/uneba-uneba:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test part_time/elastic_increase against Art. 21."
+    },
+    {
+      "id": "part_time_elastic_shift",
+      "institute": "part_time",
+      "variant": "elastic_shift",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 21 lett. H"
+      },
+      "discriminant": "elastic_shift",
+      "rule": "ccnl/uneba-uneba:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 6% premium on hours moved under elastic clause."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 21 lett. B"
+      },
+      "discriminant": "proportional",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify part-time scaling against text with collected test."
+    },
+    {
+      "id": "part_time_supplemental",
+      "institute": "part_time",
+      "variant": "supplemental",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "supplemental",
+      "rule": "ccnl/uneba-uneba:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test part_time/supplemental against Art. 21."
+    },
+    {
+      "id": "paternity_annex_100",
+      "institute": "paternity",
+      "variant": "annex_100",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 7"
+      },
+      "discriminant": "annex_100",
+      "rule": "ccnl/uneba-uneba:paternity",
+      "calculation": "paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paternity/annex_100 under applicable statutory provisions."
+    },
+    {
+      "id": "paternity_compulsory_days",
+      "institute": "paternity",
+      "variant": "compulsory_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "compulsory_days",
+      "rule": "ccnl/uneba-uneba:paternity",
+      "calculation": "paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paternity/compulsory_days."
+    },
+    {
+      "id": "probation_levels",
+      "institute": "probation",
+      "variant": "levels",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 17"
+      },
+      "discriminant": "levels",
+      "rule": "ccnl/uneba-uneba:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model level-specific effective service probation and separation exceptions."
+    },
+    {
+      "id": "probation_payout_accruals",
+      "institute": "probation",
+      "variant": "payout_accruals",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 17-18"
+      },
+      "discriminant": "payout_accruals",
+      "rule": "ccnl/uneba-uneba:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for probation_payout_accruals."
+    },
+    {
+      "id": "probation_termination_accruals",
+      "institute": "probation",
+      "variant": "termination_accruals",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "Art. 17-18"
+      },
+      "discriminant": "termination_accruals",
+      "rule": "ccnl/uneba-uneba:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for probation/termination_accruals."
+    },
+    {
+      "id": "relocation_family",
+      "institute": "relocation",
+      "variant": "family",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 59"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/uneba-uneba:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test relocation/family."
+    },
+    {
+      "id": "safety_leave_minimum_20_hours",
+      "institute": "safety_leave",
+      "variant": "minimum_20_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "All. 4 Part 1-2"
+      },
+      "discriminant": "minimum_20_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Historical or superseded provision; not payable under the 2025 renewal in 2026–2027."
+    },
+    {
+      "id": "safety_leave_prorated",
+      "institute": "safety_leave",
+      "variant": "prorated",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 3 Part 1-2"
+      },
+      "discriminant": "prorated",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for safety_leave/prorated."
+    },
+    {
+      "id": "safety_leave_rls_120_hours",
+      "institute": "safety_leave",
+      "variant": "rls_120_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 3 parte prima"
+      },
+      "discriminant": "rls_120_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test safety_leave/rls_120_hours with entitlement hours."
+    },
+    {
+      "id": "safety_leave_rls_240_hours",
+      "institute": "safety_leave",
+      "variant": "rls_240_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 3 parte prima"
+      },
+      "discriminant": "rls_240_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test safety_leave/rls_240_hours with entitlement hours."
+    },
+    {
+      "id": "safety_leave_rls_40_120_240_hours",
+      "institute": "safety_leave",
+      "variant": "rls_40_120_240_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 3 Part 1"
+      },
+      "discriminant": "rls_40_120_240_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for safety_leave/rls_40_120_240_hours."
+    },
+    {
+      "id": "safety_leave_rls_40_hours",
+      "institute": "safety_leave",
+      "variant": "rls_40_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 3 parte prima"
+      },
+      "discriminant": "rls_40_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test safety_leave/rls_40_hours with entitlement hours."
+    },
+    {
+      "id": "safety_leave_rls_training_32_hours",
+      "institute": "safety_leave",
+      "variant": "rls_training_32_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 3 Part 2"
+      },
+      "discriminant": "rls_training_32_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for safety_leave/rls_training_32_hours."
+    },
+    {
+      "id": "safety_leave_training_32_hours",
+      "institute": "safety_leave",
+      "variant": "training_32_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "All. 4 Part 2"
+      },
+      "discriminant": "training_32_hours",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for safety_leave/training_32_hours."
+    },
+    {
+      "id": "safety_leave_training_recovery",
+      "institute": "safety_leave",
+      "variant": "training_recovery",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 3 formazione"
+      },
+      "discriminant": "training_recovery",
+      "rule": "ccnl/uneba-uneba:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test eligibility/duration of safety_leave/training_recovery."
+    },
+    {
+      "id": "safety_representative_paid_permits",
+      "institute": "safety_representative",
+      "variant": "paid_permits",
+      "source": {
+        "document_id": "fpcgil-ccnl-uneba-2023-2025",
+        "section": "All. 3"
+      },
+      "discriminant": "paid_permits",
+      "rule": "ccnl/uneba-uneba:safety_representative",
+      "calculation": "safety_representative",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for safety_representative/paid_permits."
+    },
+    {
+      "id": "safety_training_paid_hours",
+      "institute": "safety_training",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "fpcgil-ccnl-uneba-2023-2025",
+        "section": "All. 3"
+      },
+      "discriminant": "paid_hours",
+      "rule": "ccnl/uneba-uneba:safety_training",
+      "calculation": "safety_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for safety_training/paid_hours."
+    },
+    {
+      "id": "seniority_tep_repealed_2025",
+      "institute": "seniority",
+      "variant": "tep_repealed_2025",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 80"
+      },
+      "discriminant": "tep_repealed_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and test seniority/tep_repealed_2025, especially 2025 repeal of TEP."
+    },
+    {
+      "id": "seniority_transfer_preserved",
+      "institute": "seniority",
+      "variant": "transfer_preserved",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 75-76"
+      },
+      "discriminant": "transfer_preserved",
+      "rule": "ccnl/uneba-uneba:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for seniority/transfer_preserved."
+    },
+    {
+      "id": "seniority_triennial",
+      "institute": "seniority",
+      "variant": "triennial",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 48"
+      },
+      "discriminant": "triennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of seniority/triennial to text, correct differences, collect test."
+    },
+    {
+      "id": "sickness_apprentice_probation",
+      "institute": "sickness",
+      "variant": "apprentice_probation",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "apprentice_probation",
+      "rule": "ccnl/uneba-uneba:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test sickness/apprentice_probation against Art. 22."
+    },
+    {
+      "id": "sickness_comporto_365",
+      "institute": "sickness",
+      "variant": "comporto_365",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 69"
+      },
+      "discriminant": "comporto_365",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile bundle sickness_rules.max_duration_days=180 with 365 days cumulative across 36 months; 180 as sole-illness limit not in text; test payroll accumulation, not just bundle lookup."
+    },
+    {
+      "id": "sickness_days_18_plus",
+      "institute": "sickness",
+      "variant": "days_18_plus",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 69"
+      },
+      "discriminant": "days_18_plus",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the rate and 18th-day boundary and collect an exact uneba-uneba sickness payroll test."
+    },
+    {
+      "id": "sickness_days_1_17",
+      "institute": "sickness",
+      "variant": "days_1_17",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 69"
+      },
+      "discriminant": "days_1_17",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct bundle sickness_rules: 90% days 1–17, 100% from day 18; current carenza/full rates 100% throughout; add engine test."
+    },
+    {
+      "id": "study_leave_annual",
+      "institute": "study_leave",
+      "variant": "annual",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 35"
+      },
+      "discriminant": "annual",
+      "rule": "ccnl/uneba-uneba:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test study_leave/annual with eligibility and rate from Art. 35."
+    },
+    {
+      "id": "sunday_holiday_holiday_rest",
+      "institute": "sunday_holiday",
+      "variant": "holiday_rest",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 54"
+      },
+      "discriminant": "holiday_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of sunday_holiday/holiday_rest to text, correct differences, collect test."
+    },
+    {
+      "id": "sunday_holiday_holiday_work_no_rest",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work_no_rest",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 54"
+      },
+      "discriminant": "holiday_work_no_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect sunday_holiday/holiday_work_no_rest text test."
+    },
+    {
+      "id": "sunday_holiday_night",
+      "institute": "sunday_holiday",
+      "variant": "night",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 53"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of sunday_holiday/night to text, correct differences, collect test."
+    },
+    {
+      "id": "sunday_holiday_ordinary",
+      "institute": "sunday_holiday",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 53"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of sunday_holiday/ordinary to text, correct differences, collect test."
+    },
+    {
+      "id": "sunday_holiday_other_rest_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "other_rest_coincidence",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 54"
+      },
+      "discriminant": "other_rest_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect sunday_holiday/other_rest_coincidence text test."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 54"
+      },
+      "discriminant": "sunday_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement and test sunday_holiday/sunday_coincidence, with specific eligibility and formula."
+    },
+    {
+      "id": "supplementary_pension_employee_105",
+      "institute": "supplementary_pension",
+      "variant": "employee_105",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 79"
+      },
+      "discriminant": "employee_105",
+      "rule": "ccnl/uneba-uneba:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test supplementary_pension/employee_105."
+    },
+    {
+      "id": "supplementary_pension_fund_105",
+      "institute": "supplementary_pension",
+      "variant": "fund_105",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 79"
+      },
+      "discriminant": "fund_105",
+      "rule": "ccnl/uneba-uneba:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test supplementary_pension/fund_105."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 22"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/uneba-uneba:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for termination_notice_apprentice_end."
+    },
+    {
+      "id": "termination_notice_dismissal_low_levels",
+      "institute": "termination_notice",
+      "variant": "dismissal_low_levels",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 73"
+      },
+      "discriminant": "dismissal_low_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct or confirm termination_notice/dismissal_low_levels bundle values and collect text test."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 73"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct or confirm termination_notice/indemnity bundle values and collect text test."
+    },
+    {
+      "id": "termination_notice_levels",
+      "institute": "termination_notice",
+      "variant": "levels",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 73"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct or confirm termination_notice/levels bundle values and collect text test."
+    },
+    {
+      "id": "termination_notice_parental_resignation",
+      "institute": "termination_notice",
+      "variant": "parental_resignation",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 62"
+      },
+      "discriminant": "parental_resignation",
+      "rule": "ccnl/uneba-uneba:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test termination_notice/parental_resignation."
+    },
+    {
+      "id": "termination_tfr_base",
+      "institute": "termination_tfr",
+      "variant": "base",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 76"
+      },
+      "discriminant": "base",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and test termination_tfr/base, especially 2025 repeal of TEP."
+    },
+    {
+      "id": "termination_tfr_excluded_pay",
+      "institute": "termination_tfr",
+      "variant": "excluded_pay",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 76"
+      },
+      "discriminant": "excluded_pay",
+      "rule": "ccnl/uneba-uneba:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test termination_tfr/excluded_pay, with specific eligibility and formula."
+    },
+    {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 76"
+      },
+      "discriminant": "late_interest",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and test termination_tfr/late_interest, especially 2025 repeal of TEP."
+    },
+    {
+      "id": "termination_tfr_payment_deadline",
+      "institute": "termination_tfr",
+      "variant": "payment_deadline",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 76"
+      },
+      "discriminant": "payment_deadline",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and test termination_tfr/payment_deadline, especially 2025 repeal of TEP."
+    },
+    {
+      "id": "thirteenth_month_accrual",
+      "institute": "thirteenth_month",
+      "variant": "accrual",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 45"
+      },
+      "discriminant": "accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the precise clause against the bundle and add a collected uneba-uneba payroll test for thirteenth_month_accrual."
+    },
+    {
+      "id": "thirteenth_month_partial_month",
+      "institute": "thirteenth_month",
+      "variant": "partial_month",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 45"
+      },
+      "discriminant": "partial_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the precise clause against the bundle and add a collected uneba-uneba payroll test for thirteenth_month_partial_month."
+    },
+    {
+      "id": "training_leave_annual",
+      "institute": "training_leave",
+      "variant": "annual",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 36"
+      },
+      "discriminant": "annual",
+      "rule": "ccnl/uneba-uneba:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test training_leave/annual with eligibility and rate from Art. 36."
+    },
+    {
+      "id": "training_leave_annual_recovery",
+      "institute": "training_leave",
+      "variant": "annual_recovery",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 36"
+      },
+      "discriminant": "annual_recovery",
+      "rule": "ccnl/uneba-uneba:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for training_leave_annual_recovery."
+    },
+    {
+      "id": "training_leave_ecm",
+      "institute": "training_leave",
+      "variant": "ecm",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 36"
+      },
+      "discriminant": "ecm",
+      "rule": "ccnl/uneba-uneba:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test training_leave/ecm with eligibility and rate from Art. 36."
+    },
+    {
+      "id": "travel_allowance_diaria",
+      "institute": "travel_allowance",
+      "variant": "diaria",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 58"
+      },
+      "discriminant": "diaria",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect travel_allowance/diaria text test."
+    },
+    {
+      "id": "travel_allowance_long_mission",
+      "institute": "travel_allowance",
+      "variant": "long_mission",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 58"
+      },
+      "discriminant": "long_mission",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect travel_allowance/long_mission text test."
+    },
+    {
+      "id": "travel_allowance_no_overnight",
+      "institute": "travel_allowance",
+      "variant": "no_overnight",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 58"
+      },
+      "discriminant": "no_overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check bundle and collect travel_allowance/no_overnight text test."
+    },
+    {
+      "id": "travel_reimbursement_own_vehicle_aci",
+      "institute": "travel_reimbursement",
+      "variant": "own_vehicle_aci",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 33-35"
+      },
+      "discriminant": "own_vehicle_aci",
+      "rule": "ccnl/uneba-uneba:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific eligibility and values to the UNEBA bundle, implement an engine consumer and collect an exact uneba-uneba payroll test for travel_reimbursement_own_vehicle_aci."
+    },
+    {
+      "id": "travel_reimbursement_relocation_return",
+      "institute": "travel_reimbursement",
+      "variant": "relocation_return",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 60-61"
+      },
+      "discriminant": "relocation_return",
+      "rule": "ccnl/uneba-uneba:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for travel_reimbursement/relocation_return."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 12"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/uneba-uneba:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement opt-in 1% monthly deduction across 14 salaries."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 10"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/uneba-uneba:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 12 paid annual assembly hours."
+    },
+    {
+      "id": "union_leave_election_scrutineer_paid",
+      "institute": "union_leave",
+      "variant": "election_scrutineer_paid",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 2 election Art. 6-11"
+      },
+      "discriminant": "election_scrutineer_paid",
+      "rule": "ccnl/uneba-uneba:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for union_leave/election_scrutineer_paid."
+    },
+    {
+      "id": "union_leave_poll_officer",
+      "institute": "union_leave",
+      "variant": "poll_officer",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "All. 2 art. 8"
+      },
+      "discriminant": "poll_officer",
+      "rule": "ccnl/uneba-uneba:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test union_leave/poll_officer with entitlement hours."
+    },
+    {
+      "id": "union_leave_rsu_assembly_hours",
+      "institute": "union_leave",
+      "variant": "rsu_assembly_hours",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "All. 2 Art. 3-6"
+      },
+      "discriminant": "rsu_assembly_hours",
+      "rule": "ccnl/uneba-uneba:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for union_leave/rsu_assembly_hours."
+    },
+    {
+      "id": "union_leave_union_officer",
+      "institute": "union_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 11"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/uneba-uneba:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24/52 hours depending on headcount."
+    },
+    {
+      "id": "unpaid_leave_family_serious",
+      "institute": "unpaid_leave",
+      "variant": "family_serious",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 64"
+      },
+      "discriminant": "family_serious",
+      "rule": "ccnl/uneba-uneba:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test unpaid_leave/family_serious."
+    },
+    {
+      "id": "unpaid_leave_licence_suspension",
+      "institute": "unpaid_leave",
+      "variant": "licence_suspension",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "Art. 31-34"
+      },
+      "discriminant": "licence_suspension",
+      "rule": "ccnl/uneba-uneba:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for unpaid_leave/licence_suspension."
+    },
+    {
+      "id": "unpaid_leave_personal",
+      "institute": "unpaid_leave",
+      "variant": "personal",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 68"
+      },
+      "discriminant": "personal",
+      "rule": "ccnl/uneba-uneba:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test unpaid_leave/personal."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 24"
+      },
+      "discriminant": "rehabilitation",
+      "rule": "ccnl/uneba-uneba:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test unpaid_leave/rehabilitation with eligibility and rate from Art. 24."
+    },
+    {
+      "id": "unpaid_leave_training_11_months",
+      "institute": "unpaid_leave",
+      "variant": "training_11_months",
+      "source": {
+        "document_id": "ccnl-uneba-2010-2012",
+        "section": "Art. 34-35"
+      },
+      "discriminant": "training_11_months",
+      "rule": "ccnl/uneba-uneba:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values and eligibility to the UNEBA bundle, implement an engine consumer and add a collected uneba-uneba payroll test for unpaid_leave/training_11_months."
+    },
+    {
+      "id": "violence_leave_statutory",
+      "institute": "violence_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 8 ter"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/uneba-uneba:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 90 workdays and 100% fixed continuous pay with INPS offset and accruals."
+    },
+    {
+      "id": "violence_leave_unpaid_extension",
+      "institute": "violence_leave",
+      "variant": "unpaid_extension",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 8 ter"
+      },
+      "discriminant": "unpaid_extension",
+      "rule": "ccnl/uneba-uneba:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement further 90 unpaid days with no accruals."
+    },
+    {
+      "id": "worker_category_care_worker",
+      "institute": "worker_category",
+      "variant": "care_worker",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 37"
+      },
+      "discriminant": "care_worker",
+      "rule": "ccnl/uneba-uneba:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test worker_category/care_worker with eligibility and rate from Art. 37."
+    },
+    {
+      "id": "worker_category_care_worker_seniority",
+      "institute": "worker_category",
+      "variant": "care_worker_seniority",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 37"
+      },
+      "discriminant": "care_worker_seniority",
+      "rule": "ccnl/uneba-uneba:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test worker_category/care_worker_seniority with eligibility and rate from Art. 37."
+    },
+    {
+      "id": "worker_category_former_seventh",
+      "institute": "worker_category",
+      "variant": "former_seventh",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 37"
+      },
+      "discriminant": "former_seventh",
+      "rule": "ccnl/uneba-uneba:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test worker_category/former_seventh with eligibility and rate from Art. 37."
+    },
+    {
+      "id": "worker_category_health_professionals",
+      "institute": "worker_category",
+      "variant": "health_professionals",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 37"
+      },
+      "discriminant": "health_professionals",
+      "rule": "ccnl/uneba-uneba:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test worker_category/health_professionals with eligibility and rate from Art. 37."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "ccnl-uneba-2017-2019",
+        "section": "Art. 37"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the eligibility/classification against the current text and add an exact collected uneba-uneba payroll test for worker_category_quadri."
+    },
+    {
+      "id": "working_time_dressing",
+      "institute": "working_time",
+      "variant": "dressing",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "dressing",
+      "rule": "ccnl/uneba-uneba:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test working_time/dressing with eligibility and rate from Art. 28."
+    },
+    {
+      "id": "working_time_home_care_debt",
+      "institute": "working_time",
+      "variant": "home_care_debt",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 23"
+      },
+      "discriminant": "home_care_debt",
+      "rule": "ccnl/uneba-uneba:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test working_time/home_care_debt against Art. 23."
+    },
+    {
+      "id": "working_time_home_care_travel",
+      "institute": "working_time",
+      "variant": "home_care_travel",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 23"
+      },
+      "discriminant": "home_care_travel",
+      "rule": "ccnl/uneba-uneba:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test working_time/home_care_travel against Art. 23."
+    },
+    {
+      "id": "working_time_multiperiod",
+      "institute": "working_time",
+      "variant": "multiperiod",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 50"
+      },
+      "discriminant": "multiperiod",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of working_time/multiperiod to text, correct differences, collect test."
+    },
+    {
+      "id": "working_time_weekly_38",
+      "institute": "working_time",
+      "variant": "weekly_38",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 50"
+      },
+      "discriminant": "weekly_38",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare values of working_time/weekly_38 to text, correct differences, collect test."
+    },
+    {
+      "id": "workplace_injury_first_180_days",
+      "institute": "workplace_injury",
+      "variant": "first_180_days",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 69"
+      },
+      "discriminant": "first_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct or confirm workplace_injury/first_180_days bundle values and collect text test."
+    },
+    {
+      "id": "workplace_injury_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "inail_advance",
+      "source": {
+        "document_id": "ccnl-uneba-2023-2025",
+        "section": "Art. 69"
+      },
+      "discriminant": "inail_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.sickness_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct or confirm workplace_injury/inail_advance bundle values and collect text test."
+    }
+  ]
 }
