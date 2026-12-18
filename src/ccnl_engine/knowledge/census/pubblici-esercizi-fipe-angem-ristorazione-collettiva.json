@@ -1,5 +1,1649 @@
 {
   "schema_version": 1,
   "ccnl_id": "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_parental_accrual",
+      "institute": "annual_leave",
+      "variant": "parental_accrual",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 135, rinnovo 2024"
+      },
+      "discriminant": "parental_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of annual_leave:parental_accrual and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual."
+    },
+    {
+      "id": "annual_leave_proration",
+      "institute": "annual_leave",
+      "variant": "proration",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 135 comma 9"
+      },
+      "discriminant": "proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Review a contract-specific test of annual_leave:proration and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual."
+    },
+    {
+      "id": "annual_leave_sickness_interrupt",
+      "institute": "annual_leave",
+      "variant": "sickness_interrupt",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 135 comma 14"
+      },
+      "discriminant": "sickness_interrupt",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted annual_leave_sickness_interrupt rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "annual_leave_twenty_six_days",
+      "institute": "annual_leave",
+      "variant": "twenty_six_days",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 134"
+      },
+      "discriminant": "twenty_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of annual_leave:twenty_six_days and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules."
+    },
+    {
+      "id": "base_salary_2018_tranches",
+      "institute": "base_salary",
+      "variant": "y2018_tranches",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 161, tabella gennaio 2018 - dicembre 2021"
+      },
+      "discriminant": "2018_tranches",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2018–2021 historical salary increments were superseded by the 2024 renewal; no 2018 tranche falls due in 2026–2027."
+    },
+    {
+      "id": "base_salary_catering_transfer_guarantee",
+      "institute": "base_salary",
+      "variant": "catering_transfer_guarantee",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 230"
+      },
+      "discriminant": "catering_transfer_guarantee",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_catering_transfer_guarantee rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "base_salary_collective_catering_2026",
+      "institute": "base_salary",
+      "variant": "collective_catering_2026",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 161, tabella paragrafo II settembre 2026"
+      },
+      "discriminant": "collective_catering_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of base_salary:collective_catering_2026 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "base_salary_collective_catering_2027",
+      "institute": "base_salary",
+      "variant": "collective_catering_2027",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 161, tabella paragrafo II giugno/dicembre 2027"
+      },
+      "discriminant": "collective_catering_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of base_salary:collective_catering_2027 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "base_salary_collective_catering_tranches",
+      "institute": "base_salary",
+      "variant": "collective_catering_tranches",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 161, rinnovo 2024"
+      },
+      "discriminant": "collective_catering_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of base_salary:collective_catering_tranches and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "base_salary_contingency",
+      "institute": "base_salary",
+      "variant": "contingency",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 163"
+      },
+      "discriminant": "contingency",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of base_salary:contingency and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articoli 159-160"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of base_salary:daily_hourly_divisors and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_divisor."
+    },
+    {
+      "id": "base_salary_national_2026",
+      "institute": "base_salary",
+      "variant": "national_2026",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 161, tabella generale giugno 2026"
+      },
+      "discriminant": "national_2026",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "This general national schedule is not the collective-catering (Art. 1 par. II) salary table in 2026–2027; the applicable table is the separately censused collective-catering schedule."
+    },
+    {
+      "id": "base_salary_professional_apprentice",
+      "institute": "base_salary",
+      "variant": "professional_apprentice",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articoli 68 e 72"
+      },
+      "discriminant": "professional_apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of base_salary:professional_apprentice and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship."
+    },
+    {
+      "id": "base_salary_qualification_apprentice",
+      "institute": "base_salary",
+      "variant": "qualification_apprentice",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 75"
+      },
+      "discriminant": "qualification_apprentice",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted base_salary_qualification_apprentice rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "bilateral_funds_employee_employer",
+      "institute": "bilateral_funds",
+      "variant": "employee_employer",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 24 comma 1"
+      },
+      "discriminant": "employee_employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of bilateral_funds:employee_employer and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds."
+    },
+    {
+      "id": "bilateral_funds_omitted_contribution",
+      "institute": "bilateral_funds",
+      "variant": "omitted_contribution",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 24 comma 3"
+      },
+      "discriminant": "omitted_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of bilateral_funds:omitted_contribution and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds."
+    },
+    {
+      "id": "board_lodging_meal",
+      "institute": "board_lodging",
+      "variant": "meal",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 151"
+      },
+      "discriminant": "meal",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted board_lodging_meal rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "board_lodging_meal_price_2026",
+      "institute": "board_lodging",
+      "variant": "meal_price_2026",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Allegato C"
+      },
+      "discriminant": "meal_price_2026",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted board_lodging_meal_price_2026 rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 11"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted bonus_pdr_company rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "civic_leave_election",
+      "institute": "civic_leave",
+      "variant": "election",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 140"
+      },
+      "discriminant": "election",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:civic_leave",
+      "calculation": "civic_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the civic_leave/election values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "company_supplement_catering_territorial",
+      "institute": "company_supplement",
+      "variant": "catering_territorial",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 232"
+      },
+      "discriminant": "catering_territorial",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted company_supplement_catering_territorial rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "company_supplement_provincial_third_element",
+      "institute": "company_supplement",
+      "variant": "provincial_third_element",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 165"
+      },
+      "discriminant": "provincial_third_element",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted company_supplement_provincial_third_element rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "company_supplement_territorial",
+      "institute": "company_supplement",
+      "variant": "territorial",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 18"
+      },
+      "discriminant": "territorial",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted company_supplement_territorial rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "damage_recovery_proven_loss",
+      "institute": "damage_recovery",
+      "variant": "proven_loss",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 147"
+      },
+      "discriminant": "proven_loss",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:damage_recovery",
+      "calculation": "damage_recovery",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted damage_recovery_proven_loss rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 144"
+      },
+      "discriminant": "three_hours",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted disciplinary_fine_three_hours rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "disciplinary_fine_unjustified_absence",
+      "institute": "disciplinary_fine",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 145"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted disciplinary_fine_unjustified_absence rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "equalisation_element_company",
+      "institute": "equalisation_element",
+      "variant": "company",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 13, commi 1-9"
+      },
+      "discriminant": "company",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of equalisation_element:company and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
+    },
+    {
+      "id": "equalisation_element_company_2021",
+      "institute": "equalisation_element",
+      "variant": "company_2021",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 13 comma 10, accordo 2018"
+      },
+      "discriminant": "company_2021",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2018 guarantee was payable only in November 2021; in 2026–2027 only the separate 2027 guarantee may become due."
+    },
+    {
+      "id": "equalisation_element_company_2027",
+      "institute": "equalisation_element",
+      "variant": "company_2027",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 13 comma 10, rinnovo 2024"
+      },
+      "discriminant": "company_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/unit/ccnl_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Review a contract-specific test of equalisation_element:company_2027 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
+    },
+    {
+      "id": "extra_work_service",
+      "institute": "extra_work",
+      "variant": "service",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 164"
+      },
+      "discriminant": "service",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:extra_work",
+      "calculation": "extra_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted extra_work_service rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "extra_work_service_2026_2027",
+      "institute": "extra_work",
+      "variant": "service_2026_2027",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 164"
+      },
+      "discriminant": "service_2026_2027",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:extra_work",
+      "calculation": "extra_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted extra_work_service_2026_2027 rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "family_leave_bereavement",
+      "institute": "family_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 139"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted family_leave_bereavement rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "family_leave_emergencies",
+      "institute": "family_leave",
+      "variant": "emergencies",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 139 comma 4"
+      },
+      "discriminant": "emergencies",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the family_leave/emergencies values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "fixed_allowances_quadri",
+      "institute": "fixed_allowances",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 154"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of fixed_allowances:quadri and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].fixed_allowances."
+    },
+    {
+      "id": "fixed_term_early_closure",
+      "institute": "fixed_term",
+      "variant": "early_closure",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 96"
+      },
+      "discriminant": "early_closure",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted fixed_term_early_closure rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "fixed_term_early_termination",
+      "institute": "fixed_term",
+      "variant": "early_termination",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 97"
+      },
+      "discriminant": "early_termination",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted fixed_term_early_termination rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "fixed_term_proportional_accrual",
+      "institute": "fixed_term",
+      "variant": "proportional_accrual",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 85 comma 5"
+      },
+      "discriminant": "proportional_accrual",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted fixed_term_proportional_accrual rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "fourteenth_month_excludes_seniority",
+      "institute": "fourteenth_month",
+      "variant": "excludes_seniority",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 184"
+      },
+      "discriminant": "excludes_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of fourteenth_month:excludes_seniority and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months."
+    },
+    {
+      "id": "fourteenth_month_parental_2027",
+      "institute": "fourteenth_month",
+      "variant": "parental_2027",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articoli 184 e 201, rinnovo 2024"
+      },
+      "discriminant": "parental_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a test of the actual 2027 effective date and amount for this bundle; existing collected tests check earlier dates only."
+    },
+    {
+      "id": "health_fund_fondo_est",
+      "institute": "health_fund",
+      "variant": "fondo_est",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 186"
+      },
+      "discriminant": "fondo_est",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of health_fund:fondo_est and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+    },
+    {
+      "id": "health_fund_fondo_est_2027",
+      "institute": "health_fund",
+      "variant": "fondo_est_2027",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 186, rinnovo 2024"
+      },
+      "discriminant": "fondo_est_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a test of the actual 2027 effective date and amount for this bundle; existing collected tests check earlier dates only."
+    },
+    {
+      "id": "health_fund_quadri",
+      "institute": "health_fund",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 153"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of health_fund:quadri and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+    },
+    {
+      "id": "health_fund_quadri_2026",
+      "institute": "health_fund",
+      "variant": "quadri_2026",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 153, rinnovo 2024"
+      },
+      "discriminant": "quadri_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of health_fund:quadri_2026 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+    },
+    {
+      "id": "health_fund_unpaid_fund_compensation",
+      "institute": "health_fund",
+      "variant": "unpaid_fund_compensation",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 186 comma 12, rinnovo 2024"
+      },
+      "discriminant": "unpaid_fund_compensation",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of health_fund:unpaid_fund_compensation and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+    },
+    {
+      "id": "marriage_leave_paid",
+      "institute": "marriage_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 138"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted marriage_leave_paid rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "maternity_leave_net_topup",
+      "institute": "maternity_leave",
+      "variant": "net_topup",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 200, rinnovo 2024"
+      },
+      "discriminant": "net_topup",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted maternity_leave_net_topup rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "night_work_night_worker_window",
+      "institute": "night_work",
+      "variant": "night_worker_window",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 123"
+      },
+      "discriminant": "night_worker_window",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted night_work_night_worker_window rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 124"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of night_work:ordinary and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+    },
+    {
+      "id": "overtime_day_night",
+      "institute": "overtime",
+      "variant": "day_night",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 126"
+      },
+      "discriminant": "day_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of overtime:day_night and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+    },
+    {
+      "id": "overtime_multiperiod_threshold",
+      "institute": "overtime",
+      "variant": "multiperiod_threshold",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 117 comma 8"
+      },
+      "discriminant": "multiperiod_threshold",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted overtime_multiperiod_threshold rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "overtime_seasonal_compensatory_rest",
+      "institute": "overtime",
+      "variant": "seasonal_compensatory_rest",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 127"
+      },
+      "discriminant": "seasonal_compensatory_rest",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted overtime_seasonal_compensatory_rest rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "paid_leave_accrual_ramp",
+      "institute": "paid_leave",
+      "variant": "accrual_ramp",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 114 commi 1-6"
+      },
+      "discriminant": "accrual_ramp",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of paid_leave:accrual_ramp and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits."
+    },
+    {
+      "id": "paid_leave_cashout",
+      "institute": "paid_leave",
+      "variant": "cashout",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 114 comma 12"
+      },
+      "discriminant": "cashout",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted paid_leave_cashout rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "paid_leave_proration",
+      "institute": "paid_leave",
+      "variant": "proration",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 114 commi 13-14"
+      },
+      "discriminant": "proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Review a contract-specific test of paid_leave:proration and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits."
+    },
+    {
+      "id": "parental_leave_hourly_and_nursing",
+      "institute": "parental_leave",
+      "variant": "hourly_and_nursing",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 201 commi 2-3"
+      },
+      "discriminant": "hourly_and_nursing",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test specific to this CCNL for parental_leave/hourly_and_nursing, checking the exact clause and values in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.parental_hourly."
+    },
+    {
+      "id": "parental_leave_income_test",
+      "institute": "parental_leave",
+      "variant": "income_test",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 199, rinnovo 2024"
+      },
+      "discriminant": "income_test",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the parental_leave/income_test values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "parental_leave_maternity_paternity",
+      "institute": "parental_leave",
+      "variant": "maternity_paternity",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 199, rinnovo 2024"
+      },
+      "discriminant": "maternity_paternity",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the parental_leave/maternity_paternity values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "parental_leave_nursing_breaks",
+      "institute": "parental_leave",
+      "variant": "nursing_breaks",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 202"
+      },
+      "discriminant": "nursing_breaks",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted parental_leave_nursing_breaks rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "parental_leave_paternity_compulsory",
+      "institute": "parental_leave",
+      "variant": "paternity_compulsory",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 199, rinnovo 2024"
+      },
+      "discriminant": "paternity_compulsory",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the parental_leave/paternity_compulsory values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "part_time_elastic_annual_allowance",
+      "institute": "part_time",
+      "variant": "elastic_annual_allowance",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 83 comma 2"
+      },
+      "discriminant": "elastic_annual_allowance",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted part_time_elastic_annual_allowance rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "part_time_elastic_increase",
+      "institute": "part_time",
+      "variant": "elastic_increase",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 82 comma 7"
+      },
+      "discriminant": "elastic_increase",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted part_time_elastic_increase rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "part_time_elastic_location",
+      "institute": "part_time",
+      "variant": "elastic_location",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 82 comma 6"
+      },
+      "discriminant": "elastic_location",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted part_time_elastic_location rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 78"
+      },
+      "discriminant": "proportional",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected contract-specific payroll test for part_time_proportional exercising the full clause and confirming the quoted values in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; verify the input conditions."
+    },
+    {
+      "id": "part_time_supplemental_accrual",
+      "institute": "part_time",
+      "variant": "supplemental_accrual",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 79 commi 4-5"
+      },
+      "discriminant": "supplemental_accrual",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted part_time_supplemental_accrual rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "part_time_weekend",
+      "institute": "part_time",
+      "variant": "weekend",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 84"
+      },
+      "discriminant": "weekend",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the part_time/weekend values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "pension_fund_fonte",
+      "institute": "pension_fund",
+      "variant": "fonte",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 185"
+      },
+      "discriminant": "fonte",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of pension_fund:fonte and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds."
+    },
+    {
+      "id": "protected_leave_violence_extra_ninety",
+      "institute": "protected_leave",
+      "variant": "violence_extra_ninety",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Congedi per le donne vittime di violenza di genere"
+      },
+      "discriminant": "violence_extra_ninety",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:protected_leave",
+      "calculation": "protected_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted protected_leave_violence_extra_ninety rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "safety_leave_representatives",
+      "institute": "safety_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Allegato N punto 4 bis"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted safety_leave_representatives rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "safety_leave_small_employer",
+      "institute": "safety_leave",
+      "variant": "small_employer",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Allegato N punto 6 bis"
+      },
+      "discriminant": "small_employer",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted safety_leave_small_employer rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "safety_leave_training_additional",
+      "institute": "safety_leave",
+      "variant": "training_additional",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Allegato N punto 10"
+      },
+      "discriminant": "training_additional",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted safety_leave_training_additional rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "seniority_catering_transfer",
+      "institute": "seniority",
+      "variant": "catering_transfer",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 230 comma 2"
+      },
+      "discriminant": "catering_transfer",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted seniority_catering_transfer rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "seniority_level_amount",
+      "institute": "seniority",
+      "variant": "level_amount",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 182"
+      },
+      "discriminant": "level_amount",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of seniority:level_amount and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments."
+    },
+    {
+      "id": "seniority_six_quadrennial",
+      "institute": "seniority",
+      "variant": "six_quadrennial",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 182"
+      },
+      "discriminant": "six_quadrennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of seniority:six_quadrennial and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments."
+    },
+    {
+      "id": "sickness_inps_eighty_percent",
+      "institute": "sickness",
+      "variant": "inps_eighty_percent",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 190"
+      },
+      "discriminant": "inps_eighty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of sickness:inps_eighty_percent and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules."
+    },
+    {
+      "id": "sickness_job_preservation",
+      "institute": "sickness",
+      "variant": "job_preservation",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 194"
+      },
+      "discriminant": "job_preservation",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules.comporto_calendar_year",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of sickness:job_preservation and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules.comporto_calendar_year."
+    },
+    {
+      "id": "study_leave_company_over_fifty",
+      "institute": "study_leave",
+      "variant": "company_over_fifty",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 142 comma 9"
+      },
+      "discriminant": "company_over_fifty",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the study_leave/company_over_fifty values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "study_leave_paid",
+      "institute": "study_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 142"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted study_leave_paid rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "sunday_holiday_holiday_not_worked",
+      "institute": "sunday_holiday",
+      "variant": "holiday_not_worked",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 131"
+      },
+      "discriminant": "holiday_not_worked",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of sunday_holiday:holiday_not_worked and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays."
+    },
+    {
+      "id": "sunday_holiday_holiday_worked",
+      "institute": "sunday_holiday",
+      "variant": "holiday_worked",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 132"
+      },
+      "discriminant": "holiday_worked",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of sunday_holiday:holiday_worked and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 133"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "Review a contract-specific test of sunday_holiday:november_fourth and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays."
+    },
+    {
+      "id": "sunday_holiday_sunday",
+      "institute": "sunday_holiday",
+      "variant": "sunday",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 130"
+      },
+      "discriminant": "sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of sunday_holiday:sunday and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 60 comma 4"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted termination_notice_apprentice_end rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "termination_notice_parental_resignation",
+      "institute": "termination_notice",
+      "variant": "parental_resignation",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 199 comma 5, rinnovo 2024"
+      },
+      "discriminant": "parental_resignation",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted termination_notice_parental_resignation rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "termination_notice_resignation_early_release",
+      "institute": "termination_notice",
+      "variant": "resignation_early_release",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 210 comma 3"
+      },
+      "discriminant": "resignation_early_release",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the termination_notice/resignation_early_release values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "termination_notice_service_bands",
+      "institute": "termination_notice",
+      "variant": "service_bands",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 208"
+      },
+      "discriminant": "service_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify text values and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_substitute_payment",
+      "institute": "termination_notice",
+      "variant": "substitute_payment",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 209"
+      },
+      "discriminant": "substitute_payment",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify text values and collect a variant-specific test."
+    },
+    {
+      "id": "termination_tfr_all_terminations",
+      "institute": "termination_tfr",
+      "variant": "all_terminations",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 217"
+      },
+      "discriminant": "all_terminations",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/ccnl_engine/severance/settlement/services.py",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected pytest node for this exact CCNL and clause. Verify termination TFR payment for this contract; pay is read from the bundle and settlement is shared. Bundle: src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 110"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/ccnl_engine/severance/settlement/services.py",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected pytest node for this exact CCNL and clause. Verify the TFR settlement during probation for this contract; probation eligibility needs its own assertion. Bundle: src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "termination_tfr_proration",
+      "institute": "termination_tfr",
+      "variant": "proration",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 217 comma 3"
+      },
+      "discriminant": "proration",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary; src/ccnl_engine/severance/settlement/services.py",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected pytest node for this exact CCNL and clause. Verify a 15-day month, a shorter month and the accrual/termination settlement for this contract. Bundle: src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+    },
+    {
+      "id": "thirteenth_month_normal",
+      "institute": "thirteenth_month",
+      "variant": "normal",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 183"
+      },
+      "discriminant": "normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of thirteenth_month:normal and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months."
+    },
+    {
+      "id": "training_fund_quadrifor",
+      "institute": "training_fund",
+      "variant": "quadrifor",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 155"
+      },
+      "discriminant": "quadrifor",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:training_fund",
+      "calculation": "training_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted training_fund_quadrifor rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "training_pay_apprentice_outside_shift",
+      "institute": "training_pay",
+      "variant": "apprentice_outside_shift",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 65 comma 3"
+      },
+      "discriminant": "apprentice_outside_shift",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted training_pay_apprentice_outside_shift rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "union_deductions_covelco_employee",
+      "institute": "union_deductions",
+      "variant": "covelco_employee",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articoli 38-41"
+      },
+      "discriminant": "covelco_employee",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_deductions",
+      "calculation": "union_deductions",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Only employees of Pubblici Esercizi pay CO.VE.L.CO. - P.E. (art. 38: dei soli Pubblici Esercizi); collective catering is outside that sector in 2026-2027."
+    },
+    {
+      "id": "union_deductions_membership",
+      "institute": "union_deductions",
+      "variant": "membership",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 53"
+      },
+      "discriminant": "membership",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_deductions",
+      "calculation": "union_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted union_deductions_membership rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 49"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted union_leave_assembly rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "union_leave_representatives",
+      "institute": "union_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 45"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted union_leave_representatives rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "union_leave_rsa",
+      "institute": "union_leave",
+      "variant": "rsa",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 47"
+      },
+      "discriminant": "rsa",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add an unpaid union-leave deduction/absence rule for the collective catering CCNL and test it; representative paid leave (art. 45) is not this clause."
+    },
+    {
+      "id": "union_leave_violence_assembly",
+      "institute": "union_leave",
+      "variant": "violence_assembly",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 8"
+      },
+      "discriminant": "violence_assembly",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted union_leave_violence_assembly rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "work_schedule_forty_hours",
+      "institute": "work_schedule",
+      "variant": "forty_hours",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 111"
+      },
+      "discriminant": "forty_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
+      "calculation": "work_schedule",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected contract-specific payroll test for work_schedule_forty_hours exercising the full clause and confirming the quoted values in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.hourly_divisor_weekly_hours; verify the input conditions."
+    },
+    {
+      "id": "work_schedule_multiperiod",
+      "institute": "work_schedule",
+      "variant": "multiperiod",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 117"
+      },
+      "discriminant": "multiperiod",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:work_schedule",
+      "calculation": "work_schedule",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the work_schedule/multiperiod values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+    },
+    {
+      "id": "worker_category_catering_level_six_cohort",
+      "institute": "worker_category",
+      "variant": "catering_level_six_cohort",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 54, rinnovo 2024"
+      },
+      "discriminant": "catering_level_six_cohort",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted worker_category_catering_level_six_cohort rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "worker_category_collective_catering_levels",
+      "institute": "worker_category",
+      "variant": "collective_catering_levels",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 54, pp. 58-66"
+      },
+      "discriminant": "collective_catering_levels",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted worker_category_collective_catering_levels rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "worker_category_higher_education_apprentice",
+      "institute": "worker_category",
+      "variant": "higher_education_apprentice",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 76 comma 4"
+      },
+      "discriminant": "higher_education_apprentice",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the higher-education apprentice category/level constraint and pay selection to the CCNL bundle and engine and test this contract."
+    },
+    {
+      "id": "worker_category_levels_updated",
+      "institute": "worker_category",
+      "variant": "levels_updated",
+      "source": {
+        "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+        "section": "Articolo 54, rinnovo 2024"
+      },
+      "discriminant": "levels_updated",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted worker_category_levels_updated rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 54"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of worker_category:quadri and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code."
+    },
+    {
+      "id": "worker_category_seasonal_apprentice",
+      "institute": "worker_category",
+      "variant": "seasonal_apprentice",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 74"
+      },
+      "discriminant": "seasonal_apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review a contract-specific test of worker_category:seasonal_apprentice and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship."
+    },
+    {
+      "id": "worker_category_superior_duties",
+      "institute": "worker_category",
+      "variant": "superior_duties",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 58"
+      },
+      "discriminant": "superior_duties",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted worker_category_superior_duties rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "workplace_injury_full_topup",
+      "institute": "workplace_injury",
+      "variant": "full_topup",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 191 comma 4"
+      },
+      "discriminant": "full_topup",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the quoted workplace_injury_full_topup rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+    },
+    {
+      "id": "workplace_injury_waiting_period",
+      "institute": "workplace_injury",
+      "variant": "waiting_period",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 191 comma 3"
+      },
+      "discriminant": "waiting_period",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules.daily_divisor_method; src/ccnl_engine/absence/insured/injury_pay.py; src/ccnl_engine/knowledge/absence/insured/rates.json#carenza_days,carenza_rate",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected pytest node for this exact CCNL and clause. The shared injury table holds 3 days at 60%; add a contract-specific test of Art. 191, including the pay base. Bundle: src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules.daily_divisor_method."
+    }
+  ]
 }
