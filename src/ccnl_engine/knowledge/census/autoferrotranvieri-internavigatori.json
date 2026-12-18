@@ -1,5 +1,2537 @@
 {
   "schema_version": 1,
   "ccnl_id": "autoferrotranvieri-internavigatori",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "accident_free_bonus_driver",
+      "institute": "accident_free_bonus",
+      "variant": "driver",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 13"
+      },
+      "discriminant": "driver",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:accident_free_bonus",
+      "calculation": "accident_free_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Read employer agreement driver safe-driving bonus. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "acting_higher_grade_pay_difference_reggenza_promotion",
+      "institute": "acting_higher_grade_pay_difference",
+      "variant": "reggenza_promotion",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "R.D. 148/1931 allegato A art. 18"
+      },
+      "discriminant": "reggenza_promotion",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:acting_higher_grade_pay_difference",
+      "calculation": "acting_higher_grade_pay_difference",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher-grade salary difference during temporary reggenza; distinguish sickness/leave replacement and six-month promotion rule. Verify current applicability and collect pytest node."
+    },
+    {
+      "id": "ad_personam_frozen_old_cohort",
+      "institute": "ad_personam",
+      "variant": "frozen_old_cohort",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 3"
+      },
+      "discriminant": "frozen_old_cohort",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:ad_personam",
+      "calculation": "ad_personam",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry frozen ad-personam grandfathered amounts for incumbent workers. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "ad_personam_ineligible_ten_years",
+      "institute": "ad_personam",
+      "variant": "ineligible_ten_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 1986 allegato 2"
+      },
+      "discriminant": "ineligible_ten_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:ad_personam",
+      "calculation": "ad_personam",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Guarantee difference for ineligible staff >=10 years in role; absorb 50% collective raises and 100% promotion. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "annual_leave_absence_over_180_days",
+      "institute": "annual_leave",
+      "variant": "absence_over_180_days",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 10"
+      },
+      "discriminant": "absence_over_180_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reduce full annual leave accrual if non-workplace-injury absences exceed 180 days. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "annual_leave_higher_parameter_202",
+      "institute": "annual_leave",
+      "variant": "higher_parameter_202",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 5"
+      },
+      "discriminant": "higher_parameter_202",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 26 days at parameter >=202 even below 20 years. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "annual_leave_over_20_years",
+      "institute": "annual_leave",
+      "variant": "over_20_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 10"
+      },
+      "discriminant": "over_20_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 26 days subject to 2000 change and 2015 four-day addition. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "annual_leave_under_20_years",
+      "institute": "annual_leave",
+      "variant": "under_20_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 10"
+      },
+      "discriminant": "under_20_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 25 six-day-week equivalent days + four abolished holidays. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "annual_leave_unused_abolished_day",
+      "institute": "annual_leave",
+      "variant": "unused_abolished_day",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 29 comma 2"
+      },
+      "discriminant": "unused_abolished_day",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay each unused abolished holiday day at contractual daily annual-leave rate. Collect a specific pytest node."
+    },
+    {
+      "id": "attendance_allowance_per_day",
+      "institute": "attendance_allowance",
+      "variant": "per_day",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1981 punto 4"
+      },
+      "discriminant": "per_day",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:attendance_allowance",
+      "calculation": "attendance_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify euro conversion / later absorption of attendance pay and implement if still due. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "base_salary_apprentice_entry",
+      "institute": "base_salary",
+      "variant": "apprentice_entry",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 22 commi 8-9"
+      },
+      "discriminant": "apprentice_entry",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use apprentice entry parametro, not always destination parametro; verify amounts. Collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_driver_effective_service",
+      "institute": "base_salary",
+      "variant": "driver_effective_service",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 C.2/1"
+      },
+      "discriminant": "driver_effective_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement actual driving service with enumerated excluded periods and exceptions. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_fta_8_16_years",
+      "institute": "base_salary",
+      "variant": "fta_8_16_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2004 art. 4"
+      },
+      "discriminant": "fta_8_16_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance licensed FTA 158 at eight years (five on manoeuvre), 175 at sixteen (twelve on manoeuvre). Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_funicular_licensed_service",
+      "institute": "base_salary",
+      "variant": "funicular_licensed_service",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 4 aprile 2001 C.2/8"
+      },
+      "discriminant": "funicular_licensed_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count FTA licensed service including apprenticeship for progression. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_funicular_profiles",
+      "institute": "base_salary",
+      "variant": "funicular_profiles",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 4 aprile 2001"
+      },
+      "discriminant": "funicular_profiles",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map FTA roles to parameter by licence and service. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_funicular_qualifying_service",
+      "institute": "base_salary",
+      "variant": "funicular_qualifying_service",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 4 aprile 2001 C.2/7"
+      },
+      "discriminant": "funicular_qualifying_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance to 145 after four years even absent licence, block 158/175 until licensed. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_generic_parameters",
+      "institute": "base_salary",
+      "variant": "generic_parameters",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "generic_parameters",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Assign generic worker profile to par100 and higher worker roles to 110/116/121. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_maintenance_effective_service",
+      "institute": "base_salary",
+      "variant": "maintenance_effective_service",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 C.2/6"
+      },
+      "discriminant": "maintenance_effective_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute maintainer actual role service. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_maintenance_six_years",
+      "institute": "base_salary",
+      "variant": "maintenance_six_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 C.1/2"
+      },
+      "discriminant": "maintenance_six_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance qualified maintainer 140 to 160 after six years role service. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_normal_wage_components",
+      "institute": "base_salary",
+      "variant": "normal_wage_components",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 3 punto 1"
+      },
+      "discriminant": "normal_wage_components",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute normal wage as tabellare + contingenza + scatti + TDR + mensa + quadro allowance + continuing substitutes. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_office_and_station_six_years",
+      "institute": "base_salary",
+      "variant": "office_and_station_six_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 C.1/3-4"
+      },
+      "discriminant": "office_and_station_six_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance office 140 to 155 and station 139 to 143 after six years. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_office_maintenance_parameters",
+      "institute": "base_salary",
+      "variant": "office_maintenance_parameters",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "office_maintenance_parameters",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement separate office 140/155 and maintenance 140/160 progression. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_operator_driver_progression",
+      "institute": "base_salary",
+      "variant": "operator_driver_progression",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "operator_driver_progression",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parameter progression for driver profile by entitlement. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_parameter_175_increase",
+      "institute": "base_salary",
+      "variant": "parameter_175_increase",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 39"
+      },
+      "discriminant": "parameter_175_increase",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify historical increases of 35+35+30 and subsequent 2024/2025 tranches against bundle. Collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_parameter_table_2026",
+      "institute": "base_salary",
+      "variant": "parameter_table_2026",
+      "source": {
+        "document_id": "tpl-2025-table",
+        "section": "Tabella n. 1"
+      },
+      "discriminant": "parameter_table_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary (conglobated)",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains conglobated monthly amounts (175: 1865.57 until July 2026; 1965.57 from August), not tabellare 1257.77/1357.77; reconcile included components and collect a test proving table values."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 20 comma 3"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify part-time ratio and collect test. Collect a specific pytest node."
+    },
+    {
+      "id": "base_salary_port_cableway_operator_seniority",
+      "institute": "base_salary",
+      "variant": "port_cableway_operator_seniority",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 10 ottobre 2001 C.2/12"
+      },
+      "discriminant": "port_cableway_operator_seniority",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement relevant absences and role eligibility for cableway advancement. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_port_cableway_profiles",
+      "institute": "base_salary",
+      "variant": "port_cableway_profiles",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 10 ottobre 2001"
+      },
+      "discriminant": "port_cableway_profiles",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map port cableway positions to parameter 175 / 140-165 / 123-139. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_port_cableway_progression",
+      "institute": "base_salary",
+      "variant": "port_cableway_progression",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 10 ottobre 2001 C.1/11"
+      },
+      "discriminant": "port_cableway_progression",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance port cableway operator from 123 to 130 at eight years, to 139 at twelve. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_port_cableway_seniority",
+      "institute": "base_salary",
+      "variant": "port_cableway_seniority",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 10 ottobre 2001 C.2/10"
+      },
+      "discriminant": "port_cableway_seniority",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute cross-profile qualifying service for cableway operations. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_profiles_area_one",
+      "institute": "base_salary",
+      "variant": "profiles_area_one",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "profiles_area_one",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map professional profiles to par250/230 and salary amount. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_profiles_area_two_rail",
+      "institute": "base_salary",
+      "variant": "profiles_area_two_rail",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "profiles_area_two_rail",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map rail supervisor to parameter 210 or 202 by position. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_rail_driver_parameter_progression",
+      "institute": "base_salary",
+      "variant": "rail_driver_parameter_progression",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "rail_driver_parameter_progression",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four rail driver pay parameters by effective driving service. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_reassigned_ineligible",
+      "institute": "base_salary",
+      "variant": "reassigned_ineligible",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 1986 allegato 2"
+      },
+      "discriminant": "reassigned_ineligible",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply new qualification salary for reclassified medically ineligible with <10 years old-role service. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "base_salary_station_effective_service",
+      "institute": "base_salary",
+      "variant": "station_effective_service",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 C.2/4"
+      },
+      "discriminant": "station_effective_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute station role service including apprentice and fixed-term periods. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_train_conductor_effective_service",
+      "institute": "base_salary",
+      "variant": "train_conductor_effective_service",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 C.2/3"
+      },
+      "discriminant": "train_conductor_effective_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute actual conductor service for pay parameter progression. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_train_driver_8_16_21_years",
+      "institute": "base_salary",
+      "variant": "train_driver_8_16_21_years",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2004 art. 4"
+      },
+      "discriminant": "train_driver_8_16_21_years",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance macchinista par153/165/183/190 at 0/8/16/21 years actual driving. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "base_salary_tranche_march_2025_august_2026",
+      "institute": "base_salary",
+      "variant": "tranche_march_2025_august_2026",
+      "source": {
+        "document_id": "tpl-2024-intesa",
+        "section": "Punto 1"
+      },
+      "discriminant": "tranche_march_2025_august_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary (conglobated)",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains conglobated monthly amounts (175: 1865.57 until July 2026; 1965.57 from August), not tabellare 1257.77/1357.77; reconcile included components and collect a test proving table values."
+    },
+    {
+      "id": "base_salary_weekly_39_hours",
+      "institute": "base_salary",
+      "variant": "weekly_39_hours",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 27 comma 1"
+      },
+      "discriminant": "weekly_39_hours",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify 39 h week for salary divisor; collect test. Collect a specific pytest node."
+    },
+    {
+      "id": "board_lodging_company",
+      "institute": "board_lodging",
+      "variant": "company",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 23"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Read company housing allowance. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 4 comma 2"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Company-level agreed performance measures and amounts; collect test."
+    },
+    {
+      "id": "bonus_pdr_fixed_term_company",
+      "institute": "bonus_pdr",
+      "variant": "fixed_term_company",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 19 comma 5"
+      },
+      "discriminant": "fixed_term_company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply company PDR to fixed-term per company agreement. Collect a specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_tfr_excluded",
+      "institute": "bonus_pdr",
+      "variant": "tfr_excluded",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1997 art. 6"
+      },
+      "discriminant": "tfr_excluded",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude company performance bonus from normal wage and TFR. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "childcare_leave_child_sickness_ten_days",
+      "institute": "childcare_leave",
+      "variant": "child_sickness_ten_days",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 33 comma 2"
+      },
+      "discriminant": "child_sickness_ten_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:childcare_leave",
+      "calculation": "childcare_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay ten days per child under three, including adoption, at normal salary. Collect a specific pytest node."
+    },
+    {
+      "id": "company_supplement_apprentice_months_19_36",
+      "institute": "company_supplement",
+      "variant": "apprentice_months_19_36",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 22 comma 9"
+      },
+      "discriminant": "apprentice_months_19_36",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay aziendale wage at 20%, 30%, 50% for months 19-24, 25-30, 31-36. Collect a specific pytest node."
+    },
+    {
+      "id": "company_supplement_local_accessory",
+      "institute": "company_supplement",
+      "variant": "local_accessory",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 13"
+      },
+      "discriminant": "local_accessory",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Read company pay supplements. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "damage_deduction_employee_accident",
+      "institute": "damage_deduction",
+      "variant": "employee_accident",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 34 lettera A"
+      },
+      "discriminant": "employee_accident",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5% wage deduction, maximum one fifth for multiple losses, liability cap and incident history. Collect a specific pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_anac_fines",
+      "institute": "disciplinary_deduction",
+      "variant": "anac_fines",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 66"
+      },
+      "discriminant": "anac_fines",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct disciplinary fines up to four hourly quotas; verify current validity. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "disciplinary_deduction_auxiliary",
+      "institute": "disciplinary_deduction",
+      "variant": "auxiliary",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 14"
+      },
+      "discriminant": "auxiliary",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap disciplinary fine at four hourly normal-wage quotas. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "edr_2024_parameter_175",
+      "institute": "edr_2024",
+      "variant": "parameter_175",
+      "source": {
+        "document_id": "tpl-2024-intesa",
+        "section": "Punto 2"
+      },
+      "discriminant": "parameter_175",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].fixed_allowances[EDR_2024].monthly",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_stays_in_the_extra_months_and_out_of_the_tfr"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "edr_2024_parameter_table",
+      "institute": "edr_2024",
+      "variant": "parameter_table",
+      "source": {
+        "document_id": "tpl-2025-table",
+        "section": "Tabella n. 1"
+      },
+      "discriminant": "parameter_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].fixed_allowances[EDR_2024].monthly",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_is_paid_whole_in_a_month_of_sickness"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "employer_suspension_company_caused",
+      "institute": "employer_suspension",
+      "variant": "company_caused",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 11"
+      },
+      "discriminant": "company_caused",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:employer_suspension",
+      "calculation": "employer_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay normal wage for employer-caused suspension absent force majeure. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "equalisation_element_company_no_bargaining",
+      "institute": "equalisation_element",
+      "variant": "company_no_bargaining",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 3 comma 6"
+      },
+      "discriminant": "company_no_bargaining",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify amount and applicability in subsequent renewals; implement eligibility and amount, collect a variant-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_driver_four_years_18_euro",
+      "institute": "equalisation_element",
+      "variant": "driver_four_years_18_euro",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2004 art. 5"
+      },
+      "discriminant": "driver_four_years_18_euro",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR18 normal wage from fourth role-service year to next parameter to drivers/machinists/conductors hired after Nov 2000. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "flexible_hours_part_time_elastic_5pct",
+      "institute": "flexible_hours",
+      "variant": "part_time_elastic_5pct",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 20 comma 20"
+      },
+      "discriminant": "part_time_elastic_5pct",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 5% supplement on changed part-time hours. Collect a specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_june_reference",
+      "institute": "fourteenth_month",
+      "variant": "june_reference",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 19"
+      },
+      "discriminant": "june_reference",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay June normal wage in July, with hiring/termination reconciliation. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "function_allowance_quadri_1989",
+      "institute": "function_allowance",
+      "variant": "quadri_1989",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1989 punto 6"
+      },
+      "discriminant": "quadri_1989",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify euro amounts for par250 and 230 from current table; test."
+    },
+    {
+      "id": "function_allowance_quadri_230_250",
+      "institute": "function_allowance",
+      "variant": "quadri_230_250",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 1987 art. 5"
+      },
+      "discriminant": "quadri_230_250",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify 72.30 par250 and 51.65 par230 against signed table, and collect test. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "function_allowance_quadri_250_230",
+      "institute": "function_allowance",
+      "variant": "quadri_250_230",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2 punto 8"
+      },
+      "discriminant": "quadri_250_230",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay quadro function allowance only for employer-designated area-one staff at parameters 250/230. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "healthcare_fund_tpl_salute",
+      "institute": "healthcare_fund",
+      "variant": "tpl_salute",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 38 lettera b"
+      },
+      "discriminant": "tpl_salute",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify actual employer healthcare contribution and implement. Collect a specific pytest node."
+    },
+    {
+      "id": "hourly_divisor_six_day_week",
+      "institute": "hourly_divisor",
+      "variant": "six_day_week",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 15"
+      },
+      "discriminant": "six_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_supplements.py::test_a_company_week_of_37_hours_divides_by_185"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "integrative_treatment_company_agreement",
+      "institute": "integrative_treatment",
+      "variant": "company_agreement",
+      "source": {
+        "document_id": "tpl-2024-intesa",
+        "section": "Punto 3"
+      },
+      "discriminant": "company_agreement",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].fixed_allowances[TRATT_INTEGRATIVO].monthly",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[100]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "integrative_treatment_flat_40_20",
+      "institute": "integrative_treatment",
+      "variant": "flat_40_20",
+      "source": {
+        "document_id": "tpl-2025-table",
+        "section": "Tabella n. 1"
+      },
+      "discriminant": "flat_40_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].fixed_allowances[TRATT_INTEGRATIVO,TRATT_INTEGRATIVO_50].monthly",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[250]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "integrative_treatment_no_agreement",
+      "institute": "integrative_treatment",
+      "variant": "no_agreement",
+      "source": {
+        "document_id": "tpl-2024-intesa",
+        "section": "Punto 3"
+      },
+      "discriminant": "no_agreement",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].fixed_allowances[TRATT_INTEGRATIVO_50].monthly",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_autoferro_integrative.py::test_without_a_company_agreement_2026_pays_20[100]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "integrative_treatment_two_paid_days",
+      "institute": "integrative_treatment",
+      "variant": "two_paid_days",
+      "source": {
+        "document_id": "tpl-2024-intesa",
+        "section": "Punto 3"
+      },
+      "discriminant": "two_paid_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:integrative_treatment",
+      "calculation": "integrative_treatment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue two paid days if company opts to convert monthly allowance; pro-rate at hire/termination. Collect exact test node."
+    },
+    {
+      "id": "license_suspension_large_employer",
+      "institute": "license_suspension",
+      "variant": "large_employer",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 35 comma 2"
+      },
+      "discriminant": "large_employer",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:license_suspension",
+      "calculation": "license_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% or 2/3 of listed pay elements for six months when employer >15. Collect a specific pytest node."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 52"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 calendar days marriage leave offset by INPS benefit. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "maternity_leave_auxiliary_holiday_topup",
+      "institute": "maternity_leave",
+      "variant": "auxiliary_holiday_topup",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 10"
+      },
+      "discriminant": "auxiliary_holiday_topup",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 100% of daily salary for holidays within compulsory/optional maternity, less INPS benefit. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "maternity_leave_auxiliary_inps_80pct",
+      "institute": "maternity_leave",
+      "variant": "auxiliary_inps_80pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 10"
+      },
+      "discriminant": "auxiliary_inps_80pct",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify with general CCNL maternity top-up and applicable statutory benefits. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "maternity_leave_employer_topup_100pct",
+      "institute": "maternity_leave",
+      "variant": "employer_topup_100pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 8"
+      },
+      "discriminant": "employer_topup_100pct",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INPS maternity to 100% daily pay for up to five months. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "meal_allowance_anav",
+      "institute": "meal_allowance",
+      "variant": "anav",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 21/B"
+      },
+      "discriminant": "anav",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:meal_allowance",
+      "calculation": "meal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR3.31 per meal subject to ANAV rest-at-base exception. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "meal_allowance_monthly_16_53",
+      "institute": "meal_allowance",
+      "variant": "monthly_16_53",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1989 punto 8"
+      },
+      "discriminant": "monthly_16_53",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:meal_allowance",
+      "calculation": "meal_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm EUR16.53 per month in normal pay and collect test."
+    },
+    {
+      "id": "night_work_shift_and_nonshift",
+      "institute": "night_work",
+      "variant": "shift_and_nonshift",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 11"
+      },
+      "discriminant": "shift_and_nonshift",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_supplements.py::test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "nursing_breaks_first_year",
+      "institute": "nursing_breaks",
+      "variant": "first_year",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 10"
+      },
+      "discriminant": "first_year",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:nursing_breaks",
+      "calculation": "nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay two hours per day for infant-care leave, one if daily hours <6. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "on_call_company",
+      "institute": "on_call",
+      "variant": "company",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 9"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute employer-agreed on-call compensation. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "overtime_anav_forfait",
+      "institute": "overtime",
+      "variant": "anav_forfait",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20/B"
+      },
+      "discriminant": "anav_forfait",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay ANAV undetermined-hours forfait at 1/2/3 hourly quotas plus 25% for 8-12/12-18/18-24h. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "overtime_averaged_26_weeks",
+      "institute": "overtime",
+      "variant": "averaged_26_weeks",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 28 comma 1"
+      },
+      "discriminant": "averaged_26_weeks",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute overtime against 39 h weekly average across 26 weeks, or company monthly agreement. Collect a specific pytest node."
+    },
+    {
+      "id": "overtime_general_10pct",
+      "institute": "overtime",
+      "variant": "general_10pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 11"
+      },
+      "discriminant": "general_10pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_supplements.py::test_overtime_cumulates_on_the_hour_with_the_ratei[weekday-False-rate0]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "overtime_part_time_excess",
+      "institute": "overtime",
+      "variant": "part_time_excess",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 20 comma 7"
+      },
+      "discriminant": "part_time_excess",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay hours exceeding supplementary cap at overtime premium. Collect a specific pytest node."
+    },
+    {
+      "id": "paid_holidays_abolished_four_days",
+      "institute": "paid_holidays",
+      "variant": "abolished_four_days",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 29 comma 1"
+      },
+      "discriminant": "abolished_four_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:paid_holidays",
+      "calculation": "paid_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four paid abolished-holiday days. Collect a specific pytest node."
+    },
+    {
+      "id": "paid_leave_two_extra_days_company_39_hours",
+      "institute": "paid_leave",
+      "variant": "two_extra_days_company_39_hours",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2004 art. 6"
+      },
+      "discriminant": "two_extra_days_company_39_hours",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue two additional paid days only if no extra company rest and actual 39h average; pay unused at vacation-day rate. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "parental_leave_auxiliary_30pct",
+      "institute": "parental_leave",
+      "variant": "auxiliary_30pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 10"
+      },
+      "discriminant": "auxiliary_30pct",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply applicable statutory rate, verify changes in 2026. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "parental_leave_hourly_divisor",
+      "institute": "parental_leave",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 33 comma 3"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hourly parental leave day-to-hour divisor by actual daily schedule. Collect a specific pytest node."
+    },
+    {
+      "id": "reduced_daily_allowance_extraurban",
+      "institute": "reduced_daily_allowance",
+      "variant": "extraurban",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 21"
+      },
+      "discriminant": "extraurban",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:reduced_daily_allowance",
+      "calculation": "reduced_daily_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 8%/22% continuous; 12%/22% non-continuous extraurban. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "reduced_daily_allowance_train_navigation",
+      "institute": "reduced_daily_allowance",
+      "variant": "train_navigation",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 21"
+      },
+      "discriminant": "train_navigation",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:reduced_daily_allowance",
+      "calculation": "reduced_daily_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 9%/24% for continuous 6-10/>10h; 13%/24% for non-continuous 10-14/>14h. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "relocation_anac_family",
+      "institute": "relocation",
+      "variant": "anac_family",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 22/B"
+      },
+      "discriminant": "anac_family",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one month family head, half month without dependants, half if housing provided; reimburse moving costs. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "relocation_paid_days",
+      "institute": "relocation",
+      "variant": "paid_days",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 22"
+      },
+      "discriminant": "paid_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay at least three days of ordered relocation leave and actual documented expenses. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "rest_day_permanently_lost",
+      "institute": "rest_day",
+      "variant": "permanently_lost",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1997 art. 14"
+      },
+      "discriminant": "permanently_lost",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:rest_day",
+      "calculation": "rest_day",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional hourly holiday premium for permanently lost weekly rest under 52 rest days annually. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "rest_day_short_work",
+      "institute": "rest_day",
+      "variant": "short_work",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 11"
+      },
+      "discriminant": "short_work",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:rest_day",
+      "calculation": "rest_day",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% for unworked part of rest day worked short, in addition to worked hours. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "second_driver_time_company",
+      "institute": "second_driver_time",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 27 comma 7"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:second_driver_time",
+      "calculation": "second_driver_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-specific compensation for second driver time. Collect a specific pytest node."
+    },
+    {
+      "id": "seniority_apprentice_exclude_first_24_months",
+      "institute": "seniority",
+      "variant": "apprentice_exclude_first_24_months",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2004 art. 2"
+      },
+      "discriminant": "apprentice_exclude_first_24_months",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count service for biennial increases only after first 24 apprenticeship months. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "seniority_apprentice_service",
+      "institute": "seniority",
+      "variant": "apprentice_service",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 22 comma 10"
+      },
+      "discriminant": "apprentice_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_autoferro_apprentice.py::test_the_apprentice_takes_the_scatti_of_the_level[26-21.46]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "seniority_biennial_six_max",
+      "institute": "seniority",
+      "variant": "biennial_six_max",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1997 art. 3"
+      },
+      "discriminant": "biennial_six_max",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay biennial increments up to six, preserve fractional biennia after promotion. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "seniority_fixed_term_conversion",
+      "institute": "seniority",
+      "variant": "fixed_term_conversion",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 19 comma 9"
+      },
+      "discriminant": "fixed_term_conversion",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute fixed-term previous service for progression. Collect a specific pytest node."
+    },
+    {
+      "id": "seniority_part_time_full_service",
+      "institute": "seniority",
+      "variant": "part_time_full_service",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 20 comma 3"
+      },
+      "discriminant": "part_time_full_service",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count part-time service in full for pay-parametro progression. Collect a specific pytest node."
+    },
+    {
+      "id": "shift_allowance_per_day",
+      "institute": "shift_allowance",
+      "variant": "per_day",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1981 punto 5"
+      },
+      "discriminant": "per_day",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:shift_allowance",
+      "calculation": "shift_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify doubled 1984 shift amount and continued enforceability. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "sickness_absence_noncompliance",
+      "institute": "sickness",
+      "variant": "absence_noncompliance",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 3 comma 3"
+      },
+      "discriminant": "absence_noncompliance",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply loss of top-up for unjustified noncompliance differentiated by operaio/impiegato. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_anav_after_six_months",
+      "institute": "sickness",
+      "variant": "anav_after_six_months",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 art. 1 comma 5"
+      },
+      "discriminant": "anav_after_six_months",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "ANAV pays 50% or 2/3 according to dependants for months 7-18. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_anav_health_leave",
+      "institute": "sickness",
+      "variant": "anav_health_leave",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 art. 4 comma 2"
+      },
+      "discriminant": "anav_health_leave",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay ANAV temporary inability half or 2/3 of listed pay for 12 months. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_anav_no_cumulation",
+      "institute": "sickness",
+      "variant": "anav_no_cumulation",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 art. 3 comma 5"
+      },
+      "discriminant": "anav_no_cumulation",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly difference against grossed-up INPS/INAIL benefits. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_anav_non_rd148",
+      "institute": "sickness",
+      "variant": "anav_non_rd148",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 addendum art. 1"
+      },
+      "discriminant": "anav_non_rd148",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ANAV non-RD148 post-2008 sickness as RD148 rate. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_anav_severe",
+      "institute": "sickness",
+      "variant": "anav_severe",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 art. 1 comma 4"
+      },
+      "discriminant": "anav_severe",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay ANAV severe illness 18 months, then twelve unpaid. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_apprentice_large_employer",
+      "institute": "sickness",
+      "variant": "apprentice_large_employer",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 22 comma 11"
+      },
+      "discriminant": "apprentice_large_employer",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% first three days, 100% from fourth to day 180 in companies >=26. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_apprentice_small_employer",
+      "institute": "sickness",
+      "variant": "apprentice_small_employer",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 22 comma 11"
+      },
+      "discriminant": "apprentice_small_employer",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay first three days 50%, subsequent days INPS equivalent for fewer than 26 employees. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_auxiliary_180_days",
+      "institute": "sickness",
+      "variant": "auxiliary_180_days",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 7"
+      },
+      "discriminant": "auxiliary_180_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply auxiliary staff 180-day annual sickness comporto. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "sickness_auxiliary_75pct_days_4_20",
+      "institute": "sickness",
+      "variant": "auxiliary_75pct_days_4_20",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 7"
+      },
+      "discriminant": "auxiliary_75pct_days_4_20",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay auxiliary 100% days1-3, 75% days4-20, 100% from day21, unless superseded. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "sickness_first_three_days_company",
+      "institute": "sickness",
+      "variant": "first_three_days_company",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 clausole di salvaguardia"
+      },
+      "discriminant": "first_three_days_company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply company higher first-three-day treatment where grandfathered. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_health_leave_dependants",
+      "institute": "sickness",
+      "variant": "health_leave_dependants",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 4 comma 1"
+      },
+      "discriminant": "health_leave_dependants",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute health leave half or two thirds for one year depending on dependants. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_non_rd148_transition",
+      "institute": "sickness",
+      "variant": "non_rd148_transition",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 31 comma 2"
+      },
+      "discriminant": "non_rd148_transition",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify transitional treatment for non-RD148 staff and implement. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_permanent_after_six_months",
+      "institute": "sickness",
+      "variant": "permanent_after_six_months",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 1 comma 7"
+      },
+      "discriminant": "permanent_after_six_months",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay health-leave wage basis at 50% or 2/3 subject to dependency and limits. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_permanent_first_six_months",
+      "institute": "sickness",
+      "variant": "permanent_first_six_months",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 1 commi 5-6"
+      },
+      "discriminant": "permanent_first_six_months",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute permanent staff first six months using INPS sickness base, variable compensation previous twelve months /360. Collect a specific pytest node."
+    },
+    {
+      "id": "sickness_permanent_severe_30_months",
+      "institute": "sickness",
+      "variant": "permanent_severe_30_months",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 1 comma 4"
+      },
+      "discriminant": "permanent_severe_30_months",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 100% first 18 months for severe disease, unpaid next 12 months; count 42-month window. Collect a specific pytest node."
+    },
+    {
+      "id": "solidarity_fund_benefit_types",
+      "institute": "solidarity_fund",
+      "variant": "benefit_types",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 5 punto 2"
+      },
+      "discriminant": "benefit_types",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:solidarity_fund",
+      "calculation": "solidarity_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Distinguish external INPS fund claims from CCNL payroll: INPS circular 38/2024 pp. 4, 6-11 sets 0.50% ordinary funding (2/3 employer, 1/3 worker), 80% capped wage integration and NASpI top-up; model contribution/payroll advance only if engine scope includes them, with specific tests."
+    },
+    {
+      "id": "study_leave_hours_150",
+      "institute": "study_leave",
+      "variant": "hours_150",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 53"
+      },
+      "discriminant": "hours_150",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eligible study hours up to 150 over three years subject to 2% workforce cap. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "sunday_holiday_general_20pct",
+      "institute": "sunday_holiday",
+      "variant": "general_20pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1980 art. 11"
+      },
+      "discriminant": "general_20pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_supplements.py::test_holiday_rest_day_and_night_holiday_work[holiday-rate0]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "sunday_holiday_sunday_fixed_allowance",
+      "institute": "sunday_holiday",
+      "variant": "sunday_fixed_allowance",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 1981 punto 5"
+      },
+      "discriminant": "sunday_fixed_allowance",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay fixed Sunday indemnity 1984 update where not missed rest day; verify current EUR amount. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "sunday_holiday_worked_or_rest",
+      "institute": "sunday_holiday",
+      "variant": "worked_or_rest",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 16"
+      },
+      "discriminant": "worked_or_rest",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay worked holiday hourly plus premium and coincident-rest holiday additional day. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "supplementary_pension_eligible_workers",
+      "institute": "supplementary_pension",
+      "variant": "eligible_workers",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo Priamo punto 2"
+      },
+      "discriminant": "eligible_workers",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute Priamo contribution for qualifying employees, excluding dirigenti. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "supplementary_pension_employer_employee_1pct",
+      "institute": "supplementary_pension",
+      "variant": "employer_employee_1pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Priamo punto 12"
+      },
+      "discriminant": "employer_employee_1pct",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify supersession by 2000 agreement to 2% in 2026. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "supplementary_pension_employer_employee_2pct",
+      "institute": "supplementary_pension",
+      "variant": "employer_employee_2pct",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Priamo verbale 18 dicembre 2000"
+      },
+      "discriminant": "employer_employee_2pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.employer_funds[PRIAMO]",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle rate 2% equals text but contribution_base=tfr_base instead of tabellare + contingenza + scatti + TDR; correct base and collect exact test."
+    },
+    {
+      "id": "supplementary_pension_opt_in_three_months",
+      "institute": "supplementary_pension",
+      "variant": "opt_in_three_months",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Priamo punto 3"
+      },
+      "discriminant": "opt_in_three_months",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Require opt-in and three months service subject to 2017 contractual adhesion. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "supplementary_pension_priamo_employer",
+      "institute": "supplementary_pension",
+      "variant": "priamo_employer",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 38 lettera a"
+      },
+      "discriminant": "priamo_employer",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2015 contractual Priamo contribution EUR 90 gross annually (EUR 81.60 to Priamo), distinct from ordinary employer 2% on tabellare + contingenza + scatti + TDR; 2026 Priamo note pp. 2-3 confirms both. Collect variant-specific pytest nodes."
+    },
+    {
+      "id": "supplementary_work_part_time_10pct",
+      "institute": "supplementary_work",
+      "variant": "part_time_10pct",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 20 comma 8"
+      },
+      "discriminant": "part_time_10pct",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay extra part-time hours at hourly base plus 10%, inclusive of TFR. Collect a specific pytest node."
+    },
+    {
+      "id": "supplementary_work_shorter_company_week",
+      "institute": "supplementary_work",
+      "variant": "shorter_company_week",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 27 comma 4"
+      },
+      "discriminant": "shorter_company_week",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% on hours between shorter company week and 39-hour national week, excluding 13th and 14th ratei. Collect a specific pytest node."
+    },
+    {
+      "id": "termination_notice_anac_impiegati_seniority",
+      "institute": "termination_notice",
+      "variant": "anac_impiegati_seniority",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 70"
+      },
+      "discriminant": "anac_impiegati_seniority",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify ANAC clerk categories/parameter mapping; implement matrix by category and service years. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "termination_notice_anac_operai_15_days",
+      "institute": "termination_notice",
+      "variant": "anac_operai_15_days",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 70"
+      },
+      "discriminant": "anac_operai_15_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify current applicability ANAC non-impiegati and implement fifteen calendar days. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "termination_notice_auxiliary_area_four",
+      "institute": "termination_notice",
+      "variant": "auxiliary_area_four",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 13"
+      },
+      "discriminant": "auxiliary_area_four",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 60 calendar days at area four if applicable; include 13th and 14th ratei in notice indemnity. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "termination_tfr_priamo_cohort_share",
+      "institute": "termination_tfr",
+      "variant": "priamo_cohort_share",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Priamo punto 12"
+      },
+      "discriminant": "priamo_cohort_share",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute Priamo TFR transfer: 100% for first employed after 28 April 1993; 33% or 29% for earlier workers depending on pension seniority at 31 December 1995 (2026 Priamo note p. 2); collect cohort-specific test."
+    },
+    {
+      "id": "termination_tfr_priamo_pre_1995_cohort",
+      "institute": "termination_tfr",
+      "variant": "priamo_pre_1995_cohort",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Priamo verbale 18 dicembre 2000"
+      },
+      "discriminant": "priamo_pre_1995_cohort",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 2026 Priamo note p. 2: workers employed by 28 April 1993 transfer 33% with under 18 pension years at 31 December 1995, 29% with over 18; allow full TFR transfer by choice. Resolve exactly 18 years, verify signed source and collect pytest node."
+    },
+    {
+      "id": "thirteenth_month_december",
+      "institute": "thirteenth_month",
+      "variant": "december",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 18"
+      },
+      "discriminant": "december",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay December normal monthly wage pro-rated 1/12 per month. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "ticket_sales_incentive_inspector_company",
+      "institute": "ticket_sales_incentive",
+      "variant": "inspector_company",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 36 comma 5"
+      },
+      "discriminant": "inspector_company",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:ticket_sales_incentive",
+      "calculation": "ticket_sales_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Read company-agreed inspector-verbalisation incentive and eligibility. Collect a specific pytest node."
+    },
+    {
+      "id": "ticket_sales_incentive_onboard_default",
+      "institute": "ticket_sales_incentive",
+      "variant": "onboard_default",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 36 comma 5"
+      },
+      "discriminant": "onboard_default",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:ticket_sales_incentive",
+      "calculation": "ticket_sales_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50% of onboard ticket markup absent company agreement, excluded from TFR. Collect a specific pytest node."
+    },
+    {
+      "id": "training_pay_apprentice",
+      "institute": "training_pay",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 22 comma 15"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay training hours as ordinary work. Collect a specific pytest node."
+    },
+    {
+      "id": "training_pay_cqc_safety",
+      "institute": "training_pay",
+      "variant": "cqc_safety",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 35 comma 11"
+      },
+      "discriminant": "cqc_safety",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay CQC safety training in working time or offset with paid leave. Collect a specific pytest node."
+    },
+    {
+      "id": "training_pay_rls_32_hours",
+      "institute": "training_pay",
+      "variant": "rls_32_hours",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Accordo 1996 punto 6"
+      },
+      "discriminant": "rls_32_hours",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:training_pay",
+      "calculation": "training_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional RLS training 32 hours annually. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "travel_allowance_anav_impiegati",
+      "institute": "travel_allowance",
+      "variant": "anav_impiegati",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20/B"
+      },
+      "discriminant": "anav_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_trasferta.py::test_anav_impiegati_past_21_hours_of_mission[30-39.82]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "travel_allowance_anav_lodging",
+      "institute": "travel_allowance",
+      "variant": "anav_lodging",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20/B"
+      },
+      "discriminant": "anav_lodging",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ANAV lodging indemnity and employer-provided bed adjustment. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "travel_allowance_anav_meal_band",
+      "institute": "travel_allowance",
+      "variant": "anav_meal_band",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20/B"
+      },
+      "discriminant": "anav_meal_band",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 13.27 for 4-7h overlapping meal times. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "travel_allowance_anav_travelling",
+      "institute": "travel_allowance",
+      "variant": "anav_travelling",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20/B"
+      },
+      "discriminant": "anav_travelling",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_trasferta.py::test_anav_fractions_of_the_travelling_staff[15-26.55]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "travel_allowance_anav_urban_transfer_exempt",
+      "institute": "travel_allowance",
+      "variant": "anav_urban_transfer_exempt",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 30 lettera B"
+      },
+      "discriminant": "anav_urban_transfer_exempt",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude ANAV urban staff assigned to another depot on urban network. Collect a specific pytest node."
+    },
+    {
+      "id": "travel_allowance_percent_bands",
+      "institute": "travel_allowance",
+      "variant": "percent_bands",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20 comma 11"
+      },
+      "discriminant": "percent_bands",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15% partial, 50% full, 40% lodging without dormitory and 10% with dormitory. Verify against signed original and collect a specific pytest node."
+    },
+    {
+      "id": "travel_allowance_rail_lake_road",
+      "institute": "travel_allowance",
+      "variant": "rail_lake_road",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 20 comma 3"
+      },
+      "discriminant": "rail_lake_road",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]"
+      ],
+      "remediation": "Recheck against signed source on renewal."
+    },
+    {
+      "id": "uniform_cost_share_anac",
+      "institute": "uniform_cost_share",
+      "variant": "anac",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 50/B"
+      },
+      "discriminant": "anac",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:uniform_cost_share",
+      "calculation": "uniform_cost_share",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ANAC uniform deduction 30% over half garment duration. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "uniform_cost_share_navigation",
+      "institute": "uniform_cost_share",
+      "variant": "navigation",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 50/A"
+      },
+      "discriminant": "navigation",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:uniform_cost_share",
+      "calculation": "uniform_cost_share",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement inland navigation employee uniform costs and exceptions. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "uniform_cost_share_rail_lake",
+      "institute": "uniform_cost_share",
+      "variant": "rail_lake",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 50/A"
+      },
+      "discriminant": "rail_lake",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:uniform_cost_share",
+      "calculation": "uniform_cost_share",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement uniform employee cost share by garment and profile. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "union_assembly_paid",
+      "institute": "union_assembly",
+      "variant": "paid",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 11 comma 2"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_assembly",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid assembly up to 10 hours annually, including essential-service workers attending outside hours; collect test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 6 comma 5"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement opt-in union deduction of 0.70% of tabellare, contingenza + EDR and seniority on 14 months; collect test."
+    },
+    {
+      "id": "union_leave_anav",
+      "institute": "union_leave",
+      "variant": "anav",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 8 comma 7"
+      },
+      "discriminant": "anav",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ANAV union-leave caps, eight or twelve hours monthly; collect test."
+    },
+    {
+      "id": "union_leave_annual_pool",
+      "institute": "union_leave",
+      "variant": "annual_pool",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 8 comma 6"
+      },
+      "discriminant": "annual_pool",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union paid leave annual pool including proportional part-time; collect test."
+    },
+    {
+      "id": "union_leave_elected",
+      "institute": "union_leave",
+      "variant": "elected",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 8 comma 1"
+      },
+      "discriminant": "elected",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union leave and eligibility; collect test."
+    },
+    {
+      "id": "union_leave_rls",
+      "institute": "union_leave",
+      "variant": "rls",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 10 comma 2"
+      },
+      "discriminant": "rls",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RLS 40 hours paid leave per year and excluded statutory activities; collect test."
+    },
+    {
+      "id": "union_leave_rsa",
+      "institute": "union_leave",
+      "variant": "rsa",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 30"
+      },
+      "discriminant": "rsa",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check RSA leave interaction with 2015 Art. 9; implement eligible paid hours. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 9 comma 4.4"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid leave, 9 h/month above 200 workers, one hour per worker/year otherwise; collect test."
+    },
+    {
+      "id": "unpaid_absence_unauthorized",
+      "institute": "unpaid_absence",
+      "variant": "unauthorized",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Art. 63"
+      },
+      "discriminant": "unauthorized",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:unpaid_absence",
+      "calculation": "unpaid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct wages for unjustified absence, subject to unchanged subsequent text. Verify signed text and collect pytest node."
+    },
+    {
+      "id": "worker_category_areas_and_parameters",
+      "institute": "worker_category",
+      "variant": "areas_and_parameters",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "CCNL 2000 art. 2"
+      },
+      "discriminant": "areas_and_parameters",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map professional area and actual job profile to category; level alone insufficient. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "worker_category_generic",
+      "institute": "worker_category",
+      "variant": "generic",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 tabella impiegati/operai"
+      },
+      "discriminant": "generic",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map general labour category to operaio. Collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_mixed_profiles",
+      "institute": "worker_category",
+      "variant": "mixed_profiles",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 tabella impiegati/operai"
+      },
+      "discriminant": "mixed_profiles",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use actual assigned function for asterisked profiles; verify bundle mappings. Collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_navigation_and_exercise",
+      "institute": "worker_category",
+      "variant": "navigation_and_exercise",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 tabella impiegati/operai"
+      },
+      "discriminant": "navigation_and_exercise",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map actual profile to employee or worker for sickness contribution. Collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_office_and_maintenance",
+      "institute": "worker_category",
+      "variant": "office_and_maintenance",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 tabella impiegati/operai"
+      },
+      "discriminant": "office_and_maintenance",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map office versus maintenance classifications by profile. Collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_rail_and_lake",
+      "institute": "worker_category",
+      "variant": "rail_and_lake",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 tabella impiegati/operai"
+      },
+      "discriminant": "rail_and_lake",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map inland navigation and rail roles to correct INPS qualification. Collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_absence_noncompliance",
+      "institute": "workplace_injury",
+      "variant": "absence_noncompliance",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 3 comma 3"
+      },
+      "discriminant": "absence_noncompliance",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply company injury benefit loss from noncompliance date. Collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_anav_coverage",
+      "institute": "workplace_injury",
+      "variant": "anav_coverage",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 art. 2 comma 3"
+      },
+      "discriminant": "anav_coverage",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up ANAV injury for entire certified period. Collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_anav_non_rd148_after_four_days",
+      "institute": "workplace_injury",
+      "variant": "anav_non_rd148_after_four_days",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 addendum art. 2"
+      },
+      "discriminant": "anav_non_rd148_after_four_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up day five onward to ANAV first-six-month sickness treatment. Collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_anav_non_rd148_first_four_days",
+      "institute": "workplace_injury",
+      "variant": "anav_non_rd148_first_four_days",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 4 addendum art. 2"
+      },
+      "discriminant": "anav_non_rd148_first_four_days",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay event day normal wage and subsequent three days 100% normal wage. Collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_auxiliary_apprentice",
+      "institute": "workplace_injury",
+      "variant": "auxiliary_apprentice",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Allegato A art. 8"
+      },
+      "discriminant": "auxiliary_apprentice",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement auxiliary apprentice injury 80% and 90% treatment. Verify current signed source and collect pytest node."
+    },
+    {
+      "id": "workplace_injury_non_rd148_transition",
+      "institute": "workplace_injury",
+      "variant": "non_rd148_transition",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "Art. 31 comma 2"
+      },
+      "discriminant": "non_rd148_transition",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify non-RD148 treatment and implement. Collect a specific pytest node."
+    },
+    {
+      "id": "workplace_injury_permanent_inail_topup",
+      "institute": "workplace_injury",
+      "variant": "permanent_inail_topup",
+      "source": {
+        "document_id": "ccnl-tpl-2015",
+        "section": "All. 3 art. 2 comma 3"
+      },
+      "discriminant": "permanent_inail_topup",
+      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up INAIL to art. 1 sickness basis throughout certified injury. Collect a specific pytest node."
+    }
+  ]
 }
