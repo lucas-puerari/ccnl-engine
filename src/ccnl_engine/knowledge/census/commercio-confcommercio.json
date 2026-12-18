@@ -364,13 +364,13 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:contractual_funds",
       "calculation": "contractual_funds",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/health/test_run.py::test_one_calculation_feeds_every_step",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
       ],
-      "remediation": "Confirm the reading of Art. 110; Art. 178 against the linked scenarios for all"
+      "remediation": "Read against the text: art. 110 names For.Te. as the interprofessional fund the firm may join for the statutory 0.30% (L. 388/2000 art. 118), with no contractual amount; art. 178 favours training of the executive staff, with no amount. Neither posts to the pay; the linked tests cover the contractual funds that do (EBT, Fondo Est). Recheck when the text changes"
     },
     {
       "id": "contractual_funds_apprentice",
