@@ -10,6 +10,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -23,6 +25,8 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import EmploymentPeriod, Permanent
 from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 
 
 def test_agrifondo_takes_one_percent_each() -> None:

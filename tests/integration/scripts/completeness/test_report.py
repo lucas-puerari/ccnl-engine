@@ -400,6 +400,7 @@ def test_the_complete_ccnls() -> None:
         "multiservizi-anip",
         "noleggio-autobus-conducente-anav",
         "ooss-unsic-confsal",
+        "operai-agricoli-florovivaisti",
         "poste-italiane-k700",
         "pubblici-esercizi-fipe-angem",
         "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
