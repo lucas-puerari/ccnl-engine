@@ -172,9 +172,16 @@
       "discriminant": "professionalising_2012_yearly_pay",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at apprenticeship[0].periods (Matches 80/85/90/95 percent progression.): link a test that checks it against text 3, p. 6 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[0-0.80]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[11-0.80]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[12-0.85]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[24-0.90]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[35-0.90]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[36-0.95]"
+      ],
+      "remediation": "Recheck the linked tests against art. 9 of the apprenticeship agreement of 17 April 2012 (PDF p. 6) when the text changes"
     },
     {
       "id": "apprenticeship_professionalising_level_6",
