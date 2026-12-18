@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "f9b9860301eca9883ec33e434224f4df61d21ced756af871a5fc7eafdf6c59db",
+    "source_hash": "77796d644374ebcfb453346322d81cfbc2cc7bf8cf5683784486d03b0936e7b5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7752,6 +7752,49 @@
       }
     },
     "subsector_rules": {
+      "agenti_immobiliari": {
+        "leave_flexibility": {
+          "normal_weekly_hours": "40",
+          "bands": [
+            {
+              "up_to_hours": "44",
+              "minutes": "45"
+            },
+            {
+              "up_to_hours": "48",
+              "minutes": "70"
+            }
+          ],
+          "payout_months_after": 6,
+          "premium_band": "OT_DIURNO_FIMAA",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "528",
+              "section": "Protocollo aggiuntivo 4 - Agenti immobiliari FIMAA - Art. 5 - Flessibilità dell'orario",
+              "quote": "Ai lavoratori cui si applicherà il criterio previsto al punto 1) verrà riconosciuto un incremento del monte ore annuo dei permessi retribuiti di cui all’art.161 del CCNL Terziario pari a 45 (quarantacinque) minuti per ciascuna settimana di superamento dell’orario settimanale contrattuale."
+            },
+            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit up to 44 hours (point 1) and 70 minutes up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes for each week over the contractual hours; point 2, up to 48: 70 minutes), not by the hours of the week; no input states the regime, so the engine reads it from the hours worked, and a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-commercio-confcommercio-fimaa-flexibility"
+            }
+          }
+        }
+      },
       "sosta_parcheggi": {
         "standby_rules": {
           "bands": [
@@ -7861,7 +7904,445 @@
           }
         }
       }
-    }
+    },
+    "hire_cohorts": [
+      {
+        "hired_until": "1999-12-31",
+        "subsectors": [
+          "agenzie_scommesse"
+        ],
+        "seniority_increments": {
+          "cadence_months": 24,
+          "maximum_count": 6,
+          "amount_by_level": {
+            "1": {
+              "periods": [
+                {
+                  "valid_from": "1998-10-01",
+                  "valid_until": null,
+                  "value": "30.99"
+                }
+              ]
+            },
+            "2": {
+              "periods": [
+                {
+                  "valid_from": "1998-10-01",
+                  "valid_until": null,
+                  "value": "33.57"
+                }
+              ]
+            },
+            "3": {
+              "periods": [
+                {
+                  "valid_from": "1998-10-01",
+                  "valid_until": null,
+                  "value": "35.12"
+                }
+              ]
+            },
+            "4": {
+              "periods": [
+                {
+                  "valid_from": "1998-10-01",
+                  "valid_until": null,
+                  "value": "38.73"
+                }
+              ]
+            },
+            "5": {
+              "periods": [
+                {
+                  "valid_from": "1998-10-01",
+                  "valid_until": null,
+                  "value": "43.90"
+                }
+              ]
+            }
+          },
+          "on_promotion": {
+            "at_next_increment": false,
+            "kept_fixed": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "confcommercio-tds-2026",
+                  "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                  "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+                },
+                "page": "514",
+                "section": "Protocollo aggiuntivo 2 - Agenzie di scommesse - Art. 6 - Scatti di anzianità (art. 21 CCNL Agenzie Ippiche 10 gennaio 1996)",
+                "quote": "Il passaggio al livello superiore, come pure le eventuali variazioni in aumento del minimo contrattuale, nel corso del biennio intercorrente fra l’uno e l’altro aumento periodico non comportano, al momento della maturazione del successivo aumento, la rivalutazione degli aumenti periodici pregressi."
+              },
+              "transformation": "kept_fixed = true: the increments matured before a promotion keep the amount of the level they were matured at; only the later ones take the amount of the new level.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-19T09:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-19T09:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort"
+              }
+            }
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "514",
+              "section": "Protocollo aggiuntivo 2 - Agenzie di scommesse - Art. 6 - Scatti di anzianità (art. 21 CCNL Agenzie Ippiche 10 gennaio 1996)",
+              "quote": "Nei confronti del personale assunto antecedentemente al 1.1.2000 viene mantenuta la normativa di cui all’art. 21 del CCNL Agenzie Ippiche 10 gennaio 1996"
+            },
+            "transformation": "For the workers of an agenzia di scommesse hired before 1 January 2000, in place of art. 209, and in each month the better of the two: at most six biennial increments ('un massimo di sei aumenti biennali'), each from the first day of the month after the biennium; those matured after 1 October 1998 in fixed amounts by level, 1° 30.99, 2° 33.57, 3° 35.12, 4° 38.73, 5° 43.90 (the levels of protocol art. 1). An increment matured before 30 September 1998 is 5% of the minimo and contingenza of the level at its maturity, amounts of 1996-1998 the text does not print: the caller states those increments as SeniorityFact.earned (a hire before 1 October 1996). The workers hired from 1 January 2000 keep art. 209. Maintainer decision of 2026-12-19 (general criterion: worker-favourable reading): the protocol keeps the cohort's acquired treatment and has no clause lowering it below the general CCNL, so each month the run pays the higher of these increments and those of art. 209 for the months of service (31 December 1999 hire, January 2026: level 1 8 x 24.84 = 198.72 under art. 209 against 6 x 30.99 = 185.94, art. 209 applies; level 5 6 x 43.90 = 263.40 against 8 x 20.30 = 162.40, the protocol applies).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort"
+            }
+          }
+        },
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "net_basis": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "515",
+              "section": "Protocollo aggiuntivo 2 - Agenzie di scommesse - Art. 9 - Trattamento in caso di malattia o di infortunio non sul lavoro",
+              "quote": "Il personale assunto antecedentemente al 1.1.2000, con una anzianità di servizio superiore a 10 anni conserva il diritto, in caso di assenza per malattia o infortunio non sul lavoro, alla conservazione del posto fino ad un massimo di mesi 10 e alla corresponsione dell’intero trattamento economico"
+            },
+            "transformation": "For the workers of an agenzia di scommesse (EmployerProfile.subsector agenzie_scommesse) hired before 1 January 2000: every sick day is paid in full up to the comporto, carenza included and with no reduction from the third event of art. 187; where INPS pays an indemnity the employer tops it up to 100% of the net daily pay ('all'integrazione al 100% della retribuzione giornaliera netta': net_basis), past the INPS days it pays the whole. Comporto of ten months, 304 days (10 x 365 / 12, the months as calendar days as in protocol 1 art. 12), counted over the calendar year as art. 186 counts the general 180 days, the documented serious illness included. The seniority of more than ten years holds for every worker of the cohort from 1 January 2010, before the window of the text.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort"
+            }
+          },
+          "comporto_calendar_year": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 304,
+              "serious_comporto_days": 304,
+              "vertical_agreed_share": "0.5"
+            }
+          ],
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "includes_patron_saint": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "uiltucs-tu2019",
+                  "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+                  "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+                },
+                "page": "154, 182",
+                "section": "Art. 154 - Festività; Art. 191 - Festività",
+                "quote": "9) la solennità del Patrono del luogo ove si svolge il lavoro. [Art. 191] per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto ad un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 208."
+              },
+              "transformation": "For art. 154 weekday holidays during sickness, including the local patron saint when its date is stated, top up the INPS share to 100% of gross daily pay rather than the net-basis art. 187 target. Art. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-10T00:42:18Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-10T00:42:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-10-gpt-commercio-local-patron"
+              }
+            }
+          }
+        },
+        "annual_leave_days": "30",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "513",
+            "section": "Protocollo aggiuntivo 2 - Agenzie di scommesse - Art. 5 - Ferie",
+            "quote": "Nei confronti dei lavoratori assunti antecedentemente al 1.1.2000 che già usufruivano di un periodo di ferie di trenta giorni lavorativi verranno mantenute le condizioni di miglior favore."
+          },
+          "transformation": "The workers of an agenzia di scommesse (EmployerProfile.subsector agenzie_scommesse) hired on or before 31 December 1999 (EmploymentPeriod.started_on, else the start of the SeniorityFact) form the cohort of arts. 5, 6 and 9. Art. 5: thirty working days of ferie a year on the six-day week, in place of the twenty-six of the art. and of the CCNL. The clause keeps them to the workers who 'già usufruivano' of thirty days: no input states the ferie of 1999, and the worker-favourable reading gives them to the whole cohort. The workers hired from 1 January 2000 keep the twenty-six days the protocol and the CCNL share. The permits of art. 4 are those of the CCNL; the assegno ad personam of art. 4 is the caller's IndividualElement (row special_supplement_agenzie_scommesse).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T09:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort"
+          }
+        }
+      },
+      {
+        "hired_until": "1966-09-30",
+        "provinces": [
+          "IT-TS"
+        ],
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "net_basis": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "289",
+              "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punti 2 e 3",
+              "quote": "per i dipendenti da aziende commerciali operanti nella provincia di Trieste con anzianità di lavoro superiore a 10 anni alla data del 1° ottobre 1976, i datori di lavoro si impegnano al mantenimento del miglior trattamento in atto (50% della retribuzione dal 181° al 270° giorno di malattia)."
+            },
+            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 186 (180 days in the calendar year), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). A documented serious illness keeps the 100% of days 181 to 240 of art. 197 (serious_day_bands), then 50% to day 270: point 3 keeps a better treatment, never a worse one. The days are those of the illness (day_bands of the episode), so a later illness of the same year starts again at 100%: the worker-favourable side of the count of art. 186.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
+            }
+          },
+          "day_bands": [
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0.5"
+            }
+          ],
+          "serious_day_bands": [
+            {
+              "day_from": 181,
+              "day_until": 241,
+              "integration_rate": "1"
+            }
+          ],
+          "comporto_calendar_year": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 270,
+              "serious_comporto_days": 270,
+              "vertical_agreed_share": "0.5"
+            }
+          ],
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "includes_patron_saint": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "uiltucs-tu2019",
+                  "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+                  "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+                },
+                "page": "154, 182",
+                "section": "Art. 154 - Festività; Art. 191 - Festività",
+                "quote": "9) la solennità del Patrono del luogo ove si svolge il lavoro. [Art. 191] per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto ad un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 208."
+              },
+              "transformation": "For art. 154 weekday holidays during sickness, including the local patron saint when its date is stated, top up the INPS share to 100% of gross daily pay rather than the net-basis art. 187 target. Art. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-10T00:42:18Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-10T00:42:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-10-gpt-commercio-local-patron"
+              }
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "289",
+            "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punto 3",
+            "quote": "per i dipendenti da aziende commerciali operanti nella provincia di Trieste con anzianità di lavoro superiore a 10 anni alla data del 1° ottobre 1976"
+          },
+          "transformation": "The workers in the province of Trieste (PeriodFacts.work_province IT-TS) hired on or before 30 September 1966 (EmploymentPeriod.started_on, else the start of the SeniorityFact): more than ten years of service on 1 October 1976, and in service on that day.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T09:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
+          }
+        }
+      },
+      {
+        "hired_until": "1976-10-01",
+        "provinces": [
+          "IT-GO",
+          "IT-TS"
+        ],
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "net_basis": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "289",
+              "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punto 2",
+              "quote": "i datori di lavoro integreranno, per i lavoratori in servizio alla data del 1° ottobre 1976, l’indennità economica corrisposta dall’INPS, fino a raggiungere il 100% della retribuzione."
+            },
+            "transformation": "Every sick day up to the comporto of art. 186 (180 days in the calendar year, 240 for a documented serious illness) is topped up to 100% of the pay, in place of the bands of art. 187: the carenza included and with no reduction from the third event. '100% della retribuzione' with no word of net: the gross pay (net_basis false), the worker-favourable reading against the net of art. 187.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
+            }
+          },
+          "comporto_calendar_year": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 180,
+              "serious_comporto_days": 240,
+              "vertical_agreed_share": "0.5"
+            }
+          ],
+          "serious_day_bands": [
+            {
+              "day_from": 181,
+              "day_until": 241,
+              "integration_rate": "1"
+            }
+          ],
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "includes_patron_saint": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "uiltucs-tu2019",
+                  "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+                  "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+                },
+                "page": "154, 182",
+                "section": "Art. 154 - Festività; Art. 191 - Festività",
+                "quote": "9) la solennità del Patrono del luogo ove si svolge il lavoro. [Art. 191] per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto ad un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 208."
+              },
+              "transformation": "For art. 154 weekday holidays during sickness, including the local patron saint when its date is stated, top up the INPS share to 100% of gross daily pay rather than the net-basis art. 187 target. Art. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-10T00:42:18Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-10T00:42:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-10-gpt-commercio-local-patron"
+              }
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "289",
+            "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punto 2",
+            "quote": "i datori di lavoro integreranno, per i lavoratori in servizio alla data del 1° ottobre 1976, l’indennità economica corrisposta dall’INPS, fino a raggiungere il 100% della retribuzione."
+          },
+          "transformation": "The workers in the provinces of Trieste and Gorizia (PeriodFacts.work_province IT-TS or IT-GO) hired on or before 1 October 1976 (EmploymentPeriod.started_on, else the start of the SeniorityFact): in service on that day. Those hired later have 'integralmente le norme del contratto nazionale'. Point 1 (contributions at the statutory INPS rates) is the row inps_employer_trieste_gorizia.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T09:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "verified",
@@ -9024,6 +9505,76 @@
         ],
         "findings": [
           "Protocol 4 art. 3 (PDF p. 527): in localities of tourist interest, sea, lake, mountain and spa resorts, Sunday work takes 10% of the paga base conglobata of art. 216 for every hour worked, the compensatory rest standing; elsewhere the protocol sets no Sunday rule."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The workers of the agenzie di scommesse hired before 1 January 2000, protocol 2 arts. 5, 6 and 9 of the 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.hire_cohorts"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Art. 5 (PDF p. 513): 26 working days of ferie on the six-day week, the same as the CCNL; the workers hired before 1 January 2000 'che già usufruivano di un periodo di ferie di trenta giorni lavorativi' keep them: 30 days for the cohort, the worker-favourable reading (no input states the ferie of 1999).",
+          "Art. 6 (PDF p. 514): the hires from 1 January 2000 take art. 192 of the 2008 text (art. 209 of 2026); the earlier ones keep art. 21 of the CCNL Agenzie Ippiche 1996: six biennial increments, from the first day of the month after the biennium, those matured after 1 October 1998 of 30.99, 33.57, 35.12, 38.73 and 43.90 for levels 1 to 5, not revalued on a promotion. The increments matured before 30 September 1998 (5% of the minimo and contingenza of the time) are the caller's SeniorityFact.earned; a level the table does not price keeps art. 209.",
+          "Art. 9 (PDF p. 515): the cohort with more than ten years of service (all of it from 2010) keeps the job for ten months (304 days) and the whole pay, the INPS indemnity topped up to 100% of the net daily pay.",
+          "Art. 6 (PDF p. 514): the table of art. 21 of the CCNL Agenzie Ippiche 1996 replaces art. 209 for the cohort with no clause lowering the cohort below the general CCNL; maintainer decision of 2026-12-19 (general criterion: worker-favourable reading): each month the higher of the two is paid."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness of the workers in service on 1 October 1976 in the provinces of Trieste and Gorizia, Allegato 4 of the 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.hire_cohorts"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Allegato 4 point 2 (PDF p. 289): the employer tops the INPS indemnity up to 100% of the pay for the workers in service on 1 October 1976; those hired later have the national rules in full. Read as 100% of the gross pay on every day of the comporto of art. 190, carenza included.",
+          "Point 3: in the province of Trieste, with more than ten years of service on 1 October 1976 (hired by 30 September 1966), 50% of the pay from the 181st to the 270th day of sickness, the job kept for those days.",
+          "Point 1 (contributions at the statutory INPS rates) sets no rate of the CCNL: row inps_employer_trieste_gorizia.",
+          "A documented serious illness keeps the 100% of days 181 to 240 of art. 197 in both cohorts; in Trieste the 50% of point 3 runs on the days after them, to day 270."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-commercio-confcommercio-fimaa-flexibility",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The flexibility of the working week of the agenti immobiliari FIMAA, protocol 4 art. 5 of the 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Art. 5 (PDF pp. 528-529): a programme may raise the week to 44 hours (point 1) or 48 (point 2) for up to 24 weeks; each week over the 40 contractual hours adds 45 or 70 minutes to the paid permits of art. 161, the week paid as the contractual one; the hours not taken are paid with the overtime premium (art. 8: 15%) within the sixth month after the end of the programme.",
+          "The permit follows the regime of the programme, not the hours of the week; no input states the regime, so a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes instead of 70 (recorded in the transformation and in the census row)."
         ]
       }
     ],

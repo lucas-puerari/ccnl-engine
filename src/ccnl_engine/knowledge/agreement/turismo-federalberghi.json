@@ -490,6 +490,37 @@
           "7"
         ],
         "permanent_only": true,
+        "apprentices_permanent": true,
+        "fixed_term_opt_in": {
+          "initial_months_over": 3,
+          "idle_months_charged": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "turismo2024",
+                "title": "CCNL Turismo Federalberghi, Ipotesi di accordo 5 luglio 2024 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+                "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+              },
+              "page": "47",
+              "section": "Articolo 163 - Assistenza sanitaria integrativa",
+              "quote": "(3) E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta al datore di lavoro per iscritto all'atto dell'assunzione, assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto."
+            },
+            "transformation": "A fixed term whose initial term is longer than three months joins FAST when the worker names it in Employment.fund_opt_ins (the written request at the hiring), at the shares of a permanent worker; in the run of the end the worker is withheld the whole contribution (employer and worker shares) of each month of the calendar year after the month of the end, deductible like the worker share.",
+            "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end (worker-favourable: the fund does not cover the months before the hiring); the FAST regulation, not read, may set another year. Comma 2: apprentices enrolled from 1 July 2009 (apprentices_permanent). The 2024 ipotesi is a scan: quote read by OCR and checked on the page image.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2024-07-05",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices"
+            }
+          }
+        },
         "employer": {
           "monthly": {
             "periods": [
@@ -4882,7 +4913,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "9a4b36345d9f3864b4de56a4db0634d754cc6ee390f1371faadebedaf5b70f95",
+    "source_hash": "c86397cda34b4527257ce752ca7d49124dde611c9a708a522ebdf58cb47c904c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5282,26 +5313,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-turismo-2010",
-            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+            "document_id": "ccnl-turismo-2014-01-18",
+            "title": "Ipotesi di accordo 18 gennaio 2014 per il rinnovo del CCNL Turismo, versione guida (Federalberghi)",
             "kind": "associazione",
-            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
-            "published_on": "2010-02-20",
-            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
           },
-          "page": "120",
-          "section": "Parte generale, Titolo V, Art. 123 - Riposi compensativi",
-          "quote": "(1) Le prestazioni lavorative straordinarie eccedenti il normale orario di lavoro settimanale potranno dare luogo, per i lavoratori stagionali, anziché al trattamento economico di cui all'articolo 122, al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine che in tal caso deve intendersi automaticamente prorogato. [...] (3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto. (5) Il dipendente che non intenda avvalersi di quanto previsto dal presente articolo è tenuto a darne comunicazione scritta al datore di lavoro all'atto dell'assunzione."
+          "page": "15-16",
+          "section": "Titolo V, Capo III, Art. 114 bis - Orario medio in regime di flessibilità, comma 5",
+          "quote": "(5) Al fine di perseguire l'obiettivo di prolungare la durata dei rapporti di lavoro fino ed oltre le 13 settimane, per i lavoratori stagionali nonché per i lavoratori assunti con contratto a tempo determinato (con esclusione dei contratti stipulati per ragioni sostitutive e dei contratti a termine di durata superiore a 12 mesi), le compensazioni di cui ai commi precedenti potranno avvenire lungo tutto l'arco del rapporto di lavoro. Il contratto individuale potrà consentire che la data esatta di scadenza sia determinata tenendo conto di eventuali riposi compensativi di cui al comma 4 del presente articolo e di eventuali permessi di cui all'articolo 111 non goduti. In tal caso, in luogo del trattamento di cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto di legge e contrattuale."
         },
-        "transformation": "The overtime a seasonal (fixed-term) worker rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 122, hour and premium (overtime_bank_share 0); the bank is for fixed-term workers only (overtime_bank_fixed_term_only). The rest is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. The ratei of the 13th, 14th and ferie of the part month already go by 26ths in this CCNL (arts. 160-161 as renewed in 2024, art. 225), as c. 3 asks; the TFR keeps its own rule (c. 4). A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by art. 122.",
+        "transformation": "The overtime a seasonal or fixed-term worker rests at the term (OvertimeEvent.banked) pays nothing in the month: under the individual contract's clause the rest replaces the treatment of art. 122 and of c. 4, hour and premium (overtime_bank_share 0); the bank is for fixed-term workers only (overtime_bank_fixed_term_only). The clause is opt-in by the individual contract ('Il contratto individuale potrà consentire'): an overtime hour not banked is paid by art. 122, the engine's default; a banked hour and a last day past FixedTerm.term_ends_on are the caller stating the clause. Unused art. 111 permits absorbed by the extension are recorded by the caller as taken (LeaveTakenEvent), so they are not paid twice. The CCNL excludes substitution contracts and terms over 12 months, and c. 9 limits the article to hotels, open-air complexes, ports and mountain huts: the caller states the clause only where it applies.",
         "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "method": "manual",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2014-01-18",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T10:00:00Z",
+          "verified_at": "2026-12-19T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-19-ai-turismo-federalberghi-seasonal-compensatory-rest"
+          "review_id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis"
         }
       },
       "overtime_bank_fixed_term_only": true,
@@ -5481,7 +5512,68 @@
             }
           }
         }
-      ]
+      ],
+      "elastic_allowance": {
+        "minimum_yearly": "120",
+        "band_rates": {
+          "OT_CLAUSOLA_FLESSIBILE": "0",
+          "OT_CLAUSOLA_ELASTICA": "0.30"
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "99",
+            "section": "Articolo 76 - Modalità applicative",
+            "quote": "(2) In alternativa alle maggiorazioni dell'1,5% previste dai precedenti articoli 74 e 75, a fronte dell'applicazione di clausole flessibili e/o elastiche le parti interessate possono concordare un'indennità annuale in ogni caso pari ad almeno 120 euro non cumulabili, da corrispondere per quote mensili."
+          },
+          "transformation": "With the allowance agreed (Employment.elastic_clause_allowance, at least 120 EUR a year) the run pays a twelfth of it every month, whole whatever the part-time hours and not on the 13th and 14th ('per quote mensili'), and the 1.5% leaves the clause bands: the flexible band of art. 74 c. 3 goes from 1.5% to 0, the elastic band of art. 75 c. 2 from 31.5% '(30% + 1,5%)' to 30%. One allowance for both clauses ('non cumulabili').",
+          "note": "Read for the worker: art. 76 c. 1 keeps out of every other institute the maggiorazioni, not the allowance, which therefore enters the TFR base (art. 2120 c.c.). The 30% of art. 75 is not replaced: the clause names only 'le maggiorazioni dell'1,5%'. Quote read on the page image.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2010-02-20",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-turismo-federalberghi-elastic-allowance"
+          }
+        }
+      },
+      "rest_extension_ratei_only": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2014-01-18",
+            "title": "Ipotesi di accordo 18 gennaio 2014 per il rinnovo del CCNL Turismo, versione guida (Federalberghi)",
+            "kind": "associazione",
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "15-16",
+          "section": "Titolo V, Capo III, Art. 114 bis - Orario medio in regime di flessibilità, comma 5",
+          "quote": "(5) Al fine di perseguire l'obiettivo di prolungare la durata dei rapporti di lavoro fino ed oltre le 13 settimane, per i lavoratori stagionali nonché per i lavoratori assunti con contratto a tempo determinato (con esclusione dei contratti stipulati per ragioni sostitutive e dei contratti a termine di durata superiore a 12 mesi), le compensazioni di cui ai commi precedenti potranno avvenire lungo tutto l'arco del rapporto di lavoro. Il contratto individuale potrà consentire che la data esatta di scadenza sia determinata tenendo conto di eventuali riposi compensativi di cui al comma 4 del presente articolo e di eventuali permessi di cui all'articolo 111 non goduti. In tal caso, in luogo del trattamento di cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto di legge e contrattuale."
+        },
+        "transformation": "A fixed term ended past its agreed term is extended by the rest: the days of the extension are paid as ordinary pay (INPS and IRPEF bases unchanged, the CCNL sets only the TFR base, art. 2120 c. 2 c.c.) and accrue the ferie, the 13th and the 14th by 26ths, but neither the permits of art. 111 (suspended on the extension days) nor the TFR: the TFR base of the run leaves out the ordinary pay of the extension days and the share of the 13th, 14th and ferie settled on them.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2014-01-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -6443,6 +6535,36 @@
       },
       "reference": "january",
       "payments": 14
+    },
+    "paid_training": {
+      "apprentices_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-apprendistato-2012",
+            "title": "Accordo per la disciplina contrattuale dell’apprendistato nel settore Turismo, 17 aprile 2012",
+            "kind": "amministrazione",
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "published_on": "2012-04-17",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          "page": "4",
+          "section": "Articolo 6 - Modalità di erogazione della formazione aziendale",
+          "quote": "(3) L'attività formativa può svolgersi anche al di fuori dell'orario di apertura al pubblico. Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro."
+        },
+        "transformation": "The apprentice's training hours outside the shift (TrainingHoursEvent) are paid at the apprentice's hourly base, the reduced pay of the run over the divisor 172, with no premium: ordinary pay, not overtime, out of every limit of the working time.",
+        "note": "The accord of 17 April 2012 restates art. 59 c. 5 of the CCNL of 20 February 2010 (p. 92) with the same words.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2012-04-17",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-turismo-federalberghi-paid-training"
+        }
+      }
     }
   },
   "verification": {
@@ -7120,9 +7242,160 @@
         "findings": [
           "Art. 123 (p. 120), read on the page text: a seasonal worker's overtime may be rested for an equal time at the term in place of the economic treatment of art. 122, the term extended by it; the ratei of the part month go by 26ths, the TFR excluded from that criterion; a written opt-out at hire keeps the pay."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-entry-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The entry pay of a permanent hire without experience past the apprenticeship age, art. 95",
+        "independence": "same_process",
+        "checked": [
+          "entry_pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 95 c. 1 (p. 107), read on the page image: a permanent hire without specific experience in the comparto, too old for the apprenticeship, is paid for twelve months the pay of the level below the one of classification. The renewals of 18 January 2014 and 5 July 2024 do not replace art. 95."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "FAST enrolment of apprentices and of fixed terms on request, art. 163 cc. 2-3 of the ipotesi 5 luglio 2024",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds.fast.apprentices_permanent",
+          "parameters.health_funds.fast.fixed_term_opt_in"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Art. 163 c. 2 (p. 47): 'A decorrere dal 1° luglio 2009, devono essere iscritti al fondo anche i lavoratori dipendenti assunti con contratto di apprendistato': the fund was permanent_only without apprentices, so an apprentice paid no FAST; corrected with apprentices_permanent.",
+          "Art. 163 c. 3 (p. 47): a fixed term of initial length over three months may join on a written request at the hiring, the worker bearing the whole charge of the months of the year not worked, withheld from the final pay."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-elastic-allowance",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The yearly allowance agreed in place of the premiums of the flexible and elastic clauses, art. 76 c. 2",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.elastic_allowance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 76 c. 2 (p. 99), read on the page image: in place of the 1.5% premiums of arts. 74 and 75 the parties may agree a yearly allowance of at least 120 EUR, not cumulable, paid in monthly quotas. Art. 75 c. 2 (pp. 98-99) prices the elastic hours at 31.5% '(30% + 1,5%)': only the 1.5% is replaced."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-paid-training",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The apprentice's training outside the shift, accord of 17 April 2012 art. 6 c. 3 and CCNL 2010 art. 59 c. 5",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.paid_training"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Accord of 17 April 2012 art. 6 c. 3 (p. 4) and CCNL 2010 art. 59 c. 5 (p. 92, page image): training held outside the shift is paid and does not count in the working time. No rate is set: the ordinary hourly pay of the apprentice, no premium."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The compensatory rest of a seasonal or fixed-term worker at the term and the extension it brings, art. 114 bis c. 5 of the 2014 renewal",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_fixed_term_only",
+          "work_rules.time_supplements.rest_extension_ratei_only"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          }
+        ],
+        "findings": [
+          "Art. 114 bis c. 12 (p. 17: 'Il comma 8 dell'articolo 114 nonché gli articoli 115 e 123 del CCNL Turismo 20 febbraio 2010 sono abrogati') abrogated art. 123, on which the rest was sourced: re-sourced on art. 114 bis c. 5 (pp. 15-16).",
+          "C. 5 makes the extension opt-in by the individual contract (no written opt-out at hire as in art. 123 c. 5) and counts the longer duration 'ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto': the TFR no longer accrues on the extension, nor do the permits of art. 111."
+        ]
       }
     ],
     "owner": "maintainer",
     "review_due": "2027-04-30"
+  },
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 12,
+        "levels_below": 1
+      }
+    ],
+    "excluded_levels": [],
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-turismo-2010",
+          "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+          "kind": "associazione",
+          "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+          "published_on": "2010-02-20",
+          "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+        },
+        "page": "107",
+        "section": "Articolo 95 - Contratto di inserimento",
+        "quote": "In caso di assunzione a tempo indeterminato di lavoratori privi di specifica esperienza lavorativa nel comparto, qualora in ragione dell'età non trovino applicazione le disposizioni concernenti il contratto di apprendistato, si applica per un periodo di dodici mesi il trattamento retributivo previsto per il livello inferiore a quello di inquadramento."
+      },
+      "transformation": "One level below for the twelve months from the hire, then the level; the lowest level (7) has no level below and keeps its own pay.",
+      "note": "Only for a permanent hire without specific experience in the comparto and past the apprenticeship age (comma 1), a fact the caller states with Permanent.entry_pay. The capo is titled 'Contratto di inserimento' (abolished by L. 92/2012 from 2013), but comma 1 is a permanent hire, not that contract: read as in force, not replaced by the 2014 and 2024 renewals. Quote read on the OCR of the scan and checked on the page image.",
+      "extraction": {
+        "method": "manual",
+        "extraction_timestamp": "2026-12-19T00:00:00Z",
+        "effective_from": "2010-02-20",
+        "verified_by": "claude-opus-5-5",
+        "verified_at": "2026-12-19T00:00:00Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-19-ai-turismo-federalberghi-entry-pay"
+      }
+    }
   }
 }

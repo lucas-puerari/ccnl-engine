@@ -1,0 +1,217 @@
+"""The rules of the hire cohort of the run, and the issue of an unplaced worker."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.agreement.cohort.rules import cohort_issue, cohort_of, with_cohorts
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.run.types import PeriodId
+from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+_CCNL = load_ccnl("commercio-confcommercio")
+_PERIOD = PeriodId(2026, 3)
+_WORK = _CCNL.work_rules
+assert _WORK is not None
+_LEAVE = _WORK.leave_rules
+_SICKNESS = _WORK.sickness_rules
+_BETTING, _TRIESTE, _TRIESTE_GORIZIA = _WORK.hire_cohorts
+
+
+def _request(
+    hired: date | None,
+    subsector: str | None = None,
+    province: str | None = None,
+    level_code: str = "5",
+    *,
+    seniority: SeniorityFact | None = None,
+) -> PeriodCalculationRequest:
+    return cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            employment_period=None if hired is None else EmploymentPeriod(hired, None),
+            seniority=seniority,
+            employer=SimpleNamespace(subsector=subsector),
+            work_province=province,
+            level_code=level_code,
+        ),
+    )
+
+
+def _with_cohorts(ccnl: CCNL, *cohorts: object) -> CCNL:
+    assert ccnl.work_rules is not None
+    work = ccnl.work_rules.model_copy(update={"hire_cohorts": cohorts})
+    return ccnl.model_copy(update={"work_rules": work})
+
+
+def _ctx(ccnl: CCNL, request: PeriodCalculationRequest) -> RunContext:
+    return cast(
+        "RunContext",
+        SimpleNamespace(request=request, contract=SimpleNamespace(ccnl=ccnl)),
+    )
+
+
+def test_the_first_cohort_the_worker_is_in() -> None:
+    """A stated fact rules a cohort out; an unstated one places in none."""
+    assert cohort_of(_CCNL, _request(date(1999, 1, 1), "agenzie_scommesse")) is (
+        _BETTING
+    )
+    assert cohort_of(_CCNL, _request(date(1960, 1, 1), None, "IT-TS")) is _TRIESTE
+    assert cohort_of(_CCNL, _request(date(1960, 1, 1), None, "IT-GO")) is (
+        _TRIESTE_GORIZIA
+    )
+    assert cohort_of(_CCNL, _request(None, "agenzie_scommesse")) is None
+    assert cohort_of(_CCNL, _request(date(2001, 1, 1), "agenzie_scommesse")) is None
+    assert cohort_of(_CCNL.model_copy(update={"work_rules": None}), _request(None)) is (
+        None
+    )
+
+
+def test_the_betting_cohort_replaces_three_rules() -> None:
+    """Sickness, thirty days of ferie and the increments of level 5."""
+    ccnl = with_cohorts(_CCNL, _request(date(1999, 1, 1), "agenzie_scommesse"), _PERIOD)
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+
+    assert work.sickness_rules is _BETTING.sickness_rules
+    assert work.leave_rules.default_annual_days == Decimal(30)
+    assert [t.annual_days for t in work.leave_rules.entitlement_tiers] == [Decimal(30)]
+    assert ccnl.parameters.seniority_increments is _BETTING.seniority_increments
+
+
+def test_a_level_the_cohort_does_not_price_keeps_the_increments() -> None:
+    """Level 6 is not in the table of art. 21."""
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", level_code="6")
+    ccnl = with_cohorts(_CCNL, request, _PERIOD)
+
+    assert ccnl.parameters.seniority_increments == _CCNL.parameters.seniority_increments
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.sickness_rules is _BETTING.sickness_rules
+
+
+@pytest.mark.parametrize(
+    ("level_code", "own"), [("5", True), ("1", False)], ids=["level-5", "level-1"]
+)
+def test_the_cohort_increments_only_when_they_pay_more(
+    level_code: str, *, own: bool
+) -> None:
+    """26 years: level 5 6 x 43.90 > 8 x 20.30; level 1 6 x 30.99 < 8 x 24.84."""
+    hired = date(1999, 12, 31)
+    fact = SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS)
+    request = _request(
+        hired, "agenzie_scommesse", level_code=level_code, seniority=fact
+    )
+    ccnl = with_cohorts(_CCNL, request, PeriodId(2026, 1))
+
+    expected = (
+        _BETTING.seniority_increments if own else _CCNL.parameters.seniority_increments
+    )
+    assert ccnl.parameters.seniority_increments == expected
+
+
+def test_a_cohort_keeps_the_rules_it_does_not_set() -> None:
+    """Trieste and Gorizia set the sickness only."""
+    ccnl = with_cohorts(_CCNL, _request(date(1970, 1, 1), None, "IT-GO"), _PERIOD)
+    work = ccnl.work_rules
+    assert work is not None
+
+    assert work.sickness_rules is _TRIESTE_GORIZIA.sickness_rules
+    assert work.leave_rules == _LEAVE
+    assert ccnl.parameters == _CCNL.parameters
+
+
+def test_days_of_ferie_without_leave_rules_change_nothing() -> None:
+    """A CCNL without leave rules gets none from a cohort."""
+    assert _CCNL.work_rules is not None
+    bare = _CCNL.model_copy(
+        update={"work_rules": _CCNL.work_rules.model_copy(update={"leave_rules": None})}
+    )
+    ccnl = with_cohorts(bare, _request(date(1999, 1, 1), "agenzie_scommesse"), _PERIOD)
+
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.leave_rules is None
+
+
+def test_outside_every_cohort_the_ccnl_is_kept() -> None:
+    """A worker hired in 2010 keeps the rules of the CCNL."""
+    ccnl = with_cohorts(_CCNL, _request(date(2010, 1, 1), "agenzie_scommesse"), _PERIOD)
+
+    assert ccnl == _CCNL
+
+
+@pytest.mark.parametrize(
+    ("request_", "fact"),
+    [
+        (_request(None, "agenzie_scommesse"), "seniority"),
+        (_request(date(1970, 1, 1)), "work_province"),
+    ],
+    ids=["hire-date", "province"],
+)
+def test_the_fact_a_cohort_misses(
+    request_: PeriodCalculationRequest, fact: str
+) -> None:
+    """An incomplete issue naming the hire date or the province of work."""
+    issue = cohort_issue(_ctx(_CCNL, request_))
+
+    assert issue is not None
+    assert (issue.code, issue.status, issue.fact) == (
+        "hire_cohort_unknown",
+        CalculationStatus.INCOMPLETE,
+        fact,
+    )
+    assert issue.capability == ("seniority" if fact == "seniority" else "sickness")
+
+
+@pytest.mark.parametrize(
+    "request_",
+    [
+        _request(date(1999, 1, 1), "agenzie_scommesse"),
+        _request(date(2010, 1, 1)),
+        _request(None),
+        _request(date(1970, 1, 1), None, "IT-RM"),
+    ],
+    ids=["in-a-cohort", "hired-later", "nothing-stated", "another-province"],
+)
+def test_no_issue_once_the_worker_is_placed(request_: PeriodCalculationRequest) -> None:
+    """In a cohort, or ruled out of every one by a stated fact."""
+    assert cohort_issue(_ctx(_CCNL, request_)) is None
+
+
+def test_no_issue_without_work_rules_or_cohorts() -> None:
+    """A CCNL with no cohort places every worker."""
+    request = _request(None, "agenzie_scommesse")
+
+    assert cohort_issue(_ctx(_with_cohorts(_CCNL), request)) is None
+    assert (
+        cohort_issue(_ctx(_CCNL.model_copy(update={"work_rules": None}), request))
+        is None
+    )
+
+
+def test_a_cohort_without_sickness_rules_keeps_the_ccnl_ones() -> None:
+    """Only the rules a cohort sets replace the CCNL's."""
+    ferie_only = _BETTING.model_copy(
+        update={"sickness_rules": None, "seniority_increments": None}
+    )
+    request = _request(date(1999, 1, 1), "agenzie_scommesse")
+    ccnl = with_cohorts(_with_cohorts(_CCNL, ferie_only), request, _PERIOD)
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+
+    assert work.sickness_rules == _SICKNESS
+    assert work.leave_rules.default_annual_days == Decimal(30)
+    assert ccnl.parameters.seniority_increments == _CCNL.parameters.seniority_increments

@@ -190,10 +190,10 @@ def _base(
         (
             "logistica-trasporto-confetra-viaggiante",
             _OP,
-            "L110",
-            "L116",
+            "B3",
+            "C3",
             3,
-            ("1646.32", "1735.19", "1682.68"),
+            ("2010.37", "2021.61", "2014.96"),
         ),
         (
             "terziario-confesercenti",

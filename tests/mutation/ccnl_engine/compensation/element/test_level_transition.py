@@ -73,11 +73,14 @@ def test_twelve_month_promotion_and_missing_start() -> None:
             "RunContext",
             SimpleNamespace(
                 contract=SimpleNamespace(
+                    ccnl=ccnl,
                     level=ccnl.level_by_code(level),
                     tctx=SimpleNamespace(competence=month),
                 ),
                 request=SimpleNamespace(
-                    level_started_on=None, contract_type=Permanent()
+                    level_started_on=None,
+                    contract_type=Permanent(),
+                    employment_period=None,
                 ),
             ),
         )

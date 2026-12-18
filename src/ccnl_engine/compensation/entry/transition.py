@@ -5,6 +5,11 @@ from datetime import date
 from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.entry.service import Absences, past_service
+from ccnl_engine.compensation.entry.step.rules import (
+    chain_entry,
+    months_later,
+    steps_on_months,
+)
 from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
@@ -146,12 +151,58 @@ def transitioned_level(
                 feature="base_salary",
             )
         wait = matching[-1].after_months
+    if started_on is None and hired_on is not None and chain_entry(ccnl, level):
+        started_on = hired_on
     if wait is None or started_on is None:
         return level  # The missing-fact issue blocks the provisional minimum.
+    return _waited_level(
+        ccnl,
+        (level, target, wait),
+        contract_type,
+        as_of,
+        started_on,
+        hired_on=hired_on,
+        absent=absent,
+    )
+
+
+def _waited_level(
+    ccnl: CCNL,
+    entry: tuple[Level, str, int],
+    contract_type: object,
+    as_of: date,
+    started_on: date,
+    *,
+    hired_on: date | None,
+    absent: Absences | None,
+) -> Level:
+    """Return the target level once ``wait`` months on the level are past.
+
+    A chain of steps (Logistica art. 6, riders: parametro 110, "trascorsi 6
+    mesi" 116, "trascorsi ulteriori 9 mesi" 119) runs each next step from
+    the day the previous one was reached.
+
+    Returns:
+        The level of the month: the entry one, the target or a later step.
+    """
+    level, target, wait = entry
     elapsed = SeniorityFact.since(
         started_on, SenioritySource.EMPLOYER_RECORDS
     ).months_in_month(as_of.year, as_of.month)
-    return ccnl.level_by_code(target) if elapsed >= wait else level
+    if elapsed < wait:
+        return level
+    reached = ccnl.level_by_code(target)
+    if not steps_on_months(reached):
+        return reached
+    return transitioned_level(
+        ccnl,
+        reached,
+        contract_type,
+        as_of,
+        months_later(started_on, wait),
+        hired_on=hired_on,
+        absent=absent,
+    )
 
 
 def _service_level(

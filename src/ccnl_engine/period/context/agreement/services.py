@@ -5,10 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.agreement.cohort.rules import with_cohorts
 from ccnl_engine.catalog.level.rules import level_in_force
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
-from ccnl_engine.compensation.cohort.rules import with_hire_cohort
 from ccnl_engine.compensation.entry.absences import known_absences
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import (
@@ -127,7 +127,7 @@ def load_contract(
     """
     period_id = request.period_id
     base = week.with_level_divisor(
-        resolve_ccnl(repo, request.ccnl_id), request.level_code
+        resolve_ccnl(repo, request.ccnl_id), request.level_code, request.category
     )
     ccnl = with_rota(
         week.with_week_days(
@@ -157,9 +157,7 @@ def load_contract(
         ccnl, _category(ccnl, request), request.contract_type, request.level_code
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
-    ccnl = with_hire_cohort(
-        ccnl, request.employment_period, request.seniority, period_id
-    )
+    ccnl = with_cohorts(ccnl, request, period_id)
     ccnl = with_all_inclusive_rate(
         with_fixed_term_pay(ccnl, _category(ccnl, request), request.contract_type),
         request.roles,

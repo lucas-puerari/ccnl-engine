@@ -98,6 +98,7 @@ def test_legacy_section_holiday_in_sickness(
             assert blockers[0].capability == "sickness"
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_injury_holiday_uses_same_employer_condition() -> None:
     """For May 1, the injury target is 100%; without the fact it is absent."""
     contract = load_ccnl("logistica-trasporto-confetra")
