@@ -1183,9 +1183,27 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_horizontal_comporto_is_180_days"
+      ],
+      "remediation": "Recheck the linked tests against arts. 88-90 (PDF p. 94) when the text changes; the vertical and mixed part time is sickness_part_time_vertical"
+    },
+    {
+      "id": "sickness_part_time_vertical",
+      "institute": "sickness",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 89 (PDF p. 94)"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 89; Art. 103 and confirm the reading for part time"
+      "remediation": "Art. 89: in a vertical or mixed part time the post is kept for at most half the working days agreed in the calendar year. The engine applies the 180 calendar days of art. 190: it should count the agreed days from WorkPattern and the sick working days against half of them"
     },
     {
       "id": "sickness_patologie_gravi",
@@ -2050,9 +2068,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 89 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
+      ],
+      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the injury comporto of 180 days (art. 192, dichiarazione a verbale) is not modelled for any worker"
     }
   ]
 }
