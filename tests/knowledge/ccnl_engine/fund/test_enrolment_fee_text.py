@@ -8,6 +8,11 @@
 - Commercio art. 107 (2026 text, PDF p. 103): Qu.A.S., 247.90 EUR "da
   corrispondere una sola volta all'atto dell'iscrizione", 38 more from
   2009: 285.90 on top of 390 / 12 = 32.50; the worker 56 / 12 = 4.67.
+- Turismo Federalberghi art. 163 c. 5 (ipotesi 5 luglio 2024, p. 47): FAST,
+  "All'atto dell'iscrizione è dovuta al fondo una quota costitutiva una
+  tantum. A decorrere dal 1° luglio 2014, tale quota è pari a euro 15,00
+  per ciascun lavoratore iscritto, a carico del datore di lavoro", on top of
+  the 10 EUR of the month (c. 6); the worker pays 2.
 """
 
 from __future__ import annotations
@@ -36,6 +41,7 @@ from ccnl_engine.inputs import (
 
 _FIPE = "pubblici-esercizi-fipe-angem"
 _COMMERCIO = "commercio-confcommercio"
+_TURISMO = "turismo-federalberghi"
 
 
 def _employer_share(
@@ -106,3 +112,17 @@ def test_the_quas_fee_of_art_107() -> None:
         "solidarity": Decimal("31.84"),
         "emp": Decimal("4.67"),
     }
+
+
+@pytest.mark.census("turismo-federalberghi")
+@pytest.mark.parametrize(
+    ("hired", "employer"),
+    [(date(2026, 6, 1), Decimal("25.00")), (date(2026, 5, 4), Decimal("10.00"))],
+    ids=["hired-in-june", "hired-before"],
+)
+def test_the_fast_fee_of_art_163(hired: date, employer: Decimal) -> None:
+    """15 EUR on top of the 10 of the month, in the month of hiring only."""
+    shares = _employer_share(_TURISMO, "4", hired, "fast")
+
+    assert shares["er"] == employer
+    assert shares["emp"] == Decimal("2.00")
