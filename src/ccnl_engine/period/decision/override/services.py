@@ -34,6 +34,7 @@ from ccnl_engine.event.facade import (
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
+    BoardTakenEvent,
     BonusEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
@@ -139,6 +140,11 @@ _RULES: dict[type, _CallerRule] = {
     TerminationTFREvent: _CallerRule(
         "termination_tfr", CALLER_OVERRIDE, ("amount", "separate_tax_rate")
     ),
+    BoardTakenEvent: _CallerRule(
+        "board_price",
+        CALLER_SUPPLIED_AMOUNT,
+        ("meal_price", "breakfast_price", "overnight_price"),
+    ),
 }
 
 #: Capabilities whose amounts can rest on a caller value that stands in for
@@ -186,6 +192,9 @@ def _amount(event: WorkEvent) -> Decimal | None:
         return event.employee_amount + event.employer_amount
     if isinstance(event, TravelAllowanceEvent):
         return money((event.daily_amount or Decimal(0)) * event.days)
+    if isinstance(event, BoardTakenEvent):
+        stated = (price * count for _, count, price in event.taken() if price)
+        return money(sum(stated, Decimal(0)))
     if isinstance(event, _CASH_EVENTS):
         return _standard_event_gross(event)
     if isinstance(

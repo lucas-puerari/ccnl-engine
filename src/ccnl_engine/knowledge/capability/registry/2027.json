@@ -310,6 +310,17 @@
       "description": "Una tantum contrattuale (rate per livello del CCNL, in proporzione al servizio)"
     },
     {
+      "feature": "board_price",
+      "layer": "net",
+      "implementation": "caller_supplied",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Prezzo del vitto e dell'alloggio forniti dal datore e trattenuto sul netto (CCNL Turismo Allegato 1 lett. d, FIPE Allegato C): non valutabile ai fini contrattuali ed assicurativi"
+    },
+    {
       "feature": "personal_withholdings",
       "layer": "net",
       "implementation": "native",

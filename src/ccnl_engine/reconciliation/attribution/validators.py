@@ -161,6 +161,7 @@ ACCOUNT_CAPABILITIES: dict[AccountKind, frozenset[str]] = {
     AccountKind.PERSONAL_WITHHOLDINGS: frozenset({
         "personal_withholdings",
         "termination_notice",
+        "board_price",
     }),
 }
 
