@@ -122,9 +122,13 @@
       "discriminant": "drivers_2025_2026_2027 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-viaggiante-C3]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-viaggiante-F2]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-viaggiante-I110]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "base_salary_drivers_june_2027",
@@ -137,9 +141,12 @@
       "discriminant": "drivers_june_2027 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-viaggiante-B3]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_minimo_and_epa_of_each_tranche[logistica-trasporto-confetra-viaggiante-L119]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "base_salary_edr_2011",
@@ -152,9 +159,11 @@
       "discriminant": "edr_2011 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "base_salary_edr_2021",
@@ -167,9 +176,11 @@
       "discriminant": "edr_2021 (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2021[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
       "id": "base_salary_fixed_term_overrun",
