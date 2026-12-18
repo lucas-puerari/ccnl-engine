@@ -93,6 +93,7 @@ def test_a_week_without_a_divisor_is_not_derived(ccnl_id: str, level: str) -> No
         _overtime(ccnl_id, level, 38)
 
 
+@pytest.mark.census("impianti-sportivi-sport")
 @pytest.mark.parametrize(("week", "divisor"), [(40, 173), (45, 195)])
 def test_the_sport_ccnl_divides_by_173_or_195(week: int, divisor: int) -> None:
     """Impianti sportivi Art. 120 (CCNL 2024-2026, p. 90): 173 for 40, 195 for 45."""

@@ -23,6 +23,8 @@ from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
 from ccnl_engine.working_time.overtime.weekly import TierPosition, weekly_rate
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
+pytestmark = pytest.mark.census("impianti-sportivi-sport")
+
 
 def test_week_crossing_48_hours() -> None:
     """After 40h, 8h x EUR 10 x 1.15 + 2h x EUR 10 x 1.20 = EUR 116.
