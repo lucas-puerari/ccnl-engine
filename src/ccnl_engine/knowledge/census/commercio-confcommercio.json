@@ -19,7 +19,7 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[1-68.61]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]"
       ],
-      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. Open: the fine of art. 242 point 3 (up to 4 hours of pay), which has no input yet, and the military recall of art. 182 (pay imputed to the TFR base)"
+      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. Open: the fine of art. 242 point 3 (up to 4 hours of pay), which has no input yet and waits for the maintainer decision on its IRPEF treatment, and the military recall of art. 182 (pay imputed to the TFR base)"
     },
     {
       "id": "absence_operatori_vendita",
@@ -1882,9 +1882,13 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 48; Art. 49; Art. 50; Art. 52; Art. 54; Art. 63; Art. 64; Art. 65; Art. 69; Art. 70; Allegato 25; Allegato apprendi and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_tracks_of_arts_54_and_65",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_category_text.py::test_the_tabella_b_tracks_of_art_69",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_category_text.py::test_the_first_level_pay_of_art_70"
+      ],
+      "remediation": "Recheck the linked tests against arts. 54, 65, 69 and 70 when the text changes; arts. 48-50, 52 and 63-64 set who may be hired as an apprentice and do not change the payslip"
     },
     {
       "id": "worker_category_distribuzione_farmaco",
