@@ -932,9 +932,11 @@
       "discriminant": "hotel_partial_month",
       "rule": "parameters.accrual_rule",
       "calculation": "leave_accrual",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify all 26ths including mid-month absence and termination. Candidate tests (unmarked): test_turismo_oracle_accrual_balance_and_payout"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_partial_month_text.py::test_a_partial_month_accrues_in_twenty_sixths"
+      ],
+      "remediation": "Recheck the linked full-year test against art. 225 c. 1 (2010 text, PDF p. 183) when the text changes"
     },
     {
       "id": "legacy_seniority_award_pre_1986_cohort",

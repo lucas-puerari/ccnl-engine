@@ -20,13 +20,13 @@ from __future__ import annotations
 
 import calendar
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.extra_month.models import cumulated_rateos
+from ccnl_engine.leave.accrual.credit.rules import month_credit
 from ccnl_engine.leave.accrual.ramp import ramp_factor
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
+from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -39,6 +39,7 @@ __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
 
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
+_SUNDAY = 6
 
 
 @dataclass(frozen=True)
@@ -51,11 +52,14 @@ class MonthService:
         days: Calendar days of the month.
         known: Whether every absence of the month states its effect on the
             accrual.
+        working: Days from Monday to Saturday among the ``served`` ones, the
+            days worked counted in twenty-sixths.
     """
 
     served: int
     days: int
     known: bool = True
+    working: int = 0
 
     @property
     def whole(self) -> bool:
@@ -161,30 +165,15 @@ def month_service(
         last = last if period.ended_on is None else min(last, period.ended_on)
     employed = max(0, (last - first).days + 1)
     off = sum(1 for day in suspended if first <= day <= last)
-    return MonthService(served=max(0, employed - off), days=days, known=known)
-
-
-def _credit(
-    rule: MonthCredit | None, service: MonthService, before: int
-) -> tuple[int, bool, int]:
-    """Return the months the month credits, whether exact, and the days summed.
-
-    Returns:
-        ``(months, exact, fraction_days)``: a whole month always credits
-        one; a month fraction follows ``rule``, nothing, inexactly, without
-        one; under a cumulating rule its days add to the ``before`` days of
-        the fractions of the year and credit the rateos the sum newly
-        reaches (:func:`~ccnl_engine.extra_month.models.cumulated_rateos`).
-    """
-    if service.whole:
-        return 1, service.known, before
-    if rule is None:
-        return 0, False, before
-    if rule is MonthCredit.CUMULATED:
-        after = before + service.served
-        new = cumulated_rateos(after) - cumulated_rateos(before)
-        return int(new), service.known, after
-    return int(rule.credits(service.served, service.days)), service.known, before
+    working = sum(
+        1
+        for offset in range(employed)
+        if (day := first + timedelta(days=offset)).weekday() != _SUNDAY
+        and day not in suspended
+    )
+    return MonthService(
+        served=max(0, employed - off), days=days, known=known, working=working
+    )
 
 
 def _ferie(
@@ -198,7 +187,7 @@ def _ferie(
     accrual = rules.ferie_accrual
     if accrual is None:
         return None
-    credited, exact, summed = _credit(accrual.month_credit, facts.service, before)
+    credited, exact, summed = month_credit(accrual.month_credit, facts.service, before)
     day = facts.last_day
     days = rules.annual_days(facts.seniority_months, day)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
@@ -220,7 +209,7 @@ def _permit(
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
-    credited, exact, summed = _credit(permit.month_credit, facts.service, before)
+    credited, exact, summed = month_credit(permit.month_credit, facts.service, before)
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,
