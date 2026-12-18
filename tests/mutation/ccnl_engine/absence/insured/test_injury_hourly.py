@@ -235,6 +235,7 @@ def _items(result: PeriodResult) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 @pytest.mark.parametrize(
     ("ccnl", "intg"),
     [(_CNA, "489.05"), (_ANCPL, "430.36"), ("edilizia-ance", "479.53")],

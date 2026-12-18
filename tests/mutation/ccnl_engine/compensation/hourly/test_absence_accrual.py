@@ -92,6 +92,7 @@ def _sickness(days: int) -> SicknessEpisode:
     )
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 def test_cna_sickness_accrues_the_cassa_on_the_sick_days() -> None:
     """12 days from Monday 9 March: 10 working days, 80 hours, 899.22.
 
@@ -130,6 +131,7 @@ def test_short_illness_pays_the_riposi_of_its_carenza(
     assert items["cassa_edile_sickness0_accrual"] == Decimal(accrual)
 
 
+@pytest.mark.census("edilizia-artigianato-cna")
 def test_cna_injury_bands_and_no_deduction() -> None:
     """Injury Monday 9 March, inability to Friday 20 March.
 
