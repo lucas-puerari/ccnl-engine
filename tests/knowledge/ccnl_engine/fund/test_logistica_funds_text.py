@@ -4,6 +4,8 @@
   rapporto di lavoro a tempo indeterminato ivi compreso l'apprendistato";
   c. 3 and 5: 150 EUR a year from the employer alone, with the 10% INPS
   solidarity contribution;
+- art. 51 c. 2 and art. 52 c. 2 leave out the workers "in prova": no share
+  for a month within the probation;
 - art. 52 c. 2: 2 EUR a month from the employer, raised by 1.5 from 1
   January 2022, and 0.50 from the worker, on 12 months; c. 3: an employer
   outside the system pays the worker an EAR of 8 EUR a month on 12 months.
@@ -58,6 +60,7 @@ def test_sanilog_is_150_a_year_from_the_employer(ccnl: str) -> None:
     assert sanilog.employee is None
     assert sanilog.solidarity_rate == Decimal("0.1")
     assert (sanilog.permanent_only, sanilog.apprentices_permanent) == (True, True)
+    assert sanilog.excludes_probation is True
 
 
 @pytest.mark.parametrize(
@@ -73,7 +76,26 @@ def test_sanilog_charges_a_twelfth_a_month(
     ccnl: str, level: str, contract: Permanent | Apprentice
 ) -> None:
     """12.50 a month and 1.25 of solidarity, the apprentice included."""
-    hired = date(2025, 1, 1)
+    assert _sanilog(ccnl, level, contract) == {
+        "er": Decimal("12.50"),
+        "solidarity": Decimal("1.25"),
+    }
+
+
+@pytest.mark.parametrize("ccnl", [_STAFF, _TRAVEL], ids=[_STAFF, _TRAVEL])
+def test_no_sanilog_in_the_probation(ccnl: str) -> None:
+    """Hired on 2 March with a probation to 31 March: no share for March."""
+    level = "3" if ccnl == _STAFF else "C3"
+    assert _sanilog(ccnl, level, Permanent(), date(2026, 3, 31)) == {}
+
+
+def _sanilog(
+    ccnl: str,
+    level: str,
+    contract: Permanent | Apprentice,
+    probation_until: date | None = None,
+) -> dict[str, Decimal]:
+    hired = date(2025, 1, 1) if probation_until is None else date(2026, 3, 2)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -82,7 +104,9 @@ def test_sanilog_charges_a_twelfth_a_month(
                 ccnl_id=ccnl,
                 level_code=level,
                 contract_type=contract,
-                employment_period=EmploymentPeriod(hired, None),
+                employment_period=EmploymentPeriod(
+                    hired, None, probation_until=probation_until
+                ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
@@ -90,13 +114,11 @@ def test_sanilog_charges_a_twelfth_a_month(
             employer=EmployerProfile(headcount=Headcount(20)),
         )
     )
-    amounts = {
+    return {
         i.item_id.rsplit("_", 1)[1]: i.amount
         for i in result.pay_items
         if i.item_id.startswith("sanilog_")
     }
-
-    assert amounts == {"er": Decimal("12.50"), "solidarity": Decimal("1.25")}
 
 
 @_BOTH
@@ -113,3 +135,4 @@ def test_ebilog_and_its_ear(ccnl: str) -> None:
     assert ebilog.employee.monthly.value_at(_DAY) == Decimal("0.50")
     assert ebilog.alternative.monthly.value_at(_DAY) == Decimal(8)
     assert (ebilog.extra_months, ebilog.alternative_extra_months) == (False, False)
+    assert ebilog.excludes_probation is True
