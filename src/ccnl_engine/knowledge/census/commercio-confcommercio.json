@@ -1235,9 +1235,9 @@
       "discriminant": "the agenzie scommesse clauses of the text",
       "rule": "ccnl/commercio-confcommercio:special_supplement",
       "calculation": "special_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Nota a verbale for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
+      "remediation": "Protocol 2 art. 4 (PDF p. 512) and the nota a verbale of art. 7 (PDF p. 514) keep two ad personam amounts of the workers hired before 1 January 2000: the monetised difference between their former 120 hours of permits and those of the CCNL, and a superminimo of EUR 41.32 for the responsabili di agenzia of level 2. Both are 'retribuzione di fatto' and not absorbable: a historical cohort that the caller states as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
     },
     {
       "id": "special_supplement_operatori_vendita",
@@ -1477,9 +1477,11 @@
       "discriminant": "the agenzie scommesse clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_residual_leave",
       "calculation": "termination_residual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 for agenzie scommesse and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_betting_leave_text.py::test_a_betting_agency_pays_the_ferie_left_at_one_twenty_sixth"
+      ],
+      "remediation": "Recheck the linked test against protocol 2 art. 5 when the text changes"
     },
     {
       "id": "termination_residual_leave_all",
