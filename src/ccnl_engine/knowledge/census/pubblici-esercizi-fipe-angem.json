@@ -1330,9 +1330,11 @@
       "discriminant": "hourly",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.parental_hourly",
       "calculation": "src/ccnl_engine: parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_hourly_text.py::test_the_hourly_leave_follows_the_statutory_criterion"
+      ],
+      "remediation": "Recheck the linked test against art. 201 c. 2-3 when the text changes: the CCNL repeats the statutory criterion of art. 32 c. 1-ter D.Lgs. 151/2001 and sets no hours to a day of leave"
     },
     {
       "id": "parental_leave_paid_daily_breaks",
