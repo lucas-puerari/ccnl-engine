@@ -1304,19 +1304,38 @@
       "remediation": "Implement hardship_allowance/sugar_station with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
     },
     {
-      "id": "health_fund_fasa_16_family_2",
+      "id": "health_fund_fasa_16",
       "institute": "health_fund",
-      "variant": "fasa_16_family_2",
+      "variant": "fasa_16",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
         "section": "Art. 74 quater"
       },
-      "discriminant": "fasa_16_family_2",
+      "discriminant": "fasa_16",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[2024]",
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-2025]",
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_fasa_contributions[from-june-2029]"
+      ],
+      "remediation": "Recheck the linked tests against art. 74 quater (PDF p. 156) when the text changes"
+    },
+    {
+      "id": "health_fund_fasa_family_2",
+      "institute": "health_fund",
+      "variant": "fasa_family_2",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Art. 74 quater"
+      },
+      "discriminant": "fasa_family_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Confirm full health_fund/fasa_16_family_2 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Art. 74 quater: from 1 January 2022 each dependent family member may join FASA for 2 EUR a month over 12 months; the engine has no input for enrolled family members nor the payer of the 2 EUR (left to the FASA board)"
     },
     {
       "id": "higher_duties_oil_20_days_substitute",
@@ -1449,9 +1468,11 @@
       "discriminant": "employer_30_death_30000",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "life_insurance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm full life_insurance/employer_30_death_30000 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_life_insurance_costs_30_euro_a_year"
+      ],
+      "remediation": "Recheck the linked test against art. 74 ter (PDF p. 155) when the text changes; the insured sum of 30,000 is the insurer's, not a payroll amount"
     },
     {
       "id": "long_service_bonus_sugar_25_years",
@@ -2554,9 +2575,26 @@
       "discriminant": "alifond_employer_employee_tfr",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
       "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_alimentari_funds_text.py::test_the_alifond_contributions_and_the_whole_tfr"
+      ],
+      "remediation": "Recheck the linked test against art. 74 (PDF p. 154) when the text changes"
+    },
+    {
+      "id": "pension_fund_alifond_tfr_quota_2_percent",
+      "institute": "pension_fund",
+      "variant": "alifond_tfr_quota_2_percent",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Art. 74"
+      },
+      "discriminant": "alifond_tfr_quota_2_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
+      "calculation": "pension_fund",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Confirm full pension_fund/alifond_employer_employee_tfr coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Art. 74: workers first employed before 29 April 1993 pay to Alifond a TFR quota of 2% of the TFR base, tfr_share 0.27 (2 x 13.5 / 100). The engine splits the 0.50% IVS reduction pro rata (40.73 to the fund on 2184.22, not 43.68): confirm on a primary source whether the reduction falls first on the TFR kept in the company"
     },
     {
       "id": "pension_fund_pre_1993_optional_full_tfr",
