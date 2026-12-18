@@ -13,9 +13,11 @@
       "discriminant": "ordinary",
       "rule": "work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify entitlement and weekly schedule. Candidate tests (unmarked): test_turismo_oracle_accrual_balance_and_payout"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_annual_leave_is_26_days"
+      ],
+      "remediation": "Recheck the linked test against Art. 129 when the text changes"
     },
     {
       "id": "annual_leave_parental_accrual",
@@ -77,9 +79,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_artisan_level_four_lasts_42_months"
       ],
-      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
+      "remediation": "Recheck the linked test against Allegato 4 (2012) when the text changes"
     },
     {
       "id": "apprenticeship_artisan_like_profiles",
@@ -94,9 +96,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_artisan_equivalent_profiles_last_48_or_42_months"
       ],
-      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
+      "remediation": "Recheck the linked test against Art. 13 comma 2; Allegato 4 when the text changes"
     },
     {
       "id": "apprenticeship_conditional_reduction",
@@ -111,10 +113,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_level_six_base_and_conditional_maxima[turismo-federalberghi]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_conditional_reduction_subtracts_two_months"
       ],
-      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
+      "remediation": "Recheck the linked test against Art. 14 bis when the text changes"
     },
     {
       "id": "apprenticeship_historical_2010_duration",
@@ -174,14 +175,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[0-0.80]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[11-0.80]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[12-0.85]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[24-0.90]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[35-0.90]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_apprentice_pay_text.py::test_the_yearly_rates_of_art_9[36-0.95]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_apprentice_pay_rises_from_80_to_95_percent_by_year"
       ],
-      "remediation": "Recheck the linked tests against art. 9 of the apprenticeship agreement of 17 April 2012 (PDF p. 6) when the text changes"
+      "remediation": "Recheck the linked test against Art. 9 commi 1–4 (2012) when the text changes"
     },
     {
       "id": "apprenticeship_professionalising_level_6",
@@ -196,9 +192,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_level_six_base_and_conditional_maxima[turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_turismo_training_durations_text.py::test_standard_level_six_apprenticeship_lasts_24_months"
       ],
-      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
+      "remediation": "Recheck the linked test against Art. 13 comma 1 when the text changes"
     },
     {
       "id": "base_salary_historical_2010_levels",
@@ -271,9 +267,11 @@
       "discriminant": "ordinary_levels",
       "rule": "levels[].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 152 against the text and link a marked test. Candidate tests (unmarked): test_every_payment_matches_the_oracle[turismo-june]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_wage_tables_text.py::test_may_2026_base_salary_follows_ten_level_table"
+      ],
+      "remediation": "Recheck the linked test against Art. 152 when the text changes"
     },
     {
       "id": "base_salary_small_hotels",
@@ -301,9 +299,11 @@
       "discriminant": "employer_nonpayment_060_edr",
       "rule": "ccnl/turismo-federalberghi:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at parameters.health_funds[0].alternative (Matches 0.60%, fourteen instalments and TFR.): link a test that checks it against text 2, p. 13 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr"
+      ],
+      "remediation": "Recheck the linked test against Art. 23 commi 3–4 (2024) when the text changes"
     },
     {
       "id": "bilateral_funds_historical_2010_split",
@@ -331,9 +331,11 @@
       "discriminant": "territorial",
       "rule": "parameters.employer_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare fund rate and territorial conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_is_split_020_percent_each"
+      ],
+      "remediation": "Recheck the linked test against Art. 23 when the text changes"
     },
     {
       "id": "bilateral_income_support_crisis_suspension_topup",
@@ -391,9 +393,11 @@
       "discriminant": "forty_hour_week",
       "rule": "parameters.hourly_divisor",
       "calculation": "daily_hourly_divisors",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect scenario testing 26/172 with supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_forty_hour_week_uses_172_hourly_divisor"
+      ],
+      "remediation": "Recheck the linked test against Artt. 150–151 when the text changes"
     },
     {
       "id": "entry_level_pay_inexperienced_over_apprentice_age",
@@ -481,9 +485,11 @@
       "discriminant": "part_time",
       "rule": "parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm calculation for part-time and days actually worked. Candidate tests (unmarked): test_stated_facts_pay_the_element[turismo-federalberghi-alberghi-minori]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_equalisation_is_prorated_for_part_time"
+      ],
+      "remediation": "Recheck the linked test against Art. 13 comma 6 when the text changes"
     },
     {
       "id": "equalisation_element_qualified_november_2027",
@@ -496,9 +502,11 @@
       "discriminant": "qualified_november_2027",
       "rule": "parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm platform, exemption, worked-day numerator and absorption independently. Candidate tests (unmarked): test_stated_facts_pay_the_element[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_november_2027_equalisation_follows_level_table"
+      ],
+      "remediation": "Recheck the linked test against Art. 13 commi 5–14 when the text changes"
     },
     {
       "id": "equalisation_element_territorial_minimum",
@@ -526,9 +534,11 @@
       "discriminant": "welfare_140_alternative",
       "rule": "ccnl/turismo-federalberghi:equalisation_element",
       "calculation": "equalisation_element",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at parameters.equalisation_element.welfare_yearly (Matches alternative 140 euros welfare in 2027.): link a test that checks it against text 2, p. 12 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_welfare_alternative_is_140_euros"
+      ],
+      "remediation": "Recheck the linked test against Art. 13 comma 11 (2024) when the text changes"
     },
     {
       "id": "extra_staff_pay_legacy_2014_2016_daily_table",
@@ -606,9 +616,11 @@
       "discriminant": "parental_before_dec_2027",
       "rule": "parameters.parental_leave_accrual",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect parental-leave scenario across December 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_parental_leave_counts_for_fourteenth_from_december_2027"
+      ],
+      "remediation": "Recheck the linked test against Art. 161 comma 6 when the text changes"
     },
     {
       "id": "health_funds_employer_nonpayment_allowance",
@@ -621,9 +633,11 @@
       "discriminant": "employer_nonpayment_allowance",
       "rule": "parameters.health_funds",
       "calculation": "health_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle FAST alternative €14 and health services are present; verify conditional omission, 14 payments, TFR inclusion, effective date and scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month"
+      ],
+      "remediation": "Recheck the linked test against Art. 163 comma 10 when the text changes"
     },
     {
       "id": "health_funds_fast_2014_2015_monthly",
@@ -651,9 +665,12 @@
       "discriminant": "fast_2014_joining_fee",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model €15 employer-paid initial FAST registration fee from July 2014."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-before]",
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-in-june]"
+      ],
+      "remediation": "Recheck the linked test against art. 163 c. 5 (ipotesi 5 luglio 2024, p. 47) when the text changes"
     },
     {
       "id": "health_funds_fast_fixed_term_voluntary",
@@ -711,9 +728,11 @@
       "discriminant": "hotel",
       "rule": "parameters.health_funds",
       "calculation": "health_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare rate, worker share and accrual dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_monthly_shares_and_15_euro_enrolment"
+      ],
+      "remediation": "Recheck the linked test against Art. 163 when the text changes"
     },
     {
       "id": "health_funds_quas_2025_2026_quadro",
@@ -726,9 +745,11 @@
       "discriminant": "quas_2025_2026_quadro",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at parameters.health_funds[2].employer.annual (Matches 360 in 2025 and 380 from January 2026.): link a test that checks it against text 2, p. 48 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_quas_employer_annual_share_is_380_euros"
+      ],
+      "remediation": "Recheck the linked test against Art. 144 comma 2 (2024) when the text changes"
     },
     {
       "id": "holiday_work_hotel_ordinary",
@@ -741,9 +762,11 @@
       "discriminant": "hotel_ordinary",
       "rule": "work_rules.time_supplements.supplement_bands",
       "calculation": "holiday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test worked holiday as distinct from holiday on weekly rest."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_festive_hours_carry_20_percent_on_top"
+      ],
+      "remediation": "Recheck the linked test against Art. 220 when the text changes"
     },
     {
       "id": "hotel_injury_uninsured_clerical",
@@ -773,9 +796,9 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_extras_services.py::test_a_short_service_is_paid_four_hours[turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_wage_tables_text.py::test_extra_service_has_four_hour_minimum"
       ],
-      "remediation": "Recheck the linked test against art. 155 c. 3 (2010 text, PDF p. 138: 'compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore') when the text changes"
+      "remediation": "Recheck the linked test against Art. 155 comma 3 when the text changes"
     },
     {
       "id": "hourly_pay_extras_table",
@@ -790,9 +813,9 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_extras.py::test_five_hours_of_a_caller_selected_extra[turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_wage_tables_text.py::test_extra_hourly_rates_follow_2026_table"
       ],
-      "remediation": "Recheck the linked test against the replacement table of the renewal of 5 July 2024 (PDF p. 44); all 25 bundle rates (levels 4, 5, 6s, 6, 7 by five tranches) were compared with it on 2026-12-18 when the text changes"
+      "remediation": "Recheck the linked test against Art. 155 comma 3 when the text changes"
     },
     {
       "id": "hourly_pay_extras_territorial",
@@ -820,9 +843,11 @@
       "discriminant": "maternity",
       "rule": "work_rules.insured_absence.maternity",
       "calculation": "insured_absence",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify statutory indemnity and employer top-up."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_five_months_maternity_reaches_full_net_pay"
+      ],
+      "remediation": "Recheck the linked test against Art. 179 when the text changes"
     },
     {
       "id": "insured_absence_work_injury",
@@ -835,9 +860,11 @@
       "discriminant": "work_injury",
       "rule": "work_rules.insured_absence.injury",
       "calculation": "insured_absence",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify first days and statutory offsets."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_injury_is_insured_and_permanent_workers_receive_advance"
+      ],
+      "remediation": "Recheck the linked test against Art. 170 when the text changes"
     },
     {
       "id": "job_sharing_pay_actual_work_proportion",
@@ -1075,9 +1102,11 @@
       "discriminant": "hotel_ordinary",
       "rule": "work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test time band, worker qualification and rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_night_hours_carry_25_percent_or_12_for_night_qualifications"
+      ],
+      "remediation": "Recheck the linked test against Art. 216 when the text changes"
     },
     {
       "id": "nursing_breaks_first_year_paid",
@@ -1150,9 +1179,11 @@
       "discriminant": "hotel_ordinary",
       "rule": "work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test ordinary hotel overtime rate and interaction with night work."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_day_and_night_overtime_carry_30_and_60_percent"
+      ],
+      "remediation": "Recheck the linked test against Art. 219 when the text changes"
     },
     {
       "id": "paid_assembly_union_ten_hours",
@@ -1242,9 +1273,11 @@
       "discriminant": "rol_and_ex_holidays",
       "rule": "work_rules.leave_rules.permits",
       "calculation": "paid_permits",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify each bucket, hiring cohort and new-hire ramp. Candidate tests (unmarked): test_turismo_ex_festivita_is_inside_the_pool"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_rol_includes_former_holidays_and_104_or_108_hours"
+      ],
+      "remediation": "Recheck the linked test against Art. 111 when the text changes"
     },
     {
       "id": "paid_permits_study_150_hours_triennium",
@@ -1287,9 +1320,11 @@
       "discriminant": "hourly",
       "rule": "work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect hourly leave usage and pay calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_leave_entitlements_text.py::test_parental_leave_can_be_taken_hourly"
+      ],
+      "remediation": "Recheck the linked test against Art. 180 comma 4 when the text changes"
     },
     {
       "id": "parental_resignation_father_notice_indemnity",
@@ -1352,9 +1387,9 @@
       "discriminant": "flexible_elastic_annual_indemnity",
       "rule": "ccnl/turismo-federalberghi:part_time",
       "calculation": "part_time",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 76 c. 2 (PDF p. 99): 'in alternativa alle maggiorazioni dell'1,5%' the parties 'possono concordare un'indennità annua in ogni caso pari ad almeno 120 euro non cumulabili', paid in monthly quotas: an amount set by an individual agreement, not by the CCNL. The engine pays the 1.5% of arts. 74-75 by default; where the parties chose the indemnity, the caller states its monthly quota as an IndividualElement (maintainer decision of 2026-12-06, general criteria: options pay by default, rare cases through the closest existing input). The 30% ceiling of art. 75 c. 1 is a limit on the agreement, not an amount"
+      "remediation": "Model elected alternative annual indemnity to hourly premium."
     },
     {
       "id": "part_time_flexible_hours_premium",
@@ -1434,10 +1469,9 @@
       "calculation": "quadri_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_allowance.py::test_quadri_allowance_absorbs_individual_treatments[A-None-75.00-turismo-federalberghi]",
-        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_allowance.py::test_quadri_allowance_absorbs_individual_treatments[A-50.00-25.00-turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_quadro_a_receives_75_euro_function_allowance"
       ],
-      "remediation": "Recheck the linked tests against art. 145 (2010 text, PDF p. 133: A 75.00 from January 2009, assorbibile fino a concorrenza) when the text changes"
+      "remediation": "Recheck the linked test against Art. 145 when the text changes"
     },
     {
       "id": "quadri_allowance_level_b",
@@ -1452,9 +1486,9 @@
       "calculation": "quadri_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_allowance.py::test_quadri_allowance_absorbs_individual_treatments[B-90.00-0.00-turismo-federalberghi]"
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_quadro_b_receives_70_euro_function_allowance"
       ],
-      "remediation": "Recheck the linked tests against art. 145 (2010 text, PDF p. 133: B 70.00 from January 2009, assorbibile fino a concorrenza) when the text changes"
+      "remediation": "Recheck the linked test against Art. 145 when the text changes"
     },
     {
       "id": "quadri_allowance_twelve_month_element",
@@ -1557,9 +1591,11 @@
       "discriminant": "ordinary_levels",
       "rule": "parameters.seniority_increments",
       "calculation": "seniority_increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect exact level-by-level step tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_seniority_has_six_three_year_steps"
+      ],
+      "remediation": "Recheck the linked test against Art. 158 when the text changes"
     },
     {
       "id": "severance_hotel_tfr_accrual",
@@ -1589,9 +1625,11 @@
       "discriminant": "hotel_disease_bands",
       "rule": "work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify gross-to-net basis, statutory offset, carenza, day 21 and 180-day cap."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_sickness_pays_75_then_100_percent_for_180_days"
+      ],
+      "remediation": "Recheck the linked test against Art. 228 when the text changes"
     },
     {
       "id": "sunday_holidays_holiday_on_rest_day",
@@ -1604,9 +1642,11 @@
       "discriminant": "holiday_on_rest_day",
       "rule": "work_rules.sunday_holidays",
       "calculation": "sunday_holidays",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Rest-day tests collected for federturismo only; add Federalberghi scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_holiday_on_rest_day_uses_one_twenty_sixth"
+      ],
+      "remediation": "Recheck the linked test against Art. 127 comma 4 when the text changes"
     },
     {
       "id": "sunday_holidays_maternity_holiday_topup",
@@ -1686,22 +1726,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-A-60-4-0-4]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-1-121-4-0-4]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-3-61-0-45-None]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-2-121-2-0-2]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-6s-121-0-20-None]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-4-60-0-20-None]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-B-121-6-0-6]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-A-60-4-0-4]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-1-121-4-0-4]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-3-61-0-45-None]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-2-121-2-0-2]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-6s-121-0-20-None]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-4-60-0-20-None]",
-        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[resignation-turismo-federalberghi-B-121-6-0-6]"
+        "tests/knowledge/ccnl_engine/working_time/test_turismo_night_holiday_overtime_text.py::test_notice_rises_with_seniority_by_level"
       ],
-      "remediation": "Recheck the linked tests against art. 187 (2010 text, PDF pp. 158-159), one case for each level group and service band read when the text changes"
+      "remediation": "Recheck the linked test against Art. 187 when the text changes"
     },
     {
       "id": "termination_notice_pay_in_lieu",
@@ -1855,9 +1882,11 @@
       "discriminant": "insured worker with occupational injury",
       "rule": "ccnl/turismo-federalberghi:work_injury",
       "calculation": "work_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at work_rules.insured_absence.injury.carenza_rate (Matches injury day in full then 60% for three days.): link a test that checks it against text 0, p. 149 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_first_three_injury_days_pay_60_percent"
+      ],
+      "remediation": "Recheck the linked test against Art. 170 comma 3 when the text changes"
     },
     {
       "id": "working_time_average_flexibility",
