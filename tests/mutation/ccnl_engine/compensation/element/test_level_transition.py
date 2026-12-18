@@ -49,6 +49,7 @@ def _chain(month: date, started_on: date | None) -> MonthlyPayChain:
     return chain
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_junior_pay_and_cutoff() -> None:
     """2025: 1464.53 + 7.58 = 1472.11; 2026: 1648.74 + 8.26 = 1657.00."""
     junior = _chain(date(2025, 11, 1), date(2025, 6, 1))

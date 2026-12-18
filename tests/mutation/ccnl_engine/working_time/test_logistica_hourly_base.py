@@ -69,6 +69,7 @@ def _decision(
     return found
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr() -> None:
     """(2574.98 + 51.65) / 168; 8 h x 50% = 62.54, 4 h x 130% = 81.30."""
     result = _run(

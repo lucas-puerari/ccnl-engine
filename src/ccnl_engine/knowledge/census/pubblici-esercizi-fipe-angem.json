@@ -43,9 +43,11 @@
       "discriminant": "collective_catering",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /levels/*/base_salary/periods (Ordinary collective-catering table matches the general level minima.): link a test that checks it against text 2, p. 3 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_minimum_is_1692_69_in_june_2026"
+      ],
+      "remediation": "Recheck the linked test against Livello when the text changes"
     },
     {
       "id": "base_salary_contingency",
@@ -58,9 +60,11 @@
       "discriminant": "contingency",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /levels/*/base_salary/periods (Contingenza is included in total minima; values match.): link a test that checks it against text 0, p. 119 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_minimum_includes_524_94_contingency"
+      ],
+      "remediation": "Recheck the linked test against Articolo 163 when the text changes"
     },
     {
       "id": "base_salary_daily_divisor",
@@ -531,9 +535,9 @@
       "discriminant": "family",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for extraordinary_leave/family; collect a specific test."
+      "remediation": "Art. 139 (pp. 106-107): 'congedo straordinario retribuito' up to five calendar days, three more for distance: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; c. 4 leave is taken from the ferie"
     },
     {
       "id": "extraordinary_leave_student",
@@ -546,9 +550,9 @@
       "discriminant": "student",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
       "calculation": "extraordinary_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for extraordinary_leave/student; collect a specific test."
+      "remediation": "Art. 142 (p. 108): 'permessi retribuiti per un massimo di centocinquanta ore pro capite in un triennio': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "fixed_term_alberghi_diurni_caution_withholding",
@@ -730,9 +734,11 @@
       "discriminant": "renewal_parental_leave",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fourteenth_month",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /parameters/parental_leave_accrual (Parental leave accrues fourteenth from 2027-12-01; values match.): link a test that checks it against text 1, p. 17 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_and_ferie_text.py::test_parental_leave_accrues_fourteenth_from_december_2027"
+      ],
+      "remediation": "Recheck the linked test against Articolo 184 when the text changes"
     },
     {
       "id": "health_fund_all",
@@ -916,9 +922,11 @@
       "discriminant": "employer_full_wage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:injury",
       "calculation": "injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/insured_absence/injury (INAIL top-up to 100% matches; carenza separately modeled.): link a test that checks it against text 0, p. 135 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_injury_inail_is_topped_up_to_full_pay"
+      ],
+      "remediation": "Recheck the linked test against Articolo 191 when the text changes"
     },
     {
       "id": "injury_general",
@@ -998,9 +1006,9 @@
       "discriminant": "job_search_notice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement leave/job_search_notice per Articolo 208, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 208 (p. 144): during the notice 'un permesso straordinario di due ore giornaliere' for the job search: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "leave_marriage",
@@ -1013,9 +1021,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement rule and input facts for leave/marriage; collect a specific test."
+      "remediation": "Art. 138 (p. 106): 'congedo straordinario retribuito di quindici giorni di calendario': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own; the five unpaid days of c. 5 are an unpaid AbsenceEvent"
     },
     {
       "id": "leave_percentualist_paid_permits",
@@ -1043,9 +1051,11 @@
       "discriminant": "renewal_fractional_months",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/leave_rules/ferie_accrual (Cumulative 30-day and >=15-day rules match.): link a test that checks it against text 1, p. 15 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_parental_and_ferie_text.py::test_ferie_credits_cumulate_calendar_day_fractions"
+      ],
+      "remediation": "Recheck the linked test against Articolo 135 when the text changes"
     },
     {
       "id": "leave_rol_balneari",
@@ -1101,9 +1111,11 @@
       "discriminant": "2018_topup",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/insured_absence/maternity (Employer net top-up to 100% for five months matches.): link a test that checks it against text 0, p. 140 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_maternity_receives_full_net_pay"
+      ],
+      "remediation": "Recheck the linked test against Articolo 200 when the text changes"
     },
     {
       "id": "maternity_compulsory",
@@ -1163,9 +1175,9 @@
       "discriminant": "coffee_break",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement meal_benefit/coffee_break per Articolo 150; collect a specific pytest node."
+      "remediation": "Art. 150 (p. 113): the coffee, milk and brioche of the morning and afternoon, which 'non va calcolata a nessun effetto contrattuale': a refreshment in kind at the workplace, no pay"
     },
     {
       "id": "meal_benefit_daily_meals",
@@ -1423,9 +1435,11 @@
       "discriminant": "employer_contribution",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:pension_fund",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /parameters/employer_funds/0 (Fon.Te. 0.55% employer/employee rates match the article.): link a test that checks it against text 0, p. 129 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_collects_055_percent_from_each_side"
+      ],
+      "remediation": "Recheck the linked test against Articolo 185 when the text changes"
     },
     {
       "id": "pension_fund_fonte",
@@ -1438,9 +1452,11 @@
       "discriminant": "fonte",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_funds",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_fipe_fonte_rates_text.py::test_fonte_uses_tfr_base_for_complementary_pension"
+      ],
+      "remediation": "Recheck the linked test against Articolo 185 when the text changes"
     },
     {
       "id": "pension_fund_renewal_fixed_term",
@@ -1502,9 +1518,11 @@
       "discriminant": "quadriennial",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /parameters/seniority_increments (Four-year cadence and level amounts match OCR table.): link a test that checks it against text 0, p. 127 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_contingency_and_seniority_text.py::test_level_four_seniority_adds_33_05_each_four_years"
+      ],
+      "remediation": "Recheck the linked test against Articolo 182 when the text changes"
     },
     {
       "id": "sickness_alberghi_diurni",
@@ -1572,9 +1590,11 @@
       "discriminant": "inps_employer_topup",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:sickness",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at /work_rules/sickness_rules (INPS 80%, employer carenza when >5 days matches.): link a test that checks it against text 0, p. 134 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_insured_absence_text.py::test_carenza_is_paid_only_when_illness_exceeds_five_days"
+      ],
+      "remediation": "Recheck the linked test against Articolo 190 when the text changes"
     },
     {
       "id": "sunday_work_rest_elsewhere",
@@ -1696,9 +1716,11 @@
       "discriminant": "indemnity",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_first_notice_band_for_quadro_pays_four_months"
+      ],
+      "remediation": "Recheck the linked test against Articolo 209 when the text changes"
     },
     {
       "id": "termination_pay_contract_catering_change",
@@ -1822,9 +1844,9 @@
       "discriminant": "alberghi_diurni_return",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/alberghi_diurni_return per Articolo 254, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 254 c. 3 (p. 173): the same refund of the return ticket for the alberghi diurni: a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_balneari_return",
@@ -1837,9 +1859,9 @@
       "discriminant": "balneari_return",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/balneari_return per Articolo 240, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 240 (p. 165): the same refund of the return ticket for the balneari: a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_holiday_recall",
@@ -1852,9 +1874,9 @@
       "discriminant": "holiday_recall",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test travel_reimbursement/holiday_recall with article 135 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 135 c. 15 (p. 105): on a recall from holiday, 'il diritto altresì, al rimborso delle spese sostenute' for the return and the way back: a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_probation_out_of_province",
@@ -1867,9 +1889,9 @@
       "discriminant": "probation_out_of_province",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test travel_reimbursement/probation_out_of_province with article 110 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 110 c. 7 (p. 93): 'il datore di lavoro dovrà rimborsare l'importo del viaggio di andata e ritorno al luogo di provenienza': a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "travel_reimbursement_seasonal_return",
@@ -1882,9 +1904,9 @@
       "discriminant": "seasonal_return",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse return fare on specified dismissals during probation/early termination. Implement and collect a variant-specific test."
+      "remediation": "Art. 97 c. 4 (p. 88): 'Il rimborso del biglietto di ritorno spetterà al personale nel caso di licenziamento durante o al termine del periodo di prova': a refund of a cost the worker bore (the travel ticket), not pay: no run posts it, like the refunds of Commercio arts. 183 and 187"
     },
     {
       "id": "union_contributions_covelco",
@@ -1931,9 +1953,9 @@
       "discriminant": "annex_m_representatives",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/annex_m_representatives per Allegato M, articolo 23, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Allegato M art. 23 (p. 234), permessi sindacali: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_annex_m_rsa",
@@ -1946,9 +1968,9 @@
       "discriminant": "annex_m_rsa",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/annex_m_rsa per Allegato M, articolo 24; collect a specific pytest node."
+      "remediation": "Allegato M art. 24 (p. 234), permessi retribuiti RSA: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_assembly_paid",
@@ -1961,9 +1983,9 @@
       "discriminant": "assembly_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "dieci ore annue di assemblea normalmente retribuite; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Art. 49 (p. 55), ten hours a year of paid assembly: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_representatives_paid",
@@ -1976,9 +1998,9 @@
       "discriminant": "representatives_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "permessi retribuiti per rappresentanti RSU e dirigenti; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Art. 45 (p. 53), permessi sindacali retribuiti: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_rsa_paid",
@@ -1991,9 +2013,9 @@
       "discriminant": "rsa_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "permessi retribuiti rappresentanti RSA; implement eligibility and calculation, add a collected variant-specific test."
+      "remediation": "Art. 46 (p. 54), permessi RSA: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "union_leave_violence_assembly",
@@ -2006,9 +2028,9 @@
       "discriminant": "violence_assembly",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/violence_assembly per Rinnovo, assemblea, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Renewal 2024 (text 1, p. 7), one hour of paid assembly on violence against women: union time paid at the normal pay of the hours not worked, which the run pays as worked hours: no amount or rate of its own; consistent with the Commercio survey exclusion of union representation"
     },
     {
       "id": "work_clothing_uniforms",
@@ -2021,9 +2043,9 @@
       "discriminant": "uniforms",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:work_clothing",
       "calculation": "work_clothing",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement work_clothing/uniforms per Articolo 148, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 148 (p. 113): special uniforms and work clothes are 'a carico del datore di lavoro', supplied in kind and returned at the end: no pay and no fringe benefit"
     },
     {
       "id": "worker_category_apprentice",
@@ -2036,9 +2058,11 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_fourth_year_is_paid_at_95_percent[3-professionalizzante_48_mesi-47-0.95-pubblici-esercizi-fipe-angem]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_fipe_apprentice_notice_text.py::test_apprentice_pay_rises_80_85_90_95_by_year"
+      ],
+      "remediation": "Recheck the linked test against Articolo 68 when the text changes"
     },
     {
       "id": "worker_category_apprentice_training_paid",
