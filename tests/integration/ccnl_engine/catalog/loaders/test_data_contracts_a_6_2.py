@@ -91,6 +91,7 @@ class TestLoadTrasportoAereoAssaeroporti:
         assert si.amount_by_level["9"].value_at(date(2026, 9, 1)) == Decimal("0.00")
 
 
+@pytest.mark.census("igiene-ambientale-utilitalia")
 class TestLoadIgieneAmbientaleUtilitalia:
     """Tests for CCNL Igiene Ambientale — Servizi Ambientali (K540)."""
 
