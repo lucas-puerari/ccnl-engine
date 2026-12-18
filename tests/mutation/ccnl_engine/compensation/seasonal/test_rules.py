@@ -30,6 +30,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     NoPensionFund,
+    Permanent,
     SeniorityFact,
     SenioritySource,
 )
@@ -76,7 +77,13 @@ def test_bands_grow_to_an_open_end(ceilings: tuple[int | None, ...]) -> None:
         SeasonalSupplement(bands=bands, provenance=_SOURCE)
 
 
-def _run(term: date | None, period: EmploymentPeriod | None = _PERIOD) -> PeriodResult:
+def _run(
+    term: date | None,
+    period: EmploymentPeriod | None = _PERIOD,
+    *,
+    contract: FixedTerm | Permanent | None = None,
+    options: dict[str, str] | None = None,
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 7),
@@ -85,7 +92,7 @@ def _run(term: date | None, period: EmploymentPeriod | None = _PERIOD) -> Period
                 ccnl_id="pubblici-esercizi-fipe-angem",
                 level_code="4",
                 category=WorkerCategory.IMPIEGATO,
-                contract_type=FixedTerm(renewals=0, term_ends_on=term),
+                contract_type=contract or FixedTerm(renewals=0, term_ends_on=term),
                 employment_period=period,
                 seniority=SeniorityFact.since(
                     date(2026, 7, 1), SenioritySource.EMPLOYER_RECORDS
@@ -94,7 +101,10 @@ def _run(term: date | None, period: EmploymentPeriod | None = _PERIOD) -> Period
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(
-                headcount=Headcount(20), options={"seasonal_business": "seasonal"}
+                headcount=Headcount(20),
+                options={"seasonal_business": "seasonal"}
+                if options is None
+                else options,
             ),
             facts=PeriodFacts(),
         )
@@ -153,3 +163,18 @@ def test_the_element_names_its_rate(rate: str, description: str) -> None:
 
     assert (element.code, element.description) == (SEASONAL_SUPPLEMENT, description)
     assert element.monthly.value_at(date(2026, 7, 1)) == Decimal("1.50")
+
+
+@pytest.mark.parametrize(
+    ("contract", "options"),
+    [(Permanent(), None), (None, {})],
+    ids=["permanent", "ordinary-business"],
+)
+def test_no_supplement_outside_a_seasonal_fixed_term(
+    contract: Permanent | None, options: dict[str, str] | None
+) -> None:
+    """Art. 95 is for the fixed term of a seasonal business only."""
+    result = _run(date(2026, 7, 31), contract=contract, options=options)
+
+    codes = {getattr(i, "allowance_code", None) for i in result.pay_items}
+    assert SEASONAL_SUPPLEMENT not in codes
