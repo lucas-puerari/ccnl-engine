@@ -3701,7 +3701,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "96010394ef057d9f4f2e008b6ad3a2df4ebf776f94b49f26d01acc834f01034b",
+      "source_hash": "a56c9859a08b2eced00a2cd1e3be4fe1a548e35cd6d0b50a5c430df6910658ab",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/grafica-editoria-aieg.json.gz",
