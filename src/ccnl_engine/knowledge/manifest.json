@@ -4101,7 +4101,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5884690ea1cdca88829a292d92ee3111978826b3a6e92f4dea6c98ee41a0d2ba",
+      "source_hash": "61c901d003755df6dcaf6769314f82ab7f4ef8f2bb5748fd53d15a913c480cdf",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanica-cooperative.json.gz",
