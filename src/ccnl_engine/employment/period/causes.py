@@ -50,7 +50,10 @@ class NaspiCase(StrEnum):
     Attributes:
         ORDINARY: None of the cases below.
         PROTECTED_MATERNITY: A resignation in the protected period of
-            maternity (INPS circ. 44/2013 par. 1): owes it.
+            maternity (INPS circ. 44/2013 par. 1): owes it.  For the notice
+            the case also covers the father who took paternity leave (D.Lgs.
+            151/2001 art. 55 cc. 1 and 5): the employer pays the notice
+            indemnity of a dismissal and the worker owes no notice.
         CONCILIATION: A mutual agreement before the labour office (art. 7
             L. 604/1966): owes it.
         TRANSFER: A mutual agreement on a transfer more than 50 km from home

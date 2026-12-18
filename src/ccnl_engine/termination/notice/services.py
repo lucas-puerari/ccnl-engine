@@ -11,6 +11,7 @@ from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
 from ccnl_engine.employer.option.rules import option_choice
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.employment.period.causes import NaspiCase
 from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 
@@ -64,6 +65,10 @@ class NoticeTerms:
             follows (:mod:`.training`), ``None`` when not stated.
         weekly_hours: Contractual weekly hours of the worker, ``None`` when
             not stated: they select the bands of some hours.
+        protected_parent: Whether a resignation falls in the protected period
+            of a parent (``EmploymentPeriod.naspi_case`` protected
+            maternity): D.Lgs. 151/2001 art. 55 cc. 1 and 5 give the
+            indemnities of a dismissal and owe no notice.
         training_ended_on: Last day of an apprentice's training, ``None``
             for another worker or when not known.
         regime_unknown: Whether the CCNL sets the notice by the employer's
@@ -102,6 +107,7 @@ class NoticeTerms:
     training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
+    protected_parent: bool = False
     training_ended_on: date | None = None
 
 
@@ -151,7 +157,7 @@ def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
         The end, its cause, just cause, ground, probation, hire and training.
     """
     if period is None:
-        return dict.fromkeys(_PERIOD_TERMS)
+        return {**dict.fromkeys(_PERIOD_TERMS), "protected_parent": False}
     return {
         "ended_on": period.ended_on,
         "ended_by": period.ended_by,
@@ -160,6 +166,7 @@ def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
         "hired_on": period.started_on,
         "ground": period.dismissal_ground,
         "training_hours": period.training_hours,
+        "protected_parent": period.naspi_case is NaspiCase.PROTECTED_MATERNITY,
     }
 
 
@@ -171,6 +178,7 @@ _PERIOD_TERMS = (
     "hired_on",
     "ground",
     "training_hours",
+    "protected_parent",
 )
 
 
