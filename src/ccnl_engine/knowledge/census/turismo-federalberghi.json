@@ -1129,9 +1129,11 @@
       "discriminant": "parent within infant's first year and normal daily schedule",
       "rule": "ccnl/turismo-federalberghi:nursing_breaks",
       "calculation": "nursing_breaks",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay two one-hour nursing breaks daily (one if shift under six hours), with half-hour on-site alternatives and INPS-funded employer advance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_parental_text.py::test_the_daily_rests_of_art_181"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
     {
       "id": "one_time_award_legacy_2007_2008",
@@ -1251,9 +1253,9 @@
       "discriminant": "election office service or list representative",
       "rule": "ccnl/turismo-federalberghi:paid_permits",
       "calculation": "paid_permits",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Treat election operation days as actual work for contractual accrual and pay; verify statutory offsets."
+      "remediation": "Art. 135 cc. 1-2 (2010 text, PDF p. 127), restating art. 11 of law 53/1990: the days of absence 'sono considerati, a tutti gli effetti, giorni di attività lavorativa': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as arts. 133-134 and FIPE art. 140)"
     },
     {
       "id": "paid_permits_parental_accrual",
@@ -1448,9 +1450,11 @@
       "discriminant": "mandatory_ten_days_inps_100pct",
       "rule": "ccnl/turismo-federalberghi:paternity_leave",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model 10 working days mandatory father leave, 20 in multiple birth, INPS 100% wage advanced by employer."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_turismo_parental_text.py::test_the_ten_days_of_paternity_of_art_178"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes"
     },
     {
       "id": "probation_travel_outside_province_dismissal",
