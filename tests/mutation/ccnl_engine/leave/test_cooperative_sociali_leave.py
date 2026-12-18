@@ -46,6 +46,7 @@ def _twelfths(roles: frozenset[str]) -> dict[LeaveBucket, Decimal]:
     }
 
 
+@pytest.mark.census("cooperative-sociali")
 @pytest.mark.parametrize(
     ("roles", "rol"),
     [(frozenset(), Decimal(0)), (frozenset({"lavoratore_notturno"}), Decimal(26))],
