@@ -73,7 +73,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% on the training at the employer, nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).",
+        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not destinations of the professionalizzante; the quadri and level 1 are destinations of the alta formazione only (art. 75 c. 4). Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% of the qualified pay on the training at the employer (worker-favourable reading of 'di quella che gli sarebbe dovuta', D.Lgs. 81/2015 art. 43 c. 7), nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -4597,7 +4597,7 @@
           "section": "Art. 75 cc. 1 and 4",
           "quote": "Per i soli apprendisti assunti ai sensi dell'art. 41, comma 2 del decreto legislativo n. 81/2015, fermo restando quanto previsto dall'art. 43, comma 7, del medesimo decreto per le ore di formazione svolte nella istituzione formativa e per le ore di formazione svolte presso il datore di lavoro contenute nel piano curriculare, la retribuzione per le ore svolte presso il datore di lavoro, eccedenti quelle contenute nel predetto piano di formazione, è stabilita in misura percentuale rispetto a quella corrisposta ai lavoratori qualificati di pari livello, secondo le seguenti misure: - 1° anno: 50%; - 2° anno: 50%; - 3° anno: 65%; - 4° anno: 70% La retribuzione degli apprendisti al 70% si applica nei casi in cui la durata massima del contratto di apprendistato sia superiore a 36 mesi. [...] L'inquadramento finale nei livelli A, B, 1, potrà essere stipulato unicamente il contratto di apprendistato di alta formazione"
         },
-        "transformation": "Work hours: by year of the apprenticeship contract, 50% (months 0-23), 65% (24-35), 70% (36 on, only a programme longer than 36 months reaches it) of the pay of the destination level (the qualified worker of the same level). Training at the employer: 10% of the same pay, the statutory share of D.Lgs. 81/2015 art. 43 c. 7 the clause keeps ('fermo restando'); school hours unpaid. Destinations: the apprenticeship levels 2 to 6 of art. 72, the quadri and level 1 being reserved to the alta formazione (c. 4). 'anno' is read as the year of the contract.",
+        "transformation": "Work hours: by year of the apprenticeship contract, 50% (months 0-23), 65% (24-35), 70% (36 on, only a programme longer than 36 months reaches it) of the pay of the destination level (the qualified worker of the same level). Training at the employer: 10% of the same pay, the statutory share of D.Lgs. 81/2015 art. 43 c. 7 the clause keeps ('fermo restando'); school hours unpaid. Destinations: the apprenticeship levels 2 to 6 of art. 72, the quadri and level 1 being reserved to the alta formazione (c. 4). 'anno' is read as the year of the contract. The 10% is read on the pay of the qualified worker of the destination level, not on the reduced pay of the apprentice (worker-favourable reading of 'di quella che gli sarebbe dovuta').",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4661,7 +4661,7 @@
           "section": "Art. 75 cc. 3-4; Art. 68 c. 1",
           "quote": "Per gli apprendisti assunti ai sensi dell'art. 41, comma 2, lettera c), del decreto legislativo n. 81/2015, fermo restando quanto previsto dall'art. 45, comma 3, del medesimo decreto per le ore di formazione svolte nell'istituzione formativa e per le ore di formazione contenute nel piano curriculare e svolte presso il datore di lavoro, si applica - anche ai fini della retribuzione delle ore eccedenti quelle contenute nel piano di formazione curriculare - quanto previsto per l'apprendistato professionalizzante all'articolo 68 [...] primo anno 80% - secondo anno 85% - terzo anno 90% - quarto anno 95%"
         },
-        "transformation": "Work hours: the percentages of art. 68 c. 1 by year of the contract, 80%, 85%, 90% and 95% (the fourth year only for a programme longer than 36 months), of the pay of the destination level; training at the employer 10% of the same pay (D.Lgs. 81/2015 art. 45 c. 3, kept by the clause); school hours unpaid. Every level is a destination, the quadri and level 1 included (c. 4).",
+        "transformation": "Work hours: the percentages of art. 68 c. 1 by year of the contract, 80%, 85%, 90% and 95% (the fourth year only for a programme longer than 36 months), of the pay of the destination level; training at the employer 10% of the same pay (D.Lgs. 81/2015 art. 45 c. 3, kept by the clause); school hours unpaid. Every level is a destination, the quadri and level 1 included (c. 4). The 10% is read on the pay of the qualified worker of the destination level, not on the reduced pay of the apprentice (worker-favourable reading of 'di quella che gli sarebbe dovuta').",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4682,7 +4682,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f62219524c580e2f95eb2ea5ca4f0cb9acf9ffc2e7d8fca8d434b14df6206cf1",
+    "source_hash": "783d08382f4c1d3e8c074d0291b95a5e3a1ea9400743dfe9d4f6fddeda7aac1a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5831,6 +5831,32 @@
             "review_id": "2026-11-08-gpt-pubblici-esercizi-fipe-angem-insured-absence"
           }
         }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+            "title": "CCNL rinnovo 5 giugno 2024, testo sottoscritto (FIPE)",
+            "kind": "associazione",
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          "page": "21",
+          "section": "Articolo 199 cc. 9 e 12 - Tutela della genitorialità",
+          "quote": "Durante il periodo di congedo parentale di cui all'art. 34 del decreto legislativo n. 151 del 2001 e s.m.i. il genitore che ne fruisce ha diritto a una indennità, calcolata secondo quanto previsto dall'art. 23 del D. Lgs. 151 del 2001, pari al 30% della retribuzione [...] 12. Nessuna indennità è dovuta dal datore di lavoro per tutto il periodo di congedo di maternità e parentale, fatto salvo quanto previsto agli artt. 183 e 184 del presente Contratto."
+        },
+        "transformation": "The parental leave is paid by the INPS indemnity of D.Lgs. 151/2001 art. 34 alone, as the law stands on the day of the leave (c. 9 restates the 2024 text, one month at 80%; the law in force pays more, and applies); the employer adds no indemnity. The extra months of arts. 183-184 are kept by parameters.parental_leave_accrual. Scan without text layer, read on the page image.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "effective_from": "2024-06-05",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-parental-statutory"
+        }
       }
     },
     "subsector_rules": {
@@ -6864,7 +6890,29 @@
         "findings": [
           "Art. 75 c. 1 (PDF p. 77) pays the hours at the employer beyond the training plan of a first-level apprentice 50%, 50%, 65% and 70% of the qualified worker of the same level, the 70% only for programmes longer than 36 months, and keeps art. 43 c. 7 D.Lgs. 81/2015 for the training hours (10% at the employer, school hours unpaid).",
           "Art. 75 c. 3 sends the third-level apprentice to the percentages of art. 68, c. 4 reserves the final levels A, B and 1 to the alta formazione.",
-          "Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading)."
+          "Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading).",
+          "The 10% of the training at the employer is read on the qualified pay of the destination level, the worker-favourable reading of 'di quella che gli sarebbe dovuta' (D.Lgs. 81/2015 art. 43 c. 7, art. 45 c. 3), as for Commercio."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-parental-statutory",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The employer's share of the parental leave",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.parental_none"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Art. 199 c. 9 of the 2024 renewal (p. 21) restates the INPS indemnity of the parental leave of D.Lgs. 151/2001 art. 34 as of June 2024; c. 12 owes no employer indemnity during the parental leave, the extra months of arts. 183-184 apart. The census row labels the clause art. 201."
         ]
       }
     ],

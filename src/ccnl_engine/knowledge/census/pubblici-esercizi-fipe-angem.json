@@ -1368,13 +1368,13 @@
         "section": "Articolo 201"
       },
       "discriminant": "renewal_indemnity",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.parental_none",
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_takes_the_statutory_indemnity_only"
       ],
-      "remediation": "The quoted indemnity is art. 199 cc. 2 d), 9 and 12 of the 2024 renewal (pp. 19-21), which restate D.Lgs. 151/2001 art. 34 as of June 2024 and owe no employer indemnity: the run pays the statutory one of the run date. Recheck the linked test when the text or art. 34 changes"
+      "remediation": "The quoted indemnity is art. 199 cc. 2 d), 9 and 12 of the 2024 renewal (pp. 19-21), which restate D.Lgs. 151/2001 art. 34 as of June 2024 and owe no employer indemnity (work_rules.insured_absence.parental_none): the run pays the statutory indemnity of the run date. Recheck the linked test when the text or art. 34 changes"
     },
     {
       "id": "part_time_elastic_annual_indemnity",

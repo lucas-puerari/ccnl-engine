@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "f62219524c580e2f95eb2ea5ca4f0cb9acf9ffc2e7d8fca8d434b14df6206cf1",
+      "source_hash": "783d08382f4c1d3e8c074d0291b95a5e3a1ea9400743dfe9d4f6fddeda7aac1a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -4481,7 +4481,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9c141336aee6f4d637cfb06027d61d1ded22336cc4f3b30ab6922bc03941db22",
+      "source_hash": "aa96d84e66bb2a7b35930718c2d73efce730a7350a7087aee60367f1adc7cdbb",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/pubblici-esercizi-fipe-angem.json.gz",

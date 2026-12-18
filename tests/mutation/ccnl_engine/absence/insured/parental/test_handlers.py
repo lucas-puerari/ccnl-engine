@@ -689,3 +689,21 @@ def test_a_ccnl_without_insured_absence_rules_pays_the_statutory_leave() -> None
     amounts = _amounts(result)
     assert "maternity_item" in amounts
     assert "absence_integration_item" not in amounts
+
+
+def test_a_ccnl_that_adds_nothing_is_not_a_gap() -> None:
+    """FIPE art. 199 c. 12: the statutory indemnity is the whole treatment."""
+    result = _run(
+        ParentalLeaveEvent(
+            date(2026, 3, 2),
+            date(2026, 3, 13),
+            _BORN,
+            ParentalLeaveTaken(0, 0, 0),
+            parental_base_pay=InpsSicknessBase(Decimal(2400), Decimal(0)),
+        ),
+        ccnl_id="pubblici-esercizi-fipe-angem",
+        level_code="4",
+    )
+
+    assert _reason_of(result) == "ccnl_treatment_applied"
+    assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
