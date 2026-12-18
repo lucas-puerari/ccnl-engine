@@ -4201,7 +4201,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "aafad158be40680f43424d132012cc9cb4072be47c3565c6d28a5294cb1ef76d",
+      "source_hash": "72cc7e369762e06334d77eec1f3c99187c92433f91b8ce7672cd5404d4372c17",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/multiservizi-anip.json.gz",
