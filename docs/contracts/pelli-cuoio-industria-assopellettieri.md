@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-22 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2025-12-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The leave of the operai (art. 78) and of the impiegati and quadri (art. 94) against the signed text. | corrected | Every worker took the fifth week after 96 months; only the impiegati and quadri do. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The level 1 minimo the signed table leaves blank from 1/12/2024, settled by the maintainer decision of 2026-12-05. | corrected | The level 1 takes the increases of the other levels. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of artt. 81, 89 and 98, from a proposal by gpt-6-sol on the OCR of the signed definitive text. | corrected | The quotes of the proposal match the OCR of the signed text (sha256 recorded); the operai tables apply to both causes, the impiegati and intermedi tables to the dismissal only. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The clauses cited from 20098.pdf, a CCNL signed by UNILAVORO PMI, UNIPEL, FILP and CONFSAL, checked against the Assopellettieri definitive text of 22 December 2023. | corrected | The overtime divisor 173 and the premiums for Sunday, rest-day and night rest-day work (45%, 45%, 55%) are the same in arts. 38, 43 and 44 of the Assopellettieri text; only the citation changes.<br>The Assopellettieri text has no daily travel allowance (art. 50 refunds expenses) and no general shift premium (only Parte Sellerie art. 104, 1.05%): both capability bases become none_in_ccnl. |
 
 ## Salary table
 

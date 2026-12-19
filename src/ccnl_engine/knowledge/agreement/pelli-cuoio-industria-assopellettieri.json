@@ -2219,7 +2219,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "901e1554361cbe3e3ee6bf2a09037d28075dafb162da575b08ec9e5ce7f4f86f",
+    "source_hash": "8d5a4caebe849dce6206a6f0fc3a4f1795231c07bdb4cb3f82433ffd9fd3b5ee",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2408,15 +2408,15 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
-            "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-            "kind": "associazione",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-            "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "page": "33",
-          "section": "Articolo 42, Maggiorazioni",
-          "quote": "Per ogni ora straordinaria sarà corrisposta al lavoratore una quota orario della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l’aggiunta della relativa percentuale."
+          "page": "71",
+          "section": "Art. 38 - Lavoro straordinario, notturno, festivo",
+          "quote": "Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con aggiunta della relativa percentuale."
         },
         "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
@@ -2427,7 +2427,7 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+          "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
         }
       },
       "supplement_bands": [
@@ -2572,17 +2572,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
-                "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                "kind": "associazione",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "page": "28",
-              "section": "Articolo 36, comma sul riposo settimanale; maggiorazione 45% in Articolo 42, Maggiorazioni, p. 33",
-              "quote": "Il riposo settimanale cade normalmente di domenica, come stabilito dalla legge. Ogni eventuale deroga a questo principio, purché sia consentita dalla legge stessa, comporta l’obbligo per il datore di lavoro di corrispondere per il lavoro prestato nella domenica, oltre alla paga normale, la maggiorazione prevista per il lavoro festivo e di concedere al lavoratore un’altra giornata di riposo nel corso della settimana."
+              "page": "76, 71",
+              "section": "Art. 43 - Riposo settimanale; rates of art. 38",
+              "quote": "Il riposo settimanale cade normalmente di domenica, come stabilito dalla legge. Ogni eventuale deroga a questo principio, purché sia consentita dalla legge stessa, comporta l'obbligo per il datore di lavoro di corrispondere per il lavoro prestato nella domenica, oltre alla paga normale, la maggiorazione prevista per il lavoro festivo e di concedere al lavoratore un'altra giornata di riposo nel corso della settimana. || Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27%; lavoro notturno 30%; lavoro straordinario notturno 40%; lavoro festivo 45%; lavoro straordinario festivo 50%; lavoro festivo notturno 55%; lavoro straordinario festivo notturno 70%."
             },
-            "transformation": "Domenica lavorata con riposo in altro giorno della settimana.",
+            "transformation": "Sunday worked with rest on another day of the week: the holiday premium of art. 38, 45%.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2591,7 +2591,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+              "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
             }
           }
         },
@@ -2613,17 +2613,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
-                "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                "kind": "associazione",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "page": "33",
-              "section": "Articolo 42, Lavoro festivo; maggiorazione 45% nello stesso articolo, Maggiorazioni",
-              "quote": "È considerato lavoro festivo quello prestato nelle giornate di domenica o di riposo compensativo e nelle giornate festive previste elencate nel presente articolo."
+              "page": "76, 71",
+              "section": "Art. 44 A - Giorni festivi; rates of art. 38",
+              "quote": "Oltre alle domeniche o ai giorni di riposo compensativo, sono considerati giorni festivi tutti quelli riconosciuti come tali dallo Stato agli effetti civili, nonché la ricorrenza del Santo Patrono della località ove ha sede lo stabilimento. || Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27%; lavoro notturno 30%; lavoro straordinario notturno 40%; lavoro festivo 45%; lavoro straordinario festivo 50%; lavoro festivo notturno 55%; lavoro straordinario festivo notturno 70%."
             },
-            "transformation": "Lavoro nel giorno di riposo compensativo.",
+            "transformation": "Work on the compensatory rest day is holiday work (art. 44 A): 45%.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2632,7 +2632,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+              "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
             }
           }
         },
@@ -2654,17 +2654,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
-                "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                "kind": "associazione",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "page": "33",
-              "section": "Articolo 42, Lavoro festivo; maggiorazione lavoro festivo notturno 55% nello stesso articolo, Maggiorazioni",
-              "quote": "È considerato lavoro festivo quello prestato nelle giornate di domenica o di riposo compensativo e nelle giornate festive previste elencate nel presente articolo."
+              "page": "76, 71",
+              "section": "Art. 44 A - Giorni festivi; rates of art. 38",
+              "quote": "Oltre alle domeniche o ai giorni di riposo compensativo, sono considerati giorni festivi tutti quelli riconosciuti come tali dallo Stato agli effetti civili, nonché la ricorrenza del Santo Patrono della località ove ha sede lo stabilimento. || Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27%; lavoro notturno 30%; lavoro straordinario notturno 40%; lavoro festivo 45%; lavoro straordinario festivo 50%; lavoro festivo notturno 55%; lavoro straordinario festivo notturno 70%."
             },
-            "transformation": "Lavoro notturno nel giorno di riposo compensativo, trattato come festivo.",
+            "transformation": "Night work on the compensatory rest day is night holiday work: 55%.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2673,7 +2673,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+              "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
             }
           }
         }
@@ -2810,22 +2810,22 @@
     },
     "capability_basis": {
       "shift_work": {
-        "kind": "delegated_to_second_level",
+        "kind": "none_in_ccnl",
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
-              "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-              "kind": "associazione",
-              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-              "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
             },
-            "page": "28",
-            "section": "Articolo 36, comma sulla turnazione",
-            "quote": "È possibile, inoltre, adottare differenti schemi di turnazione definiti in maniera congiunta dalle Parti sempre mediante accordi di secondo livello, qualora ciò sia giustificato da esigenze aziendali relative ai livelli di utilizzo delle capacità produttive ed in relazione alla riduzione dei costi di unità di prodotto."
+            "page": "151-152",
+            "section": "Parte Sellerie, Art. 104 - Regolamentazione lavoro a squadre",
+            "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà corrisposta una maggiorazione pari all'1,05% della retribuzione di fatto."
           },
-          "transformation": "shift_work: delegated to second level.",
+          "transformation": "The CCNL sets a shift premium only for the team work of the Parte Sellerie (automobile and cycle saddlery, art. 104, from 1 October 1994); the general part has none, so nothing is owed for shift work outside that sector. The Sellerie premium is not modelled.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -2834,27 +2834,27 @@
             "verified_by": "claude-opus-5-5",
             "verified_at": "2026-12-05T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+            "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
           }
         }
       },
       "travel_allowance": {
-        "kind": "delegated_to_second_level",
+        "kind": "none_in_ccnl",
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "pelli-cuoio-industria-assopellettieri-travel-source",
-              "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-              "kind": "associazione",
-              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-              "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
             },
-            "page": "62",
-            "section": "Articolo 72, comma 1",
-            "quote": "Al lavoratore in trasferta, oltre al rimborso dell'importo del viaggio e di altre eventuali spese incontrate per conto della ditta, dovrà essere corrisposta una diaria giornaliera da determinarsi direttamente con l’azienda."
+            "page": "83-84",
+            "section": "Art. 50 - Trasferte",
+            "quote": "I lavoratori che, per ragioni di lavoro, siano inviati fuori dai limiti del Comune in cui svolgono normalmente la loro attività avranno diritto al rimborso delle spese di viaggio, vitto ed alloggio, in base a nota documentata e comunque nei limiti della normalità, oppure in misura da convenirsi preventivamente fra le parti [...]. Ai lavoratori occasionalmente mandati in trasferta, le ore di viaggio eccedenti l'orario normale di lavoro verranno retribuite con il 100% del minimo contrattuale di paga o stipendio."
           },
-          "transformation": "travel_allowance: the daily allowance of the trasferta is set directly between the parties at the company, on top of the refund of the costs (art. 72 c. 1).",
+          "transformation": "The CCNL refunds the documented or agreed expenses and sets no daily travel allowance: nothing is owed beyond the refund, a fact of the employer. The travel hours beyond the schedule, paid at the minimum, are not modelled.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -2863,7 +2863,7 @@
             "verified_by": "claude-opus-5-5",
             "verified_at": "2026-12-05T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-travel-basis"
+            "review_id": "2026-12-19-ai-pelli-assopellettieri-sources"
           }
         }
       }
@@ -3568,6 +3568,31 @@
         ],
         "findings": [
           "The quotes of the proposal match the OCR of the signed text (sha256 recorded); the operai tables apply to both causes, the impiegati and intermedi tables to the dismissal only."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pelli-assopellettieri-sources",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The clauses cited from 20098.pdf, a CCNL signed by UNILAVORO PMI, UNIPEL, FILP and CONFSAL, checked against the Assopellettieri definitive text of 22 December 2023.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.capability_basis.shift_work",
+          "work_rules.capability_basis.travel_allowance",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The overtime divisor 173 and the premiums for Sunday, rest-day and night rest-day work (45%, 45%, 55%) are the same in arts. 38, 43 and 44 of the Assopellettieri text; only the citation changes.",
+          "The Assopellettieri text has no daily travel allowance (art. 50 refunds expenses) and no general shift premium (only Parte Sellerie art. 104, 1.05%): both capability bases become none_in_ccnl."
         ]
       }
     ]
