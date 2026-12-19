@@ -4401,7 +4401,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cf07deddaebd5d324b39de8f69d703375b11adee78230d696638af9bb4f93e1a",
+      "source_hash": "3ee9b4d38a872247617b5faf67ec4c0967824d399975a483880081650ba08170",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/pelli-cuoio-industria-assopellettieri.json.gz",

@@ -2180,11 +2180,13 @@
         "section": "Art. 72"
       },
       "discriminant": "apprentice_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_an_apprentice_who_resigns_owes_the_notice"
+      ],
+      "remediation": "Art. 72: the apprentice who resigns owes the notice of arts. 81, 89 and 98 by category, level and service; recheck at the next renewal."
     },
     {
       "id": "termination_notice_fixed_term_early_resignation",
@@ -2331,11 +2333,14 @@
         "section": "Art. 32"
       },
       "discriminant": "probation_no_notice",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_no_notice_in_probation[resignation]"
+      ],
+      "remediation": "Art. 32: no notice in probation, the statutory rule of the engine (EmploymentPeriod.probation_until); recheck at the next renewal."
     },
     {
       "id": "termination_notice_protected_maternity_resignation",
@@ -2346,11 +2351,13 @@
         "section": "Annex VIII, Articolo 55"
       },
       "discriminant": "protected_maternity_resignation",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_protected_mother_is_paid_the_dismissal_notice"
+      ],
+      "remediation": "Allegato VIII with D.Lgs. 151/2001 art. 55: the employer pays the dismissal notice (EmploymentPeriod.naspi_case protected maternity); recheck at the next renewal."
     },
     {
       "id": "termination_notice_refused_transfer",
