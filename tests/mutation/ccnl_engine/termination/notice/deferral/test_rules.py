@@ -16,13 +16,13 @@ from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.period.services import bundled_repository
 from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.deferral.rules import (
     deferral_absences,
     deferred,
     ferie_span,
     notice_spans,
 )
-from ccnl_engine.termination.notice.models import NoticeBand
 from ccnl_engine.termination.notice.rules import notice_period
 from ccnl_engine.termination.notice.workdays import period_of
 
