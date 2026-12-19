@@ -739,11 +739,14 @@
         "section": "Art. 13"
       },
       "discriminant": "base_500",
-      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.equalisation_elements[elemento_perequativo_2026]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/base_500 from Art. 13 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[example-130]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[no-differential]"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal."
     },
     {
       "id": "equalisation_element_differenziale_650_850",
@@ -754,11 +757,14 @@
         "section": "Art. 13"
       },
       "discriminant": "differenziale_650_850",
-      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.equalisation_elements[elemento_perequativo_2026]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/differenziale_650_850 from Art. 13 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_from_650_to_850_it_pays_850_less_the_differential[example-700]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_from_650_to_850_it_pays_850_less_the_differential[from-850]"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal."
     },
     {
       "id": "equalisation_element_differenziale_fino_650",
@@ -769,11 +775,14 @@
         "section": "Art. 13"
       },
       "discriminant": "differenziale_fino_650",
-      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.equalisation_elements[elemento_perequativo_2026]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/differenziale_fino_650 from Art. 13 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[example-300]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[example-325]"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal."
     },
     {
       "id": "family_leave_lutto_infermita_3_giorni",
