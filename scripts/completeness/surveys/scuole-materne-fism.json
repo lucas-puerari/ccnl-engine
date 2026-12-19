@@ -1,0 +1,1318 @@
+{
+  "ccnl_id": "scuole-materne-fism",
+  "texts": [
+    {
+      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36",
+      "version": "CCNL 2024-2027 sottoscritto 28 maggio 2025",
+      "signed_on": "2025-05-28"
+    },
+    {
+      "url": "https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf",
+      "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26",
+      "version": "Accordo economico 2026-2027 sottoscritto 7 luglio 2026",
+      "signed_on": "2026-07-07"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "thirty_days",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 43,
+      "quote": "I dipendenti hanno diritto ad un periodo annuale di ferie, con corresponsione della normale\nretribuzione, pari a 30 giorni lavorativi per ciascun anno.",
+      "requirement_ids": [
+        "annual_leave_thirty_days"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "levels_1_3",
+      "clause": "Art. 27.8",
+      "text": 0,
+      "page": 23,
+      "quote": "- primo semestre: 90% della retribuzione globale in atto;",
+      "requirement_ids": [
+        "apprenticeship_levels_1_3"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "levels_4_8",
+      "clause": "Art. 27.8",
+      "text": 0,
+      "page": 23,
+      "quote": "- Primo anno: 90% della retribuzione globale in atto;",
+      "requirement_ids": [
+        "apprenticeship_levels_4_8"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 38,
+      "quote": "La quota giornaliera viene determinata dividendo la retribuzione globale mensile in godimento per\n26,",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "harmonisation_2025_cohort",
+      "clause": "Annex 7",
+      "text": 0,
+      "page": 91,
+      "quote": "primo A.S. di applicazione: il salario del personale è aumentato del 15% della differenza\ntra il salario tabellare attuale e il corrispondente salario tabellare FISM per pari\nmansione;",
+      "requirement_ids": [
+        "base_salary_harmonisation_2025_cohort"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "harmonisation_2026_cohort",
+      "clause": "Annex 7",
+      "text": 0,
+      "page": 92,
+      "quote": "primo A.S. di applicazione: il salario del personale è aumentato del 20% della differenza\ntra il salario tabellare attuale e il corrispondente salario tabellare FISM per pari\nmansione;",
+      "requirement_ids": [
+        "base_salary_harmonisation_2026_cohort"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisors",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 38,
+      "quote": "-_ peri dipendenti a 37 ore settimanali: retribuzione mensile diviso 160;",
+      "requirement_ids": [
+        "base_salary_hourly_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_1_8_2026",
+      "clause": "Art. 2, tabella",
+      "text": 1,
+      "page": 3,
+      "quote": "I 1.447,95 1.482,85 1.517,75",
+      "requirement_ids": [
+        "base_salary_levels_1_8_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_1_8_2027",
+      "clause": "Art. 2, tabella",
+      "text": 1,
+      "page": 3,
+      "quote": "VI 1.659,55 1.699,55 1.739,55",
+      "requirement_ids": [
+        "base_salary_levels_1_8_2027"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "supervised_meal",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 42,
+      "quote": "in tale caso\nla fruizione del pasto deve essere gratuita.",
+      "requirement_ids": [
+        "board_lodging_supervised_meal"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "regional",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 10,
+      "quote": "erogazioni economiche strettamente correlate ai risultati conseguiti nella realizzazione di\nprogrammi scolastici;",
+      "requirement_ids": [
+        "bonus_pdr_regional"
+      ]
+    },
+    {
+      "id": "breastfeeding_leave",
+      "variant": "daily",
+      "clause": "Annex 6, section E",
+      "text": 0,
+      "page": 86,
+      "quote": "riposi consistono in due ore al giorno di permesso retribuito, se l'orario giornaliero di lavoro è di almeno sei ore, e in un'ora al giorno, se l'orario giornaliero è inferiore a sei.",
+      "requirement_ids": [
+        "breastfeeding_leave_daily"
+      ]
+    },
+    {
+      "id": "child_sickness_leave",
+      "variant": "unpaid",
+      "clause": "Annex 6, section F",
+      "text": 0,
+      "page": 87,
+      "quote": "Le assenze per malattia del figlio non sono retribuite. Il relativo periodo è computato solo nell'anzianità di servizio,",
+      "requirement_ids": [
+        "child_sickness_leave_unpaid"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "public_funding",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 11,
+      "quote": "al personale degli enti stessi competerà una integrazione dello stipendio con\nla concessione di un emolumento accessorio.",
+      "requirement_ids": [
+        "company_supplement_public_funding"
+      ]
+    },
+    {
+      "id": "coordination_allowance",
+      "variant": "level_viii",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 37,
+      "quote": "6. al personale del livello VIII cui è attribuita la funzione di coordinatore: €. 30,00 lordi mensili\nfissi.",
+      "requirement_ids": [
+        "coordination_allowance_level_viii"
+      ]
+    },
+    {
+      "id": "coordination_allowance",
+      "variant": "nursery_v",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 36,
+      "quote": "1. al personale educativo del V livello cui è attribuita la funzione di coordinatore del servizio di\nnido: €. 20,00 lordi mensili fissi;",
+      "requirement_ids": [
+        "coordination_allowance_nursery_v"
+      ]
+    },
+    {
+      "id": "coordination_allowance",
+      "variant": "nursery_vii",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 36,
+      "quote": "3. al personale del livello VII cui è attribuita la funzione di coordinatore di asilo nig@ cor almeho\n3 nuclei: €. 12,00 lordi mensili per il numero dei nuclei di nido;",
+      "requirement_ids": [
+        "coordination_allowance_nursery_vii"
+      ]
+    },
+    {
+      "id": "coordination_allowance",
+      "variant": "school_nursery_vii",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 37,
+      "quote": "4. al personale del livello VII cui è attribuita la funzione di coordinatore in scuole dell'infanzia fino a 4 sezioni con anche nuclei di nido: €, 12,00 lordi mensili per il numero delle sezioni di scuola dell’infanzia e dei nuclei di nido;",
+      "requirement_ids": [
+        "coordination_allowance_school_nursery_vii"
+      ]
+    },
+    {
+      "id": "coordination_allowance",
+      "variant": "school_vii",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 37,
+      "quote": "5. al personale del livello VII cui è attribuita la funzione di coordinatore in scuole dell'infanzia con almeno 5 sezioni, con o senza nuclei di nido: €. 12,00 lordi mensili per il numero delle sezioni di scuola dell'infanzia e nuclei di nido;",
+      "requirement_ids": [
+        "coordination_allowance_school_vii"
+      ]
+    },
+    {
+      "id": "coordination_allowance",
+      "variant": "teacher_vi",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 36,
+      "quote": "2. al personale docente del livello VI cui è attribuita la funzione di coordinatore in scuole fino a 4 sezioni: €. 25,00 lordi mensili per il numero delle sezioni di scuola dell'infanzia;",
+      "requirement_ids": [
+        "coordination_allowance_teacher_vi"
+      ]
+    },
+    {
+      "id": "death_indemnity",
+      "variant": "two_months",
+      "clause": "Art. 90",
+      "text": 0,
+      "page": 55,
+      "quote": "una indennità pari a due mensilità, in conformità dell'art, 2118 c.c.",
+      "requirement_ids": [
+        "death_indemnity_two_months"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine",
+      "clause": "Art. 82",
+      "text": 0,
+      "page": 51,
+      "quote": "c. multa non superiore all'importo di 4 ore di paga base;",
+      "requirement_ids": [
+        "disciplinary_deduction_fine"
+      ]
+    },
+    {
+      "id": "fixed_term_accrual",
+      "variant": "equal_treatment",
+      "clause": "Art. 21.10",
+      "text": 0,
+      "page": 18,
+      "quote": "AJ lavoratore assunto con contratto a tempo determinato spettano le ferie e la 13.ma mensilità, il T.F.R. e ogni altro trattamento in atto per i lavoratori con contratto a tempo indeterminato.",
+      "requirement_ids": [
+        "fixed_term_accrual_equal_treatment"
+      ]
+    },
+    {
+      "id": "fixed_term_overrun",
+      "variant": "first_ten_days",
+      "clause": "Art. 21.6",
+      "text": 0,
+      "page": 17,
+      "quote": "corrispondere al lavoratore una maggiorazione della retribuzione globale in atto per ogni giorno di\ncontinuazione del rapporto pari al 20 per cento fino al decimo giorno successivo e al 40 per cento\nper ciascun giorno ulteriore.",
+      "requirement_ids": [
+        "fixed_term_overrun_first_ten_days"
+      ]
+    },
+    {
+      "id": "fixed_term_overrun",
+      "variant": "later_days",
+      "clause": "Art. 21.6",
+      "text": 0,
+      "page": 17,
+      "quote": "per ciascun giorno ulteriore.",
+      "requirement_ids": [
+        "fixed_term_overrun_later_days"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "fixed_term_eligibility",
+      "clause": "Art. 6",
+      "text": 1,
+      "page": 6,
+      "quote": "Ai rapporti di lavoro a tempo determinato, nel caso in cui la durata originaria sia inferiore a\ntre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso il diritto all’ASI.",
+      "requirement_ids": [
+        "health_fund_fixed_term_eligibility"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "monthly_2026",
+      "clause": "Art. 6",
+      "text": 1,
+      "page": 6,
+      "quote": "a euro 84,50 annui per ciascun dipendente, corrispondenti a euro 7,042 mensili per dodici\nmensilità.",
+      "requirement_ids": [
+        "health_fund_monthly_2026"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "mixed_roles",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 31,
+      "quote": "Quando il dipendente sia adibito in modo permanente a mansioni promiscue, la retribuzione mensile sarà quella del livello corrispondente alle mansioni prevalentemente espletate",
+      "requirement_ids": [
+        "higher_duties_mixed_roles"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "temporary",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 31,
+      "quote": "Nel caso in cui il personale sia incaricato di funzioni pertinenti ad un livello superiore per almeno sei giorni lavorativi continuativi, sarà dovuta la retribuzione corrispondente alle funzioni superiori per l'intera durata del periodo; ciò peraltro non modifica i termini del rapporto di lavoro.",
+      "requirement_ids": [
+        "higher_duties_temporary"
+      ]
+    },
+    {
+      "id": "holidays",
+      "variant": "abolished_four_days",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 43,
+      "quote": "| dipendenti hanno diritto a 4 giorni di permesso retribuito per ciascun anno scolastico in relazione",
+      "requirement_ids": [
+        "holidays_abolished_four_days"
+      ]
+    },
+    {
+      "id": "holidays",
+      "variant": "fourth_november_unworked",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 44,
+      "quote": "Le festività non godute sono retribuite in 26mi al termine dell'anno scolastico.",
+      "requirement_ids": [
+        "holidays_fourth_november_unworked"
+      ]
+    },
+    {
+      "id": "holidays",
+      "variant": "november_fourth",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 44,
+      "quote": "La festività civile del 4 novembre, spostata alla prima domenica successiva, secondo quanto disposto",
+      "requirement_ids": [
+        "holidays_november_fourth"
+      ]
+    },
+    {
+      "id": "holidays",
+      "variant": "patron",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 43,
+      "quote": "La ricorrenza del Santo Patrono è giornata festiva, pertanto qualora fosse lavorata, o va recuperata con una giornata di permesso retribuito, anche in aggiunta alle ferie estive o, retribuita cory 1/26 della retribuzione globale mensile.",
+      "requirement_ids": [
+        "holidays_patron"
+      ]
+    },
+    {
+      "id": "holidays",
+      "variant": "sunday_overlap",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 44,
+      "quote": "e le festività religiose e civili coincidenti con la domenica vengono retribuite\ncon un 26mo della retribuzione globale oltre la normale retribuzione",
+      "requirement_ids": [
+        "holidays_sunday_overlap"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "no_pay_between_calls",
+      "clause": "Annex 4, item 5",
+      "text": 0,
+      "page": 74,
+      "quote": "Il lavoratore intermittente, nei periodi in cui non viene utilizzata la prestazione, non matur;\nalcun trattamento economico e normativo.",
+      "requirement_ids": [
+        "intermittent_work_no_pay_between_calls"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "proportional",
+      "clause": "Annex 4, item 11",
+      "text": 0,
+      "page": 75,
+      "quote": "Il contratto di lavoro intermittente prevede il trattamento economico e normativo previsto dal\nCCNL FISM, riproporzionato in ragione della prestazione lavorativa eseguita.",
+      "requirement_ids": [
+        "intermittent_work_proportional"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "accrual",
+      "clause": "Annex 6, section B(6)",
+      "text": 0,
+      "page": 83,
+      "quote": "| ratei di ferie maturano durante la fruizione dei periodi di congedo di maternità o di paternità $ alternativo.",
+      "requirement_ids": [
+        "maternity_leave_accrual"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "adoption",
+      "clause": "Annex 6, section H",
+      "text": 0,
+      "page": 88,
+      "quote": "Alla lavoratrice che abbia adottato un minore spetta il congedo di maternità per un periodo massimo di 5 mesi,",
+      "requirement_ids": [
+        "maternity_leave_adoption"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "net_90_percent",
+      "clause": "Art. 74",
+      "text": 0,
+      "page": 48,
+      "quote": "consentire alla lavoratrice o al lavoratore di percepire il 90% della normale retribuzione mensile\nnetta.",
+      "requirement_ids": [
+        "maternity_leave_net_90_percent"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "protected_resignation_notice",
+      "clause": "Annex 6, section A(3)",
+      "text": 0,
+      "page": 82,
+      "quote": "hanno diritto all'indennità sostitutiva del preavviso da parte del datore di lavoro;",
+      "requirement_ids": [
+        "maternity_leave_protected_resignation_notice"
+      ]
+    },
+    {
+      "id": "military_leave",
+      "variant": "callup",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 49,
+      "quote": "Per il periodo di richiamo alle armi, nonostante la sospensione del rapporto, al lavoratore viene corrisposta una indennità pari alla sua ordinaria retribuzione secondo le modalità definite dalla legge 88/1989 art. 24.",
+      "requirement_ids": [
+        "military_leave_callup"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Art. 61 d",
+      "text": 0,
+      "page": 42,
+      "quote": "Per ciascuna ora di lavoro ordinario, prestato in ore notturne ovvero nei giorni festivi, nei casi in cui\nla legge consente il riposo compensativo viene corrisposta la maggiorazione della quota oraria di\nretribuzione del 25%.",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "notice_indemnity",
+      "variant": "unserved_period",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "La parte che recede dal rapporto di lavoro senza l'osservanza dei suddetti termini di preavviso deve corrispondere all'altra una indennità pari all'importo della retribuzione lorda che sarebbe spettata per il periodo di mancato preavviso calcolata ai sensi dell'art. 2121 C.C.",
+      "requirement_ids": [
+        "notice_indemnity_unserved_period"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday",
+      "clause": "Art. 61 d",
+      "text": 0,
+      "page": 42,
+      "quote": "- lavoro straordinario festivo 75%",
+      "requirement_ids": [
+        "overtime_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night",
+      "clause": "Art. 61 d",
+      "text": 0,
+      "page": 42,
+      "quote": "- lavoro straordinario notturno 40%",
+      "requirement_ids": [
+        "overtime_night"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Art. 61 d",
+      "text": 0,
+      "page": 42,
+      "quote": "- lavoro straordinario notturno festivo 100%",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "supplemental_part_time",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 21,
+      "quote": "Il lavoro supplementare è retribuito con una maggiorazione del 15% della retribuzione oraria globale\ndi fatto comprensiva dell'incidenza della retribuzione delle ore supplementari sugli istituti retributivi\nindiretti e differiti.",
+      "requirement_ids": [
+        "overtime_supplemental_part_time"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday",
+      "clause": "Art. 61 d",
+      "text": 0,
+      "page": 42,
+      "quote": "- lavoro straordinario diurno feriale 25%",
+      "requirement_ids": [
+        "overtime_weekday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "blood_donation",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 44,
+      "quote": "retribuito per l'intera giornata lavorativa in cui effettuano la donazione.",
+      "requirement_ids": [
+        "paid_leave_blood_donation"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "invalidity_treatment",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 48,
+      "quote": "sono riconosciuti fino a 30 giorni ad anno scolastico (anche non continuativi) di congedo retribuito per cure mediche connesse con lo stato di invalidità debitamente documentate",
+      "requirement_ids": [
+        "paid_leave_invalidity_treatment"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 73",
+      "text": 0,
+      "page": 48,
+      "quote": "Il dipendente che contrae matrimonio ha diritto ad un permesso retribuito di 15 giorni di calendario, non frazionabili, in coincidenza dell'evento.",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal_family",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 44,
+      "quote": "Il dipendente può usufruire nell'anno scolastico, fino ad un massimo di 10 (dieci) giorni lavorativi anche in frazioni orarie, di permessi retribuiti così suddivisi:",
+      "requirement_ids": [
+        "paid_leave_personal_family"
+      ]
+    },
+    {
+      "id": "paid_school_closure",
+      "variant": "force_majeure",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 41,
+      "quote": "Qualora la sospensione del servizio sia imputabile a causa di forza maggiore e/o per decisione dell'Ente gestore, il personale non è tenuto al recupero delie ore e/o dei giorni non prestati, mantenendo il diritto alla retribuzione.",
+      "requirement_ids": [
+        "paid_school_closure_force_majeure"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "statutory",
+      "clause": "Annex 6, section C(5)",
+      "text": 0,
+      "page": 84,
+      "quote": "Alla lavoratrice/al lavoratore spetta - a carico dell'INPS - un'indennità economica giornaliera pari al 30% della retribuzione media globale giornaliera, calcolata considerando la retribuzione del mese precedente l’inizio del periodo indennizzabile.",
+      "requirement_ids": [
+        "parental_leave_statutory"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 20,
+      "quote": "Il trattamento economico e normativo del personale con rapporto di lavoro part-time, fatto salvo il\nrapporto proporzionale, è identico a quello previsto per il personale dipendente a tempo pieno di\npari livello ed anzianità, ivi comprese le competenze fisse e periodiche.",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "substitution",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 38,
+      "quote": "La supplenza affidata al personale in servizio a tempo parziale è considerata lavoro aggiuntivo a tempo determinato, con trattamento economico pari a quello delle ore normali fino al completamento di orario.",
+      "requirement_ids": [
+        "part_time_substitution"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "ten_twenty_days",
+      "clause": "Annex 6, section D",
+      "text": 0,
+      "page": 86,
+      "quote": "In caso di parto plurimo, la durata del congedo è aumentata a 20 giorni lavorativi.",
+      "requirement_ids": [
+        "paternity_leave_ten_twenty_days"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "minimum_contributions",
+      "clause": "Annex 5, Art. 4",
+      "text": 0,
+      "page": 79,
+      "quote": "contributo pari all'1% calcolato sull'imponibile utile ai fini del computo del trattamento di fine rapporto previsto dal CCNL.",
+      "requirement_ids": [
+        "pension_fund_minimum_contributions"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "tfr_pre_1993",
+      "clause": "Annex 5, Art. 4",
+      "text": 0,
+      "page": 79,
+      "quote": "al 29 aprile 1993 è consentito versare una quota minima dei 50% del TFR in corso di\nmaturazione, con possibilità di incrementi successivi.",
+      "requirement_ids": [
+        "pension_fund_tfr_pre_1993"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "tfr_transfer",
+      "clause": "Annex 5, Art. 4",
+      "text": 0,
+      "page": 79,
+      "quote": "finanziate mediante il versamento del 100% del TFR in corso di maturazione a decorrere",
+      "requirement_ids": [
+        "pension_fund_tfr_transfer"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "worker_and_employer",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 39,
+      "quote": "il lavoratore che aderisce al Fondo Negoziale e il datore di lavoro versino ciascuno una contribuzione minima pari all'1% (uno per cento) della retribuzione mensile utile per il computo del TFR.",
+      "requirement_ids": [
+        "pension_fund_worker_and_employer"
+      ]
+    },
+    {
+      "id": "prenatal_leave",
+      "variant": "paid",
+      "clause": "Annex 6, section G",
+      "text": 0,
+      "page": 87,
+      "quote": "| permessi sono interamente retribuiti, a carico del datore di lavoro.",
+      "requirement_ids": [
+        "prenatal_leave_paid"
+      ]
+    },
+    {
+      "id": "probation_accrual",
+      "variant": "thirteenth_leave_tfr",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 13,
+      "quote": "Durante il periodo di prova le parti avranno tutti i diritti e gli obblighi derivanti dal presente contratto, compresi TFR, 13.ma mensilità e ferie.",
+      "requirement_ids": [
+        "probation_accrual_thirteenth_leave_tfr"
+      ]
+    },
+    {
+      "id": "safety_leave",
+      "variant": "representatives",
+      "clause": "Annex 1, section 3",
+      "text": 0,
+      "page": 60,
+      "quote": "spettano permessi retribuiti pari a 12 ore annue.",
+      "requirement_ids": [
+        "safety_leave_representatives"
+      ]
+    },
+    {
+      "id": "seasonal_salary",
+      "variant": "voluntary_extra",
+      "clause": "Art. 21.12",
+      "text": 0,
+      "page": 18,
+      "quote": "La contrattazione di secondo livello può prevedere un salario aggiuntivo a favore del personale che\npresta la propria attività volontaria nelle attività dei centri estivi.",
+      "requirement_ids": [
+        "seasonal_salary_voluntary_extra"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2025_levels_1_4",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 36,
+      "quote": "= 15,00€ peri livelli I-41t-11}-1V",
+      "requirement_ids": [
+        "seniority_cohort_2025_levels_1_4"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2025_levels_5_8",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 36,
+      "quote": "- 20,00 € per ii livelli V-VI-VII-VIH",
+      "requirement_ids": [
+        "seniority_cohort_2025_levels_5_8"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "legacy_scatti",
+      "clause": "Arts. 40, 44",
+      "text": 0,
+      "page": 32,
+      "quote": "aumenti periodici di anzianità (scatti ex art. 35 CCNL 2006-2009), maturati al 31/12/2015;",
+      "requirement_ids": [
+        "seniority_legacy_scatti"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "annual_180_days",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 45,
+      "quote": "il 100% della retribuzione mensile netta per un massimo di 180\ngiorni nell’anno solare.",
+      "requirement_ids": [
+        "sickness_annual_180_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 46,
+      "quote": "Le norme del presente articolo si applicano anche al personale assunto con contratto di apprendistato,",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving_therapies",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 46,
+      "quote": "Per le giornate di assenza di cui al precedente comma il dipendente ha diritto all'intera retribuzione netta, (comprensiva) anche ad integrazione dell'indennità a carico dell'Istituto assicuratore,",
+      "requirement_ids": [
+        "sickness_lifesaving_therapies"
+      ]
+    },
+    {
+      "id": "strike_deduction",
+      "variant": "daily",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 9,
+      "quote": "Per l'astensione dal lavoro in caso di sciopero per l’intera giornata lavorativa del personale proclamata dalle OO.SS. si effettua una ritenuta corrispondente ad 1/26 della retribuzione mensile.",
+      "requirement_ids": [
+        "strike_deduction_daily"
+      ]
+    },
+    {
+      "id": "strike_deduction",
+      "variant": "hourly",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 9,
+      "quote": "In caso di sciopero di durata inferiore all'intera giornata lavorativa, la ritenuta corrisponderà all'effettiva quantità oraria dell’astensione medesima.",
+      "requirement_ids": [
+        "strike_deduction_hourly"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "annual_150_hours",
+      "clause": "Art. 78",
+      "text": 0,
+      "page": 50,
+      "quote": "sono concessi permessi straordinari retribuiti, nella misura massima di 150\n(centocinquanta) annue.",
+      "requirement_ids": [
+        "study_leave_annual_150_hours"
+      ]
+    },
+    {
+      "id": "teacher_extra_hours",
+      "variant": "compensatory_leave",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 40,
+      "quote": "Le ore aggiuntive di cui al precedente comma sono recuperate durante i periodi di sospensione",
+      "requirement_ids": [
+        "teacher_extra_hours_compensatory_leave"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_resignation",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "Il personale assunto con contratto a tempo determinato che intenda rassegnare le proprie $ dimissioni, ha l'obbligo di dare un preavviso di un mese.",
+      "requirement_ids": [
+        "termination_notice_fixed_term_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "intermittent",
+      "clause": "Annex 4, item 13",
+      "text": 0,
+      "page": 76,
+      "quote": "diritto ad un periodo di preavviso retribuito di durata pari al 10% della prestazione lavorativa effettuata nell'ultimo anno solare;",
+      "requirement_ids": [
+        "termination_notice_intermittent"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_1_3",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "- dipendenti del 1°, 2° e 3° livello: 1 mese",
+      "requirement_ids": [
+        "termination_notice_levels_1_3"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_4_6",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "- dipendenti del 4°, 5° e 6° livello: 2 mesi",
+      "requirement_ids": [
+        "termination_notice_levels_4_6"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels_7_8",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "- dipendenti del 7° e 8° livello: 3 mesi",
+      "requirement_ids": [
+        "termination_notice_levels_7_8"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "school_closure",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "In caso di chiusura totale della scuola o di un ordine della stessa (nido, scuola dell'infanzia), l'ente è tenuto a darne comunicazione ai dipendenti con un preavviso di quattro mesi.",
+      "requirement_ids": [
+        "termination_notice_school_closure"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "absence_imputed_pay",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 57,
+      "quote": "In caso di sospensione del rapporto di lavoro per malattia, infortunio, gravidanza e puerperio deve essere computato nella retribuzione di cui al 2° comma, l'equivalente della retribuzione a cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_tfr_absence_imputed_pay"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 57,
+      "quote": "Il lavoratore dipendente, con almeno 8 anni di accantonamento, può chiedere, in costanza di Xx rapporto di lavoro, una anticipazione non superiore al 70% sul trattamento cui avrebbe diritto nel caso di cessazione del rapporto di lavoro alla data della richiesta.",
+      "requirement_ids": [
+        "termination_tfr_advance"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "annual_accrual",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 56,
+      "quote": "Tale trattamento si calcola sommando per ciascun anno di servizio una quota pari e comunque non superiore all'importo della retribuzione dovuta per l'anno stesso divisa per 13,5 computando per il mese intero le frazioni di mese superiori a 15 ge. e non considerando quelle fino a 15 88.",
+      "requirement_ids": [
+        "termination_tfr_annual_accrual"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "revaluation",
+      "clause": "Art. 93",
+      "text": 0,
+      "page": 57,
+      "quote": "incrementato su base composta al 31 dicembre di ogni anno, con l'applicazione di un tasso costituito dall’ 1,5% in misura fissa e dal 75% dell'aumento dell'indice dei prezzi al consumo pelle famiglie di operai e impiegati accertato dall'ISTAT, rispetto al mese di dicembre dell'anno precedente.",
+      "requirement_ids": [
+        "termination_tfr_revaluation"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "full_time",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 37,
+      "quote": "A tutto il personale dipendente viene corrisposta, entro il 20 dicembre, o in giorno successivo",
+      "requirement_ids": [
+        "thirteenth_month_full_time"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "varying_part_time",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 37,
+      "quote": "Nel caso di variazione dell'orario di lavoro nel corso dell'anno solare, la tredicesima sarà ottenuta moltiplicando la media ponderale delle ore di lavoro mensili per la retribuzione oraria in atto nel mese di dicembre o al momento della cessazione del rapporto",
+      "requirement_ids": [
+        "thirteenth_month_varying_part_time"
+      ]
+    },
+    {
+      "id": "training_leave",
+      "variant": "outside_hours",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 40,
+      "quote": "It recupero delle ore di formazione e/o aggiornamento promossi dall'ente gestore ed effettuati fuori dal normale orario di lavoro per un massimo di 40 ore annuali avverrà di comune intesa tra il lavoratore e la scuola come permessi retribuiti anche conglobati o in aggiunta alle ferie.",
+      "requirement_ids": [
+        "training_leave_outside_hours"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "eight_to_twentyfour_hours",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 37,
+      "quote": "Ha inoltre diritto ad una indennità di missione di €, 10,00 (dieci) giornaliere per missioni eccedenti le 8 ore e - fino a 24 ore giornaliere e di € 20,00 giornaliere per prestazioni eccedenti le 24 ore.",
+      "requirement_ids": [
+        "travel_allowance_eight_to_twentyfour_hours"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "more_than_twentyfour_hours",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 37,
+      "quote": "di € 20,00 giornaliere per prestazioni eccedenti le 24 ore.",
+      "requirement_ids": [
+        "travel_allowance_more_than_twentyfour_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 9,
+      "quote": "L’ente provvede alla riscossione dei contributi sindacali a carico dei dipendenti che ne facciano richiesta mediante delega debitamente firmata.",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 8,
+      "quote": "Il diritto di partecipazione è di 10 ore per ciascun lavoratore, per anno scolastico, in orario di lavoro,\ncon corresponsione della normale retribuzione.",
+      "requirement_ids": [
+        "union_leave_assembly"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "officers",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 8,
+      "quote": "Ai Dirigenti delle 00.SS. vengono concessi complessivamente permessi retribuiti nel limite massimo\ndi 10 giorni cumulabili, per ogni anno scolastico.",
+      "requirement_ids": [
+        "union_leave_officers"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsa",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 7,
+      "quote": "Ogni rappresentanza sindacale, per lo svolgimento dei proprio mandato, ha diritto a permessi\nretribuiti pari a 75 ore per anno scolastico.",
+      "requirement_ids": [
+        "union_leave_rsa"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "personal_ten_days",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 45,
+      "quote": "In caso di comprovati motivi, il lavoratore può usufruire di permessi non retribuiti nel limite di 10 giorni lavorativi nell'anno solare, previo accordo con il gestore.",
+      "requirement_ids": [
+        "unpaid_leave_personal_ten_days"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "annual_2026_2027",
+      "clause": "Art. 5",
+      "text": 1,
+      "page": 4,
+      "quote": "Negli anni 2026 e 2027 il valore del welfare scenderà ad € 100 per ogni anno nel caso di decorrenza dell'ASI di cui al successivo art. 45 bis a far data dal 01/01/26.",
+      "requirement_ids": [
+        "welfare_annual_2026_2027"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "part_time",
+      "clause": "Art. 5",
+      "text": 1,
+      "page": 5,
+      "quote": "1 suddetti valori sono riproporzionati per i lavoratori part-time in base all'orario di lavoro alla data del 24 dicembre o delle dimissioni o licenziamento se fatti dal 01/09 al 24/12”",
+      "requirement_ids": [
+        "welfare_part_time"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "educators_35",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 39,
+      "quote": "b. L'orario dî lavoro del personale educativo dei servizi della prima infanzia è di 35 ore settimanali",
+      "requirement_ids": [
+        "work_hours_educators_35"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "teachers_32",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 39,
+      "quote": "a. L'orario di lavoro del personale docente della scuola dell'infanzia è di 32 ore settimanali fatto salvo quanto previsto al successivo art. 57.",
+      "requirement_ids": [
+        "work_hours_teachers_32"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "spring_section_vi",
+      "clause": "Art. 34, dichiarazione congiunta",
+      "text": 0,
+      "page": 29,
+      "quote": "il personale educativo delle sezioni primavera è inquadrato economicamente al VI livello, fermo restando quanto previsto dalla lett. b) dell'art. 56 del presente CCNI.",
+      "requirement_ids": [
+        "worker_category_spring_section_vi"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "first_180_days",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 47,
+      "quote": "Al lavoratore sarà riconosciuto per infortunio sul lavoro, a partire dal 1° giorno di assenza e fino al 180° giorno, un trattamento assistenziale ad integrazione di quanto corrisposto ‘dall'istituto assicuratore fino al raggiungimento del 100% della normale retribuzione.",
+      "requirement_ids": [
+        "workplace_injury_first_180_days"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "apprentice_training",
+      "clause": "Art. 27.7",
+      "text": 0,
+      "page": 23,
+      "quote": "La formazione di tipo professionalizzante - pari a 80 ore annue per il personale inquadrato fino al III",
+      "reason": "Training hours and curriculum, not an extra payment."
+    },
+    {
+      "institute": "bilateral_body",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 4,
+      "quote": "Le parti firmatarie del contratto collettivo nazionale di lavoro ritengono opportuno costituire,",
+      "reason": "Proposed future bilateral body; no current quantified contribution."
+    },
+    {
+      "institute": "collective_dismissal_process",
+      "clause": "pp. 55-56",
+      "text": 0,
+      "page": 56,
+      "quote": "Quando in Enti con più di 15 dipendenti si dovesse procedere al licenziamento, nell'arco di 120 giorni, di almeno 5 dipendenti indipendentemente dal loro orario di lavoro, si applicherà la procedura di cui alla Legge 223/1991 e ss.mim.ii.",
+      "reason": "Collective dismissal procedure, not employee pay formula; notice and TFR inventoried."
+    },
+    {
+      "institute": "conciliation_procedures",
+      "clause": "Annex 2, pp. 64-66",
+      "text": 0,
+      "page": 64,
+      "quote": "La Commissione di Conciliazione Provinciale è composta da:",
+      "reason": "Conciliation administration, no general worker pay formula."
+    },
+    {
+      "institute": "contract_duration",
+      "clause": "Arts. 2-3",
+      "text": 0,
+      "page": 2,
+      "quote": "Il presente Contratto ha durata biennale per la parte economica e durata quadriennale per la parte",
+      "reason": "Duration and inseparability are not separate payroll computations."
+    },
+    {
+      "institute": "contract_scope",
+      "clause": "Art. 1",
+      "text": 0,
+      "page": 1,
+      "quote": "Il presente Contratto si applica al personale dei servizi educativi della infanzia e socio-educativi della",
+      "reason": "Scope of employers/workers, no independent payroll entitlement."
+    },
+    {
+      "institute": "disabled_hiring_quota",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 14,
+      "quote": "Sono esclusi dalla base di computo per la quota di riserva i lavoratori con contratti di apprendistato,",
+      "reason": "Workforce hiring quota, not an employee payroll payment."
+    },
+    {
+      "institute": "discipline_and_dismissal",
+      "clause": "pp. 52-53",
+      "text": 0,
+      "page": 52,
+      "quote": "Il dipendente potrà farsi assistere dall’organizzazione sindacale a cui aderisce o conferisce il",
+      "reason": "Disciplinary hearings and grounds for dismissal, not separate monetary entitlements."
+    },
+    {
+      "institute": "dispute_documents",
+      "clause": "Arts. 94-95",
+      "text": 0,
+      "page": 57,
+      "quote": "Alla cessazione del rapporto di lavoro, indipendentemente da qualsiasi contestazione in atto,",
+      "reason": "Delivery of employment documents/dispute procedure, not payroll."
+    },
+    {
+      "institute": "fixed_term_eligibility",
+      "clause": "pp. 14-16",
+      "text": 0,
+      "page": 14,
+      "quote": "Il rapporto di lavoro del personale dipendente degli enti che applicano il presente CCNL è di natura",
+      "reason": "Permissible contract duration/hiring constraints, not a payroll calculation."
+    },
+    {
+      "institute": "fixed_term_renewal",
+      "clause": "pp. 17-19",
+      "text": 0,
+      "page": 17,
+      "quote": "Il termine del contratto a tempo determinato può essere, con il consenso del lavoratore, prorogato",
+      "reason": "Renewal and precedence rules; paid overrun is inventoried separately."
+    },
+    {
+      "institute": "fixed_term_renewal_2026",
+      "clause": "Arts. 3-4",
+      "text": 1,
+      "page": 4,
+      "quote": "La durata massima di ottantaquattro mesi sì intende comprensiva di rinnovi e/o proroghe",
+      "reason": "Renewal/hiring eligibility, not a payroll entitlement."
+    },
+    {
+      "institute": "health_fund_administration",
+      "clause": "Art. 6(12)",
+      "text": 1,
+      "page": 6,
+      "quote": "Pertanto, le modalità di",
+      "reason": "Fund enrollment administration, separate from the employer contribution."
+    },
+    {
+      "institute": "joint_commissions",
+      "clause": "pp. 5-6",
+      "text": 0,
+      "page": 5,
+      "quote": "La Commissione Paritetica è l'organo preposto a garantire il rispetto delle intese intercorse e l'aggiornamento del Contratto in materia di classificazione dei personale, contrattazione decentrata, composizione delle controversie.",
+      "reason": "Dispute-resolution governance, not payroll."
+    },
+    {
+      "institute": "network_and_internships",
+      "clause": "pp. 25-27",
+      "text": 0,
+      "page": 26,
+      "quote": "L'accordo di rete si configura come una collaborazione organizzata e duratura tra più gestori che",
+      "reason": "Network and internships do not introduce employee payroll amounts."
+    },
+    {
+      "institute": "old_lump_sum",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 36,
+      "quote": "Tale importo verrà corrisposto per il 50% con la retribuzione del mese di giugno 2025 ed il restante",
+      "reason": "Entire one-off paid in June/November 2025, no amount owed in 2026-2027."
+    },
+    {
+      "institute": "old_parental_bonus",
+      "clause": "Annex 6, section C(5)",
+      "text": 0,
+      "page": 85,
+      "quote": "-alla misura del 80% della retribuzione nel limite massimo di un ulteriore mese per l’anno",
+      "reason": "2025-only extra month, not owed in 2026-2027; statutory leave remains in scope."
+    },
+    {
+      "institute": "pension_fund_old_welfare",
+      "clause": "Annex 5, Art. 4(7)",
+      "text": 0,
+      "page": 79,
+      "quote": "Per gli anni 2022 e 2023, le scuole ed i servizi educativi dell'infanzia aderenti alla FISM mettono a disposizione di ciascun lavoratore strumenti di welfare del valore di 200,00 euro.",
+      "reason": "Only 2022 and 2023: not owed in 2026-2027."
+    },
+    {
+      "institute": "school_organisation",
+      "clause": "Arts. 35, 39",
+      "text": 0,
+      "page": 30,
+      "quote": "Le predette attività si intendono comprese nell'orario di lavoro di cui all'art. 57.",
+      "reason": "Ordinary educational organisation; no additional payment."
+    },
+    {
+      "institute": "self_employed_collaborators",
+      "clause": "Annex 3, pp. 67-73",
+      "text": 0,
+      "page": 67,
+      "quote": "La relativa attività è prestata dal collaboratore senza vincolo di subordinazione.",
+      "reason": "Autonomous collaborators are not subordinate employees of this payroll bundle."
+    },
+    {
+      "institute": "signatures",
+      "clause": "p. 7",
+      "text": 1,
+      "page": 7,
+      "quote": "Le Organizzazioni Sindacali:",
+      "reason": "Signatures, no payable clause."
+    },
+    {
+      "institute": "temporary_agency",
+      "clause": "pp. 24-25",
+      "text": 0,
+      "page": 24,
+      "quote": "Il contratto di somministrazione di lavoro è il contratto con il quale un'agenzia di somministrazione autorizzata, ai sensi del D.Lgs. n. 81/2015, mette a disposizione di un utilizzatore uno o più lavoratori suoi dipendenti",
+      "reason": "Employer eligibility/agency administration; staff pay governed by ordinary CCNL."
+    },
+    {
+      "institute": "workplace_safety_procedures",
+      "clause": "Annex 1, pp. 59-63",
+      "text": 0,
+      "page": 59,
+      "quote": "Le misure di prevenzione e protezione previste sono finalizzate al miglioramento delle condizioni di",
+      "reason": "Safety elections/organisations; paid safety representative time inventoried separately."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The signed 2025 CCNL and the 2026 renewal are read; FISM CCNL 2006-2009 art. 35 and 2016-2018 arts. 44, 45 and 54, which still govern seniority and Espero, are not yet read."
+}

@@ -87,6 +87,7 @@ def _codes(result: PeriodResult) -> set[str]:
     return {issue.code for issue in result.issues}
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("lodging", "added"),
     [
@@ -218,6 +219,7 @@ def _notice_codes(result: PeriodResult) -> set[str]:
 _WINTER = frozenset({1, 2, 3, 11, 12})
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_heating_substitute_is_paid_in_the_heating_months() -> None:
     """March in the period: 33.96, in the TFR instead of the 1.72 value."""
     lodging = replace(
@@ -274,6 +276,7 @@ def test_autonomous_heating_without_refund_is_a_notice() -> None:
     assert _notice_codes(result) == {"service_lodging_heating_refund_unstated"}
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_lodging_taken_mid_month_pays_the_housing_substitute_before() -> None:
     """From 17 March: 16/31 of 123.31 = 63.64, 15/31 of the values in kind."""
     result = _run("A2", replace(_STATED, lodging_from=date(2026, 3, 17)))
@@ -297,6 +300,7 @@ def test_lodging_taken_from_the_first_day_pays_no_substitute() -> None:
     assert _cash(result) == {}
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_non_resident_substitute_is_paid_by_room_energy_and_heating() -> None:
     """4 rooms x 11.50, 9.00 of energy, 33.96 in March; nothing in kind."""
     lodging = replace(
