@@ -1,0 +1,1300 @@
+{
+  "ccnl_id": "acconciatura-estetica-confartigianato",
+  "texts": [
+    {
+      "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+      "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a",
+      "version": "CCNL 3 ottobre 2011",
+      "signed_on": "2011-10-03"
+    },
+    {
+      "url": "https://www.informaimpresa.it/wp-content/uploads/2011/12/CCNL-Acconciatura-3-ottobre-b39.pdf",
+      "sha256": "ab86542148ce91718bcbf09cc11a35e24dfb2891f291f2507ca0ad43c63b22b7",
+      "version": "Accordo 3 ottobre 2011",
+      "signed_on": "2011-10-03"
+    },
+    {
+      "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+      "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70",
+      "version": "Rinnovo 10 ottobre 2022",
+      "signed_on": "2022-10-10"
+    },
+    {
+      "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-ACC.TAB_.23.5.24.pdf",
+      "sha256": "622a0618909c759371d74b11471a1573be59db188d2e20e7bcbe2f6164f73c88",
+      "version": "Verbale integrativo e tabelle 23 maggio 2024 (riproduzione separata)",
+      "signed_on": "2024-05-23"
+    },
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2024/07/20240521_CCNL-Acconciatura-ed-Estetica-Confartigianato-e-verbale_integrativo.pdf",
+      "sha256": "87cb4b43c90a9fa85a029710bfd0fe7a6719eef837c5352698972f2d528331fd",
+      "version": "Rinnovo 20 maggio 2024 (PDF con verbale integrativo del 23 maggio)",
+      "signed_on": "2024-05-20"
+    },
+    {
+      "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+      "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70",
+      "version": "Verbale integrativo e tabelle 14 ottobre 2022",
+      "signed_on": "2022-10-14"
+    },
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2024/07/20240521_CCNL-Acconciatura-ed-Estetica-Confartigianato-e-verbale_integrativo.pdf",
+      "sha256": "87cb4b43c90a9fa85a029710bfd0fe7a6719eef837c5352698972f2d528331fd",
+      "version": "Verbale integrativo 23 maggio 2024 (appendice nel PDF di rinnovo)",
+      "signed_on": "2024-05-23"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "five_six_days",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 39,
+      "quote": "- 22 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su cinque\ngiornate (settimana corta);",
+      "requirement_ids": [
+        "annual_leave_five_six_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_accrual",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 40,
+      "quote": "il compenso delle ferie\nstesse per tanti dodicesimi per quanti sono i mesi di servizio prestato.",
+      "requirement_ids": [
+        "annual_leave_termination_accrual"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_group1",
+      "clause": "Art. 25, punto 7, tabelle dal 1 ottobre 2024",
+      "text": 4,
+      "page": 7,
+      "quote": "70% 70% 70% 78% 85% 85% 90% 90% 95% 100%",
+      "requirement_ids": [
+        "base_salary_apprentice_group1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_group2",
+      "clause": "Art. 25, punto 7, tabelle dal 1 ottobre 2024",
+      "text": 4,
+      "page": 7,
+      "quote": "70% 80% 100%",
+      "requirement_ids": [
+        "base_salary_apprentice_group2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_group3",
+      "clause": "Art. 25, punto 7, tabelle dal 1 ottobre 2024",
+      "text": 4,
+      "page": 7,
+      "quote": "70% 70% 70% 78% 85% 85%",
+      "requirement_ids": [
+        "base_salary_apprentice_group3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_prior_service",
+      "clause": "Art. 25, punto 5",
+      "text": 2,
+      "page": 7,
+      "quote": "La retribuzione iniziale dell'apprendista che abbia già prestato altri periodi apprendistato presso\naltre imprese è quella relativa al semestre nel quale il precedente periodo è stato interrotto.",
+      "requirement_ids": [
+        "base_salary_apprentice_prior_service"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_reduced",
+      "clause": "Art. 25, punto 7, tabelle dal 1 ottobre 2024",
+      "text": 4,
+      "page": 7,
+      "quote": "70% 70% 70% 78% 85%",
+      "requirement_ids": [
+        "base_salary_apprentice_reduced"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 22,
+      "quote": "si divide la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2026",
+      "clause": "Tabelle retributive, terza e quarta tranche",
+      "text": 3,
+      "page": 3,
+      "quote": "1 1650,02 49,65 1699,67",
+      "requirement_ids": [
+        "base_salary_levels_2026"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "family_or_disaster",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 47,
+      "quote": "un permesso\nstraordinario retribuito di tre giorni lavorativi.",
+      "requirement_ids": [
+        "bereavement_leave_family_or_disaster"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ear_30",
+      "clause": "Tabella E.A.R.",
+      "text": 5,
+      "page": 26,
+      "quote": "3 €30",
+      "requirement_ids": [
+        "bilateral_funds_ear_30"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_contribution",
+      "clause": "Art. 9, punto 5",
+      "text": 0,
+      "page": 14,
+      "quote": "Il contributo, pari ad Euro 125 annui",
+      "requirement_ids": [
+        "bilateral_funds_employer_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "nonmember_ear",
+      "clause": "Art. 9, punto 4",
+      "text": 0,
+      "page": 14,
+      "quote": "dovranno erogare a ciascun lavoratore un importo forfetario pari a € 25 lordi mensili per tredici mensilità annue.",
+      "requirement_ids": [
+        "bilateral_funds_nonmember_ear"
+      ]
+    },
+    {
+      "id": "blood_donation_leave",
+      "variant": "paid",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 48,
+      "quote": "alla corresponsione per la giornata del prelievo della\nnormale retribuzione",
+      "requirement_ids": [
+        "blood_donation_leave_paid"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "cashier",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 42,
+      "quote": "al \"cassiere\" verrà corrisposta una indennità\nmensile di cassa nella misura del 10% del minimo retributivo tabellare\nnazionale.",
+      "requirement_ids": [
+        "cash_allowance_cashier"
+      ]
+    },
+    {
+      "id": "exam_leave",
+      "variant": "paid",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 49,
+      "quote": "I lavoratori studenti che devono sostenere prove d'esame hanno diritto a fruire di\npermessi giornalieri retribuiti per tutti i giorni di esame.",
+      "requirement_ids": [
+        "exam_leave_paid"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "serious_illness",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 47,
+      "quote": "un permesso straordinario retribuito di tre giorni\nlavorativi",
+      "requirement_ids": [
+        "family_leave_serious_illness"
+      ]
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "excess",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 23,
+      "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione\ndel 10%",
+      "requirement_ids": [
+        "flexible_hours_excess"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "extra_paid",
+      "clause": "Art. 61 bis",
+      "text": 4,
+      "page": 17,
+      "quote": "ulteriori 3 mesi di aspettativa di cui 2\nretribuiti con una indennità erogata dall’azienda, pari al 30 % della retribuzione tabellare.",
+      "requirement_ids": [
+        "gender_violence_leave_extra_paid"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "statutory_paid",
+      "clause": "Art. 61-bis",
+      "text": 2,
+      "page": 16,
+      "quote": "un periodo massimo di 90\ngiorni lavorativi, così come previsto dalla citata norma di legge.",
+      "requirement_ids": [
+        "gender_violence_leave_statutory_paid"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "employer",
+      "clause": "Art. 9 bis",
+      "text": 0,
+      "page": 15,
+      "quote": "Con pari decorrenza è attivato un contributo a carico dell’azienda pari a 10,42 euro mensili per 12 mensilità.",
+      "requirement_ids": [
+        "health_fund_employer"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "nonmember_ear",
+      "clause": "Art. 9 bis",
+      "text": 2,
+      "page": 3,
+      "quote": "\"Elemento aggiuntivo della retribuzione\" (E.A.R.) pari a 25 € lordi mensili per 13 mensilità",
+      "requirement_ids": [
+        "health_fund_nonmember_ear"
+      ]
+    },
+    {
+      "id": "job_sharing",
+      "variant": "additional",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 27,
+      "quote": "retribuzione aggiuntiva\nproporzionata alla quantità di lavoro svolto senza maggiorazione alcuna",
+      "requirement_ids": [
+        "job_sharing_additional"
+      ]
+    },
+    {
+      "id": "job_sharing",
+      "variant": "ordinary",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 27,
+      "quote": "la retribuzione verrà corrisposta a ciascun lavoratore in\nproporzione alla quantità di lavoro effettivamente prestato.",
+      "requirement_ids": [
+        "job_sharing_ordinary"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "civil_union",
+      "clause": "Art. 44",
+      "text": 2,
+      "page": 21,
+      "quote": "ha\ndiritto] ad un congedo retribuito straordinario di 15 giorni consecutivi.",
+      "requirement_ids": [
+        "marriage_leave_civil_union"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "paid",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 45,
+      "quote": "ha diritto ad un congedo straordinario di 15 giorni consecutivi.",
+      "requirement_ids": [
+        "marriage_leave_paid"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "benefit_80",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 18,
+      "quote": "pari all'80% della retribuzione, posta a carico dell'Inps",
+      "requirement_ids": [
+        "maternity_leave_benefit_80"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "statutory",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 17,
+      "quote": "per un periodo complessivo di 5 mesi",
+      "requirement_ids": [
+        "maternity_leave_statutory"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 23,
+      "quote": "lavoro notturno/festivo 35%;",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "nursing_leave",
+      "variant": "daily",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 20,
+      "quote": "due periodi di riposo, anche cumulabili, durante la giornata.",
+      "requirement_ids": [
+        "nursing_leave_daily"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 23,
+      "quote": "lavoro straordinario notturno e festivo 50%.",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 23,
+      "quote": "lavoro straordinario 25%;",
+      "requirement_ids": [
+        "overtime_weekday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays",
+      "clause": "Art. 28, punto 4",
+      "text": 0,
+      "page": 37,
+      "quote": "i lavoratori usufruiranno di 4 giorni di riposo\ncompensativo retribuito",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "permits_16h",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 22,
+      "quote": "ogni lavoratore avrà diritto\na permessi retribuiti pari a 16 ore per anno solare.",
+      "requirement_ids": [
+        "paid_leave_permits_16h"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "benefit_30",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 19,
+      "quote": "pari al 30% della retribuzione, posta a\ncarico' dell'INPS",
+      "requirement_ids": [
+        "parental_leave_benefit_30"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 20,
+      "quote": "la fruizione è consentita in misura pari alla metà dell'orario medio giornaliero del\nperiodo di paga mensile precedente",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "apprentice_minimum",
+      "clause": "Art. 25, punto 15",
+      "text": 2,
+      "page": 12,
+      "quote": "purché l'orario di lavoro non sia inferiore al 50% dell'orario contrattuale",
+      "requirement_ids": [
+        "part_time_apprentice_minimum"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic",
+      "clause": "Art. 19, lett. b",
+      "text": 0,
+      "page": 25,
+      "quote": "Le variazioni della collocazione temporale della prestazione lavorativa\ncomportano, per il periodo in cui la variazione stessa viene effettuata, una\nmaggiorazione retributiva del 10% .",
+      "requirement_ids": [
+        "part_time_elastic"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "general",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 25,
+      "quote": "Il trattamento economico e tutti gli istituti contrattuali sono proporzionati\nall’orario concordato",
+      "requirement_ids": [
+        "part_time_general"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "leave",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 26,
+      "quote": "I lavoratori a tempo parziale hanno diritto a un periodo di ferie annuali pari a\nquello riconosciuto ai lavoratori a tempo pieno.",
+      "requirement_ids": [
+        "part_time_leave"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "sickness",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 26,
+      "quote": "Nel rapporto di lavoro a tempo parziale di tipo\norizzontale il comporto è calcolato in giorni di calendario",
+      "requirement_ids": [
+        "part_time_sickness"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary",
+      "clause": "Art. 19, lett. c",
+      "text": 0,
+      "page": 25,
+      "quote": "Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore,\ncon la maggiorazione del 15%.",
+      "requirement_ids": [
+        "part_time_supplementary"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "benefit_100",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 18,
+      "quote": "un'indennità giornaliera pari al 100% della retribuzione",
+      "requirement_ids": [
+        "paternity_leave_benefit_100"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "employee_employer",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 54,
+      "quote": "- 1% a carico del lavoratore;\n- 1% a carico dell'impresa.",
+      "requirement_ids": [
+        "pension_fund_employee_employer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice",
+      "clause": "Art. 25, punto 18",
+      "text": 4,
+      "page": 10,
+      "quote": "L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 6 euro.",
+      "requirement_ids": [
+        "seniority_apprentice"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "biennial_steps",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 42,
+      "quote": "1° livello = 9,30 Euro\n2° livello = 8,26 Euro\n3° livello = 7,75 Euro\n4° livello = 7,23 Euro",
+      "requirement_ids": [
+        "seniority_biennial_steps"
+      ]
+    },
+    {
+      "id": "serious_illness_leave",
+      "variant": "invalidity",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 48,
+      "quote": "La retribuzione del congedo straordinario in parola, anche se\nequiparato alla condizione di malattia, è a carico del datore di lavoro e non\ndell'INPS.",
+      "requirement_ids": [
+        "serious_illness_leave_invalidity"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 25, punto 13",
+      "text": 0,
+      "page": 34,
+      "quote": "agli apprendisti trova applicazione quanto previsto in materia dal presente CCNL\nrispettivamente per operai e per gli impiegati.",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 38,
+      "quote": "- mesi 9 per anzianità fino a 5 anni;\n- mesi 12 per anzianità oltre i 5 anni.",
+      "requirement_ids": [
+        "sickness_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "integration",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 39,
+      "quote": "le aziende\ngarantiranno ai lavoratori un'integrazione economica fino al raggiungimento del\n100% a partire dal 1º giorno e fino al 180º giorno;",
+      "requirement_ids": [
+        "sickness_integration"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "tuberculosis_seniority",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 48,
+      "quote": "sarà riconosciuto nell’anzianità di servizio un periodo\nmassimo di 180 giorni.",
+      "requirement_ids": [
+        "sickness_tuberculosis_seniority"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "hours_150",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 49,
+      "quote": "un massimo di 150 ore\nretribuite ogni 3 anni",
+      "requirement_ids": [
+        "study_leave_hours_150"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "compensatory_rest",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 23,
+      "quote": "In caso di lavoro domenicale con riposo compensativo stabilito, la prestazione\navrà diritto ad una maggiorazione oraria del 10%.",
+      "requirement_ids": [
+        "sunday_holiday_compensatory_rest"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "festive",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 23,
+      "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di\nriposo compensativo o nelle festività di cui all'art. 28.",
+      "requirement_ids": [
+        "sunday_holiday_festive"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "clause": "Art. 28, punto 4",
+      "text": 0,
+      "page": 37,
+      "quote": "verranno retribuite con un importo pari a\n1/26 della retribuzione mensile.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_coincidence"
+      ]
+    },
+    {
+      "id": "technical_allowance",
+      "variant": "responsible",
+      "clause": "Art. 13, livello 1",
+      "text": 4,
+      "page": 12,
+      "quote": "un'indennità di funzione specifica nella misura minima di euro 100 lordi\nmensili per tredici mensilità.",
+      "requirement_ids": [
+        "technical_allowance_responsible"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 25, punto 14",
+      "text": 2,
+      "page": 12,
+      "quote": "con preavviso decorrente dal termine del\nsuddetto periodo.",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "levels",
+      "clause": "Art. 38",
+      "text": 4,
+      "page": 3,
+      "quote": "livello 1°: 20 giorni lavorativi",
+      "requirement_ids": [
+        "termination_notice_levels"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "protected_resignation",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 21,
+      "quote": "hanno diritto\nall'indennità sostitutiva del preavviso.",
+      "requirement_ids": [
+        "termination_notice_protected_resignation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "ordinary",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 43,
+      "quote": "A partire dal 1º gennaio 1990 si corrisponderà il t.f.r. nella\nmisura di 30/30.",
+      "requirement_ids": [
+        "termination_tfr_ordinary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "ordinary",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 43,
+      "quote": "la gratifica natalizia viene elevata ad una mensilità di\nretribuzione globale",
+      "requirement_ids": [
+        "thirteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "unused",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 24,
+      "quote": "Trascorso il periodo dei 12 mesi, al lavoratore verrà liquidato l'importo",
+      "requirement_ids": [
+        "time_bank_unused"
+      ]
+    },
+    {
+      "id": "training_leave",
+      "variant": "professional",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 51,
+      "quote": "un monte ore retribuito, pari a 20\nannue da usufruirsi all’interno dell’orario di lavoro",
+      "requirement_ids": [
+        "training_leave_professional"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "representatives",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 13,
+      "quote": "Tali permessi saranno retribuiti nella misura di due ore per ogni dipendente dell'azienda di cui il dirigente sindacale fa parte con un minimo garantito di 8 ore annue.",
+      "requirement_ids": [
+        "union_leave_representatives"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "acconciatura_2024",
+      "clause": "Art. 13",
+      "text": 4,
+      "page": 11,
+      "quote": "PER LE IMPRESE DI ACCONCIATURA",
+      "requirement_ids": [
+        "worker_category_acconciatura_2024"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "animal_grooming",
+      "clause": "Art. 13",
+      "text": 4,
+      "page": 16,
+      "quote": "PER LE IMPRESE ESERCENTI L'ATTIVITÀ pi TOELETTATURA DI ANIMALI D’AFFEZIONE",
+      "requirement_ids": [
+        "worker_category_animal_grooming"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_groups",
+      "clause": "Art. 25, punto 6",
+      "text": 0,
+      "page": 31,
+      "quote": "I lavoratori, al termine del periodo di apprendistato, vengono inquadrati al 3°\nlivello, ad esclusione degli impiegati che vengono inquadrati al 2° livello.",
+      "requirement_ids": [
+        "worker_category_apprentice_groups"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_groups_2022",
+      "clause": "Art. 25, punto 6",
+      "text": 2,
+      "page": 7,
+      "quote": "3° Gruppo - durata: 3 anni",
+      "requirement_ids": [
+        "worker_category_apprentice_groups_2022"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_suspension",
+      "clause": "6 Bis - Computo dei periodi di sospensione",
+      "text": 1,
+      "page": 14,
+      "quote": "la durata del rapporto di apprendistato è prorogata oltre la\nscadenza iniziale per un periodo pari a quello di sospensione",
+      "requirement_ids": [
+        "worker_category_apprentice_suspension"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "estetica_2024",
+      "clause": "Art. 13",
+      "text": 4,
+      "page": 13,
+      "quote": "PER LE IMPRESE DI ESTETICA",
+      "requirement_ids": [
+        "worker_category_estetica_2024"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "levels",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 18,
+      "quote": "Il personale al quale si applica il seguente accordo viene classificato come segue:",
+      "requirement_ids": [
+        "worker_category_levels"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "makeup_artist",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 5,
+      "quote": "trucco specializzato tipo teatrale, scenico, televisivo, Make up Artist.",
+      "requirement_ids": [
+        "worker_category_makeup_artist"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "tattoo_2024",
+      "clause": "Art. 13",
+      "text": 4,
+      "page": 15,
+      "quote": "PER LE IMPRESE ESERCENTI L'ATTIVITÀ DI TATUAGGIO E PIERCING",
+      "requirement_ids": [
+        "worker_category_tattoo_2024"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "tattoo_profiles",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 21,
+      "quote": "Per le imprese esercenti l’attività di tatuaggio, micropigmentazione (trucco",
+      "requirement_ids": [
+        "worker_category_tattoo_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "tricologia_2024",
+      "clause": "Art. 13",
+      "text": 4,
+      "page": 15,
+      "quote": "PER LE IMPRESE DI TRICOLOGIA",
+      "requirement_ids": [
+        "worker_category_tricologia_2024"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "during_probation",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 18,
+      "quote": "Nei casi di infortuni sul lavoro e malattie professionali intervenuti durante il\nperiodo di prova è dovuta a carico del datore di lavoro, l'integrazione economica.",
+      "requirement_ids": [
+        "workplace_injury_during_probation"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "integration",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 39,
+      "quote": "complessivamente un importo pari al 100% della retribuzione.",
+      "requirement_ids": [
+        "workplace_injury_integration"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-7",
+      "text": 0,
+      "page": 1,
+      "quote": "CONTRATTO COLLETTIVO",
+      "reason": "Cover, signatories, and contents; no payroll terms."
+    },
+    {
+      "institute": "scope_and_relations",
+      "clause": "pp. 8-12; artt. 1-7",
+      "text": 0,
+      "page": 8,
+      "quote": "Il presente contratto collettivo si applica ai lavoratori dipendenti dalle imprese di:",
+      "reason": "Scope, contract life, bargaining machinery, training and observatories: no direct payroll amount; regional economic terms require their own agreements."
+    },
+    {
+      "institute": "expired_transition",
+      "clause": "Art. 9, norma transitoria",
+      "text": 0,
+      "page": 15,
+      "quote": "fino alla data del\n     31/12/2010.",
+      "reason": "Expired 2010 transitional contribution mechanism, not owed in 2026–2027."
+    },
+    {
+      "institute": "safety_and_hiring",
+      "clause": "pp. 16-17; artt. 10-11",
+      "text": 0,
+      "page": 16,
+      "quote": "Le parti si impegnano ad operare per eliminare le cause che determinano",
+      "reason": "Occupational safety and hiring documentation are normative or procedure, not calculated payroll entitlements."
+    },
+    {
+      "institute": "fixed_term_and_seasonal",
+      "clause": "pp. 27-29; artt. 22-24",
+      "text": 0,
+      "page": 27,
+      "quote": "Contratto a tempo determinato",
+      "reason": "Hiring quotas, seasonal eligibility and temporary agency administration, not separate payroll amounts."
+    },
+    {
+      "institute": "apprenticeship_form",
+      "clause": "Art. 25, punti 1-3",
+      "text": 0,
+      "page": 30,
+      "quote": "Al contratto dovrà essere allegato come parte integrante dello stesso il piano\nformativo.",
+      "reason": "Contract eligibility, age and formalities, no independent payroll calculation."
+    },
+    {
+      "institute": "apprenticeship_training",
+      "clause": "Art. 25, punti 8-12",
+      "text": 0,
+      "page": 33,
+      "quote": "Il piano formativo individuale definisce il percorso formativo del lavoratore",
+      "reason": "Training plan, tutoring and certification duties, not independent payroll calculations."
+    },
+    {
+      "institute": "insertion_contract",
+      "clause": "pp. 35-37; artt. 26-27",
+      "text": 0,
+      "page": 35,
+      "quote": "Contratti di inserimento",
+      "reason": "Insertion contracts under repealed legislative scheme are not newly owed in 2026–2027; historical hires had elapsed maximum 36 months."
+    },
+    {
+      "institute": "opening_calendar",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 37,
+      "quote": "le Organizzazioni\nsindacali territoriali dei datori di lavoro e dei lavoratori, si impegnano ad avanzare\nproposte alle Amministrazioni comunali",
+      "reason": "Municipal shop opening-calendar consultation is procedure, not pay."
+    },
+    {
+      "institute": "military_service",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 38,
+      "quote": "Servizio militare",
+      "reason": "Military service and tenure suspension under statutory arrangements; compulsory service is not ordinarily owed in 2026–2027."
+    },
+    {
+      "institute": "expired_lump_sum",
+      "clause": "Art. 34, una tantum",
+      "text": 0,
+      "page": 40,
+      "quote": "La prima di\neuro 110 con la retribuzione relativa al mese di dicembre 2011; e la seconda di\neuro 110 con la retribuzione relativa al mese di maggio 2012.",
+      "reason": "One-off paid in 2011–2012; no 2026–2027 obligation."
+    },
+    {
+      "institute": "superseded_2011_tables",
+      "clause": "Art. 34, tabelle",
+      "text": 0,
+      "page": 41,
+      "quote": "Retribuzione\n                      tabellare al",
+      "reason": "Historical 2011–2012 wage tables superseded by subsequent signed renewals for 2026–2027."
+    },
+    {
+      "institute": "superseded_notice",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 43,
+      "quote": "un preavviso di almeno 10 giorni\nlavorativi.",
+      "reason": "Preavviso length superseded by signed integrative agreement of 21 May 2024 (text 4)."
+    },
+    {
+      "institute": "discipline",
+      "clause": "pp. 43-45; artt. 41-43",
+      "text": 0,
+      "page": 43,
+      "quote": "Il personale nei rapporti di lavoro dipende dal datore di lavoro",
+      "reason": "Workplace conduct, sanctions and disciplinary process are not recurring payroll entitlements; exceptional fines are disciplinary, not contract-wide pay."
+    },
+    {
+      "institute": "maternity_general",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 45,
+      "quote": "Le parti si impegnano a dare attuazione alle disposizioni per il sostegno della\nmaternità e della paternità",
+      "reason": "General commitment referring to statutory rules, without independent CCNL pay rate."
+    },
+    {
+      "institute": "drug_rehabilitation",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 46,
+      "quote": "L’aspettativa di\ncui al presente articolo non comporta alcun costo diretto, indiretto e differito per\nl’impresa",
+      "reason": "Expressly unpaid leave with no direct or deferred employer cost."
+    },
+    {
+      "institute": "disability_placement",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 46,
+      "quote": "al fine di promuovere l’integrazione e\nl’inserimento lavorativo delle persone diversamente abili",
+      "reason": "Placement and accessibility commitments, not distinct payroll amount."
+    },
+    {
+      "institute": "unpaid_education",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 50,
+      "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto.",
+      "reason": "Explicitly unpaid educational absence, no pay accrued."
+    },
+    {
+      "institute": "training_policy",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 50,
+      "quote": "Le condizioni e le modalità di funzionamento di cui sopra saranno definite\nnell’ambito della Contrattazione Collettiva di secondo livello",
+      "reason": "Second-level training policy, not a national computable payroll entitlement."
+    },
+    {
+      "institute": "unpaid_personal_leave",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 51,
+      "quote": "I periodi di aspettativa di cui al presente Capo non sono retribuiti",
+      "reason": "Explicitly unpaid absences, no TFR cost."
+    },
+    {
+      "institute": "equal_opportunities_and_conduct",
+      "clause": "pp. 52-53; artt. 60-63 bis",
+      "text": 0,
+      "page": 52,
+      "quote": "Nel quadro della riaffermata attenzione verso le tematiche delle leggi vigenti",
+      "reason": "Equality, harassment prevention, family reunion and scheduling are normative and do not create new payroll amounts."
+    },
+    {
+      "institute": "transfer_and_disputes",
+      "clause": "pp. 53-54; artt. 64-66, 68-69",
+      "text": 0,
+      "page": 53,
+      "quote": "Il trapasso o qualsiasi trasformazione dell'azienda non risolvono il rapporto di",
+      "reason": "Business transfers, dispute resolution and renegotiation procedure, no separately computed national payment."
+    },
+    {
+      "institute": "renewal_front_matter",
+      "clause": "pp. 1-6",
+      "text": 1,
+      "page": 1,
+      "quote": "Ipotesi di Accordo per il rinnovo CCNL Acconciatura, Estetica, Tricologia non",
+      "reason": "Signatories, scope, expired duration and consultative declarations; no new payroll formula."
+    },
+    {
+      "institute": "fixed_term_and_seasonal",
+      "clause": "pp. 8-10; art. 21 e Stagionalità",
+      "text": 1,
+      "page": 8,
+      "quote": "Articolo 21 - Contratto a tempo determinato",
+      "reason": "Hiring quotas, precedence and seasonal eligibility, not new wage amounts."
+    },
+    {
+      "institute": "insertion_contract",
+      "clause": "pp. 11-12; Contratto di inserimento",
+      "text": 1,
+      "page": 11,
+      "quote": "Il contratto di inserimento è un contratto di lavoro",
+      "reason": "Legislative insertion contract abolished and historical 36-month maximum elapsed by 2026."
+    },
+    {
+      "institute": "immigrant_leave_scheduling",
+      "clause": "Articolo nuovo - Lavoratori Immigrati",
+      "text": 1,
+      "page": 13,
+      "quote": "potrà riconoscere l’utilizzo cumulativo di ferie e ROL maturati",
+      "reason": "Scheduling of existing leave and military absence; no distinct additional wage."
+    },
+    {
+      "institute": "continuous_training_policy",
+      "clause": "p. 19; Formazione continua",
+      "text": 1,
+      "page": 19,
+      "quote": "Le condizioni e le modalità di funzionamento di cui sopra saranno definite nell’ambito della",
+      "reason": "Policy and second-level training negotiations, no stand-alone contractual pay."
+    },
+    {
+      "institute": "expired_bilateral_transition",
+      "clause": "p. 21; Norma transitoria",
+      "text": 1,
+      "page": 21,
+      "quote": "meccanismi e gli importi previsti fino alla data del 31/12/2010.",
+      "reason": "Expired 2010 transition, not owed in 2026–2027."
+    },
+    {
+      "institute": "expired_2011_lump_sum",
+      "clause": "p. 23; Parte economica",
+      "text": 1,
+      "page": 23,
+      "quote": "La prima di euro 110\ncon la retribuzione relativa al mese novembre 2011; e la seconda di euro 110 con la\nretribuzione relativa al mese di maggio 2012.",
+      "reason": "One-off paid in 2011–2012, no 2026–2027 obligation. This signed renewal specifies November, while text 0 says December 2011."
+    },
+    {
+      "institute": "superseded_2011_pay_tables",
+      "clause": "pp. 24-25",
+      "text": 1,
+      "page": 24,
+      "quote": "Retribuzione\n          Livello",
+      "reason": "2011–2012 pay tables superseded by subsequent signed renewals."
+    },
+    {
+      "institute": "renewal_signatories",
+      "clause": "p. 1",
+      "text": 2,
+      "page": 1,
+      "quote": "Roma;i10 ottobre 2022",
+      "reason": "Signatories and contract merger declaration, no direct payroll amount."
+    },
+    {
+      "institute": "duration_and_observatory",
+      "clause": "p. 2; artt. 2, 4",
+      "text": 2,
+      "page": 2,
+      "quote": "Il presente CCNL scade il 31 dicembre 2022.",
+      "reason": "Duration and observatory, no pay."
+    },
+    {
+      "institute": "hiring_procedure_2022",
+      "clause": "pp. 3-4; art. 11",
+      "text": 2,
+      "page": 3,
+      "quote": "Assunzione",
+      "reason": "Hiring letter and documents are procedure."
+    },
+    {
+      "institute": "apprentice_age_form",
+      "clause": "p. 6; art. 25, punti 1-3",
+      "text": 2,
+      "page": 6,
+      "quote": "Età di assunzione",
+      "reason": "Eligibility and documentation, not payroll."
+    },
+    {
+      "institute": "apprentice_training_2022",
+      "clause": "pp. 10-12; art. 25, punti 8-11",
+      "text": 2,
+      "page": 10,
+      "quote": "Il piano formativo individuale potrà essere definito entro 30 giorni",
+      "reason": "Training and tutor obligations, not additional payroll."
+    },
+    {
+      "institute": "fixed_term_2022",
+      "clause": "pp. 13-15; art. 22",
+      "text": 2,
+      "page": 13,
+      "quote": "Nuovo art. 22",
+      "reason": "Fixed-term contract eligibility, limits and precedence, not an independent payroll payment."
+    },
+    {
+      "institute": "harassment_policy",
+      "clause": "pp. 15-16; art. 61",
+      "text": 2,
+      "page": 15,
+      "quote": "CONTRASTO ALLE VIOLENZE E MOLESTIE SESSUALI NEI LUOGHI DI LAVORO",
+      "reason": "Workplace conduct/prevention training, not a payroll entitlement."
+    },
+    {
+      "institute": "rehabilitation_policy_2022",
+      "clause": "Art. 46",
+      "text": 2,
+      "page": 21,
+      "quote": "per un\nperiodo non superiore a tre anni.",
+      "reason": "Unpaid treatment-related preservation of job; no independent employer-funded allowance."
+    },
+    {
+      "institute": "unpaid_rehabilitation_2022",
+      "clause": "pp. 21-22; artt. 46, 59",
+      "text": 2,
+      "page": 22,
+      "quote": "non comporta alcun costo diretto, indiretto\ne differito per l'impresa",
+      "reason": "Expressly unpaid and excluded from deferred accrual."
+    },
+    {
+      "institute": "expired_lump_sum_2022",
+      "clause": "p. 23; Una Tantum",
+      "text": 2,
+      "page": 23,
+      "quote": "la terza pari a 46 euro con la retribuzione del mese di marzo 2023.",
+      "reason": "One-off paid in 2022–2023; not owed in 2026–2027."
+    },
+    {
+      "institute": "integrative_signatories_2022",
+      "clause": "p. 25",
+      "text": 5,
+      "page": 25,
+      "quote": "Roma, 14 ottobre 2022",
+      "reason": "Signatories only; wage table follows."
+    },
+    {
+      "institute": "superseded_2022_minima",
+      "clause": "pp. 25-26; Tabelle retributive",
+      "text": 5,
+      "page": 26,
+      "quote": "1 1.395,99 € 80,83 € 1.476,82 €",
+      "reason": "Historical rates superseded by 2024 signed tables for 2026–2027."
+    },
+    {
+      "institute": "integrative_signatories_2024",
+      "clause": "p. 1",
+      "text": 3,
+      "page": 1,
+      "quote": "Roma, 23 maggio 2024",
+      "reason": "Signatories and agreement recital, without independent pay formula."
+    },
+    {
+      "institute": "renewal_duration_2024",
+      "clause": "p. 1; Art. 2",
+      "text": 4,
+      "page": 1,
+      "quote": "Il presente CCNL decorre dal 1° gennaio 2023 e avrà validità fino al 31 dicembre 2026.",
+      "reason": "Contract duration and signatories, no direct wage amount; continuing effect governed by later agreement."
+    },
+    {
+      "institute": "fixed_term_2024",
+      "clause": "Art. 22",
+      "text": 4,
+      "page": 3,
+      "quote": "Ulteriori causali di ricorso al contratto a tempo determinato",
+      "reason": "Hiring circumstances, not a payroll amount."
+    },
+    {
+      "institute": "apprentice_training_2024",
+      "clause": "pp. 7-10; art. 25, punti 8-12",
+      "text": 4,
+      "page": 7,
+      "quote": "Il piano formativo individuale redatto in forma sintetica",
+      "reason": "Training plans and tutor, not a separate wage formula."
+    },
+    {
+      "institute": "expired_lump_sum_2024",
+      "clause": "p. 18; Aumenti retributivi e Una Tantum",
+      "text": 4,
+      "page": 18,
+      "quote": "la prima pari a 40 euro con la\nretribuzione del mese di giugno 2024, la seconda pari a 40 euro con la retribuzione del mese di luglio\n2024.",
+      "reason": "One-off paid in June and July 2024, not owed in 2026–2027."
+    },
+    {
+      "institute": "integrative_signatories_2024_duplicate",
+      "clause": "p. 19",
+      "text": 6,
+      "page": 19,
+      "quote": "Roma, 23 maggio 2024",
+      "reason": "Signatory page; integral signed tables on pp. 20–21 separately identified by the same source hash with May 23 date."
+    },
+    {
+      "institute": "integrative_signature_image",
+      "clause": "p. 22",
+      "text": 4,
+      "page": 22,
+      "quote": "",
+      "reason": "Signature image only; no further payroll provision readable in extracted page."
+    },
+    {
+      "institute": "superseded_2024_2025_tables",
+      "clause": "Tabelle retributive, prima e seconda tranche",
+      "text": 3,
+      "page": 2,
+      "quote": "1 1592,29 57,73 1650,02",
+      "reason": "Historical stages ending before January 2026; 2026–2027 use January and October 2026 tables."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 130 pages of five signed source PDFs read; 2014 renewal and referenced interconfederal annexes not sourced as independently signed files; marked gaps remain."
+}

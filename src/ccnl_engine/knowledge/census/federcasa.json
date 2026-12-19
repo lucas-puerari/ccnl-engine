@@ -1,5 +1,951 @@
 {
   "schema_version": 1,
   "ccnl_id": "federcasa",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_abolished_holidays",
+      "institute": "annual_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 49 c. 10"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/federcasa:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue two additional holiday days and 3/4 paid days, distinguishing weekly schedule; test."
+    },
+    {
+      "id": "annual_leave_five_six_days",
+      "institute": "annual_leave",
+      "variant": "five_six_days",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 49 cc. 12-13"
+      },
+      "discriminant": "five_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle stores 26 days and leave/services.py reads it, but not the five-day 22-day equivalence or its 15-day fraction. Missing collected Federcasa five/six-day accrual and monthly-fraction tests; add any missing five-day rule."
+    },
+    {
+      "id": "base_salary_c_d",
+      "institute": "base_salary",
+      "variant": "c_d",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 72, tabella p. 65"
+      },
+      "discriminant": "c_d",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Resolve signed Art. 72's internal conflict: NUOVO says D2 1512.03, but IMPORTO and the operative December increase imply D2 1548.03 (the bundle value). Seek an authoritative correction; missing a collected Federcasa C/D level-specific salary test (the loader tests only B1/A1)."
+    },
+    {
+      "id": "base_salary_q_a_b",
+      "institute": "base_salary",
+      "variant": "q_a_b",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 72, tabella p. 64"
+      },
+      "discriminant": "q_a_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Resolve signed Art. 72's internal conflict: NUOVO says Q1 3402.39, but IMPORTO 243.03 added to 3240.37 and the operative December increase imply Q1 3483.40 (the bundle value). B1/A1 loader tests cover only two levels; missing collected Federcasa Q and other A/B salary tests and an authoritative correction."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 75 cc. 3-13"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/federcasa:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain company agreement with targets and amounts; model annual pro rata for changes in level and tenure; test."
+    },
+    {
+      "id": "bonus_pdr_incentive_fund",
+      "institute": "bonus_pdr",
+      "variant": "incentive_fund",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 85 c. 1"
+      },
+      "discriminant": "incentive_fund",
+      "rule": "ccnl/federcasa:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model mandatory 12 EUR x 14 company funding for result bonus, not individual unconditional pay; test fund calculation."
+    },
+    {
+      "id": "cash_handling_three_to_seven_percent",
+      "institute": "cash_handling",
+      "variant": "three_to_seven_percent",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 78 c. 1"
+      },
+      "discriminant": "three_to_seven_percent",
+      "rule": "ccnl/federcasa:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Need company-selected rate (3-7%), annual volume and temporary substitute inputs; implement and test."
+    },
+    {
+      "id": "contract_vacancy_allowance_unrenewed",
+      "institute": "contract_vacancy_allowance",
+      "variant": "unrenewed",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 4 B cc. 5-8"
+      },
+      "discriminant": "elapsed vacancy months and forecast IPCA",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels.fixed_allowances",
+      "calculation": "contract_vacancy_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa IVC loader test asserts Q1 34.83 at 50% in November 2026; it does not exercise the quoted 30% initial window, inflation changes or absorption at renewal. Clarify the disputed 30% start date, encode any missing phase, and collect a Federcasa 30%/50% and cessation test."
+    },
+    {
+      "id": "criminal_suspension_service_offence",
+      "institute": "criminal_suspension",
+      "variant": "service_offence",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 65 c. 1"
+      },
+      "discriminant": "service_offence",
+      "rule": "ccnl/federcasa:criminal_suspension",
+      "calculation": "criminal_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and payment prescribed in cited clause; collect specific test."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 76 cc. 2, 4"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa loader test checks only additional_months=14, not June payment, its global-pay amount or accrual. Missing a Federcasa June run testing all three."
+    },
+    {
+      "id": "hourly_base_fourteen_months",
+      "institute": "hourly_base",
+      "variant": "fourteen_months",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 71 c. 5"
+      },
+      "discriminant": "fourteen_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "hourly_base",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa loader test checks 156 only. The bundle hourly_base_method=minimo_e_anzianita may omit the quoted 13th/14th shares; verify the hourly-pay engine actually includes them and collect a Federcasa hourly-event test of (individual monthly pay + both quotas)/156."
+    },
+    {
+      "id": "individual_pay_converted_public_service",
+      "institute": "individual_pay",
+      "variant": "converted_public_service",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 83 c. 4"
+      },
+      "discriminant": "converted_public_service",
+      "rule": "ccnl/federcasa:individual_pay",
+      "calculation": "individual_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For historical staff covered by first conversion, preserve 13/12 of excess step as personal salary in 14 installments; test."
+    },
+    {
+      "id": "individual_pay_person_ordinary",
+      "institute": "individual_pay",
+      "variant": "person_ordinary",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 74 cc. 1-4"
+      },
+      "discriminant": "person_ordinary",
+      "rule": "ccnl/federcasa:individual_pay",
+      "calculation": "individual_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model assigned monthly individual allowance capped 12% ordinary or 30% quadri, absorption on promotions; test."
+    },
+    {
+      "id": "maternity_compulsory_full",
+      "institute": "maternity",
+      "variant": "compulsory_full",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 53 c. 4"
+      },
+      "discriminant": "compulsory_full",
+      "rule": "ccnl/federcasa:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100% maternity wage including statutory offset; test."
+    },
+    {
+      "id": "meal_voucher_no_canteen",
+      "institute": "meal_voucher",
+      "variant": "no_canteen",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 78 c. 4"
+      },
+      "discriminant": "no_canteen",
+      "rule": "ccnl/federcasa:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain locally agreed face value and eligibility; calculate voucher allotment and test."
+    },
+    {
+      "id": "on_call_day_night_holiday",
+      "institute": "on_call",
+      "variant": "day_night_holiday",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 78 c. 2"
+      },
+      "discriminant": "day_night_holiday",
+      "rule": "ccnl/federcasa:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 10% up to 8 hours, 15% up to 12, night doubling and holiday +10%, proration across bands; test."
+    },
+    {
+      "id": "overtime_holiday_night",
+      "institute": "overtime",
+      "variant": "holiday_night",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 44 c. 5 b-d"
+      },
+      "discriminant": "holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has holiday/night 30% and combined holiday-night 50% bands read by working_time/supplement; missing collected Federcasa hourly pay tests for each band and its correct base."
+    },
+    {
+      "id": "overtime_hours_bank",
+      "institute": "overtime",
+      "variant": "hours_bank",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 45 c. 6"
+      },
+      "discriminant": "hours_bank",
+      "rule": "ccnl/federcasa:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model bank of authorized hours, payout premium following month, possible paid leave; test."
+    },
+    {
+      "id": "overtime_remote_on_call",
+      "institute": "overtime",
+      "variant": "remote_on_call",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 44 c. 6"
+      },
+      "discriminant": "remote_on_call",
+      "rule": "ccnl/federcasa:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half-premium for remotely delivered standby work and test."
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 44 c. 5 a"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has the weekday 15% band read by working_time/supplement; missing a collected Federcasa weekday overtime pay test, including the hourly base."
+    },
+    {
+      "id": "paid_leave_bereavement_birth",
+      "institute": "paid_leave",
+      "variant": "bereavement_birth",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 46 cc. 5-6"
+      },
+      "discriminant": "bereavement_birth",
+      "rule": "ccnl/federcasa:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3-day bereavement/severe illness and two extra birth days; test."
+    },
+    {
+      "id": "paid_leave_disability_rehabilitation",
+      "institute": "paid_leave",
+      "variant": "disability_rehabilitation",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 57 c. 2"
+      },
+      "discriminant": "disability_rehabilitation",
+      "rule": "ccnl/federcasa:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half wages after fully paid hospital disability leave and two daily paid therapy hours; test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 46 c. 4"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/federcasa:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 calendar days, 7 when fixed term under 12 months; test."
+    },
+    {
+      "id": "paid_leave_rehabilitation",
+      "institute": "paid_leave",
+      "variant": "rehabilitation",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 58 c. 1 a-b"
+      },
+      "discriminant": "rehabilitation",
+      "rule": "ccnl/federcasa:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility and payment prescribed in cited clause; collect specific test."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 47 c. 1"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/federcasa:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid study leave up to 150 hours and test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 53 c. 13"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle stores provenance only (day_hours=null, regulated=false); the statutory fallback does not enforce the CCNL's continuous one-hour minimum or non-cumulation. Encode these restrictions and test a Federcasa hourly parental event."
+    },
+    {
+      "id": "part_time_elastic_placement",
+      "institute": "part_time",
+      "variant": "elastic_placement",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 18 c. 22"
+      },
+      "discriminant": "elastic_placement",
+      "rule": "ccnl/federcasa:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Inspect scan for strikethrough: 15% or 25%; implement rate and test."
+    },
+    {
+      "id": "part_time_excess_overtime",
+      "institute": "part_time",
+      "variant": "excess_overtime",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 18 c. 29"
+      },
+      "discriminant": "excess_overtime",
+      "rule": "ccnl/federcasa:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement >15% part-time overtime premium 50% and test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 18 c. 11"
+      },
+      "discriminant": "proportional",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels; #parameters.additional_months; #work_rules.leave_rules",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle supplies levels, 14 months and 26 annual leave days to generic part-time calculations; missing a collected Federcasa part-time salary, additional-month and leave-proration test, including any company result bonus fact."
+    },
+    {
+      "id": "pension_fund_previambiente_contributions",
+      "institute": "pension_fund",
+      "variant": "previambiente_contributions",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 82 cc. 1-3"
+      },
+      "discriminant": "previambiente_contributions",
+      "rule": "ccnl/federcasa:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model base salary on January 1 plus one seniority increment, employer 1% or 2% on matching worker contribution; test."
+    },
+    {
+      "id": "pension_fund_previambiente_tfr",
+      "institute": "pension_fund",
+      "variant": "previambiente_tfr",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 82 cc. 6-8"
+      },
+      "discriminant": "previambiente_tfr",
+      "rule": "ccnl/federcasa:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allocate 2% of TFR base, or full TFR for first employment after 28 April 1993; test."
+    },
+    {
+      "id": "role_allowance_area_a",
+      "institute": "role_allowance",
+      "variant": "area_a",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 74 bis"
+      },
+      "discriminant": "area_a",
+      "rule": "ccnl/federcasa:role_allowance",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-determined allowance up to 10% base for Area A, ends with role; test."
+    },
+    {
+      "id": "role_allowance_particular_assignments",
+      "institute": "role_allowance",
+      "variant": "particular_assignments",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 78 c. 5"
+      },
+      "discriminant": "particular_assignments",
+      "rule": "ccnl/federcasa:role_allowance",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain fixed amounts in company contract; cease on role ending, not included in deferred salary; test."
+    },
+    {
+      "id": "role_allowance_quadri_directive",
+      "institute": "role_allowance",
+      "variant": "quadri_directive",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 69, area Quadri"
+      },
+      "discriminant": "quadri_directive",
+      "rule": "ccnl/federcasa:role_allowance",
+      "calculation": "role_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model individual company assignment and salary component; national text sets no fixed rate, collect test when input is supplied."
+    },
+    {
+      "id": "seniority_increments_part_time_accrued",
+      "institute": "seniority_increments",
+      "variant": "part_time_accrued",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 18 c. 32"
+      },
+      "discriminant": "part_time_accrued",
+      "rule": "ccnl/federcasa:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain part-time proportion of acquired increments even on return to full time and test."
+    },
+    {
+      "id": "seniority_increments_post_2018",
+      "institute": "seniority_increments",
+      "variant": "post_2018",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 73 cc. 1-4"
+      },
+      "discriminant": "post_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa loader test checks only 24-month cadence and 14 maximum; missing Federcasa post-2018 amount-by-level and accrued-pay tests, including the 10% reduction."
+    },
+    {
+      "id": "seniority_increments_pre_2018",
+      "institute": "seniority_increments",
+      "variant": "pre_2018",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 73 c. 4"
+      },
+      "discriminant": "pre_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle holds reduced current scatti, not unreduced pre-2018 amounts or cohort preservation. Add historical values and a cohort-aware engine rule, including level conversions, and test Federcasa pre-2018 earners."
+    },
+    {
+      "id": "sickness_ordinary",
+      "institute": "sickness",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 51 c. 4"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa sickness test checks only hospital exclusion in the 36-month window; missing a Federcasa 12-month full-pay run and 360-day comporto-window test."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 38 c. 7"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/federcasa:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid sickness during probation through 180 calendar days; test."
+    },
+    {
+      "id": "sickness_serious_illness",
+      "institute": "sickness",
+      "variant": "serious_illness",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 51 c. 5"
+      },
+      "discriminant": "serious_illness",
+      "rule": "ccnl/federcasa:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24 months full pay then six months 70% for grave illness; test."
+    },
+    {
+      "id": "sunday_holiday_easter",
+      "institute": "sunday_holiday",
+      "variant": "easter",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 49 c. 9"
+      },
+      "discriminant": "easter",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle includes easter and compensation/sunday_holiday/rules.py reads it for the extra daily quota. Missing a collected Federcasa Easter 2026/2027 pay test asserting the additional global daily wage."
+    },
+    {
+      "id": "sunday_holiday_second_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "second_rest_day",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 49 c. 8"
+      },
+      "discriminant": "second_rest_day",
+      "rule": "ccnl/federcasa:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay six ordinary hours for non-Sunday holiday coinciding with second weekly rest day; test."
+    },
+    {
+      "id": "sunday_holiday_sunday_falling_holiday",
+      "institute": "sunday_holiday",
+      "variant": "sunday_falling_holiday",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 49 c. 6"
+      },
+      "discriminant": "sunday_falling_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle lists Sunday-coincident holidays and the engine pays a daily quota, but no collected Federcasa test checks the extra global-pay day or elected compensatory rest; add those tests and model recovery if missing."
+    },
+    {
+      "id": "technical_incentive_procurement",
+      "institute": "technical_incentive",
+      "variant": "procurement",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 74 ter"
+      },
+      "discriminant": "procurement",
+      "rule": "ccnl/federcasa:technical_incentive",
+      "calculation": "technical_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Require company-specific allocation regulation and procurement amount; model paid incentive, test."
+    },
+    {
+      "id": "termination_notice_employer_by_area",
+      "institute": "termination_notice",
+      "variant": "employer_by_area",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 68 c. 1"
+      },
+      "discriminant": "employer_by_area",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "A collected Federcasa B1 dismissal test checks three months from the 16th; missing Federcasa C/D two-month and A/Q four-month notice tests, including effective start dates."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 68 c. 4"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The notice bands feed termination/notice indemnity calculation, but missing collected Federcasa tests for employer-paid indemnity and worker notice-debt withholding with pay elements and dates."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 68 c. 2"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa Bs resignation parametrization covers one band only; missing Federcasa C/D, A/Q and full B resignation half-period and 1st/16th start-date tests."
+    },
+    {
+      "id": "termination_pay_inability_lump_sum",
+      "institute": "termination_pay",
+      "variant": "inability_lump_sum",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 16, Esonero agevolato, tabella e lett. C"
+      },
+      "discriminant": "inability_lump_sum",
+      "rule": "ccnl/federcasa:termination_pay",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority monthly bands (including 20-year peak), 14/12 conversion and age reduction; test."
+    },
+    {
+      "id": "termination_pay_probation_termination",
+      "institute": "termination_pay",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 38 c. 11"
+      },
+      "discriminant": "probation_termination",
+      "rule": "ccnl/federcasa:termination_pay",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement remaining half-month payout on probation dismissal after initial period; test."
+    },
+    {
+      "id": "termination_tfr_advance",
+      "institute": "termination_tfr",
+      "variant": "advance",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 80 cc. 5-6"
+      },
+      "discriminant": "advance",
+      "rule": "ccnl/federcasa:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligibility (8 years; renewed after 8 years), reason and payroll advance; test."
+    },
+    {
+      "id": "termination_tfr_all",
+      "institute": "termination_tfr",
+      "variant": "all",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 79 c. 1"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#levels.base_salary; #parameters.additional_months (generic statutory TFR engine)",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The generic contribution/tfr engine reads bundled salary and additional months for statutory TFR; no Federcasa-specific TFR-base or final settlement test was collected. Test inclusion of regular global pay, and verify any CCNL-specific exclusions."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 76 cc. 1, 4"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected Federcasa loader test checks 14 months only; missing a December Federcasa payroll test for the thirteenth's global pay and the bundle's strictly-more-than-15-days accrual rule."
+    },
+    {
+      "id": "travel_allowance_travel_hours",
+      "institute": "travel_allowance",
+      "variant": "travel_hours",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 77 c. 2"
+      },
+      "discriminant": "travel_hours",
+      "rule": "ccnl/federcasa:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate time traveling outside working hours at unaugmented hourly rate; test."
+    },
+    {
+      "id": "union_contributions_delegated",
+      "institute": "union_contributions",
+      "variant": "delegated",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 7 septies"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/federcasa:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker-delegated deduction and effective following month; test."
+    },
+    {
+      "id": "violence_leave_ninety_days",
+      "institute": "violence_leave",
+      "variant": "ninety_days",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 54 c. 3"
+      },
+      "discriminant": "ninety_days",
+      "rule": "ccnl/federcasa:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 90 workday protected leave, last fixed wage and accruals; test."
+    },
+    {
+      "id": "worker_category_automatic_c3_to_c2",
+      "institute": "worker_category",
+      "variant": "automatic_c3_to_c2",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 70, livello C2"
+      },
+      "discriminant": "automatic_c3_to_c2",
+      "rule": "ccnl/federcasa:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model C3-to-C2 after two years subject to successful training; test."
+    },
+    {
+      "id": "worker_category_automatic_d2_to_d1",
+      "institute": "worker_category",
+      "variant": "automatic_d2_to_d1",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 70, livello D1"
+      },
+      "discriminant": "automatic_d2_to_d1",
+      "rule": "ccnl/federcasa:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model D2-to-D1 after two years subject to successful training; test."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 55 c. 1"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/federcasa:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher level while assigned, conversion after 90/180 days; test."
+    },
+    {
+      "id": "worker_category_inability_pay_preservation",
+      "institute": "worker_category",
+      "variant": "inability_pay_preservation",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 16 c. 12"
+      },
+      "discriminant": "inability_pay_preservation",
+      "rule": "ccnl/federcasa:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pay difference after reassignment at lower level; test."
+    },
+    {
+      "id": "working_time_discontinuous_48",
+      "institute": "working_time",
+      "variant": "discontinuous_48",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 42 c. 2"
+      },
+      "discriminant": "discontinuous_48",
+      "rule": "ccnl/federcasa:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 48h threshold for custodians/discontinuous workers, same monthly minimum; test."
+    },
+    {
+      "id": "working_time_general_36",
+      "institute": "working_time",
+      "variant": "general_36",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 41 c. 1"
+      },
+      "discriminant": "general_36",
+      "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#parameters",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The 156 monthly hourly divisor is stored, but no 36-hour weekly full-time rule is stored or read for Federcasa (domestic full-time inference does not apply). Add a weekly-hours rule and a Federcasa test; divisor-only tests do not exercise this clause."
+    },
+    {
+      "id": "workplace_injury_insured_permanent_disability",
+      "institute": "workplace_injury",
+      "variant": "insured_permanent_disability",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 56 c. 1"
+      },
+      "discriminant": "insured_permanent_disability",
+      "rule": "ccnl/federcasa:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model employer-provided death/disability insurance obligation and eligible policy benefits; test."
+    },
+    {
+      "id": "workplace_injury_until_recovery",
+      "institute": "workplace_injury",
+      "variant": "until_recovery",
+      "source": {
+        "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+        "section": "Art. 51 c. 6"
+      },
+      "discriminant": "until_recovery",
+      "rule": "ccnl/federcasa:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer integration to full pay until clinical recovery excluding sickness comporto; test."
+    }
+  ]
 }

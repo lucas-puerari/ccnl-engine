@@ -72,6 +72,7 @@ def _daily(
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
     ("hours", "abroad", "habitual", "daily"),
     [

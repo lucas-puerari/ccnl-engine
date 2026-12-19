@@ -126,6 +126,7 @@ def test_fipe_ristorazione_collettiva_divides_the_44_hour_week_by_190() -> None:
     assert ccnl.parameters.hourly_divisor.value_at(date(2026, 3, 1)) == 190
 
 
+@pytest.mark.census("autorimesse-ic35")
 @pytest.mark.parametrize(("week", "divisor"), [(40, 173), (42, 182), (44, 191)])
 def test_autorimesse_divides_by_the_divisor_of_the_role_week(
     week: int, divisor: int

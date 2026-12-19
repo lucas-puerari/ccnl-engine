@@ -50,6 +50,7 @@ def _leave(*hours: int) -> HourlyParentalLeaveEvent:
     )
 
 
+@pytest.mark.census("autorimesse-ic35")
 def test_multiples_of_an_hour_make_a_day_of_leave() -> None:
     """2 + 3 + 3 hours: one day at 30%, topped up to 80%, one day deducted."""
     amounts = _amounts(
