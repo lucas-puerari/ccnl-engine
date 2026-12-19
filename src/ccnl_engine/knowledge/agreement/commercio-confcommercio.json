@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "c3a3f6b7fa4cb362ff5e62ad5177ff7297c6a78a4cd6f931b9b636af53972008",
+    "source_hash": "3cdd80a19108e29781da49d79d9b7b996e16b3abd953a64a601de01322395819",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7161,6 +7161,7 @@
         "OV1",
         "OV2"
       ],
+      "relocation_child_share": "0.6",
       "provenance": {
         "status": "verified",
         "location": {
@@ -7175,7 +7176,7 @@
           "section": "Art. 179 cc. 2-5",
           "quote": "In tal caso al personale – fatta eccezione per gli operatori di vendita – compete: 1) il rimborso delle spese effettive di viaggio; 2) il rimborso delle spese effettive per il trasporto del bagaglio; 3) il rimborso delle spese postali, telegrafiche ed altre, sostenute in esecuzione del mandato nell’interesse dell’azienda; 4) una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all’art. 208; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. In luogo delle diarie di cui al n. 4) del secondo comma, nonché della diaria di cui al terzo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il rimborso a piè di lista delle spese di vitto e alloggio, con trattamento uniforme per tutto il personale. Per brevi trasferte in località vicine verrà rimborsata la spesa effettiva del viaggio e quella di soggiorno."
         },
-        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 208 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it. The operatori di vendita are left out of the diaria ('fatta eccezione per gli operatori di vendita', art. 183 of the 2026 text): their diaria fissa is the one agreed with the worker (Protocollo aggiuntivo per operatori di vendita art. 11, PDF p. 496), so levels OV1 and OV2 are paid the diaria the event states and none without it, with a notice (agreed_levels).",
+        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 208 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it. The operatori di vendita are left out of the diaria ('fatta eccezione per gli operatori di vendita', art. 183 of the 2026 text): their diaria fissa is the one agreed with the worker (Protocollo aggiuntivo per operatori di vendita art. 11, PDF p. 496), so levels OV1 and OV2 are paid the diaria the event states and none without it, with a notice (agreed_levels). Art. 186 b) 4 of the 2026 text (PDF p. 204): on a transfer the capofamiglia is paid 'una diaria nella misura fissata per il personale in missione temporanea, per sé e per ciascun convivente a carico; per i figli conviventi a carico la diaria è ridotta a tre quinti': the art. 183 diaria for the worker and each dependant, 3/5 of it (relocation_child_share 0.6) for each dependent child, each rounded. A worker who is not capofamiglia (art. 186 a) 4) is paid the diaria alone: no dependants. The days are those 'strettamente necessario al trasloco', up to 8 days after the furniture arrives: the caller's days.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -9597,6 +9598,27 @@
         ],
         "findings": [
           "After the 180th day the engine still accrued the 13th and 14th ratei; art. 193 excludes the contractual institutes. The statutory ferie and the TFR keep accruing."
+        ]
+      },
+      {
+        "id": "2026-12-20-ai-commercio-relocation-diaria",
+        "date": "2026-12-20",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 186 of the 2026 testo unico (PDF p. 204), the diaria of a transfer for the worker and the family.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.relocation_child_share"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The bundle paid no diaria for the dependants moving with the worker: art. 186 b) 4 pays one each, three fifths for a child. The transfer diaria is taxed as art. 51 c. 7 TUIR (half exempt up to 1,549.37 a year), not as a trasferta."
         ]
       }
     ],

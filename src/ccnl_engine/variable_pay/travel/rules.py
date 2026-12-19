@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["capped", "divided_band", "travel_hours_pay"]
+__all__ = ["capped", "divided_band", "tfr_base_of", "travel_hours_pay"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -130,3 +130,29 @@ def capped(
     if left >= event.days:
         return event, daily
     return (replace(event, days=left), daily) if left else (event, _ZERO)
+
+
+def tfr_base_of(event: TravelAllowanceEvent, terms: TravelTerms | None) -> str:
+    """Return what of the allowance enters the TFR base.
+
+    Returns:
+        The event's choice, else the CCNL's.
+
+    Raises:
+        MissingRuleError: When neither states it.
+    """
+    if event.tfr_base is not None:
+        return event.tfr_base
+    rules = None if terms is None else terms.resolved(event.event_date)
+    if rules is None or rules.tfr_base is None:
+        msg = (
+            "the CCNL states no TFR rule for the allowance (art. 2120 c.c. "
+            "leaves it to the CCNL)"
+        )
+        raise MissingRuleError(
+            msg,
+            as_of=event.event_date,
+            feature=_FEATURE,
+            remediation="Pass TravelAllowanceEvent.tfr_base.",
+        )
+    return rules.tfr_base

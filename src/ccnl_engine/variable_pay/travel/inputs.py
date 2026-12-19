@@ -29,7 +29,13 @@ _TRAVEL_SPANS = (
     ("travel_hours", Decimal(24)),
     ("worked_hours", Decimal(24)),
 )
-_TRAVEL_FLAGS = ("outside_municipality", "abroad", "trasfertista", "habitual_travel")
+_TRAVEL_FLAGS = (
+    "outside_municipality",
+    "abroad",
+    "trasfertista",
+    "habitual_travel",
+    "relocation",
+)
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
 
@@ -107,6 +113,16 @@ class TravelAllowanceEvent:
         worked_hours: Hours worked on a day of trasferta that ends within
             the day, read by a CCNL that pays a share of the hourly pay for
             each (Legno-lapidei artigianato art. 48 A 4: 15%).
+        relocation: Whether the days are those of a transfer of the place of
+            work (trasferimento, Commercio art. 186), paid the CCNL diaria
+            "per il tempo strettamente necessario al trasloco" and taxed as
+            art. 51 c. 7 TUIR: half exempt up to a yearly total.
+        dependants: Dependants other than children moving with the worker,
+            each paid the diaria of a transfer.
+        dependent_children: Dependent children moving with the worker, each
+            paid the CCNL share of it.
+        relocation_exempt_used: Part of the allowances of the same transfer
+            already left out of the income in earlier runs of the tax year.
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -139,6 +155,10 @@ class TravelAllowanceEvent:
     travel_hours: Decimal | None = None
     night_overlap: bool | None = None
     worked_hours: Decimal | None = None
+    relocation: bool = False
+    dependants: int = 0
+    dependent_children: int = 0
+    relocation_exempt_used: Decimal = _ZERO
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -161,7 +181,15 @@ class TravelAllowanceEvent:
                 maximum=most,
                 optional=True,
             )
+        require_decimal(
+            self.relocation_exempt_used,
+            f"{name}.relocation_exempt_used",
+            feature=feature,
+            minimum=_ZERO,
+        )
         for count, low, high in (
+            ("dependants", 0, 20),
+            ("dependent_children", 0, 20),
             ("meals", 0, 2),
             ("mission_days", 1, None),
             ("mission_day", 1, None),
@@ -192,6 +220,11 @@ class TravelAllowanceEvent:
             require_choice(
                 self.tfr_base, _TFR_BASES, f"{name}.tfr_base", feature=feature
             )
+        if not self.relocation and (
+            self.dependants or self.dependent_children or self.relocation_exempt_used
+        ):
+            msg = "the family and the used exemption are facts of a transfer"
+            raise InvalidInputError(msg, field=f"{name}.relocation", feature=feature)
         if self.trasfertista:
             msg = (
                 "TravelAllowanceEvent.trasfertista: the allowance of a worker "
