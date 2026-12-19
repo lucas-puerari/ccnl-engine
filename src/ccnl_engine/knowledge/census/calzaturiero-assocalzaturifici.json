@@ -1,5 +1,2068 @@
 {
   "schema_version": 1,
   "ccnl_id": "calzaturiero-assocalzaturifici",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_impiegati_by_tenure",
+      "institute": "annual_leave",
+      "variant": "impiegati_by_tenure",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 105"
+      },
+      "discriminant": "impiegati by tenure; 5 settimane in caso di anzianità oltre i diciassette anni compiuti.",
+      "rule": "No executable bundle value for impiegati_by_tenure (5 settimane in caso di anzianità oltre i diciassette anni compiuti.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 105 impiegati_by_tenure in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "annual_leave_impiegati_prior_seniority",
+      "institute": "annual_leave",
+      "variant": "impiegati_prior_seniority",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 105"
+      },
+      "discriminant": "impiegati prior seniority; l’anzianità maturata dal dipendente in qualità di operaio o intermedio presso la stessa azienda viene riconosciuta al 25%.",
+      "rule": "No executable bundle value for impiegati_prior_seniority (l’anzianità maturata dal dipendente in qualità di operaio o intermedio presso la stessa azienda viene riconosciuta al 25%.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 105 impiegati_prior_seniority in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "annual_leave_intermedi_by_tenure",
+      "institute": "annual_leave",
+      "variant": "intermedi_by_tenure",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi by tenure; 4 settimane più due giorni lavorativi per gli aventi anzianità di servizio superiore ai 17",
+      "rule": "No executable bundle value for intermedi_by_tenure (4 settimane più due giorni lavorativi per gli aventi anzianità di servizio superiore ai 17)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 95 intermedi_by_tenure in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "annual_leave_intermedi_prior_operai_seniority",
+      "institute": "annual_leave",
+      "variant": "intermedi_prior_operai_seniority",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 95"
+      },
+      "discriminant": "intermedi prior operai seniority; l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 40%.",
+      "rule": "No executable bundle value for intermedi_prior_operai_seniority (l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 40%.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 95 intermedi_prior_operai_seniority in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 84"
+      },
+      "discriminant": "operai four weeks; Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.leave_rules.default_annual_days — Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 84 operai_four_weeks (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "apprenticeship_objective_one_rates",
+      "institute": "apprenticeship",
+      "variant": "objective_one_rates",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "objective one rates; a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato;",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[2:4].periods — a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato;",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
+        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
+        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "apprenticeship_professionalizzante_duration",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_duration",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "professionalizzante duration; Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[0:4].periods — Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 23 professionalizzante_duration (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "apprenticeship_standard_rates",
+      "institute": "apprenticeship",
+      "variant": "standard_rates",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "standard rates; a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato;",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#apprenticeship[0:2].periods — a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato;",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
+        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
+        "tests/mutation/ccnl_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "base_salary_factual_basis",
+      "institute": "base_salary",
+      "variant": "factual_basis",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "factual basis; Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.hourly_base_method — Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 43 factual_basis (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "base_salary_first_level_2025_special",
+      "institute": "base_salary",
+      "variant": "first_level_2025_special",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 112"
+      },
+      "discriminant": "first level 2025 special; la retribuzione del 1° livello sarà pari a euro 1502,46 a partire da gennaio 2025.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[code=1].base_salary.periods — la retribuzione del 1° livello sarà pari a euro 1502,46 a partire da gennaio 2025.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 112 first_level_2025_special (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "higher duties; Al lavoratore adibito a mansioni per le quali è stabilito un minimo di retribuzione superiore a quello percepito, sarà corrisposta la retribuzione propria della nuova mansione per il periodo in cui viene adibito a tale lavorazione.",
+      "rule": "No executable bundle value for higher_duties (Al lavoratore adibito a mansioni per le quali è stabilito un minimo di retribuzione superiore a quello percepito, sarà corrisposta la retribuzione propria della nuova mansione per il periodo in cui viene adibito a tale lavorazione.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 28 higher_duties in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "base_salary_hourly_divisors_173_169_156",
+      "institute": "base_salary",
+      "variant": "hourly_divisors_173_169_156",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 44"
+      },
+      "discriminant": "hourly divisors 173 169 156; Con riferimento a quanto previsto al punto A) dell’art. 29 la retribuzione oraria si ottiene dividendo la retribuzione mensile per:",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.week_divisors; parameters.hourly_divisor.periods — Con riferimento a quanto previsto al punto A) dell’art. 29 la retribuzione oraria si ottiene dividendo la retribuzione mensile per:",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 44 hourly_divisors_173_169_156 (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "base_salary_late_arrival_rounding",
+      "institute": "base_salary",
+      "variant": "late_arrival_rounding",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 39"
+      },
+      "discriminant": "late arrival rounding; Il lavoratore che si presenta successivamente sarà considerato presente, agli effetti del computo delle ore, a partire dal quarto d’ora successivo qualora il ritardo non superi i 15 minuti",
+      "rule": "No executable bundle value for late_arrival_rounding (Il lavoratore che si presenta successivamente sarà considerato presente, agli effetti del computo delle ore, a partire dal quarto d’ora successivo qualora il ritardo non superi i 15 minuti)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 39 late_arrival_rounding in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "base_salary_levels_all_tranches",
+      "institute": "base_salary",
+      "variant": "levels_all_tranches",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 112"
+      },
+      "discriminant": "levels all tranches; Di conseguenza i nuovi minimi contrattuali assumeranno i seguenti valori mensili alle scadenze sotto indicate:",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[*].base_salary.periods — Di conseguenza i nuovi minimi contrattuali assumeranno i seguenti valori mensili alle scadenze sotto indicate:",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 112 levels_all_tranches (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "base_salary_operai_monthly_actual_hours",
+      "institute": "base_salary",
+      "variant": "operai_monthly_actual_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 78"
+      },
+      "discriminant": "operai monthly actual hours; La retribuzione normale sarà corrisposta agli operai in misura mensile, fermo restando",
+      "rule": "No executable bundle value for operai_monthly_actual_hours (La retribuzione normale sarà corrisposta agli operai in misura mensile, fermo restando)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 78 operai_monthly_actual_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 22 B"
+      },
+      "discriminant": "part time pro rata; La retribuzione diretta ed indiretta e tutti gli istituti del presente contratto saranno proporzionati all’orario di lavoro concordato,",
+      "rule": "No executable bundle value for part_time_pro_rata (La retribuzione diretta ed indiretta e tutti gli istituti del presente contratto saranno proporzionati all’orario di lavoro concordato,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 22 B part_time_pro_rata in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "board_lodging_impiegati_no_housing",
+      "institute": "board_lodging",
+      "variant": "impiegati_no_housing",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 104"
+      },
+      "discriminant": "impiegati no housing; corrisponderà all’impiegato un adeguato indennizzò da stabilirsi di comune accordo.",
+      "rule": "No executable bundle value for impiegati_no_housing (corrisponderà all’impiegato un adeguato indennizzò da stabilirsi di comune accordo.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 104 impiegati_no_housing in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "board_lodging_intermedi_no_housing",
+      "institute": "board_lodging",
+      "variant": "intermedi_no_housing",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 94"
+      },
+      "discriminant": "intermedi no housing; corrisponderà al lavoratore un adeguato indennizzo da stabilirsi di comune accordo.",
+      "rule": "No executable bundle value for intermedi_no_housing (corrisponderà al lavoratore un adeguato indennizzo da stabilirsi di comune accordo.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 94 intermedi_no_housing in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 8 B"
+      },
+      "discriminant": "company; Pertanto, il premio di risultato (PDR) dovrà mantenere le caratteristiche di variabilità",
+      "rule": "No executable bundle value for company (Pertanto, il premio di risultato (PDR) dovrà mantenere le caratteristiche di variabilità)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 8 B company in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "cash_handling_impiegati_six_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_six_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 109"
+      },
+      "discriminant": "impiegati six percent; ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale dello stipendio mensile.",
+      "rule": "No executable bundle value for impiegati_six_percent (ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale dello stipendio mensile.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 109 impiegati_six_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "damage_deduction_max_ten_percent",
+      "institute": "damage_deduction",
+      "variant": "max_ten_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 51"
+      },
+      "discriminant": "max ten percent; Le trattenute per l’ammontare accertato per risarcimento danni devono essere rateizzate in modo che la retribuzione non subisca riduzione superiore al 10% del suo importo,",
+      "rule": "No executable bundle value for max_ten_percent (Le trattenute per l’ammontare accertato per risarcimento danni devono essere rateizzate in modo che la retribuzione non subisca riduzione superiore al 10% del suo importo,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 51 max_ten_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "death_benefit_beneficiaries",
+      "institute": "death_benefit",
+      "variant": "beneficiaries",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "beneficiaries; In caso di morte del lavoratore, il trattamento di fine rapporto, l’indennità sostitutiva di preavviso, e l’indennità sostitutiva delle ferie maturate",
+      "rule": "No executable bundle value for beneficiaries (In caso di morte del lavoratore, il trattamento di fine rapporto, l’indennità sostitutiva di preavviso, e l’indennità sostitutiva delle ferie maturate)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 75 beneficiaries in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "disciplinary_fine_up_to_two_hours",
+      "institute": "disciplinary_fine",
+      "variant": "up_to_two_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 70 § 2"
+      },
+      "discriminant": "up to two hours; potranno essere inflitte al lavoratore o una multa, fino ad un importo equivalente a due ore dell’elemento retributivo nazionale,",
+      "rule": "No executable bundle value for up_to_two_hours (potranno essere inflitte al lavoratore o una multa, fino ad un importo equivalente a due ore dell’elemento retributivo nazionale,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 70 § 2 up_to_two_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "discontinuous_work_hours_above_threshold",
+      "institute": "discontinuous_work",
+      "variant": "hours_above_threshold",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 81"
+      },
+      "discriminant": "hours above threshold; saranno compensate con quote orarie di retribuzione ordinaria fino alla 50° ora settimanale compresa,",
+      "rule": "No executable bundle value for hours_above_threshold (saranno compensate con quote orarie di retribuzione ordinaria fino alla 50° ora settimanale compresa,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 81 hours_above_threshold in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "discontinuous_work_sunday_38_percent",
+      "institute": "discontinuous_work",
+      "variant": "sunday_38_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 81"
+      },
+      "discriminant": "sunday 38 percent; chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%.",
+      "rule": "No executable bundle value for sunday_38_percent (chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 81 sunday_38_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "donor_leave_bone_marrow",
+      "institute": "donor_leave",
+      "variant": "bone_marrow",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 56"
+      },
+      "discriminant": "bone marrow; I lavoratori donatori di midollo osseo hanno diritto a permessi retribuiti per il tempo occorrente per l’effettuazione degli accertamenti e del prelievo",
+      "rule": "No executable bundle value for bone_marrow (I lavoratori donatori di midollo osseo hanno diritto a permessi retribuiti per il tempo occorrente per l’effettuazione degli accertamenti e del prelievo)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 56 bone_marrow in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "education_leave_exams_and_100_hours",
+      "institute": "education_leave",
+      "variant": "exams_and_100_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 64"
+      },
+      "discriminant": "exams and 100 hours; Tali permessi competono nella misura massima individuale di 100 ore annue pro – capite.",
+      "rule": "No executable bundle value for exams_and_100_hours (Tali permessi competono nella misura massima individuale di 100 ore annue pro – capite.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 64 exams_and_100_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "education_leave_language_200_hours",
+      "institute": "education_leave",
+      "variant": "language_200_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 64"
+      },
+      "discriminant": "language 200 hours; In tal caso le ore annue di permesso individuale retribuito sono elevate a 200.",
+      "rule": "No executable bundle value for language_200_hours (In tal caso le ore annue di permesso individuale retribuito sono elevate a 200.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 64 language_200_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 8 F"
+      },
+      "discriminant": "no second level; L’importo dell’e.g.r. - pari a 300 euro lordi per gli anni dal 2021 e seguenti - uguale per tutti i lavoratori, è da intendersi omnicomprensivo di ogni incidenza su tutti gli istituti legali e contrattuali, diretti, indiretti e differiti, ivi compreso il t.f.r.",
+      "rule": "No executable bundle value for no_second_level (L’importo dell’e.g.r. - pari a 300 euro lordi per gli anni dal 2021 e seguenti - uguale per tutti i lavoratori, è da intendersi omnicomprensivo di ogni incidenza su tutti gli istituti legali e contrattuali, diretti, indiretti e differiti, ivi compreso il t.f.r.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 8 F no_second_level in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "family_leave_bereavement_3_days",
+      "institute": "family_leave",
+      "variant": "bereavement_3_days",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 56"
+      },
+      "discriminant": "bereavement 3 days; Al lavoratore verrà concesso un permesso retribuito di massimo 3 giorni nell’arco di un anno in caso di decesso o documentata grave infermità del coniuge o di un parente entro il 2°",
+      "rule": "No executable bundle value for bereavement_3_days (Al lavoratore verrà concesso un permesso retribuito di massimo 3 giorni nell’arco di un anno in caso di decesso o documentata grave infermità del coniuge o di un parente entro il 2°)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 56 bereavement_3_days in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "function_allowance_quadri_41_31",
+      "institute": "function_allowance",
+      "variant": "quadri_41_31",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 112"
+      },
+      "discriminant": "quadri 41 31; L’indennità di funzione pari ad € 41,31 mensili prevista ai lavoratori con qualifica di quadro dal 1° Settembre 1995 viene mantenuta.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#levels[code=8].fixed_allowances — L’indennità di funzione pari ad € 41,31 mensili prevista ai lavoratori con qualifica di quadro dal 1° Settembre 1995 viene mantenuta.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 112 quadri_41_31 (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "health_fund_sanimoda_15_eur_2026",
+      "institute": "health_fund",
+      "variant": "sanimoda_15_eur_2026",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 113"
+      },
+      "discriminant": "sanimoda 15 eur 2026; il contributo mensile a carico delle imprese sarà incrementato a complessivi 15 euro per 12 mensilità,",
+      "rule": "No executable bundle value for sanimoda_15_eur_2026 (il contributo mensile a carico delle imprese sarà incrementato a complessivi 15 euro per 12 mensilità,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 113 sanimoda_15_eur_2026 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "home_work_minute_rate_173_169",
+      "institute": "home_work",
+      "variant": "minute_rate_173_169",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 77 e"
+      },
+      "discriminant": "minute rate 173 169; Gli elementi retributivi di cui al punto 1) dovranno essere tradotti in quota minuto tramite l’applicazione della seguente formula:",
+      "rule": "No executable bundle value for minute_rate_173_169 (Gli elementi retributivi di cui al punto 1) dovranno essere tradotti in quota minuto tramite l’applicazione della seguente formula:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 77 e minute_rate_173_169 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "home_work_piece_rate",
+      "institute": "home_work",
+      "variant": "piece_rate",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 77 e"
+      },
+      "discriminant": "piece rate; I lavoranti a domicilio dovranno godere del trattamento economico salariale previsto per i lavoratori interni, a parità di orario e di produzione.",
+      "rule": "No executable bundle value for piece_rate (I lavoranti a domicilio dovranno godere del trattamento economico salariale previsto per i lavoratori interni, a parità di orario e di produzione.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 77 e piece_rate in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "home_work_substitutes_22_5_tfr_7_4_cost_3",
+      "institute": "home_work",
+      "variant": "substitutes_22_5_tfr_7_4_cost_3",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 77 f"
+      },
+      "discriminant": "substitutes 22 5 tfr 7 4 cost 3; una maggiorazione del 22,50% da computarsi sull’ammontare complessivo della retribuzione di fatto percepita dal lavorante stesso nel corso del periodo considerato",
+      "rule": "No executable bundle value for substitutes_22_5_tfr_7_4_cost_3 (una maggiorazione del 22,50% da computarsi sull’ammontare complessivo della retribuzione di fatto percepita dal lavorante stesso nel corso del periodo considerato)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 77 f substitutes_22_5_tfr_7_4_cost_3 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "late_payment_interest_2_or_5",
+      "institute": "late_payment",
+      "variant": "interest_2_or_5",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "interest 2 or 5; In caso che l’Azienda ritardi oltre tali termini il pagamento della retribuzione, decorreranno a favore del lavoratore gli interessi sulla somma ritardata nella misura del 2% in più del tasso ufficiale di sconto.",
+      "rule": "No executable bundle value for interest_2_or_5 (In caso che l’Azienda ritardi oltre tali termini il pagamento della retribuzione, decorreranno a favore del lavoratore gli interessi sulla somma ritardata nella misura del 2% in più del tasso ufficiale di sconto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 45 interest_2_or_5 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "long_term_care_two_eur_monthly",
+      "institute": "long_term_care",
+      "variant": "two_eur_monthly",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 113"
+      },
+      "discriminant": "two eur monthly; Questa assicurazione sarà finanziata dalle imprese con un contributo pari a due euro/mese,",
+      "rule": "No executable bundle value for two_eur_monthly (Questa assicurazione sarà finanziata dalle imprese con un contributo pari a due euro/mese,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 113 two_eur_monthly in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "marriage_leave_all_categories",
+      "institute": "marriage_leave",
+      "variant": "all_categories",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 54"
+      },
+      "discriminant": "all categories; compete al lavoratore non in prova un periodo di congedo di 15 giorni consecutivi con decorrenza della retribuzione di fatto.",
+      "rule": "No executable bundle value for all_categories (compete al lavoratore non in prova un periodo di congedo di 15 giorni consecutivi con decorrenza della retribuzione di fatto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 54 all_categories in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "maternity_impiegati_100_percent_net",
+      "institute": "maternity",
+      "variant": "impiegati_100_percent_net",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 108"
+      },
+      "discriminant": "impiegati 100 percent net; integrare il trattamento mutualistico per il periodo di assenza obbligatoria fino a concorrenza del 100% della retribuzione netta di fatto.",
+      "rule": "No executable bundle value for impiegati_100_percent_net (integrare il trattamento mutualistico per il periodo di assenza obbligatoria fino a concorrenza del 100% della retribuzione netta di fatto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 108 impiegati_100_percent_net in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "maternity_intermedi_100_percent_net",
+      "institute": "maternity",
+      "variant": "intermedi_100_percent_net",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 98"
+      },
+      "discriminant": "intermedi 100 percent net; le lavoratrici hanno diritto al 100% della retribuzione netta di fatto, fatta deduzione di quanto percepiscono allo stesso titolo per atti di previdenza,",
+      "rule": "No executable bundle value for intermedi_100_percent_net (le lavoratrici hanno diritto al 100% della retribuzione netta di fatto, fatta deduzione di quanto percepiscono allo stesso titolo per atti di previdenza,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 98 intermedi_100_percent_net in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "maternity_operai_first_five_months",
+      "institute": "maternity",
+      "variant": "operai_first_five_months",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 86"
+      },
+      "discriminant": "operai first five months; l’azienda deve integrare il trattamento mutualistico per il periodo di assenza fino al 100% della retribuzione mensile di fatto per i primi 5 mesi.",
+      "rule": "No executable bundle value for operai_first_five_months (l’azienda deve integrare il trattamento mutualistico per il periodo di assenza fino al 100% della retribuzione mensile di fatto per i primi 5 mesi.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 86 operai_first_five_months in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "maternity_reassignment_same_pay",
+      "institute": "maternity",
+      "variant": "reassignment_same_pay",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 86"
+      },
+      "discriminant": "reassignment same pay; Le lavoratrici che vengano adibite a mansioni inferiori a quelle abituali conservano la retribuzione corrispondente alle mansioni precedentemente svolte, nonché la qualifica originale.",
+      "rule": "No executable bundle value for reassignment_same_pay (Le lavoratrici che vengano adibite a mansioni inferiori a quelle abituali conservano la retribuzione corrispondente alle mansioni precedentemente svolte, nonché la qualifica originale.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 86 reassignment_same_pay in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "night_work_home_work",
+      "institute": "night_work",
+      "variant": "home_work",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 77 h"
+      },
+      "discriminant": "home work; con le corrispondenti maggiorazioni previste per i lavoratori interni.",
+      "rule": "No executable bundle value for home_work (con le corrispondenti maggiorazioni previste per i lavoratori interni.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 77 h home_work in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "night_work_night_35_percent",
+      "institute": "night_work",
+      "variant": "night_35_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "night 35 percent; Lavoro notturno                          35%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_0].rate — Lavoro notturno                          35%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "night_work_shift_30_percent",
+      "institute": "night_work",
+      "variant": "shift_30_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "shift 30 percent; Lavoro notturno a turno                  30%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT].rate — Lavoro notturno a turno                  30%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "night_work_six_by_six_38_percent",
+      "institute": "night_work",
+      "variant": "six_by_six_38_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "six by six 38 percent; Lavoro notturno nel regime 6 x 6         38%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_6X6].rate — Lavoro notturno nel regime 6 x 6         38%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "overtime_night_45_percent",
+      "institute": "overtime",
+      "variant": "night_45_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "night 45 percent; Lavoro straordinario notturno            45%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate — Lavoro straordinario notturno            45%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 34 night_45_percent (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "overtime_ordinary_27_percent",
+      "institute": "overtime",
+      "variant": "ordinary_27_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "ordinary 27 percent; Lavoro straordinario                      27%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate — Lavoro straordinario                      27%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[supplementare_then_straordinario]",
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "paid_time_off_abolished_holidays_4_or_5",
+      "institute": "paid_time_off",
+      "variant": "abolished_holidays_4_or_5",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "abolished holidays 4 or 5; i lavoratori dipendenti maturano il diritto in ragione d’anno a fruire di riposi compensativi pari a 4 giornate in regime di orario distribuito su 5 giorni, ed a 5 giornate in regime di orario distribuito su 6 giorni.",
+      "rule": "No executable bundle value for abolished_holidays_4_or_5 (i lavoratori dipendenti maturano il diritto in ragione d’anno a fruire di riposi compensativi pari a 4 giornate in regime di orario distribuito su 5 giorni, ed a 5 giornate in regime di orario distribuito su 6 giorni.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 42 abolished_holidays_4_or_5 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "paid_time_off_ex_festivities",
+      "institute": "paid_time_off",
+      "variant": "ex_festivities",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 29 C"
+      },
+      "discriminant": "ex festivities; tre giornate di permesso per ex festività potranno essere richieste e godute individualmente in ciascun anno",
+      "rule": "No executable bundle value for ex_festivities (tre giornate di permesso per ex festività potranno essere richieste e godute individualmente in ciascun anno)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 29 C ex_festivities in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "paid_time_off_rol_schedules",
+      "institute": "paid_time_off",
+      "variant": "rol_schedules",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 29 B"
+      },
+      "discriminant": "rol schedules; In ragione d’anno i lavoratori usufruiranno delle seguenti riduzioni dell’orario di lavoro:",
+      "rule": "No executable bundle value for rol_schedules (In ragione d’anno i lavoratori usufruiranno delle seguenti riduzioni dell’orario di lavoro:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 29 B rol_schedules in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "parental_leave_hourly_divisors",
+      "institute": "parental_leave",
+      "variant": "hourly_divisors",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 57"
+      },
+      "discriminant": "hourly divisors; Per l’equiparazione dei periodi di congedo utilizzati in modo continuativo con quelli su base giornaliera o oraria, si fa riferimento ai divisori fissi contrattuali, pari a:",
+      "rule": "No executable bundle value for hourly_divisors (Per l’equiparazione dei periodi di congedo utilizzati in modo continuativo con quelli su base giornaliera o oraria, si fa riferimento ai divisori fissi contrattuali, pari a:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 57 hourly_divisors in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "part_time_elastic_all_categories",
+      "institute": "part_time_elastic",
+      "variant": "all_categories",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 22 C"
+      },
+      "discriminant": "all categories; Tali clausole potranno essere attivate dal datore di lavoro con un preavviso minimo di tre giorni e dovranno prevedere, a titolo di compensazione, il pagamento di una maggiorazione forfettaria del 15%.",
+      "rule": "No executable bundle value for all_categories (Tali clausole potranno essere attivate dal datore di lavoro con un preavviso minimo di tre giorni e dovranno prevedere, a titolo di compensazione, il pagamento di una maggiorazione forfettaria del 15%.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 22 C all_categories in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "part_time_supplemental_all_categories",
+      "institute": "part_time_supplemental",
+      "variant": "all_categories",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 22 C"
+      },
+      "discriminant": "all categories; Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE_PT].rate — Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 22 C all_categories (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "part_time_supplemental_six_by_six_extra",
+      "institute": "part_time_supplemental",
+      "variant": "six_by_six_extra",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34 Chiarimento"
+      },
+      "discriminant": "six by six extra; tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE_6X6].rate — tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 34 Chiarimento six_by_six_extra (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "pension_fund_contribution_basis_13_months",
+      "institute": "pension_fund",
+      "variant": "contribution_basis_13_months",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 2"
+      },
+      "discriminant": "contribution basis 13 months; contributo mensile verrà calcolato e trattenuto sul minimo contrattuale afferente i singoli periodi mensili, per 13 mensilità;",
+      "rule": "No executable bundle value for contribution_basis_13_months (contributo mensile verrà calcolato e trattenuto sul minimo contrattuale afferente i singoli periodi mensili, per 13 mensilità;)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 2 contribution_basis_13_months in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "pension_fund_home_worker_2_percent",
+      "institute": "pension_fund",
+      "variant": "home_worker_2_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 77 l"
+      },
+      "discriminant": "home worker 2 percent; Una contribuzione di uguale misura sarà versata dall’azienda datrice di lavoro.",
+      "rule": "No executable bundle value for home_worker_2_percent (Una contribuzione di uguale misura sarà versata dall’azienda datrice di lavoro.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 77 l home_worker_2_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "pension_fund_ordinary_employer_2_worker_1_5",
+      "institute": "pension_fund",
+      "variant": "ordinary_employer_2_worker_1_5",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 2"
+      },
+      "discriminant": "ordinary employer 2 worker 1 5; il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019.",
+      "rule": "No executable bundle value for ordinary_employer_2_worker_1_5 (il contributo a carico azienda sarà elevato al 2% del minimo contrattuale a far data dal 1 gennaio 2019.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 2 ordinary_employer_2_worker_1_5 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "pension_fund_registration_ten_eur",
+      "institute": "pension_fund",
+      "variant": "registration_ten_eur",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 2"
+      },
+      "discriminant": "registration ten eur; All’atto dell’adesione di ogni lavoratore al Fondo è prevista una quota di iscrizione di euro",
+      "rule": "No executable bundle value for registration_ten_eur (All’atto dell’adesione di ogni lavoratore al Fondo è prevista una quota di iscrizione di euro)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 2 registration_ten_eur in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "pension_fund_tfr_before_after_1993",
+      "institute": "pension_fund",
+      "variant": "tfr_before_after_1993",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 2"
+      },
+      "discriminant": "tfr before after 1993; sarà calcolata nella misura pari al 2% del minimo contrattuale annuo (13 mensilità), da",
+      "rule": "No executable bundle value for tfr_before_after_1993 (sarà calcolata nella misura pari al 2% del minimo contrattuale annuo (13 mensilità), da)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 2 tfr_before_after_1993 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "pension_insurance_additional_0_24_percent",
+      "institute": "pension_insurance",
+      "variant": "additional_0_24_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 2"
+      },
+      "discriminant": "additional 0 24 percent; contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24%",
+      "rule": "No executable bundle value for additional_0_24_percent (contributo aggiuntivo a quello destinato alla previdenza complementare pari allo 0,24%)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 2 additional_0_24_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "piecework_adjustment_80_percent",
+      "institute": "piecework",
+      "variant": "adjustment_80_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 82 d"
+      },
+      "discriminant": "adjustment 80 percent; venga garantita agli operai una retribuzione non inferiore ore all’80% del guadagno medio di cottimo realizzato nel trimestre precedente",
+      "rule": "No executable bundle value for adjustment_80_percent (venga garantita agli operai una retribuzione non inferiore ore all’80% del guadagno medio di cottimo realizzato nel trimestre precedente)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 82 d adjustment_80_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "piecework_minimum_by_level",
+      "institute": "piecework",
+      "variant": "minimum_by_level",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 82 b"
+      },
+      "discriminant": "minimum by level; Ogni tariffa di cottimo deve garantire all’operaio di normale capacità ed operosità il conseguimento di un guadagno non inferiore al minimo di paga di categoria maggiorato della percentuale del 1,61%",
+      "rule": "No executable bundle value for minimum_by_level (Ogni tariffa di cottimo deve garantire all’operaio di normale capacità ed operosità il conseguimento di un guadagno non inferiore al minimo di paga di categoria maggiorato della percentuale del 1,61%)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 82 b minimum_by_level in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "recovery_hours_force_majeure_normal_rate",
+      "institute": "recovery_hours",
+      "variant": "force_majeure_normal_rate",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 38"
+      },
+      "discriminant": "force majeure normal rate; E consentita la facoltà di recupero, a regime normale, delle ore o dei periodi di sospensione di lavoro dovuti a cause di forza maggiore,",
+      "rule": "No executable bundle value for force_majeure_normal_rate (E consentita la facoltà di recupero, a regime normale, delle ore o dei periodi di sospensione di lavoro dovuti a cause di forza maggiore,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 38 force_majeure_normal_rate in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "school_allowance_company_decided",
+      "institute": "school_allowance",
+      "variant": "company_decided",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 65"
+      },
+      "discriminant": "company decided; La misura dell’indennità verrà stabilita dall’azienda, sentita la RSU.",
+      "rule": "No executable bundle value for company_decided (La misura dell’indennità verrà stabilita dall’azienda, sentita la RSU.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 65 company_decided in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "apprentice; L’anzianità durante il rapporto di apprendistato è utile per la maturazione e per la corresponsione degli aumenti periodici di anzianità.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.seniority_increments.apprentice_level_amount; parameters.seniority_increments.apprentice_pct_scaled — L’anzianità durante il rapporto di apprendistato è utile per la maturazione e per la corresponsione degli aumenti periodici di anzianità.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 23 apprentice (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause. Investigate the existing 40-month apprentice test expecting only one increment despite the biennial cadence."
+    },
+    {
+      "id": "seniority_category_change",
+      "institute": "seniority",
+      "variant": "category_change",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "category change; l’anzianità trascorsa come operaio o come intermedio deve valere agli effetti del preavviso e delle ferie.",
+      "rule": "No executable bundle value for category_change (l’anzianità trascorsa come operaio o come intermedio deve valere agli effetti del preavviso e delle ferie.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 27 category_change in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "seniority_five_increments",
+      "institute": "seniority",
+      "variant": "five_increments",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 46"
+      },
+      "discriminant": "five increments; Il lavoratore avrà diritto a maturare un massimo di cinque aumenti periodici di anzianità, di cui i primi quattro con cadenza biennale ed il quinto dopo un quadriennio.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.seniority_increments.tiers — Il lavoratore avrà diritto a maturare un massimo di cinque aumenti periodici di anzianità, di cui i primi quattro con cadenza biennale ed il quinto dopo un quadriennio.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 46 five_increments (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "seniority_impiegati_pre_1980",
+      "institute": "seniority",
+      "variant": "impiegati_pre_1980",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 101"
+      },
+      "discriminant": "impiegati pre 1980; L’impiegato in forza al 1° Gennaio 1980 che non abbia maturato a tale data completamente i 12 aumenti periodici previsti dalla normativa di cui al C.C.N.L. 2 Luglio 1976, avrà diritto",
+      "rule": "No executable bundle value for impiegati_pre_1980 (L’impiegato in forza al 1° Gennaio 1980 che non abbia maturato a tale data completamente i 12 aumenti periodici previsti dalla normativa di cui al C.C.N.L. 2 Luglio 1976, avrà diritto)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 101 impiegati_pre_1980 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "seniority_intermedi_pre_1980",
+      "institute": "seniority",
+      "variant": "intermedi_pre_1980",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 91"
+      },
+      "discriminant": "intermedi pre 1980; L’intermedio in forza al 1° Gennaio 1980 che non abbia maturato a tale data completamente i 10 aumenti periodici previsti dalla normativa di cui al C.C.N.L. 2 Luglio 1976, avrà diritto",
+      "rule": "No executable bundle value for intermedi_pre_1980 (L’intermedio in forza al 1° Gennaio 1980 che non abbia maturato a tale data completamente i 10 aumenti periodici previsti dalla normativa di cui al C.C.N.L. 2 Luglio 1976, avrà diritto)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 91 intermedi_pre_1980 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "seniority_level_change",
+      "institute": "seniority",
+      "variant": "level_change",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 46"
+      },
+      "discriminant": "level change; La frazione di biennio in corso al momento del passaggio di livello, sarà utile agli effetti della maturazione del successivo aumento periodico.",
+      "rule": "No executable bundle value for level_change (La frazione di biennio in corso al momento del passaggio di livello, sarà utile agli effetti della maturazione del successivo aumento periodico.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 46 level_change in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "shift_work_ordinary_1_05_percent",
+      "institute": "shift_work",
+      "variant": "ordinary_1_05_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 30"
+      },
+      "discriminant": "ordinary 1 05 percent; Per le ore di lavoro a turno, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_DAY_SHIFT].rate — Per le ore di lavoro a turno, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "shift_work_six_days_36_hours",
+      "institute": "shift_work",
+      "variant": "six_days_36_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 30"
+      },
+      "discriminant": "six days 36 hours; l’orario viene ridotto a 36 ore settimanali per turno, a parità di retribuzione.",
+      "rule": "No executable bundle value for six_days_36_hours (l’orario viene ridotto a 36 ore settimanali per turno, a parità di retribuzione.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 30 six_days_36_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_advance_statutory",
+      "institute": "sickness_advance",
+      "variant": "statutory",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 59"
+      },
+      "discriminant": "statutory; L’Azienda corrisponderà alle normali scadenze retributive le indennità economiche a carico dei competenti istituti a condizione che tali anticipazioni non siano soggette a contributi",
+      "rule": "No executable bundle value for statutory (L’Azienda corrisponderà alle normali scadenze retributive le indennità economiche a carico dei competenti istituti a condizione che tali anticipazioni non siano soggette a contributi)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 59 statutory in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "apprentice; dal 1° al 3° giorno di malattia: 50% della retribuzione normale dell’apprendista;",
+      "rule": "No executable bundle value for apprentice (dal 1° al 3° giorno di malattia: 50% della retribuzione normale dell’apprendista;)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 23 apprentice in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_certified_disability_455_days",
+      "institute": "sickness",
+      "variant": "certified_disability_455_days",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 58 B"
+      },
+      "discriminant": "certified disability 455 days; Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules_by_category.operaio.disabled_comporto_days — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/pay/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "sickness_cig_hospital_and_rotation",
+      "institute": "sickness",
+      "variant": "cig_hospital_and_rotation",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 16 Note applicative"
+      },
+      "discriminant": "cig hospital and rotation; Nei casi in cui la Cassa integrazione è effettuata a rotazione, ed i turni sono già stati predisposti,",
+      "rule": "No executable bundle value for cig_hospital_and_rotation (Nei casi in cui la Cassa integrazione è effettuata a rotazione, ed i turni sono già stati predisposti,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 16 Note applicative cig_hospital_and_rotation in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_comporto_394_days_909_window",
+      "institute": "sickness",
+      "variant": "comporto_394_days_909_window",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 58 B"
+      },
+      "discriminant": "comporto 394 days 909 window; Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.comporto_windows; work_rules.sickness_rules_by_category.operaio.comporto_windows — Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 58 B comporto_394_days_909_window (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause. Existing test checks one episode and hospital exclusion, not the 909-day rolling window with multiple episodes."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 21 § 4"
+      },
+      "discriminant": "fixed term comporto; Il periodo di comporto in caso di malattia e di infortunio non sul lavoro è complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; a tale fine si computano le assenze dovute ad un unico evento o a più eventi.",
+      "rule": "No executable bundle value for fixed_term_comporto (Il periodo di comporto in caso di malattia e di infortunio non sul lavoro è complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; a tale fine si computano le assenze dovute ad un unico evento o a più eventi.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 21 § 4 fixed_term_comporto in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_impiegati_six_months_full_then_half",
+      "institute": "sickness",
+      "variant": "impiegati_six_months_full_then_half",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 107"
+      },
+      "discriminant": "impiegati six months full then half; l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 107 impiegati_six_months_full_then_half (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "sickness_intermedi_impiegati_cig_suspension_vs_reduction",
+      "institute": "sickness",
+      "variant": "intermedi_impiegati_cig_suspension_vs_reduction",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 16"
+      },
+      "discriminant": "intermedi impiegati cig suspension vs reduction; Il trattamento di malattia viene ridotto entro i limiti di copertura della C.i.g.",
+      "rule": "No executable bundle value for intermedi_impiegati_cig_suspension_vs_reduction (Il trattamento di malattia viene ridotto entro i limiti di copertura della C.i.g.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 16 intermedi_impiegati_cig_suspension_vs_reduction in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_intermedi_six_months_full_then_half",
+      "institute": "sickness",
+      "variant": "intermedi_six_months_full_then_half",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 97"
+      },
+      "discriminant": "intermedi six months full then half; In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 97 intermedi_six_months_full_then_half (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "sickness_missed_check_forfeiture",
+      "institute": "sickness",
+      "variant": "missed_check_forfeiture",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 58 A"
+      },
+      "discriminant": "missed check forfeiture; incorre nella perdita del trattamento economico contrattuale di malattia ed infortunio non sul lavoro,",
+      "rule": "No executable bundle value for missed_check_forfeiture (incorre nella perdita del trattamento economico contrattuale di malattia ed infortunio non sul lavoro,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 58 A missed_check_forfeiture in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_operai_cig_suspension_vs_reduction",
+      "institute": "sickness",
+      "variant": "operai_cig_suspension_vs_reduction",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 16"
+      },
+      "discriminant": "operai cig suspension vs reduction; Non si corrisponde alcun trattamento",
+      "rule": "No executable bundle value for operai_cig_suspension_vs_reduction (Non si corrisponde alcun trattamento)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 16 operai_cig_suspension_vs_reduction in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sickness_operai_short_and_long",
+      "institute": "sickness",
+      "variant": "operai_short_and_long",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 85"
+      },
+      "discriminant": "operai short and long; Per malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di fatto netta verrà corrisposto a decorrere dal primo giorno di malattia.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules_by_category.operaio — Per malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di fatto netta verrà corrisposto a decorrere dal primo giorno di malattia.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 85 operai_short_and_long (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause. Existing short-episode tests do not exercise the entire long-illness schedule."
+    },
+    {
+      "id": "sickness_part_time_vertical_comporto",
+      "institute": "sickness",
+      "variant": "part_time_vertical_comporto",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 22 B"
+      },
+      "discriminant": "part time vertical comporto; In caso di part-time verticale il periodo di comporto, con riferimento sia al periodo di 13 mesi di assenza del lavoratore sia al periodo di 30 mesi durante il quale esso è computato, verrà proporzionalmente ridotto in relazione al minor orario pattuito.",
+      "rule": "No executable bundle value for part_time_vertical_comporto (In caso di part-time verticale il periodo di comporto, con riferimento sia al periodo di 13 mesi di assenza del lavoratore sia al periodo di 30 mesi durante il quale esso è computato, verrà proporzionalmente ridotto in relazione al minor orario pattuito.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 22 B part_time_vertical_comporto in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "solidarity_leave_donated_hours",
+      "institute": "solidarity_leave",
+      "variant": "donated_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 115"
+      },
+      "discriminant": "donated hours; Le quote cedibili sono quelle maturate per le quali non sia stata già versata la contribuzione previdenziale e sono cedute al loro valore lordo nominale;",
+      "rule": "No executable bundle value for donated_hours (Le quote cedibili sono quelle maturate per le quali non sia stata già versata la contribuzione previdenziale e sono cedute al loro valore lordo nominale;)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 115 donated_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "sunday_holiday_coincidence_one_twenty_sixth",
+      "institute": "sunday_holiday",
+      "variant": "coincidence_one_twenty_sixth",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "coincidence one twenty sixth; verrà corrisposto, in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sunday_holidays.divisor; work_rules.sunday_holidays.on_coincident_holiday — verrà corrisposto, in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 42 coincidence_one_twenty_sixth (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "sunday_holiday_day_50_percent",
+      "institute": "sunday_holiday",
+      "variant": "day_50_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "day 50 percent; Lavoro festivo diurno                    50%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_HOLIDAY_1].rate — Lavoro festivo diurno                    50%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 34 day_50_percent (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "sunday_holiday_night_60_percent",
+      "institute": "sunday_holiday",
+      "variant": "night_60_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "night 60 percent; Lavoro festivo notturno                  60%",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_HOLIDAY_4].rate — Lavoro festivo notturno                  60%",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 34 night_60_percent (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "sunday rest; oltre alla paga normale la maggiorazione prevista per il lavoro festivo e di concedere ai lavoratore un’altra giornata di riposo nel corso della settimana.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_SUNDAY_2].rate — oltre alla paga normale la maggiorazione prevista per il lavoro festivo e di concedere ai lavoratore un’altra giornata di riposo nel corso della settimana.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 41 sunday_rest (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "suspended_work_impiegati_full_pay",
+      "institute": "suspended_work",
+      "variant": "impiegati_full_pay",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 102"
+      },
+      "discriminant": "impiegati full pay; lo stipendio mensile di fatto non subirà riduzioni.",
+      "rule": "No executable bundle value for impiegati_full_pay (lo stipendio mensile di fatto non subirà riduzioni.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 102 impiegati_full_pay in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "suspended_work_intermedi_full_pay",
+      "institute": "suspended_work",
+      "variant": "intermedi_full_pay",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 92"
+      },
+      "discriminant": "intermedi full pay; l’azienda stessa dovrà corrispondere al lavoratore, alle normali scadenze e senza operare alcuna riduzione, la retribuzione mensile di fatto.",
+      "rule": "No executable bundle value for intermedi_full_pay (l’azienda stessa dovrà corrispondere al lavoratore, alle normali scadenze e senza operare alcuna riduzione, la retribuzione mensile di fatto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 92 intermedi_full_pay in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "telework_unmeasured_no_supplements",
+      "institute": "telework",
+      "variant": "unmeasured_no_supplements",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 36 § 6"
+      },
+      "discriminant": "unmeasured no supplements; Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno.",
+      "rule": "No executable bundle value for unmeasured_no_supplements (Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 36 § 6 unmeasured_no_supplements in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_notice_apprentice_end_15_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_end_15_days",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 23 Recesso"
+      },
+      "discriminant": "apprentice end 15 days; Le parti convengono, altresì, che al termine del periodo formativo è riconosciuta la possibilità di recedere dal contratto, dando un preavviso di 15 gg.",
+      "rule": "No executable bundle value for apprentice_end_15_days (Le parti convengono, altresì, che al termine del periodo formativo è riconosciuta la possibilità di recedere dal contratto, dando un preavviso di 15 gg.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 23 Recesso apprentice_end_15_days in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_notice_fixed_term_resignation",
+      "institute": "termination_notice",
+      "variant": "fixed_term_resignation",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 21 § 4"
+      },
+      "discriminant": "fixed term resignation; Le durate ivi indicate, anche ai fini della determinazione dell’indennità sostitutiva del preavviso, sono ridotte alla metà;",
+      "rule": "No executable bundle value for fixed_term_resignation (Le durate ivi indicate, anche ai fini della determinazione dell’indennità sostitutiva del preavviso, sono ridotte alla metà;)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 21 § 4 fixed_term_resignation in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_notice_impiegati_by_level_tenure",
+      "institute": "termination_notice",
+      "variant": "impiegati_by_level_tenure",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 110"
+      },
+      "discriminant": "impiegati by level tenure; I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova:",
+      "rule": "No executable bundle value for impiegati_by_level_tenure (I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 110 impiegati_by_level_tenure in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_notice_intermedi_level5_6_by_tenure",
+      "institute": "termination_notice",
+      "variant": "intermedi_level5_6_by_tenure",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 99"
+      },
+      "discriminant": "intermedi level5 6 by tenure; I termini di preavviso sono stabiliti come segue, per l’intermedio che abbia superato il periodo di prova:",
+      "rule": "No executable bundle value for intermedi_level5_6_by_tenure (I termini di preavviso sono stabiliti come segue, per l’intermedio che abbia superato il periodo di prova:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 99 intermedi_level5_6_by_tenure in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_notice_operai_two_weeks",
+      "institute": "termination_notice",
+      "variant": "operai_two_weeks",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 89"
+      },
+      "discriminant": "operai two weeks; mediante preavviso di due settimane lavorative secondo l’orario contrattuale in atto.",
+      "rule": "No executable bundle value for operai_two_weeks (mediante preavviso di due settimane lavorative secondo l’orario contrattuale in atto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 89 operai_two_weeks in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_tfr_advance_one_time",
+      "institute": "termination_tfr",
+      "variant": "advance_one_time",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Allegato n. 1 legge 297/1982 art. 1"
+      },
+      "discriminant": "advance one time; L’anticipazione può essere ottenuta una sola volta nel corso del rapporto di lavoro e viene detratta, a tutti gli effetti, dal trattamento di fine rapporto.",
+      "rule": "No executable bundle value for advance_one_time (L’anticipazione può essere ottenuta una sola volta nel corso del rapporto di lavoro e viene detratta, a tutti gli effetti, dal trattamento di fine rapporto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Allegato n. 1 legge 297/1982 art. 1 advance_one_time in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_tfr_annual_divisor_13_5_revaluation",
+      "institute": "termination_tfr",
+      "variant": "annual_divisor_13_5_revaluation",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 74; Allegato n. 1 legge 297/1982 art. 1"
+      },
+      "discriminant": "annual divisor 13 5 revaluation; Tale trattamento si calcola sommando per ciascun anno di servizio una quota pari",
+      "rule": "No executable bundle value for annual_divisor_13_5_revaluation (Tale trattamento si calcola sommando per ciascun anno di servizio una quota pari)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 74; Allegato n. 1 legge 297/1982 art. 1 annual_divisor_13_5_revaluation in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 74"
+      },
+      "discriminant": "included elements; La retribuzione annua per la determinazione della quota TFR spettante è composta esclusivamente dai seguenti elementi retributivi:",
+      "rule": "No executable bundle value for included_elements (La retribuzione annua per la determinazione della quota TFR spettante è composta esclusivamente dai seguenti elementi retributivi:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 74 included_elements in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "termination_tfr_pre_1982_cohorts",
+      "institute": "termination_tfr",
+      "variant": "pre_1982_cohorts",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 74"
+      },
+      "discriminant": "pre 1982 cohorts; Per ciascuno degli anni compiuti di anzianità ininterrotta maturata dopo il 1.7.1979:",
+      "rule": "No executable bundle value for pre_1982_cohorts (Per ciascuno degli anni compiuti di anzianità ininterrotta maturata dopo il 1.7.1979:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 74 pre_1982_cohorts in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 103"
+      },
+      "discriminant": "impiegati; L’azienda corrisponderà all’impiegato per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile percepita dall’impiegato stesso.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — L’azienda corrisponderà all’impiegato per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile percepita dall’impiegato stesso.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 103 impiegati (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "thirteenth_month_intermedi",
+      "institute": "thirteenth_month",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 93"
+      },
+      "discriminant": "intermedi; L’azienda corrisponderà al lavoratore, per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile normale di fatto percepita dal lavoratore stesso.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — L’azienda corrisponderà al lavoratore, per ciascun anno di anzianità una tredicesima mensilità d’importo pari alla retribuzione mensile normale di fatto percepita dal lavoratore stesso.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 93 intermedi (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 83"
+      },
+      "discriminant": "operai; La liquidazione della tredicesima mensilità sarà effettuata nella misura annua di una mensilità della retribuzione di fatto.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.additional_months.periods; parameters.accrual_rule — La liquidazione della tredicesima mensilità sarà effettuata nella misura annua di una mensilità della retribuzione di fatto.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 83 operai (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "time_bank_first_58_overtime_hours",
+      "institute": "time_bank",
+      "variant": "first_58_overtime_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 35"
+      },
+      "discriminant": "first 58 overtime hours; Ciascun lavoratore potrà far confluire in una banca individuale delle ore le prime 58 ore annue di lavoro straordinario",
+      "rule": "No executable bundle value for first_58_overtime_hours (Ciascun lavoratore potrà far confluire in una banca individuale delle ore le prime 58 ore annue di lavoro straordinario)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 35 first_58_overtime_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "time_bank_flexibility_20_percent",
+      "institute": "time_bank",
+      "variant": "flexibility_20_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "flexibility 20 percent; verranno recuperate mediante riposi compensativi in misura pari alle ore di lavoro effettuate in regime di flessibilità, maggiorate del 20%.",
+      "rule": "No executable bundle value for flexibility_20_percent (verranno recuperate mediante riposi compensativi in misura pari alle ore di lavoro effettuate in regime di flessibilità, maggiorate del 20%.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 31 flexibility_20_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "training_leave_annual_pool_6_hours",
+      "institute": "training_leave",
+      "variant": "annual_pool_6_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 63"
+      },
+      "discriminant": "annual pool 6 hours; Il monte ore complessivo a disposizione dei lavoratori sarà determinato all’inizio di ogni anno moltiplicando 6 ore per il numero di dipendenti occupati nell’azienda;",
+      "rule": "No executable bundle value for annual_pool_6_hours (Il monte ore complessivo a disposizione dei lavoratori sarà determinato all’inizio di ogni anno moltiplicando 6 ore per il numero di dipendenti occupati nell’azienda;)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 63 annual_pool_6_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "transfer_allowance_impiegati_half_or_full_month",
+      "institute": "transfer_allowance",
+      "variant": "impiegati_half_or_full_month",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 106"
+      },
+      "discriminant": "impiegati half or full month; È dovuta inoltre una indennità di trasferimento, commisurata a metà della retribuzione mensile,",
+      "rule": "No executable bundle value for impiegati_half_or_full_month (È dovuta inoltre una indennità di trasferimento, commisurata a metà della retribuzione mensile,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 106 impiegati_half_or_full_month in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "transfer_allowance_intermedi_half_or_full_month",
+      "institute": "transfer_allowance",
+      "variant": "intermedi_half_or_full_month",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 96"
+      },
+      "discriminant": "intermedi half or full month; È dovuta inoltre una indennità di trasferimento commisurata a metà della retribuzione mensile,",
+      "rule": "No executable bundle value for intermedi_half_or_full_month (È dovuta inoltre una indennità di trasferimento commisurata a metà della retribuzione mensile,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 96 intermedi_half_or_full_month in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "transfer_allowance_operai_100_or_200_hours",
+      "institute": "transfer_allowance",
+      "variant": "operai_100_or_200_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 88"
+      },
+      "discriminant": "operai 100 or 200 hours; una somma pari a 200 ore di normale retribuzione, e senza familiari una somma pari a 100 ore di normale retribuzione.",
+      "rule": "No executable bundle value for operai_100_or_200_hours (una somma pari a 200 ore di normale retribuzione, e senza familiari una somma pari a 100 ore di normale retribuzione.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 88 operai_100_or_200_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "transfer_expenses_impiegati_directors_rent",
+      "institute": "transfer_expenses",
+      "variant": "impiegati_directors_rent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 100"
+      },
+      "discriminant": "impiegati directors rent; sarà riconosciuto, per un periodo massimo di 9 mesi, il rimborso dell’eventuale differenza del canone effettivo di locazione",
+      "rule": "No executable bundle value for impiegati_directors_rent (sarà riconosciuto, per un periodo massimo di 9 mesi, il rimborso dell’eventuale differenza del canone effettivo di locazione)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 100 impiegati_directors_rent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "transfer_expenses_intermedi_rent_difference",
+      "institute": "transfer_expenses",
+      "variant": "intermedi_rent_difference",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 90"
+      },
+      "discriminant": "intermedi rent difference; sarà riconosciuto, per un periodo massimo di nove mesi, il rimborso dell’eventuale differenza del canone effettivo di locazione",
+      "rule": "No executable bundle value for intermedi_rent_difference (sarà riconosciuto, per un periodo massimo di nove mesi, il rimborso dell’eventuale differenza del canone effettivo di locazione)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 90 intermedi_rent_difference in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "travel_expenses_documented",
+      "institute": "travel_expenses",
+      "variant": "documented",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "documented; I lavoratori che, per ragioni di lavoro, siano inviati fuori dai limiti del Comune in cui svolgono normalmente la loro attività, avranno diritto al rimborso delle spese di viaggio, vitto ed alloggio, in base a nota documentata",
+      "rule": "No executable bundle value for documented (I lavoratori che, per ragioni di lavoro, siano inviati fuori dai limiti del Comune in cui svolgono normalmente la loro attività, avranno diritto al rimborso delle spese di viaggio, vitto ed alloggio, in base a nota documentata)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 47 documented in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "travel_time_occasional",
+      "institute": "travel_time",
+      "variant": "occasional",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "occasional; Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di lavoro verranno compensate con la normale retribuzione.",
+      "rule": "No executable bundle value for occasional (Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di lavoro verranno compensate con la normale retribuzione.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 47 occasional in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_deduction_voluntary_extra_fund",
+      "institute": "union_deduction",
+      "variant": "voluntary_extra_fund",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Protocollo n. 12"
+      },
+      "discriminant": "voluntary extra fund; le aziende accederanno alla richiesta volontaria di singoli lavoratori della trattenuta delle",
+      "rule": "No executable bundle value for voluntary_extra_fund (le aziende accederanno alla richiesta volontaria di singoli lavoratori della trattenuta delle)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Protocollo n. 12 voluntary_extra_fund in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_dues_voluntary_one_percent",
+      "institute": "union_dues",
+      "variant": "voluntary_one_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 17"
+      },
+      "discriminant": "voluntary one percent; L’Azienda provvederà alla trattenuta delle quote sindacali nei confronti dei dipendenti che ne effettueranno richiesta scritta.",
+      "rule": "No executable bundle value for voluntary_one_percent (L’Azienda provvederà alla trattenuta delle quote sindacali nei confronti dei dipendenti che ne effettueranno richiesta scritta.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 17 voluntary_one_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "assembly; anche durante l’orario di lavoro entro il limite massimo di 10 ore nell’anno, per le quali verrà",
+      "rule": "No executable bundle value for assembly (anche durante l’orario di lavoro entro il limite massimo di 10 ore nell’anno, per le quali verrà)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 15 assembly in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_leave_directors",
+      "institute": "union_leave",
+      "variant": "directors",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 14"
+      },
+      "discriminant": "directors; Ai lavoratori che siano membri dei comitati direttivi delle Confederazioni sindacali,",
+      "rule": "No executable bundle value for directors (Ai lavoratori che siano membri dei comitati direttivi delle Confederazioni sindacali,)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 14 directors in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_leave_home_worker",
+      "institute": "union_leave",
+      "variant": "home_worker",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 77 o"
+      },
+      "discriminant": "home worker; Il numero delle ore retribuite a favore di tali lavoranti è fissato nella misura di 1 ora e mezza all’anno per lavorante a domicilio.",
+      "rule": "No executable bundle value for home_worker (Il numero delle ore retribuite a favore di tali lavoranti è fissato nella misura di 1 ora e mezza all’anno per lavorante a domicilio.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 77 o home_worker in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_leave_rls_24_48_72_hours",
+      "institute": "union_leave",
+      "variant": "rls_24_48_72_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 66 § 4"
+      },
+      "discriminant": "rls 24 48 72 hours; 24 ore annue per le imprese che occupano fino a 5 dipendenti",
+      "rule": "No executable bundle value for rls_24_48_72_hours (24 ore annue per le imprese che occupano fino a 5 dipendenti)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 66 § 4 rls_24_48_72_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_leave_rls_training_32_hours",
+      "institute": "union_leave",
+      "variant": "rls_training_32_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 66 § 6"
+      },
+      "discriminant": "rls training 32 hours; La formazione del rappresentanti per la sicurezza, i cui oneri sono a carico del datore di lavoro, si svolgerà mediante permessi retribuiti aggiuntivi rispetto a quelli già previsti per la loro attività.",
+      "rule": "No executable bundle value for rls_training_32_hours (La formazione del rappresentanti per la sicurezza, i cui oneri sono a carico del datore di lavoro, si svolgerà mediante permessi retribuiti aggiuntivi rispetto a quelli già previsti per la loro attività.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 66 § 6 rls_training_32_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 11 § 2"
+      },
+      "discriminant": "rsu; Ai singoli componenti la R.S.U. sono attribuite le seguenti ore di permesso retribuite:",
+      "rule": "No executable bundle value for rsu (Ai singoli componenti la R.S.U. sono attribuite le seguenti ore di permesso retribuite:)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 11 § 2 rsu in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "violence_leave_employer_extra_month",
+      "institute": "violence_leave",
+      "variant": "employer_extra_month",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 56"
+      },
+      "discriminant": "employer extra month; l’astensione dal lavoro potrà essere prolungata fino ad un massimo di un ulteriore mese, con retribuzione a carico dell’azienda.",
+      "rule": "No executable bundle value for employer_extra_month (l’astensione dal lavoro potrà essere prolungata fino ad un massimo di un ulteriore mese, con retribuzione a carico dell’azienda.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 56 employer_extra_month in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "wage_advance_cig_40_hours",
+      "institute": "wage_advance",
+      "variant": "cig_40_hours",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 9 E"
+      },
+      "discriminant": "cig 40 hours; Nel caso di sospensioni o riduzioni di orario le aziende erogheranno acconti di importo corrispondente alle integrazioni salariali dovute a norme di legge, contestualmente alla retribuzione del mese.",
+      "rule": "No executable bundle value for cig_40_hours (Nel caso di sospensioni o riduzioni di orario le aziende erogheranno acconti di importo corrispondente alle integrazioni salariali dovute a norme di legge, contestualmente alla retribuzione del mese.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 9 E cig_40_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "work_clothing_company_eighty_percent",
+      "institute": "work_clothing",
+      "variant": "company_eighty_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 61"
+      },
+      "discriminant": "company eighty percent; Qualora la ditta disponga per l’adozione di una speciale tenuta di lavoro, essa deve fornirla sostenendo a proprio carico le spese relative in ragione dell’80%.",
+      "rule": "No executable bundle value for company_eighty_percent (Qualora la ditta disponga per l’adozione di una speciale tenuta di lavoro, essa deve fornirla sostenendo a proprio carico le spese relative in ragione dell’80%.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 61 company_eighty_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "work_interruption_first_day_80_percent",
+      "institute": "work_interruption",
+      "variant": "first_day_80_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 80 B"
+      },
+      "discriminant": "first day 80 percent; Nel caso in cui il recupero non venga disposto, per la prima giornata di sospensione sarà corrisposto l’80% della retribuzione di fatto.",
+      "rule": "No executable bundle value for first_day_80_percent (Nel caso in cui il recupero non venga disposto, per la prima giornata di sospensione sarà corrisposto l’80% della retribuzione di fatto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 80 B first_day_80_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "worker_category_first_level_first_hire",
+      "institute": "worker_category",
+      "variant": "first_level_first_hire",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 26 declaratorie"
+      },
+      "discriminant": "first level first hire; lavoratori nuovi assunti per la prima volta nel settore, per un periodo di parcheggio non superiore a 12 mesi.",
+      "rule": "No executable bundle value for first_level_first_hire (lavoratori nuovi assunti per la prima volta nel settore, per un periodo di parcheggio non superiore a 12 mesi.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 26 declaratorie first_level_first_hire in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "worker_category_levels_and_categories",
+      "institute": "worker_category",
+      "variant": "levels_and_categories",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 26 A § 1"
+      },
+      "discriminant": "levels and categories; i lavoratori sono inquadrati in un’unica scala classificatoria composta da 8 livelli.",
+      "rule": "No executable bundle value for levels_and_categories (i lavoratori sono inquadrati in un’unica scala classificatoria composta da 8 livelli.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 26 A § 1 levels_and_categories in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "worker_category_promotion_arrears",
+      "institute": "worker_category",
+      "variant": "promotion_arrears",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 26 A § 2"
+      },
+      "discriminant": "promotion arrears; i benefici derivanti dall’attribuzione del nuovo livello verranno riconosciuti a far tempo dal periodo di paga in corso al momento di inizio della procedura",
+      "rule": "No executable bundle value for promotion_arrears (i benefici derivanti dall’attribuzione del nuovo livello verranno riconosciuti a far tempo dal periodo di paga in corso al momento di inizio della procedura)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 26 A § 2 promotion_arrears in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "worker_category_quadri_after_six_months",
+      "institute": "worker_category",
+      "variant": "quadri_after_six_months",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 111"
+      },
+      "discriminant": "quadri after six months; l’attribuzione della qualifica di quadro sarà effettuata trascorso un periodo di 6 mesi;",
+      "rule": "No executable bundle value for quadri_after_six_months (l’attribuzione della qualifica di quadro sarà effettuata trascorso un periodo di 6 mesi;)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 111 quadri_after_six_months in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "worker_category_ski_boot_training",
+      "institute": "worker_category",
+      "variant": "ski_boot_training",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 26 declaratorie"
+      },
+      "discriminant": "ski boot training; 4° livello dopo sei mesi di addestramento operativo al 3° (scarponi da sci);",
+      "rule": "No executable bundle value for ski_boot_training (4° livello dopo sei mesi di addestramento operativo al 3° (scarponi da sci);)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 26 declaratorie ski_boot_training in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "worker_category_training_level_one",
+      "institute": "worker_category",
+      "variant": "training_level_one",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 79"
+      },
+      "discriminant": "training level one; non superiore ai 12 mesi, con la retribuzione contrattuale del personale classificato nel 1° livello.",
+      "rule": "No executable bundle value for training_level_one (non superiore ai 12 mesi, con la retribuzione contrattuale del personale classificato nel 1° livello.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 79 training_level_one in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    },
+    {
+      "id": "working_time_normal_39_or_40",
+      "institute": "working_time",
+      "variant": "normal_39_or_40",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 29 A"
+      },
+      "discriminant": "normal 39 or 40; La durata dell’orario normale contrattuale è di 39 ore settimanali.",
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.hourly_divisor_weekly_hours; work_rules.time_supplements.week_divisors — La durata dell’orario normale contrattuale è di 39 ore settimanali.",
+      "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 29 A normal_39_or_40 (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+    },
+    {
+      "id": "workplace_injury_inail_net_100_percent",
+      "institute": "workplace_injury",
+      "variant": "inail_net_100_percent",
+      "source": {
+        "document_id": "ccnl-2024.pdf",
+        "section": "Art. 55"
+      },
+      "discriminant": "inail net 100 percent; Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.",
+      "rule": "No executable bundle value for inail_net_100_percent (Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.)",
+      "calculation": "No clause-specific engine calculation is backed by bundle data",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode Art. 55 inail_net_100_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+    }
+  ]
 }

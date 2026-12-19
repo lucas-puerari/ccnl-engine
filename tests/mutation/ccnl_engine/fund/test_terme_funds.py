@@ -9,6 +9,8 @@ is 0.10% = 1.36 after cent rounding. FONTUR annual 120/24 accrues
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -56,6 +58,7 @@ def _posted(result: PeriodResult, account: AccountKind) -> Decimal:
     )
 
 
+@pytest.mark.census("aziende-termali-federterme")
 def test_ordinary_month_accrues_both_employer_and_worker_shares() -> None:
     """1363.51 times .001 = 1.36 each; FONTUR 120/12 = 10, 24/12 = 2."""
     result = _run(frozenset({"fontur_terme"}))
@@ -74,6 +77,7 @@ def test_unpaid_health_fund_owes_the_wage_element() -> None:
     )
 
 
+@pytest.mark.census("aziende-termali-federterme")
 def test_unpaid_health_fund_element_also_applies_to_fourteenth() -> None:
     """The EUR 16 wage element is owed for 14 instalments, not fund shares."""
     result = _run(frozenset(), fourteenth=True)
