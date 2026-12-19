@@ -9,13 +9,17 @@ schedule "come se non vi fossero state assenze di alcun genere".
 
 Art. 19, nota a verbale for Chimica-Concia: "Il trattamento economico delle
 festività cadenti di domenica e della Pasqua, dal 1.5.1994, è ricompreso nei
-minimi tabellari"; only the civil holidays of L. 260/1949 art. 5 stay paid.
+minimi tabellari"; only the civil holidays of L. 260/1949 art. 5 stay paid
+there. A holiday of art. 19 b) on the compensatory rest day or on another
+holiday still pays "l'intera retribuzione giornaliera".
 
 Level C, monthly 2033.35 in 2026, 2088.59 in April 2027:
 
 - All Saints on Sunday 1 November 2026: nothing; 25 April 2027, a Sunday:
   2088.59 / 25 = 83.54;
 - level H quadro, 3243.27 in April 2027 and an IND_FUN of 160: 129.73;
+- rest day on Tuesday: the Immaculate Conception on Tuesday 8 December
+  2026 pays 81.33; on a Sunday rest day, nothing;
 - one unpaid day in March 2026 (22 weekdays): 2033.35 / 22 = 92.43;
 - hired on Monday 16 March 2026, 12 of 22 weekdays: 1109.10.
 """
@@ -31,6 +35,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -54,6 +59,7 @@ def _run(
     level: str = "C",
     hired: date = date(2025, 1, 1),
     events: tuple[AbsenceEvent, ...] = (),
+    rest: Weekday = Weekday.SUNDAY,
 ) -> PeriodResult:
     result = calculate_period(
         PeriodCalculationRequest(
@@ -66,6 +72,7 @@ def _run(
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(hired, None),
             events=events,
+            weekly_rest_day=rest,
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -98,6 +105,19 @@ def test_only_the_civil_holidays_on_sunday_pay_a_twenty_fifth(
 ) -> None:
     """1/25 of art. 25 A for 25 April, 1 May and 2 June; nothing else."""
     result = _run(year, month, level=level)
+    assert _amounts(result, "sunday_holiday_") == [Decimal(v) for v in paid]
+
+
+@pytest.mark.parametrize(
+    ("rest", "paid"),
+    [(Weekday.TUESDAY, ["81.33"]), (Weekday.SUNDAY, [])],
+    ids=["tuesday-rest-day", "sunday-rest-day"],
+)
+def test_a_holiday_on_the_compensatory_rest_day_pays_a_twenty_fifth(
+    rest: Weekday, paid: list[str]
+) -> None:
+    """8 December 2026, a Tuesday: paid on a Tuesday rest day only."""
+    result = _run(2026, 12, rest=rest)
     assert _amounts(result, "sunday_holiday_") == [Decimal(v) for v in paid]
 
 
