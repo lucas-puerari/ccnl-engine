@@ -318,7 +318,7 @@
             "section": "Articolo 161 - Assistenza sanitaria integrativa",
             "quote": "Dal 1 novembre 2019 per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, di cui 10 euro mensili a carico del datore di lavoro e di 2 euro mensili a carico del lavoratore. A decorrere da gennaio 2027, il contributo obbligatorio a favore del Fondo e incrementato di 3 euro mensili a carico del datore di lavoro."
           },
-          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The enrolment fees of 15 and 8 EUR (cc. 2-3) are not modelled.",
+          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The employer owes the enrolment fee once, in the month of hiring: 15 EUR for a full-time worker, 8 for a part-timer (2019 text, art. 161 cc. 2-3, p. 62: \"una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro\"; \"una quota di iscrizione pari a otto euro a carico del datore di lavoro\").",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -328,6 +328,26 @@
             "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-fiavet-health-funds"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "part_time": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
           }
         }
       },
@@ -407,6 +427,62 @@
             "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-fiavet-health-funds"
+          }
+        }
+      },
+      {
+        "code": "quadrifor",
+        "description": "Quadrifor, formazione dei quadri, Art. 141",
+        "levels": [
+          "QA",
+          "QB"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-fiavet-2019",
+              "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "56",
+            "section": "Articolo 141 - Formazione ed aggiornamento",
+            "quote": "I Quadri del Settore saranno iscritti all’Istituto per lo sviluppo della formazione dei quadri - Quadrifor. Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro."
+          },
+          "transformation": "Quadri A and B: 50 EUR a year from the employer and 25 from the quadro, as Commercio art. 109. A training fund: no health-fund solidarity and no IRPEF deduction of the worker share.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2019-07-24",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-fiavet-quadrifor"
           }
         }
       }
@@ -2670,7 +2746,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "c5afffdb99ef45c1356953a31751ea4daec291034528c5513bdb704b4cc45ba0",
+    "source_hash": "63aef5bc89f44781eb23ecb7a2554235100e283bbeb377c97f94c95b9b2b2940",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2893,6 +2969,38 @@
               "verified_at": "2026-11-16T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-agenzie-viaggio-fiavet-time-supplements"
+            }
+          }
+        }
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": "45",
+          "divisor": "192",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-fiavet-2019",
+                "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "56",
+              "section": "Articolo 146 - Determinazione della retribuzione oraria",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione per: - 192 per il personale con orario normale di quarantacinque ore settimanali; - 172 per il personale con orario normale di quaranta ore settimanali."
+            },
+            "transformation": "The 45-hour week of the discontinuous staff of art. 106 c. 4 (custodi, portieri, telefonisti, autisti ...) takes 192; the 40-hour week keeps the 172 of parameters.hourly_divisor. The caller states the 45-hour full-time week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-fiavet-discontinuous-divisor"
             }
           }
         }
@@ -3348,6 +3456,35 @@
         }
       },
       "start_deferred_on_dismissal": true
+    },
+    "paid_training": {
+      "apprentices_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-fiavet-2019",
+            "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "33",
+          "section": "Articolo 65 - Modalità di erogazione della formazione aziendale, comma 4",
+          "quote": "L'attività formativa può svolgersi anche al di fuori dell'orario di apertura al pubblico. Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro."
+        },
+        "transformation": "The apprentice's training hours outside the shift (TrainingHoursEvent) are paid at the apprentice's hourly pay, no premium, as an ordinary earning out of the working time and of any overtime limit.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2019-07-24",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-fiavet-apprentice-training"
+        }
+      }
     }
   },
   "verification": {
@@ -3636,6 +3773,90 @@
         ],
         "findings": [
           "The bundle had no health fund. Art. 161 enrols the permanent non-quadri in Fondo EST: 10 EUR a month from the employer (13 from January 2027) and 2 from the worker, or an element of 16 EUR on 14 months when the firm does not pay. Art. 139 enrols the quadri in Qu.A.S.: 340 EUR a year from the employer (360 from 2025, 380 from 2026) and 50 from the quadro, plus an enrolment fee of 340."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-discontinuous-divisor",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hourly divisor of art. 146 for the 45-hour week.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "Every worker took 172. Art. 146 sets 192 for the staff with a normal week of 45 hours (the discontinuous staff of art. 106 c. 4) and 172 for the 40-hour week."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-quadrifor",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Quadrifor contribution of art. 141.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The bundle had no Quadrifor contribution. Art. 141 enrols the quadri at 75 EUR a year, 50 from the employer and 25 from the quadro."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-apprentice-training",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The apprentice training outside the shift of art. 65 c. 4.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.paid_training"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The bundle did not pay the training hours outside the shift. Art. 65 c. 4 pays them, out of the working time."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-est-enrolment",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Fondo EST enrolment fees of art. 161 cc. 2-3.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The Fondo EST had no enrolment fee. Art. 161 c. 2 of the 2019 text (p. 62) charges 15 EUR for a full-time worker and c. 3 8 EUR for a part-timer, from the employer."
         ]
       }
     ]

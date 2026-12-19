@@ -29,6 +29,7 @@ _NOTICE = None if _RULES is None else _RULES.notice
         ("6", 12, (0, 15)),
     ],
 )
+@pytest.mark.census("aziende-termali-federterme")
 @pytest.mark.parametrize(
     "cause", [TerminationCause.DISMISSAL, TerminationCause.RESIGNATION]
 )
