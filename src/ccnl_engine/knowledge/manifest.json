@@ -388,7 +388,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cemento-calce-gesso-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "a56adeb988dab08486adad02bd68bf16477d5b9973a4f806982985413d31a278",
+      "source_hash": "0ab74f37f70884ea42f5e9ff88c51ee306ce0c5a013a4afa397982caef24e6db",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cemento-calce-gesso-industria.json.gz"
@@ -2841,7 +2841,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9a68f9cbd73aa4b1271fb1a05763b29e821ba9d9e3282077554e74320209696c",
+      "source_hash": "d089c518fa857e8a8bf58881a9e99bbeaec3fb509750be74211dcf1128792bf1",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cemento-calce-gesso-industria.json.gz",
