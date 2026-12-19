@@ -375,6 +375,27 @@
           "The bundle held 26 days for every worker; art. 21 gives 30 with the six-day week. The five-day 26 stays the default.",
           "The ferie had no accrual: the engine kept no balance. Art. 21 (p. 26) accrues them in twelfths, a month over 15 days counting whole."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-aia-injury",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 26 of the signed CCNL of 14 November 2023 (p. 30), the injury treatment.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          }
+        ],
+        "findings": [
+          "The bundle had no injury treatment: INAIL alone. Art. 26 gives six months of full pay and six of half pay for sickness and injury alike; added as top-up bands. The sum of sickness and injury within twelve months is not modelled."
+        ]
       }
     ]
   },
@@ -2341,7 +2362,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "cf9b95fd0753a148b04d55f308616e9abf777277484b349fd998c1eb62a84619",
+    "source_hash": "a04157ae31e7a1fcbb3d99e9138606d4e2dc49219b096762d6a7d6bd6a8c05d6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3798,6 +3819,49 @@
           "verification_status": "verified",
           "review_id": "2026-12-13-ai-aia-notice",
           "effective_from": "2023-01-01"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 184,
+            "rate": "0.5"
+          },
+          {
+            "day_from": 366,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aia-ccnl.pdf",
+              "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+              "kind": "associazione",
+              "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+              "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+            },
+            "page": "30",
+            "section": "Art. 26 - Trattamento economico in caso di malattia e di infortunio",
+            "quote": "Nel caso di interruzione di servizio dovuta a malattia o ad infortunio il dipendente avrà diritto al seguente trattamento: sei mesi di retribuzione intera e sei mesi di mezza retribuzione."
+          },
+          "transformation": "Six months as 183 days: the employer tops INAIL up to the full pay on days 1-183 and to half of it on days 184-365, and pays the carenza in full. The clause sums sickness and injury within twelve months; the engine counts each injury episode alone, the worker-favourable side.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T22:00:00Z",
+            "effective_from": "2023-11-01",
+            "verification_status": "unverified",
+            "review_id": "2026-12-19-ai-aia-injury"
+          }
         }
       }
     }

@@ -834,11 +834,13 @@
         "section": "Art. 26"
       },
       "discriminant": "oncology_extra_half",
-      "rule": "ccnl/organizzazioni-allevatori-aia:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/oncology_extra_half for this CCNL with dated facts and a collected text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_oncological_disease_keeps_half_pay_past_the_year"
+      ],
+      "remediation": "Recheck the 50% of the first six months of the extended comporto (art. 26) when the text changes."
     },
     {
       "id": "sickness_six_months_full_six_half",
@@ -851,9 +853,12 @@
       "discriminant": "six_months_full_six_half",
       "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 12-month rolling aggregation of sickness and injury, full pay for first six months and half pay for next six, and a collected test; current work_rules.sickness_rules only states full_pay_integration_rate 1."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-184]",
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_six_months_full_and_six_half_then_the_comporto[day-366]"
+      ],
+      "remediation": "Count the injury days in the sickness count of the last twelve months (art. 26: 'le interruzioni per malattia o per infortunio si sommano'); each kind is counted alone today."
     },
     {
       "id": "study_leave_two_hundred_hours",
@@ -1200,11 +1205,14 @@
         "section": "Art. 26"
       },
       "discriminant": "six_months_full_six_half",
-      "rule": "ccnl/organizzazioni-allevatori-aia:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/six_months_full_six_half for this CCNL with dated facts and a collected text-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_in_the_first_six_months_is_topped_up",
+        "tests/knowledge/ccnl_engine/sickness/test_aia_sickness_injury_text.py::test_an_injury_past_six_months_is_inail_alone"
+      ],
+      "remediation": "Count the sickness days of the last twelve months in the injury bands (art. 26); each injury episode is counted alone today."
     }
   ]
 }
