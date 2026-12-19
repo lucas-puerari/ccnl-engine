@@ -14,7 +14,9 @@ class RelocationDays(BaseModel):
     diaria per giorni 10 all'Operatore di Vendita celibe o senza congiunti
     conviventi a carico e per giorni 20 oltre un giorno per ogni figlio a
     carico all'Operatore di Vendita con famiglia".  The worker's own diaria
-    is paid for these days, none for each member of the family.
+    is paid for these days, none for each member of the family.  The days
+    are the whole of the transfer: state it in one event, since each event
+    of a transfer is paid them.
 
     Attributes:
         levels: Level codes the clause applies to.
