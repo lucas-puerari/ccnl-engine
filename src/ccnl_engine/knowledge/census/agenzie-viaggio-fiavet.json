@@ -560,7 +560,7 @@
       "calculation": "src/ccnl_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_quas_rates_of_art_139"
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_quas_posts_a_twelfth_of_the_annual_quotas"
       ],
       "remediation": "Recheck arts. 139 and 161 at the next renewal."
     },

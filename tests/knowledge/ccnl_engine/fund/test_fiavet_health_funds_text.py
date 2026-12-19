@@ -28,7 +28,6 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -43,14 +42,14 @@ pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 _HIRED = date(2025, 1, 1)
 
 
-def _run(funds: frozenset[str], year: int = 2026) -> PeriodResult:
+def _run(funds: frozenset[str], year: int = 2026, level: str = "4") -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year, 3),
             payment_date=date(year, 3, 27),
             employment=Employment(
                 ccnl_id="agenzie-viaggio-fiavet",
-                level_code="4",
+                level_code=level,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
@@ -86,17 +85,12 @@ def test_fondo_est_unpaid_owes_the_element() -> None:
     assert elements == {"fondo_est": Decimal("16.00")}
 
 
-def test_quas_rates_of_art_139() -> None:
-    """340, 360 in 2025, 380 in 2026 from the employer; 50 from the quadro."""
-    funds = {
-        f.code: f for f in load_ccnl("agenzie-viaggio-fiavet").parameters.health_funds
-    }
-    quas = funds["quas"]
-    assert quas.levels == frozenset({"QA", "QB"})
-    assert quas.employer.annual is not None
-    assert quas.employer.annual.value_at(date(2024, 6, 1)) == Decimal(340)
-    assert quas.employer.annual.value_at(date(2025, 6, 1)) == Decimal(360)
-    assert quas.employer.annual.value_at(date(2026, 6, 1)) == Decimal(380)
-    assert quas.employee is not None
-    assert quas.employee.annual is not None
-    assert quas.employee.annual.value_at(date(2026, 6, 1)) == Decimal(50)
+def test_quas_posts_a_twelfth_of_the_annual_quotas() -> None:
+    """A QA quadro, March 2026: 380 / 12 = 31.67, 50 / 12 = 4.17, solidarity 3.17."""
+    result = _run(frozenset({"quas"}), level="QA")
+    assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("31.67")
+    assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("4.17")
+    solidarity = [
+        e.amount for e in result.ledger_entries if e.entry_id.endswith("_solidarity")
+    ]
+    assert solidarity == [Decimal("3.17")]

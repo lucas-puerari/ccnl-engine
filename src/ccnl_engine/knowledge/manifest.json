@@ -2501,7 +2501,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f1aba228e24d27d0a1b9ec3e2a26d7a390713d27501d5e0e205b9123c359b30b",
+      "source_hash": "bd50b2ad53392bd23c05043c93c343239bf537718fbb586e6afa22283201d3f9",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/agenzie-viaggio-fiavet.json.gz",
