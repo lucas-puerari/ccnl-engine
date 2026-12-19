@@ -206,7 +206,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hours_beyond_forty_are_paid[discontinuous-45]",
         "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_thirteenth_follows_the_week"
       ],
-      "remediation": "Recheck art. 68 when the text changes. Not modelled: the 27% and 30% beyond 50 and 60 hours and the 5% of the workers connected with the production cycle."
+      "remediation": "Recheck art. 68 when the text changes. The overtime beyond 50 and 60 hours is the row overtime_discontinuous_operai. Not modelled: the 5% of the workers connected with the production cycle."
     },
     {
       "id": "base_salary_fibrocemento_superminimo",
@@ -619,11 +619,16 @@
         "section": "Art. 68"
       },
       "discriminant": "discontinuous_operai",
-      "rule": "ccnl/laterizi-industria-f021:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.long_week_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 68 (Le ore prestate oltre le 50 e fino alle 60 settimanali sono retribuite con la maggiorazione del 27%.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[discontinuous-27]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[straddling-60]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[discontinuous-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_overtime_text.py::test_the_discontinuous_overtime_pays_27_percent_to_60_hours[continuous-30]"
+      ],
+      "remediation": "Recheck art. 68 when the text changes. Not modelled: the 5% for the hours from the 41st to the 50th of the discontinuous workers linked to the production cycle (the engine cannot tell which are)."
     },
     {
       "id": "overtime_flexible_10",
