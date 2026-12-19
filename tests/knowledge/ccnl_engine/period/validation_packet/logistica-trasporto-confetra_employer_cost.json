@@ -52,7 +52,7 @@
   "outputs": [
     {
       "output": "employer_contributions",
-      "value": "586.05",
+      "value": "586.04",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -68,7 +68,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "2775.85",
+      "value": "2775.74",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -77,10 +77,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-12-16",
+    "date": "2026-12-19",
     "owner": "maintainer",
-    "review_by": "2027-06-16",
-    "rewritten_because": "first engine values of the logistica-trasporto-confetra packets, on its promotion to production"
+    "review_by": "2027-06-19",
+    "rewritten_because": "Logistica Priamo on the elements art. 50 c. 2 lists (minimo, EPA, scatti, superminimi, indennita di funzione), no longer on the TFR base with the EDRs"
   },
   "versions": {
     "engine": "0.6.0",

@@ -6,9 +6,10 @@ superminimi, eventuale terzo elemento [...], eventuale indennità di mensa
 [...], indennità di funzione per i quadri; 1% a carico del lavoratore".
 
 The contribution is on the monthly pay: none on the tredicesima and the
-quattordicesima.  Level 3, June 2026: 1% of 1956.54 (the minimo with the EPA,
-1946.84, and the EDR of 2021, 9.70, in the TFR base of the month) is 19.57 a
-side, 1.96 of INPS solidarity.
+quattordicesima.  The base sums the listed elements: the EDRs of 2011 and
+2021 stay out.  Level 3, June 2026: 1% of 1946.84 (the minimo 1916.84 and
+the EPA 30.00; not the EDR of 2021, 9.70) is 19.4684 = 19.47 a side, 1.95 of
+INPS solidarity; a superminimo of 100.00 adds 1.00 a side.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
+from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     Permanent,
@@ -34,10 +36,14 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
 
+pytestmark = pytest.mark.census("logistica-trasporto-confetra")
+
 _HIRED = date(2025, 1, 1)
 
 
-def _pension(run: PayrollRun, paid: date) -> dict[str, Decimal]:
+def _pension(
+    run: PayrollRun, paid: date, elements: tuple[IndividualElement, ...] = ()
+) -> dict[str, Decimal]:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=run,
@@ -52,6 +58,7 @@ def _pension(run: PayrollRun, paid: date) -> dict[str, Decimal]:
                     "PRIAMO", Decimal("0.01"), tfr_to_fund=True
                 ),
                 tfr_treasury_fund=False,
+                individual_elements=elements,
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
         )
@@ -64,12 +71,21 @@ def _pension(run: PayrollRun, paid: date) -> dict[str, Decimal]:
 
 
 def test_the_monthly_pay_pays_one_percent_a_side() -> None:
-    """June 2026: 19.57 from each side, 1.96 to INPS."""
+    """June 2026: 19.47 from each side, 1.95 to INPS."""
     assert _pension(PayrollRun.regular(2026, 6), date(2026, 6, 26)) == {
-        "pension_fund_employee": Decimal("19.57"),
-        "pension_fund_employer": Decimal("19.57"),
-        "pension_solidarity": Decimal("1.96"),
+        "pension_fund_employee": Decimal("19.47"),
+        "pension_fund_employer": Decimal("19.47"),
+        "pension_solidarity": Decimal("1.95"),
     }
+
+
+def test_a_superminimo_enters_the_base() -> None:
+    """A superminimo of 100.00: 1% of 2046.84 = 20.47 a side."""
+    superminimo = IndividualElement(code="superminimo", monthly=Decimal("100.00"))
+    pension = _pension(PayrollRun.regular(2026, 6), date(2026, 6, 26), (superminimo,))
+
+    assert pension["pension_fund_employee"] == Decimal("20.47")
+    assert pension["pension_fund_employer"] == Decimal("20.47")
 
 
 @pytest.mark.parametrize(
