@@ -691,11 +691,14 @@
         "section": "Art. 10(6)"
       },
       "discriminant": "preparatory_27",
-      "rule": "ccnl/laterizi-industria-f021:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands[OT_DIURNO_OP]",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 10(6) (dietro corresponsione di una maggiorazione del 27% computata su paga base e contingenza); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_preparatory_hours_text.py::test_one_preparatory_hour_pays_27_percent_on_minimo_and_contingenza",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_preparatory_hours_text.py::test_one_hour_a_day_for_a_week_stays_within_48"
+      ],
+      "remediation": "Art. 10(6): at most one hour a day over 40 weekly hours, within 48, at the 27% of the weekday overtime on minimo and contingenza; recheck at the next renewal."
     },
     {
       "id": "paid_break_laterizi_shift",
