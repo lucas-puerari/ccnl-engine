@@ -1,5 +1,2229 @@
 {
   "schema_version": 1,
   "ccnl_id": "lapidei-industria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_impiegati_15_to_18",
+      "institute": "annual_leave",
+      "variant": "impiegati_15_to_18",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_15_to_18",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+    },
+    {
+      "id": "annual_leave_impiegati_5_to_15",
+      "institute": "annual_leave",
+      "variant": "impiegati_5_to_15",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_5_to_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+    },
+    {
+      "id": "annual_leave_impiegati_over_18",
+      "institute": "annual_leave",
+      "variant": "impiegati_over_18",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_over_18",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+    },
+    {
+      "id": "annual_leave_impiegati_up_to_5",
+      "institute": "annual_leave",
+      "variant": "impiegati_up_to_5",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_up_to_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 20-day default matches four weeks but has no impiegati/seniority-specific test."
+    },
+    {
+      "id": "annual_leave_intermedi_15_to_19",
+      "institute": "annual_leave",
+      "variant": "intermedi_15_to_19",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 83"
+      },
+      "discriminant": "intermedi_15_to_19",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+    },
+    {
+      "id": "annual_leave_intermedi_over_19",
+      "institute": "annual_leave",
+      "variant": "intermedi_over_19",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 83"
+      },
+      "discriminant": "intermedi_over_19",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add category/seniority-specific entitlement (the only tier is 20 days for everyone), and test this CCNL and variant."
+    },
+    {
+      "id": "annual_leave_intermedi_up_to_15",
+      "institute": "annual_leave",
+      "variant": "intermedi_up_to_15",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 83"
+      },
+      "discriminant": "intermedi_up_to_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 20-day default matches four weeks but has no intermedi/seniority-specific test."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai_four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "base_salary_apprentice_c_as_final_six_months",
+      "institute": "base_salary",
+      "variant": "apprentice_c_as_final_six_months",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_c_as_final_six_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-30-1582.64-C]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "base_salary_apprentice_c_as_second_half",
+      "institute": "base_salary",
+      "variant": "apprentice_c_as_second_half",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_c_as_second_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-18-1492.31-D]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "base_salary_apprentice_d_whole_period",
+      "institute": "base_salary",
+      "variant": "apprentice_d_whole_period",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_d_whole_period",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-17-1375.70-E]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "base_salary_apprentice_entry_c_as",
+      "institute": "base_salary",
+      "variant": "apprentice_entry_c_as",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_entry_c_as",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-17-1375.70-E]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "base_salary_apprentice_entry_d",
+      "institute": "base_salary",
+      "variant": "apprentice_entry_d",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_entry_d",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-0-1375.70-E]"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "base_salary_hourly_divisor_174",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_174",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 5"
+      },
+      "discriminant": "hourly_divisor_174",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/test_lapidei_hourly_quota.py::test_a_day_of_absence_is_eight_hours_at_174"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "base_salary_hourly_divisor_local",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_local",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 10"
+      },
+      "discriminant": "hourly_divisor_local",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "174 is encoded and used for hourly pay; add a test of the Art. 10 hourly wage formula (the existing absence test covers a different clause)."
+    },
+    {
+      "id": "base_salary_intermedi_temporary_higher",
+      "institute": "base_salary",
+      "variant": "intermedi_temporary_higher",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 81"
+      },
+      "discriminant": "intermedi_temporary_higher",
+      "rule": "ccnl/lapidei-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_level_f_superminimum",
+      "institute": "base_salary",
+      "variant": "level_f_superminimum",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 8"
+      },
+      "discriminant": "level_f_superminimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[F].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "base_salary_levels_2025_2027",
+      "institute": "base_salary",
+      "variant": "levels_2025_2027",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 8"
+      },
+      "discriminant": "levels_2025_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "base_salary_operai_unpaid_absence_hourly",
+      "institute": "base_salary",
+      "variant": "operai_unpaid_absence_hourly",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 60"
+      },
+      "discriminant": "operai_unpaid_absence_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "base_salary_promotion_superminimum_absorption",
+      "institute": "base_salary",
+      "variant": "promotion_superminimum_absorption",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 5 nota a verbale"
+      },
+      "discriminant": "promotion_superminimum_absorption",
+      "rule": "ccnl/lapidei-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_temporary_higher_duties",
+      "institute": "base_salary",
+      "variant": "temporary_higher_duties",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 61"
+      },
+      "discriminant": "temporary_higher_duties",
+      "rule": "ccnl/lapidei-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_tranche_2023_2025",
+      "institute": "base_salary",
+      "variant": "tranche_2023_2025",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Minimi tabellari"
+      },
+      "discriminant": "tranche_2023_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "base_salary_tranche_2025_2027",
+      "institute": "base_salary",
+      "variant": "tranche_2025_2027",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 8"
+      },
+      "discriminant": "tranche_2025_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "bonus_pdr_agency_worker_prorata",
+      "institute": "bonus_pdr",
+      "variant": "agency_worker_prorata",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Art. 15"
+      },
+      "discriminant": "agency_worker_prorata",
+      "rule": "ccnl/lapidei-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional company-result bonus prorating for worker and collect a test."
+    },
+    {
+      "id": "bonus_pdr_apprentice_90_percent",
+      "institute": "bonus_pdr",
+      "variant": "apprentice_90_percent",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_90_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#coverage.notes[APPRENTICESHIP]",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "90% is only mentioned in a non-executable coverage note; add a company-bonus parameter and apprentice calculation with a CCNL-specific test."
+    },
+    {
+      "id": "bonus_pdr_company_territorial_conditional",
+      "institute": "bonus_pdr",
+      "variant": "company_territorial_conditional",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 24"
+      },
+      "discriminant": "company_territorial_conditional",
+      "rule": "ccnl/lapidei-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "bonus_pdr_fixed_term_prorata",
+      "institute": "bonus_pdr",
+      "variant": "fixed_term_prorata",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Art. 14"
+      },
+      "discriminant": "fixed_term_prorata",
+      "rule": "ccnl/lapidei-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional company-result bonus prorating for worker and collect a test."
+    },
+    {
+      "id": "bonus_pdr_optional_company_old_table",
+      "institute": "bonus_pdr",
+      "variant": "optional_company_old_table",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Allegato 1 / Art. 24"
+      },
+      "discriminant": "optional_company_old_table",
+      "rule": "ccnl/lapidei-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify ongoing applicability of 2008 optional company-premium table after later renewals; implement if applicable and test."
+    },
+    {
+      "id": "cash_allowance_impiegati_10_percent",
+      "institute": "cash_allowance",
+      "variant": "impiegati_10_percent",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 92"
+      },
+      "discriminant": "impiegati_10_percent",
+      "rule": "ccnl/lapidei-industria:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_three_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_three_hours",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 35"
+      },
+      "discriminant": "fine_three_hours",
+      "rule": "ccnl/lapidei-industria:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "discontinuous_work_fifty_hours",
+      "institute": "discontinuous_work",
+      "variant": "fifty_hours",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 59"
+      },
+      "discriminant": "fifty_hours",
+      "rule": "ccnl/lapidei-industria:discontinuous_work",
+      "calculation": "discontinuous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "discontinuous_work_inert_drivers_extra_four",
+      "institute": "discontinuous_work",
+      "variant": "inert_drivers_extra_four",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 59"
+      },
+      "discriminant": "inert_drivers_extra_four",
+      "rule": "ccnl/lapidei-industria:discontinuous_work",
+      "calculation": "discontinuous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "discontinuous_work_pay_ratio_217_5_174",
+      "institute": "discontinuous_work",
+      "variant": "pay_ratio_217_5_174",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 59"
+      },
+      "discriminant": "pay_ratio_217_5_174",
+      "rule": "ccnl/lapidei-industria:discontinuous_work",
+      "calculation": "discontinuous_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "equalisation_element_annual_2023",
+      "institute": "equalisation_element",
+      "variant": "annual_2023",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "EGR"
+      },
+      "discriminant": "annual_2023",
+      "rule": "ccnl/lapidei-industria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "equalisation_element_contract_vacancy_conditional",
+      "institute": "equalisation_element",
+      "variant": "contract_vacancy_conditional",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Procedura di rinnovo del CCNL"
+      },
+      "discriminant": "contract_vacancy_conditional",
+      "rule": "ccnl/lapidei-industria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check continued applicability of 2008 vacancy indemnity in 2026; implement if owed, collect a test."
+    },
+    {
+      "id": "fixed_allowances_contingenza_edr",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_edr",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 8"
+      },
+      "discriminant": "contingenza_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "fixed_allowances_edr_10_33",
+      "institute": "fixed_allowances",
+      "variant": "edr_10_33",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 9"
+      },
+      "discriminant": "edr_10_33",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_edr_uniform"
+      ],
+      "remediation": "Recheck the collected CCNL-specific €10.33 EDR test against signed text at renewal."
+    },
+    {
+      "id": "hardship_allowance_inclement_weather",
+      "institute": "hardship_allowance",
+      "variant": "inclement_weather",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 25"
+      },
+      "discriminant": "inclement_weather",
+      "rule": "ccnl/lapidei-industria:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "hardship_allowance_special_work",
+      "institute": "hardship_allowance",
+      "variant": "special_work",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 25"
+      },
+      "discriminant": "special_work",
+      "rule": "ccnl/lapidei-industria:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "healthcare_fund_altea_15_monthly",
+      "institute": "healthcare_fund",
+      "variant": "altea_15_monthly",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 24 ter B"
+      },
+      "discriminant": "altea_15_monthly",
+      "rule": "ccnl/lapidei-industria:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "€15/month was replaced by the signed €18/month Altea employer contribution effective January 2026; €15 cannot apply in 2026–27."
+    },
+    {
+      "id": "healthcare_fund_altea_2026",
+      "institute": "healthcare_fund",
+      "variant": "altea_2026",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 24 ter B"
+      },
+      "discriminant": "altea_2026",
+      "rule": "ccnl/lapidei-industria:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add mandatory €18/month employer Altea contribution from Jan 2026; collect test."
+    },
+    {
+      "id": "healthcare_fund_family_optional_deduction",
+      "institute": "healthcare_fund",
+      "variant": "family_optional_deduction",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 24 ter B"
+      },
+      "discriminant": "family_optional_deduction",
+      "rule": "ccnl/lapidei-industria:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "late_payment_interest_5_percent",
+      "institute": "late_payment",
+      "variant": "interest_5_percent",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 11"
+      },
+      "discriminant": "interest_5_percent",
+      "rule": "ccnl/lapidei-industria:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "marriage_leave_all_workers",
+      "institute": "marriage_leave",
+      "variant": "all_workers",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 32"
+      },
+      "discriminant": "all_workers",
+      "rule": "ccnl/lapidei-industria:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "marriage_leave_operai_intermedi_inps_offset",
+      "institute": "marriage_leave",
+      "variant": "operai_intermedi_inps_offset",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 32"
+      },
+      "discriminant": "operai_intermedi_inps_offset",
+      "rule": "ccnl/lapidei-industria:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "maternity_leave_mandatory_full_pay",
+      "institute": "maternity_leave",
+      "variant": "mandatory_full_pay",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 4"
+      },
+      "discriminant": "mandatory_full_pay",
+      "rule": "ccnl/lapidei-industria:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "night_work_night_window",
+      "institute": "night_work",
+      "variant": "night_window",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "night_window",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "22:00–06:00 is only a band description, not an engine time-window rule; add time-window dispatch and a CCNL-specific test."
+    },
+    {
+      "id": "night_work_nonrotating_50",
+      "institute": "night_work",
+      "variant": "nonrotating_50",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "nonrotating_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "night_work_rotating_18",
+      "institute": "night_work",
+      "variant": "rotating_18",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "rotating_18",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_1]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "overtime_ordinary_30",
+      "institute": "overtime",
+      "variant": "ordinary_30",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "ordinary_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct 35% in bundle to signed 30%; add CCNL-specific overtime test."
+    },
+    {
+      "id": "overtime_sixth_day_40",
+      "institute": "overtime",
+      "variant": "sixth_day_40",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "sixth_day_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 40% sixth-day overtime band or matching engine dispatch exists; add both and a CCNL-specific test."
+    },
+    {
+      "id": "overtime_threshold",
+      "institute": "overtime",
+      "variant": "threshold",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "threshold",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules.daily_hours",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Eight hours is an absence-day measure, not an overtime threshold; add explicit daily/weekly overtime thresholds and a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_32_hours",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_32_hours",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 12"
+      },
+      "discriminant": "abolished_holidays_32_hours",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_apprentice_formal_training",
+      "institute": "paid_leave",
+      "variant": "apprentice_formal_training",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Apprendistato, formazione"
+      },
+      "discriminant": "apprentice_formal_training",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check 2013 replacement and implement paid training hours with a test."
+    },
+    {
+      "id": "paid_leave_apprentice_training_80_hours",
+      "institute": "paid_leave",
+      "variant": "apprentice_training_80_hours",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_training_80_hours",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement surviving 2013 apprenticeship terms and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_bank_hours_cashout",
+      "institute": "paid_leave",
+      "variant": "bank_hours_cashout",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 12"
+      },
+      "discriminant": "bank_hours_cashout",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_basic_literacy_200_hours",
+      "institute": "paid_leave",
+      "variant": "basic_literacy_200_hours",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 49"
+      },
+      "discriminant": "basic_literacy_200_hours",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 20 A"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_bereavement_2025_extra",
+      "institute": "paid_leave",
+      "variant": "bereavement_2025_extra",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 20 A"
+      },
+      "discriminant": "bereavement_2025_extra",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_childcare_insertion",
+      "institute": "paid_leave",
+      "variant": "childcare_insertion",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 20 A"
+      },
+      "discriminant": "childcare_insertion",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The earlier 8-hour childcare insertion allowance was increased to 10 hours in the 2025 signed renewal; 8 hours cannot apply in 2026–27."
+    },
+    {
+      "id": "paid_leave_childcare_insertion_2025",
+      "institute": "paid_leave",
+      "variant": "childcare_insertion_2025",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 20 A"
+      },
+      "discriminant": "childcare_insertion_2025",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_menstrual",
+      "institute": "paid_leave",
+      "variant": "menstrual",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 20 A"
+      },
+      "discriminant": "menstrual",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_paid_break_10_minutes",
+      "institute": "paid_leave",
+      "variant": "paid_break_10_minutes",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 12"
+      },
+      "discriminant": "paid_break_10_minutes",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_paternity_extra_day",
+      "institute": "paid_leave",
+      "variant": "paternity_extra_day",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 20 A"
+      },
+      "discriminant": "paternity_extra_day",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "paid_leave_rol_annual_standard",
+      "institute": "paid_leave",
+      "variant": "rol_annual_standard",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 12"
+      },
+      "discriminant": "rol_annual_standard",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_rol_three_shift",
+      "institute": "paid_leave",
+      "variant": "rol_three_shift",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 12"
+      },
+      "discriminant": "rol_three_shift",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_student_graduation_four",
+      "institute": "paid_leave",
+      "variant": "student_graduation_four",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 49"
+      },
+      "discriminant": "student_graduation_four",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_student_training_150_hours",
+      "institute": "paid_leave",
+      "variant": "student_training_150_hours",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 49"
+      },
+      "discriminant": "student_training_150_hours",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_student_university_exam",
+      "institute": "paid_leave",
+      "variant": "student_university_exam",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 49"
+      },
+      "discriminant": "student_university_exam",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_violence_protection",
+      "institute": "paid_leave",
+      "variant": "violence_protection",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 20 E"
+      },
+      "discriminant": "violence_protection",
+      "rule": "ccnl/lapidei-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "part_time_horizontal_vertical_mixed",
+      "institute": "part_time",
+      "variant": "horizontal_vertical_mixed",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Art. 13"
+      },
+      "discriminant": "horizontal_vertical_mixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "part_time_proportional_salary",
+      "institute": "part_time",
+      "variant": "proportional_salary",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 13"
+      },
+      "discriminant": "proportional_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "pension_fund_arco_2023_2024",
+      "institute": "pension_fund",
+      "variant": "arco_2023_2024",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Fondo Arco"
+      },
+      "discriminant": "arco_2023_2024",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2023–24 Arco increase is historical; the 2025 renewal sets 3.00% for 2026 and 3.10% for 2027, superseding those tranches."
+    },
+    {
+      "id": "pension_fund_arco_employer_2024",
+      "institute": "pension_fund",
+      "variant": "arco_employer_2024",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 24 ter A"
+      },
+      "discriminant": "arco_employer_2024",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2.90% employer share from July 2024 is superseded by 3.00% in January 2026 and 3.10% in January 2027."
+    },
+    {
+      "id": "pension_fund_arco_employer_2026_2027",
+      "institute": "pension_fund",
+      "variant": "arco_employer_2026_2027",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 24 ter A"
+      },
+      "discriminant": "arco_employer_2026_2027",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add signed 3.00% employer contribution from Jan 2026 and 3.10% from Jan 2027 for enrolled Arco workers; collect test."
+    },
+    {
+      "id": "pension_fund_arco_enrolment_fee",
+      "institute": "pension_fund",
+      "variant": "arco_enrolment_fee",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Previdenza complementare"
+      },
+      "discriminant": "arco_enrolment_fee",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "pension_fund_arco_post_1993",
+      "institute": "pension_fund",
+      "variant": "arco_post_1993",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 24 ter A"
+      },
+      "discriminant": "arco_post_1993",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_arco_pre_1993",
+      "institute": "pension_fund",
+      "variant": "arco_pre_1993",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 24 ter A"
+      },
+      "discriminant": "arco_pre_1993",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_arco_tfr_pre_post_1993",
+      "institute": "pension_fund",
+      "variant": "arco_tfr_pre_post_1993",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Previdenza complementare"
+      },
+      "discriminant": "arco_tfr_pre_post_1993",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "pension_fund_arco_worker_contribution",
+      "institute": "pension_fund",
+      "variant": "arco_worker_contribution",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Art. 24 ter A"
+      },
+      "discriminant": "arco_worker_contribution",
+      "rule": "ccnl/lapidei-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "piecework_minimum_15_percent",
+      "institute": "piecework",
+      "variant": "minimum_15_percent",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 66"
+      },
+      "discriminant": "minimum_15_percent",
+      "rule": "ccnl/lapidei-industria:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "quarry_allowance_operai_three_percent",
+      "institute": "quarry_allowance",
+      "variant": "operai_three_percent",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 67"
+      },
+      "discriminant": "operai_three_percent",
+      "rule": "ccnl/lapidei-industria:quarry_allowance",
+      "calculation": "quarry_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "seniority_five_biennial_steps",
+      "institute": "seniority",
+      "variant": "five_biennial_steps",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 22"
+      },
+      "discriminant": "five_biennial_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_seniority_cadence"
+      ],
+      "remediation": "Recheck the collected CCNL-specific 24-month / five-step test at renewal."
+    },
+    {
+      "id": "seniority_promotion_preserves_steps",
+      "institute": "seniority",
+      "variant": "promotion_preserves_steps",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 22"
+      },
+      "discriminant": "promotion_preserves_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Scatti amounts exist; verify the promotion path preserves accrued amounts and test this CCNL with promotion."
+    },
+    {
+      "id": "sickness_apprentice_category",
+      "institute": "sickness",
+      "variant": "apprentice_category",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic sickness rule is present but no explicit apprentice-category override; test this CCNL for apprentice sickness equivalence."
+    },
+    {
+      "id": "sickness_impiegati_quadri_serious_pathologies",
+      "institute": "sickness",
+      "variant": "impiegati_quadri_serious_pathologies",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 95"
+      },
+      "discriminant": "impiegati_quadri_serious_pathologies",
+      "rule": "ccnl/lapidei-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60% extension of sickness comporto and pay for specified serious diseases (2022 amended 50%); test."
+    },
+    {
+      "id": "sickness_impiegati_quadri_standard",
+      "institute": "sickness",
+      "variant": "impiegati_quadri_standard",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 95"
+      },
+      "discriminant": "impiegati_quadri_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "sickness_intermedi_serious_pathologies",
+      "institute": "sickness",
+      "variant": "intermedi_serious_pathologies",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "intermedi_serious_pathologies",
+      "rule": "ccnl/lapidei-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60% extension of sickness comporto and pay for specified serious diseases (2022 amended 50%); test."
+    },
+    {
+      "id": "sickness_intermedi_standard",
+      "institute": "sickness",
+      "variant": "intermedi_standard",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "intermedi_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "sickness_operai_serious_pathologies",
+      "institute": "sickness",
+      "variant": "operai_serious_pathologies",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 72"
+      },
+      "discriminant": "operai_serious_pathologies",
+      "rule": "ccnl/lapidei-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60% extension of sickness comporto and pay for specified serious diseases (2022 amended 50%); test."
+    },
+    {
+      "id": "sickness_operai_standard",
+      "institute": "sickness",
+      "variant": "operai_standard",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 72"
+      },
+      "discriminant": "operai_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "sickness_sickness_during_notice",
+      "institute": "sickness",
+      "variant": "sickness_during_notice",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 72"
+      },
+      "discriminant": "sickness_during_notice",
+      "rule": "ccnl/lapidei-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_compensated_12",
+      "institute": "sunday_holiday",
+      "variant": "compensated_12",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "compensated_12",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_COMPENSATORY_REST_5]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "sunday_holiday_festive_50",
+      "institute": "sunday_holiday",
+      "variant": "festive_50",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17"
+      },
+      "discriminant": "festive_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "sunday_holiday_sunday_festivity_one_25th",
+      "institute": "sunday_holiday",
+      "variant": "sunday_festivity_one_25th",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 18"
+      },
+      "discriminant": "sunday_festivity_one_25th",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_lapidei.py::test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth"
+      ],
+      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "termination_notice_apprentice_end_15_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_end_15_days",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_end_15_days",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement surviving 2013 apprenticeship terms and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_gross_misconduct_none",
+      "institute": "termination_notice",
+      "variant": "gross_misconduct_none",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 37"
+      },
+      "discriminant": "gross_misconduct_none",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_impiegati_as_a",
+      "institute": "termination_notice",
+      "variant": "impiegati_as_a",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 98"
+      },
+      "discriminant": "impiegati_as_a",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_impiegati_b",
+      "institute": "termination_notice",
+      "variant": "impiegati_b",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 98"
+      },
+      "discriminant": "impiegati_b",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_impiegati_c_d_e",
+      "institute": "termination_notice",
+      "variant": "impiegati_c_d_e",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 98"
+      },
+      "discriminant": "impiegati_c_d_e",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_intermedi_b_cs",
+      "institute": "termination_notice",
+      "variant": "intermedi_b_cs",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 89"
+      },
+      "discriminant": "intermedi_b_cs",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_intermedi_c_d",
+      "institute": "termination_notice",
+      "variant": "intermedi_c_d",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 89"
+      },
+      "discriminant": "intermedi_c_d",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_intermedi_resignation_half",
+      "institute": "termination_notice",
+      "variant": "intermedi_resignation_half",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 89"
+      },
+      "discriminant": "intermedi_resignation_half",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_operai_one_week",
+      "institute": "termination_notice",
+      "variant": "operai_one_week",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 78"
+      },
+      "discriminant": "operai_one_week",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_probation_none",
+      "institute": "termination_notice",
+      "variant": "probation_none",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 2"
+      },
+      "discriminant": "probation_none",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_sickness_expiry_impiegati_quadri",
+      "institute": "termination_notice",
+      "variant": "sickness_expiry_impiegati_quadri",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 95"
+      },
+      "discriminant": "sickness_expiry_impiegati_quadri",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_sickness_expiry_intermedi",
+      "institute": "termination_notice",
+      "variant": "sickness_expiry_intermedi",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "sickness_expiry_intermedi",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement clause-specific calculation and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_sickness_expiry_operai",
+      "institute": "termination_notice",
+      "variant": "sickness_expiry_operai",
+      "source": {
+        "document_id": "ccnllapideiindustria-novembre2022",
+        "section": "Art. 72"
+      },
+      "discriminant": "sickness_expiry_operai",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_suspension_over_14_days",
+      "institute": "termination_notice",
+      "variant": "suspension_over_14_days",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 62"
+      },
+      "discriminant": "suspension_over_14_days",
+      "rule": "ccnl/lapidei-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_impiegati_quadri_inclusion_base",
+      "institute": "termination_tfr",
+      "variant": "impiegati_quadri_inclusion_base",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 99"
+      },
+      "discriminant": "impiegati_quadri_inclusion_base",
+      "rule": "ccnl/lapidei-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_intermedi_inclusion_base",
+      "institute": "termination_tfr",
+      "variant": "intermedi_inclusion_base",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 90"
+      },
+      "discriminant": "intermedi_inclusion_base",
+      "rule": "ccnl/lapidei-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_operai_inclusion_base",
+      "institute": "termination_tfr",
+      "variant": "operai_inclusion_base",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 79"
+      },
+      "discriminant": "operai_inclusion_base",
+      "rule": "ccnl/lapidei-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "thirteenth_month_impiegati_with_partial_month",
+      "institute": "thirteenth_month",
+      "variant": "impiegati_with_partial_month",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 94"
+      },
+      "discriminant": "impiegati_with_partial_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.accrual_rule_by_category.impiegato",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "thirteenth_month_intermedi_with_partial_month",
+      "institute": "thirteenth_month",
+      "variant": "intermedi_with_partial_month",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 88"
+      },
+      "discriminant": "intermedi_with_partial_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 77"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 monthly payments are encoded; add an operai-specific 13th-month calculation test (loader-only test does not exercise the operai variant)."
+    },
+    {
+      "id": "tool_allowance_own_tools_agreement",
+      "institute": "tool_allowance",
+      "variant": "own_tools_agreement",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 68"
+      },
+      "discriminant": "own_tools_agreement",
+      "rule": "ccnl/lapidei-industria:tool_allowance",
+      "calculation": "tool_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "transfer_allowance_family_full_month",
+      "institute": "transfer_allowance",
+      "variant": "family_full_month",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 38"
+      },
+      "discriminant": "family_full_month",
+      "rule": "ccnl/lapidei-industria:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "transfer_allowance_relocation_expenses",
+      "institute": "transfer_allowance",
+      "variant": "relocation_expenses",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 38"
+      },
+      "discriminant": "relocation_expenses",
+      "rule": "ccnl/lapidei-industria:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "transfer_allowance_single_half_month",
+      "institute": "transfer_allowance",
+      "variant": "single_half_month",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 38"
+      },
+      "discriminant": "single_half_month",
+      "rule": "ccnl/lapidei-industria:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "travel_allowance_overnight_20_percent",
+      "institute": "travel_allowance",
+      "variant": "overnight_20_percent",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 39"
+      },
+      "discriminant": "overnight_20_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+    },
+    {
+      "id": "travel_allowance_travel_hours_max_8",
+      "institute": "travel_allowance",
+      "variant": "travel_hours_max_8",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 39"
+      },
+      "discriminant": "travel_hours_max_8",
+      "rule": "ccnl/lapidei-industria:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_dues_voluntary_deduction",
+      "institute": "union_dues",
+      "variant": "voluntary_deduction",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 56"
+      },
+      "discriminant": "voluntary_deduction",
+      "rule": "ccnl/lapidei-industria:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_assembly_10_annual",
+      "institute": "union_leave",
+      "variant": "assembly_10_annual",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 52"
+      },
+      "discriminant": "assembly_10_annual",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_rls_6_to_15",
+      "institute": "union_leave",
+      "variant": "rls_6_to_15",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 27"
+      },
+      "discriminant": "rls_6_to_15",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_rls_over_15",
+      "institute": "union_leave",
+      "variant": "rls_over_15",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 27"
+      },
+      "discriminant": "rls_over_15",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_rls_up_to_5",
+      "institute": "union_leave",
+      "variant": "rls_up_to_5",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 27"
+      },
+      "discriminant": "rls_up_to_5",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_rsu_statutory_and_extra",
+      "institute": "union_leave",
+      "variant": "rsu_statutory_and_extra",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 50"
+      },
+      "discriminant": "rsu_statutory_and_extra",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_small_company_two_hours_per_worker",
+      "institute": "union_leave",
+      "variant": "small_company_two_hours_per_worker",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 51"
+      },
+      "discriminant": "small_company_two_hours_per_worker",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "union_leave_union_officer_eight_monthly",
+      "institute": "union_leave",
+      "variant": "union_officer_eight_monthly",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 53"
+      },
+      "discriminant": "union_officer_eight_monthly",
+      "rule": "ccnl/lapidei-industria:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "welfare_benefit_four_2025_2026_tranches",
+      "institute": "welfare_benefit",
+      "variant": "four_2025_2026_tranches",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Nota a verbale"
+      },
+      "discriminant": "four_2025_2026_tranches",
+      "rule": "ccnl/lapidei-industria:welfare_benefit",
+      "calculation": "welfare_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €250 welfare benefit July and November 2026 (eligibility, part-time prorating and retirement early payment); collect test."
+    },
+    {
+      "id": "welfare_benefit_part_time",
+      "institute": "welfare_benefit",
+      "variant": "part_time",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Nota a verbale"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/lapidei-industria:welfare_benefit",
+      "calculation": "welfare_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €250 welfare benefit July and November 2026 (eligibility, part-time prorating and retirement early payment); collect test."
+    },
+    {
+      "id": "welfare_benefit_retirement_early_payout",
+      "institute": "welfare_benefit",
+      "variant": "retirement_early_payout",
+      "source": {
+        "document_id": "lapidei-industria-src-f0ab13f1",
+        "section": "Nota a verbale"
+      },
+      "discriminant": "retirement_early_payout",
+      "rule": "ccnl/lapidei-industria:welfare_benefit",
+      "calculation": "welfare_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €250 welfare benefit July and November 2026 (eligibility, part-time prorating and retirement early payment); collect test."
+    },
+    {
+      "id": "work_clothes_annual_shoes_trousers",
+      "institute": "work_clothes",
+      "variant": "annual_shoes_trousers",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 28"
+      },
+      "discriminant": "annual_shoes_trousers",
+      "rule": "ccnl/lapidei-industria:work_clothes",
+      "calculation": "work_clothes",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_duration_d_18",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_d_18",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_duration_d_18",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0].periods",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "D under-classification has no 18-month expiry (months_until is null); encode contract duration and test expiry for this CCNL."
+    },
+    {
+      "id": "worker_category_apprentice_duration_higher_36",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_higher_36",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_duration_higher_36",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[1].periods",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "C–AS under-classification has no 36-month expiry; encode contract duration and test expiry for this CCNL."
+    },
+    {
+      "id": "worker_category_apprentice_levels_d_to_as",
+      "institute": "worker_category",
+      "variant": "apprentice_levels_d_to_as",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_levels_d_to_as",
+      "rule": "src/ccnl_engine/knowledge/agreement/lapidei-industria.json#apprenticeship[0..1]",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "D and C–AS under-classification tracks are encoded; add a CCNL-specific test of eligibility/selection for all destination levels."
+    },
+    {
+      "id": "worker_category_mixed_duties_higher",
+      "institute": "worker_category",
+      "variant": "mixed_duties_higher",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 7"
+      },
+      "discriminant": "mixed_duties_higher",
+      "rule": "ccnl/lapidei-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_new_hire_f_12_months",
+      "institute": "worker_category",
+      "variant": "new_hire_f_12_months",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 5"
+      },
+      "discriminant": "new_hire_f_12_months",
+      "rule": "ccnl/lapidei-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_quadri_higher_after_six_months",
+      "institute": "worker_category",
+      "variant": "quadri_higher_after_six_months",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 91"
+      },
+      "discriminant": "quadri_higher_after_six_months",
+      "rule": "ccnl/lapidei-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "worker_category_qualification_mapping",
+      "institute": "worker_category",
+      "variant": "qualification_mapping",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 5"
+      },
+      "discriminant": "qualification_mapping",
+      "rule": "ccnl/lapidei-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_apprentice_category",
+      "institute": "workplace_injury",
+      "variant": "apprentice_category",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato"
+      },
+      "discriminant": "apprentice_category",
+      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement surviving 2013 apprenticeship terms and collect a variant-specific test."
+    },
+    {
+      "id": "workplace_injury_impiegati_quadri_full_net_12_months",
+      "institute": "workplace_injury",
+      "variant": "impiegati_quadri_full_net_12_months",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 96"
+      },
+      "discriminant": "impiegati_quadri_full_net_12_months",
+      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_inail_advance_conditional",
+      "institute": "workplace_injury",
+      "variant": "inail_advance_conditional",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 74"
+      },
+      "discriminant": "inail_advance_conditional",
+      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_intermedi_full_net_12_months",
+      "institute": "workplace_injury",
+      "variant": "intermedi_full_net_12_months",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 85"
+      },
+      "discriminant": "intermedi_full_net_12_months",
+      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_operai_full_net_12_months",
+      "institute": "workplace_injury",
+      "variant": "operai_full_net_12_months",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 73"
+      },
+      "discriminant": "operai_full_net_12_months",
+      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_interruption_intermedi_cig_topup",
+      "institute": "workplace_interruption",
+      "variant": "intermedi_cig_topup",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 82"
+      },
+      "discriminant": "intermedi_cig_topup",
+      "rule": "ccnl/lapidei-industria:workplace_interruption",
+      "calculation": "workplace_interruption",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "workplace_interruption_paid_within_sixty_minutes",
+      "institute": "workplace_interruption",
+      "variant": "paid_within_sixty_minutes",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 62"
+      },
+      "discriminant": "paid_within_sixty_minutes",
+      "rule": "ccnl/lapidei-industria:workplace_interruption",
+      "calculation": "workplace_interruption",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+    }
+  ]
 }

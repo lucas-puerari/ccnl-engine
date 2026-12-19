@@ -13,6 +13,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
+import pytest
+
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.compensation.sunday_holiday.services import CAPABILITY
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
@@ -29,6 +31,7 @@ from ccnl_engine.run.types import PeriodId
 _CENT = Decimal("0.01")
 
 
+@pytest.mark.census("lapidei-industria")
 def test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth() -> None:
     """The quota is the monthly pay of the run over 25."""
     result = calculate_period(
