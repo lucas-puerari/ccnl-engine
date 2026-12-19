@@ -1,0 +1,1138 @@
+{
+  "ccnl_id": "portieri-fabbricati-confedilizia",
+  "texts": [
+    {
+      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+      "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68",
+      "version": "Ipotesi di accordo firmata 30 ottobre 2025",
+      "signed_on": "2025-10-30"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224",
+      "sha256": "8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6",
+      "version": "Deposito CNEL dell’accordo 30 ottobre 2025",
+      "signed_on": "2025-10-30"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "b_intermittent_30_calendar",
+      "clause": "Art. 81, comma 2",
+      "text": 0,
+      "page": 57,
+      "quote": "il periodo annuale di ferie è stabilito in 30 giorni di calendario.",
+      "requirement_ids": [
+        "annual_leave_b_intermittent_30_calendar"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "standard_26_days",
+      "clause": "Art. 81, comma 1",
+      "text": 0,
+      "page": 57,
+      "quote": "il periodo annuale di ferie è stabilito in 26 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_standard_26_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_unused",
+      "clause": "Art. 81, comma 6",
+      "text": 0,
+      "page": 57,
+      "quote": "un'indennità pari alla retribuzione globale di fatto dovuta per le giornate di ferie non ancora godute",
+      "requirement_ids": [
+        "annual_leave_termination_unused"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "a1_a2_a5",
+      "clause": "Tabella A-bis",
+      "text": 0,
+      "page": 4,
+      "quote": "Salario conglobato (art. 114) 1240,42 1265,23 | 1290,53",
+      "requirement_ids": [
+        "base_salary_a1_a2_a5"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "a3_a4",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "Salario conglobato (art. 114) 1359,32 1386,50 1414,23",
+      "requirement_ids": [
+        "base_salary_a3_a4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "a6_a7",
+      "clause": "Tabella A-ter",
+      "text": 0,
+      "page": 6,
+      "quote": "Salario conglobato (art. 114) 1299,79 | 1325,78 | 1352,29",
+      "requirement_ids": [
+        "base_salary_a6_a7"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "a8_a9",
+      "clause": "Tabella A-quater",
+      "text": 0,
+      "page": 8,
+      "quote": "Salario conglobato (art. 114) 1361,48 _| 1388,71 | 1416,48",
+      "requirement_ids": [
+        "base_salary_a8_a9"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_80_85_90",
+      "clause": "Art. 36, comma 6",
+      "text": 0,
+      "page": 36,
+      "quote": "— prima parte del periodo lavorativo, pari ad 1/3 della durata complessiva: 80%;",
+      "requirement_ids": [
+        "base_salary_apprentice_80_85_90"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "b1_b5",
+      "clause": "Tabella B",
+      "text": 0,
+      "page": 10,
+      "quote": "Salario conglobato (art. 122) 1519,10 1444,24 1441,76 1342,34 1264,51",
+      "requirement_ids": [
+        "base_salary_b1_b5"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "b5_under_eight_hours",
+      "clause": "Art. 122, comma 2",
+      "text": 0,
+      "page": 75,
+      "quote": "Per i lavoratori con profili professionali B5) e con orario di lavoro settimanale inferiore a 8",
+      "requirement_ids": [
+        "base_salary_b5_under_eight_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "c1_c2",
+      "clause": "Tabella C",
+      "text": 0,
+      "page": 11,
+      "quote": "Salario conglobato (art. 123) 2236,10 2050,57 1795,94 1512,61 1290,52",
+      "requirement_ids": [
+        "base_salary_c1_c2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "c3_c4",
+      "clause": "Tabella C",
+      "text": 0,
+      "page": 11,
+      "quote": "Salario conglobato (art. 123) 2236,10 2050,57 1795,94 1512,61 1290,52",
+      "requirement_ids": [
+        "base_salary_c3_c4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "c4_first_employment",
+      "clause": "Tabella C, nota",
+      "text": 0,
+      "page": 11,
+      "quote": "Le retribuzioni indicate alla colonna C4) -1° impiego, sono dovute all’impiegato d’ordine di 1° impiego, per un",
+      "requirement_ids": [
+        "base_salary_c4_first_employment"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "d1_d4",
+      "clause": "Tabella D",
+      "text": 0,
+      "page": 12,
+      "quote": "Salario conglobato 1439,90 1438,58 1438,58 1438,58",
+      "requirement_ids": [
+        "base_salary_d1_d4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisors_by_profile",
+      "clause": "Art. 117",
+      "text": 0,
+      "page": 72,
+      "quote": "con il coefficiente 208.",
+      "requirement_ids": [
+        "base_salary_hourly_divisors_by_profile"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "third_element_legacy",
+      "clause": "Art. 116",
+      "text": 0,
+      "page": 72,
+      "quote": "Ove esistente, continuerà ad essere corrisposto al portiere il terzo elemento",
+      "requirement_ids": [
+        "base_salary_third_element_legacy"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "autonomous_heat_reimbursement",
+      "clause": "Art. 119, comma 3",
+      "text": 0,
+      "page": 73,
+      "quote": "al portiere è dovuto il rimborso di una somma",
+      "requirement_ids": [
+        "board_lodging_autonomous_heat_reimbursement"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "free_housing_electricity",
+      "clause": "Art. 119",
+      "text": 0,
+      "page": 73,
+      "quote": "l'energia elettrica nella misura di 40 kwh mensili",
+      "requirement_ids": [
+        "board_lodging_free_housing_electricity"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "substitute_housing_heat",
+      "clause": "Tabella A, indennità sostitutive",
+      "text": 0,
+      "page": 3,
+      "quote": "- riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96",
+      "requirement_ids": [
+        "board_lodging_substitute_housing_heat"
+      ]
+    },
+    {
+      "id": "contractual_assistance_contribution",
+      "variant": "a_c_d_vs_b",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 16,
+      "quote": "nella misura complessiva del 2,10%, così ripartito:",
+      "requirement_ids": [
+        "contractual_assistance_contribution_a_c_d_vs_b"
+      ]
+    },
+    {
+      "id": "death_benefit",
+      "variant": "housing_release",
+      "clause": "Art. 142",
+      "text": 0,
+      "page": 83,
+      "quote": "una indennità di rilascio dell'alloggio di importo pari a € 1.600,00 complessivi lordi",
+      "requirement_ids": [
+        "death_benefit_housing_release"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a1_a2_a5_extra_stairs",
+      "clause": "Tabella A-bis",
+      "text": 0,
+      "page": 4,
+      "quote": "- per ogni scala oltre la prima 2,94 2,94 2,94",
+      "requirement_ids": [
+        "fixed_allowances_a1_a2_a5_extra_stairs"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a1_a2_a5_intercom",
+      "clause": "Tabella A-bis",
+      "text": 0,
+      "page": 4,
+      "quote": "- per ogni citofono con centralino interfono (1) 1,99 1,99 1,99",
+      "requirement_ids": [
+        "fixed_allowances_a1_a2_a5_intercom"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a1_a2_a5_lifts",
+      "clause": "Tabella A-bis",
+      "text": 0,
+      "page": 4,
+      "quote": "- per ogni ascensore o montacarichi 2,31 2,31 2,31",
+      "requirement_ids": [
+        "fixed_allowances_a1_a2_a5_lifts"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a1_a2_a5_rooms",
+      "clause": "Tabella A-bis",
+      "text": 0,
+      "page": 4,
+      "quote": "- per ogni 10 vani catastali o frazione superiore a 5 (oltre i 50 vani) 0,88 0,88 0,88",
+      "requirement_ids": [
+        "fixed_allowances_a1_a2_a5_rooms"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a1_a2_a5_second_entrance",
+      "clause": "Tabella A-bis",
+      "text": 0,
+      "page": 4,
+      "quote": "in caso di 2°ingresso 48,19 48,19 48,19",
+      "requirement_ids": [
+        "fixed_allowances_a1_a2_a5_second_entrance"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a3_a4_extra_stairs",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "- per ogni scala oltre la prima 3,24 3,24 3,24",
+      "requirement_ids": [
+        "fixed_allowances_a3_a4_extra_stairs"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a3_a4_intercom",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "- per ogni citofono con centralino interfono (1) 2,19 2,19 2,19",
+      "requirement_ids": [
+        "fixed_allowances_a3_a4_intercom"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a3_a4_lifts",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "- per ogni ascensore o montacarichi 2,54 2,54 2,54",
+      "requirement_ids": [
+        "fixed_allowances_a3_a4_lifts"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a3_a4_rooms",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "- per ogni 10 vani catastali o frazione superiore a 5 (oltre i 50 vani) 0,97 0,97 0,97",
+      "requirement_ids": [
+        "fixed_allowances_a3_a4_rooms"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a3_a4_second_entrance",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "in caso di 2°ingresso 53,53 53,53 53,53",
+      "requirement_ids": [
+        "fixed_allowances_a3_a4_second_entrance"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a6_a7_extra_stairs",
+      "clause": "Tabella A-ter",
+      "text": 0,
+      "page": 6,
+      "quote": "- per ogni scala oltre la prima 3,10 3,10 3,10",
+      "requirement_ids": [
+        "fixed_allowances_a6_a7_extra_stairs"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a6_a7_intercom",
+      "clause": "Tabella A-ter",
+      "text": 1,
+      "page": 79,
+      "quote": "- per ogni citofono con centralino interfono (1) 2,10 2,10 2,10",
+      "requirement_ids": [
+        "fixed_allowances_a6_a7_intercom"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a6_a7_lifts",
+      "clause": "Tabella A-ter",
+      "text": 0,
+      "page": 6,
+      "quote": "- per ogni ascensore o montacarichi 2,43 2,43 2,43",
+      "requirement_ids": [
+        "fixed_allowances_a6_a7_lifts"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a6_a7_rooms",
+      "clause": "Tabella A-ter",
+      "text": 0,
+      "page": 6,
+      "quote": "- per ogni 10 vani catastali o frazione superiore a 5 (oltre i 50 vani) 0,93 0,93 0,93",
+      "requirement_ids": [
+        "fixed_allowances_a6_a7_rooms"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a6_a7_second_entrance",
+      "clause": "Tabella A-ter",
+      "text": 0,
+      "page": 6,
+      "quote": "in caso di 2°ingresso 51,04 51,04 51,04",
+      "requirement_ids": [
+        "fixed_allowances_a6_a7_second_entrance"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a8_a9_heating_boiler_coal",
+      "clause": "Tabella A-quater",
+      "text": 0,
+      "page": 8,
+      "quote": "48,29 48,29 48,29",
+      "requirement_ids": [
+        "fixed_allowances_a8_a9_heating_boiler_coal"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a8_a9_rooms",
+      "clause": "Tabella A-quater",
+      "text": 0,
+      "page": 8,
+      "quote": "- per ogni 10 vani catastali o frazione superiore a 5 (oltre i 50 vani) 0,96 0,96 0,96",
+      "requirement_ids": [
+        "fixed_allowances_a8_a9_rooms"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "a8_a9_second_entrance",
+      "clause": "Tabella A-quater",
+      "text": 0,
+      "page": 8,
+      "quote": "in caso di 2°ingresso 53,90 53,90 53,90",
+      "requirement_ids": [
+        "fixed_allowances_a8_a9_second_entrance"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "d1_commercial",
+      "clause": "Tabella D",
+      "text": 0,
+      "page": 12,
+      "quote": "Indennità D1) 58,64 Il Il Il",
+      "requirement_ids": [
+        "fixed_allowances_d1_commercial"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "d3_mail_and_keys",
+      "clause": "Tabella D",
+      "text": 0,
+      "page": 12,
+      "quote": "Indennità ritiro raccomandate e pacchi solo per cat. D3) (valori mensili in euro)",
+      "requirement_ids": [
+        "fixed_allowances_d3_mail_and_keys"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "heating_boiler_coal",
+      "clause": "Tabella A",
+      "text": 0,
+      "page": 2,
+      "quote": "48,34 48,34 48,34",
+      "requirement_ids": [
+        "fixed_allowances_heating_boiler_coal"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "keys_each_apartment",
+      "clause": "Tabella D",
+      "text": 0,
+      "page": 13,
+      "quote": "Indennità per il ritiro e la consegna delle chiavi degli appartamenti siti 15,00",
+      "requirement_ids": [
+        "fixed_allowances_keys_each_apartment"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "opening_closing_on_call",
+      "clause": "Art. 43, comma 7; Art. 46, comma 8",
+      "text": 0,
+      "page": 41,
+      "quote": "sono dovute al lavoratore l'indennità di",
+      "requirement_ids": [
+        "fixed_allowances_opening_closing_on_call"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "porter_building_tasks",
+      "clause": "Tabelle A–A-quater",
+      "text": 0,
+      "page": 2,
+      "quote": "Indennità supplementari (art. 115):",
+      "requirement_ids": [
+        "fixed_allowances_porter_building_tasks"
+      ]
+    },
+    {
+      "id": "flexible_clause_allowance",
+      "variant": "part_time_five_percent",
+      "clause": "Art. 58, comma 5",
+      "text": 0,
+      "page": 47,
+      "quote": "un'indennità pari al 5% della retribuzione globale di fatto",
+      "requirement_ids": [
+        "flexible_clause_allowance_part_time_five_percent"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "c1_quadri",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 32,
+      "quote": "un’indennità di funzione di € 155,00 lordi per 13 mensilità",
+      "requirement_ids": [
+        "function_allowance_c1_quadri"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "employer_2027_increase",
+      "clause": "Art. 113",
+      "text": 0,
+      "page": 71,
+      "quote": "un ulteriore contributo a carico del datore di lavoro pari a € 6,00 mensili per tutti i",
+      "requirement_ids": [
+        "health_fund_employer_2027_increase"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_days",
+      "clause": "Art. 87",
+      "text": 0,
+      "page": 59,
+      "quote": "Ai lavoratori che contraggono matrimonio compete un congedo retribuito di giorni 15 di",
+      "requirement_ids": [
+        "marriage_leave_fifteen_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "prenatal_visits",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 62,
+      "quote": "senza decurtazione della",
+      "requirement_ids": [
+        "maternity_prenatal_visits"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary_22_06",
+      "clause": "Art. 53, comma 4",
+      "text": 0,
+      "page": 44,
+      "quote": "è retribuito con la normale paga oraria maggiorata del 30%, se ordinario, o del 40%, se straordinario.",
+      "requirement_ids": [
+        "night_work_ordinary_22_06"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "overtime_22_06",
+      "clause": "Art. 53, comma 4",
+      "text": 0,
+      "page": 44,
+      "quote": "è retribuito con la normale paga oraria maggiorata del 30%, se ordinario, o del 40%, se straordinario.",
+      "requirement_ids": [
+        "night_work_overtime_22_06"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "rotating_shift",
+      "clause": "Art. 44, comma 9",
+      "text": 0,
+      "page": 42,
+      "quote": "sarà riconosciuta una",
+      "requirement_ids": [
+        "night_work_rotating_shift"
+      ]
+    },
+    {
+      "id": "one_off_contract_vacancy",
+      "variant": "june_2026_2027",
+      "clause": "Art. 147; Tabella E",
+      "text": 0,
+      "page": 13,
+      "quote": "Una tantum per vacanza contrattuale - art. 147, commi 4 e 5",
+      "requirement_ids": [
+        "one_off_contract_vacancy_june_2026_2027"
+      ]
+    },
+    {
+      "id": "one_off_contract_vacancy",
+      "variant": "termination_accelerated",
+      "clause": "Art. 147, comma 5",
+      "text": 0,
+      "page": 85,
+      "quote": "con eventuale saldo ancora dovuto da liquidarsi unitamente alle competenze tutte di fine rapporto.",
+      "requirement_ids": [
+        "one_off_contract_vacancy_termination_accelerated"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "a_with_housing_daytime",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 43,
+      "quote": "Il lavoro domenicale o festivo è retribuito con la normale paga oraria maggiorata del 40%.",
+      "requirement_ids": [
+        "overtime_a_with_housing_daytime"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "a_without_housing_daytime",
+      "clause": "Art. 53, comma 2",
+      "text": 0,
+      "page": 44,
+      "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 15%, se",
+      "requirement_ids": [
+        "overtime_a_without_housing_daytime"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "b_c_daytime",
+      "clause": "Artt. 61 e 63",
+      "text": 0,
+      "page": 48,
+      "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 20%.",
+      "requirement_ids": [
+        "overtime_b_c_daytime"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "d_daytime",
+      "clause": "Art. 72, comma 2",
+      "text": 0,
+      "page": 52,
+      "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 15%, se",
+      "requirement_ids": [
+        "overtime_d_daytime"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplementary",
+      "clause": "Art. 57, comma 5",
+      "text": 0,
+      "page": 46,
+      "quote": "maggiorata del 27% nel caso di lavoro supplementare",
+      "requirement_ids": [
+        "overtime_part_time_supplementary"
+      ]
+    },
+    {
+      "id": "paid_holidays",
+      "variant": "former_four_days",
+      "clause": "Art. 79, nota",
+      "text": 0,
+      "page": 56,
+      "quote": "S. Giuseppe, Ascensione, Corpus Domini e S. Pietro e Paolo",
+      "requirement_ids": [
+        "paid_holidays_former_four_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "a_60_b_20_c_d_28_hours",
+      "clause": "Art. 84, comma 2",
+      "text": 0,
+      "page": 58,
+      "quote": "— per i lavoratori con profili professionali A): 60 ore annue;",
+      "requirement_ids": [
+        "paid_leave_a_60_b_20_c_d_28_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 85",
+      "text": 0,
+      "page": 59,
+      "quote": "Tutti i lavoratori hanno diritto ad un permesso straordinario retribuito pari a tre giorni di",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "medical_prevention_2026",
+      "clause": "Art. 84, comma 8",
+      "text": 0,
+      "page": 58,
+      "quote": "A partire dall'anno 2026, tutti i lavoratori hanno altresì diritto",
+      "requirement_ids": [
+        "paid_leave_medical_prevention_2026"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Art. 100",
+      "text": 0,
+      "page": 65,
+      "quote": "il calcolo dell'indennità economica prevista dalla legge e da erogare per ogni ora di",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "a_post_2004",
+      "clause": "Art. 125",
+      "text": 0,
+      "page": 76,
+      "quote": "c) per gli scatti maturati dal 1° gennaio 2004 in poi: € 10,00 cadauno.",
+      "requirement_ids": [
+        "seniority_a_post_2004"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "b_c_d_cohorts",
+      "clause": "Artt. 126–129",
+      "text": 0,
+      "page": 78,
+      "quote": "La misura fissa degli scatti di anzianità è la seguente: € 10,00 cadauno.",
+      "requirement_ids": [
+        "seniority_b_c_d_cohorts"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "c1_c2_post_2004",
+      "clause": "Art. 127",
+      "text": 0,
+      "page": 77,
+      "quote": "C1 € 23,33",
+      "requirement_ids": [
+        "seniority_c1_c2_post_2004"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "a_c_d_daily_rates",
+      "clause": "Art. 106",
+      "text": 0,
+      "page": 67,
+      "quote": "una indennità pari al 65% della retribuzione media globale lorda",
+      "requirement_ids": [
+        "sickness_a_c_d_daily_rates"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "b_inps",
+      "clause": "Art. 108",
+      "text": 0,
+      "page": 69,
+      "quote": "essi già fruiscono dell'indennità economica di malattia da parte dell'Istituto",
+      "requirement_ids": [
+        "sickness_b_inps"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "new_hire_three_month_wait",
+      "clause": "Art. 106, comma 5",
+      "text": 1,
+      "page": 56,
+      "quote": "il diritto alla corresponsione dell'indennità giornaliera prevista dal presente articolo decorre dal 1° giorno successivo al terzo mese dell'assunzione.",
+      "requirement_ids": [
+        "sickness_new_hire_three_month_wait"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "waiting_period_post_2022",
+      "clause": "Art. 106, comma 1",
+      "text": 1,
+      "page": 55,
+      "quote": "Per gli eventi morbosi contratti successivamente all'1/1/2022, il periodo di carenza sarà indennizzato per le malattie di durata superiore a 8 giorni.",
+      "requirement_ids": [
+        "sickness_waiting_period_post_2022"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_on_rest_day",
+      "clause": "Art. 79, comma 4",
+      "text": 0,
+      "page": 56,
+      "quote": "dovrà essere corrisposta, in aggiunta alla normale retribuzione mensile, una giornata di retribuzione contrattuale",
+      "requirement_ids": [
+        "sunday_holiday_holiday_on_rest_day"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "hourly_paid_holiday",
+      "clause": "Art. 79, comma 3",
+      "text": 0,
+      "page": 56,
+      "quote": "verrà corrisposto un compenso pari ad 1/6 della normale retribuzione settimanale",
+      "requirement_ids": [
+        "sunday_holiday_hourly_paid_holiday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "worked_40pct",
+      "clause": "Art. 48, comma 1",
+      "text": 0,
+      "page": 43,
+      "quote": "Il lavoro domenicale o festivo è retribuito con la normale paga oraria maggiorata del 40%.",
+      "requirement_ids": [
+        "sunday_holiday_worked_40pct"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "fonte_opt_in",
+      "clause": "Art. 111",
+      "text": 0,
+      "page": 70,
+      "quote": "2,05% della retribuzione utile per il computo del T.F.R. a carico del datore di lavoro.",
+      "requirement_ids": [
+        "supplementary_pension_fonte_opt_in"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "b5",
+      "clause": "Art. 135",
+      "text": 0,
+      "page": 80,
+      "quote": "lavoratori con profilo professionale B5): due settimane;",
+      "requirement_ids": [
+        "termination_notice_b5"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "c_seniority",
+      "clause": "Art. 137",
+      "text": 0,
+      "page": 81,
+      "quote": "C1) 60 gg 90 gg",
+      "requirement_ids": [
+        "termination_notice_c_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "d",
+      "clause": "Art. 139",
+      "text": 0,
+      "page": 82,
+      "quote": "di 45 giorni di calendario.",
+      "requirement_ids": [
+        "termination_notice_d"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "porter_housing",
+      "clause": "Art. 132",
+      "text": 0,
+      "page": 79,
+      "quote": "lavoratori che usufruiscono dell'alloggio di servizio: tre mesi;",
+      "requirement_ids": [
+        "termination_notice_porter_housing"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "porter_without_housing",
+      "clause": "Art. 132",
+      "text": 0,
+      "page": 79,
+      "quote": "lavoratori che non usufruiscono dell'alloggio di servizio: 45 giorni di calendario.",
+      "requirement_ids": [
+        "termination_notice_porter_without_housing"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "property_transfer_doubled",
+      "clause": "Art. 143",
+      "text": 0,
+      "page": 83,
+      "quote": "i termini di",
+      "requirement_ids": [
+        "termination_notice_property_transfer_doubled"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "service_abolished",
+      "clause": "Art. 133",
+      "text": 0,
+      "page": 79,
+      "quote": "a dare un preavviso di mesi 12",
+      "requirement_ids": [
+        "termination_notice_service_abolished"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_50pct",
+      "clause": "Art. 134, comma 6",
+      "text": 0,
+      "page": 80,
+      "quote": "nella misura massima del 50% di quanto maturato",
+      "requirement_ids": [
+        "termination_tfr_advance_50pct"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "porter_in_kind",
+      "clause": "Art. 134, comma 3",
+      "text": 0,
+      "page": 80,
+      "quote": "del valore convenzionale degli elementi della retribuzione corrisposti in natura",
+      "requirement_ids": [
+        "termination_tfr_porter_in_kind"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "pro_rata_december",
+      "clause": "Art. 130",
+      "text": 0,
+      "page": 78,
+      "quote": "La frazione di mese pari o superiore ai 15 giorni vale per un mese intero.",
+      "requirement_ids": [
+        "thirteenth_month_pro_rata_december"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "inps_advance",
+      "clause": "Art. 91, comma 5",
+      "text": 0,
+      "page": 61,
+      "quote": "L'indennità viene anticipata dal datore di lavoro e posta a conguaglio con i contributi dovuti all'Inps",
+      "requirement_ids": [
+        "violence_leave_inps_advance"
+      ]
+    },
+    {
+      "id": "waste_allowance",
+      "variant": "a_b_d3_four_services",
+      "clause": "Art. 118",
+      "text": 0,
+      "page": 72,
+      "quote": "a) confezionamento sacchi/bidoni rifiuti: €. 0,50 per ciascuna unità immobiliare;",
+      "requirement_ids": [
+        "waste_allowance_a_b_d3_four_services"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_advance_2026",
+      "clause": "Art. 112, comma 2",
+      "text": 0,
+      "page": 70,
+      "quote": "il datore di lavoro sarà tenuto",
+      "requirement_ids": [
+        "workplace_injury_inail_advance_2026"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "scope_outside_employment",
+      "clause": "Art. 1, comma 2",
+      "text": 0,
+      "page": 14,
+      "quote": "Sono esclusi dall’applicazione del presente contratto tutti i lavoratori",
+      "reason": "Personal domestic work and workers employed by enterprises are outside this CCNL."
+    },
+    {
+      "institute": "union_representation",
+      "clause": "Artt. 3–5 (pp. 14-16)",
+      "text": 0,
+      "page": 14,
+      "quote": "Art. 3",
+      "reason": "Information and representative-body procedures have no fixed payroll entitlement; locally bargained allowances are inventoried separately."
+    },
+    {
+      "institute": "bilateral_governance",
+      "clause": "Artt. 8–15 (pp. 17-20)",
+      "text": 0,
+      "page": 17,
+      "quote": "Art. 8",
+      "reason": "Institutional and commission administration rather than employee pay; mandatory contributions separately inventoried."
+    },
+    {
+      "institute": "arbitration",
+      "clause": "Artt. 16–17 (pp. 20-22)",
+      "text": 0,
+      "page": 20,
+      "quote": "Commissioni territoriali di conciliazione",
+      "reason": "Procedure for resolution of disputes, not a payroll calculation."
+    },
+    {
+      "institute": "cleaning_materials",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 31,
+      "quote": "Il datore di lavoro deve fornire ai lavoratori gli strumenti e le materie di consumo occorrenti",
+      "reason": "Tools and consumables supplied by employer, not wage entitlement."
+    },
+    {
+      "institute": "hiring_documents",
+      "clause": "Artt. 31–32 (pp. 33-34)",
+      "text": 0,
+      "page": 33,
+      "quote": "L'assunzione dovrà risultare da atto scritto",
+      "reason": "Administrative hiring and records, no additional pay."
+    },
+    {
+      "institute": "fixed_term_legal_limits",
+      "clause": "Artt. 37–38 (pp. 37-38)",
+      "text": 0,
+      "page": 37,
+      "quote": "La proroga del contratto è ammessa per un massimo di quattro volte",
+      "reason": "Term limits and reporting, not a distinct payroll amount."
+    },
+    {
+      "institute": "night_work_safety",
+      "clause": "Arts. 41–42 (pp. 39-40)",
+      "text": 0,
+      "page": 39,
+      "quote": "Ai soli fini della tutela della salute",
+      "reason": "Safety qualification and scheduling; night premiums inventoried under night_work."
+    },
+    {
+      "institute": "annual_leave_scheduling",
+      "clause": "Art. 82",
+      "text": 0,
+      "page": 57,
+      "quote": "Il lavoratore ha facoltà di scegliere metà del periodo di ferie",
+      "reason": "Scheduling notice rather than annual-leave entitlement; art. 81 recorded separately."
+    },
+    {
+      "institute": "medical_visit_unused",
+      "clause": "Art. 84, comma 8",
+      "text": 0,
+      "page": 59,
+      "quote": "non sarà accantonata nel monte permessi né retribuita.",
+      "reason": "Unused preventive medical day not cashable; paid day separately inventoried."
+    },
+    {
+      "institute": "other_statutory_leaves",
+      "clause": "Artt. 86, 88–89 (pp. 59-60)",
+      "text": 0,
+      "page": 59,
+      "quote": "Per i permessi dei lavoratori chiamati a svolgere funzioni elettorali si fa riferimento alle",
+      "reason": "These clauses defer payment rules to law without establishing CCNL-specific rate."
+    },
+    {
+      "institute": "harassment_prevention",
+      "clause": "Art. 90 (pp. 60-61)",
+      "text": 0,
+      "page": 60,
+      "quote": "concordano di promuovere iniziative",
+      "reason": "Training, policy and protection rather than a new wage; violence leave separately inventoried."
+    },
+    {
+      "institute": "bilateral_future_study",
+      "clause": "Art. 103",
+      "text": 0,
+      "page": 66,
+      "quote": "Le parti danno mandato alla bilateralità di settore di effettuare uno studio finalizzato a:",
+      "reason": "Future study, no current 2026–2027 amount owed."
+    },
+    {
+      "institute": "sickness_certification",
+      "clause": "Art. 105 (pp. 66-67)",
+      "text": 0,
+      "page": 66,
+      "quote": "il lavoratore ha l'obbligo di dare",
+      "reason": "Reporting and certification procedure; indemnity inventoried separately."
+    },
+    {
+      "institute": "future_salary_proposal",
+      "clause": "Art. 148 (pp. 85-86)",
+      "text": 0,
+      "page": 85,
+      "quote": "Commissione paritetica",
+      "reason": "Future 2028 proposal only, not a payable 2026–2027 increase."
+    },
+    {
+      "institute": "renewal_procedure",
+      "clause": "Artt. 150–151",
+      "text": 0,
+      "page": 86,
+      "quote": "La piattaforma per il rinnovo del presente contratto",
+      "reason": "Procedure for future renewal; provisional increase contingent on new agreement after expiry."
+    },
+    {
+      "institute": "mail_order_template",
+      "clause": "Allegato n. 13",
+      "text": 0,
+      "page": 87,
+      "quote": "Oggetto: ordine di servizio",
+      "reason": "Order-of-service template, not additional pay beyond mail allowances."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 173 pages of the two signed 2025 copies read; earlier agreements that still govern clauses (26 July 1963, 30 June 1988, 12 May 1995, 15 March 1995, 17 April 1997) are not yet read."
+}

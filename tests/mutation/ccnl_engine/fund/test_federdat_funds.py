@@ -38,6 +38,7 @@ def _items(
     return totals
 
 
+@pytest.mark.census("vigilanza-privata-federdat-sf")
 def test_paid_funds_charge_their_shares() -> None:
     """Level D, Nov 2026, 1281.43: EBILAV 2.56 + 1.28, health 12 + 1.20 solidarity."""
     assert _items(frozenset({"ebilav", "ebilav_sanitario"})) == {
@@ -46,6 +47,7 @@ def test_paid_funds_charge_their_shares() -> None:
     }
 
 
+@pytest.mark.census("vigilanza-privata-federdat-sf")
 @pytest.mark.parametrize("funds", [frozenset()])
 def test_unpaid_funds_owe_the_elements(funds: frozenset[str]) -> None:
     """An employer that pays neither owes 25 and 15 EUR on 14 payments.

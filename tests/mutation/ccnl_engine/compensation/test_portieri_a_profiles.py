@@ -28,6 +28,7 @@ from ccnl_engine.inputs import (
 )
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("code", "values"),
     [
@@ -52,6 +53,7 @@ def test_a_profile_printed_monthly_minimums(
     ]
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize("code", [f"A{i}" for i in range(1, 10)])
 def test_a_profile_post_2004_seniority_increment(code: str) -> None:
     """Art. 125: one post-2004 triennium adds EUR 10.00 each month."""
