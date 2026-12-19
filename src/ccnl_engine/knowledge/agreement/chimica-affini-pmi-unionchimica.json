@@ -342,6 +342,29 @@
         ]
       },
       {
+        "id": "2026-12-19-ai-chimica-pmi-ferie",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 21 of the CCNL (Chimica - Concia, PDF pp. 149-150), the ferie by group and seniority.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          }
+        ],
+        "findings": [
+          "The bundle gave every worker 25 days beyond ten years; art. 21 gives the operai (group 4) 23 days from ten to 18 years and 25 beyond.",
+          "Not modelled: 27 days for the workers of groups 1-3 hired up to 31 July 1990 with more than 18 years."
+        ]
+      },
+      {
         "id": "2026-12-19-ai-chimica-pmi-enfea",
         "date": "2026-12-19",
         "reviewer": "claude-opus-5-5",
@@ -2523,7 +2546,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "8de63e9524144e75a336300439c5411d774c08c12fd9b0f44267880723c8a057",
+    "source_hash": "b08c30b3ccaece9528d644e9374d79b830855e290bcee8d8b4eaa1ceb5398fc3",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3320,21 +3343,74 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "chimica-affini-pmi-unionchimica",
-            "title": "CCNL Chimica e Affini PMI (Unionchimica-Confapi)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/chimica-pmi---confapi"
+            "document_id": "unionchimica-ccnl-testo-completo-2010",
+            "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
           },
-          "section": "Ferie — 20 gg (<10aa), 25 gg (>=10aa = 120 mesi)"
+          "page": "149-150",
+          "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
+          "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
         },
+        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 120 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 with more than 18 years are not modelled: a tier by hire date does not exist, and those workers have 36 years of service in 2026. The bundle has no intermedio category: a worker of group 3 takes these rules, not those of the operai.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T15:00:00Z",
+          "effective_from": "1997-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-chimica-pmi-ferie"
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "operaio": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 120,
+            "annual_days": "23"
+          },
+          {
+            "service_months_min": 216,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "149-150",
+            "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
+            "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
+          },
+          "transformation": "Group 4) of art. 11, the operai (the TFR table of the 1982 law sets them apart, group 3 being the intermedi): 4 weeks up to ten years, 4 weeks + 3 days beyond ten and up to 18, 5 weeks beyond 18; a week is five working days, so 20, 23 and 25 days, from 120 and 216 months of service.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T15:00:00Z",
+            "effective_from": "1997-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-chimica-pmi-ferie"
+          }
         }
       }
     },

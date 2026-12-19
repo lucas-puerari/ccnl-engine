@@ -37,21 +37,30 @@ def hospital_days(episode: SicknessEpisode, first: date, last: date) -> int:
     )
 
 
-def _left_out(episode: SicknessEpisode, first: date, last: date) -> set[date]:
-    """Return the days of ``episode`` a capped exclusion may leave out.
+def _stays(episode: SicknessEpisode, first: date, last: date) -> set[date]:
+    """Return the days of the hospital stays of ``episode`` in the span.
 
     Returns:
-        The days of its hospital stays, and for a serious illness its
-        therapy days (``excluded_comporto_days``), from ``first`` to ``last``.
+        The days from ``first`` to ``last`` within its stated stays.
     """
     days: set[date] = set()
     for start, end in episode.hospital_stays or ():
         low, high = max(start, first), min(end, last)
         days.update(low + timedelta(days=n) for n in range((high - low).days + 1))
-    if episode.serious_illness:
-        therapy = episode.excluded_comporto_days or ()
-        days.update(day for day in therapy if first <= day <= last)
     return days
+
+
+def _therapy(episode: SicknessEpisode, first: date, last: date) -> set[date]:
+    """Return the therapy days of a serious illness in the span.
+
+    Returns:
+        Its ``excluded_comporto_days`` from ``first`` to ``last``; none for
+        an illness that is not serious.
+    """
+    if not episode.serious_illness:
+        return set()
+    therapy = episode.excluded_comporto_days or ()
+    return {day for day in therapy if first <= day <= last}
 
 
 def excluded_days(
@@ -65,7 +74,8 @@ def excluded_days(
     The days of an illness that is not serious count against
     ``hospital_max_days``, those of a serious illness against
     ``serious_max_days``: each day once, the two maxima never summed for the
-    same illness.
+    same illness, unless ``serious_stays_apart`` puts its stays under the
+    first and its therapy days alone under the second.
 
     Returns:
         The days left out from ``first`` to ``last``; zero without
@@ -76,11 +86,13 @@ def excluded_days(
         return 0
     ordinary = serious = 0
     for episode in episodes:
-        days = len(_left_out(episode, first, last))
-        if episode.serious_illness:
-            serious += days
+        stays = _stays(episode, first, last)
+        therapy = _therapy(episode, first, last) - stays
+        if episode.serious_illness and not caps.serious_stays_apart:
+            serious += len(stays) + len(therapy)
         else:
-            ordinary += days
+            ordinary += len(stays)
+            serious += len(therapy)
     return min(ordinary, caps.hospital_max_days) + min(serious, caps.serious_max_days)
 
 

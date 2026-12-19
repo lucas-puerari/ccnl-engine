@@ -382,8 +382,8 @@
         ]
       },
       {
-        "id": "2026-12-20-ai-agenzie-marittime-cassa-mutua",
-        "date": "2026-12-20",
+        "id": "2026-12-19-ai-agenzie-marittime-cassa-mutua",
+        "date": "2026-12-19",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Art. 42 bis of the CCNL of 30 July 2021 (p. 42) and the renewal of 13 September 2024 (p. 11), the Cassa Mutua contribution.",
@@ -617,12 +617,12 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-20T01:00:00Z",
+            "extraction_timestamp": "2026-12-19T01:00:00Z",
             "effective_from": "2009-07-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-20T01:00:00Z",
+            "verified_at": "2026-12-19T01:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-20-ai-agenzie-marittime-cassa-mutua"
+            "review_id": "2026-12-19-ai-agenzie-marittime-cassa-mutua"
           }
         }
       }
@@ -1594,7 +1594,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "85c4d965e6ea204115ec636c04077d326c0aea814b7c98750b2000aecff1aa96",
+    "source_hash": "38c73661b458e4e3f9c0dc3880391200f08d80948a6ce5df5de1ba26e24faa0a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

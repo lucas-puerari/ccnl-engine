@@ -20,7 +20,7 @@ from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.services import NoticeTerms
 
 if TYPE_CHECKING:
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.band.models import NoticeBand
 
 _R, _D = TerminationCause.RESIGNATION, TerminationCause.DISMISSAL
 _HIRED = date(2024, 1, 1)
