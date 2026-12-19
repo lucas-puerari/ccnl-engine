@@ -45,6 +45,7 @@ def _allowance(level: str, roles: frozenset[str]) -> Decimal | None:
     return amounts[0] if amounts else None
 
 
+@pytest.mark.census("alimentaristi-cooperative-e016")
 @pytest.mark.parametrize(("level", "amount"), [("1A", "120.00"), ("1", "90.00")])
 def test_a_quadro_of_level_1a_or_1_is_paid_the_allowance(
     level: str, amount: str
@@ -53,6 +54,7 @@ def test_a_quadro_of_level_1a_or_1_is_paid_the_allowance(
     assert _allowance(level, frozenset({"quadro"})) == Decimal(amount)
 
 
+@pytest.mark.census("alimentaristi-cooperative-e016")
 def test_the_level_alone_does_not_pay_it() -> None:
     """Without the qualifica of quadro (the role) there is no allowance."""
     assert _allowance("1A", frozenset()) is None

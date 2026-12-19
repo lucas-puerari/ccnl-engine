@@ -351,22 +351,31 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """70 CCNLs have a survey; every census is still open: none is complete."""
+    """83 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 66
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 53
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
+        "acconciatura-estetica-confartigianato",
         "agenti-immobiliari-fiaip",
         "agenzie-viaggio-fiavet",
         "alimentari-federalimentare",
         "alimentari-pmi-unionalimentari",
+        "alimentaristi-cooperative-e016",
         "assicurazioni-ania",
+        "attivita-minerarie-assorisorse",
         "autoferrotranvieri-internavigatori",
+        "autorimesse-ic35",
         "autoscuole-unasca",
+        "autostrade-trafori",
+        "aziende-termali-federterme",
         "bancari-abi",
         "bcc-credito-cooperativo",
+        "calzaturiero-assocalzaturifici",
         "carta-cartone-assocarta",
+        "ced-assoced",
+        "cemento-calce-gesso-industria",
         "ceramica-industria-confindustria",
         "chimica-farmaceutica-federchimica",
         "commercio-confcommercio",
@@ -379,8 +388,10 @@ def test_the_complete_ccnls() -> None:
         "edilizia-artigianato-cna",
         "edilizia-cooperative-ancpl",
         "elettrico-elettricita-futura",
+        "energia-petrolio-confindustria",
         "enti-ricerca-aran",
         "farmacie-private-h121",
+        "federcasa",
         "funzioni-centrali-aran",
         "funzioni-locali-aran",
         "gas-acqua-utilitalia",
@@ -388,6 +399,8 @@ def test_the_complete_ccnls() -> None:
         "grafica-editoria-aieg",
         "igiene-ambientale-utilitalia",
         "impianti-sportivi-sport",
+        "industria-turistica-federturismo",
+        "informatica-pmi-unimatica",
         "istituzioni-servizi-socio-assistenziali-anaste",
         "istruzione-ricerca-aran",
         "lapidei-industria",

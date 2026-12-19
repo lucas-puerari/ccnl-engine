@@ -1,5 +1,977 @@
 {
   "schema_version": 1,
   "ccnl_id": "informatica-pmi-unimatica",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_former_holidays_32_hours",
+      "institute": "annual_leave",
+      "variant": "former_holidays_32_hours",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 35"
+      },
+      "discriminant": "former_holidays_32_hours",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Accrue 32 paid hours in lieu of abolished holidays. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "annual_leave_impiegati_hours",
+      "institute": "annual_leave",
+      "variant": "impiegati_hours",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.leave_rules.default_annual_days (repo/src/ccnl_engine/leave/services.py)",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules.default_annual_days; bundle work_rules.leave_rules.default_annual_days=26; signed text specifies 175h30/year for IT impiegati: reconcile and test hours."
+    },
+    {
+      "id": "annual_leave_payout",
+      "institute": "annual_leave",
+      "variant": "payout",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 69"
+      },
+      "discriminant": "payout",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.leave_rules.default_annual_days (repo/src/ccnl_engine/leave/settlement/decision.py)",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules.default_annual_days: 26-day annual leave is configured, but no work_rules.leave_rules.termination payout term is set. Add termination settlement configuration and a CCNL-specific accrued-unused-leave payout test."
+    },
+    {
+      "id": "annual_leave_rol_16_hours",
+      "institute": "annual_leave",
+      "variant": "rol_16_hours",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 35"
+      },
+      "discriminant": "rol_16_hours",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Accrue 16 annual ROL hours, subject to future renewals. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "banked_hours_half_premium",
+      "institute": "banked_hours",
+      "variant": "half_premium",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36 bis"
+      },
+      "discriminant": "half_premium",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "banked_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Bank overtime and pay half of the applicable premium. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "banked_hours_liquidation",
+      "institute": "banked_hours",
+      "variant": "liquidation",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36 bis"
+      },
+      "discriminant": "liquidation",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "banked_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Liquidate unused banked hours after 12 months at current remuneration. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "base_salary_apprentice_24_30_36",
+      "institute": "base_salary",
+      "variant": "apprentice_24_30_36",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_24_30_36",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#apprenticeship[professionalizzante_24/30/36].periods (repo/src/ccnl_engine/apprenticeship/rules.py)",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle apprenticeship[professionalizzante_24/30/36].periods; bundle apprenticeship professionalizzante_24/30/36 stages 8/10/12 months; collected test checks durations but not wage computation and classification difference."
+    },
+    {
+      "id": "base_salary_apprentice_automatic",
+      "institute": "base_salary",
+      "variant": "apprentice_automatic",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_automatic",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#apprenticeship[automatico_it].periods (repo/src/ccnl_engine/apprenticeship/rules.py)",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle apprenticeship[automatico_it].periods: automatico_it encodes levels 8/9 and 18 months, not the quoted E for six months then D/2; reconcile the historical-to-current level mapping and add a CCNL-specific automatic-track payroll test."
+    },
+    {
+      "id": "base_salary_apprentice_three_stages",
+      "institute": "base_salary",
+      "variant": "apprentice_three_stages",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_three_stages",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#apprenticeship[professionalizzante_24/30/36].periods (repo/src/ccnl_engine/apprenticeship/rules.py)",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle apprenticeship[professionalizzante_24/30/36].periods; bundle apprenticeship[].periods final stage sets levels_below=0; signed text says classification stays one below while pay reaches destination: model separately and test."
+    },
+    {
+      "id": "base_salary_it_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "it_levels_2026_2027",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 108 (baseline 2023); 2025 renewal not identified"
+      },
+      "discriminant": "it_levels_2026_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#levels[].base_salary.periods (repo/src/ccnl_engine/compensation/proration/services.py)",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[].base_salary.periods; bundle levels[].base_salary.periods provides 2026/27 figures from secondary cdltorino source, not a signed renewal. Find signed 8 April 2025 renewal, compare all Q/1–10 rates and collect variant-specific calculation tests; loader level-5 test verifies only bundle value, not signed source."
+    },
+    {
+      "id": "base_salary_trainee",
+      "institute": "base_salary",
+      "variant": "trainee",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 31"
+      },
+      "discriminant": "trainee",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Pay qualifying trainees at the last classification level. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "flex_benefits_annual_eligible",
+      "institute": "flex_benefits",
+      "variant": "annual_eligible",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. Flex benefits"
+      },
+      "discriminant": "annual_eligible",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "flex_benefits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Implement annual EUR 258 non-proportional welfare for eligible workers and collect a test. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "flex_benefits_pension_option",
+      "institute": "flex_benefits",
+      "variant": "pension_option",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 52"
+      },
+      "discriminant": "pension_option",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "flex_benefits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Allow contract welfare benefit to be directed to supplementary pension. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "flexible_hours_balancing",
+      "institute": "flexible_hours",
+      "variant": "balancing",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 35"
+      },
+      "discriminant": "balancing",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Reconcile flexible schedule hours at period-end and termination. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "flexible_hours_premium_10",
+      "institute": "flexible_hours",
+      "variant": "premium_10",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "premium_10",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Add 10% flex supplement from 2022 and test (bundle has no flexible-hours band). Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 37"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Pay difference to higher-level minimum during higher duties. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "hourly_divisor_apprentice_173",
+      "institute": "hourly_divisor",
+      "variant": "apprentice_173",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_173",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#parameters.hourly_divisor.periods (repo/src/ccnl_engine/compensation/proration/hourly_rules.py)",
+      "calculation": "hourly_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.hourly_divisor.periods: the only hourly divisor is 169 from 2025, not the quoted apprentice 173; resolve the signed 2019 amendment and add an apprentice-specific divisor calculation test."
+    },
+    {
+      "id": "hourly_divisor_regular_169",
+      "institute": "hourly_divisor",
+      "variant": "regular_169",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 105"
+      },
+      "discriminant": "regular_169",
+      "rule": "ccnl/informatica-pmi-unimatica:hourly_divisor",
+      "calculation": "hourly_divisor",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_6_3.py::TestLoadInformaticaPmiUnimatica::test_informatica_pmi_unimatica_hourly_divisor"
+      ],
+      "remediation": "Bundle parameters.hourly_divisor.periods=169; collected loader test verifies 169."
+    },
+    {
+      "id": "night_work_renewed_55",
+      "institute": "night_work",
+      "variant": "renewed_55",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "renewed_55",
+      "rule": "ccnl/informatica-pmi-unimatica:night_work",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent"
+      ],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands.U_NIGHT.rate=0.55; collected hand-oracle test verifies computed amount."
+    },
+    {
+      "id": "night_work_time_window",
+      "institute": "night_work",
+      "variant": "time_window",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 35"
+      },
+      "discriminant": "time_window",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Classify IT night-work hours between 21:00 and 07:00. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "on_call_remote_local",
+      "institute": "on_call",
+      "variant": "remote_local",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 90"
+      },
+      "discriminant": "remote_local",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Compute remote/on-site intervention bands, clarify OCR table visually. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "on_call_standby_7_10",
+      "institute": "on_call",
+      "variant": "standby_7_10",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 90"
+      },
+      "discriminant": "standby_7_10",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Pay IT on-call availability at 7% weekday and 10% holiday. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_definition",
+      "institute": "overtime",
+      "variant": "definition",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36"
+      },
+      "discriminant": "definition",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Implement overtime classification relative to company schedule excluding flex arrangements. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_night_shift",
+      "institute": "overtime",
+      "variant": "night_shift",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36, Tabella maggiorazioni"
+      },
+      "discriminant": "night_shift",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate: OT_NOTTURNO is 55%, not the quoted 61% night-shift/non-contiguous case; add a separate 61% band and three-hour minimum where applicable, plus a CCNL-specific payroll test."
+    },
+    {
+      "id": "overtime_night_shift_61",
+      "institute": "overtime",
+      "variant": "night_shift_61",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "night_shift_61",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate: OT_NOTTURNO is 55%, not 61%; implement the distinct night-shift overtime 61% case and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_non_contiguous_61",
+      "institute": "overtime",
+      "variant": "non_contiguous_61",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "non_contiguous_61",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate: OT_NOTTURNO is 55%, not the quoted 61%; encode the non-contiguous 61% band and three-hour minimum, then collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_non_contiguous_night",
+      "institute": "overtime",
+      "variant": "non_contiguous_night",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36, Tabella maggiorazioni"
+      },
+      "discriminant": "non_contiguous_night",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands[OT_NOTTURNO].rate: OT_NOTTURNO is 55% with no non-contiguous classification or three-hour minimum; encode both and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_weekday_31",
+      "institute": "overtime",
+      "variant": "weekday_31",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "weekday_31",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.overtime_bands[OT_DIURNO].rate; bundle work_rules.time_supplements.overtime_bands.OT_DIURNO=0.31; collect exact scenario. Collect a CCNL-specific clause calculation test."
+    },
+    {
+      "id": "paid_leave_severe_conditions",
+      "institute": "paid_leave",
+      "variant": "severe_conditions",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Conciliazione dei tempi di vita e di lavoro"
+      },
+      "discriminant": "severe_conditions",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Pay 16 annual hours for eligible workers with serious illness or care duties. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_elastic_extra",
+      "institute": "part_time",
+      "variant": "elastic_extra",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 27"
+      },
+      "discriminant": "elastic_extra",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Implement 22% extra-hours elastic supplement. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_elastic_placement",
+      "institute": "part_time",
+      "variant": "elastic_placement",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 27"
+      },
+      "discriminant": "elastic_placement",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Implement 10% elastic schedule supplement. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_excess_hours",
+      "institute": "part_time",
+      "variant": "excess_hours",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 27"
+      },
+      "discriminant": "excess_hours",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Implement 30% above the supplementary-hours limit. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 27"
+      },
+      "discriminant": "proportional",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#levels[].base_salary.periods; parameters.hourly_divisor.periods (repo/src/ccnl_engine/compensation/proration/services.py)",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[].base_salary.periods; parameters.hourly_divisor.periods: base salaries and 169 divisor feed generic part-time proration; collect a CCNL-specific test for prorated economic entitlements and check the full normative scope."
+    },
+    {
+      "id": "part_time_short_notice",
+      "institute": "part_time",
+      "variant": "short_notice",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 27"
+      },
+      "discriminant": "short_notice",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Implement additional 10% short-notice supplement. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "seniority_apprentice_after_confirmation",
+      "institute": "seniority",
+      "variant": "apprentice_after_confirmation",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_after_confirmation",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#parameters.seniority_increments.apprentice_amount (repo/src/ccnl_engine/seniority/rules.py)",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.seniority_increments.apprentice_amount; bundle parameters.seniority_increments.apprentice_amount=0; collected test checks parameter, not full post-confirmation seniority calculation."
+    },
+    {
+      "id": "seniority_fixed_term",
+      "institute": "seniority",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 26"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Count prior fixed-term employment with breaks at most 12 months. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "shift_work_day_night",
+      "institute": "shift_work",
+      "variant": "day_night",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36, Tabella maggiorazioni"
+      },
+      "discriminant": "day_night",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT/U_NIGHT_SHIFT].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands[U_DAY_SHIFT/U_NIGHT_SHIFT].rate; bundle work_rules.time_supplements.supplement_bands.U_DAY_SHIFT=0.06 and U_NIGHT_SHIFT=0.24; collect shift-specific tests."
+    },
+    {
+      "id": "shift_work_renewed_6_24",
+      "institute": "shift_work",
+      "variant": "renewed_6_24",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "renewed_6_24",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT/U_NIGHT_SHIFT].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands[U_DAY_SHIFT/U_NIGHT_SHIFT].rate; bundle work_rules.time_supplements.supplement_bands.U_DAY_SHIFT=0.06 and U_NIGHT_SHIFT=0.24; collect shift-specific tests."
+    },
+    {
+      "id": "sickness_apprentice_it",
+      "institute": "sickness",
+      "variant": "apprentice_it",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice_it",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.bands[0] (repo/src/ccnl_engine/sickness/variant/rules.py)",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules.cumulation.bands[0]: general sickness band has 180 full-pay days but 365 comporto days, not the apprentice-specific 15 months; add apprentice_sickness_rules and a CCNL-specific apprentice pay/comporto test."
+    },
+    {
+      "id": "sickness_cumulation_36_months",
+      "institute": "sickness",
+      "variant": "cumulation_36_months",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Malattia e infortunio"
+      },
+      "discriminant": "cumulation_36_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.window_years (repo/src/ccnl_engine/sickness/integration/cumulation.py)",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules.cumulation.window_years; bundle work_rules.sickness_rules.cumulation.window_years=3; collect exact rolling-window test."
+    },
+    {
+      "id": "sickness_during_notice",
+      "institute": "sickness",
+      "variant": "during_notice",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Malattia e infortunio"
+      },
+      "discriminant": "during_notice",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Pay notice-period missed hours less INPS benefit. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "sickness_excluded_episodes",
+      "institute": "sickness",
+      "variant": "excluded_episodes",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Malattia e infortunio"
+      },
+      "discriminant": "excluded_episodes",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Exclude hospital, life-saving therapies and up to 90 days of long continuous sickness. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 26"
+      },
+      "discriminant": "fixed_term",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.bands[0] (repo/src/ccnl_engine/sickness/variant/rules.py)",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules.cumulation.bands[0]: general 180/365-day sickness band is read for employment, but no fixed-term-specific cap/INPS entitlement is in this bundle; encode limits and collect a CCNL-specific fixed-term calculation test."
+    },
+    {
+      "id": "sickness_net_180_then_50",
+      "institute": "sickness",
+      "variant": "net_180_then_50",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Malattia e infortunio"
+      },
+      "discriminant": "net_180_then_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sickness_rules.cumulation.bands[0]; work_rules.sickness_rules.net_basis (repo/src/ccnl_engine/sickness/services.py)",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules.cumulation.bands[0]; work_rules.sickness_rules.net_basis; bundle work_rules.sickness_rules 100% first 180, 50% thereafter, net_basis=true; verify with collected case including INPS and exclusions. Collect a CCNL-specific clause calculation test."
+    },
+    {
+      "id": "sickness_short_events",
+      "institute": "sickness",
+      "variant": "short_events",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Malattia e infortunio"
+      },
+      "discriminant": "short_events",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Count short sickness events twice after fourth eligible event. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "sickness_vertical_part_time",
+      "institute": "sickness",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 27, dichiarazione a verbale"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Apply working-day equivalence of 129/154 and 86/103 for part-time sickness. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "sunday_holiday_discontinuous_sunday",
+      "institute": "sunday_holiday",
+      "variant": "discontinuous_sunday",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36"
+      },
+      "discriminant": "discontinuous_sunday",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.supplement_bands[U_SUNDAY].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands[U_SUNDAY].rate: U_SUNDAY is 55%, not the quoted 14.54% for discontinuous workers; add a category-specific band and a CCNL-specific test."
+    },
+    {
+      "id": "sunday_holiday_impiegati_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_coincidence",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 68"
+      },
+      "discriminant": "impiegati_coincidence",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sunday_holidays.divisor (repo/src/ccnl_engine/compensation/sunday_holiday/rules.py)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sunday_holidays.divisor; bundle has a related value/rule, but no collected variant-specific scenario proves the full quoted entitlement; reconcile any noted mismatch. Collect a CCNL-specific clause calculation test."
+    },
+    {
+      "id": "sunday_holiday_operai_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "operai_coincidence",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 60"
+      },
+      "discriminant": "operai_coincidence",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.sunday_holidays.divisor (repo/src/ccnl_engine/compensation/sunday_holiday/rules.py)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sunday_holidays.divisor; bundle has a related value/rule, but no collected variant-specific scenario proves the full quoted entitlement; reconcile any noted mismatch. Collect a CCNL-specific clause calculation test."
+    },
+    {
+      "id": "sunday_holiday_ordinary",
+      "institute": "sunday_holiday",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 36, Tabella maggiorazioni"
+      },
+      "discriminant": "ordinary",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.supplement_bands[U_SUNDAY/U_HOLIDAY].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands[U_SUNDAY/U_HOLIDAY].rate; bundle work_rules.time_supplements.supplement_bands.U_SUNDAY/U_HOLIDAY=0.55; collect exact scenario. Collect a CCNL-specific clause calculation test."
+    },
+    {
+      "id": "sunday_holiday_renewed_55_31",
+      "institute": "sunday_holiday",
+      "variant": "renewed_55_31",
+      "source": {
+        "document_id": "unimatica-rinnovo-2021-cnel-133946",
+        "section": "Art. 36"
+      },
+      "discriminant": "renewed_55_31",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.supplement_bands[U_SUNDAY/U_HOLIDAY/U_HOLIDAY_REST].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands[U_SUNDAY/U_HOLIDAY/U_HOLIDAY_REST].rate: 55% ordinary and 31% technical-rest bands exist; collect a CCNL-specific test comparing both cases, including technical-area eligibility."
+    },
+    {
+      "id": "sunday_holiday_technical_rest",
+      "institute": "sunday_holiday",
+      "variant": "technical_rest",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 35"
+      },
+      "discriminant": "technical_rest",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_REST].rate (repo/src/ccnl_engine/working_time/supplement/bands.py)",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.time_supplements.supplement_bands[U_HOLIDAY_REST].rate; bundle work_rules.time_supplements.supplement_bands.U_HOLIDAY_REST=0.31; collect IT-area compensatory-rest test."
+    },
+    {
+      "id": "termination_notice_impiegati_groups",
+      "institute": "termination_notice",
+      "variant": "impiegati_groups",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 74"
+      },
+      "discriminant": "impiegati_groups",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Calculate notice by level group and seniority; account for fixed start on 1st/15th. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_notice_it_technical",
+      "institute": "termination_notice",
+      "variant": "it_technical",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 74, normativa speciale"
+      },
+      "discriminant": "it_technical",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Apply IT technical Q/1/2 and up-to-3 special resignation notice. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_notice_training_extensions",
+      "institute": "termination_notice",
+      "variant": "training_extensions",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 74, normativa speciale"
+      },
+      "discriminant": "training_extensions",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Include training and professional certification notice extensions. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_tfr_notice_pay",
+      "institute": "termination_tfr",
+      "variant": "notice_pay",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 74"
+      },
+      "discriminant": "notice_pay",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Include paid notice in TFR accrual where due. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 72"
+      },
+      "discriminant": "impiegati",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#parameters.additional_months.periods; parameters.accrual_rule (repo/src/ccnl_engine/extra_month/qualification/services.py)",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months.periods; parameters.accrual_rule; bundle parameters.additional_months=13 and accrual_rule >15 days; test amount and accrual by category."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 64"
+      },
+      "discriminant": "operai",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#parameters.additional_months.periods; parameters.hourly_divisor.periods (repo/src/ccnl_engine/extra_month/services.py)",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months.periods; parameters.hourly_divisor.periods; bundle parameters.additional_months=13; test 169 hourly rates and operai accrual."
+    },
+    {
+      "id": "thirteenth_month_operai_accrual",
+      "institute": "thirteenth_month",
+      "variant": "operai_accrual",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 64"
+      },
+      "discriminant": "operai_accrual",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#parameters.additional_months.periods; parameters.accrual_rule (repo/src/ccnl_engine/extra_month/qualification/services.py)",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months.periods; parameters.accrual_rule: 13th month and >15-day accrual threshold exist; collect a CCNL-specific operai 1/12 accrual and paid-absence calculation test."
+    },
+    {
+      "id": "travel_allowance_day_trip",
+      "institute": "travel_allowance",
+      "variant": "day_trip",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 47"
+      },
+      "discriminant": "day_trip",
+      "rule": "ccnl/informatica-pmi-unimatica:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_half_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
+      ],
+      "remediation": "Bundle work_rules.travel_allowance.daily_share.rate=0.5, long_mission_discount=0.3/two_month_mission_discount=0.6/habitual_discount=0.6; collected hand-oracle scenario verifies amount."
+    },
+    {
+      "id": "travel_allowance_habitual",
+      "institute": "travel_allowance",
+      "variant": "habitual",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 47"
+      },
+      "discriminant": "habitual",
+      "rule": "ccnl/informatica-pmi-unimatica:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_half_the_daily_pay_falls_with_the_length_of_the_mission[habitual]"
+      ],
+      "remediation": "Bundle work_rules.travel_allowance.daily_share.rate=0.5, long_mission_discount=0.3/two_month_mission_discount=0.6/habitual_discount=0.6; collected hand-oracle scenario verifies amount."
+    },
+    {
+      "id": "travel_allowance_long_mission",
+      "institute": "travel_allowance",
+      "variant": "long_mission",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 47"
+      },
+      "discriminant": "long_mission",
+      "rule": "ccnl/informatica-pmi-unimatica:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_half_the_daily_pay_falls_with_the_length_of_the_mission[second-month]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_unimatica_mission.py::test_half_the_daily_pay_falls_with_the_length_of_the_mission[third-month]"
+      ],
+      "remediation": "Bundle work_rules.travel_allowance.daily_share.rate=0.5, long_mission_discount=0.3/two_month_mission_discount=0.6/habitual_discount=0.6; collected hand-oracle scenario verifies amount."
+    },
+    {
+      "id": "workplace_injury_all_categories",
+      "institute": "workplace_injury",
+      "variant": "all_categories",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Malattia e infortunio"
+      },
+      "discriminant": "all_categories",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Integrate INAIL through temporary invalidity to full ordinary pay. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "unimatica-ccnl-2018-cnel-90438",
+        "section": "Art. 30"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/informatica-pmi-unimatica: no clause-specific bundle field (repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or wired CCNL engine path: Pay accident day in full, integrate INAIL to 100% from following day through INAIL benefit period; collect test. Add bundle configuration/engine handling and a CCNL-specific calculation test."
+    }
+  ]
 }

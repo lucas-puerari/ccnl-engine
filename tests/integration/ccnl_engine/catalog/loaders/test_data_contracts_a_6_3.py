@@ -7,6 +7,8 @@ Private Agidae, Assicurazioni Ania.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
@@ -113,6 +115,7 @@ class TestLoadForzePoliziaOrdinamentoCivile:
         assert si.maximum_count == 0
 
 
+@pytest.mark.census("informatica-pmi-unimatica")
 class TestLoadInformaticaPmiUnimatica:
     """Tests for informatica-pmi-unimatica (CCNL G029 Settore Informatico)."""
 

@@ -1,5 +1,1512 @@
 {
   "schema_version": 1,
   "ccnl_id": "autorimesse-ic35",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_rules_unpaid_deduction",
+      "institute": "absence_rules",
+      "variant": "unpaid_deduction",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 69"
+      },
+      "discriminant": "unpaid_deduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "absence_rules",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle specifies by_26 and src/ccnl_engine/absence/policies.py reads it for unpaid absence. Add a collected autorimesse-ic35 test deducting precisely one unpaid day at 1/26 of monthly pay (Art. 69)."
+    },
+    {
+      "id": "annual_leave_five_day_week",
+      "institute": "annual_leave",
+      "variant": "five_day_week",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 26"
+      },
+      "discriminant": "five_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising annual_leave/five_day_week against the quoted Art. 26 value and all applicable boundaries; the bundle path work_rules.leave_rules.default_annual_days alone is not test proof."
+    },
+    {
+      "id": "annual_leave_six_day_week",
+      "institute": "annual_leave",
+      "variant": "six_day_week",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 26"
+      },
+      "discriminant": "six_day_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads 22 days for every schedule; Art. 26 requires 26 for a six-day week. Add a six-day entitlement branch and collect an autorimesse-ic35 test for 26 days."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 40"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising base_salary/daily_divisor against the quoted Art. 40 value and all applicable boundaries; the bundle path work_rules.absence_rules.daily_divisor_method alone is not test proof."
+    },
+    {
+      "id": "base_salary_driving_license_other_duties",
+      "institute": "base_salary",
+      "variant": "driving_license_other_duties",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 56"
+      },
+      "discriminant": "driving_license_other_duties",
+      "rule": "ccnl/autorimesse-ic35:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 56 rule and its quoted value/conditions for base_salary/driving_license_other_duties in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "base_salary_ear_fixed",
+      "institute": "base_salary",
+      "variant": "ear_fixed",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 41"
+      },
+      "discriminant": "ear_fixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#levels[*].fixed_allowances[EAR]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising base_salary/ear_fixed against the quoted Art. 41 value and all applicable boundaries; the bundle path levels[*].fixed_allowances[EAR] alone is not test proof."
+    },
+    {
+      "id": "base_salary_general_levels",
+      "institute": "base_salary",
+      "variant": "general_levels",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Allegato 1"
+      },
+      "discriminant": "general_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising base_salary/general_levels against the quoted Allegato 1 value and all applicable boundaries; the bundle path levels[*].base_salary alone is not test proof."
+    },
+    {
+      "id": "base_salary_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_divisors",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 40"
+      },
+      "discriminant": "hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.week_divisors",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_week_divisors.py::test_autorimesse_divides_by_the_divisor_of_the_role_week[44-191]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 40"
+    },
+    {
+      "id": "base_salary_internalised_lower_level_24_months",
+      "institute": "base_salary",
+      "variant": "internalised_lower_level_24_months",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 37"
+      },
+      "discriminant": "internalised_lower_level_24_months",
+      "rule": "ccnl/autorimesse-ic35:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 37 rule and its quoted value/conditions for base_salary/internalised_lower_level_24_months in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "base_salary_interrupted_shift_operai",
+      "institute": "base_salary",
+      "variant": "interrupted_shift_operai",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 67"
+      },
+      "discriminant": "interrupted_shift_operai",
+      "rule": "ccnl/autorimesse-ic35:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 67 rule and its quoted value/conditions for base_salary/interrupted_shift_operai in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "base_salary_pay_components",
+      "institute": "base_salary",
+      "variant": "pay_components",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 40"
+      },
+      "discriminant": "pay_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising base_salary/pay_components against the quoted Art. 40 value and all applicable boundaries; the bundle path levels[*].fixed_allowances alone is not test proof."
+    },
+    {
+      "id": "bilateral_funds_nonmember_cash",
+      "institute": "bilateral_funds",
+      "variant": "nonmember_cash",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 10"
+      },
+      "discriminant": "nonmember_cash",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 10 rule and its quoted value/conditions for bilateral_funds/nonmember_cash in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "board_lodging_on_site",
+      "institute": "board_lodging",
+      "variant": "on_site",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 46"
+      },
+      "discriminant": "on_site",
+      "rule": "ccnl/autorimesse-ic35:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 46 rule and its quoted value/conditions for board_lodging/on_site in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 6"
+      },
+      "discriminant": "company",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 6 rule and its quoted value/conditions for bonus_pdr/company in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "cash_handling_levels",
+      "institute": "cash_handling",
+      "variant": "levels",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "levels",
+      "rule": "ccnl/autorimesse-ic35:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 45 rule and its quoted value/conditions for cash_handling/levels in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "counter_allowance_rental",
+      "institute": "counter_allowance",
+      "variant": "rental",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "rental",
+      "rule": "ccnl/autorimesse-ic35:counter_allowance",
+      "calculation": "counter_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 45 rule and its quoted value/conditions for counter_allowance/rental in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "equalisation_element_company_annual_prorata",
+      "institute": "equalisation_element",
+      "variant": "company_annual_prorata",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 6"
+      },
+      "discriminant": "company_annual_prorata",
+      "rule": "ccnl/autorimesse-ic35:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 6 rule and its quoted value/conditions for equalisation_element/company_annual_prorata in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "equalisation_element_no_company_agreement",
+      "institute": "equalisation_element",
+      "variant": "no_company_agreement",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 6, Elemento di garanzia retributiva"
+      },
+      "discriminant": "no_company_agreement",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 6, Elemento di garanzia retributiva rule and its quoted value/conditions for equalisation_element/no_company_agreement in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "equalisation_element_part_time",
+      "institute": "equalisation_element",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 6, Elemento di garanzia retributiva"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 6, Elemento di garanzia retributiva rule and its quoted value/conditions for equalisation_element/part_time in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "equalisation_element_termination_prorata",
+      "institute": "equalisation_element",
+      "variant": "termination_prorata",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 6"
+      },
+      "discriminant": "termination_prorata",
+      "rule": "ccnl/autorimesse-ic35:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 6 rule and its quoted value/conditions for equalisation_element/termination_prorata in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "foreign_language_allowance_monthly",
+      "institute": "foreign_language_allowance",
+      "variant": "monthly",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "monthly",
+      "rule": "ccnl/autorimesse-ic35:foreign_language_allowance",
+      "calculation": "foreign_language_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 45 rule and its quoted value/conditions for foreign_language_allowance/monthly in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "fourteenth_month_ordinary",
+      "institute": "fourteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 44"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising fourteenth_month/ordinary against the quoted Art. 44 value and all applicable boundaries; the bundle path parameters.additional_months alone is not test proof."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 15"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#levels[Q1,Q2].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_autorimesse_quadri.py::test_function_allowance_in_month_extra_months_and_tfr[Q1-67.00]",
+        "tests/mutation/ccnl_engine/compensation/test_autorimesse_quadri.py::test_function_allowance_in_month_extra_months_and_tfr[Q2-51.00]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 15."
+    },
+    {
+      "id": "function_allowance_team_assistant",
+      "institute": "function_allowance",
+      "variant": "team_assistant",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 15"
+      },
+      "discriminant": "team_assistant",
+      "rule": "ccnl/autorimesse-ic35:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 15 rule and its quoted value/conditions for function_allowance/team_assistant in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "health_insurance_monthly_premium",
+      "institute": "health_insurance",
+      "variant": "monthly_premium",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 11"
+      },
+      "discriminant": "monthly_premium",
+      "rule": "ccnl/autorimesse-ic35:health_insurance",
+      "calculation": "health_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 11 rule and its quoted value/conditions for health_insurance/monthly_premium in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "health_insurance_permanent",
+      "institute": "health_insurance",
+      "variant": "permanent",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 11"
+      },
+      "discriminant": "permanent",
+      "rule": "ccnl/autorimesse-ic35:health_insurance",
+      "calculation": "health_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 11 rule and its quoted value/conditions for health_insurance/permanent in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "internship_allowance_trainees",
+      "institute": "internship_allowance",
+      "variant": "trainees",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 34"
+      },
+      "discriminant": "trainees",
+      "rule": "ccnl/autorimesse-ic35:internship_allowance",
+      "calculation": "internship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 34 rule and its quoted value/conditions for internship_allowance/trainees in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "lump_sum_january_2026",
+      "institute": "lump_sum",
+      "variant": "january_2026",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Una tantum"
+      },
+      "discriminant": "january_2026",
+      "rule": "ccnl/autorimesse-ic35:lump_sum",
+      "calculation": "lump_sum",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Una tantum rule and its quoted value/conditions for lump_sum/january_2026 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "maternity_compulsory_topup",
+      "institute": "maternity",
+      "variant": "compulsory_topup",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 68"
+      },
+      "discriminant": "compulsory_topup",
+      "rule": "ccnl/autorimesse-ic35:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 68 rule and its quoted value/conditions for maternity/compulsory_topup in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "meal_benefit_daily_2026",
+      "institute": "meal_benefit",
+      "variant": "daily_2026",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "daily_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#parameters.meal_benefit_daily",
+      "calculation": "meal_benefit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/meal/test_services.py::test_autorimesse_has_no_headcount_threshold[2026-10-16.00]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 45"
+    },
+    {
+      "id": "meal_benefit_daily_2027",
+      "institute": "meal_benefit",
+      "variant": "daily_2027",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Art. 44"
+      },
+      "discriminant": "daily_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#parameters.meal_benefit_daily",
+      "calculation": "meal_benefit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/meal/test_services.py::test_autorimesse_has_no_headcount_threshold[2027-4-20.00]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 44"
+    },
+    {
+      "id": "meal_benefit_minimum_five_hours",
+      "institute": "meal_benefit",
+      "variant": "minimum_five_hours",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Art. 44"
+      },
+      "discriminant": "minimum_five_hours",
+      "rule": "ccnl/autorimesse-ic35:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 44 rule and its quoted value/conditions for meal_benefit/minimum_five_hours in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "night_work_night_guard",
+      "institute": "night_work",
+      "variant": "night_guard",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 21"
+      },
+      "discriminant": "night_guard",
+      "rule": "ccnl/autorimesse-ic35:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 21 rule and its quoted value/conditions for night_work/night_guard in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 21"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising night_work/ordinary against the quoted Art. 21 value and all applicable boundaries; the bundle path work_rules.time_supplements.supplement_bands alone is not test proof."
+    },
+    {
+      "id": "overtime_driver_beyond_42",
+      "institute": "overtime",
+      "variant": "driver_beyond_42",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 19"
+      },
+      "discriminant": "driver_beyond_42",
+      "rule": "ccnl/autorimesse-ic35:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 19 rule and its quoted value/conditions for overtime/driver_beyond_42 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "overtime_rental_40_to_48",
+      "institute": "overtime",
+      "variant": "rental_40_to_48",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 19"
+      },
+      "discriminant": "rental_40_to_48",
+      "rule": "ccnl/autorimesse-ic35:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 19 rule and its quoted value/conditions for overtime/rental_40_to_48 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "overtime_weekday_night_holiday",
+      "institute": "overtime",
+      "variant": "weekday_night_holiday",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 21"
+      },
+      "discriminant": "weekday_night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising overtime/weekday_night_holiday against the quoted Art. 21 value and all applicable boundaries; the bundle path work_rules.time_supplements.overtime_bands alone is not test proof."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 63"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 63 rule and its quoted value/conditions for paid_leave/bereavement in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_bone_marrow_donor",
+      "institute": "paid_leave",
+      "variant": "bone_marrow_donor",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 80"
+      },
+      "discriminant": "bone_marrow_donor",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 80 rule and its quoted value/conditions for paid_leave/bone_marrow_donor in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_disability_care",
+      "institute": "paid_leave",
+      "variant": "disability_care",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 75"
+      },
+      "discriminant": "disability_care",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 75 rule and its quoted value/conditions for paid_leave/disability_care in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_endometriosis",
+      "institute": "paid_leave",
+      "variant": "endometriosis",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Art. 63"
+      },
+      "discriminant": "endometriosis",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 63 rule and its quoted value/conditions for paid_leave/endometriosis in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 76"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 76 rule and its quoted value/conditions for paid_leave/gender_violence in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 66"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 66 rule and its quoted value/conditions for paid_leave/marriage in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_rol_40_hours_and_two_days",
+      "institute": "paid_leave",
+      "variant": "rol_40_hours_and_two_days",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 19"
+      },
+      "discriminant": "rol_40_hours_and_two_days",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 19 rule and its quoted value/conditions for paid_leave/rol_40_hours_and_two_days in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_safety_assembly",
+      "institute": "paid_leave",
+      "variant": "safety_assembly",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 72"
+      },
+      "discriminant": "safety_assembly",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 72 rule and its quoted value/conditions for paid_leave/safety_assembly in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_student_150_hours",
+      "institute": "paid_leave",
+      "variant": "student_150_hours",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 61"
+      },
+      "discriminant": "student_150_hours",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 61 rule and its quoted value/conditions for paid_leave/student_150_hours in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_student_exams",
+      "institute": "paid_leave",
+      "variant": "student_exams",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 61"
+      },
+      "discriminant": "student_exams",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 61 rule and its quoted value/conditions for paid_leave/student_exams in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_union_ani",
+      "institute": "paid_leave",
+      "variant": "union_ani",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 58"
+      },
+      "discriminant": "union_ani",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 58 rule and its quoted value/conditions for paid_leave/union_ani in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paid_leave_union_non_ani",
+      "institute": "paid_leave",
+      "variant": "union_non_ani",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 58"
+      },
+      "discriminant": "union_non_ani",
+      "rule": "ccnl/autorimesse-ic35:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 58 rule and its quoted value/conditions for paid_leave/union_non_ani in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "parental_leave_adoption_foster",
+      "institute": "parental_leave",
+      "variant": "adoption_foster",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 68"
+      },
+      "discriminant": "adoption_foster",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.insured_absence.parental",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/test_adoption.py::test_the_adopted_child_is_paid_from_its_entry[from-entry]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 68"
+    },
+    {
+      "id": "parental_leave_disability_40_percent",
+      "institute": "parental_leave",
+      "variant": "disability_40_percent",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 75"
+      },
+      "discriminant": "disability_40_percent",
+      "rule": "ccnl/autorimesse-ic35:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 75 rule and its quoted value/conditions for parental_leave/disability_40_percent in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "parental_leave_first_30_days",
+      "institute": "parental_leave",
+      "variant": "first_30_days",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 68"
+      },
+      "discriminant": "first_30_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.insured_absence.parental",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_autorimesse_prior_pieces_and_unknown_history"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 68"
+    },
+    {
+      "id": "parental_leave_hourly_administrative",
+      "institute": "parental_leave",
+      "variant": "hourly_administrative",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 79"
+      },
+      "discriminant": "hourly_administrative",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_autorimesse_hours.py::test_multiples_of_an_hour_make_a_day_of_leave"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 79"
+    },
+    {
+      "id": "part_time_elastic_15",
+      "institute": "part_time",
+      "variant": "elastic_15",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 30"
+      },
+      "discriminant": "elastic_15",
+      "rule": "ccnl/autorimesse-ic35:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 30 rule and its quoted value/conditions for part_time/elastic_15 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "part_time_pro_rata",
+      "institute": "part_time",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 30"
+      },
+      "discriminant": "pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising part_time/pro_rata against the quoted Art. 30 value and all applicable boundaries; the bundle path work_rules alone is not test proof."
+    },
+    {
+      "id": "part_time_supplement_28_60",
+      "institute": "part_time",
+      "variant": "supplement_28_60",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 30"
+      },
+      "discriminant": "supplement_28_60",
+      "rule": "ccnl/autorimesse-ic35:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 30 rule and its quoted value/conditions for part_time/supplement_28_60 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "paternity_birth_eleven_days",
+      "institute": "paternity",
+      "variant": "birth_eleven_days",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 68"
+      },
+      "discriminant": "birth_eleven_days",
+      "rule": "ccnl/autorimesse-ic35:paternity",
+      "calculation": "paternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 68 rule and its quoted value/conditions for paternity/birth_eleven_days in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "payroll_deductions_driver_damage",
+      "institute": "payroll_deductions",
+      "variant": "driver_damage",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 55"
+      },
+      "discriminant": "driver_damage",
+      "rule": "ccnl/autorimesse-ic35:payroll_deductions",
+      "calculation": "payroll_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 55 rule and its quoted value/conditions for payroll_deductions/driver_damage in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "payroll_deductions_union_dues",
+      "institute": "payroll_deductions",
+      "variant": "union_dues",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 58"
+      },
+      "discriminant": "union_dues",
+      "rule": "ccnl/autorimesse-ic35:payroll_deductions",
+      "calculation": "payroll_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 58 rule and its quoted value/conditions for payroll_deductions/union_dues in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "relocation_allowance_family",
+      "institute": "relocation_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 54"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/autorimesse-ic35:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 54 rule and its quoted value/conditions for relocation_allowance/family in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "relocation_allowance_gender_violence",
+      "institute": "relocation_allowance",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Art. 54"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/autorimesse-ic35:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 54 rule and its quoted value/conditions for relocation_allowance/gender_violence in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "relocation_allowance_rent_termination_reimbursement",
+      "institute": "relocation_allowance",
+      "variant": "rent_termination_reimbursement",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 54"
+      },
+      "discriminant": "rent_termination_reimbursement",
+      "rule": "ccnl/autorimesse-ic35:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 54 rule and its quoted value/conditions for relocation_allowance/rent_termination_reimbursement in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "seniority_biennial_levels",
+      "institute": "seniority",
+      "variant": "biennial_levels",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 42"
+      },
+      "discriminant": "biennial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising seniority/biennial_levels against the quoted Art. 42 value and all applicable boundaries; the bundle path parameters.seniority_increments alone is not test proof."
+    },
+    {
+      "id": "shift_work_garages",
+      "institute": "shift_work",
+      "variant": "garages",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "garages",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_5,U_NIGHT_SHIFT_6]",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle contains 6% and the engine reads both shift bands, but src/ccnl_engine/working_time/supplement/policies.py multiplies rate by hours and hourly pay, not 6% of the monthly tabular minimum. Fix the calculation and collect an autorimesse-ic35 rotating-garage-shift test including day/night non-duplication."
+    },
+    {
+      "id": "shift_work_sunday_ordinary",
+      "institute": "shift_work",
+      "variant": "sunday_ordinary",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "sunday_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_4]",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle contains €5 per Sunday shift and the supplement engine reads its per_shift band. Collect an autorimesse-ic35 Sunday-with-compensatory-rest test asserting exactly €5 once per worked Sunday."
+    },
+    {
+      "id": "sickness_all_workers_after_six_months",
+      "institute": "sickness",
+      "variant": "all_workers_after_six_months",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 60"
+      },
+      "discriminant": "all_workers_after_six_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads the bundled 100% sickness integration but no 50% second-six-month tier is encoded. Add that tier and collect an autorimesse-ic35 test crossing the six-month boundary, including the applicable worker category."
+    },
+    {
+      "id": "sickness_apprentice_first_year",
+      "institute": "sickness",
+      "variant": "apprentice_first_year",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 32"
+      },
+      "discriminant": "apprentice_first_year",
+      "rule": "ccnl/autorimesse-ic35:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 32 rule and its quoted value/conditions for sickness/apprentice_first_year in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 29"
+      },
+      "discriminant": "fixed_term_comporto",
+      "rule": "ccnl/autorimesse-ic35:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 29 rule and its quoted value/conditions for sickness/fixed_term_comporto in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "sickness_operai_first_180",
+      "institute": "sickness",
+      "variant": "operai_first_180",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 60"
+      },
+      "discriminant": "operai_first_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.max_duration_days",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle has 180 days and 100% integration and the engine reads both; verify the calendar-year reset and worker category and collect an autorimesse-ic35 operaio test at days 180 and 181."
+    },
+    {
+      "id": "sickness_rolling_comporto",
+      "institute": "sickness",
+      "variant": "rolling_comporto",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 60"
+      },
+      "discriminant": "rolling_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads 365 days within 36 months, not the contractual 12 calendar months within 36. Correct calendar-month counting, handle pathological pauses separately and collect an autorimesse-ic35 rolling-window test."
+    },
+    {
+      "id": "sickness_serious_illness_comporto_pause",
+      "institute": "sickness",
+      "variant": "serious_illness_comporto_pause",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 60"
+      },
+      "discriminant": "serious_illness_comporto_pause",
+      "rule": "ccnl/autorimesse-ic35:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 60 rule and its quoted value/conditions for sickness/serious_illness_comporto_pause in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "sickness_vertical_part_time_comporto",
+      "institute": "sickness",
+      "variant": "vertical_part_time_comporto",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 30"
+      },
+      "discriminant": "vertical_part_time_comporto",
+      "rule": "ccnl/autorimesse-ic35:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 30 rule and its quoted value/conditions for sickness/vertical_part_time_comporto in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "sunday_holiday_abolished_holidays_four_days",
+      "institute": "sunday_holiday",
+      "variant": "abolished_holidays_four_days",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 25"
+      },
+      "discriminant": "abolished_holidays_four_days",
+      "rule": "ccnl/autorimesse-ic35:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 25 rule and its quoted value/conditions for sunday_holiday/abolished_holidays_four_days in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 21"
+      },
+      "discriminant": "holiday_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising sunday_holiday/holiday_work against the quoted Art. 21 value and all applicable boundaries; the bundle path work_rules.time_supplements.supplement_bands alone is not test proof."
+    },
+    {
+      "id": "sunday_holiday_october_four",
+      "institute": "sunday_holiday",
+      "variant": "october_four",
+      "source": {
+        "document_id": "ccnl-aniasa-2025-12-09",
+        "section": "Art. 25"
+      },
+      "discriminant": "october_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising sunday_holiday/october_four against the quoted Art. 25 value and all applicable boundaries; the bundle path work_rules.sunday_holidays.holidays alone is not test proof."
+    },
+    {
+      "id": "sunday_holiday_rest_day_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_coincidence",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 25"
+      },
+      "discriminant": "rest_day_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising sunday_holiday/rest_day_coincidence against the quoted Art. 25 value and all applicable boundaries; the bundle path work_rules.sunday_holidays alone is not test proof."
+    },
+    {
+      "id": "sunday_holiday_sunday_shift_five_euros",
+      "institute": "sunday_holiday",
+      "variant": "sunday_shift_five_euros",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "sunday_shift_five_euros",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_4]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle contains €5 per Sunday shift and the supplement engine reads its per_shift band. Collect an autorimesse-ic35 Sunday-with-compensatory-rest test asserting exactly €5 once per worked Sunday, including holiday interaction."
+    },
+    {
+      "id": "supplementary_pension_mandatory",
+      "institute": "supplementary_pension",
+      "variant": "mandatory",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 9"
+      },
+      "discriminant": "mandatory",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 9 rule and its quoted value/conditions for supplementary_pension/mandatory in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "supplementary_pension_voluntary",
+      "institute": "supplementary_pension",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 9"
+      },
+      "discriminant": "voluntary",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 9 rule and its quoted value/conditions for supplementary_pension/voluntary in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "termination_notice_dismissal_c1",
+      "institute": "termination_notice",
+      "variant": "dismissal_c1",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 53"
+      },
+      "discriminant": "dismissal_c1",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autorimesse-ic35-C1-2-0-2026-03-10-2026-05-09]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 53"
+    },
+    {
+      "id": "termination_notice_resignation_c2_c4",
+      "institute": "termination_notice",
+      "variant": "resignation_c2_c4",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 53"
+      },
+      "discriminant": "resignation_c2_c4",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads the bundle resignation band of 7 days, whereas half of the 15-day notice is 7.5 days. Reconcile contractual rounding and test an autorimesse-ic35 C2–C4 resignation and its indemnity."
+    },
+    {
+      "id": "termination_tfr_death_family",
+      "institute": "termination_tfr",
+      "variant": "death_family",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 50"
+      },
+      "discriminant": "death_family",
+      "rule": "ccnl/autorimesse-ic35:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 50 rule and its quoted value/conditions for termination_tfr/death_family in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 49"
+      },
+      "discriminant": "included_elements",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#levels[*].fixed_allowances; work_rules",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising termination_tfr/included_elements against the quoted Art. 49 value and all applicable boundaries; the bundle path levels[*].fixed_allowances; work_rules alone is not test proof."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 43"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an autorimesse-ic35 pytest node exercising thirteenth_month/ordinary against the quoted Art. 43 value and all applicable boundaries; the bundle path parameters.additional_months alone is not test proof."
+    },
+    {
+      "id": "transfer_allowance_temporary_mobility",
+      "institute": "transfer_allowance",
+      "variant": "temporary_mobility",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 20"
+      },
+      "discriminant": "temporary_mobility",
+      "rule": "ccnl/autorimesse-ic35:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 20 rule and its quoted value/conditions for transfer_allowance/temporary_mobility in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "transfer_allowance_vehicle_reimbursement",
+      "institute": "transfer_allowance",
+      "variant": "vehicle_reimbursement",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 20"
+      },
+      "discriminant": "vehicle_reimbursement",
+      "rule": "ccnl/autorimesse-ic35:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 20 rule and its quoted value/conditions for transfer_allowance/vehicle_reimbursement in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "transport_allowance_airport_other",
+      "institute": "transport_allowance",
+      "variant": "airport_other",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 45"
+      },
+      "discriminant": "airport_other",
+      "rule": "ccnl/autorimesse-ic35:transport_allowance",
+      "calculation": "transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 45 rule and its quoted value/conditions for transport_allowance/airport_other in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "travel_allowance_ncc_domestic_foreign",
+      "institute": "travel_allowance",
+      "variant": "ncc_domestic_foreign",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 22"
+      },
+      "discriminant": "ncc_domestic_foreign",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.travel_allowance.quotas",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_autorimesse_viaggiante.py::test_the_quotas_of_the_driver[italy-whole]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 22"
+    },
+    {
+      "id": "travel_allowance_ncc_in_kind",
+      "institute": "travel_allowance",
+      "variant": "ncc_in_kind",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 22"
+      },
+      "discriminant": "ncc_in_kind",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.travel_allowance.quotas.in_kind_bands",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_autorimesse_viaggiante.py::test_board_in_kind_pays_by_the_hours_away[8-False-5.50]"
+      ],
+      "remediation": "Recheck the linked test and values against Art. 22"
+    },
+    {
+      "id": "travel_allowance_other_staff_reimbursement",
+      "institute": "travel_allowance",
+      "variant": "other_staff_reimbursement",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 22"
+      },
+      "discriminant": "other_staff_reimbursement",
+      "rule": "ccnl/autorimesse-ic35:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 22 rule and its quoted value/conditions for travel_allowance/other_staff_reimbursement in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "weekly_rest_moved_rest_day_50",
+      "institute": "weekly_rest",
+      "variant": "moved_rest_day_50",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 23"
+      },
+      "discriminant": "moved_rest_day_50",
+      "rule": "ccnl/autorimesse-ic35:weekly_rest",
+      "calculation": "weekly_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 23 rule and its quoted value/conditions for weekly_rest/moved_rest_day_50 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "weekly_rest_sixth_day_16",
+      "institute": "weekly_rest",
+      "variant": "sixth_day_16",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 19"
+      },
+      "discriminant": "sixth_day_16",
+      "rule": "ccnl/autorimesse-ic35:weekly_rest",
+      "calculation": "weekly_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 19 rule and its quoted value/conditions for weekly_rest/sixth_day_16 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "worker_category_agency_equal_pay",
+      "institute": "worker_category",
+      "variant": "agency_equal_pay",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 31"
+      },
+      "discriminant": "agency_equal_pay",
+      "rule": "ccnl/autorimesse-ic35:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 31 rule and its quoted value/conditions for worker_category/agency_equal_pay in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "worker_category_apprentice_85_90",
+      "institute": "worker_category",
+      "variant": "apprentice_85_90",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 32"
+      },
+      "discriminant": "apprentice_85_90",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#apprenticeship[0].periods; apprenticeship[0].destination_levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Rates 85%/90% agree; exclude Q1/Q2/C4 from allowed destinations and test the C3–A1 boundary."
+    },
+    {
+      "id": "worker_category_apprentice_excluded_levels",
+      "institute": "worker_category",
+      "variant": "apprentice_excluded_levels",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 32"
+      },
+      "discriminant": "apprentice_excluded_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#apprenticeship[0].destination_levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine reads apprenticeship eligibility including Q1/Q2/C4, whereas Art. 32 permits only C3–A1. Restrict the destinations and collect an autorimesse-ic35 boundary test for allowed C3 and excluded Q1/Q2/C4."
+    },
+    {
+      "id": "worker_category_b3_to_b2_after_24_months",
+      "institute": "worker_category",
+      "variant": "b3_to_b2_after_24_months",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 15"
+      },
+      "discriminant": "b3_to_b2_after_24_months",
+      "rule": "ccnl/autorimesse-ic35:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 15 rule and its quoted value/conditions for worker_category/b3_to_b2_after_24_months in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "worker_category_fixed_term_pro_rata",
+      "institute": "worker_category",
+      "variant": "fixed_term_pro_rata",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 29"
+      },
+      "discriminant": "fixed_term_pro_rata",
+      "rule": "ccnl/autorimesse-ic35:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 29 rule and its quoted value/conditions for worker_category/fixed_term_pro_rata in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "working_time_flexible_16",
+      "institute": "working_time",
+      "variant": "flexible_16",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 19"
+      },
+      "discriminant": "flexible_16",
+      "rule": "ccnl/autorimesse-ic35:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 19 rule and its quoted value/conditions for working_time/flexible_16 in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    },
+    {
+      "id": "workplace_injury_inail_topup",
+      "institute": "workplace_injury",
+      "variant": "inail_topup",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 60"
+      },
+      "discriminant": "inail_topup",
+      "rule": "ccnl/autorimesse-ic35:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the Art. 60 rule and its quoted value/conditions for workplace_injury/inail_topup in the autorimesse-ic35 bundle; add the missing engine calculation/input path and collect a CCNL-specific pytest test."
+    }
+  ]
 }

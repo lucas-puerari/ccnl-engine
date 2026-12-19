@@ -1,5 +1,1450 @@
 {
   "schema_version": 1,
   "ccnl_id": "ced-assoced",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_unjustified",
+      "institute": "absence_deduction",
+      "variant": "unjustified",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 199"
+      },
+      "discriminant": "unjustified",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "absence_deduction",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Deduct 1/26 of monthly actual salary for each unjustified absence, late hours separately; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "annual_leave_apprentice_first_level",
+      "institute": "annual_leave",
+      "variant": "apprentice_first_level",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "apprentice_first_level",
+      "rule": "ccnl/ced-assoced:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement first-level apprentice 4 weeks or 30 days under 16, 40 paid permit hours with work-hour pay rate; test."
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 96"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 26 days and six-day week with part-time pay, alternating monthly work exceptions; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "annual_leave_standard",
+      "institute": "annual_leave",
+      "variant": "standard",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 130"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 26 days six-day workweek at actual pay, holidays excluded; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "annual_leave_termination_fraction",
+      "institute": "annual_leave",
+      "variant": "termination_fraction",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 134"
+      },
+      "discriminant": "termination_fraction",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check payable monthly fractions of unused leave at termination; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "apprenticeship_early_resignation_damages",
+      "institute": "apprenticeship",
+      "variant": "early_resignation_damages",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "early_resignation_damages",
+      "rule": "ccnl/ced-assoced:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Model employer-claimed damages capped at two months in case of unjustified apprentice resignation during training; test."
+    },
+    {
+      "id": "base_salary_apprentice_first_level",
+      "institute": "base_salary",
+      "variant": "apprentice_first_level",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "apprentice_first_level",
+      "rule": "ccnl/ced-assoced:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 5th-level reference with 10% in-company training and 55-70% work rates by school year and qualification, external hours unpaid; test."
+    },
+    {
+      "id": "base_salary_apprentice_higher_education",
+      "institute": "base_salary",
+      "variant": "apprentice_higher_education",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 50"
+      },
+      "discriminant": "apprentice_higher_education",
+      "rule": "ccnl/ced-assoced:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher-education apprentices grade two below then one below, or one below for <=12-month tracks; test."
+    },
+    {
+      "id": "base_salary_apprentice_professional",
+      "institute": "base_salary",
+      "variant": "apprentice_professional",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Arts. 22-24"
+      },
+      "discriminant": "apprentice_professional",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify destinations II/IIIS/III/IV for 36 months, V for 24 months; 2 below then 1 below, V pays VI throughout; collect test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 170"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 1/26 of monthly ordinary/actual pay; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "base_salary_employer_suspension",
+      "institute": "base_salary",
+      "variant": "employer_suspension",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 159"
+      },
+      "discriminant": "employer_suspension",
+      "rule": "ccnl/ced-assoced:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Check full real pay when employer suspends work except force majeure; test."
+    },
+    {
+      "id": "base_salary_employment_support_fixed_term",
+      "institute": "base_salary",
+      "variant": "employment_support_fixed_term",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 71"
+      },
+      "discriminant": "employment_support_fixed_term",
+      "rule": "ccnl/ced-assoced:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No employment-support entry-wage reduction or six-month limit in bundle; add two-level-lower temporary pay rule and a ced-assoced six-month calculation test."
+    },
+    {
+      "id": "base_salary_employment_support_permanent",
+      "institute": "base_salary",
+      "variant": "employment_support_permanent",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 70"
+      },
+      "discriminant": "employment_support_permanent",
+      "rule": "ccnl/ced-assoced:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No employment-support entry-wage reduction or 18-month limit in bundle; add permanent-hire rule and a ced-assoced boundary test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 171"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 1/173 of monthly ordinary/actual pay; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "base_salary_national_levels",
+      "institute": "base_salary",
+      "variant": "national_levels",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 172, Tabella A"
+      },
+      "discriminant": "national_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify every grade and 2026/2027 tranche with collected tests. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "base_salary_quadri_direzione_function",
+      "institute": "base_salary",
+      "variant": "quadri_direzione_function",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 11"
+      },
+      "discriminant": "quadri_direzione_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[QDIR].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check QDIR function allowance EUR 296 from Sept 2026, EUR 306 from Sept 2027, collect test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "base_salary_quadri_function",
+      "institute": "base_salary",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 11"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[Q].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check Q allowance EUR 258 from Sept 2026, EUR 266 from Sept 2027, collect test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "bonus_pdr_agency_workers",
+      "institute": "bonus_pdr",
+      "variant": "agency_workers",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 66"
+      },
+      "discriminant": "agency_workers",
+      "rule": "ccnl/ced-assoced:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agency-worker annual pro rata company results pay when second-level agreement has no specific rule; test."
+    },
+    {
+      "id": "bonus_pdr_company_variable",
+      "institute": "bonus_pdr",
+      "variant": "company_variable",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 235"
+      },
+      "discriminant": "employer negotiated objectives and measured result",
+      "rule": "ccnl/ced-assoced:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Check company-specific measured award supplied as input, excludes TFR and all indirect wage bases; collect test."
+    },
+    {
+      "id": "certification_reimbursement_termination_24_months",
+      "institute": "certification_reimbursement",
+      "variant": "termination_24_months",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 221-ter"
+      },
+      "discriminant": "termination_24_months",
+      "rule": "ccnl/ced-assoced:certification_reimbursement",
+      "calculation": "certification_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add certification dates, costs, notice, departure reason and conditional 50% reimbursement offset against final pay subject to law; test."
+    },
+    {
+      "id": "contractual_funds_assistance_contribution",
+      "institute": "contractual_funds",
+      "variant": "assistance_contribution",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 227"
+      },
+      "discriminant": "assistance_contribution",
+      "rule": "ccnl/ced-assoced:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 1% employer / 0.10% employee assistance contribution in parameters.health_funds or employer_funds; add applicable fund rate and a ced-assoced contribution test."
+    },
+    {
+      "id": "contractual_funds_dst_employer",
+      "institute": "contractual_funds",
+      "variant": "dst_employer",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 214"
+      },
+      "discriminant": "dst_employer",
+      "rule": "ccnl/ced-assoced:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Compute employer annual cost of 1 hour at grade III for territorial delegate at firms <16; test."
+    },
+    {
+      "id": "contractual_funds_easi_contribution",
+      "institute": "contractual_funds",
+      "variant": "easi_contribution",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 268"
+      },
+      "discriminant": "easi_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[easi]",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 2025 Art. 268 quote says employer €17 and employee €2.50; the bundle still has €15 and €2. Correct effective dates and amounts, then add a ced-assoced EASI contribution calculation test."
+    },
+    {
+      "id": "contractual_funds_easi_nonpayment",
+      "institute": "contractual_funds",
+      "variant": "easi_nonpayment",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 268"
+      },
+      "discriminant": "easi_nonpayment",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[easi].alternative",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The renewal changes the alternative EASI element from €36 to €40; bundle is still €36. Update dated amount and add a ced-assoced nonpayment payroll/TFR test."
+    },
+    {
+      "id": "contractual_funds_ebce_contribution",
+      "institute": "contractual_funds",
+      "variant": "ebce_contribution",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 221"
+      },
+      "discriminant": "ebce_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[ebce]",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 2025 Art. 221 quote says €11 employer + €4 employee for 12 months; bundle has €8 + €3 for 14 months. Update effective dates, amounts and frequency and add a ced-assoced EBCE contribution test."
+    },
+    {
+      "id": "contractual_funds_ebce_nonpayment",
+      "institute": "contractual_funds",
+      "variant": "ebce_nonpayment",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 221"
+      },
+      "discriminant": "ebce_nonpayment",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.health_funds[ebce].alternative",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The renewal changes EBCE nonpayment element from €26 to €30; bundle remains €26. Update dated amount and add a ced-assoced alternative-pay and TFR test."
+    },
+    {
+      "id": "contractual_funds_rlst_employer",
+      "institute": "contractual_funds",
+      "variant": "rlst_employer",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Allegato 2, punto 7"
+      },
+      "discriminant": "employer with no elected safety representative",
+      "rule": "ccnl/ced-assoced:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Compute employer charge equivalent two annual work hours per worker at relevant wage if no local elected RLS, unless alternative paritetic system; test."
+    },
+    {
+      "id": "contractual_funds_union_delegation",
+      "institute": "contractual_funds",
+      "variant": "union_delegation",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 215"
+      },
+      "discriminant": "union_delegation",
+      "rule": "ccnl/ced-assoced:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 1% base-pay union-delegation deduction in bundle; add elected deduction for 14 pays and a ced-assoced payroll test."
+    },
+    {
+      "id": "fourteenth_month_part_time_changes",
+      "institute": "fourteenth_month",
+      "variant": "part_time_changes",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 99"
+      },
+      "discriminant": "part_time_changes",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Calculate monthly fractions after ratio change; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "fourteenth_month_standard",
+      "institute": "fourteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 176"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check real pay of June 30, paid July 1, one twelfth for whole service month; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "intermittent_work_availability",
+      "institute": "intermittent_work",
+      "variant": "availability",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 68"
+      },
+      "discriminant": "availability",
+      "rule": "ccnl/ced-assoced:intermittent_work",
+      "calculation": "intermittent_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 25% intermittent availability rate in bundle or intermittent calculation path; add both and a ced-assoced payroll test."
+    },
+    {
+      "id": "leave_bereavement",
+      "institute": "leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 124"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No three-day bereavement leave entry in work_rules.leave_rules; add eligible leave rule and ced-assoced test."
+    },
+    {
+      "id": "leave_education_150_hours",
+      "institute": "leave",
+      "variant": "education_150_hours",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 123"
+      },
+      "discriminant": "education_150_hours",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 150-hour/three-year educational leave quota in work_rules.leave_rules; add accrual and ced-assoced test."
+    },
+    {
+      "id": "leave_flexibility_extra_half_hour",
+      "institute": "leave",
+      "variant": "flexibility_extra_half_hour",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 77"
+      },
+      "discriminant": "flexibility_extra_half_hour",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Accrue half-hour permit for each week extended flexibility without company-level bargaining; test."
+    },
+    {
+      "id": "leave_gender_violence",
+      "institute": "leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 122"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No gender-violence paid-leave rule in work_rules.leave_rules; add duration and last-pay basis and ced-assoced test."
+    },
+    {
+      "id": "leave_last_minute_shift_replacement",
+      "institute": "leave",
+      "variant": "last_minute_shift_replacement",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 110"
+      },
+      "discriminant": "last_minute_shift_replacement",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Accrue 8 hours paid leave when covering turn with <12-hour notice, alongside overtime; test."
+    },
+    {
+      "id": "leave_marriage",
+      "institute": "leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 121"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 15-calendar-day marriage leave in work_rules.leave_rules; add paid entitlement and ced-assoced test."
+    },
+    {
+      "id": "leave_nursing_breaks",
+      "institute": "leave",
+      "variant": "nursing_breaks",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 156"
+      },
+      "discriminant": "nursing_breaks",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No nursing-break INPS full-pay rule in work_rules.insured_absence; add payroll rule and ced-assoced test."
+    },
+    {
+      "id": "leave_rol_new_hires",
+      "institute": "leave",
+      "variant": "rol_new_hires",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 119"
+      },
+      "discriminant": "rol_new_hires",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.permits[rol].ramp",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 32 hours immediately, 56 hours after two/four years and payout. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "leave_rol_pre2019_over15",
+      "institute": "leave",
+      "variant": "rol_pre2019_over15",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 119, Norma transitoria"
+      },
+      "discriminant": "rol_pre2019_over15",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 104 hours for grandfathered employees at firms with >15 staff. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "leave_student_exam_preparation",
+      "institute": "leave",
+      "variant": "student_exam_preparation",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 120"
+      },
+      "discriminant": "student_exam_preparation",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No student exam preparation 40-hour leave entry; add work_rules.leave_rules entry and ced-assoced test."
+    },
+    {
+      "id": "leave_union_assembly",
+      "institute": "leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 213"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/ced-assoced:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 12-hour annual paid union assembly entry; add work_rules.leave_rules entry and ced-assoced test."
+    },
+    {
+      "id": "maternity_leave_compulsory",
+      "institute": "maternity_leave",
+      "variant": "compulsory",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 153"
+      },
+      "discriminant": "compulsory",
+      "rule": "ccnl/ced-assoced:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Check mandatory 80% advanced INPS including tenure, leave and TFR accrual, updated statutory variations; test."
+    },
+    {
+      "id": "maternity_leave_holiday",
+      "institute": "maternity_leave",
+      "variant": "holiday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 157"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.insured_absence.maternity.holiday",
+      "calculation": "maternity_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 100% holiday integration during mandatory and optional leave; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "meal_benefit_daily_smart_work",
+      "institute": "meal_benefit",
+      "variant": "daily_smart_work",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 179"
+      },
+      "discriminant": "daily_smart_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.meal_benefit_daily",
+      "calculation": "meal_benefit",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 8 euros per eligible day at employers with >10 staff without canteen, including smart work; collect a test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "on_call_continuous",
+      "institute": "on_call",
+      "variant": "continuous",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "continuous",
+      "rule": "ccnl/ced-assoced:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No on-call continuous 10% allowance in levels or work_rules; add role-specific rate and ced-assoced payroll test."
+    },
+    {
+      "id": "on_call_temporary",
+      "institute": "on_call",
+      "variant": "temporary",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/ced-assoced:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No on-call temporary 15% hourly allowance / six-week cap in bundle; add rate and cap and ced-assoced test."
+    },
+    {
+      "id": "overtime_flex_bank_expiry",
+      "institute": "overtime",
+      "variant": "flex_bank_expiry",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 78"
+      },
+      "discriminant": "flex_bank_expiry",
+      "rule": "ccnl/ced-assoced:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No flex-bank expiry payout rule or December 31 deadline in work_rules; add calendar settlement and ced-assoced test."
+    },
+    {
+      "id": "overtime_holiday_night",
+      "institute": "overtime",
+      "variant": "holiday_night",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 104"
+      },
+      "discriminant": "holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 30% festive or 50% midnight-06:00, non-cumulative, proper base; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "overtime_supervisory_sunday",
+      "institute": "overtime",
+      "variant": "supervisory_sunday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 83"
+      },
+      "discriminant": "supervisory_sunday",
+      "rule": "ccnl/ced-assoced:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No thirteenth-Sunday threshold for supervisory Sunday work in bundle; add premium rule and ced-assoced test."
+    },
+    {
+      "id": "overtime_weekday_bands",
+      "institute": "overtime",
+      "variant": "weekday_bands",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 104"
+      },
+      "discriminant": "weekday_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 15% for 41st-48th hour and 20% beyond; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 155"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/ced-assoced:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No parental hourly leave divisor entry in work_rules.parental_hourly (only regulated flag); add 173-based calculation and ced-assoced test."
+    },
+    {
+      "id": "part_time_apprentice_minimum",
+      "institute": "part_time",
+      "variant": "apprentice_minimum",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "apprentice_minimum",
+      "rule": "ccnl/ced-assoced:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 24-hour apprentice part-time floor in apprenticeship or work_rules; add validation and ced-assoced test."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 90"
+      },
+      "discriminant": "elastic_hours",
+      "rule": "ccnl/ced-assoced:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% premium for hours changed under written elastic clause and limit 25% of annual part-time hours; test."
+    },
+    {
+      "id": "part_time_quadri_special",
+      "institute": "part_time",
+      "variant": "quadri_special",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 7"
+      },
+      "discriminant": "quadri_special",
+      "rule": "ccnl/ced-assoced:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 16-hour monthly quadri part-time floor in bundle; add eligibility rule and ced-assoced test."
+    },
+    {
+      "id": "part_time_supplementary_holiday_night",
+      "institute": "part_time",
+      "variant": "supplementary_holiday_night",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 89"
+      },
+      "discriminant": "supplementary_holiday_night",
+      "rule": "ccnl/ced-assoced:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 50% holiday/night supplementary part-time rate in work_rules.time_supplements; add band and ced-assoced test."
+    },
+    {
+      "id": "part_time_supplementary_weekday",
+      "institute": "part_time",
+      "variant": "supplementary_weekday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 89"
+      },
+      "discriminant": "supplementary_weekday",
+      "rule": "ccnl/ced-assoced:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 15% weekday supplementary part-time rate in work_rules.time_supplements; add band and ced-assoced test."
+    },
+    {
+      "id": "pension_fund_il_mio_domani",
+      "institute": "pension_fund",
+      "variant": "il_mio_domani",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 269"
+      },
+      "discriminant": "worker enrolled in fund after trial",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.employer_funds[IL_MIO_DOMANI]",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 1.55% employer, 0.55% worker of TFR base and elected >=30% TFR allocation; collect test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "seniority_increments_pre2019",
+      "institute": "seniority_increments",
+      "variant": "pre2019",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 166"
+      },
+      "discriminant": "pre2019",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify pre-2019 hire, 5 increments grade-specific EUR 24-52 after every two years, current grade rates; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "shift_work_fixed_night_holiday",
+      "institute": "shift_work",
+      "variant": "fixed_night_holiday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 111"
+      },
+      "discriminant": "fixed_night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[*].fixed_allowances",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[3-roles0-465.43]",
+        "tests/mutation/ccnl_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[Q-roles1-737.12]",
+        "tests/mutation/ccnl_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[3-roles2-0]"
+      ],
+      "remediation": "None: collected ced-assoced Art. 111 lett. b tests assert 25% of actual monthly pay, including Q function allowance and zero without the role."
+    },
+    {
+      "id": "shift_work_hours_outside_normal",
+      "institute": "shift_work",
+      "variant": "hours_outside_normal",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 111"
+      },
+      "discriminant": "hours_outside_normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 15% only hours outside regular schedules at eligible continuous CED; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "sickness_apprentice_hospital",
+      "institute": "sickness",
+      "variant": "apprentice_hospital",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "apprentice_hospital",
+      "rule": "ccnl/ced-assoced:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No apprentice-hospital ordinary sickness treatment override in work_rules.sickness_rules; add and test."
+    },
+    {
+      "id": "sickness_apprentice_outpatient",
+      "institute": "sickness",
+      "variant": "apprentice_outpatient",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "apprentice_outpatient",
+      "rule": "ccnl/ced-assoced:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No apprentice outpatient 12-day/year cap in work_rules.sickness_rules; add rate/cap and ced-assoced test."
+    },
+    {
+      "id": "sickness_holiday",
+      "institute": "sickness",
+      "variant": "holiday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 149"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.sickness_rules.holiday",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check holiday full actual pay during sickness including INPS offset; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "sickness_ordinary",
+      "institute": "sickness",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 145"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check INPS advance 50% days 4-20 and 2/3 later, employer supplement to 100/75/100 net and 180 days; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "sickness_repeat_short_absences",
+      "institute": "sickness",
+      "variant": "repeat_short_absences",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 145"
+      },
+      "discriminant": "repeat_short_absences",
+      "rule": "ccnl/ced-assoced:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No escalating short-illness episode count and 50% fourth/fifth event rule in work_rules.sickness_rules; add and test."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_sunday",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 116"
+      },
+      "discriminant": "holiday_on_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check extra 1/26 real salary for holiday on Sunday and 4 November; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "sunday_holiday_worked_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "worked_rest_day",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 118"
+      },
+      "discriminant": "worked_rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 30% premium alone and following compensatory rest; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "termination_notice_apprentice_training_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_training_end",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_training_end",
+      "rule": "ccnl/ced-assoced:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No apprentice end-of-training 15-day notice in work_rules.notice; add and test."
+    },
+    {
+      "id": "termination_notice_dismissal",
+      "institute": "termination_notice",
+      "variant": "dismissal",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 188"
+      },
+      "discriminant": "dismissal",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify level/service notice calendar-day matrix and start dates with tests. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "termination_notice_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "maternity_resignation",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 157"
+      },
+      "discriminant": "maternity_resignation",
+      "rule": "ccnl/ced-assoced:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No maternity-resignation notice indemnity in work_rules.notice; add exemption and payout and test."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 193"
+      },
+      "discriminant": "resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check corrected >10 years level bands and 13th/14th in lieu; collect tests. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "termination_notice_training_extra",
+      "institute": "termination_notice",
+      "variant": "training_extra",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 194"
+      },
+      "discriminant": "training_extra",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.notice.training_extensions",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 10-45 added calendar days for relevant 36-month training hours and grade/service, not Q/VI; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "termination_tfr_late_payment_interest",
+      "institute": "termination_tfr",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 192"
+      },
+      "discriminant": "late_payment_interest",
+      "rule": "ccnl/ced-assoced:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add TFR payout date and 2 percentage points above official discount rate when employer delay >30 days; test."
+    },
+    {
+      "id": "termination_tfr_ordinary",
+      "institute": "termination_tfr",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 190"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/ced-assoced:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Check TFR bases excluding overtime, festival, travel noncontinuous, notice in lieu and leave encashment; test."
+    },
+    {
+      "id": "thirteenth_month_maternity_compulsory",
+      "institute": "thirteenth_month",
+      "variant": "maternity_compulsory",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 175"
+      },
+      "discriminant": "maternity_compulsory",
+      "rule": "ccnl/ced-assoced:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 20% compulsory-maternity thirteenth accrual in work_rules.insured_absence.maternity; add and test."
+    },
+    {
+      "id": "thirteenth_month_part_time_changes",
+      "institute": "thirteenth_month",
+      "variant": "part_time_changes",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 99"
+      },
+      "discriminant": "part_time_changes",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Calculate distinct monthly fractions after midyear change of part-time ratio; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "thirteenth_month_standard",
+      "institute": "thirteenth_month",
+      "variant": "standard",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 175"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check one real-pay month by Christmas and fractions per whole service month; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "training_indemnity_imef_early_termination",
+      "institute": "training_indemnity",
+      "variant": "imef_early_termination",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 221-bis"
+      },
+      "discriminant": "imef_early_termination",
+      "rule": "ccnl/ced-assoced:training_indemnity",
+      "calculation": "training_indemnity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 50 EUR per undelivered mandatory hour at termination, prorated cohort targets and eligibility; test."
+    },
+    {
+      "id": "transfer_allowance_executive_rent_difference",
+      "institute": "transfer_allowance",
+      "variant": "executive_rent_difference",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 139"
+      },
+      "discriminant": "executive_rent_difference",
+      "rule": "ccnl/ced-assoced:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Model new-old residential rent difference for executive transferee up to nine months; test."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 139"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/ced-assoced:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value or engine calculation exists. Implement the quoted rule: Compute travel, baggage, rent loss up to six months and per-dependent daily allowances (children 3/5); test."
+    },
+    {
+      "id": "transport_allowance_municipal_pass",
+      "institute": "transport_allowance",
+      "variant": "municipal_pass",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 180"
+      },
+      "discriminant": "municipal_pass",
+      "rule": "ccnl/ced-assoced:transport_allowance",
+      "calculation": "transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No municipal-pass cost rule in bundle; the generic WelfareEvent/BonusEvent requires the caller to supply the value, not this entitlement. Add event/rule for actual pass cost and a ced-assoced test."
+    },
+    {
+      "id": "travel_allowance_overnight",
+      "institute": "travel_allowance",
+      "variant": "overnight",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 138"
+      },
+      "discriminant": "overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 2x actual daily pay per trip with one-third reduction no overnight and 10% reduction >1 month; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "valuables_allowance_occasional",
+      "institute": "valuables_allowance",
+      "variant": "occasional",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 181"
+      },
+      "discriminant": "occasional",
+      "rule": "ccnl/ced-assoced:valuables_allowance",
+      "calculation": "valuables_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 0.1% valuables allowance rate in bundle; generic BonusEvent does not calculate the amount. Add rate/threshold and ced-assoced test."
+    },
+    {
+      "id": "welfare_annual_2026_2027",
+      "institute": "welfare",
+      "variant": "annual_2026_2027",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 270"
+      },
+      "discriminant": "annual_2026_2027",
+      "rule": "ccnl/ced-assoced:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No 2026–2027 annual welfare amount in bundle; add dated €180/2026 and applicable 2027 amount and ced-assoced tests."
+    },
+    {
+      "id": "worker_category_career_progression",
+      "institute": "worker_category",
+      "variant": "career_progression",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 4"
+      },
+      "discriminant": "career_progression",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No career transit schedule in bundle; add progression eligibility and level transitions and ced-assoced test."
+    },
+    {
+      "id": "worker_category_grandfathered_2005",
+      "institute": "worker_category",
+      "variant": "grandfathered_2005",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 3"
+      },
+      "discriminant": "grandfathered_2005",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hire-date and preserved grade for 2005 Help Desk/HTML and grade-IV office roles; test."
+    },
+    {
+      "id": "worker_category_ict_ai_blockchain",
+      "institute": "worker_category",
+      "variant": "ict_ai_blockchain",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 2, Tab. 4"
+      },
+      "discriminant": "ict_ai_blockchain",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No AI/blockchain occupation mapping in levels; add Table 4 classification and ced-assoced test."
+    },
+    {
+      "id": "worker_category_ict_legacy",
+      "institute": "worker_category",
+      "variant": "ict_legacy",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 2"
+      },
+      "discriminant": "professional profile at initial hire",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No ICT legacy three-group occupation mapping in levels; add group/grade mapping and ced-assoced test."
+    },
+    {
+      "id": "worker_category_impiegati_profiles",
+      "institute": "worker_category",
+      "variant": "impiegati_profiles",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 2"
+      },
+      "discriminant": "professional profile and classification level",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No seven-level occupational profile mapping in levels (level codes alone are not profiles); add declaratory map and test."
+    },
+    {
+      "id": "worker_category_privacy_profiles",
+      "institute": "worker_category",
+      "variant": "privacy_profiles",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 2, Tab. 5"
+      },
+      "discriminant": "privacy_profiles",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No privacy occupation mapping in levels; add Table 5 classification and test."
+    },
+    {
+      "id": "worker_category_security_legacy",
+      "institute": "worker_category",
+      "variant": "security_legacy",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 2, Tab. 3"
+      },
+      "discriminant": "security_legacy",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No security occupation mapping in levels; add Table 3 classification and test."
+    },
+    {
+      "id": "worker_category_web_legacy",
+      "institute": "worker_category",
+      "variant": "web_legacy",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 2"
+      },
+      "discriminant": "professional profile at initial hire",
+      "rule": "ccnl/ced-assoced:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No web occupation mapping in levels; add Table 2 classification and test."
+    },
+    {
+      "id": "working_time_discontinuous_45_hours",
+      "institute": "working_time",
+      "variant": "discontinuous_45_hours",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 86"
+      },
+      "discriminant": "discontinuous_45_hours",
+      "rule": "ccnl/ced-assoced:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No discontinuous 45-hour weekly schedule in bundle; add work-time eligibility and ced-assoced test."
+    },
+    {
+      "id": "workplace_injury_holiday",
+      "institute": "workplace_injury",
+      "variant": "holiday",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 149"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.insured_absence.injury.holiday",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 100% actual pay holiday integration during injury, net of INAIL; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "workplace_injury_ordinary",
+      "institute": "workplace_injury",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 147"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Resolve 75% numeric versus 100% spelled conflict explicitly; check bundle worker-favourable 100% and test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    }
+  ]
 }

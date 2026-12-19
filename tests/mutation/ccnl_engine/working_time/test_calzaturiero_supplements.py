@@ -68,6 +68,7 @@ def _amount(
     return sum((i.amount for i in result.pay_items if i.kind == kind), Decimal(0))
 
 
+@pytest.mark.census("calzaturiero-assocalzaturifici")
 @pytest.mark.parametrize(
     ("event", "roles", "week", "amount"),
     [
@@ -106,6 +107,7 @@ def test_the_supplement_of_the_hours(
     assert _amount(event, "night_holiday_shift_earning", roles, week) == Decimal(amount)
 
 
+@pytest.mark.census("calzaturiero-assocalzaturifici")
 @pytest.mark.parametrize(
     ("hours", "before", "roles", "amount"),
     [

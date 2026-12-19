@@ -13,6 +13,7 @@ from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
+@pytest.mark.census("cemento-calce-gesso-industria")
 class TestLoadCementoCalceGessoIndustria:
     """Tests for F032 CCNL Cemento, Calce e Gesso — Industria (Federbeton)."""
 
