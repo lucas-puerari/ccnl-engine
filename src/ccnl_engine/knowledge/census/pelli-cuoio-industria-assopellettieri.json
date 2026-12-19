@@ -2527,11 +2527,15 @@
         "section": "Art. 50"
       },
       "discriminant": "excess_travel_hours",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+      ],
+      "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
     {
       "id": "travel_reimbursed_expenses",
@@ -2544,9 +2548,9 @@
       "discriminant": "reimbursed_expenses",
       "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
       "calculation": "travel",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "remediation": "Travel, board and lodging are refunded on a documented note or an agreed amount: an expense refund outside the pay, which the caller books apart."
     },
     {
       "id": "travel_travel_time",
@@ -2557,11 +2561,15 @@
         "section": "Art. 50"
       },
       "discriminant": "travel_time",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.travel_allowance",
       "calculation": "travel",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_each_travel_hour_pays_the_hourly_minimo",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_one_hour",
+        "tests/knowledge/ccnl_engine/working_time/test_pelli_travel_hours_text.py::test_nothing_within_the_municipality"
+      ],
+      "remediation": "Recheck art. 50 at the next renewal; the workers not subject to the limit of the working hours are left to the caller."
     },
     {
       "id": "union_dues_authorised",
