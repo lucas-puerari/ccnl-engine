@@ -63,6 +63,7 @@ def _premium(result: PeriodResult) -> Decimal:
     )
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent() -> None:
     """189.68 x 6 / 40 = 28.45 on top of the proportioned conglobato."""
     assert _premium(_march("B5", WeeklyHours(Decimal(6)))) == Decimal("28.45")

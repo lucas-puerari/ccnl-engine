@@ -408,6 +408,7 @@ def test_metalmeccanica_cooperative_apprenticeship_durations() -> None:
         ]
 
 
+@pytest.mark.census("scuole-materne-fism")
 def test_scuole_materne_fism_apprenticeship_by_duration() -> None:
     """Art. 27.8: 90/95/100% by semester (I-III), 90% then 100% (IV-VIII)."""
     tracks = {t.name: t for t in load_ccnl("scuole-materne-fism").apprenticeship}

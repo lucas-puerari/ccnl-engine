@@ -30,6 +30,18 @@
       "sha256": "9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5",
       "version": "Tabelle retributive sottoscritte 22 luglio 2024",
       "signed_on": "2024-07-22"
+    },
+    {
+      "url": "https://www.ildiariodellavoro.it/wp-content/uploads/2016/11/Confindustria-Ceramica-Ipotesi-accordo-16.11.16.pdf",
+      "sha256": "febcf735d0dfd119b03a6cbd9f87a10364e3135c9c33e8da69d90270c95e842f",
+      "version": "Ipotesi di accordo di rinnovo 16 novembre 2016, firmata",
+      "signed_on": "2016-11-16"
+    },
+    {
+      "url": "https://confindustriatoscanacentroecosta.it/wp-content/plugins/download-attachments/includes/download.php?id=271412",
+      "sha256": "9245068fd18656462e7842915dc8757a930f18a20b903695141e7916ab4aa354",
+      "version": "Stesura definitiva 12 giugno 2017, estratto",
+      "signed_on": "2017-06-12"
     }
   ],
   "institutes": [
@@ -3232,5 +3244,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All 308 pages of the 2014 CCNL, the 2012 apprenticeship agreement and the 2020 and 2024 renewals are read. The renewal of 16 November 2016 (final text 12 June 2017) is missing: the 2020 and 2024 renewals raise the Foncer rate 'come disciplinata nel CCNL 16 novembre 2016', so the base rate, and any other clause that text changed, are not yet known."
+  "perimeter_reason": "All pages of the 2014 CCNL, the 2012 apprenticeship agreement and the 2020 and 2024 renewals are read. Of the renewal of 16 November 2016 only the pages on Foncer, FASIE, ferie and notice of the signed ipotesi and of the definitive extract of 12 June 2017 are read: every page of both, and the agreements they cite as still in force, must be read before certifying."
 }

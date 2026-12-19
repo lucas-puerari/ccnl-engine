@@ -24,6 +24,7 @@ from ccnl_engine.working_time.event_kinds import HolidayWorkKind
 from tests.mutation.ccnl_engine.sickness.test_handlers import _req
 
 
+@pytest.mark.census("vigilanza-privata-federdat-sf")
 def test_ordinary_sunday_and_holiday_premiums() -> None:
     """40% by day, 50% at night on Sunday and holiday hours, 10% the 6th day."""
     rules = load_ccnl("vigilanza-privata-federdat-sf").work_rules
@@ -55,6 +56,7 @@ def _premium(event: HolidayWorkEvent) -> Decimal | None:
     return decision.amount
 
 
+@pytest.mark.census("vigilanza-privata-federdat-sf")
 @pytest.mark.parametrize(
     ("kind", "paid"),
     [
