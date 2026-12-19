@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-09-13 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Ordinary night work and the function allowance on the quattordicesima. | corrected | Art. 18 (PDF p. 23): night work 22-6 not on shifts 25%, by the guardiano 15%, within the normal schedule: night bands with hours not paid apart.<br>Arts. 5, 20, 25: the text does not settle whether the function allowance is in the quattordicesima; two readings of 13 November 2026 disagreed. Declared an unsourced residual. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual function_allowance_on_fourteenth, settled by the maintainer decision of 2026-12-05. | corrected | The indennità di funzione enters the quattordicesima as one of the 'eventuali altri aumenti comunque denominati' of the retribuzione globale of art. 20 (maintainer decision of 2026-12-05). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 40-41 notice, CCNL Agenzie marittime 2021-2023, PDF pp. 39-40. | confirmed | Impiegati by level and service with a pre-April-2004 row over ten years; non-clerical staff six working days from Monday; resignation half of the notice; indemnity out of the TFR. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Holidays on a Sunday, Saturday or another holiday, art. 17. | corrected | The rule was derived from another copy; checked on the signed text: 1/22 on a Sunday, a Saturday or another holiday, nothing on the compensatory rest day. 4 October, a national holiday from 2026, was missing although art. 17 takes in every variation set by the authority. |
 
 ## Salary table
 
