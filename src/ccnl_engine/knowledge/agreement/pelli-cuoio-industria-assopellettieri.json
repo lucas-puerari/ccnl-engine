@@ -414,7 +414,44 @@
           }
         }
       }
-    ]
+    ],
+    "equalisation_element": {
+      "code": "elemento_garanzia_retributiva",
+      "yearly": "310",
+      "paid_from_year": 2024,
+      "paid_in_month": 2,
+      "month_min_days": 16,
+      "part_time_proportional": true,
+      "individual_excludes": true,
+      "settled_on_termination": true,
+      "bargaining_year_before": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "15",
+          "section": "Art. 10 - Elemento di Garanzia Retributiva",
+          "quote": "Ai fini dell'incentivazione alla contrattazione aziendale, a favore dei lavoratori dipendenti da aziende prive della contrattazione aziendale o territoriale e che non percepiscono altri trattamenti economici individuali o collettivi oltre a quanto spettante in base al presente contratto nazionale, è riconosciuto un importo a titolo di \"Elemento di Garanzia Retributiva - EGR\". [...] L'importo dell'EGR, pari a 230,00 euro lordi, uguale per tutti i lavoratori, sarà erogato con la retribuzione del mese di febbraio di ogni anno con riferimento all'anno precedente. L'importo dell'EGR sarà elevato a 310,00 euro lordi annui con decorrenza dall'anno 2024. L'importo dell'EGR, che è da intendersi omnicomprensivo di ogni incidenza su tutti gli istituti legali e contrattuali, compreso il TFR, sarà corrisposto interamente ai lavoratori in forza dal 1° gennaio al 31 dicembre dell'anno precedente all'erogazione e proporzionalmente ridotto in dodicesimi per gli altri lavoratori, considerando come mese intero la frazione di mese superiore a 15 giorni. Sarà altresì riproporzionato per i lavoratori a tempo parziale in base al minor orario contrattuale."
+        },
+        "transformation": "EUR 310 a year from the payment of 2024 (worker-favourable reading of 'con decorrenza dall'anno 2024'; the 230 of the years before are not modelled), with the February pay, for the months of the year before (more than 15 days a whole month), in proportion to the part-time hours; any individual or collective treatment above the CCNL, or second-level bargaining in the firm, closes it. All-inclusive, out of the TFR base. The final settlement of a termination before February pays it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pelli-egr"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -2338,7 +2375,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "89e4b0db83bbe292c47c71267bd548d56d8a6c2e833b2c57fc28dfbb73651f16",
+    "source_hash": "9f6740365278f2b5b5f4e989cada6de5bd48e30fcccdb886fd83fa6018689e3c",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3709,6 +3746,27 @@
         ],
         "findings": [
           "Neither fund was in the bundle. Art. 105: employer 2.30% from July 2025 plus 0.20% insurance on the ERN (read on the page image: 0,20%, not the 1,20% of the OCR), worker 1.50%. Art. 106: Sanimoda 15 euro from January 2024 plus 2 euro LTC from October 2023, employer only."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pelli-egr",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Elemento di Garanzia Retributiva of art. 10 of the Assopellettieri definitive text.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Art. 10 sets an EGR of 230 euro, raised to 310 from 2024, paid in February for the year before, in twelfths and in proportion to the hours, to workers of firms without second-level bargaining who receive no other individual or collective treatment; the bundle had none."
         ]
       }
     ]

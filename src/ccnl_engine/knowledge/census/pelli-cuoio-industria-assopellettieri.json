@@ -416,11 +416,17 @@
         "section": "Art. 10, Elemento di Garanzia Retributiva"
       },
       "discriminant": "No company/territorial agreement or supplementary remuneration, employment months, part-time fraction, February payroll",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_a_superminimo_closes_the_egr",
+        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_no_egr_outside_february",
+        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[part-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[six-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_pelli_egr_text.py::test_the_egr_is_paid_in_february_in_twelfths[whole-year]"
+      ],
+      "remediation": "Recheck art. 10 at the next renewal; the 230 euro paid before 2024 are not modelled."
     },
     {
       "id": "expense_reimbursement_home_worker_2",

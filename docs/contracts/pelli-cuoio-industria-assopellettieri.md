@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The level 1 minimo the signed table leaves blank from 1/12/2024, settled by the maintainer decision of 2026-12-05. | corrected | The level 1 takes the increases of the other levels. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of artt. 81, 89 and 98, from a proposal by gpt-6-sol on the OCR of the signed definitive text. | corrected | The quotes of the proposal match the OCR of the signed text (sha256 recorded); the operai tables apply to both causes, the impiegati and intermedi tables to the dismissal only. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Previmoda and Sanimoda, arts. 105 and 106. | corrected | Neither fund was in the bundle. Art. 105: employer 2.30% from July 2025 plus 0.20% insurance on the ERN (read on the page image: 0,20%, not the 1,20% of the OCR), worker 1.50%. Art. 106: Sanimoda 15 euro from January 2024 plus 2 euro LTC from October 2023, employer only. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The Elemento di Garanzia Retributiva of art. 10 of the Assopellettieri definitive text. | corrected | Art. 10 sets an EGR of 230 euro, raised to 310 from 2024, paid in February for the year before, in twelfths and in proportion to the hours, to workers of firms without second-level bargaining who receive no other individual or collective treatment; the bundle had none. |
 
 ## Salary table
 
