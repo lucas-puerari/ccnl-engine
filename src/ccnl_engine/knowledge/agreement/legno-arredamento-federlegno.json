@@ -525,6 +525,30 @@
           "Corrected: AE4 named operaio; Tabella 1 (p. 47) says 'AE 4 = ex 3^ categoria: solo impiegati'. AE2 and AE3 named only operaio; Tabella 1 puts impiegati and operai in both, so they name no category.",
           "AC5, AD1 and AD2 are impiegati in Tabella 1 and stay quadro in the bundle: their notice band and the overtime rules of impiegati and quadri are the same."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-legno-arredamento-sick-pay",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 76, 95 and 111 of the CCNL as renewed on 3 September 2026 (text of the ipotesi, PDF pp. 43-49): sick pay and comporto of operai, intermedi, impiegati and quadri.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "The bundle paid 100% for 180 days and nothing after: operai and intermedi get 50% from day 181 to the comporto of 395 days.",
+          "Impiegati and quadri had the operai rules: art. 111 pays six months in full and half after, counted over the 30 months with the comporto.",
+          "The 50% carenza of a worker with more than 3 events in the previous calendar year is not modelled: the carenza stays at 100%, the worker-favourable reading."
+        ]
       }
     ]
   },
@@ -6052,7 +6076,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "43affaf4fc1843ea56216d810f1daba116332da1f3eda5817c12633aa93f69ea",
+    "source_hash": "074fdd1172086b5187505cf84345f16309665d16943e5c7f6a84a94992285b00",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6629,25 +6653,13 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-legno-arredamento-industria",
-            "title": "CCNL Legno, Arredamento e Industria (FederlegnoArredo)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.direzionelavoro.it/wp-content/uploads/2023/07/Legno-industria-CNEL-F051.pdf"
-          },
-          "section": "Art. malattia — 100% primi 180 giorni (6 mesi), 50% successivi 7 mesi; comporto 13 mesi"
-        },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+      "day_bands": [
+        {
+          "day_from": 181,
+          "integration_rate": "0.50"
         }
-      },
+      ],
+      "max_duration_days": 395,
       "comporto_windows": [
         {
           "seniority_months_from": 0,
@@ -6655,7 +6667,35 @@
           "window_days": 910,
           "comporto_days": 395
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "legno-ipotesi-2026-09-03",
+            "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68",
+            "published_on": "2026-09-03"
+          },
+          "page": "43-44",
+          "section": "Art. 76 B-C (operai); art. 95 (intermedi)",
+          "quote": "dal primo al terzo giorno: il 50% della normale retribuzione per i giorni di carenza coincidenti con quelli lavorativi [...] A decorrere dall'1 gennaio 1996 per le malattie di durata superiore a 9 giorni, le aziende corrisponderanno il 100% della normale retribuzione anche per i primi tre giorni (carenza) [...] dal quarto al centottantesimo giorno: una integrazione dell'indennità di malattia riconosciuta dall'istituto assicuratore fino al 100% della normale retribuzione [...] ove venisse a cessare il trattamento mutualistico erogato dall'ente assicuratore, l'azienda riconoscerà un'indennità pari al 50% della normale retribuzione per il periodo di malattia eccedente il centottantesimo giorno compiuto e fino al termine del periodo di conservazione del posto. [...] conservazione del posto, in periodo di 30 mesi consecutivi (pari a 910 giorni di calendario), per un massimo di 13 mesi [...] pari a 395 giorni di calendario."
+        },
+        "transformation": "Operai and intermedi (art. 95 reproduces the operai treatment in 2026): 100% to day 180 of the illness, 50% from day 181 to the comporto (day_bands); comporto 395 days in 910 (comporto_windows). Carenza at 100%: the text pays 50% only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count the engine does not hold; the worker-favourable reading (general criterion of 2026-12-06) pays it in full.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-legno-arredamento-sick-pay",
+          "effective_from": "2026-09-03"
+        },
+        "note": "Not modelled: the 50% carenza of a worker with more than 3 events in the previous calendar year; the 45 days more of conservation for certified disability and serious illnesses (art. 76 C, 2026); the fixed-term comporto of a third of the contract (art. 32)."
+      }
     },
     "insured_absence": {
       "maternity": {
@@ -7193,6 +7233,96 @@
           "verified_at": "2026-12-16T16:05:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-legno-arredamento-notice"
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 395,
+              "window_days": 910
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68",
+              "published_on": "2026-09-03"
+            },
+            "page": "48-49",
+            "section": "Art. 111 (impiegati e quadri)",
+            "quote": "il lavoratore non in prova ha diritto alla conservazione del posto, in un periodo di 30 mesi consecutivi (pari a 910 giorni di calendario) per un massimo di 13 mesi. Si conviene che il periodo di conservazione del posto di 13 mesi è pari a 395 giorni di calendario. [...] Il lavoratore ha diritto all'intera normale retribuzione per i primi sei mesi e alla metà della normale retribuzione per i mesi successivi. Ove il lavoratore si ammali più volte nel corso di 30 mesi consecutivi, i relativi periodi di assenza sono cumulabili agli effetti del raggiungimento dei termini massimi di conservazione del posto e del trattamento economico sopra previsti."
+          },
+          "transformation": "Impiegati and quadri: 183 days in full (six months at 365/12, rounded half up), then 50% to the comporto of 395 days; both counted over the 910 days that end on the day (cumulation, window_days 910).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-legno-arredamento-sick-pay",
+            "effective_from": "2026-09-03"
+          },
+          "note": "Not modelled: the 45 days more of conservation for certified disability and serious illnesses (art. 111, 2026); the fixed-term comporto of a third of the contract (art. 32)."
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 395,
+              "window_days": 910
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68",
+              "published_on": "2026-09-03"
+            },
+            "page": "48-49",
+            "section": "Art. 111 (impiegati e quadri)",
+            "quote": "il lavoratore non in prova ha diritto alla conservazione del posto, in un periodo di 30 mesi consecutivi (pari a 910 giorni di calendario) per un massimo di 13 mesi. Si conviene che il periodo di conservazione del posto di 13 mesi è pari a 395 giorni di calendario. [...] Il lavoratore ha diritto all'intera normale retribuzione per i primi sei mesi e alla metà della normale retribuzione per i mesi successivi. Ove il lavoratore si ammali più volte nel corso di 30 mesi consecutivi, i relativi periodi di assenza sono cumulabili agli effetti del raggiungimento dei termini massimi di conservazione del posto e del trattamento economico sopra previsti."
+          },
+          "transformation": "Impiegati and quadri: 183 days in full (six months at 365/12, rounded half up), then 50% to the comporto of 395 days; both counted over the 910 days that end on the day (cumulation, window_days 910).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-legno-arredamento-sick-pay",
+            "effective_from": "2026-09-03"
+          },
+          "note": "Not modelled: the 45 days more of conservation for certified disability and serious illnesses (art. 111, 2026); the fixed-term comporto of a third of the contract (art. 32)."
         }
       }
     }
