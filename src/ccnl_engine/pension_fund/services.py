@@ -76,6 +76,20 @@ ERC_UNKNOWN = CalculationIssue(
     status=CalculationStatus.INCOMPLETE,
     fact="erc_amount",
 )
+#: A fund with an enrolment fee needs the day the worker joined it.
+ENROLLED_ON_UNKNOWN = CalculationIssue(
+    code="pension_fund_enrolled_on_unknown",
+    capability="pension_fund_contribution",
+    message=(
+        "the fund charges a fee once at the enrolment (Fon.Te.: 11.88 EUR of "
+        "the employer, 3.62 of the worker, in the first contribution after "
+        "joining) and the enrolment does not state when the worker joined: "
+        "in the month of hiring the amounts shown leave the fee out; state "
+        "PensionFundEnrolment.enrolled_on"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="enrolled_on",
+)
 #: A fund on a conventional base needs the enrolment to state it.
 CONVENTIONAL_BASE_UNKNOWN = CalculationIssue(
     code="pension_fund_conventional_base_unknown",
@@ -117,7 +131,8 @@ def run_pension(inp: _AmountsInput) -> PensionContribution | None:
     when it sets one (Cometa: the TFR base).  A fund due on the twelve
     monthly payments alone has a zero base on an extra-month run, and a
     fund due on the pay of the month (``paid_month_only``) on a run without
-    pay; neither owes its fixed amount of an enrolled worker there.
+    pay; neither owes its fixed amount of an enrolled worker there.  The
+    enrolment fee the run charges is added to each side.
 
     The contractual contribution of the CCNL is added to the employer part,
     and is the whole contribution of a worker not enrolled voluntarily.
@@ -150,8 +165,10 @@ def run_pension(inp: _AmountsInput) -> PensionContribution | None:
     minimum = terms.employee_min_rate
     chosen_more = minimum is not None and terms.employee_rate > minimum
     employee_base = bases[above] if above is not None and chosen_more else None
-    contractual = inp.contractual_fund.amount + fixed
-    return contribute(terms, base, deducted, contractual, employee_base)
+    contractual = inp.contractual_fund.amount + fixed + terms.fee.employer
+    return contribute(
+        terms, base, deducted, contractual, employee_base, terms.fee.employee
+    )
 
 
 def projected_adjustment(

@@ -3,12 +3,11 @@
 Enrolment is voluntary (D.Lgs. 252/2005 art. 1 c. 2), so it is a fact of
 the employment: :class:`~ccnl_engine.pension_fund.inputs.PensionFundEnrolment` or
 :class:`~ccnl_engine.pension_fund.inputs.NoPensionFund`.  An enrolment left unknown
-leaves the contributions
-undetermined on a CCNL whose funds the bundle holds, and on every CCNL of
-the private sectors and the public administration whose negotiated fund it
-does not hold (domestic work has none): the decision is incomplete and an
-issue names the fact.  The engine does not infer the destination of the TFR of a
-worker who expressed no choice (art. 8 c. 7).
+leaves the contributions undetermined on a CCNL whose funds the bundle holds,
+and on every CCNL of the private sectors and the public administration whose
+negotiated fund it does not hold (domestic work has none): the decision is
+incomplete and an issue names the fact.  The engine does not infer the
+destination of the TFR of a worker who expressed no choice (art. 8 c. 7).
 """
 
 from __future__ import annotations
@@ -32,6 +31,7 @@ from ccnl_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
 from ccnl_engine.pension_fund.decision.rules import minimum_extra
+from ccnl_engine.pension_fund.enrolment.fee.services import fee_inputs, with_fee
 from ccnl_engine.pension_fund.enrolment.rules import check_tfr_only
 from ccnl_engine.pension_fund.inputs import PensionFundEnrolment
 from ccnl_engine.pension_fund.rules import (
@@ -99,6 +99,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
+    terms = with_fee(ctx, enrolment, terms)
     converted = converted_seniority(ctx)
     if converted:
         terms = replace(terms, enrolled_monthly=terms.enrolled_monthly + converted)
@@ -140,6 +141,7 @@ def _inputs(pension: PensionContribution) -> dict[str, Decimal | str]:
         "contractual": pension.contractual,
         "contribution_base": str(terms.fund.contribution_base),
         **({"paid_share": terms.paid_share} if terms.fund.paid_month_only else {}),
+        **fee_inputs(terms),
     }
 
 

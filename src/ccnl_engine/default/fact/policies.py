@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.default.fact.fixed_term import FIXED_TERM_DEFAULTS
+from ccnl_engine.default.fact.pension_fund.policies import PENSION_FUND_DEFAULTS
 from ccnl_engine.default.fact.state import STATE_DEFAULTS
 from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
 
@@ -78,48 +79,7 @@ _IMPORTED_LIST = absence_is_fact(
 FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     **FIXED_TERM_DEFAULTS,
     **STATE_DEFAULTS,
-    "PensionFundEnrolment.tfr_share": absence_is_fact(
-        "the whole TFR maturando goes to the fund"
-    ),
-    "PensionFundEnrolment.young_member": requires_fact(
-        "pension_fund_contribution",
-        "employment.pension_fund.young_member",
-        _REPORTED,
-        "unknown young membership: a fund with a young member rate (Cometa) "
-        "uses its base rate and the run has a missing_fact young_member "
-        "blocker",
-    ),
-    "PensionFundEnrolment.support_contract": requires_fact(
-        "pension_fund_contribution",
-        "employment.pension_fund.support_contract",
-        _REPORTED,
-        "unknown sostegno all'occupazione contract: a fund with its rate (DMO "
-        "art. 70: Fon.Te. 1.05%) uses its base rate and the run has a "
-        "missing_fact support_contract blocker",
-    ),
-    "PensionFundEnrolment.extra_deduction": requires_fact(
-        "pension_fund_contribution",
-        "employment.pension_fund.extra_deduction",
-        _REPORTED,
-        "unknown extra deduction: the ordinary cap, a missing_fact",
-    ),
-    "PensionFundEnrolment.conventional_base": requires_fact(
-        "pension_fund_contribution",
-        "employment.pension_fund.conventional_base",
-        _REPORTED,
-        "unknown conventional base: a fund on a conventional base "
-        "(Previambiente) leaves its rates out and the run has a missing_fact "
-        "conventional_base blocker",
-    ),
-    "PensionFundEnrolment.seniority_to_fund": absence_is_fact(
-        "the conversion of the seniority increments into fund contributions "
-        "is an option of the worker (Previambiente art. 65 lett. A) bis): "
-        "not exercised unless stated"
-    ),
-    "PensionFundEnrolment.seniority_converted_on": absence_is_fact(
-        "a new hire converts the seniority increments from the hire "
-        "(Previambiente art. 65 lett. A) bis c. 1): none stays in the pay"
-    ),
+    **PENSION_FUND_DEFAULTS,
     "EmploymentSpell.unpaid_days": absence_is_fact(
         "every day of the spell was paid; the days without any pay are listed"
     ),

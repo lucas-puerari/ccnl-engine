@@ -108,6 +108,19 @@ def _cometa(young_member: bool | None) -> Employment:
     )
 
 
+def _fonte_commercio(enrolled_on: date | None) -> Employment:
+    enrolment = PensionFundEnrolment(
+        "FONTE", Decimal("0.0055"), tfr_to_fund=True, enrolled_on=enrolled_on
+    )
+    return replace(
+        CONCIA_D2,
+        category=None,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        pension_fund=enrolment,
+    )
+
+
 def _fonte_dmo(support_contract: bool | None) -> Employment:
     enrolment = PensionFundEnrolment(
         "FONTE",
@@ -526,6 +539,18 @@ def pension_cases[C](
         "PensionFundEnrolment.support_contract": (
             pair(_fonte_dmo(True), _fonte_dmo(None), "support_contract"),
             pair(_fonte_dmo(False), _fonte_dmo(None), "support_contract"),
+        ),
+        "PensionFundEnrolment.enrolled_on": (
+            pair(
+                _fonte_commercio(date(2026, 1, 1)),
+                _fonte_commercio(None),
+                "enrolled_on",
+            ),
+            pair(
+                _fonte_commercio(date(2025, 6, 1)),
+                _fonte_commercio(None),
+                "enrolled_on",
+            ),
         ),
     }
 

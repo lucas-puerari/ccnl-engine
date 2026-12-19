@@ -577,6 +577,53 @@
               "value": "0.0105"
             }
           ]
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fonte-istruzioni-aziende-2025-11",
+                "title": "Fon.Te., Istruzioni operative per le aziende, 28 novembre 2025",
+                "kind": "associazione",
+                "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+                "published_on": "2025-11-28",
+                "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+              },
+              "page": "11",
+              "section": "Le quote di iscrizione, point 1",
+              "quote": "Le spese di adesione da pagare una tantum, al momento dell’iscrizione per ciascun iscritto esplicito o tacito da inserire nella prima distinta di contribuzione utile, sono: 1. Per i lavoratori dipendenti 15,50 €, di cui € 11,88 a carico del datore di lavoro ed € 3,62 a carico del lavoratore"
+            },
+            "transformation": "Employer 11.88 and worker 3.62, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on); the employer share is a fund contribution (10% solidarity, deduction cap), the worker share is withheld.",
+            "note": "The CCNL text sets the same split in lire: Allegato 10 point 4 (2026 text, PDF pp. 317-319), 'lire 30.000 di cui 7.000 a carico del dipendente' (23,000 lire = 11.88 EUR, 7,000 = 3.62). valid_from is the first day of the bundled tax year. The rows 2-4 of the page (ANASTE, farmacie private, small chemical industry) do not concern this CCNL, nor the split of the cleaning firms.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-19T18:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-commercio-fonte-enrolment-fee"
+            }
+          }
         }
       }
     ],
@@ -4580,7 +4627,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "77004a6a1d0c800a1a2cf067c678c7a43100ed2ac957712b1ded2d903159d2a8",
+    "source_hash": "2aca930e99a8ada99f8f933fe6d9566dc9cfb0706cbed26bfe3c4bc1eba78240",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9619,6 +9666,27 @@
         ],
         "findings": [
           "The bundle paid no diaria for the dependants moving with the worker: art. 186 b) 4 pays one each, three fifths for a child. The transfer diaria is taxed as art. 51 c. 7 TUIR (half exempt up to 1,549.37 a year), not as a trasferta."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-commercio-fonte-enrolment-fee",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Fon.Te. enrolment fee: the operating instructions of 28 November 2025 (p. 11) against Allegato 10 point 4 of the 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          }
+        ],
+        "findings": [
+          "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker for every member, explicit or tacit, was not modelled; the fund's current instructions confirm the split of the 1996 protocol in euro."
         ]
       }
     ],

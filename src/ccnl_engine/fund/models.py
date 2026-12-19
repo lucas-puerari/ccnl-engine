@@ -73,6 +73,30 @@ class SeniorityConversion(BaseModel):
     provenance: RuleProvenance
 
 
+class PensionEnrolmentFee(BaseModel):
+    """Fee the fund charges once when the worker joins it.
+
+    Fon.Te. (istruzioni operative alle aziende, 28 November 2025, p. 11):
+    "Le spese di adesione da pagare una tantum, al momento dell'iscrizione
+    per ciascun iscritto esplicito o tacito [...] 15,50 EUR, di cui 11,88 a
+    carico del datore di lavoro ed 3,62 a carico del lavoratore".  The
+    employer share is a contribution to the fund as the rates are (10%
+    solidarity, the deduction cap of the worker), the worker share is
+    withheld and deducted as the worker's contributions are.
+
+    Attributes:
+        employer: Employer share, by the day of enrolment.
+        employee: Worker share, by the day of enrolment.
+        provenance: Source of the fee.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    employer: TimeSeries
+    employee: TimeSeries
+    provenance: RuleProvenance
+
+
 class EmployerFund(BaseModel):
     """An employer-side contribution to a contractual fund (e.g. a pension fund).
 
@@ -119,6 +143,8 @@ class EmployerFund(BaseModel):
     (superminimi, assegni ad personam: Logistica art. 50).
     ``fixed_base_by_level`` holds dated fixed monthly bases for funds whose
     contribution base is ``FIXED_BY_LEVEL``; each level has its own source.
+    ``enrolment_fee`` is the fee the fund charges once at the enrolment
+    (``PensionFundEnrolment.enrolled_on``).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -144,6 +170,7 @@ class EmployerFund(BaseModel):
     minimum_seniority: bool = False
     minimum_individual: bool = False
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
+    enrolment_fee: PensionEnrolmentFee | None = None
 
     def rate_series(self) -> tuple[tuple[str, TimeSeries | None], ...]:
         """Return the series of the fund a run may read, by key.

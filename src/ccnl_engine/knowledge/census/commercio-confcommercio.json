@@ -999,12 +999,17 @@
         "document_id": "confcommercio-tds-2026",
         "section": "Allegato 10 (PDF p. 319)"
       },
-      "discriminant": "the aderenti fondo clauses of the text",
+      "discriminant": "PensionFundEnrolment.enrolled_on",
       "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
       "calculation": "pension_fund_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allegato 10 (PDF pp. 317-319), the founding protocol of Fon.Te. of 29 November 1996: its rates (0.55% each side) are superseded by art. 109 (1.55% employer, 0.55% worker minimum, row pension_fund_contribution_all, tested); the share of the TFR (50% for the workers already hired, 100% for the new ones) is the caller's PensionFundEnrolment.tfr_share. Open: point 4, 'un versamento al momento dell'adesione al Fondo a titolo di iscrizione, pari a lire 30.000 di cui 7.000 a carico del dipendente' (15.49 EUR, 3.62 of the worker, 11.88 of the employer): the engine has no enrolment fee of a pension fund (only of the health funds, at hiring) and no date of the enrolment in the fund. Remediation: an enrolment fee of the employer_funds entry with its worker share, charged in the month of a new optional PensionFundEnrolment.enrolled_on (None: missing-fact blocker in the month the fee could fall)"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_enrolment_fee_text.py::test_the_month_of_joining_adds_the_fee",
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_enrolment_fee_text.py::test_the_fee_is_charged_once",
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_enrolment_fee_text.py::test_the_month_of_hiring_needs_the_day_of_joining",
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_enrolment_fee_text.py::test_a_later_month_does_not_ask_for_it"
+      ],
+      "remediation": "Recheck when the text or the fund's instructions change. Allegato 10 (PDF pp. 317-319), the founding protocol of Fon.Te. of 29 November 1996: its rates are superseded by art. 109 (row pension_fund_contribution_all) and the share of the TFR is PensionFundEnrolment.tfr_share. Point 4, the enrolment fee of 'lire 30.000 di cui 7.000 a carico del dipendente', is the 15.50 EUR the fund's instructions of 28 November 2025 (p. 11) still charge, 11.88 of the employer and 3.62 of the worker, once, in the month the worker joins (PensionFundEnrolment.enrolled_on; a day before the hiring states a member who joined with an earlier employer)"
     },
     {
       "id": "pension_fund_contribution_all",
