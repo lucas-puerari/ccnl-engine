@@ -6,9 +6,10 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["WeekDivisor"]
+__all__ = ["WeekDivisor", "overlapping"]
 
 
 class WeekDivisor(BaseModel):
@@ -17,6 +18,9 @@ class WeekDivisor(BaseModel):
     Commercio art. 211: 168 for a normal week of 40 hours, 182 for 42, 195
     for 45; the CCNL divisor is the first, this the others.  A week may
     have half hours (Distribuzione cooperativa art. 187: 167 for 38.5).
+    ``categories`` restricts it to the workers of those categories (Grafica
+    Parte terza art. 3: the impiegati of the third shift, 36 hours, "per
+    156"); ``None`` applies it to every worker of that week.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -24,3 +28,23 @@ class WeekDivisor(BaseModel):
     weekly_hours: Decimal = Field(gt=Decimal(0))
     divisor: Decimal = Field(gt=Decimal(0))
     provenance: RuleProvenance
+    categories: frozenset[WorkerCategory] | None = None
+
+
+def overlapping(divisors: tuple[WeekDivisor, ...]) -> bool:
+    """Return whether two divisors of ``divisors`` reach the same worker.
+
+    Returns:
+        ``True`` when two divisors name the same week and a category both
+        cover, a divisor of every category covering all.
+    """
+    return any(
+        a.weekly_hours == b.weekly_hours
+        and (
+            a.categories is None
+            or b.categories is None
+            or bool(a.categories & b.categories)
+        )
+        for i, a in enumerate(divisors)
+        for b in divisors[i + 1 :]
+    )

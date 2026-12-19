@@ -1122,7 +1122,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/grafica-editoria-aieg",
       "ruleset_version": "2026.2",
-      "source_hash": "413183f619c03b3e1cde7ba4226e902cac84f7bd6d289288d1171ffa1c181b9c",
+      "source_hash": "658ef75c4ffb85510b66e1a7cd61afe139da305ed0653946ed166e2739ce7954",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/grafica-editoria-aieg.json.gz"
@@ -3701,7 +3701,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1f1673a8af66f552a1de241f3ee00ced8aaac7fc2659dad70a143966ccb0d3fa",
+      "source_hash": "1635ec6b8c38a3d32ea8289d8447e152bebfe6018b5856044798c85240097512",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/grafica-editoria-aieg.json.gz",

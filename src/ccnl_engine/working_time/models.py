@@ -21,7 +21,7 @@ from ccnl_engine.working_time.supplement.models import (
     IndividualElementsRule,
     SupplementBand,
 )
-from ccnl_engine.working_time.week.divisor import WeekDivisor
+from ccnl_engine.working_time.week.divisor import WeekDivisor, overlapping
 
 
 class TimeSupplementKind(StrEnum):
@@ -217,14 +217,14 @@ class TimeSupplements(BaseModel):
 
         Raises:
             ValueError: When ``week_divisors`` is set without
-                ``hourly_divisor_weekly_hours`` or names a week twice or
-                that week.
+                ``hourly_divisor_weekly_hours`` or names a week twice for
+                the same worker or that week.
         """
         weeks = [w.weekly_hours for w in self.week_divisors]
         if not weeks:
             return self
         own = self.hourly_divisor_weekly_hours
-        if own is None or own in weeks or len(set(weeks)) < len(weeks):
+        if own is None or own in weeks or overlapping(self.week_divisors):
             msg = (
                 "week_divisors need hourly_divisor_weekly_hours and name each "
                 f"other week once: {own} and {weeks}"
