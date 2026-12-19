@@ -1,0 +1,3236 @@
+{
+  "ccnl_id": "ceramica-sanitaria-stoviglieria-confindustria",
+  "texts": [
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+      "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+      "version": "CCNL 28 luglio 2014",
+      "signed_on": "2014-07-28"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/201126_CERAMICA_RINNOVO%20CCNL%202020-2023.pdf",
+      "sha256": "6f931d1fe75ba974637eb4e3c6f2a4571864c56e05aff913f3c417e7b3b4d820",
+      "version": "Rinnovo 26 novembre 2020",
+      "signed_on": "2020-11-26"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/ACCORDI/ceramica_piastrelle/2013_e_precedenti/120717_CERAMICA_Confindceramica%20Filctem%20Femca%20Uiltec%20%20Accordo%20Apprendistato.pdf",
+      "sha256": "66b73a10c71b28222c10a2e7be0dd55b39b0dc6c1b205566173347be1c0044ec",
+      "version": "Accordo apprendistato 17 luglio 2012",
+      "signed_on": "2012-07-17"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+      "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d",
+      "version": "Rinnovo 22 luglio 2024",
+      "signed_on": "2024-07-22"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
+      "sha256": "9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5",
+      "version": "Tabelle retributive sottoscritte 22 luglio 2024",
+      "signed_on": "2024-07-22"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_hours_premium",
+      "variant": "annual",
+      "clause": "Art. 21 §30",
+      "text": 0,
+      "page": 51,
+      "quote": "un importo parì al 30% della\nretribuzione relativa alle sole prime 120 ore prestate oltre il limite globale annuo",
+      "requirement_ids": [
+        "annual_hours_premium_annual"
+      ]
+    },
+    {
+      "id": "annual_hours_premium",
+      "variant": "ex_chimici",
+      "clause": "Capitolo VII Art. 21",
+      "text": 0,
+      "page": 99,
+      "quote": "30% della retribuzione relativa alle sole prime 120 ore prestate oltre il limite globale annuo",
+      "requirement_ids": [
+        "annual_hours_premium_ex_chimici"
+      ]
+    },
+    {
+      "id": "annual_hours_premium",
+      "variant": "updated_2024",
+      "clause": "Art. 21 amended 2024",
+      "text": 3,
+      "page": 4,
+      "quote": "un importo pari al 30% della retribuzione relativa alle sole prime 120",
+      "requirement_ids": [
+        "annual_hours_premium_updated_2024"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "ex_chimici",
+      "clause": "Capitolo VII Art. 36",
+      "text": 0,
+      "page": 103,
+      "quote": "oltre | 10 anni: 5 settimane.",
+      "requirement_ids": [
+        "annual_leave_ex_chimici"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "impiegati",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 59,
+      "quote": "4 settimane più un giorno di calendario per anzianità di oltre 8 e fino a 15 anni compiuti;",
+      "requirement_ids": [
+        "annual_leave_impiegati"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 59,
+      "quote": "4 settimane di calendario per anzianità fino a 15 anni compiuti;",
+      "requirement_ids": [
+        "annual_leave_operai"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time_vertical",
+      "clause": "Parte V",
+      "text": 0,
+      "page": 22,
+      "quote": "b) part-time verticale: il periodo previsto dal CCNL dovrà essere riproporzionato in relazione alla",
+      "requirement_ids": [
+        "annual_leave_part_time_vertical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "force_majeure_interruptions",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 56,
+      "quote": "non\nsuperino i 60 minuti nella giornata.",
+      "requirement_ids": [
+        "base_salary_force_majeure_interruptions"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "forty_hour_week",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 49,
+      "quote": "la durata settimanale dell'orario contrattuale di lavoro è fissata in 40",
+      "requirement_ids": [
+        "base_salary_forty_hour_week"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "forty_hour_week_ex_chimici",
+      "clause": "Capitolo VII Art. 21",
+      "text": 0,
+      "page": 98,
+      "quote": "la durata settimanale dell'orario contrattuale di lavoro è fissata in\n40 ore",
+      "requirement_ids": [
+        "base_salary_forty_hour_week_ex_chimici"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 80,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile di fatto per 173.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "increases_2026_2027",
+      "clause": "Tabella Ceramica Sanitaria p. 2",
+      "text": 4,
+      "page": 2,
+      "quote": "CERAMICA SANITARIA E STOVIGLIERIA",
+      "requirement_ids": [
+        "base_salary_increases_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2026",
+      "clause": "Tabella Ceramica Sanitaria p. 1",
+      "text": 4,
+      "page": 1,
+      "quote": "€ 2.340,51 € 391,28",
+      "requirement_ids": [
+        "base_salary_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2027",
+      "clause": "Tabella Ceramica Sanitaria p. 3",
+      "text": 4,
+      "page": 3,
+      "quote": "€   2.400,50   €   414,61",
+      "requirement_ids": [
+        "base_salary_levels_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time",
+      "clause": "Parte V",
+      "text": 0,
+      "page": 21,
+      "quote": "La retribuzione mensile spettante ai lavoratori part-time si ottiene applicando la seguente formula:",
+      "requirement_ids": [
+        "base_salary_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sanitary_2020_increments",
+      "clause": "Art. 65 as amended 2020",
+      "text": 1,
+      "page": 5,
+      "quote": "Ceramica Sanitaria e Stoviglieria (Tabella C): 30 euro dal 1 gennaio 2021",
+      "requirement_ids": [
+        "base_salary_sanitary_2020_increments"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sanitary_2023_increments",
+      "clause": "Tabella C 2020",
+      "text": 1,
+      "page": 7,
+      "quote": "TABELLA C SANITARI E STOVIGLIERIA",
+      "requirement_ids": [
+        "base_salary_sanitary_2023_increments"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sanitary_2024_tranches",
+      "clause": "Tabella C 2024",
+      "text": 3,
+      "page": 7,
+      "quote": "TABELLA C SANITARI E STOVIGLIERIA",
+      "requirement_ids": [
+        "base_salary_sanitary_2024_tranches"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sanitary_2026_2027_increments",
+      "clause": "Art. 65 amended 2024",
+      "text": 3,
+      "page": 6,
+      "quote": "Ceramica Sanitaria e Stoviglieria (Tabella C): 55 euro dal 1 settembre 2024",
+      "requirement_ids": [
+        "base_salary_sanitary_2026_2027_increments"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "unpaid_hour_divisor",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 83,
+      "quote": "verrà detratta una quota pari ad 1/173 della\nretribuzione mensile per ciascuna delle ore non lavorate.",
+      "requirement_ids": [
+        "base_salary_unpaid_hour_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "unpaid_hour_divisor_ex_chimici",
+      "clause": "Capitolo VII Art. 66",
+      "text": 0,
+      "page": 124,
+      "quote": "verrà detratta una quota pari ad 1/173 della",
+      "requirement_ids": [
+        "base_salary_unpaid_hour_divisor_ex_chimici"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "company_canteen",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 37,
+      "quote": "si conviene che per le mense aziendali o indennità sostitutiva saranno mantenute le",
+      "requirement_ids": [
+        "board_lodging_company_canteen"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "agency_worker_ex_chimici",
+      "clause": "Capitolo VII Parte IV",
+      "text": 0,
+      "page": 88,
+      "quote": "lo stesso verrà applicato ai prestatori di lavoro in somministrazione a tempo determinato",
+      "requirement_ids": [
+        "bonus_pdr_agency_worker_ex_chimici"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 38,
+      "quote": "In ciascuna unità produttiva viene definito 0 rinnovato, attraverso contrattazione con la RSU, un premio",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "ex_chimici",
+      "clause": "Capitolo VII Art. 6",
+      "text": 0,
+      "page": 96,
+      "quote": "In ciascuna unità produttiva viene definito o rinnovato",
+      "requirement_ids": [
+        "bonus_pdr_ex_chimici"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "small_company_ex_chimici",
+      "clause": "Capitolo VII Art. 6",
+      "text": 0,
+      "page": 97,
+      "quote": "è in facoltà dell'impresa di sostituire il premio aziendale di produttività ed efficienza",
+      "requirement_ids": [
+        "bonus_pdr_small_company_ex_chimici"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "impiegati",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 69,
+      "quote": "ha diritto ad una particolare indennità mensile pari all'8%\ndel minimo ed IPO.",
+      "requirement_ids": [
+        "cash_handling_impiegati"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_company_agreement",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 39,
+      "quote": "è riconosciuta con le competenze del mese\ndi giugno dell'anno successivo un importo di € 100,00 lordi ovvero una cifra inferiore fino a concorrenza",
+      "requirement_ids": [
+        "equalisation_element_no_company_agreement"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "former_shift_worker",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 52,
+      "quote": "manterrà, “ad personam” ed in cifra fissa, tanti quindicesimi",
+      "requirement_ids": [
+        "fixed_allowance_former_shift_worker"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "higher_position",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 56,
+      "quote": "riconoscimento della differenza tra le relative indennità di posizione organizzativa",
+      "requirement_ids": [
+        "fixed_allowance_higher_position"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "ipo_2026",
+      "clause": "Tabella Ceramica Sanitaria p. 1",
+      "text": 4,
+      "page": 1,
+      "quote": "€ 1.732,44 € 310,06",
+      "requirement_ids": [
+        "fixed_allowance_ipo_2026"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "ipo_2027",
+      "clause": "Tabella Ceramica Sanitaria p. 3",
+      "text": 4,
+      "page": 3,
+      "quote": "€   1.777,44   €   325,06",
+      "requirement_ids": [
+        "fixed_allowance_ipo_2027"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "ipo_increases_2026_2027",
+      "clause": "Tabella Ceramica Sanitaria p. 2",
+      "text": 4,
+      "page": 2,
+      "quote": "€     19,45",
+      "requirement_ids": [
+        "fixed_allowance_ipo_increases_2026_2027"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "quadri_ear",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 82,
+      "quote": "un importo mensile pari ad euro 77,47.",
+      "requirement_ids": [
+        "fixed_allowance_quadri_ear"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "quadri_ear_ex_chimici",
+      "clause": "Capitolo VII Art. 65",
+      "text": 0,
+      "page": 123,
+      "quote": "un importo mensile pari ad euro 172,00.",
+      "requirement_ids": [
+        "fixed_allowance_quadri_ear_ex_chimici"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "temporary",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 56,
+      "quote": "un importo pari alla differenza intercorrente tra il\ntotale di minimo ed IPO della categoria di appartenenza",
+      "requirement_ids": [
+        "higher_duties_temporary"
+      ]
+    },
+    {
+      "id": "holiday_bonus",
+      "variant": "all",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 64,
+      "quote": "una gratifica feriale nella misura del 12% del\ntotale di minimo contrattuale e IPO.",
+      "requirement_ids": [
+        "holiday_bonus_all"
+      ]
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 84,
+      "quote": "decorreranno di pieno diritto gli interessi nella misura del 2% in più del tasso",
+      "requirement_ids": [
+        "late_payment_interest"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "general",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 62,
+      "quote": "un periodo di congedo di 17 giorni consecutivi di\ncalendario con diritto alla retribuzione di fatto.",
+      "requirement_ids": [
+        "marriage_leave_general"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "leave_topup",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 62,
+      "quote": "fino a raggiungere il 100% della\nnormale retribuzione globale di fatto per i primi cinque mesi di assenza.",
+      "requirement_ids": [
+        "maternity_leave_topup"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "clock_ex_chimici",
+      "clause": "Capitolo VII Art. 25",
+      "text": 0,
+      "page": 100,
+      "quote": "Il lavoro nottumo è quello effettuato dalle ore 22 alle ore 6",
+      "requirement_ids": [
+        "night_work_clock_ex_chimici"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "operai",
+      "clause": "Art. 25 A",
+      "text": 0,
+      "page": 53,
+      "quote": "lavoro notturno compreso in tre tumi avvicendati 38%",
+      "requirement_ids": [
+        "night_work_operai"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "operai_ex_chimici",
+      "clause": "Capitolo VII Art. 25 A",
+      "text": 0,
+      "page": 101,
+      "quote": "Lavoro notturno compreso in tre turni avvicendati 35%",
+      "requirement_ids": [
+        "night_work_operai_ex_chimici"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "cycle_average",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 50,
+      "quote": "qualora l'orario settimanale dei turnisti venga predeterminato mediante un",
+      "requirement_ids": [
+        "overtime_cycle_average"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "cycle_average_ex_chimici",
+      "clause": "Capitolo VII Art. 21",
+      "text": 0,
+      "page": 98,
+      "quote": "solo le ore eccedenti, nel ciclo stesso, l'orario medio predeterminato.",
+      "requirement_ids": [
+        "overtime_cycle_average_ex_chimici"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 52,
+      "quote": "le ore prestate oltre l'orario contrattuale degli altri lavoratori",
+      "requirement_ids": [
+        "overtime_discontinuous"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_ex_chimici",
+      "clause": "Capitolo VII Art. 22",
+      "text": 0,
+      "page": 100,
+      "quote": "(40 ore settimanali) saranno compensate con quote orarie di retribuzione di fatto",
+      "requirement_ids": [
+        "overtime_discontinuous_ex_chimici"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati",
+      "clause": "Art. 25 B",
+      "text": 0,
+      "page": 53,
+      "quote": "lavoro straordinario diurno se eccedente la 48esima",
+      "requirement_ids": [
+        "overtime_impiegati"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "impiegati_ex_chimici",
+      "clause": "Capitolo VII Art. 25 B",
+      "text": 0,
+      "page": 101,
+      "quote": "Lavoro straordinario da 41 a 44 ore settimanali 26%",
+      "requirement_ids": [
+        "overtime_impiegati_ex_chimici"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai",
+      "clause": "Art. 25 A",
+      "text": 0,
+      "page": 53,
+      "quote": "lavoro straordinario diurno 26%",
+      "requirement_ids": [
+        "overtime_operai"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "operai_ex_chimici",
+      "clause": "Capitolo VII Art. 25 A",
+      "text": 0,
+      "page": 101,
+      "quote": "Lavoro straordinario oltre 40 ore settimanali 26%",
+      "requirement_ids": [
+        "overtime_operai_ex_chimici"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_flexible",
+      "clause": "Parte V",
+      "text": 0,
+      "page": 21,
+      "quote": "Per le ore di lavoro prestate al di fuori dell'orario inizialmente concordato sarà riconosciuta al lavoratore",
+      "requirement_ids": [
+        "overtime_part_time_flexible"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplementary",
+      "clause": "Parte V",
+      "text": 0,
+      "page": 21,
+      "quote": "Le prestazioni supplementari, comprese nei limiti quantitativi di cui al precedente comma, saranno",
+      "requirement_ids": [
+        "overtime_part_time_supplementary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "time_bank",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 50,
+      "quote": "50% di quote orarie retributive e 50% di riposi compensativi;",
+      "requirement_ids": [
+        "overtime_time_bank"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "time_bank_ex_chimici",
+      "clause": "Capitolo VII Art. 21",
+      "text": 0,
+      "page": 98,
+      "quote": "50% di quote orarie retributive e 50% di riposi compensativi;",
+      "requirement_ids": [
+        "overtime_time_bank_ex_chimici"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "continuous_furnace",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 50,
+      "quote": "sarà\nconcessa mezz'ora di riposo intermedio da retribuirsi con minimo ed IPO",
+      "requirement_ids": [
+        "paid_break_continuous_furnace"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "continuous_furnace_ex_chimici",
+      "clause": "Capitolo VII Art. 21",
+      "text": 0,
+      "page": 99,
+      "quote": "sarà\nconcessa mezz'ora di riposo intermedio da retribuirsi con minimo ed IPO",
+      "requirement_ids": [
+        "paid_break_continuous_furnace_ex_chimici"
+      ]
+    },
+    {
+      "id": "paid_break",
+      "variant": "shift",
+      "clause": "Art. 21 §19",
+      "text": 0,
+      "page": 51,
+      "quote": "saranno concessi 20 minuti di riposo giornaliero intermedio",
+      "requirement_ids": [
+        "paid_break_shift"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 62,
+      "quote": "un giorno di permesso retribuito da fruire\nentro 3 giorni dalla data del parto.",
+      "requirement_ids": [
+        "paid_leave_birth"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth_father_2020",
+      "clause": "Art. 39 as amended 2020",
+      "text": 1,
+      "page": 5,
+      "quote": "due giorni di permesso retribuito da fruire entro 7 giorni dalla",
+      "requirement_ids": [
+        "paid_leave_birth_father_2020"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_disability",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 57,
+      "quote": "le aziende provvederanno a retribuire tali\npermessi in ragione del 50%",
+      "requirement_ids": [
+        "paid_leave_family_disability"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "gender_violence_extra_two_months",
+      "clause": "Capitolo I Parte I 2024",
+      "text": 3,
+      "page": 2,
+      "quote": "due mesi di congedo retribuito.",
+      "requirement_ids": [
+        "paid_leave_gender_violence_extra_two_months"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marrow_donation",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 57,
+      "quote": "un trattamento integrativo di quello di legge, fino a raggiungere il\n100% della retribuzione di fatto.",
+      "requirement_ids": [
+        "paid_leave_marrow_donation"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rlssa_2024",
+      "clause": "Art. 2 amended 2024",
+      "text": 3,
+      "page": 3,
+      "quote": "72 ore per le aziende che occupano oltre 16 lavoratori.",
+      "requirement_ids": [
+        "paid_leave_rlssa_2024"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_meeting_ex_chimici",
+      "clause": "Capitolo VII Art. 2",
+      "text": 0,
+      "page": 93,
+      "quote": "una ulteriore ora con diritto alla retribuzione.",
+      "requirement_ids": [
+        "paid_leave_safety_meeting_ex_chimici"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_representative",
+      "clause": "Art. 2",
+      "text": 0,
+      "page": 33,
+      "quote": "permessi retribuiti, come disciplinati dall'art. 14 del CCNL, pari a 40 ore annue per ogni rappresentante;",
+      "requirement_ids": [
+        "paid_leave_safety_representative"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_representative_ex_chimici",
+      "clause": "Capitolo VII Art. 2",
+      "text": 0,
+      "page": 91,
+      "quote": "parl a 40 ore annue per ogni rappresentante:",
+      "requirement_ids": [
+        "paid_leave_safety_representative_ex_chimici"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_training_ex_chimici",
+      "clause": "Capitolo VII Art. 2",
+      "text": 0,
+      "page": 92,
+      "quote": "sono riconosciuti specifici permessi retribuiti aggiuntivi",
+      "requirement_ids": [
+        "paid_leave_safety_training_ex_chimici"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exam",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 37,
+      "quote": "Atali lavoratori sarà concesso un giorno di permesso retribuito per ogni esame sostenuto.",
+      "requirement_ids": [
+        "paid_leave_student_exam"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_150_hours",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "potranno usufruire a richiesta di permessi retribuiti nella misura massima di 150 ore triennali pro capite",
+      "requirement_ids": [
+        "paid_leave_study_150_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 47,
+      "quote": "Lo svolgimento delle assemblee durante l'orario di lavoro è limitato a 10 ore all'anno",
+      "requirement_ids": [
+        "paid_leave_union_assembly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officer",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 46,
+      "quote": "con la corresponsione di\nun importo pari alla retribuzione di fatto delle ore effettivamente usufruite",
+      "requirement_ids": [
+        "paid_leave_union_officer"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officer_ex_chimici",
+      "clause": "Capitolo VII Art. 14",
+      "text": 0,
+      "page": 97,
+      "quote": "Talì permessi sono retribuiti fino a un massimo di 7 giornate all'anno per ciascun lavoratore.",
+      "requirement_ids": [
+        "paid_leave_union_officer_ex_chimici"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_representative",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 45,
+      "quote": "la RSU disporrà di permessi retribuiti per un monte ore",
+      "requirement_ids": [
+        "paid_leave_union_representative"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "former_pieceworker",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 55,
+      "quote": "un importo corrispondente al 50% dell'eventuale conseguente perdita di guadagno",
+      "requirement_ids": [
+        "piecework_former_pieceworker"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "minor_training",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 55,
+      "quote": "per il primo anno il 35% del guadagno di cottimo realizzato dall'operalo al quale è affiancato;",
+      "requirement_ids": [
+        "piecework_minor_training"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "operai_minimum",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 54,
+      "quote": "un utile di cottimo non inferiore al 4% del totale di minimo e IPO",
+      "requirement_ids": [
+        "piecework_operai_minimum"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "transfer",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 63,
+      "quote": "commisurata a metà della retribuzione di fatto mensile",
+      "requirement_ids": [
+        "relocation_transfer"
+      ]
+    },
+    {
+      "id": "rest_reduction",
+      "variant": "continuous_cycle",
+      "clause": "Art. 21 §20",
+      "text": 0,
+      "page": 51,
+      "quote": "è pari a 232,5 giornate lavorative annue.",
+      "requirement_ids": [
+        "rest_reduction_continuous_cycle"
+      ]
+    },
+    {
+      "id": "rest_reduction",
+      "variant": "day_worker",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 58,
+      "quote": "64 ore complessive",
+      "requirement_ids": [
+        "rest_reduction_day_worker"
+      ]
+    },
+    {
+      "id": "rest_reduction",
+      "variant": "ex_chimici",
+      "clause": "Capitolo VII Art. 35",
+      "text": 0,
+      "page": 103,
+      "quote": "84 ore complessive",
+      "requirement_ids": [
+        "rest_reduction_ex_chimici"
+      ]
+    },
+    {
+      "id": "rest_reduction",
+      "variant": "shift_worker",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 58,
+      "quote": "68 ore complessive",
+      "requirement_ids": [
+        "rest_reduction_shift_worker"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_credit",
+      "clause": "Art. 7 §9",
+      "text": 0,
+      "page": 43,
+      "quote": "L'anzianità di servizio sarà computata, in caso di conferma del rapporto a tempo indeterminato, dalla",
+      "requirement_ids": [
+        "seniority_apprentice_credit"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_credit_signed",
+      "clause": "Art. 7 §9",
+      "text": 2,
+      "page": 7,
+      "quote": "L'anzianità di servizio sarà computata, in caso di conferma del rapporto a tempo indeterminato, dalla data di",
+      "requirement_ids": [
+        "seniority_apprentice_credit_signed"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "general",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 64,
+      "quote": "Il numero massimo maturabile di aumenti periodici di anzianità è cinque.",
+      "requirement_ids": [
+        "seniority_general"
+      ]
+    },
+    {
+      "id": "shift_premium",
+      "variant": "two_shifts",
+      "clause": "Art. 25 C",
+      "text": 0,
+      "page": 54,
+      "quote": "una maggiorazione pari all'1,5% del totale di minimo ed IPO",
+      "requirement_ids": [
+        "shift_premium_two_shifts"
+      ]
+    },
+    {
+      "id": "shift_premium",
+      "variant": "two_shifts_ex_chimici",
+      "clause": "Capitolo VII Art. 25 C",
+      "text": 0,
+      "page": 101,
+      "quote": "una maggiorazione pari all'1.5% del totale di minimo ed IPO",
+      "requirement_ids": [
+        "shift_premium_two_shifts_ex_chimici"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "compensation",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 60,
+      "quote": "alla retribuzione di fatto netta per î primi 3 mesi; al 66% per | 3 mesì successivi",
+      "requirement_ids": [
+        "sickness_compensation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 60,
+      "quote": "1) 8 mesi per anzianità di servizio fino a 3 anni compiuti;",
+      "requirement_ids": [
+        "sickness_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_extension",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 61,
+      "quote": "sono prolungati di un ulteriore numero di giornate pari a quelle di ricovero ospedaliero",
+      "requirement_ids": [
+        "sickness_hospital_extension"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "part_time_comporto",
+      "clause": "Parte V",
+      "text": 0,
+      "page": 22,
+      "quote": "nel rapporto di lavoro part-time verticale il periodo di conservazione del posto non potrà",
+      "requirement_ids": [
+        "sickness_part_time_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "salvavita_2024",
+      "clause": "Art. 37 amended 2024",
+      "text": 3,
+      "page": 4,
+      "quote": "fino ad un massimo di periodo pari al 100% del periodo di\ncomporto spettante",
+      "requirement_ids": [
+        "sickness_salvavita_2024"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 58,
+      "quote": "è dovuta al lavoratore una giornata\ndi retribuzione di fatto",
+      "requirement_ids": [
+        "sunday_holiday_coincident_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_sunday_ex_chimici",
+      "clause": "Capitolo VII Art. 34",
+      "text": 0,
+      "page": 102,
+      "quote": "è dovuta al lavoratore una giornata\ndi retribuzione di fatto",
+      "requirement_ids": [
+        "sunday_holiday_coincident_sunday_ex_chimici"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai",
+      "clause": "Art. 25 A",
+      "text": 0,
+      "page": 53,
+      "quote": "lavoro festivo 52%",
+      "requirement_ids": [
+        "sunday_holiday_operai"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_ex_chimici",
+      "clause": "Capitolo VII Art. 25 A",
+      "text": 0,
+      "page": 101,
+      "quote": "Lavoro festivo 50%",
+      "requirement_ids": [
+        "sunday_holiday_operai_ex_chimici"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_shift_change",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 68,
+      "quote": "avrà diritto ad una maggiorazione pari a quella fissata per il\nlavoro festivo.",
+      "requirement_ids": [
+        "sunday_holiday_operai_shift_change"
+      ]
+    },
+    {
+      "id": "supplementary_healthcare",
+      "variant": "fasie_enrolled",
+      "clause": "Parte IX B",
+      "text": 0,
+      "page": 29,
+      "quote": "Per le PRESTAZIONI STANDARD il contributo annuo per dipendente iscritto ammonta ad euro 280,00",
+      "requirement_ids": [
+        "supplementary_healthcare_fasie_enrolled"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "ex_chimici_2023_increase",
+      "clause": "TEC 2020",
+      "text": 1,
+      "page": 6,
+      "quote": "incrementato dello 0,1% a decorrere dal 1 gennaio 2022 e di un ulteriore 0,1% dal 1",
+      "requirement_ids": [
+        "supplementary_pension_ex_chimici_2023_increase"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "ex_chimici_2027",
+      "clause": "TEC 2024",
+      "text": 3,
+      "page": 6,
+      "quote": "incrementato dello 0,15% a decorrere dal 1 gennaio 2027",
+      "requirement_ids": [
+        "supplementary_pension_ex_chimici_2027"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "ex_chimici_foncer",
+      "clause": "Capitolo VII Parte IX",
+      "text": 0,
+      "page": 90,
+      "quote": "1,7% a carico dell'impresa.",
+      "requirement_ids": [
+        "supplementary_pension_ex_chimici_foncer"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "foncer_enrolled",
+      "clause": "Parte IX A",
+      "text": 0,
+      "page": 28,
+      "quote": "- 1,4% a carico del lavoratore;",
+      "requirement_ids": [
+        "supplementary_pension_foncer_enrolled"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 67,
+      "quote": "In caso di morte del lavoratore le indennità di cui agli artt. 49 e 67",
+      "requirement_ids": [
+        "termination_notice_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati",
+      "clause": "Art. 49 b",
+      "text": 0,
+      "page": 66,
+      "quote": "con decorrenza dalla metà o dalla fine di ciascun mese con preavviso di:",
+      "requirement_ids": [
+        "termination_notice_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_ex_chimici",
+      "clause": "Capitolo VII Art. 49 c",
+      "text": 0,
+      "page": 105,
+      "quote": "oltre 10 anni 4 mesi. 3 mesì",
+      "requirement_ids": [
+        "termination_notice_impiegati_ex_chimici"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Art. 49 a",
+      "text": 0,
+      "page": 65,
+      "quote": "6 giorni di calendario per anzianità di servizio fino a 5 anni compiuti;",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_ex_chimici",
+      "clause": "Capitolo VII Art. 49 a",
+      "text": 0,
+      "page": 104,
+      "quote": "il termine di preavviso di 15 giorni con decorrenza",
+      "requirement_ids": [
+        "termination_notice_operai_ex_chimici"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "quadri_change_of_ownership",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 69,
+      "quote": "pari ad un terzo\ndell'indennità sostitutiva del preavviso spettante in caso di licenziamento",
+      "requirement_ids": [
+        "termination_notice_quadri_change_of_ownership"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "qualifica_speciale_ex_chimici",
+      "clause": "Capitolo VII Art. 49 b",
+      "text": 0,
+      "page": 104,
+      "quote": "In caso di dimissioni | termini di cui sopra sono ridotti alla metà.",
+      "requirement_ids": [
+        "termination_notice_qualifica_speciale_ex_chimici"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advances",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 83,
+      "quote": "può chiedere all'impresa per una seconda volta\nun'anticipazione sul trattamento di fine rapporto maturato",
+      "requirement_ids": [
+        "termination_tfr_advances"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_elements",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 83,
+      "quote": "La retribuzione annua da prendere in considerazione agli effetti del trattamento di fine rapporto è quella",
+      "requirement_ids": [
+        "termination_tfr_included_elements"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "variable_company_bonus_excluded",
+      "clause": "Protocollo 18 novembre 2011 §9",
+      "text": 0,
+      "page": 260,
+      "quote": "Le erogazioni retributive, a titolo di salario variabile, non hanno alcuna incidenza ai tini del calcolo del",
+      "requirement_ids": [
+        "termination_tfr_variable_company_bonus_excluded"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "general",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 64,
+      "quote": "una tredicesima\nmensilità di importo pari alla retribuzione di fatto.",
+      "requirement_ids": [
+        "thirteenth_month_general"
+      ]
+    },
+    {
+      "id": "transport_allowance",
+      "variant": "remote_site",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 67,
+      "quote": "corrisponderà un adeguato indennizzo.",
+      "requirement_ids": [
+        "transport_allowance_remote_site"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "ex_chimici",
+      "clause": "Capitolo VII Art. 42",
+      "text": 0,
+      "page": 104,
+      "quote": "un'indennità di trasferta parì al 50% della retribuzione giornaliera (1/25)",
+      "requirement_ids": [
+        "travel_allowance_ex_chimici"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "impiegati",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 63,
+      "quote": "un'indennità pari al 15% della retribuzione giornaliera calcolata su minimo ed IPO.",
+      "requirement_ids": [
+        "travel_allowance_impiegati"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "operai",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 63,
+      "quote": "un'indennità pari al 25% della retribuzione di fatto giornaliera,",
+      "requirement_ids": [
+        "travel_allowance_operai"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 47,
+      "quote": "della percentuale dell'1% da calcolare sul minimo tabellare e IPO in vigore al 31 dicembre dell'anno",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "wage_base",
+      "variant": "retribuzione_di_fatto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 80,
+      "quote": "perretribuzione di fatto si intende quella scaturente dal computo dei seguenti elementi retributivi:",
+      "requirement_ids": [
+        "wage_base_retribuzione_di_fatto"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_95_pct",
+      "clause": "Art. 7 §8",
+      "text": 0,
+      "page": 43,
+      "quote": "viene fissato nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione",
+      "requirement_ids": [
+        "worker_category_apprentice_95_pct"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_95_pct_signed",
+      "clause": "Art. 7 §8",
+      "text": 2,
+      "page": 7,
+      "quote": "fissato nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione organizzativa)",
+      "requirement_ids": [
+        "worker_category_apprentice_95_pct_signed"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_accountant_c",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 148,
+      "quote": "Profilo professionale Contabile specialista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_accountant_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_accounting_b",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 144,
+      "quote": "Profilo professionale Responsabile Contabilità",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_accounting_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_accounting_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 152,
+      "quote": "Profilo professionale Addetto contabilità",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_accounting_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_admin_b",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 146,
+      "quote": "Profilo professionale Specialista amministrativo",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_admin_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_admin_c",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 147,
+      "quote": "Profilo professionale Coordinatore uffici amministrativi",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_admin_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_assistant_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 151,
+      "quote": "Profilo professionale Assistente a uffici amministrativi (segretario/a)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_assistant_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_auto_plant_operator_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 189,
+      "quote": "Profilo professionale Specialista/Operatore plurifunzionale impianti",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_auto_plant_operator_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_ceramic_technology_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 178,
+      "quote": "Profilo professionale Responsabile tecnologia ceramica",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_ceramic_technology_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_commercial_assistant_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 175,
+      "quote": "Profilo professionale Assistente a uffici amministrativi (segretario/a)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_commercial_assistant_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_commercial_clerk_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 174,
+      "quote": "Profilo professionale Addetto uffici commerciali",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_commercial_clerk_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_complex_plant_operator_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 191,
+      "quote": "Profilo professionale Addetto alla programmazione e conduzione di",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_complex_plant_operator_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_complex_plant_supervisor_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 185,
+      "quote": "Profilo professionale Lavoratore con responsabilità di controllo su",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_complex_plant_supervisor_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_customer_care_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 173,
+      "quote": "Profilo professionale Addetto al Customer care",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_customer_care_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_department_specialist_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 181,
+      "quote": "Profilo professionale Tecnico specialista di reparto",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_department_specialist_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_driver_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 160,
+      "quote": "Profilo professionale Autista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_driver_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_electrician_maint_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 226,
+      "quote": "Profilo professionale Specialista manutentore elettricista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_electrician_maint_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_electronic_maint_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 224,
+      "quote": "Profilo professionale Specialista manutentore elettronico/strumentista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_electronic_maint_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_fast_kiln_specialist_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 188,
+      "quote": "Profilo professionale Specialista impianti di cottura rapida",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_fast_kiln_specialist_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_guard_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 161,
+      "quote": "Profilo professionale Addetto a mansioni di semplice attesa e custodia",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_guard_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_hr_clerk_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 155,
+      "quote": "Profilo professionale Addetto amministrazione del personale",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_hr_clerk_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_hr_coordinator_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 154,
+      "quote": "Profilo professionale Coordinatore amministrazione del personale",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_hr_coordinator_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_hr_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 153,
+      "quote": "Profilo professionale Responsabile risorse umane di stabilimento",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_hr_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_it_b",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 145,
+      "quote": "Profilo professionale Responsabile Progetti IT",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_it_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_laboratory_analyst_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 237,
+      "quote": "Profilo professionale Addetto a prove e analisi di laboratorio (operatore",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_laboratory_analyst_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_laboratory_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 233,
+      "quote": "Profilo professionale Responsabile di laboratorio",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_laboratory_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_laboratory_technician_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 235,
+      "quote": "Profilo professionale Tecnico di laboratorio",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_laboratory_technician_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_logistics_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 162,
+      "quote": "Profilo professionale Responsabile servizi logistici",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_logistics_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_maintenance_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 222,
+      "quote": "Profilo professionale Responsabile di manutenzione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_maintenance_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_maintenance_operator_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 230,
+      "quote": "Profilo professionale Operatore di manutenzione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_maintenance_operator_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_maintenance_team_leader_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 223,
+      "quote": "Profilo professionale Capo squadra manutenzione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_maintenance_team_leader_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_maintenance_technician_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 229,
+      "quote": "Profilo professionale Manutentore",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_maintenance_technician_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_marketing_clerk_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 171,
+      "quote": "Profilo professionale Addetto ufficio marketing",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_marketing_clerk_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_mechanical_shop_coordinator_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 225,
+      "quote": "Profilo professionale Coordinatore officina meccanica",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_mechanical_shop_coordinator_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_modeller_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 183,
+      "quote": "Profilo professionale Modellista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_modeller_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_multipurpose_maint_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 228,
+      "quote": "Profilo professionale Operatore tecnico polivalente di manutenzione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_multipurpose_maint_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_nurse_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 159,
+      "quote": "Profilo professionale Infermiere diplomato",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_nurse_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_packing_inspector_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 204,
+      "quote": "Profilo professionale Addetto alla scelta, controllo, imballaggio",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_packing_inspector_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_plant_designer_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 232,
+      "quote": "Profilo professionale Tecnico progettista per lo studio e la realizzazione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_plant_designer_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_plant_maintenance_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 227,
+      "quote": "Profilo professionale Specialista manutentore impianti complessi",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_plant_maintenance_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_procurement_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 163,
+      "quote": "Profilo professionale Responsabile coordinamento acquisti",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_procurement_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_product_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 169,
+      "quote": "Profilo professionale Product Manager",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_product_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_product_researcher_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 234,
+      "quote": "Profilo professionale Tecnico che svolge ricerche sulla qualità e lo",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_product_researcher_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_production_coordinator_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 184,
+      "quote": "Profilo professionale Coordinatore di produzione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_production_coordinator_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_production_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 176,
+      "quote": "Profilo professionale Responsabile produzione di stabilimento",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_production_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_production_worker_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 203,
+      "quote": "Profilo professionale Operatore di produzione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_production_worker_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_programmer_c",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 149,
+      "quote": "Profilo professionale Programmatore specialista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_programmer_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_programmer_d",
+      "clause": "Capitolo VII Allegato apprendistato",
+      "text": 0,
+      "page": 150,
+      "quote": "Profilo professionale Programmatore",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_programmer_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_quality_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 238,
+      "quote": "Profilo professionale Responsabile controllo qualità di stabilimento",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_quality_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_receptionist_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 158,
+      "quote": "Profilo professionale Receptionist/centralinista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_receptionist_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_research_coordinator_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 231,
+      "quote": "Profilo professionale Tecnico coordinatore di ricerche tecnologiche e di",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_research_coordinator_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_safety_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 239,
+      "quote": "Profilo professionale Responsabile Servizio Prevenzione Protezione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_safety_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_safety_officer_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 240,
+      "quote": "Profilo professionale Addetto alla sicurezza",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_safety_officer_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sales_inspector_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 168,
+      "quote": "Profilo professionale Ispettore di vendita",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sales_inspector_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sales_specialist_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 170,
+      "quote": "Profilo professionale Specialista promozione e vendita",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sales_specialist_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_caster_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 214,
+      "quote": "Profilo professionale Colatore ceramico (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_caster_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_caster_finisher_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 192,
+      "quote": "Profilo professionale Colatore e rifinitore (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_caster_finisher_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_goods_inspector_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 196,
+      "quote": "Profilo professionale Ispettore prodotto finito (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_goods_inspector_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_kiln_loader_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 216,
+      "quote": "Profilo professionale Addetto al carico carri forno (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_kiln_loader_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_kiln_operator_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 198,
+      "quote": "Profilo professionale Conduttore forni continui o intermittenti (ceramica",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_kiln_operator_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_mould_caster_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 193,
+      "quote": "Profilo professionale Colatore forme in gesso (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_mould_caster_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_mould_maker_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 194,
+      "quote": "Profilo professionale Madrista (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_mould_maker_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_moulding_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 177,
+      "quote": "Profilo professionale Responsabile della modelleria (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_moulding_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_multi_operator_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 199,
+      "quote": "Profilo professionale Operatore polivalente (ceramica sanitaria",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_multi_operator_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_plant_operator_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 195,
+      "quote": "Profilo professionale Conduttore impianti non complessi (ceramica",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_plant_operator_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_plant_operator_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 213,
+      "quote": "Profilo professionale Conduttore di impianto (ceramica sanitaria",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_plant_operator_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_repairer_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 197,
+      "quote": "Profilo professionale Riparatore (ceramica sanitaria)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_repairer_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_sanitary_spray_glazer_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 215,
+      "quote": "Profilo professionale Operatore verniciatura/aerografista comune",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_sanitary_spray_glazer_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_semi_finished_inspector_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 205,
+      "quote": "Profilo professionale Addetto alla scelta, controllo di semilavorati",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_semi_finished_inspector_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_services_manager_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 156,
+      "quote": "Profilo professionale Responsabile servizi generali",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_services_manager_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_shipping_clerk_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 166,
+      "quote": "Profilo professionale Addetto spedizioni",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_shipping_clerk_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_caster_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 211,
+      "quote": "Profilo professionale Colatore ceramico (domestico - ornamentale)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_caster_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_decorator_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 208,
+      "quote": "Profilo professionale Operatore addetto reparto decorazione",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_decorator_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_finisher_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 209,
+      "quote": "Profilo professionale Addetto rifinitura (domestico omamentale)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_finisher_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_glazer_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 212,
+      "quote": "Profilo professionale Operatore verniciatura (domestico ornamentale)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_glazer_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_multi_decorator_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 206,
+      "quote": "Profilo professionale Addetto reparto decorazione polivalente",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_multi_decorator_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_packer_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 207,
+      "quote": "Profilo professionale Addetto scelta incartamento e imballo",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_packer_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_tableware_shaper_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 210,
+      "quote": "Profilo professionale Foggiatore ceramico (domestico ornamentale)",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_tableware_shaper_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_team_leader_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 190,
+      "quote": "Profilo professionale Capo squadra",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_team_leader_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_technical_department_head_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 180,
+      "quote": "Profilo professionale Capo Reparto Tecnico",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_technical_department_head_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_technical_designer_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 236,
+      "quote": "Disegnatore-progettista",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_technical_designer_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_technical_office_coord_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 182,
+      "quote": "Profilo professionale Coordinatore uffici tecnici",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_technical_office_coord_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_technical_sales_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 172,
+      "quote": "Profilo professionale Addetto alla vendita con compiti di assistenza",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_technical_sales_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_test_specialist_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 186,
+      "quote": "Profilo professionale Specialista collaudatore",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_test_specialist_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_time_methods_analyst_b",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 179,
+      "quote": "Profilo professionale Analista tempi e metodi",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_time_methods_analyst_b"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_truck_driver_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 157,
+      "quote": "Profilo professionale Autista meccanico di autotreni",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_truck_driver_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_warehouse_coordinator_c",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 164,
+      "quote": "Profilo professionale Coordinatore di magazzino",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_warehouse_coordinator_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_warehouse_operator_e",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 167,
+      "quote": "Profilo professionale Operatore di magazzino",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_warehouse_operator_e"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_profile_warehouse_worker_d",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 165,
+      "quote": "Profilo professionale Magazziniere",
+      "requirement_ids": [
+        "worker_category_apprentice_profile_warehouse_worker_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "classification",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 70,
+      "quote": "| lavoratori sono inquadrati in un'unica scala classificatoria composta dalle seguenti sei categorie",
+      "requirement_ids": [
+        "worker_category_classification"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "domestico_b_c",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 106,
+      "quote": "SISTEMA CLASSIFICATORIO SETTORE DOMESTICO E ORNAMENTALE",
+      "requirement_ids": [
+        "worker_category_domestico_b_c"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "domestico_c2_c3",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 107,
+      "quote": "Posizione organizzativa C 2",
+      "requirement_ids": [
+        "worker_category_domestico_c2_c3"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "domestico_d",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 108,
+      "quote": "Posizione organizzativa D1",
+      "requirement_ids": [
+        "worker_category_domestico_d"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "domestico_d3_e1",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 109,
+      "quote": "Posizione organizzativa D 3",
+      "requirement_ids": [
+        "worker_category_domestico_d3_e1"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "domestico_e2_e3",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 110,
+      "quote": "Posizione organizzativa E 3",
+      "requirement_ids": [
+        "worker_category_domestico_e2_e3"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "domestico_f",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 111,
+      "quote": "Addetti a manovalanza generica.",
+      "requirement_ids": [
+        "worker_category_domestico_f"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "ex_chimici",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 105,
+      "quote": "| lavoratori sono inquadrati in un'unica scala classificatoria composta dalle seguenti 6 categorie",
+      "requirement_ids": [
+        "worker_category_ex_chimici"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "graduates",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 64,
+      "quote": "non potranno essere assegnati a categorie inferiori, rispettivamente, alla C o alla D",
+      "requirement_ids": [
+        "worker_category_graduates"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sanitaria_a_b_c1",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 112,
+      "quote": "SISTEMA CLASSIFICATORIO SETTORE CERAMICA SANITARIA",
+      "requirement_ids": [
+        "worker_category_sanitaria_a_b_c1"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sanitaria_c2_c3",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 113,
+      "quote": "Posizione organizzativa C 2",
+      "requirement_ids": [
+        "worker_category_sanitaria_c2_c3"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sanitaria_d1_d2",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 114,
+      "quote": "Posizione organizzativa D 2",
+      "requirement_ids": [
+        "worker_category_sanitaria_d1_d2"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sanitaria_d3_e1",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 115,
+      "quote": "Posizione organizzativa E 1",
+      "requirement_ids": [
+        "worker_category_sanitaria_d3_e1"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sanitaria_e2_e3_f",
+      "clause": "Capitolo VII Art. 62",
+      "text": 0,
+      "page": 116,
+      "quote": "Posizione organizzativa E 3",
+      "requirement_ids": [
+        "worker_category_sanitaria_e2_e3_f"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "advance",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 62,
+      "quote": "sotto forma di\nanticipo",
+      "requirement_ids": [
+        "workplace_injury_advance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "compensation",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 61,
+      "quote": "alla retribuzione di fatto netta per i primi 3 mesi;",
+      "requirement_ids": [
+        "workplace_injury_compensation"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "industrial_relations",
+      "clause": "pp. 1-10",
+      "text": 0,
+      "page": 9,
+      "quote": "Osservatorio nazionale",
+      "reason": "Title, indices, signatories, method and industrial relations/health and safety administration: no individual payroll obligation."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "pp. 11-18",
+      "text": 0,
+      "page": 11,
+      "quote": "Manuali per la sicurezza (Piastrelle, Ceramica sanitaria, Refrattari)",
+      "reason": "Observatories, workplace safety, subcontracting and hiring procedures do not prescribe individual payroll amounts."
+    },
+    {
+      "institute": "insertion_contract",
+      "clause": "pp. 19-20",
+      "text": 0,
+      "page": 19,
+      "quote": "relativi al contratto di inserimento sono abrogati a partire dal 1° gennaio 2013.",
+      "reason": "Contract of insertion abolished from 2013; transitional rights expired before 2026."
+    },
+    {
+      "institute": "employment_policy",
+      "clause": "pp. 23-24",
+      "text": 0,
+      "page": 23,
+      "quote": "Parte VI",
+      "reason": "Crisis management and disability accommodations are normative/procedural, not additional fixed payroll sums."
+    },
+    {
+      "institute": "training_policy",
+      "clause": "pp. 25-27",
+      "text": 0,
+      "page": 25,
+      "quote": "Comitato paritetico nazionale",
+      "reason": "Training plans, unpaid study leave, records and portfolio, not a payroll entitlement."
+    },
+    {
+      "institute": "telework_policy",
+      "clause": "p. 30",
+      "text": 0,
+      "page": 30,
+      "quote": "Parte X",
+      "reason": "Telework procedures and company equipment expenses, not a worker wage formula."
+    },
+    {
+      "institute": "telework_policy",
+      "clause": "p. 31",
+      "text": 0,
+      "page": 31,
+      "quote": "Il datore di lavoro adoita le misure appropriate",
+      "reason": "Telework data protection, monitoring and union participation: normative only."
+    },
+    {
+      "institute": "workplace_safety",
+      "clause": "pp. 32-36",
+      "text": 0,
+      "page": 32,
+      "quote": "Art. 2 - Sviluppo sostenibile - Ambiente di lavoro — Prevenzione, igiene e sicurezza del lavoro",
+      "reason": "Occupational safety duties, except representative paid permits inventoried separately, do not set a wage amount."
+    },
+    {
+      "institute": "refrattari",
+      "clause": "p. 39",
+      "text": 0,
+      "page": 39,
+      "quote": "settore dei refrattari",
+      "reason": "Declaration explicitly concerns refractories, not sanitary ware and tableware."
+    },
+    {
+      "institute": "apprentice_training",
+      "clause": "pp. 40-42",
+      "text": 0,
+      "page": 41,
+      "quote": "3. Formazione",
+      "reason": "Training syllabus and hiring durations, not additional payroll calculations."
+    },
+    {
+      "institute": "conciliation_procedure",
+      "clause": "p. 44",
+      "text": 0,
+      "page": 44,
+      "quote": "Controversie per l'interpretazione di norme contrattuali",
+      "reason": "Dispute resolution and contract duration, not payroll."
+    },
+    {
+      "institute": "probation",
+      "clause": "pp. 48-49",
+      "text": 0,
+      "page": 49,
+      "quote": "Art. 20 — Periodo di prova",
+      "reason": "Hiring documents and trial period, normative only."
+    },
+    {
+      "institute": "unpaid_personal_leave",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 57,
+      "quote": "L'aspettativa non comporta ad alcun effetto la maturazione dell'anzianità né il diritto alla retribuzione.",
+      "reason": "Personal leave explicitly unpaid; no employer wage obligation."
+    },
+    {
+      "institute": "military_service",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 62,
+      "quote": "Il caso di interruzione del servizio per chiamata alle armi",
+      "reason": "Statutory service and suspended relationship, no CCNL-specific payroll amount."
+    },
+    {
+      "institute": "discipline",
+      "clause": "pp. 65-67",
+      "text": 0,
+      "page": 66,
+      "quote": "Art. 50 — Provvedimenti disciplinari",
+      "reason": "Misconduct sanctions and procedures do not create ordinary wage entitlements."
+    },
+    {
+      "institute": "protective_clothing",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 68,
+      "quote": "Art. 58 - Abiti da lavoro",
+      "reason": "Safety clothing supplied in kind; not compensation calculated by payroll."
+    },
+    {
+      "institute": "classification_other_sectors",
+      "clause": "pp. 71-79",
+      "text": 0,
+      "page": 71,
+      "quote": "SISTEMA CLASSIFICATORIO SETTORE PIASTRELLE",
+      "reason": "Classification for piastrelle and refrattari only; sanitary ware/tableware profiles occur in Chapter VII."
+    },
+    {
+      "institute": "base_salary_other_sectors",
+      "clause": "p. 80",
+      "text": 0,
+      "page": 80,
+      "quote": "ALLEGATO A - PIASTRELLE",
+      "reason": "2014 piastrelle table is outside sanitary ware and tableware and its values are obsolete by 2026."
+    },
+    {
+      "institute": "one_off_2014",
+      "clause": "pp. 81-82",
+      "text": 0,
+      "page": 81,
+      "quote": "UNA TANTUM",
+      "reason": "2014-2016 one-off has no accrual in 2026-27; refractories table belongs to another sector."
+    },
+    {
+      "institute": "ex_chimici_scope",
+      "clause": "pp. 85-87",
+      "text": 0,
+      "page": 85,
+      "quote": "PUNTO 2 DELLA PREMESSA METODOLOGICA",
+      "reason": "Heading and bargaining/hiring procedures of historical cohort do not themselves prescribe payroll amounts."
+    },
+    {
+      "institute": "insertion_contract_ex_chimici",
+      "clause": "pp. 88-89",
+      "text": 0,
+      "page": 88,
+      "quote": "relativi al contratto di inserimento sono abrogati a partire dal 1° gennaio 2013.",
+      "reason": "Insertion contracts repealed from 2013; old transition not owed in 2026."
+    },
+    {
+      "institute": "ex_chimici_safety",
+      "clause": "pp. 91-95",
+      "text": 0,
+      "page": 91,
+      "quote": "Rappresentanti dei Lavoratori per la Sicurezza Salute e Ambiente",
+      "reason": "Safety records and preventative procedures do not prescribe wage amounts; paid leaves listed separately."
+    },
+    {
+      "institute": "classification_technical_ceramics",
+      "clause": "pp. 117-120",
+      "text": 0,
+      "page": 117,
+      "quote": "SISTEMA CLASSIFICATORIO SETTORE CERAMICHE PER USO TECNICO",
+      "reason": "Technical ceramic/insulator profiles belong to another sector, not sanitary ware and tableware."
+    },
+    {
+      "institute": "y2020_bargaining",
+      "clause": "pp. 1-4",
+      "text": 1,
+      "page": 1,
+      "quote": "IPOTESI DI ACCORDO",
+      "reason": "Signatures, safety committee, organization and bargaining procedures are not fixed wages."
+    },
+    {
+      "institute": "notice_retirement_extra",
+      "clause": "Art. 49",
+      "text": 1,
+      "page": 5,
+      "quote": "la seguente abrogazione dal 1°",
+      "reason": "Supplemental notice indemnity on retirement or expiry of sickness comporto abolished 1 January 2022."
+    },
+    {
+      "institute": "other_sectors_2020",
+      "clause": "p. 7",
+      "text": 1,
+      "page": 7,
+      "quote": "TABELLA A PIASTRELLE",
+      "reason": "Piastrelle/refrattari tables outside sanitary ware and tableware."
+    },
+    {
+      "institute": "apprenticeship_administration",
+      "clause": "pp. 1-6",
+      "text": 2,
+      "page": 1,
+      "quote": "ACCORDO NAZIONALE IN MATERIA DI APPRENDISTATO",
+      "reason": "Agreement signature, training curriculum and tutor procedure, not additional individual wage obligations."
+    },
+    {
+      "institute": "pre_2012_apprentices",
+      "clause": "p. 7",
+      "text": 2,
+      "page": 7,
+      "quote": "prima del 26 aprile 2012",
+      "reason": "Old apprenticeship contracts expired before 2026."
+    },
+    {
+      "institute": "y2024_bargaining",
+      "clause": "pp. 1-3",
+      "text": 3,
+      "page": 1,
+      "quote": "IPOTESI DI ACCORDO",
+      "reason": "Signatures, safety policies, industrial-relations consultation and collective bargaining procedure, no individual payroll amount."
+    },
+    {
+      "institute": "one_off_oct_2024",
+      "clause": "p. 6",
+      "text": 3,
+      "page": 6,
+      "quote": "un importo una tantum di € 710 lordi",
+      "reason": "Payable only October 2024; not owed in 2026-27."
+    },
+    {
+      "institute": "y2024_other_sector_profiles",
+      "clause": "p. 5",
+      "text": 3,
+      "page": 5,
+      "quote": "Sistema Classificatorio Settore Piastrelle",
+      "reason": "Piastrelle occupation profiles out of scope."
+    },
+    {
+      "institute": "y2024_other_sector_tables",
+      "clause": "p. 7",
+      "text": 3,
+      "page": 7,
+      "quote": "TABELLA A PIASTRELLE",
+      "reason": "Piastrelle and refrattari pay tables out of sanitary ware/tableware scope."
+    },
+    {
+      "institute": "tables_other_sectors",
+      "clause": "pp. 1-3",
+      "text": 4,
+      "page": 1,
+      "quote": "PIASTRELLE",
+      "reason": "Piastrelle and refrattari tables outside sanitary ware and tableware."
+    },
+    {
+      "institute": "other_sector_classification",
+      "clause": "p. 121",
+      "text": 0,
+      "page": 121,
+      "quote": "isolatori",
+      "reason": "Ceramiche tecniche classification outside sanitary ware/tableware."
+    },
+    {
+      "institute": "superseded_2014_rates",
+      "clause": "pp. 122-123",
+      "text": 0,
+      "page": 122,
+      "quote": "Da aprile 2014",
+      "reason": "2014-2016 minimum and IPO amounts superseded by signed 2020/2024 tables."
+    },
+    {
+      "institute": "other_sector_apprenticeship_profiles",
+      "clause": "pp. 125-130",
+      "text": 0,
+      "page": 126,
+      "quote": "IMPRESE PRODUTTRICI DI PIASTRELLE DI CERAMICA E MATERIALI",
+      "reason": "Learning curriculum for tiles/refractories, not sanitary/tableware wage computation."
+    },
+    {
+      "institute": "other_sector_apprenticeship_profiles",
+      "clause": "pp. 131-140",
+      "text": 0,
+      "page": 131,
+      "quote": "Area di attività",
+      "reason": "Learning curricula for the piastrelle/refrattari annex, not sanitary ware and tableware pay."
+    },
+    {
+      "institute": "other_sector_apprenticeship_profiles",
+      "clause": "pp. 141-143",
+      "text": 0,
+      "page": 141,
+      "quote": "Operatore della ceramica artistica",
+      "reason": "Prior annex concerns the piastrelle/refrattari training syllabus, outside this sub-sector; not a wage rule."
+    },
+    {
+      "institute": "refractory_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 187,
+      "quote": "Profilo professionale Montatore di materiali refrattari",
+      "reason": "Refractory specialist profile belongs to refractories, not sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 200,
+      "quote": "Profilo professionale Tecnico di trafilatura (ceramiche per uso tecnico)",
+      "reason": "Insulator extrusion exclusively concerns technical ceramics, outside the sanitary ware/tableware bundle."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 201,
+      "quote": "Profilo professionale Tecnico attrezzista (ceramiche per uso tecnico)",
+      "reason": "Technical ceramics profile outside sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 202,
+      "quote": "Profilo professionale Attrezzista (ceramiche per uso tecnico)",
+      "reason": "Technical ceramics profile outside sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 217,
+      "quote": "Profilo professionale Addetto alla trafilatura a mano (ceramiche per uso",
+      "reason": "Technical ceramics profile outside sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 218,
+      "quote": "Profilo professionale Addetto controllo (ceramiche per uso tecnico)",
+      "reason": "Technical ceramics profile outside sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 219,
+      "quote": "Profilo professionale Rettificatore (ceramiche per uso tecnico)",
+      "reason": "Technical ceramics profile outside sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 220,
+      "quote": "Profilo professionale Operatore di produzione (ceramiche per uso",
+      "reason": "Technical ceramics profile outside sanitary ware and tableware."
+    },
+    {
+      "institute": "technical_ceramics_profile",
+      "clause": "Art. 7 annex",
+      "text": 0,
+      "page": 221,
+      "quote": "Profilo professionale Operatore di produzione tubi (ceramiche per uso",
+      "reason": "Technical ceramic tube production outside sanitary ware and tableware."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Allegati index",
+      "text": 0,
+      "page": 241,
+      "quote": "Protocolli di intesa e Accordi",
+      "reason": "Heading/index, no operative entitlement."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Allegati heading",
+      "text": 0,
+      "page": 242,
+      "quote": "Protocolli di intesa e Accordi interconfederali",
+      "reason": "Heading only, no pay."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 28 giugno 2011",
+      "text": 0,
+      "page": 243,
+      "quote": "è interesse comune definire pattiziamente le regole in materia di rappresentatività delle",
+      "reason": "Representativeness and collective bargaining procedure, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 28 giugno 2011",
+      "text": 0,
+      "page": 244,
+      "quote": "i contratti collettivi aziendali possono attivare strumenti di articolazione contrattuale",
+      "reason": "Company agreements may modify rules but this clause fixes no wage."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 31 maggio 2013",
+      "text": 0,
+      "page": 245,
+      "quote": "Misurazione della rappresentatività.",
+      "reason": "Union representation certification, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 31 maggio 2013",
+      "text": 0,
+      "page": 246,
+      "quote": "le RSU saranno elette con voto proporzionale;",
+      "reason": "Union elections and collective bargaining, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 31 maggio 2013",
+      "text": 0,
+      "page": 247,
+      "quote": "contratti collettivi nazionali di lavoro sottoscritti formalmente dalle Organizzazioni Sindacali",
+      "reason": "Agreement effectiveness procedure, not separate payroll entitlement."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico 10 gennaio 2014 Parte Prima",
+      "text": 0,
+      "page": 248,
+      "quote": "La delega dovrà contenere l'indicazione della organizzazione sindacale di categoria",
+      "reason": "Union subscription base fixed by subsequent CCNL; delegated union dues already surveyed from CCNL."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico 10 gennaio 2014 Parti Prima e Seconda",
+      "text": 0,
+      "page": 249,
+      "quote": "dati raccolti dall'INPS saranno trasmessi",
+      "reason": "Union representation certification and RSU procedure, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico 10 gennaio 2014 Parte Seconda",
+      "text": 0,
+      "page": 250,
+      "quote": "diritto ad indire, singolarmente o congiuntamente, l'assemblea dei lavoratori durante l'orario di",
+      "reason": "Union representation mechanics; paid assembly hours already covered by paid_leave/union_assembly."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico Parte Seconda",
+      "text": 0,
+      "page": 251,
+      "quote": "Le elezioni sono valide ove alle stesse abbia preso parte più della metà dei lavoratori aventi diritto al",
+      "reason": "Union voting, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico Parte Seconda",
+      "text": 0,
+      "page": 252,
+      "quote": "Nelle elezioni il voto è segreto e diretto e non può essere espresso par interposta persona.",
+      "reason": "Union voting administration, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico Parte Seconda",
+      "text": 0,
+      "page": 253,
+      "quote": "La Commissione elettorale, sulla base dei risultati di scrutinio, procede alla assegnazione dei seggi",
+      "reason": "Election certification, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico Parte Terza",
+      "text": 0,
+      "page": 254,
+      "quote": "La contrattazione collettiva aziendale si esercita per le materie delegate",
+      "reason": "Bargaining effectiveness, no fixed additional amount."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Testo Unico Parte Quarta",
+      "text": 0,
+      "page": 255,
+      "quote": "Ai componenti non spetta alcuna indennità,",
+      "reason": "Arbitration and commission procedures, no employee payroll entitlement."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 14 dicembre 1995",
+      "text": 0,
+      "page": 256,
+      "quote": "L'istituto del premio di produttività ed efficienza, di cui all'art. 6 del C.C.N.L. 12 ottobre 1994,",
+      "reason": "Historical guidelines for company-negotiated bonuses; no universal amount is fixed."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 14 dicembre 1995",
+      "text": 0,
+      "page": 257,
+      "quote": "il livello massimo di salario variabile raggiungibile;",
+      "reason": "Historical optional company-negotiated bonus examples, no national amount."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 18 novembre 2011",
+      "text": 0,
+      "page": 258,
+      "quote": "le indicazioni sotto riportate hanno carattere generale esemplificativo e non esaustivo,",
+      "reason": "Illustrative local bonus negotiation guidelines, no national bonus amount."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 18 novembre 2011",
+      "text": 0,
+      "page": 259,
+      "quote": "Il premio non matura se l'obiettivo non è raggiunto.",
+      "reason": "Locally set variable bonus targets; no uniform payroll amount."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 19 dicembre 2002",
+      "text": 0,
+      "page": 261,
+      "quote": "La durata complessiva di svolgimento del programma definito è pari a 32 ore di attività didattica,",
+      "reason": "Safety representative training syllabus, not extra remuneration."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 19 dicembre 2002",
+      "text": 0,
+      "page": 262,
+      "quote": "AI termine del corso verrà rilasciato un Attestato di Frequenza",
+      "reason": "Training completion certificate, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 19 dicembre 2002",
+      "text": 0,
+      "page": 263,
+      "quote": "PROGRAMMA DIDATTICO",
+      "reason": "Safety training lesson content, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 19 dicembre 2002",
+      "text": 0,
+      "page": 264,
+      "quote": "11) RISCHIO INCENDIO",
+      "reason": "Safety training syllabus, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocolli sicurezza heading",
+      "text": 0,
+      "page": 265,
+      "quote": "Protocolli di intesa in materia di sicurezza",
+      "reason": "Heading only, no pay rule."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo settembre 1997",
+      "text": 0,
+      "page": 266,
+      "quote": "Protocollo di intesa per l'installazione, montaggio e",
+      "reason": "Safety obligations for external contractors, not this employee payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 4 settembre 2000",
+      "text": 0,
+      "page": 267,
+      "quote": "Protocollo di intesa per la prevenzione delle patologie",
+      "reason": "Risk prevention agreement, no wage."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 4 settembre 2000",
+      "text": 0,
+      "page": 268,
+      "quote": "promuovere la collaborazione con ACIMAC",
+      "reason": "Ergonomic equipment/risk prevention, no wage."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 12 settembre 2002",
+      "text": 0,
+      "page": 269,
+      "quote": "Protocollo di intesa per la prevenzione degli infortuni",
+      "reason": "Fall prevention and external contractor requirements, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 12 settembre 2002",
+      "text": 0,
+      "page": 270,
+      "quote": "monitorare lo sviluppo delle azioni previste dal protocollo",
+      "reason": "Fall prevention monitoring, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo INFO-OK 16 luglio 2007",
+      "text": 0,
+      "page": 271,
+      "quote": "Programma INFO-OK",
+      "reason": "Injury prevention information program, not a compensation entitlement."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo INFO-OK 16 luglio 2007",
+      "text": 0,
+      "page": 272,
+      "quote": "ARTICOLO 2",
+      "reason": "Injury registry software and statistics, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo INFO-OK 16 luglio 2007",
+      "text": 0,
+      "page": 273,
+      "quote": "ARTICOLO 4",
+      "reason": "Potential INAIL employer premium rate reduction, not worker pay."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo INFO-OK 16 luglio 2007",
+      "text": 0,
+      "page": 274,
+      "quote": "ARTICOLO 7",
+      "reason": "Expired three-year safety protocol, no employee payroll entitlement."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo INFO-OK 16 luglio 2007",
+      "text": 0,
+      "page": 275,
+      "quote": "ALLEGATI SU RICHIESTA:",
+      "reason": "Signatories and external contractor safety appendices, no payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo marzo 2008 Civita Castellana",
+      "text": 0,
+      "page": 276,
+      "quote": "comparto di Civita Castellana",
+      "reason": "Local silica risk prevention, no wage."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo marzo 2008 Civita Castellana",
+      "text": 0,
+      "page": 277,
+      "quote": "è da perseguire la riduzione dell'esposizione dei lavoratori alla SLC",
+      "reason": "Silica prevention measures, not payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 18 luglio 2008",
+      "text": 0,
+      "page": 278,
+      "quote": "piastrelle in ceramica",
+      "reason": "Tile-sector safety protocol outside sanitary/tableware, no payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 18 luglio 2008",
+      "text": 0,
+      "page": 279,
+      "quote": "l'obiettivo della messa a punto di uno strumento efficace",
+      "reason": "Tile-sector silica prevention, no pay."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Protocollo 18 luglio 2008",
+      "text": 0,
+      "page": 280,
+      "quote": "ALLEGATO SU RICHIESTA:",
+      "reason": "External tile-sector safety appendix not supplied; no payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Determinazione Emilia-Romagna 7819/2014",
+      "text": 0,
+      "page": 281,
+      "quote": "COSTITUZIONE, Al SENSI DELL'ARTICOLO 40 DELLA",
+      "reason": "Regional administrative act constituting safety working group; not employee payroll."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Determinazione Emilia-Romagna 7819/2014",
+      "text": 0,
+      "page": 282,
+      "quote": "Valutato opportuno, tutto ciò premesso, di costituire un gruppo di lavoro",
+      "reason": "Administrative machine safety working group, no remuneration entitlement."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Determinazione Emilia-Romagna 7819/2014",
+      "text": 0,
+      "page": 283,
+      "quote": "il presente provvedimento non comporta oneri a carico del bilancio regionale.",
+      "reason": "Working group membership and administration; no worker pay."
+    },
+    {
+      "institute": "non_payroll",
+      "clause": "Determinazione Emilia-Romagna 7819/2014",
+      "text": 0,
+      "page": 284,
+      "quote": "ALLEGATI SU RICHIESTA:",
+      "reason": "Machine safety technical indications listed on request, not payroll."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "All 308 pages of five signed editions examined and logged individually: signed 2014 CCNL 284 pp., 2020 renewal 7 pp., 2012 apprenticeship agreement 7 pp., 2024 renewal 7 pp., signed 2024 pay tables 3 pp.; operative institutes and exclusions inventoried. Payroll computation and exact-test coverage are incomplete."
+}
