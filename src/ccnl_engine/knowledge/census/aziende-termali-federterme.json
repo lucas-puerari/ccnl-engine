@@ -60,9 +60,13 @@
       "discriminant": "fixed contingency nine levels",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.fixed_allowances",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for base_salary_contingency; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_contingency_text.py::test_the_contingenza_of_each_level[1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_contingency_text.py::test_the_contingenza_of_each_level[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_contingency_text.py::test_the_contingenza_is_paid_every_month"
+      ],
+      "remediation": "Recheck the contingenza of art. 83 when the text changes."
     },
     {
       "id": "base_salary_discontinuous_hours",
@@ -430,9 +434,13 @@
       "discriminant": "overtime impiegati 40/65/65/90/100%",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for overtime_impiegati; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[night]"
+      ],
+      "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },
     {
       "id": "overtime_night_shift_extension",
@@ -443,11 +451,14 @@
         "section": "Art. 24 tabella 9"
       },
       "discriminant": "50% overtime after night shift beginning 22h",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify 50% overtime after night shift beginning 22h with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_after_the_night_shift[operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_turnista_after_the_night_shift[impiegato]"
+      ],
+      "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },
     {
       "id": "overtime_operai",
@@ -460,9 +471,13 @@
       "discriminant": "overtime operai rates 40/55/50/65/100%",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for overtime_operai; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[night]"
+      ],
+      "remediation": "Recheck the overtime table of art. 24 when the text changes."
     },
     {
       "id": "paid_assembly_harassment",

@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-05-31 |
-| **Last review** | 2026-12-20 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2028-07-01 |
 
 ## Review history
@@ -71,8 +71,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The overtime premiums of arts. 67 (operai) and 87 (impiegati and quadri) of the CCNL of 12 February 2020, unchanged by the renewals of 2022 and 2025. | corrected | The bundle paid every overtime hour 30% weekday, 50% night, 60% holiday and 80% night holiday for all categories, on an unverified derived source; the text pays 27% up to 48 weekly hours and 30% beyond, with night, holiday and night-holiday rates that differ between operai (37/50, 47/50, 57/60) and impiegati (47/50, 52/55, 72/75). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 88 of the signed CCNL of 12 February 2020 (p. 79), the ferie of the impiegati by seniority. | corrected | The bundle gave every worker 20 days; art. 88 gives the impiegati one more day after 10 years and five weeks after 16. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 35 ter of the renewal of 31 May 2022 (p. 10), the maternity top-up. | corrected | The bundle had no maternity top-up: INPS 80% alone. The 2022 renewal tops it up to 100% of the ordinary pay. |
-| 2026-12-20 | claude-opus-5-5 (ai) | Art. 33 of the renewal of 31 October 2025 (p. 10), the sick pay of the serious illnesses. | corrected | The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%. |
-| 2026-12-20 | claude-opus-5-5 (ai) | Arts. 23 and 68 of the CCNL of 12 February 2020 (PDF pp. 40 and 70-71), the pay and the hourly quota of the discontinuous workers. | corrected | The bundle paid a discontinuous worker the 40-hour pay and divided it by 174. Art. 68 adds an hourly quota for each weekly hour beyond 40, art. 23 divides by 217.5 at 50 hours: the minimo and contingenza are now times hours/40 and the divisor 4.35 x hours, the hourly quota unchanged.<br>Not modelled: the 27% and 30% for the hours beyond 50 and 60 (they need a discontinuous role on the overtime bands) and the 5% of the workers 'collegate col ciclo produttivo' between 40 and 50 hours. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 33 of the renewal of 31 October 2025 (p. 10), the sick pay of the serious illnesses. | corrected | The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The minimi of the 2025 renewal (ipotesi, p. 9), every level from October 2025 to July 2028. | corrected | AS and ASQ were one cent above the sum of the increases from July 2026 (2491.60, 2580.57, 2588.66): corrected to 2491.59, 2580.56, 2588.65. The other levels match. The tranches cited the 2022 text: now the 2025 table of increases. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Arts. 23 and 68 of the CCNL of 12 February 2020 (PDF pp. 40 and 70-71), the pay and the hourly quota of the discontinuous workers. | corrected | The bundle paid a discontinuous worker the 40-hour pay and divided it by 174. Art. 68 adds an hourly quota for each weekly hour beyond 40, art. 23 divides by 217.5 at 50 hours: the minimo and contingenza are now times hours/40 and the divisor 4.35 x hours, the hourly quota unchanged.<br>Not modelled: the 27% and 30% for the hours beyond 50 and 60 (they need a discontinuous role on the overtime bands) and the 5% of the workers 'collegate col ciclo produttivo' between 40 and 50 hours. |
 
 ## Salary table
 
@@ -80,8 +81,8 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `ASQ` | Quadri AS — Impiegati inquadrati al livello AS con responsabilita di coordinamento e gestione di settori fondamentali | € 2,588.66 | 2028-07-01 |
-| `AS` | AS — Impiegati con funzioni direttive e discrezionalita di poteri | € 2,588.66 | 2028-07-01 |
+| `ASQ` | Quadri AS — Impiegati inquadrati al livello AS con responsabilita di coordinamento e gestione di settori fondamentali | € 2,588.65 | 2028-07-01 |
+| `AS` | AS — Impiegati con funzioni direttive e discrezionalita di poteri | € 2,588.65 | 2028-07-01 |
 | `A` | A — Impiegati con funzioni autonome di guida e coordinamento | € 2,176.82 | 2028-07-01 |
 | `B` | B — Impiegati e Operai con mansioni di concetto o manutenzione impianti con coordinamento | € 1,776.77 | 2028-07-01 |
 | `CS` | CS — Operai specializzati con interventi elettrici/elettronici o coordinamento squadra | € 1,681.04 | 2028-07-01 |

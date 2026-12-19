@@ -1693,14 +1693,17 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[habitual]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[long-no-night]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[night-away]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[no-night]"
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_diaria_of_art_183_and_its_discounts[no-night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_transfer_diaria_of_art_186[not-capofamiglia]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_transfer_diaria_of_art_186[capofamiglia]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_transfer_diaria_of_art_186[child-no-night]"
       ],
-      "remediation": "Art. 183 diaria and its discounts are tested. Open: art. 186 b) 4, the transfer diaria owed also 'per ciascun convivente a carico; per i figli conviventi a carico la diaria è ridotta a tre quinti', needs the dependants moved with the worker (the event has no such field). Arts. 146, 166 and 187 and Appendice 3 owe refunds of costs, not pay"
+      "remediation": "Art. 183 diaria and its discounts, and the transfer diaria of art. 186 for the worker and the family (3/5 for a child, taxed as art. 51 c. 7 TUIR), are tested. Recheck when the text changes. Arts. 146, 166 and 187 and Appendice 3 owe refunds of costs, not pay."
     },
     {
       "id": "travel_allowance_lavoro_agile",
