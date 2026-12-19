@@ -1,0 +1,1173 @@
+{
+  "ccnl_id": "agenzie-marittime-i481",
+  "texts": [
+    {
+      "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+      "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91",
+      "version": "CCNL 30 luglio 2021",
+      "signed_on": "2021-07-30"
+    },
+    {
+      "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ipotesi_accordo_ccnl_13_settembre_2024.pdf",
+      "sha256": "03189a99a516bbe1470e9489661f6f9f286564399fd9d2b3428cefc8b4c072b2",
+      "version": "Ipotesi di accordo 13 settembre 2024",
+      "signed_on": "2024-09-13"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "twenty_two_days",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 31,
+      "quote": "Il personale ha diritto ad un periodo di ferie annuali nella misura di 22 giorni.",
+      "requirement_ids": [
+        "annual_leave_twenty_two_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_levels_3_6",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 13,
+      "quote": "La durata massima del periodo di apprendistato ed i periodi di inquadramento retributivo vengono così individuati:",
+      "requirement_ids": [
+        "base_salary_apprentice_levels_3_6"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "entry_level",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 11,
+      "quote": "Il passaggio alla qualifica di appartenenza dovrà avvenire non oltre 12 mesi dalla data di assunzione.",
+      "requirement_ids": [
+        "base_salary_entry_level"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 19,
+      "quote": "Nel caso di sostituzione di altro dipendente assente con diritto alla conservazione del posto il compenso di cui sopra spetterà per tutta la durata della sostituzione, senza che ne derivi passaggio di livello.",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 25,
+      "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22.\nLa paga oraria si ottiene dividendo la retribuzione mensile per 168.",
+      "requirement_ids": [
+        "base_salary_hourly_daily_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monthly_levels",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 25,
+      "quote": "A far data rispettivamente dal 1° settembre 2021, dal 1° settembre 2022 e dal 1° settembre 2023 è in vigore la seguente paga conglobata (paga base, contingenza ed EDR):",
+      "requirement_ids": [
+        "base_salary_monthly_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_prorata",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 16,
+      "quote": "Il personale a tempo parziale è compensato in base alla retribuzione stabilita per il personale a tempo pieno,",
+      "requirement_ids": [
+        "base_salary_part_time_prorata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranches_2026",
+      "clause": "Aumento retributivo",
+      "text": 1,
+      "page": 11,
+      "quote": "o €.40,00da101,01.2026",
+      "requirement_ids": [
+        "base_salary_tranches_2026"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_contribution",
+      "clause": "Art. 3 bis",
+      "text": 0,
+      "page": 8,
+      "quote": "Con decorrenza dal 1° gennaio 2021, il contributo da destinare a favore dell’Ente Bilaterale Nazionale è stabilito nella misura dell’1,50% a carico dell’azienda, calcolato sugli elementi fissi della retribuzione.",
+      "requirement_ids": [
+        "bilateral_funds_employer_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "signatory_member",
+      "clause": "Art. 3 bis",
+      "text": 0,
+      "page": 8,
+      "quote": "Sempre a decorrere dal 1° gennaio 2021 per le società che aderiscono ad associazioni firmatarie del presente contratto, il contributo da destinare all’Ente Bilaterale Nazionale è ridotto allo 0,90% a carico dell’azienda, calcolato sugli elementi fissi della retribuzione.",
+      "requirement_ids": [
+        "bilateral_funds_signatory_member"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "non_impiegati",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 27,
+      "quote": "la concessione dell’alloggio sarà gratuita.",
+      "requirement_ids": [
+        "board_lodging_non_impiegati"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company_agreement",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 43,
+      "quote": "Gli importi di tali erogazioni sono variabili e non predeterminabili.",
+      "requirement_ids": [
+        "bonus_pdr_company_agreement"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "cassieri_5",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 27,
+      "quote": "Al personale impiegatizio con qualifica di cassiere verrà corrisposta una indennità di rischio nella misura del 5% della retribuzione globale mensile.",
+      "requirement_ids": [
+        "cash_handling_cassieri_5"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "other_3",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 27,
+      "quote": "All’altro personale che ha normalmente maneggio di denaro con oneri per errori, verrà corrisposta una indennità di rischio nella misura del 3% della retribuzione globale mensile.",
+      "requirement_ids": [
+        "cash_handling_other_3"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "three_to_eight",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 35,
+      "quote": "L’azienda in aggiunta a quanto sopra concederà 1 giorno di permesso retribuito, in aggiunta agli altri permessi, per\nogni anno dal terzo anno di età del bambino all’ottavo per malattia.",
+      "requirement_ids": [
+        "child_sickness_three_to_eight"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "under_three",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 35,
+      "quote": "Entro i tre anni di età del figlio non c’è alcun limite temporale ai congedi per malattia e i primi due giorni per ogni\nanno, verranno retribuiti al 100%.",
+      "requirement_ids": [
+        "child_sickness_under_three"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_second_level_2",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 44,
+      "quote": "sarà corrisposto a titolo di elemento di garanzia un’erogazione pari al 2,0%del minimo tabellare, provvisoria\ned assorbibile sulla contrattazione di 2° livello.",
+      "requirement_ids": [
+        "equalisation_element_no_second_level_2"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "quadri",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 12,
+      "quote": "A far data dal 1° gennaio 1992, tale indennità viene elevata a Euro 51,65 lorde mensili.",
+      "requirement_ids": [
+        "fixed_allowance_quadri"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "all",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 27,
+      "quote": "Entro il 10 luglio di ogni anno l’azienda è tenuta a corrispondere al personale una quattordicesima mensilità pari alla retribuzione globale mensile in atto al 30 giugno.",
+      "requirement_ids": [
+        "fourteenth_month_all"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "july_to_june_accrual",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 27,
+      "quote": "La quattordicesima mensilità è riferita all’anno che precede la data di pagamento, cioè al periodo dal 1° luglio",
+      "requirement_ids": [
+        "fourteenth_month_july_to_june_accrual"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "increase_5",
+      "clause": "Aumento retributivo",
+      "text": 1,
+      "page": 11,
+      "quote": "di €. 5 mensili.",
+      "requirement_ids": [
+        "health_fund_increase_5"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "monthly_26",
+      "clause": "Art. 42 bis e aumento retributivo 2024",
+      "text": 1,
+      "page": 11,
+      "quote": "Con decorrenza dal 4° trimestre 2024 l'importo versato a favore della cassa mutua viene aumentato",
+      "requirement_ids": [
+        "health_fund_monthly_26"
+      ]
+    },
+    {
+      "id": "loyalty_bonus",
+      "variant": "twenty_five_years",
+      "clause": "Art. 23 bis",
+      "text": 0,
+      "page": 27,
+      "quote": "un premio una tantum denominato premio di fidelizzazione aziendale pari a mezza mensilità lorda con un tetto massimo di €. 2.000,00;",
+      "requirement_ids": [
+        "loyalty_bonus_twenty_five_years"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "mandatory",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 35,
+      "quote": "1) primi quattro mesi: 100%;\n    2) quinto mese: 80%;\n    3) sesto mese: 50%",
+      "requirement_ids": [
+        "maternity_mandatory"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "presence_5_18",
+      "clause": "Art. 47 bis",
+      "text": 0,
+      "page": 44,
+      "quote": "Al personale dipendente, per ogni giornata di effettiva presenza, sarà riconosciuto una erogazione attraverso “ticket\nrestaurant”, dell’importo di € 5,18 giornalieri.",
+      "requirement_ids": [
+        "meal_voucher_presence_5_18"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "guardiani_turni_15",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 23,
+      "quote": "compiuto dal guardiano: maggiorazione 15%",
+      "requirement_ids": [
+        "night_work_guardiani_turni_15"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "non_turni_25",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 23,
+      "quote": "non compreso in turni avvicendati: maggiorazione 25%",
+      "requirement_ids": [
+        "night_work_non_turni_25"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_15",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 23,
+      "quote": "compreso in turni avvicendati: maggiorazione 15%",
+      "requirement_ids": [
+        "night_work_shift_15"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "company_agreement",
+      "clause": "Art. 19 ter",
+      "text": 0,
+      "page": 24,
+      "quote": "A livello aziendale saranno altresì individuati i periodi massimi di reperibilità, il compenso specifico spettante al lavoratore in reperibilità",
+      "requirement_ids": [
+        "on_call_company_agreement"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_day_65",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 24,
+      "quote": "diurno: maggiorazione 65%;",
+      "requirement_ids": [
+        "overtime_holiday_day_65"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_night_75",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 24,
+      "quote": "notturno: maggiorazione 75%",
+      "requirement_ids": [
+        "overtime_holiday_night_75"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_day_25",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 24,
+      "quote": "diurno: maggiorazione 25%",
+      "requirement_ids": [
+        "overtime_weekday_day_25"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_night_50",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 24,
+      "quote": "notturno: maggiorazione 50%",
+      "requirement_ids": [
+        "overtime_weekday_night_50"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 29,
+      "quote": "La lavoratrice e il lavoratore hanno diritto ad un permesso retribuito di tre giorni lavorativi all’anno in caso di decesso",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bilateral_training",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 30,
+      "quote": "I lavoratori hanno diritto, nell’ambito dell’orario di lavoro ad ulteriori 20 ore nel corso dell’anno per partecipare ai corsi di formazione erogati dall’Ente Bilaterale Nazionale.",
+      "requirement_ids": [
+        "paid_leave_bilateral_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "child_care_extra",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 35,
+      "quote": "le aziende riconosceranno un’ulteriore giornata di permesso retribuito",
+      "requirement_ids": [
+        "paid_leave_child_care_extra"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disability_care",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 33,
+      "quote": "hanno diritto a tre giorni di permesso\nretribuito, fruibili anche in maniera continuativa od oraria",
+      "requirement_ids": [
+        "paid_leave_disability_care"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "ex_festivita_72",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 21,
+      "quote": "Pertanto il monte ore di permesso individuale retribuito ammonta a complessive 72 ore, comprensive delle ex festività.",
+      "requirement_ids": [
+        "paid_leave_ex_festivita_72"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "gender_violence",
+      "clause": "Art. 33 rinnovo",
+      "text": 1,
+      "page": 6,
+      "quote": "Il periodo di congedo, retribuito con un'indennità pari all'ultima retribuzione (con riferimento alle vaci fisse",
+      "requirement_ids": [
+        "paid_leave_gender_violence"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 31,
+      "quote": "Al dipendente compete, per contrarre matrimonio, un congedo retribuito di 15 giorni di calendario.",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rol_impiegati",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 20,
+      "quote": "le ore di permesso retribuito ammontano a 40 per ogni anno.",
+      "requirement_ids": [
+        "paid_leave_rol_impiegati"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 30,
+      "quote": "I lavoratori potranno richiedere permessi retribuiti, per un massimo di 150 ore pro-capite in un triennio",
+      "requirement_ids": [
+        "paid_leave_study"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officers",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 29,
+      "quote": "Tali permessi saranno concessi per un massimo di 9 giorni all’anno.",
+      "requirement_ids": [
+        "paid_leave_union_officers"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_representatives",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 29,
+      "quote": "I permessi retribuiti per i dirigenti sindacali aziendali non potranno essere inferiori a 8 ore mensili",
+      "requirement_ids": [
+        "paid_leave_union_representatives"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "unused_cashout",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 22,
+      "quote": "Tali permessi, saranno usufruiti entro il 31 dicembre dell’anno cui si riferiscono o, in caso contrario, potranno essere retribuiti su richiesta del lavoratore con le competenze del mese di aprile dell’anno successivo.",
+      "requirement_ids": [
+        "paid_leave_unused_cashout"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_20",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 16,
+      "quote": "compete al lavoratore la corresponsione della quota oraria della retribuzione globale maggiorata del 20%",
+      "requirement_ids": [
+        "part_time_elastic_20"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_20",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 16,
+      "quote": "Le prestazioni di lavoro supplementare avranno diritto alla maggiorazione del 20% sulla retribuzione globale",
+      "requirement_ids": [
+        "part_time_supplementary_20"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_over_limit_35",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 16,
+      "quote": "si darà luogo alla corresponsione della quota oraria della retribuzione globale maggiorata del 35%",
+      "requirement_ids": [
+        "part_time_supplementary_over_limit_35"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fasc",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 41,
+      "quote": "I contributi al Fondo di previdenza di cui al contratto citato vengono calcolati sullo stipendio mensile",
+      "requirement_ids": [
+        "pension_fund_fasc"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "previ_log",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 41,
+      "quote": "Le parti stabiliscono per i lavoratori aderenti a Previ.Log. che la quota contributiva di parte aziendale sia pari all’1%",
+      "requirement_ids": [
+        "pension_fund_previ_log"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "monthly_plus_family",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 39,
+      "quote": "una diaria \"una tantum\" nella misura\ndi una retribuzione globale mensile, più un decimo della retribuzione mensile per ogni familiare a carico che si\ntrasferisce.",
+      "requirement_ids": [
+        "relocation_allowance_monthly_plus_family"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
+      "variant": "rent",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 39,
+      "quote": "avrà diritto al rimborso di tale indennizzo fino alla concorrenza di 4 mesi di pigione.",
+      "requirement_ids": [
+        "relocation_allowance_rent"
+      ]
+    },
+    {
+      "id": "saturday_work",
+      "variant": "impiegati_morning",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 20,
+      "quote": "Le ore di servizio prestate al sabato mattina saranno compensate con la retribuzione oraria globale maggiorata del 25%.",
+      "requirement_ids": [
+        "saturday_work_impiegati_morning"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "biennial_levels",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 26,
+      "quote": "Con decorrenza 1° Aprile 2004 gli importi, da corrispondere all’atto di maturazione del prossimo scatto, rapportati alla nuova classificazione del personale, sono i seguenti:",
+      "requirement_ids": [
+        "seniority_biennial_levels"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_change",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 26,
+      "quote": "In caso di passaggio di livello, il lavoratore manterrà l’importo degli scatti di anzianità maturati nel livello di provenienza.",
+      "requirement_ids": [
+        "seniority_level_change"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "over_seven_years",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "per anzianità di servizio oltre i sette anni: conservazione del posto per dodici mesi e corresponsione\n          dell'intera retribuzione globale mensile per quattro mesi e della metà di essa per altri otto mesi.",
+      "requirement_ids": [
+        "sickness_over_seven_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "rolling_eighteen_months",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "Il trattamento di cui ai due precedenti commi cesserà qualora il dipendente con più periodi di malattia raggiunga in\ncomplesso, durante 18 mesi consecutivi, i limiti massimi rispettivamente previsti nei diversi casi contemplati.",
+      "requirement_ids": [
+        "sickness_rolling_eighteen_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_disease",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "In caso di malattie particolarmente gravi, quali a scopo esemplificativo Tbc, tumori, è concesso un periodo di\naspettativa non superiore a 12 mesi non retribuito.",
+      "requirement_ids": [
+        "sickness_severe_disease"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "up_to_seven_years",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "per anzianità di servizio fino a sette anni: conservazione del posto di lavoro per mesi nove e corresponsione\n          dell'intera retribuzione globale mensile per quattro mesi e della metà di essa per altri cinque mesi;",
+      "requirement_ids": [
+        "sickness_up_to_seven_years"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident_holiday",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 23,
+      "quote": "Per le festività di cui al punto b) cadenti di domenica o di sabato o altre festività è dovuto, in aggiunta alla retribuzione mensile la retribuzione globale di una giornata, calcolata in base ad un ventiduesimo di quella mensile.",
+      "requirement_ids": [
+        "sunday_holiday_coincident_holiday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_normal_50",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 23,
+      "quote": "(prestato nell’ambito dell’orario normale): maggiorazione: 50%",
+      "requirement_ids": [
+        "sunday_holiday_holiday_normal_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "non_cumulative",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 24,
+      "quote": "Le suddette percentuali, come pure quelle degli art. 17 e 18, non sono cumulabili intendendosi che la maggiore assorbe\nla minore.",
+      "requirement_ids": [
+        "sunday_holiday_non_cumulative"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_shift_impiegati",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 22,
+      "quote": "con diritto, in difetto – per il giorno in cui avrebbe dovuto avere il riposo – ad una maggiorazione pari a quella per il lavoro festivo.",
+      "requirement_ids": [
+        "sunday_holiday_rest_shift_impiegati"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_shift_non_impiegati",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 22,
+      "quote": "il lavoratore avrà diritto ad una indennità pari al 20% della retribuzione giornaliera.",
+      "requirement_ids": [
+        "sunday_holiday_rest_shift_non_impiegati"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_day_20",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 23,
+      "quote": "diurno: maggiorazione 20%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_day_20"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_night_50",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 23,
+      "quote": "notturno: maggiorazione 50%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_night_50"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_five_to_ten",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 40,
+      "quote": "mesi tre e quindici giorni per gli impiegati di 7° e 6° livello;",
+      "requirement_ids": [
+        "termination_notice_impiegati_five_to_ten"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_over_ten",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 40,
+      "quote": "mesi quattro e quindici giorni per gli impiegati di 7° e 6° livello;",
+      "requirement_ids": [
+        "termination_notice_impiegati_over_ten"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_upto_five",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 40,
+      "quote": "mesi due e quindici giorni per gli impiegati di 7° e 6° livello;",
+      "requirement_ids": [
+        "termination_notice_impiegati_upto_five"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "non_impiegati",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 40,
+      "quote": "sei giorni lavorativi.",
+      "requirement_ids": [
+        "termination_notice_non_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "pre_2004",
+      "clause": "Art. 40 nota",
+      "text": 0,
+      "page": 40,
+      "quote": "Esclusivamente per il personale assunto prima del 1° aprile 2004 i termini di preavviso sono i seguenti:",
+      "requirement_ids": [
+        "termination_notice_pre_2004"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 12,
+      "quote": "Durante il periodo di prova, la risoluzione del rapporto di lavoro può aver luogo in qualsiasi momento, da una parte o dall’altra, senza preavviso e con diritto al trattamento di fine rapporto ed ai ratei delle mensilità supplementari e delle ferie.",
+      "requirement_ids": [
+        "termination_notice_probation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_half",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 40,
+      "quote": "In caso di dimissioni il lavoratore dovrà dare preavviso pari al 50% delle misure sopra indicate.",
+      "requirement_ids": [
+        "termination_notice_resignation_half"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 42,
+      "quote": "In caso di decesso del lavoratore il trattamento di fine rapporto e l’indennità sostitutiva del preavviso saranno\ncorrisposte agli aventi diritto secondo le norme del codice civile.",
+      "requirement_ids": [
+        "termination_tfr_death_beneficiaries"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "excluded_components",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 40,
+      "quote": "sono\nescluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto le seguenti somme:",
+      "requirement_ids": [
+        "termination_tfr_excluded_components"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "probation",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 12,
+      "quote": "Durante il periodo di prova, la risoluzione del rapporto di lavoro può aver luogo in qualsiasi momento, da una parte o dall’altra, senza preavviso e con diritto al trattamento di fine rapporto ed ai ratei delle mensilità supplementari e delle ferie.",
+      "requirement_ids": [
+        "termination_tfr_probation"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "travel_continuous_half",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 41,
+      "quote": "le indennità di trasferta e diarie non aventi carattere continuativo nonché il 50% delle stesse quando hanno\n      carattere continuativo;",
+      "requirement_ids": [
+        "termination_tfr_travel_continuous_half"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "accrual_more_than_15_days",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 27,
+      "quote": "Le frazioni di mese non superiori o eguali ai 15 giorni non saranno calcolate, mentre saranno considerate come mese intero se superiori ai 15 giorni.",
+      "requirement_ids": [
+        "thirteenth_month_accrual_more_than_15_days"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 27,
+      "quote": "Per ciascun anno l’azienda è tenuta a corrispondere al personale una tredicesima mensilità o gratifica natalizia pari alla retribuzione globale mensile.",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "after_120_hours",
+      "clause": "Art. 19 bis",
+      "text": 0,
+      "page": 24,
+      "quote": "le ore di lavoro straordinario prestate successive alla 120 ora annua, fermo restando il pagamento della maggiorazione prevista dal vigente contratto, confluiranno in una “banca ore” individuale",
+      "requirement_ids": [
+        "time_bank_after_120_hours"
+      ]
+    },
+    {
+      "id": "training_cost",
+      "variant": "non_members_500",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "il costo della formazione sarà a carico del datore di lavoro fino ad un importo massimo di € 500,00.",
+      "requirement_ids": [
+        "training_cost_non_members_500"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "per_diem_22",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 39,
+      "quote": "una diaria, in aggiunta al trattamento di cui sopra, di euro 22 giornaliere nei casi in cui la missione comporti\n          una permanenza fuori dalla sede di lavoro superiore a 12 ore.",
+      "requirement_ids": [
+        "travel_allowance_per_diem_22"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 45,
+      "quote": "L’azienda provvederà alla trattenuta del contributo sindacale a quei dipendenti che ne facciano richiesta mediante\ndelega debitamente sottoscritta dal lavoratore",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "addiction",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 33,
+      "quote": "quale aspettativa non retribuita, senza corresponsione della retribuzione e senza decorrenza\ndell’anzianità.",
+      "requirement_ids": [
+        "unpaid_leave_addiction"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "driver_licence",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 38,
+      "quote": "avrà\ndiritto alla conservazione del posto per un periodo di sei mesi senza percepire retribuzione alcuna.",
+      "requirement_ids": [
+        "unpaid_leave_driver_licence"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 28,
+      "quote": "non ha diritto a retribuzione alcuna e gli è interdetto lo svolgimento di qualsiasi attività lavorativa.",
+      "requirement_ids": [
+        "unpaid_leave_family"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "annual_60",
+      "clause": "Aumento retributivo",
+      "text": 1,
+      "page": 11,
+      "quote": "L'erogazione dell'importo di €. 60,00 annuale a titolo di welfare, previsto dal precedente rinnovo, viene",
+      "requirement_ids": [
+        "welfare_annual_60"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "one_off_2026_150",
+      "clause": "Aumento retributivo",
+      "text": 1,
+      "page": 11,
+      "quote": "o €.150,00i101/01/2026",
+      "requirement_ids": [
+        "welfare_one_off_2026_150"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "outdoor_insurance",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "- per il caso di morte: 5 annualità di retribuzione globale;",
+      "requirement_ids": [
+        "workplace_injury_outdoor_insurance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ten_months",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 32,
+      "quote": "- corresponsione dell'intera retribuzione globale mensile per dieci mesi.",
+      "requirement_ids": [
+        "workplace_injury_ten_months"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "front_matter",
+      "clause": "pp. 1-4",
+      "text": 0,
+      "page": 1,
+      "quote": "CONTRATTO COLLETTIVO NAZIONALE DI LAVORO",
+      "reason": "Cover, indices and signatories contain no payroll amount."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "pp. 5-7",
+      "text": 0,
+      "page": 5,
+      "quote": "POLITICA DEI TRASPORTI",
+      "reason": "Industry policy, reporting and consultation without owed pay."
+    },
+    {
+      "institute": "equal_opportunities",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 7,
+      "quote": "PARI OPPORTUNITA’",
+      "reason": "Statement of principles and research, not a payroll entitlement."
+    },
+    {
+      "institute": "classification_examples",
+      "clause": "pp. 9-11",
+      "text": 0,
+      "page": 9,
+      "quote": "CLASSIFICAZIONE DEL PERSONALE",
+      "reason": "Job descriptions alone do not set a separate payment; level salaries are inventoried."
+    },
+    {
+      "institute": "hiring_procedures",
+      "clause": "Artt. 6-7",
+      "text": 0,
+      "page": 12,
+      "quote": "L’assunzione del personale sarà effettuata secondo le norme di legge in vigore sulla disciplina del collocamento al",
+      "reason": "Administrative hiring rules; probation economic effects inventoried separately."
+    },
+    {
+      "institute": "apprentice_training",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 14,
+      "quote": "Le attività formative sono articolate in contenuti a carattere trasversale ed in contenuti a carattere professionalizzante.",
+      "reason": "Training curricula and tutor procedure, not pay; underclassification inventoried separately."
+    },
+    {
+      "institute": "insertion_contract",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 17,
+      "quote": "(Abrogato dalla legge 92/2012)",
+      "reason": "Contract expressly repealed before 2026."
+    },
+    {
+      "institute": "seasonal_hiring",
+      "clause": "Artt. 11-12",
+      "text": 0,
+      "page": 18,
+      "quote": "La stagionalità opera solo nel periodo compreso tra il 1° aprile al 31 ottobre di ogni anno.",
+      "reason": "Hiring eligibility and seasonal contract timing, no distinct payroll premium."
+    },
+    {
+      "institute": "historical_one_off",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 25,
+      "quote": "con la mensilità di marzo 2009.",
+      "reason": "March 2009 payment not owed in 2026–2027."
+    },
+    {
+      "institute": "past_welfare",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 25,
+      "quote": "60 € con decorrenza dal 1° luglio 2023.",
+      "reason": "Past 2021–2023 payment replaced/renewed by 2024 annual welfare."
+    },
+    {
+      "institute": "discipline",
+      "clause": "pp. 36-38",
+      "text": 0,
+      "page": 36,
+      "quote": "DISCIPLINA DEL LAVORO: DIRITTI E DOVERI DELLE PARTI",
+      "reason": "Disciplinary penalties are not wages owed to employees."
+    },
+    {
+      "institute": "dispute_procedure",
+      "clause": "pp. 45-46",
+      "text": 0,
+      "page": 45,
+      "quote": "CONTROVERSIE INDIVIDUALI E COLLETTIVE",
+      "reason": "Dispute, representation and electronic-bulletin procedures, not new wages."
+    },
+    {
+      "institute": "renewal_union_fee_2021",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 47,
+      "quote": "con la competenza del mese di novembre 2021.",
+      "reason": "One-off union renewal deduction occurred in November 2021, not 2026."
+    },
+    {
+      "institute": "apprentice_profiles",
+      "clause": "pp. 51-53",
+      "text": 0,
+      "page": 51,
+      "quote": "PROFILI FORMATIVI",
+      "reason": "List of learning outcomes without separately owed wages."
+    },
+    {
+      "institute": "equal_opportunities_2024",
+      "clause": "pp. 1-2",
+      "text": 1,
+      "page": 1,
+      "quote": "PARI OPPORTUNITA'",
+      "reason": "Renewed policy, no new payroll formula."
+    },
+    {
+      "institute": "discipline_2024",
+      "clause": "pp. 7-9",
+      "text": 1,
+      "page": 7,
+      "quote": "DISCIPLINA DEL LAVORO: DIRITTI E DOVERI DELLE PARTI",
+      "reason": "Disciplinary procedures, not wages owed."
+    },
+    {
+      "institute": "smart_work_2024",
+      "clause": "pp. 9-10",
+      "text": 1,
+      "page": 9,
+      "quote": "LAVORO AGILE - SMART WORKING",
+      "reason": "Work organization; existing wages remain in force; optional company vouchers require local agreement."
+    },
+    {
+      "institute": "committee_2024",
+      "clause": "Art. 56",
+      "text": 1,
+      "page": 11,
+      "quote": "ART, 56",
+      "reason": "Commission to consider classification and fixed-term contracts, not individual remuneration."
+    },
+    {
+      "institute": "company_supplement",
+      "clause": "Allegato 2",
+      "text": 0,
+      "page": 54,
+      "quote": "SETTIMO                                47.87",
+      "reason": "2008 agreement provides for expiry six months after the next national agreement and is not shown due in 2026–2027; a currently operative local agreement would require separate evidence."
+    },
+    {
+      "institute": "contractual_vacancy",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 46,
+      "quote": "pari a 10 (dieci) Euro per i primi quattro mesi ed ulteriori 5 (cinque) Euro per il periodo\nsuccessivo.",
+      "reason": "Art. 53 is the 2021 contract vacancy coverage before the signed September 2024 renewal; not owed as an arrears payment in 2026–2027."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "All 54 pages of signed 2021 CCNL and 11 pages of signed 2024 renewal reviewed page by page; only ccnl_id agenzie-marittime-i481; see read.log."
+}

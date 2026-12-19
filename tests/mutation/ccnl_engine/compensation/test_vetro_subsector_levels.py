@@ -41,6 +41,7 @@ def _items(level_code: str, subsector: str | None) -> dict[str, Decimal]:
     return items
 
 
+@pytest.mark.census("vetro-meccanizzato-assovetro")
 @pytest.mark.parametrize(
     ("level_code", "subsector", "base"),
     [

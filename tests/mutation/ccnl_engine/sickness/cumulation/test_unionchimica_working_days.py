@@ -18,6 +18,8 @@ Chimica-concia, up to 6 years: 65 working days at 100%, 65 at 2/3, 85 at
 from datetime import date, timedelta
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -65,6 +67,7 @@ def test_working_days_leave_out_the_weekend_and_the_holidays() -> None:
     assert lim.counter(calendar, _worker())(first, first + timedelta(days=6)) == 7
 
 
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
 def test_the_66th_working_day_is_paid_two_thirds() -> None:
     """65 earlier working days: day 66 at 2/3; at 72 months still in full."""
     rules, cumulation = _rules()
@@ -80,6 +83,7 @@ def test_the_66th_working_day_is_paid_two_thirds() -> None:
     assert senior.comporto_limit() == 260
 
 
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
 def test_a_hospital_stay_past_215_keeps_the_job_at_half_pay() -> None:
     """215 working days before: a hospital day is paid 50%, not past the comporto."""
     rules, cumulation = _rules()

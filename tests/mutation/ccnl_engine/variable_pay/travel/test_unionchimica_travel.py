@@ -65,6 +65,7 @@ def _event(hours: str, *, overnight: bool, **facts: object) -> TravelAllowanceEv
     )
 
 
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
 @pytest.mark.parametrize(
     ("hours", "overnight", "facts", "amount"),
     [

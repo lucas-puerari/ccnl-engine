@@ -3123,7 +3123,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a1d42443997a3f90e733ff99bd98a17361f15e9d816299ca4bc5ab6962f81eb",
+    "source_hash": "bdb88a1042995ac39d4701813efe3bac1b26a6625a9ce93b40249661cf01461a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5144,6 +5144,90 @@
       },
       "reference": "month",
       "payments": 14
+    },
+    "legacy_section_sickness_rules": {
+      "holiday": {
+        "rate": "1",
+        "gross_basis": true,
+        "excluded_days": [
+          "10-04"
+        ],
+        "includes_patron_saint": true,
+        "requires_legacy_section": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione, testo unico (25 September 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "93",
+            "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
+            "quote": "l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
+          },
+          "transformation": "Only employers that applied the 7 July 2000 agreement before 29 January 2005 are covered by section two (p. 92). For their letter (b) and (c) weekday holidays in paid reduced sickness, top up to 100% of actual daily remuneration. Includes the stated local patron day; excludes the later 4 October holiday. Unknown section eligibility withholds the top-up and blocks sickness.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-09T21:08:04Z",
+            "verified_at": "2026-11-09T21:08:04Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-09-ai-legacy-holiday",
+            "verified_by": "claude-opus-5-5"
+          }
+        }
+      },
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "cumulation": {
+        "window_years": 2,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 450,
+            "window_months": 30,
+            "steps": [
+              {
+                "day_from": 181,
+                "day_until": 361,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione, testo unico (25 September 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "95-96",
+          "section": "Parte speciale, Sezione seconda, Art. 77 - Trattamento di malattia e infortunio, cc. 7-8",
+          "quote": "In caso di interruzione del servizio dovuto a malattia, il lavoratore non in prova, ha diritto alla conservazione del posto per un periodo di 15 mesi. L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie. Il lavoratore non in prova, ha diritto all'intera retribuzione di fatto netta, comprensiva dell'indennità di turno continuativamente corrisposta, per i primi 6 mesi e metà di essa per i successivi 6 mesi. [...] Il trattamento economico sopra stabilito cesserà qualora il lavoratore con più periodi di malattia e di infortunio non sul lavoro, raggiunga, in complesso, durante 30 mesi consecutivi i 12 mesi di malattia o di infortunio non sul lavoro."
+        },
+        "transformation": "Employer of section two (EmployerProfile.legacy_section_applicable): the net pay in full for days 1-180 and at half for days 181-360, months of 30 days, counted over 30 months; the job is kept 450 days (15 months) within 30 months. The holiday top-up of art. 71 c. 5 is the one of the general rules. Section one keeps art. 63.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2025-09-25",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-logistica-section-two-sickness"
+        }
+      },
+      "net_basis": true
     }
   },
   "verification": {
@@ -6154,6 +6238,27 @@
         ],
         "findings": [
           "The 15% of the elastic clauses (art. 56 c. 13) was not encoded: an elastic hour had no band and the run asked the caller for the rate. Added for moved hours (premium alone) and added hours (hour plus 15%)."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-logistica-section-two-sickness",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness of section two, art. 77 cc. 7-8.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.legacy_section_sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "An employer of section two paid the sickness of section one (art. 63). Art. 77 c. 8 pays the net pay in full for 6 months and at half for 6 more, within 30 months; c. 7 keeps the job 15 months."
         ]
       }
     ],

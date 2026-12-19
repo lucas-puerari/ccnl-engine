@@ -87,6 +87,9 @@ class SicknessTerms:
             employer neither applies nor refuses: a short event notices them.
         fund_unstated: Whether the integration is left out because the
             employer does not state whether a cassa extra legem pays it.
+        section_unstated: Whether the CCNL pays the sickness of a legacy
+            section apart and the employer does not state its section: the
+            run pays the section in force.
         reference_wages: Contractual daily wage of each year the CCNL target
             is of, derived from the pay of the worker
             (:func:`~ccnl_engine.sickness.wage.rules.derived_wages`); a wage
@@ -115,4 +118,5 @@ class SicknessTerms:
     holidays: NationalHolidays | None = None
     short_unstated: ShortSicknessDeductions | None = None
     fund_unstated: bool = False
+    section_unstated: bool = False
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
