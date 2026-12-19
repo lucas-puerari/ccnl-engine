@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 88 of the signed CCNL of 12 February 2020 (p. 79), the ferie of the impiegati by seniority. | corrected | The bundle gave every worker 20 days; art. 88 gives the impiegati one more day after 10 years and five weeks after 16. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 35 ter of the renewal of 31 May 2022 (p. 10), the maternity top-up. | corrected | The bundle had no maternity top-up: INPS 80% alone. The 2022 renewal tops it up to 100% of the ordinary pay. |
 | 2026-12-20 | claude-opus-5-5 (ai) | Art. 33 of the renewal of 31 October 2025 (p. 10), the sick pay of the serious illnesses. | corrected | The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%. |
+| 2026-12-20 | claude-opus-5-5 (ai) | The minimi of the 2025 renewal (ipotesi, p. 9), every level from October 2025 to July 2028. | corrected | AS and ASQ were one cent above the sum of the increases from July 2026 (2491.60, 2580.57, 2588.66): corrected to 2491.59, 2580.56, 2588.65. The other levels match. The tranches cited the 2022 text: now the 2025 table of increases. |
 
 ## Salary table
 
@@ -79,8 +80,8 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `ASQ` | Quadri AS — Impiegati inquadrati al livello AS con responsabilita di coordinamento e gestione di settori fondamentali | € 2,588.66 | 2028-07-01 |
-| `AS` | AS — Impiegati con funzioni direttive e discrezionalita di poteri | € 2,588.66 | 2028-07-01 |
+| `ASQ` | Quadri AS — Impiegati inquadrati al livello AS con responsabilita di coordinamento e gestione di settori fondamentali | € 2,588.65 | 2028-07-01 |
+| `AS` | AS — Impiegati con funzioni direttive e discrezionalita di poteri | € 2,588.65 | 2028-07-01 |
 | `A` | A — Impiegati con funzioni autonome di guida e coordinamento | € 2,176.82 | 2028-07-01 |
 | `B` | B — Impiegati e Operai con mansioni di concetto o manutenzione impianti con coordinamento | € 1,776.77 | 2028-07-01 |
 | `CS` | CS — Operai specializzati con interventi elettrici/elettronici o coordinamento squadra | € 1,681.04 | 2028-07-01 |

@@ -1275,7 +1275,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/laterizi-industria-f021",
       "ruleset_version": "2026.2",
-      "source_hash": "a6c7ad38c566f487d37d722a787fb8fce8969044d8452fe3e7e29a4645942ef1",
+      "source_hash": "09a15bcb4ec4f86d672d8c17410a43cfb42daeb6b2afb098bb461a2003ed4b97",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/laterizi-industria-f021.json.gz"
@@ -3881,7 +3881,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f81dbfb1348abad92539ce2a919256fcf2484a11c1a10c01fe2c180299b77c31",
+      "source_hash": "de34a832127cb2553c5f947d63f21622519b775edc898f77d705d4c7a4e65805",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/laterizi-industria-f021.json.gz",
