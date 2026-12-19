@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-05-31 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-20 |
 | **Latest salary tranche** | 2028-07-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Annual leave, arts. 81 and 88. | corrected | The bundle gave 20 days to every worker; art. 88 gives the impiegati 21 days beyond 10 years and 25 beyond 16. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Sickness pay and comporto, arts. 77 and 93. | corrected | The bundle paid 180 days in full per episode with no half-pay band; arts. 77 and 93 pay 6 months in full and 6 at half, the episodes summed over 30 months, the operai on the net pay. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The overtime premiums of arts. 67 (operai) and 87 (impiegati and quadri) of the CCNL of 12 February 2020, unchanged by the renewals of 2022 and 2025. | corrected | The bundle paid every overtime hour 30% weekday, 50% night, 60% holiday and 80% night holiday for all categories, on an unverified derived source; the text pays 27% up to 48 weekly hours and 30% beyond, with night, holiday and night-holiday rates that differ between operai (37/50, 47/50, 57/60) and impiegati (47/50, 52/55, 72/75). |
+| 2026-12-20 | claude-opus-5-5 (ai) | Art. 33 of the renewal of 31 October 2025 (p. 10), the sick pay of the serious illnesses. | corrected | The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%. |
 
 ## Salary table
 

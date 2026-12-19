@@ -398,7 +398,7 @@ class CumulativeTreatment:
         band = self.band
         if count <= self.full_pay_limit() or ext.pay_excluded(self, day):
             return self.rules.full_pay_integration_rate
-        step = band.step_rate(count)
+        step = band.step_rate(count, serious=self.special_eligible())
         rate = self.cumulation.reduced_integration_rate if step is None else step
         return self._hospital(day, rate)
 
