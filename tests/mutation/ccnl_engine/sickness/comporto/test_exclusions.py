@@ -137,3 +137,20 @@ def test_an_apprentice_is_past_the_comporto_after_240_days() -> None:
     year = _year(episode, SicknessWorker(apprentice=True))
     assert not year.day(240, _day(239)).beyond_comporto
     assert year.day(241, _day(240)).beyond_comporto
+
+
+def test_serious_stays_apart_split_the_stays_from_the_therapy() -> None:
+    """Ceramica: a serious illness's stays under the hospital cap, therapy apart.
+
+    Stays of 100 days and 50 therapy days, one of them in hospital: 60 of
+    the stays, 49 therapy days; the same day is never left out twice.
+    """
+    apart = _WINDOW.model_copy(
+        update={
+            "exclusions": ComportoExclusions(
+                hospital_max_days=60, serious_max_days=300, serious_stays_apart=True
+            )
+        }
+    )
+    serious = _episode("a", 0, 299, (0, 99), (99, *range(200, 249)), serious=True)
+    assert excluded_days(apart, (serious,), _day(0), _day(299)) == 60 + 49
