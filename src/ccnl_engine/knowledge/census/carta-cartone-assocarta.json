@@ -2260,11 +2260,13 @@
         "section": "Art. 11"
       },
       "discriminant": "delegated_one_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement revocable authorized monthly union deduction of 1% of contractual salary (173-hour convention for operai), with test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_carta_union_dues_text.py::test_one_percent_of_the_contractual_salary_each_month[operaio-173-hours]"
+      ],
+      "remediation": "Recheck the rate and the twelve monthly payments against the signed 2021 text when it is read (the rule is derived from the IPSOA reproduction)."
     },
     {
       "id": "union_leave_national_representative_ten_hours",
