@@ -7,6 +7,8 @@ Vigilanza Privata Federdat Sf, Sistemazioni Idraulico Forestali Impiegati.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
@@ -94,6 +96,7 @@ class TestLoadCooperativeConsorziAgricoli:
         assert ind.monthly.value_at(date(2024, 4, 1)) == Decimal("180.00")
 
 
+@pytest.mark.census("anas")
 class TestLoadAnas:
     """Unit tests for CCNL Gruppo ANAS (T511)."""
 

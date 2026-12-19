@@ -1,5 +1,1628 @@
 {
   "schema_version": 1,
   "ccnl_id": "anas",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_post2003",
+      "institute": "annual_leave",
+      "variant": "post2003",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 44 c. 4"
+      },
+      "discriminant": "post2003",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only 22/25/30 days on a five-day week are encoded; add the six-day 24/27/34 schedule and cohort eligibility. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "annual_leave_pre2003",
+      "institute": "annual_leave",
+      "variant": "pre2003",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 44 c. 3"
+      },
+      "discriminant": "pre2003",
+      "rule": "ccnl/anas:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pre-2003 34/30 days and rotating shift 26 days. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "annual_leave_unused_on_termination",
+      "institute": "annual_leave",
+      "variant": "unused_on_termination",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 44 c. 11"
+      },
+      "discriminant": "unused_on_termination",
+      "rule": "ccnl/anas:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unused annual leave upon termination. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 24 c. 18"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/anas:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportionate annual leave for vertical or mixed part time. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "base_salary_fixed_components",
+      "institute": "base_salary",
+      "variant": "fixed_components",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 97"
+      },
+      "discriminant": "fixed_components",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#levels[*].base_salary,levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm all fixed components and inclusion in the hourly base. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "base_salary_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "levels_2026_2027",
+      "source": {
+        "document_id": "fitcisl-ccnl-anas-2025-2027",
+        "section": "Art. 98"
+      },
+      "discriminant": "levels_2026_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Existing B1 tests cover only two tranches; test all seven levels and four 2026–27 tranches. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "base_salary_september_2024_baseline",
+      "institute": "base_salary",
+      "variant": "september_2024_baseline",
+      "source": {
+        "document_id": "https-www-fitcisl-org-wp-content-uploads-2024-04-ccnl-dipendenti-gruppo-anas-2022-2024-pdf",
+        "section": "Art. 98"
+      },
+      "discriminant": "september_2024_baseline",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#levels[*].base_salary.periods[0]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all seven September 2024 baseline salaries. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "base_salary_tranche_increases",
+      "institute": "base_salary",
+      "variant": "tranche_increases",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 97 c. 4"
+      },
+      "discriminant": "tranche_increases",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#levels[*].base_salary.periods[1:5]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Existing B1 tests cover two tranches only; test all seven levels and dates. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "bilateral_funds_monthly_4_eur",
+      "institute": "bilateral_funds",
+      "variant": "monthly_4_eur",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 10, p. 18"
+      },
+      "discriminant": "monthly_4_eur",
+      "rule": "ccnl/anas:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer bilateral contribution of EUR 4 per month on twelve months; collect a specific test. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "bilingualism_territory_grade",
+      "institute": "bilingualism",
+      "variant": "territory_grade",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 115"
+      },
+      "discriminant": "territory_grade",
+      "rule": "ccnl/anas:bilingualism",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay bilingualism in Trentino-Alto Adige / Valle d Aosta at four grade rates. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "board_lodging_road_maintenance_housing",
+      "institute": "board_lodging",
+      "variant": "road_maintenance_housing",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 65"
+      },
+      "discriminant": "road_maintenance_housing",
+      "rule": "ccnl/anas:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide housing for eligible road-maintenance staff at no cost. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "bonus_one_off_2025",
+      "institute": "bonus",
+      "variant": "one_off_2025",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 97 c. 4 b"
+      },
+      "discriminant": "one_off_2025",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#parameters.una_tantum[0]",
+      "calculation": "bonus",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle additionally prorates by months of 2025 service and part-time without express support in the cited clause; reconcile before testing. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "bonus_one_off_by_level",
+      "institute": "bonus",
+      "variant": "one_off_by_level",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 97 c. 4 b"
+      },
+      "discriminant": "one_off_by_level",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#parameters.una_tantum[0].installments[0].amounts",
+      "calculation": "bonus",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "business_trip_hours_7_5_to_24",
+      "institute": "business_trip",
+      "variant": "hours_7_5_to_24",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 50 B"
+      },
+      "discriminant": "hours_7_5_to_24",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.travel_allowance.daily_share",
+      "calculation": "business_trip",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 7.5-hour boundary and 1/3 of the 2% daily allowance (bundle uses rounded 0.006667). Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "business_trip_over_24_hours",
+      "institute": "business_trip",
+      "variant": "over_24_hours",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 50 A"
+      },
+      "discriminant": "over_24_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.travel_allowance.daily_share",
+      "calculation": "business_trip",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 12-hour/2% daily base and duration eligibility, not just the generic travel event. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "business_trip_training_offsite",
+      "institute": "business_trip",
+      "variant": "training_offsite",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 53"
+      },
+      "discriminant": "training_offsite",
+      "rule": "ccnl/anas:business_trip",
+      "calculation": "business_trip",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay training as service and travel allowance when courses offsite. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "cash_handling_protocol_1997",
+      "institute": "cash_handling",
+      "variant": "protocol_1997",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 108"
+      },
+      "discriminant": "protocol_1997",
+      "rule": "ccnl/anas:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain signed 14 February 1997 protocol and implement cash handling allowance. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "compensatory_rest_holiday_or_overtime",
+      "institute": "compensatory_rest",
+      "variant": "holiday_or_overtime",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 39"
+      },
+      "discriminant": "holiday_or_overtime",
+      "rule": "ccnl/anas:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model rest election and holiday coinciding with weekend; pay if not usable within 90 days. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_or_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_or_suspension",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 73"
+      },
+      "discriminant": "fine_or_suspension",
+      "rule": "ccnl/anas:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct fines up to four hourly salaries or unpaid suspension five or ten days as authorized. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "disciplinary_deduction_up_to_four_hours_and_five_days",
+      "institute": "disciplinary_deduction",
+      "variant": "up_to_four_hours_and_five_days",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 74"
+      },
+      "discriminant": "up_to_four_hours_and_five_days",
+      "rule": "ccnl/anas:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement payroll caps per disciplinary sanction. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "disciplinary_deduction_up_to_ten_days",
+      "institute": "disciplinary_deduction",
+      "variant": "up_to_ten_days",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 74"
+      },
+      "discriminant": "up_to_ten_days",
+      "rule": "ccnl/anas:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct no more than ten days for prescribed sanctions. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "donated_leave_solidarity",
+      "institute": "donated_leave",
+      "variant": "solidarity",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "solidarity",
+      "rule": "ccnl/anas:donated_leave",
+      "calculation": "donated_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track donated rest and leave and paid allocation to eligible workers. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "expense_reimbursement_recalled_from_leave",
+      "institute": "expense_reimbursement",
+      "variant": "recalled_from_leave",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 44 c. 8"
+      },
+      "discriminant": "recalled_from_leave",
+      "rule": "ccnl/anas:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse interrupted leave travel and prepaid costs. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "expense_reimbursement_selection_travel",
+      "institute": "expense_reimbursement",
+      "variant": "selection_travel",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 30 c. 14"
+      },
+      "discriminant": "selection_travel",
+      "rule": "ccnl/anas:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse travel, meals and lodging for internal selections per referenced regulation. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "expense_reimbursement_telework_home_costs",
+      "institute": "expense_reimbursement",
+      "variant": "telework_home_costs",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 29 c. 10"
+      },
+      "discriminant": "telework_home_costs",
+      "rule": "ccnl/anas:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement negotiated reimbursement or contractually specified flat fee for telework costs. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "fixed_allowance_iis_levels",
+      "institute": "fixed_allowance",
+      "variant": "iis_levels",
+      "source": {
+        "document_id": "fitcisl-ccnl-anas-2025-2027",
+        "section": "Art. 97 B"
+      },
+      "discriminant": "iis_levels",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#levels[*].fixed_allowances[0].monthly",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "health_fund_employer_full_cost",
+      "institute": "health_fund",
+      "variant": "employer_full_cost",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 67"
+      },
+      "discriminant": "employer_full_cost",
+      "rule": "ccnl/anas:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model employer-paid supplementary healthcare premiums, where amount comes from fund contract. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "higher_duties_permanent_progression",
+      "institute": "higher_duties",
+      "variant": "permanent_progression",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 51 cc. 3-5"
+      },
+      "discriminant": "permanent_progression",
+      "rule": "ccnl/anas:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Promote after three continuous months or 180 days in twelve; preserve seniority remuneration. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 51 c. 2"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/anas:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher-level salary while assigned higher duties. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "hourly_divisor_monthly_156",
+      "institute": "hourly_divisor",
+      "variant": "monthly_156",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 99"
+      },
+      "discriminant": "monthly_156",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#parameters.hourly_divisor",
+      "calculation": "ccnl_engine:hourly_divisor",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadAnas::test_t511_hourly_divisor"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+    },
+    {
+      "id": "hourly_divisor_september_2024",
+      "institute": "hourly_divisor",
+      "variant": "september_2024",
+      "source": {
+        "document_id": "https-www-fitcisl-org-wp-content-uploads-2024-04-ccnl-dipendenti-gruppo-anas-2022-2024-pdf",
+        "section": "Art. 99"
+      },
+      "discriminant": "september_2024",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#parameters.hourly_divisor.periods[0]",
+      "calculation": "hourly_divisor",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "legal_assistance_civil_liability_and_defense",
+      "institute": "legal_assistance",
+      "variant": "civil_liability_and_defense",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Artt. 77-78"
+      },
+      "discriminant": "civil_liability_and_defense",
+      "rule": "ccnl/anas:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cover civil-liability insurance and employee legal defense under conditions. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "legal_assistance_legal_fee_reimbursement",
+      "institute": "legal_assistance",
+      "variant": "legal_fee_reimbursement",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 78"
+      },
+      "discriminant": "legal_fee_reimbursement",
+      "rule": "ccnl/anas:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse eligible documented legal expenses according to contractual tariff. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "maternity_leave_full_pay",
+      "institute": "maternity_leave",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 55 c. 1"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/anas:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100% maternity and paternity salary. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "meal_voucher_july_2026",
+      "institute": "meal_voucher",
+      "variant": "july_2026",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 113"
+      },
+      "discriminant": "july_2026",
+      "rule": "ccnl/anas:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay electronic vouchers EUR 7 until June 2026, EUR 8 since July 2026. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "meal_voucher_smart_working",
+      "institute": "meal_voucher",
+      "variant": "smart_working",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 29 bis C c. 10"
+      },
+      "discriminant": "smart_working",
+      "rule": "ccnl/anas:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal voucher on smart working days. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "military_service_recall_salary",
+      "institute": "military_service",
+      "variant": "recall_salary",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 59"
+      },
+      "discriminant": "recall_salary",
+      "rule": "ccnl/anas:military_service",
+      "calculation": "military_service",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance INPS full salary sixty days and difference thereafter. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "night_work_hours_22_to_06",
+      "institute": "night_work",
+      "variant": "hours_22_to_06",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 38 c. 6"
+      },
+      "discriminant": "hours_22_to_06",
+      "rule": "ccnl/anas:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 22:00-06:00 night definition and premium in later article. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "night_work_nonholiday_45_percent",
+      "institute": "night_work",
+      "variant": "nonholiday_45_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 102 c. 2"
+      },
+      "discriminant": "nonholiday_45_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[0]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "on_call_day_night_rates",
+      "institute": "on_call",
+      "variant": "day_night_rates",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 104"
+      },
+      "discriminant": "day_night_rates",
+      "rule": "ccnl/anas:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 15.49 day and EUR 20.66 night/holiday for twelve-hour standby, prorate shorter. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "on_call_standby_and_intervention",
+      "institute": "on_call",
+      "variant": "standby_and_intervention",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "standby_and_intervention",
+      "rule": "ccnl/anas:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model standby allowance and overtime or rest on call-out. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "operational_allowance_july_june",
+      "institute": "operational_allowance",
+      "variant": "july_june",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 107"
+      },
+      "discriminant": "july_june",
+      "rule": "ccnl/anas:operational_allowance",
+      "calculation": "operational_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute annual operational allowance based on listed fixed pay and July-to-June accrual. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "overtime_authorized_annual_limit",
+      "institute": "overtime",
+      "variant": "authorized_annual_limit",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 38 cc. 3-7"
+      },
+      "discriminant": "authorized_annual_limit",
+      "rule": "ccnl/anas:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model authorized overtime with 170-hour limit, alternative rest, and exception. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "overtime_four_bands",
+      "institute": "overtime",
+      "variant": "four_bands",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 101"
+      },
+      "discriminant": "four_bands",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "overtime_vertical_part_time",
+      "institute": "overtime",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 24 c. 17"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/anas:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime for authorized hours beyond daily normal schedule for vertical part-time. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_break_shift_30_minutes",
+      "institute": "paid_break",
+      "variant": "shift_30_minutes",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 33 c. 9"
+      },
+      "discriminant": "shift_30_minutes",
+      "rule": "ccnl/anas:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30-minute break for covered shift workers. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 44 c. 5"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement two individual paid leave days for abolished holidays. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_child_sickness",
+      "institute": "paid_leave",
+      "variant": "child_sickness",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 55 c. 4"
+      },
+      "discriminant": "child_sickness",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30 days per annum for child illness until age three; five unpaid after. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_exams_bereavement_family_marriage",
+      "institute": "paid_leave",
+      "variant": "exams_bereavement_family_marriage",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "exams_bereavement_family_marriage",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid exams, bereavement, family and marriage leaves and excluded work-dependent pay. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 63 c. 1"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to three months certified violence protection leave. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_gender_violence_accrual",
+      "institute": "paid_leave",
+      "variant": "gender_violence_accrual",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 63 c. 2"
+      },
+      "discriminant": "gender_violence_accrual",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue leave, 13th, operational allowance and TFR during leave. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_internal_selection",
+      "institute": "paid_leave",
+      "variant": "internal_selection",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 30 c. 14"
+      },
+      "discriminant": "internal_selection",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay time off including travel for internal selection. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_precautionary_suspension",
+      "institute": "paid_leave",
+      "variant": "precautionary_suspension",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 71 c. 3"
+      },
+      "discriminant": "precautionary_suspension",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain fixed salary during precautionary suspension. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_relocation",
+      "institute": "paid_leave",
+      "variant": "relocation",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 49 B c. 10"
+      },
+      "discriminant": "relocation",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 3/6 moving leave days plus travel. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_safety_representatives_assembly",
+      "institute": "paid_leave",
+      "variant": "safety_representatives_assembly",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 86"
+      },
+      "discriminant": "safety_representatives_assembly",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay extra safety-representative assembly hours on top of union assembly quota. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_safety_representatives_hours",
+      "institute": "paid_leave",
+      "variant": "safety_representatives_hours",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 89"
+      },
+      "discriminant": "safety_representatives_hours",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay RLS time pool of three annual hours per employee, max 100 individual hours for single-site units. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 54"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 150-hour annual study leave. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_thermal_treatment",
+      "institute": "paid_leave",
+      "variant": "thermal_treatment",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 69"
+      },
+      "discriminant": "thermal_treatment",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 15 days thermal treatment leave. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union assembly leave limited to 12 hours annually. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_union_detachment",
+      "institute": "paid_leave",
+      "variant": "union_detachment",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "union_detachment",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain fixed and applicable variable pay during union detachment, excluding overtime. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/anas:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union officer leave with allocation. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 56"
+      },
+      "discriminant": "hourly",
+      "rule": "ccnl/anas:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement hourly parental leave with daily-based entitlement calculation. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "parental_leave_percent_80_then_30",
+      "institute": "parental_leave",
+      "variant": "percent_80_then_30",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 55 c. 2"
+      },
+      "discriminant": "percent_80_then_30",
+      "rule": "ccnl/anas:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement top-up to 80% of fixed salary first 45 days, 30% thereafter up to nine months. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "part_time_elastic_hours_10_percent",
+      "institute": "part_time",
+      "variant": "elastic_hours_10_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 24 c. 6"
+      },
+      "discriminant": "elastic_hours_10_percent",
+      "rule": "ccnl/anas:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement elastic-hours 10% premium on actual hourly remuneration. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "part_time_proportional_salary",
+      "institute": "part_time",
+      "variant": "proportional_salary",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 24 c. 15"
+      },
+      "discriminant": "proportional_salary",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#levels[*].base_salary,levels[*].fixed_allowances",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic engine prorates level pay by supplied weekly/full-time hours; ANAS bundle has salaries, but no ANAS full-time 36-hour default and allowance coverage is unproved. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "part_time_supplemental_10_percent",
+      "institute": "part_time",
+      "variant": "supplemental_10_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 24 c. 14"
+      },
+      "discriminant": "supplemental_10_percent",
+      "rule": "ccnl/anas:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplemental-hours 10% premium. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "part_time_supplemental_15_percent",
+      "institute": "part_time",
+      "variant": "supplemental_15_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 102 c. 3"
+      },
+      "discriminant": "supplemental_15_percent",
+      "rule": "ccnl/anas:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Neither 15% nor the competing Art. 24 10% premium is encoded. Reconcile clause scope; implement both applicable bands and collect ANAS tests."
+    },
+    {
+      "id": "pay_deduction_unjustified_absence",
+      "institute": "pay_deduction",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 46 c. 3"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "ccnl/anas:pay_deduction",
+      "calculation": "pay_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct salary for unjustified absence. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "pay_deduction_unrecovered_short_leave",
+      "institute": "pay_deduction",
+      "variant": "unrecovered_short_leave",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 42 c. 2"
+      },
+      "discriminant": "unrecovered_short_leave",
+      "rule": "ccnl/anas:pay_deduction",
+      "calculation": "pay_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct unrecovered short leave after following month. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "pay_deduction_unrecovered_tardiness",
+      "institute": "pay_deduction",
+      "variant": "unrecovered_tardiness",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 35"
+      },
+      "discriminant": "unrecovered_tardiness",
+      "rule": "ccnl/anas:pay_deduction",
+      "calculation": "pay_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct proportional pay for unrecovered late arrivals. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "production_bonus_monthly_by_grade",
+      "institute": "production_bonus",
+      "variant": "monthly_by_grade",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 111"
+      },
+      "discriminant": "monthly_by_grade",
+      "rule": "ccnl/anas:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement grade amounts 338.80/281.47/196/180.63/168.37/142.41/132.74 for twelve pays. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "quadro_allowance_grade_a_a1",
+      "institute": "quadro_allowance",
+      "variant": "grade_a_a1",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 105"
+      },
+      "discriminant": "grade_a_a1",
+      "rule": "ccnl/anas:quadro_allowance",
+      "calculation": "quadro_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay monthly A 285/242, A1 242/195 per grade and award, 12 months. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "relocation_involuntary_transfer_allowances",
+      "institute": "relocation",
+      "variant": "involuntary_transfer_allowances",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 49 B"
+      },
+      "discriminant": "involuntary_transfer_allowances",
+      "rule": "ccnl/anas:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 90/120-day allowance, family increments, first settlement and removals. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "risk_allowance_protocol_1997",
+      "institute": "risk_allowance",
+      "variant": "protocol_1997",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 108"
+      },
+      "discriminant": "protocol_1997",
+      "rule": "ccnl/anas:risk_allowance",
+      "calculation": "risk_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain signed 14 February 1997 protocol for rates and eligibility. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "seniority_apprentice_period",
+      "institute": "seniority",
+      "variant": "apprentice_period",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 25 c. 6"
+      },
+      "discriminant": "apprentice_period",
+      "rule": "ccnl/anas:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify apprentice service counts for seniority and collect text-specific test. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "seniority_seven_level_increments",
+      "institute": "seniority",
+      "variant": "seven_level_increments",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 110"
+      },
+      "discriminant": "seven_level_increments",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm all seven amounts and the bundle’s ten-increment cap against primary text. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "shift_allowance_day_night",
+      "institute": "shift_allowance",
+      "variant": "day_night",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 103"
+      },
+      "discriminant": "day_night",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[3:5]",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "shift_allowance_rotating_only",
+      "institute": "shift_allowance",
+      "variant": "rotating_only",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 34 c. 5"
+      },
+      "discriminant": "rotating_only",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[3:5]",
+      "calculation": "shift_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Band descriptions mention rotation, but verify the engine excludes fixed-band shifts rather than trusting caller classification. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "sickness_discretionary_rehabilitation_pay",
+      "institute": "sickness",
+      "variant": "discretionary_rehabilitation_pay",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 58 c. 5"
+      },
+      "discriminant": "discretionary_rehabilitation_pay",
+      "rule": "ccnl/anas:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support company-discretion 50% pay for hardship during rehabilitation. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "sickness_ordinary_12_6_months",
+      "institute": "sickness",
+      "variant": "ordinary_12_6_months",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 48 cc. 1-2"
+      },
+      "discriminant": "ordinary_12_6_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.sickness_rules.tiers",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "sickness_severe_48_months",
+      "institute": "sickness",
+      "variant": "severe_48_months",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 48 c. 3"
+      },
+      "discriminant": "severe_48_months",
+      "rule": "ccnl/anas:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement severe-disease exception with full salary and 48 months protection. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "sickness_vertical_part_time",
+      "institute": "sickness",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 24 c. 18"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "ccnl/anas:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportionate sickness protection for vertical or mixed part time. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_rest",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_rest",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 36 c. 5; Art. 37"
+      },
+      "discriminant": "holiday_on_rest",
+      "rule": "ccnl/anas:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The holiday dates in work_rules.sunday_holidays do not encode Art. 36 compensatory day on a rest-day holiday. Add the rest-day rule and collect an ANAS test."
+    },
+    {
+      "id": "sunday_holiday_sunday_substituted_rest",
+      "institute": "sunday_holiday",
+      "variant": "sunday_substituted_rest",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 36 c. 2"
+      },
+      "discriminant": "sunday_substituted_rest",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[5]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle adds a 65% Sunday premium where Art. 36 calls Sunday ordinary with substitute rest; correct the conflict. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "sunday_holiday_worked_65_85_percent",
+      "institute": "sunday_holiday",
+      "variant": "worked_65_85_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 102 c. 1"
+      },
+      "discriminant": "worked_65_85_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[1:3]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "supplementary_pension_contractual_1_percent",
+      "institute": "supplementary_pension",
+      "variant": "contractual_1_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 68 A"
+      },
+      "discriminant": "contractual_1_percent",
+      "rule": "ccnl/anas:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay universal 1% employer fund contribution on TFR remuneration base. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "supplementary_pension_credited_absences",
+      "institute": "supplementary_pension",
+      "variant": "credited_absences",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 68 B"
+      },
+      "discriminant": "credited_absences",
+      "rule": "ccnl/anas:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate contributions on notional ordinary remuneration in protected paid absences. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "supplementary_pension_explicit_2026_2027",
+      "institute": "supplementary_pension",
+      "variant": "explicit_2026_2027",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 68 B"
+      },
+      "discriminant": "explicit_2026_2027",
+      "rule": "ccnl/anas:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 2% in 2026, 2.5% since 2027 for enrolled employees, employee minimum 1% and selected TFR transfer. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "termination_notice_employer_or_resignation",
+      "institute": "termination_notice",
+      "variant": "employer_or_resignation",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 80"
+      },
+      "discriminant": "employer_or_resignation",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collected dismissal nodes cover B1 at 2/3/4 months; resignation is caller-supplied. Verify resignation and other levels. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "termination_tfr_advance_70_percent",
+      "institute": "termination_tfr",
+      "variant": "advance_70_percent",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 116"
+      },
+      "discriminant": "advance_70_percent",
+      "rule": "ccnl/anas:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 70% of prior-month accrued TFR for eligible advances subject to quota and deduction. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "termination_tfr_eligible_advance",
+      "institute": "termination_tfr",
+      "variant": "eligible_advance",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 116 c. 3"
+      },
+      "discriminant": "eligible_advance",
+      "rule": "ccnl/anas:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR advances after eight years for enumerated qualifying uses. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "termination_tfr_statutory_accrual",
+      "institute": "termination_tfr",
+      "variant": "statutory_accrual",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 116 cc. 1-2"
+      },
+      "discriminant": "statutory_accrual",
+      "rule": "ccnl/anas:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate TFR on legally specified base excluding unpaid absence. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "thirteenth_month_december_15_days",
+      "institute": "thirteenth_month",
+      "variant": "december_15_days",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 106"
+      },
+      "discriminant": "december_15_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#parameters.additional_months,parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "union_dues_delegated_withholding",
+      "institute": "union_dues",
+      "variant": "delegated_withholding",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 13"
+      },
+      "discriminant": "delegated_withholding",
+      "rule": "ccnl/anas:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement delegated union withholding, union-provided amount, effective and revocation lag. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "unpaid_leave_detention",
+      "institute": "unpaid_leave",
+      "variant": "detention",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 71 c. 4"
+      },
+      "discriminant": "detention",
+      "rule": "ccnl/anas:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend all pay except eligible family benefit for detention; back pay upon acquittal. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "unpaid_leave_personal_and_family",
+      "institute": "unpaid_leave",
+      "variant": "personal_and_family",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "personal_and_family",
+      "rule": "ccnl/anas:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid leave and seniority exclusions. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 58"
+      },
+      "discriminant": "rehabilitation",
+      "rule": "ccnl/anas:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid rehabilitation leave up to three years. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "unpaid_leave_training",
+      "institute": "unpaid_leave",
+      "variant": "training",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 54"
+      },
+      "discriminant": "training",
+      "rule": "ccnl/anas:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid education leave up to eleven months. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "variable_pay_temporary_assignment",
+      "institute": "variable_pay",
+      "variant": "temporary_assignment",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 96"
+      },
+      "discriminant": "temporary_assignment",
+      "rule": "ccnl/anas:variable_pay",
+      "calculation": "variable_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay applicable variable remuneration for reassigned work. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "wage_progression_fourteen_instalments",
+      "institute": "wage_progression",
+      "variant": "fourteen_instalments",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 92 bis"
+      },
+      "discriminant": "fourteen_instalments",
+      "rule": "ccnl/anas:wage_progression",
+      "calculation": "wage_progression",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine sliding-band amounts from signed implementing agreement and pay over fourteen months. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "wage_progression_fourteen_instalments_2022",
+      "institute": "wage_progression",
+      "variant": "fourteen_instalments_2022",
+      "source": {
+        "document_id": "https-www-fitcisl-org-wp-content-uploads-2024-04-ccnl-dipendenti-gruppo-anas-2022-2024-pdf",
+        "section": "Art. 92 bis c. 3"
+      },
+      "discriminant": "fourteen_instalments_2022",
+      "rule": "ccnl/anas:wage_progression",
+      "calculation": "wage_progression",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check existing band assignment and implementing agreement; fourteen-month accrual also enters TFR. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "wage_progression_sliding_bands",
+      "institute": "wage_progression",
+      "variant": "sliding_bands",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 92 bis"
+      },
+      "discriminant": "sliding_bands",
+      "rule": "ccnl/anas:wage_progression",
+      "calculation": "wage_progression",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement separate sliding pay bands after review of table on following pages. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "worker_category_apprentice_70_85_92",
+      "institute": "worker_category",
+      "variant": "apprentice_70_85_92",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 25 c. 16"
+      },
+      "discriminant": "apprentice_70_85_92",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#apprenticeship[0].periods",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Existing ANAS test checks only 70%; test 85% and 92% and their month boundaries. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "worker_category_apprentice_proration",
+      "institute": "worker_category",
+      "variant": "apprentice_proration",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 25 c. 16"
+      },
+      "discriminant": "apprentice_proration",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#apprenticeship[0].periods",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The standard 12/24-month periods exist, but shortened apprenticeships are not explicitly prorated; implement that condition. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+    },
+    {
+      "id": "working_hours_weekly_36",
+      "institute": "working_hours",
+      "variant": "weekly_36",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 33 c. 1"
+      },
+      "discriminant": "weekly_36",
+      "rule": "ccnl/anas:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify 36-hour weekly schedule and monthly divisor in bundle and test. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "workplace_injury_full_fixed_variable_pay",
+      "institute": "workplace_injury",
+      "variant": "full_fixed_variable_pay",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 91"
+      },
+      "discriminant": "full_fixed_variable_pay",
+      "rule": "ccnl/anas:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full fixed and variable compensation until certified recovery, excluding overtime. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "zone_allowance_ongoing_assignment",
+      "institute": "zone_allowance",
+      "variant": "ongoing_assignment",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 109 cc. 6-10"
+      },
+      "discriminant": "ongoing_assignment",
+      "rule": "ccnl/anas:zone_allowance",
+      "calculation": "zone_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Terminate zone pay if continual offsite assignment ceases and verify quarterly. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "zone_allowance_qualified_roles",
+      "institute": "zone_allowance",
+      "variant": "qualified_roles",
+      "source": {
+        "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+        "section": "Art. 109"
+      },
+      "discriminant": "qualified_roles",
+      "rule": "ccnl/anas:zone_allowance",
+      "calculation": "zone_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay zone allowance 258.23/206.58/154.94 by level for qualifying role and area plus 112/128 meal flat sum. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    }
+  ]
 }

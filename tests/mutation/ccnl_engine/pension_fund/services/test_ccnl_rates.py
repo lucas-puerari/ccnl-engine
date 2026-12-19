@@ -222,6 +222,7 @@ def test_cometa_unknown_young_membership_is_a_missing_fact() -> None:
     assert "pension_fund_young_member_unknown" in codes
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 @pytest.mark.parametrize(
     ("slug", "level", "rate", "employer", "employee"),
     [

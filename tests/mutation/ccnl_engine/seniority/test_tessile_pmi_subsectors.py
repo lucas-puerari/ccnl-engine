@@ -39,6 +39,7 @@ def _monthly(subsector: str | None, level: str, months: int) -> Decimal:
     )
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 @pytest.mark.parametrize(
     ("subsector", "level", "months", "amount"),
     [
