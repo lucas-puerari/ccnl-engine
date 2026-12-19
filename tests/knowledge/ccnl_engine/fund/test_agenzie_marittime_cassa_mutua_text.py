@@ -74,4 +74,5 @@ def test_the_amount_by_date(day: date, amount: str) -> None:
     """21 euro from 2014, 26 from the fourth quarter of 2024."""
     (fund,) = load_ccnl("agenzie-marittime-i481").parameters.health_funds
     assert fund.employer is not None
+    assert fund.employer.monthly is not None
     assert fund.employer.monthly.value_at(day) == Decimal(amount)
