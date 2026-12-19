@@ -61,6 +61,7 @@ def _daily(result: PeriodResult, code: str) -> list[Decimal]:
     return [item.amount for item in result.pay_items if code in item.item_id]
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 @pytest.mark.parametrize("days", [20, 0])
 def test_nonscheduled_and_airport_near(days: int) -> None:
     """At 20 days: 20 x 6.97 = 139.40 and 20 x 0.21 = 4.20; at 0 both 0."""
@@ -75,6 +76,7 @@ def test_nonscheduled_and_airport_near(days: int) -> None:
     assert not [b for b in result.blockers if "presence_days" in b.detail]
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 def test_rotating_shift_and_far_airport() -> None:
     """20 days: G24 114.60 + G25 5.20 + G26 5.20 = 125.00; before 0."""
     result = _run(frozenset({"rotating_shift_h16_h24", "airport_over_20km"}), 20, 20)

@@ -93,6 +93,7 @@ class TestLoadMetalmeccanicaCooperative:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("scuole-private-laiche-aninsei")
 class TestLoadScuolePrivatelaicheAninsei:
     """Tests for CCNL Scuole Private Laiche ANINSEI (T231)."""
 

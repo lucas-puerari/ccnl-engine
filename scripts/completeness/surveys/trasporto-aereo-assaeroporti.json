@@ -1,0 +1,1381 @@
+{
+  "ccnl_id": "trasporto-aereo-assaeroporti",
+  "texts": [
+    {
+      "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+      "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de",
+      "version": "Parte specifica Gestori aeroportuali, accordo 4 giugno 2025",
+      "signed_on": "2025-06-04"
+    },
+    {
+      "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+      "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b",
+      "version": "Accordo integrativo 23 marzo 2026, pp. 71-84 (con riproduzione non firmata del CCNL 2025 alle pp. 1-69)",
+      "signed_on": "2026-03-23"
+    },
+    {
+      "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+      "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b",
+      "version": "Verbale di accordo 26 novembre 2025, pp. 69-70 of 2026 PDF",
+      "signed_on": "2025-11-26"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "hire_termination_accrual",
+      "clause": "G18 c. 4",
+      "text": 0,
+      "page": 36,
+      "quote": "Le frazioni di mese pari o",
+      "requirement_ids": [
+        "annual_leave_hire_termination_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "seniority_tiers",
+      "clause": "G18 c. 1",
+      "text": 0,
+      "page": 36,
+      "quote": "Oltre 10 anni",
+      "requirement_ids": [
+        "annual_leave_seniority_tiers"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day_coefficient",
+      "clause": "G18 c. 2",
+      "text": 0,
+      "page": 36,
+      "quote": "il coefficiente da utilizzare è pari a 1,2.",
+      "requirement_ids": [
+        "annual_leave_six_day_coefficient"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "entry_level",
+      "clause": "Art. G14 c. 2",
+      "text": 0,
+      "page": 30,
+      "quote": "l'assunzione dell'apprendista avverrà nel livello di ingresso",
+      "requirement_ids": [
+        "apprenticeship_entry_level"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "professionalizzante_18m",
+      "clause": "G14 c. 16",
+      "text": 0,
+      "page": 32,
+      "quote": "Fino a 18 mesi",
+      "requirement_ids": [
+        "apprenticeship_professionalizzante_18m"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "professionalizzante_24m",
+      "clause": "G14 c. 16",
+      "text": 0,
+      "page": 32,
+      "quote": "Fino a 24 mesi",
+      "requirement_ids": [
+        "apprenticeship_professionalizzante_24m"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "professionalizzante_36m",
+      "clause": "G14 c. 16",
+      "text": 0,
+      "page": 32,
+      "quote": "Fino a 36 mesi",
+      "requirement_ids": [
+        "apprenticeship_professionalizzante_36m"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency",
+      "clause": "G21 c. 2",
+      "text": 0,
+      "page": 39,
+      "quote": "TABELLA CONTINGENZA",
+      "requirement_ids": [
+        "base_salary_contingency"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "convergence_cohort",
+      "clause": "Annex 3 p. 68",
+      "text": 0,
+      "page": 68,
+      "quote": "rispettivamente all’80%, 85%, 90% e 95%",
+      "requirement_ids": [
+        "base_salary_convergence_cohort"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "clause": "G28 cc. 1-2",
+      "text": 0,
+      "page": 42,
+      "quote": "dividendo la predetta retribuzione mensile per 173.",
+      "requirement_ids": [
+        "base_salary_daily_hourly_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "dated_levels",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "Gli stipendi minimi mensili sono fissati nelle misure di cui alla seguente tabella.",
+      "requirement_ids": [
+        "base_salary_dated_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "edr",
+      "clause": "G22 cc. 1-2",
+      "text": 0,
+      "page": 39,
+      "quote": "per 12 mensilità annue",
+      "requirement_ids": [
+        "base_salary_edr"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "edrn",
+      "clause": "G22 cc. 3-4",
+      "text": 0,
+      "page": 40,
+      "quote": "€ 8 lordi mensili",
+      "requirement_ids": [
+        "base_salary_edrn"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "grade",
+      "clause": "Art. G6 c. 1",
+      "text": 0,
+      "page": 13,
+      "quote": "Tutto il personale viene inquadrato nei livelli sotto indicati:",
+      "requirement_ids": [
+        "base_salary_grade"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. G6 c. 10",
+      "text": 0,
+      "page": 20,
+      "quote": "un importo pari alla differenza fra gli stipendi contrattuali dei",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_three_months",
+      "clause": "G6 c. 7",
+      "text": 1,
+      "page": 83,
+      "quote": "pari a 3 mesi, comporta il diritto al passaggio",
+      "requirement_ids": [
+        "base_salary_higher_duties_three_months"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_eight_seven_nine",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 9 mesi di servizio, il livello 7.",
+      "requirement_ids": [
+        "base_salary_ladder_eight_seven_nine"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_eight_seven_six",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 9 mesi di servizio, al livello 7, per poi conseguire, dopo",
+      "requirement_ids": [
+        "base_salary_ladder_eight_seven_six"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_eight_seven_sixmonths",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 6 mesi di servizio, il livello 7.",
+      "requirement_ids": [
+        "base_salary_ladder_eight_seven_sixmonths"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_five_four_three",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 9 mesi di servizio, al livello 4, per poi conseguire, dopo",
+      "requirement_ids": [
+        "base_salary_ladder_five_four_three"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_seven_six_five_exam",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "almeno 9 mesi di servizio nel livello 6.",
+      "requirement_ids": [
+        "base_salary_ladder_seven_six_five_exam"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_seven_six_twelve",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 12 mesi di servizio, il livello 6.",
+      "requirement_ids": [
+        "base_salary_ladder_seven_six_twelve"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_seven_six_twentyfour",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 24 mesi di servizio, il livello 6.",
+      "requirement_ids": [
+        "base_salary_ladder_seven_six_twentyfour"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_six_five_four",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 9 mesi di servizio, al livello 5, per poi conseguire, dopo",
+      "requirement_ids": [
+        "base_salary_ladder_six_five_four"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_six_five_nine",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 9 mesi di servizio, il livello 5.",
+      "requirement_ids": [
+        "base_salary_ladder_six_five_nine"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_six_five_twentyfour",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 24 mesi di servizio, il livello 5.",
+      "requirement_ids": [
+        "base_salary_ladder_six_five_twentyfour"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "ladder_three_to_two_b",
+      "clause": "G6 c. 5, revised March 2026",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 6 mesi di servizio, il livello 2B.",
+      "requirement_ids": [
+        "base_salary_ladder_three_to_two_b"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_1",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.820,06     1.903,58    1.973,18",
+      "requirement_ids": [
+        "base_salary_level_1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_1s",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "2.005,78     2.097,82    2.174,53",
+      "requirement_ids": [
+        "base_salary_level_1s"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_2a",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.664,05     1.740,42    1.804,05",
+      "requirement_ids": [
+        "base_salary_level_2a"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_2b",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.560,05     1.631,64    1.691,30",
+      "requirement_ids": [
+        "base_salary_level_2b"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_3",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.448,62     1.515,09    1.570,49",
+      "requirement_ids": [
+        "base_salary_level_3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_4",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.307,47     1.367,47    1.417,47",
+      "requirement_ids": [
+        "base_salary_level_4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_5",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.233,18     1.289,77    1.336,93",
+      "requirement_ids": [
+        "base_salary_level_5"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_6",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.158,89     1.212,08    1.256,39",
+      "requirement_ids": [
+        "base_salary_level_6"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_7",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "1.040,03     1.087,76    1.127,53",
+      "requirement_ids": [
+        "base_salary_level_7"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_8",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "936,03      978,98      1.014,78",
+      "requirement_ids": [
+        "base_salary_level_8"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_9",
+      "clause": "G20 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "742,88      776,97       805,38",
+      "requirement_ids": [
+        "base_salary_level_9"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "operations_agent_level_3",
+      "clause": "G6 c. 4",
+      "text": 1,
+      "page": 76,
+      "quote": "almeno 18 mesi di servizio nel livello",
+      "requirement_ids": [
+        "base_salary_operations_agent_level_3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_pro_rata",
+      "clause": "Art. G11 c. 3",
+      "text": 0,
+      "page": 27,
+      "quote": "avuto riguardo alla",
+      "requirement_ids": [
+        "base_salary_part_time_pro_rata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_progression",
+      "clause": "Art. G6 c. 5 nota a verbale",
+      "text": 0,
+      "page": 20,
+      "quote": "riproporzionandoli sulla base dell’orario di lavoro.",
+      "requirement_ids": [
+        "base_salary_part_time_progression"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "prior_fixed_term_service",
+      "clause": "Art. G12 c. 2",
+      "text": 0,
+      "page": 28,
+      "quote": "in misura pari al 50% del reale maturato.",
+      "requirement_ids": [
+        "base_salary_prior_fixed_term_service"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation_dismissal",
+      "clause": "Art. G5 c. 7",
+      "text": 0,
+      "page": 12,
+      "quote": "sarà corrisposta la",
+      "requirement_ids": [
+        "base_salary_probation_dismissal"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "progression_by_profile",
+      "clause": "Art. G6 c. 5",
+      "text": 0,
+      "page": 19,
+      "quote": "La posizione di lavoro è collocata su due livelli: 3-2B.",
+      "requirement_ids": [
+        "base_salary_progression_by_profile"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "progression_from_march_2026",
+      "clause": "Verbale 23 marzo 2026 punti 1,2,5",
+      "text": 1,
+      "page": 71,
+      "quote": "ridurre del 50% i tempi di attestazione",
+      "requirement_ids": [
+        "base_salary_progression_from_march_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "retroactive_grade_effect",
+      "clause": "Verbale 23 marzo 2026 punto 6",
+      "text": 1,
+      "page": 72,
+      "quote": "effetti del nuovo inquadramento dalla data di maturazione dello stesso.",
+      "requirement_ids": [
+        "base_salary_retroactive_grade_effect"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "revised_2026_profile_ladders",
+      "clause": "G6 c. 5",
+      "text": 1,
+      "page": 82,
+      "quote": "dopo 6 mesi di servizio, il livello 2B.",
+      "requirement_ids": [
+        "base_salary_revised_2026_profile_ladders"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "revised_part_time_progression",
+      "clause": "G6 c. 5 nota a verbale",
+      "text": 1,
+      "page": 83,
+      "quote": "riproporzionandoli sulla base dell’orario di lavoro.",
+      "requirement_ids": [
+        "base_salary_revised_part_time_progression"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "business_trip",
+      "clause": "G31 cc. 1-3",
+      "text": 0,
+      "page": 43,
+      "quote": "rimborso delle spese di vitto e alloggio",
+      "requirement_ids": [
+        "board_lodging_business_trip"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "part_time_meals",
+      "clause": "Art. G11 c. 4",
+      "text": 0,
+      "page": 27,
+      "quote": "almeno 6 ore matura il diritto di utilizzare i",
+      "requirement_ids": [
+        "board_lodging_part_time_meals"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. G1 cc. 8-18",
+      "text": 0,
+      "page": 6,
+      "quote": "Il PDR, variabile, maturerà in funzione dei parametri concordati e potrà anche essere differenziato",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "responsible_cashier",
+      "clause": "G27 cc. 1-2",
+      "text": 0,
+      "page": 42,
+      "quote": "10% del minimo tabellare mensile",
+      "requirement_ids": [
+        "cash_handling_responsible_cashier"
+      ]
+    },
+    {
+      "id": "daily_allowance",
+      "variant": "nonshift",
+      "clause": "G24 c. 2",
+      "text": 0,
+      "page": 41,
+      "quote": "stabilita in euro 3,97.",
+      "requirement_ids": [
+        "daily_allowance_nonshift"
+      ]
+    },
+    {
+      "id": "daily_allowance",
+      "variant": "shift",
+      "clause": "G24 c. 1",
+      "text": 0,
+      "page": 41,
+      "quote": "indennità giornaliera di 2,73 euro.",
+      "requirement_ids": [
+        "daily_allowance_shift"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_up_to_four_hours",
+      "clause": "G40 c. 2",
+      "text": 0,
+      "page": 51,
+      "quote": "multa non superiore a 4 ore di retribuzione;",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_up_to_four_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension_up_to_ten_days",
+      "clause": "G40 c. 2",
+      "text": 0,
+      "page": 51,
+      "quote": "sospensione dal lavoro e dalla retribuzione per un massimo di 10 giorni;",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension_up_to_ten_days"
+      ]
+    },
+    {
+      "id": "dpi_allowance",
+      "variant": "no_company_laundry",
+      "clause": "G37 ter c. 1",
+      "text": 0,
+      "page": 47,
+      "quote": "euro 10 lordi",
+      "requirement_ids": [
+        "dpi_allowance_no_company_laundry"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_company_agreement",
+      "clause": "Art. G1 cc. 19-20",
+      "text": 0,
+      "page": 7,
+      "quote": "verrà erogato un importo a titolo di elemento di garanzia retributiva (EGR) pari ad euro 250.",
+      "requirement_ids": [
+        "equalisation_element_no_company_agreement"
+      ]
+    },
+    {
+      "id": "field_allowance",
+      "variant": "airport_over_20km",
+      "clause": "G26 c. 1",
+      "text": 0,
+      "page": 42,
+      "quote": "€ 0,26 giornaliere",
+      "requirement_ids": [
+        "field_allowance_airport_over_20km"
+      ]
+    },
+    {
+      "id": "field_allowance",
+      "variant": "airport_upto_20km",
+      "clause": "G26 c. 1",
+      "text": 0,
+      "page": 42,
+      "quote": "€ 0,21 giornaliere",
+      "requirement_ids": [
+        "field_allowance_airport_upto_20km"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "june",
+      "clause": "G30",
+      "text": 0,
+      "page": 43,
+      "quote": "periodo dal 1° luglio dell'anno precedente al 30 giugno dell'anno in corso.",
+      "requirement_ids": [
+        "fourteenth_month_june"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "permanent_2026",
+      "clause": "G43 c. 4",
+      "text": 0,
+      "page": 56,
+      "quote": "euro 240 annui per tutto il personale assunto a tempo indeterminato",
+      "requirement_ids": [
+        "health_fund_permanent_2026"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "mandatory_leave_integration",
+      "clause": "Art. G2 c. 1",
+      "text": 0,
+      "page": 7,
+      "quote": "Durante il periodo di astensione obbligatoria (congedo per maternità) verrà corrisposta una",
+      "requirement_ids": [
+        "maternity_mandatory_leave_integration"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "nonshift_55_percent",
+      "clause": "G15 c. 7 e",
+      "text": 0,
+      "page": 34,
+      "quote": "lavoro notturno non compiuto in regolari turni periodici",
+      "requirement_ids": [
+        "night_work_nonshift_55_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_50_percent",
+      "clause": "G15 c. 7 d",
+      "text": 0,
+      "page": 34,
+      "quote": "lavoro notturno compiuto in regolari turni periodici",
+      "requirement_ids": [
+        "night_work_shift_50_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_holiday_55_percent",
+      "clause": "G15 c. 7 f",
+      "text": 0,
+      "page": 34,
+      "quote": "lavoro notturno compiuto in regolari turni periodici di domenica/giorni festivi",
+      "requirement_ids": [
+        "night_work_shift_holiday_55_percent"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "company",
+      "clause": "Art. G9 c. 4",
+      "text": 0,
+      "page": 25,
+      "quote": "le Aziende riconosceranno trattamenti retributivi",
+      "requirement_ids": [
+        "on_call_company"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "callout_four_hours",
+      "clause": "G15 c. 9",
+      "text": 0,
+      "page": 34,
+      "quote": "un minimo di 4 ore di lavoro straordinario",
+      "requirement_ids": [
+        "overtime_callout_four_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "convergence_cohort",
+      "clause": "Annex 3 p. 68",
+      "text": 0,
+      "page": 68,
+      "quote": "rispettivamente all’80%, 85%, 90% e 95%",
+      "requirement_ids": [
+        "overtime_convergence_cohort"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_hours_residue",
+      "clause": "Art. G8 C.II",
+      "text": 0,
+      "page": 24,
+      "quote": "Il mancato godimento delle ore di riduzione darà luogo al pagamento delle ore residue",
+      "requirement_ids": [
+        "overtime_flexible_hours_residue"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday_45_percent",
+      "clause": "G15 c. 7 c",
+      "text": 0,
+      "page": 34,
+      "quote": "straordinario notturno e festivo",
+      "requirement_ids": [
+        "overtime_night_holiday_45_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_day_25_percent",
+      "clause": "G15 c. 7 a",
+      "text": 0,
+      "page": 34,
+      "quote": "straordinario diurno feriale",
+      "requirement_ids": [
+        "overtime_ordinary_day_25_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "rest_day_30_percent",
+      "clause": "G15 c. 7 b",
+      "text": 0,
+      "page": 34,
+      "quote": "straordinario diurno nel giorno feriale settimanale non lavorativo",
+      "requirement_ids": [
+        "overtime_rest_day_30_percent"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "gender_violence_extra_three_months",
+      "clause": "Art. G2 bis c. 1",
+      "text": 0,
+      "page": 8,
+      "quote": "un ulteriore periodo di aspettativa retribuita fino a un massimo di",
+      "requirement_ids": [
+        "paid_leave_gender_violence_extra_three_months"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "job_search_during_notice",
+      "clause": "G38 c. 7",
+      "text": 0,
+      "page": 48,
+      "quote": "permessi per la ricerca di una nuova occupazione.",
+      "requirement_ids": [
+        "paid_leave_job_search_during_notice"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officers",
+      "clause": "Art. G3 c. 8",
+      "text": 0,
+      "page": 9,
+      "quote": "vengono riconosciuti i permessi retribuiti in essere nelle rispettive Aziende",
+      "requirement_ids": [
+        "paid_leave_union_officers"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "unused_rol",
+      "clause": "G17 cc. 3-4",
+      "text": 0,
+      "page": 36,
+      "quote": "l’Azienda provvederà a liquidarne l’importo corrispondente",
+      "requirement_ids": [
+        "paid_leave_unused_rol"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "prevaer_employee_one_percent",
+      "clause": "G42 c. 1",
+      "text": 0,
+      "page": 55,
+      "quote": "contributo pari all'1% per dodici mensilità",
+      "requirement_ids": [
+        "pension_fund_prevaer_employee_one_percent"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "prevaer_employer_three_percent",
+      "clause": "G42 c. 2",
+      "text": 0,
+      "page": 55,
+      "quote": "pari al 3,0% per 12 mensilità annue",
+      "requirement_ids": [
+        "pension_fund_prevaer_employer_three_percent"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "family",
+      "clause": "G32 c. 1",
+      "text": 0,
+      "page": 44,
+      "quote": "10 quote giornaliere della retribuzione mensile di fatto",
+      "requirement_ids": [
+        "relocation_family"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_half_service",
+      "clause": "G14 c. 7",
+      "text": 0,
+      "page": 31,
+      "quote": "al 50% dell'intera durata",
+      "requirement_ids": [
+        "seniority_apprentice_half_service"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "biennial_cap",
+      "clause": "G23 cc. 1-4",
+      "text": 0,
+      "page": 40,
+      "quote": "Dopo ciascun biennio di servizio",
+      "requirement_ids": [
+        "seniority_biennial_cap"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "eighth_step_2026",
+      "clause": "G23 c. 5",
+      "text": 0,
+      "page": 41,
+      "quote": "Il numero massimo di aumenti periodici di anzianità",
+      "requirement_ids": [
+        "seniority_eighth_step_2026"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "transfer_continuity",
+      "clause": "Art. G4 c. 11",
+      "text": 0,
+      "page": 11,
+      "quote": "la conservazione dell’anzianità maturata dalle",
+      "requirement_ids": [
+        "seniority_transfer_continuity"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "part_time_flexible_schedule",
+      "clause": "Art. G11 c. 6",
+      "text": 0,
+      "page": 27,
+      "quote": "pari a euro 0,52 giornalieri.",
+      "requirement_ids": [
+        "shift_allowance_part_time_flexible_schedule"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "shift_rotating",
+      "clause": "G25 c. 1",
+      "text": 0,
+      "page": 42,
+      "quote": "€ 0,26 per ciascuna giornata di presenza.",
+      "requirement_ids": [
+        "shift_allowance_shift_rotating"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_66_percent",
+      "clause": "G14 c. 9",
+      "text": 0,
+      "page": 31,
+      "quote": "il 66% della retribuzione",
+      "requirement_ids": [
+        "sickness_apprentice_66_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disability",
+      "clause": "G34 c. 10",
+      "text": 0,
+      "page": 46,
+      "quote": "sono aumentati del 30%",
+      "requirement_ids": [
+        "sickness_disability"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary",
+      "clause": "G34 c. 6",
+      "text": 0,
+      "page": 45,
+      "quote": "dell'intera retribuzione mensile per i primi sei mesi",
+      "requirement_ids": [
+        "sickness_ordinary"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_disease",
+      "clause": "G34 c. 9",
+      "text": 0,
+      "page": 46,
+      "quote": "debbano intendersi triplicato",
+      "requirement_ids": [
+        "sickness_severe_disease"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_on_rest",
+      "clause": "G17 c. 2 ii",
+      "text": 0,
+      "page": 35,
+      "quote": "è dovuta una quota giornaliera della",
+      "requirement_ids": [
+        "sunday_holiday_holiday_on_rest"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_worked",
+      "clause": "G17 c. 2 iii",
+      "text": 0,
+      "page": 35,
+      "quote": "maggiorata del 45%.",
+      "requirement_ids": [
+        "sunday_holiday_holiday_worked"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_day_10_percent",
+      "clause": "G15 c. 7 g",
+      "text": 0,
+      "page": 34,
+      "quote": "lavoro domenicale diurno",
+      "requirement_ids": [
+        "sunday_holiday_sunday_day_10_percent"
+      ]
+    },
+    {
+      "id": "supplemental_hours",
+      "variant": "part_time_tiers",
+      "clause": "Art. G11 cc. 7a-7c",
+      "text": 0,
+      "page": 28,
+      "quote": "percentuale di incremento del 15%",
+      "requirement_ids": [
+        "supplemental_hours_part_time_tiers"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end_training",
+      "clause": "G14 c. 6",
+      "text": 0,
+      "page": 31,
+      "quote": "di 15 giorni.",
+      "requirement_ids": [
+        "termination_notice_apprentice_end_training"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employee_half",
+      "clause": "G38 c. 3",
+      "text": 0,
+      "page": 48,
+      "quote": "ridotti alla metà.",
+      "requirement_ids": [
+        "termination_notice_employee_half"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "employer_grade_seniority",
+      "clause": "G38 cc. 2,5-6",
+      "text": 0,
+      "page": 48,
+      "quote": "giorni 20 per ogni anno di anzianità",
+      "requirement_ids": [
+        "termination_notice_employer_grade_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_no_notice",
+      "clause": "Art. G5 c. 6",
+      "text": 0,
+      "page": 12,
+      "quote": "senza obbligo di preavviso né di indennità.",
+      "requirement_ids": [
+        "termination_notice_probation_no_notice"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "continuous_allowances",
+      "clause": "G19 c. 4",
+      "text": 0,
+      "page": 37,
+      "quote": "tutte le indennità continuative di ammontare determinato.",
+      "requirement_ids": [
+        "termination_tfr_continuous_allowances"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "december",
+      "clause": "G29",
+      "text": 0,
+      "page": 43,
+      "quote": "entro il 20 del mese di dicembre",
+      "requirement_ids": [
+        "thirteenth_month_december"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "outside_hours",
+      "clause": "G31 c. 4",
+      "text": 0,
+      "page": 44,
+      "quote": "un'indennità di trasferta commisurata al 10%",
+      "requirement_ids": [
+        "travel_allowance_outside_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "G46 c. 1",
+      "text": 0,
+      "page": 57,
+      "quote": "nella misura del 1% della paga base e contingenza",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice_100_percent",
+      "clause": "G14 c. 8",
+      "text": 0,
+      "page": 31,
+      "quote": "al 100% della retribuzione",
+      "requirement_ids": [
+        "workplace_injury_apprentice_100_percent"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ordinary",
+      "clause": "G37 cc. 1,4-5",
+      "text": 0,
+      "page": 47,
+      "quote": "retribuzione mensile di fatto per tutto il",
+      "requirement_ids": [
+        "workplace_injury_ordinary"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "scope",
+      "clause": "pp. 1-4",
+      "text": 0,
+      "page": 2,
+      "quote": "In data 4 giugno 2025",
+      "reason": "Cover, signature, contents and scope; no independent payroll obligation."
+    },
+    {
+      "institute": "workplace_safety",
+      "clause": "Art. G2 ter",
+      "text": 0,
+      "page": 9,
+      "quote": "protocolli per la prevenzione del rischio di aggressioni al personale.",
+      "reason": "Safety protocols, not a payroll amount."
+    },
+    {
+      "institute": "union_representation",
+      "clause": "Art. G3 cc. 1-6, 9-12",
+      "text": 0,
+      "page": 9,
+      "quote": "La RSU sostituisce ad ogni possibile effetto la RSA",
+      "reason": "Representation and communications, not a separately specified payroll calculation."
+    },
+    {
+      "institute": "social_clause",
+      "clause": "Art. G4 cc. 1-6",
+      "text": 0,
+      "page": 10,
+      "quote": "La procedura dovrà concludersi entro 20 giorni dalla richiesta di incontro",
+      "reason": "Transfer-of-activity consultation procedure, not a payroll obligation."
+    },
+    {
+      "institute": "procurement",
+      "clause": "Art. G4 bis",
+      "text": 0,
+      "page": 12,
+      "quote": "ART. G4 BIS",
+      "reason": "Procurement policy rather than payroll."
+    },
+    {
+      "institute": "classification_descriptions",
+      "clause": "Art. G6 c. 4, pp. 13-18",
+      "text": 0,
+      "page": 13,
+      "quote": "Declaratorie ed esemplificazioni",
+      "reason": "Job descriptions; monetary consequences captured under grade and progression institutes."
+    },
+    {
+      "institute": "legal_defense",
+      "clause": "Art. G7 c. 1",
+      "text": 0,
+      "page": 21,
+      "quote": "sarà garantita l'assistenza legale",
+      "reason": "Reimbursement of litigation costs, not regular payroll."
+    },
+    {
+      "institute": "work_schedule",
+      "clause": "Art. G8 cc. 1-12",
+      "text": 0,
+      "page": 23,
+      "quote": "38 ore e 30 minuti per tutte le",
+      "reason": "Scheduling ceilings and normal working hours; wage effects captured in overtime/flexibility."
+    },
+    {
+      "institute": "fixed_term_rules",
+      "clause": "Artt. G13-G13 bis",
+      "text": 0,
+      "page": 29,
+      "quote": "CONTRATTO A TEMPO DETERMINATO",
+      "reason": "Hiring limits and seasonal conditions, not a compensation formula."
+    },
+    {
+      "institute": "one_off",
+      "clause": "G20 cc. 2-3",
+      "text": 0,
+      "page": 38,
+      "quote": "una tantum pari a euro 500 lordi",
+      "reason": "Payable July 2025 only; outside 2026-27."
+    },
+    {
+      "institute": "smart_work",
+      "clause": "G16 bis",
+      "text": 0,
+      "page": 35,
+      "quote": "modalità di svolgimento dell’attività di lavoro",
+      "reason": "Working method; no independent payroll entitlement."
+    },
+    {
+      "institute": "solidarity_bank",
+      "clause": "G18 bis",
+      "text": 0,
+      "page": 37,
+      "quote": "può essere introdotto ed utilizzato da ogni Azienda",
+      "reason": "Optional company-led donations, no fixed contractual employer amount."
+    },
+    {
+      "institute": "horizontal_mobility",
+      "clause": "G33",
+      "text": 0,
+      "page": 44,
+      "quote": "MOBILITÀ ORIZZONTALE",
+      "reason": "Job relocation procedure without change in pay."
+    },
+    {
+      "institute": "unpaid_leave",
+      "clause": "G35",
+      "text": 0,
+      "page": 46,
+      "quote": "non compete alcun trattamento economico.",
+      "reason": "No salary owed during discretionary unpaid absence."
+    },
+    {
+      "institute": "insurance",
+      "clause": "G36",
+      "text": 0,
+      "page": 47,
+      "quote": "polizze assicurative a favore delle",
+      "reason": "Employer policy coverage not an employee payroll rate."
+    },
+    {
+      "institute": "employee_duties",
+      "clause": "G39 pp. 49-50",
+      "text": 0,
+      "page": 49,
+      "quote": "DOVERI DEL DIPENDENTE",
+      "reason": "Conduct and privacy, no monetary entitlement."
+    },
+    {
+      "institute": "disciplinary_examples",
+      "clause": "G40 cc. 3-8, pp. 51-54",
+      "text": 0,
+      "page": 51,
+      "quote": "PROVVEDIMENTI DISCIPLINARI",
+      "reason": "Conduct examples and proceedings; only monetary deduction is recorded as institute."
+    },
+    {
+      "institute": "welfare_aspiration",
+      "clause": "G41",
+      "text": 0,
+      "page": 54,
+      "quote": "Le Parti condividono la valenza strategica",
+      "reason": "Intended discussions, no fixed employer payment here."
+    },
+    {
+      "institute": "professional_plan",
+      "clause": "Annex 1 pp. 59-60",
+      "text": 0,
+      "page": 59,
+      "quote": "revisione dell’art. G6",
+      "reason": "Superseded by signed 23 March 2026 replacement; no 1 January 2026 independent automatic progression."
+    },
+    {
+      "institute": "training_curricula",
+      "clause": "Annex 2 pp. 61-67",
+      "text": 0,
+      "page": 61,
+      "quote": "SCHEMA DI PROGETTO FORMATIVO PER APPRENDISTATO PROFESSIONALIZZANTE",
+      "reason": "Training programs, not a separately computed payroll rate; apprentice percentages covered by G14."
+    },
+    {
+      "institute": "contract_vacancy_allowance",
+      "clause": "Verbale 26 novembre 2025 punto 1",
+      "text": 2,
+      "page": 69,
+      "quote": "decorsi 12 mesi dalla presentazione delle piattaforme",
+      "reason": "Agreement runs through December 2027; no renewal bargaining vacancy allowance due in 2026-27."
+    },
+    {
+      "institute": "privacy_safety",
+      "clause": "Verbale 26 novembre 2025 punti 3-4",
+      "text": 2,
+      "page": 70,
+      "quote": "condizione necessaria e sufficiente",
+      "reason": "Privacy and safety coordination; not payroll."
+    },
+    {
+      "institute": "naming",
+      "clause": "Verbale 23 marzo 2026 punto 3",
+      "text": 1,
+      "page": 71,
+      "quote": "trattandosi di una mera variazione delle relative denominazioni (naming);",
+      "reason": "Naming changes alone do not change pay grades."
+    },
+    {
+      "institute": "classification_descriptions",
+      "clause": "G6 c. 4 pp. 73-81",
+      "text": 1,
+      "page": 73,
+      "quote": "intervento sul naming dei profili professionali",
+      "reason": "Job naming and equivalence tables, grade wage effects recorded as base_salary."
+    },
+    {
+      "institute": "level_9_classification",
+      "clause": "G6 c. 4",
+      "text": 1,
+      "page": 82,
+      "quote": "Livello non utilizzabile ai fini inquadramentali",
+      "reason": "No workers newly classifiable to grade 9 from March 2026; table retained solely for G20 parameters."
+    },
+    {
+      "institute": "naming_declaration",
+      "clause": "G6 nota a verbale",
+      "text": 1,
+      "page": 84,
+      "quote": "mera variazione del naming;",
+      "reason": "Reclassification names only; old grade and salary unchanged absent qualification/progression."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 152 pages read; the reader did not certify the perimeter, so the texts cited as still in force are not yet checked."
+}
