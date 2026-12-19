@@ -140,7 +140,7 @@ def _accrual(ctx: RunContext, clause: HolidayBonus, year: int) -> ExtraMonthAccr
     request = ctx.request
     plan = request.plan_accrual_days
     stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
-    non_accruing = non_accruing_days(request.events) | stated
+    non_accruing = non_accruing_days(request.events, ctx.contract.ccnl) | stated
     unknown = unknown_accrual_days(request.events) | unstated
     if plan is not None:
         non_accruing |= plan.non_accruing
