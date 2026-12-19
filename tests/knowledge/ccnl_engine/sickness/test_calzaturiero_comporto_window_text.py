@@ -13,8 +13,9 @@ del posto di 13 mesi è pari a 394 giorni di calendario".  The window is the
   past the comporto.
 - The same first illness with 30 days in hospital (1 February to 2 March
   2025): 270 days count, day 124 is the 394th and day 125 is past it.
-- An illness of 300 days from 1 January 2022 is out of the 909 days before
-  March 2026: the second illness alone reaches 394 on day 394.
+- An illness of 300 days from 1 January 2022 is out of every window of the
+  second (the 909 days up to its day 394, 29 March 2027, start on 2 October
+  2024): the second illness alone reaches 394 on day 394.
 
 Impiegati and intermedi (general rules) and operai (art. 86) share it.
 """
@@ -98,7 +99,7 @@ def test_the_hospital_stays_leave_the_count(
 def test_an_illness_before_the_window_does_not_count(
     category: WorkerCategory | None, nth: int, *, beyond: bool
 ) -> None:
-    """The 909 days before March 2026 start in September 2023."""
+    """The 909 days up to 29 March 2027 start on 2 October 2024."""
     earlier = _first(date(2022, 1, 1))
 
     assert _beyond(category, nth, earlier) is beyond
