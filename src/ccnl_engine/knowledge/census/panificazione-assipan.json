@@ -1,5 +1,1036 @@
 {
   "schema_version": 1,
   "ccnl_id": "panificazione-assipan",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_accrual_more_than_15_days",
+      "institute": "annual_leave",
+      "variant": "accrual_more_than_15_days",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 37"
+      },
+      "discriminant": "accrual_more_than_15_days",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 37",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for annual_leave_accrual_more_than_15_days using Art. 37 (PDF p. 55). parameters.accrual_rule applies to Art. 52 extra months only, not Art. 37 ferie."
+    },
+    {
+      "id": "annual_leave_all_26_days",
+      "institute": "annual_leave",
+      "variant": "all_26_days",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 37"
+      },
+      "discriminant": "all_26_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for annual_leave_all_26_days using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.leave_rules.default_annual_days; check the rate against Art. 37."
+    },
+    {
+      "id": "base_salary_apprentice_industrial_percent",
+      "institute": "base_salary",
+      "variant": "apprentice_industrial_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 28"
+      },
+      "discriminant": "apprentice_industrial_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_apprentice_industrial_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#apprenticeship; check the rate against Art. 28. Bundle lacks the 95% bracket from month 49: add it and test the extended apprenticeship as well as 70/80/90%."
+    },
+    {
+      "id": "base_salary_apprentice_underlevel_option",
+      "institute": "base_salary",
+      "variant": "apprentice_underlevel_option",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 28"
+      },
+      "discriminant": "apprentice_underlevel_option",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 28",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for base_salary_apprentice_underlevel_option using Art. 28 (PDF p. 43)."
+    },
+    {
+      "id": "base_salary_industrial_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "industrial_hourly_divisor",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 31 bis"
+      },
+      "discriminant": "industrial_hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_industrial_hourly_divisor using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.hourly_divisor; check the rate against Art. 31 bis."
+    },
+    {
+      "id": "base_salary_industrial_levels",
+      "institute": "base_salary",
+      "variant": "industrial_levels",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 50 bis"
+      },
+      "discriminant": "industrial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for base_salary_industrial_levels using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].base_salary; check the rate against Art. 50 bis."
+    },
+    {
+      "id": "base_salary_school_apprentice_training",
+      "institute": "base_salary",
+      "variant": "school_apprentice_training",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 28"
+      },
+      "discriminant": "school_apprentice_training",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 28",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for base_salary_school_apprentice_training using Art. 28 (PDF p. 49)."
+    },
+    {
+      "id": "bilateral_funds_employer_long_term",
+      "institute": "bilateral_funds",
+      "variant": "employer_long_term",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 4 ter"
+      },
+      "discriminant": "employer_long_term",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 4 ter",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for bilateral_funds_employer_long_term using Art. 4 ter (PDF p. 12)."
+    },
+    {
+      "id": "bilateral_funds_employer_short_term",
+      "institute": "bilateral_funds",
+      "variant": "employer_short_term",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 4 ter"
+      },
+      "discriminant": "employer_short_term",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 4 ter",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for bilateral_funds_employer_short_term using Art. 4 ter (PDF p. 12)."
+    },
+    {
+      "id": "bilateral_funds_non_contributing_ear",
+      "institute": "bilateral_funds",
+      "variant": "non_contributing_ear",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 4 quater"
+      },
+      "discriminant": "non_contributing_ear",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 4 quater",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for bilateral_funds_non_contributing_ear using Art. 4 quater (PDF p. 12)."
+    },
+    {
+      "id": "bonus_pdr_territorial_or_company",
+      "institute": "bonus_pdr",
+      "variant": "territorial_or_company",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 9"
+      },
+      "discriminant": "territorial_or_company",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 9",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for bonus_pdr_territorial_or_company using Art. 9 (PDF p. 23)."
+    },
+    {
+      "id": "fixed_allowance_industrial_production_prize",
+      "institute": "fixed_allowance",
+      "variant": "industrial_production_prize",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 50 bis tabella premio"
+      },
+      "discriminant": "industrial_production_prize",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for fixed_allowance_industrial_production_prize using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels[*].fixed_allowances; check the rate against Art. 50 bis tabella premio."
+    },
+    {
+      "id": "flexibility_industrial_weekday",
+      "institute": "flexibility",
+      "variant": "industrial_weekday",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 31 bis"
+      },
+      "discriminant": "industrial_weekday",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 31 bis",
+      "calculation": "flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for flexibility_industrial_weekday using Art. 31 bis (PDF p. 51)."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 52"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for fourteenth_month_all using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months; check the rate against Art. 52."
+    },
+    {
+      "id": "hazard_pay_manual_work_power_outage",
+      "institute": "hazard_pay",
+      "variant": "manual_work_power_outage",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 67"
+      },
+      "discriminant": "manual_work_power_outage",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 67",
+      "calculation": "hazard_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for hazard_pay_manual_work_power_outage using Art. 67 (PDF p. 72)."
+    },
+    {
+      "id": "military_bonus_called_up_4_days",
+      "institute": "military_bonus",
+      "variant": "called_up_4_days",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 41"
+      },
+      "discriminant": "called_up_4_days",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 41",
+      "calculation": "military_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for military_bonus_called_up_4_days using Art. 41 (PDF p. 56)."
+    },
+    {
+      "id": "night_work_hours_21_to_04",
+      "institute": "night_work",
+      "variant": "hours_21_to_04",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 34 bis"
+      },
+      "discriminant": "hours_21_to_04",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_assipan_night.py::test_eight_night_hours_add_half_the_hourly_pay"
+      ],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for night_work_hours_21_to_04 using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]; check the rate against Art. 34 bis."
+    },
+    {
+      "id": "overtime_cumulative_cap_55_percent",
+      "institute": "overtime",
+      "variant": "cumulative_cap_55_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 36"
+      },
+      "discriminant": "cumulative_cap_55_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 36",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for overtime_cumulative_cap_55_percent using Art. 36 (PDF p. 55)."
+    },
+    {
+      "id": "overtime_daily_over_eight",
+      "institute": "overtime",
+      "variant": "daily_over_eight",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 33"
+      },
+      "discriminant": "daily_over_eight",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_daily_over_eight using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33. Confirm daily >8h separately from the weekly >40h threshold (the bundle description mentions both)."
+    },
+    {
+      "id": "overtime_weekday_30_percent",
+      "institute": "overtime",
+      "variant": "weekday_30_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 33"
+      },
+      "discriminant": "weekday_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_weekly_overtime_thresholds.py::test_panificazione_pays_thirty_percent_from_the_41st_hour"
+      ],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_weekday_30_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33."
+    },
+    {
+      "id": "paid_leave_annual_28_hours",
+      "institute": "paid_leave",
+      "variant": "annual_28_hours",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 29 lett. D"
+      },
+      "discriminant": "annual_28_hours",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 29 lett. D",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_annual_28_hours using Art. 29 lett. D (PDF p. 50)."
+    },
+    {
+      "id": "paid_leave_child_sickness_2_days",
+      "institute": "paid_leave",
+      "variant": "child_sickness_2_days",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 39 lett. B"
+      },
+      "discriminant": "child_sickness_2_days",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 39 lett. B",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_child_sickness_2_days using Art. 39 lett. B (PDF p. 56)."
+    },
+    {
+      "id": "paid_leave_flex_extra_9_hours",
+      "institute": "paid_leave",
+      "variant": "flex_extra_9_hours",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 31 bis"
+      },
+      "discriminant": "flex_extra_9_hours",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 31 bis",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_flex_extra_9_hours using Art. 31 bis (PDF p. 51)."
+    },
+    {
+      "id": "paid_leave_former_holidays_32_hours",
+      "institute": "paid_leave",
+      "variant": "former_holidays_32_hours",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 38"
+      },
+      "discriminant": "former_holidays_32_hours",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 38",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_former_holidays_32_hours using Art. 38 (PDF p. 56)."
+    },
+    {
+      "id": "paid_leave_industrial_meal_break",
+      "institute": "paid_leave",
+      "variant": "industrial_meal_break",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 31 ter"
+      },
+      "discriminant": "industrial_meal_break",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 31 ter",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_industrial_meal_break using Art. 31 ter (PDF p. 51)."
+    },
+    {
+      "id": "paid_leave_marriage_15_days",
+      "institute": "paid_leave",
+      "variant": "marriage_15_days",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 39 lett. A"
+      },
+      "discriminant": "marriage_15_days",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 39 lett. A",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_marriage_15_days using Art. 39 lett. A (PDF p. 56)."
+    },
+    {
+      "id": "paid_leave_night_worker_8_hours",
+      "institute": "paid_leave",
+      "variant": "night_worker_8_hours",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 34 bis"
+      },
+      "discriminant": "night_worker_8_hours",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 34 bis",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_night_worker_8_hours using Art. 34 bis (PDF p. 54)."
+    },
+    {
+      "id": "paid_leave_student_150_hours",
+      "institute": "paid_leave",
+      "variant": "student_150_hours",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 40"
+      },
+      "discriminant": "student_150_hours",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 40",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for paid_leave_student_150_hours using Art. 40 (PDF p. 56)."
+    },
+    {
+      "id": "parental_leave_maternity_accruals",
+      "institute": "parental_leave",
+      "variant": "maternity_accruals",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 48"
+      },
+      "discriminant": "maternity_accruals",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 48",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for parental_leave_maternity_accruals using Art. 48 (PDF p. 60)."
+    },
+    {
+      "id": "parental_leave_parental_no_employer_wage",
+      "institute": "parental_leave",
+      "variant": "parental_no_employer_wage",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 48"
+      },
+      "discriminant": "parental_no_employer_wage",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 48",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for parental_leave_parental_no_employer_wage using Art. 48 (PDF p. 60)."
+    },
+    {
+      "id": "part_time_elastic_10_15_20_percent",
+      "institute": "part_time",
+      "variant": "elastic_10_15_20_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 32"
+      },
+      "discriminant": "elastic_10_15_20_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 32",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for part_time_elastic_10_15_20_percent using Art. 32 (PDF p. 53)."
+    },
+    {
+      "id": "part_time_elastic_2_percent",
+      "institute": "part_time",
+      "variant": "elastic_2_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 32"
+      },
+      "discriminant": "elastic_2_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 32",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for part_time_elastic_2_percent using Art. 32 (PDF p. 53)."
+    },
+    {
+      "id": "part_time_pro_rata",
+      "institute": "part_time",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 32"
+      },
+      "discriminant": "pro_rata",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 32",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for part_time_pro_rata using Art. 32 (PDF p. 53)."
+    },
+    {
+      "id": "part_time_supplemental_5_percent",
+      "institute": "part_time",
+      "variant": "supplemental_5_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 32"
+      },
+      "discriminant": "supplemental_5_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 32",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for part_time_supplemental_5_percent using Art. 32 (PDF p. 52)."
+    },
+    {
+      "id": "seniority_industrial_five_biennia",
+      "institute": "seniority",
+      "variant": "industrial_five_biennia",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 51"
+      },
+      "discriminant": "industrial_five_biennia",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for seniority_industrial_five_biennia using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.seniority_increments; check the rate against Art. 51."
+    },
+    {
+      "id": "sickness_comporto_180_days_12_months",
+      "institute": "sickness",
+      "variant": "comporto_180_days_12_months",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 46"
+      },
+      "discriminant": "comporto_180_days_12_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[panificazione-assipan-12-180]"
+      ],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_comporto_180_days_12_months using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules; check the rate against Art. 46."
+    },
+    {
+      "id": "sickness_disability_oncology_60_extra",
+      "institute": "sickness",
+      "variant": "disability_oncology_60_extra",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 46"
+      },
+      "discriminant": "disability_oncology_60_extra",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 46",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_disability_oncology_60_extra using Art. 46 (PDF p. 59)."
+    },
+    {
+      "id": "sickness_impiegati_over_10_years",
+      "institute": "sickness",
+      "variant": "impiegati_over_10_years",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 45"
+      },
+      "discriminant": "impiegati_over_10_years",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 45",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_impiegati_over_10_years using Art. 45 (PDF p. 57)."
+    },
+    {
+      "id": "sickness_impiegati_upto_10_years",
+      "institute": "sickness",
+      "variant": "impiegati_upto_10_years",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 45"
+      },
+      "discriminant": "impiegati_upto_10_years",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 45",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_impiegati_upto_10_years using Art. 45 (PDF p. 57)."
+    },
+    {
+      "id": "sickness_regional_cassa_nonmember_100_percent",
+      "institute": "sickness",
+      "variant": "regional_cassa_nonmember_100_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 47"
+      },
+      "discriminant": "regional_cassa_nonmember_100_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 47",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_regional_cassa_nonmember_100_percent using Art. 47 (PDF p. 60)."
+    },
+    {
+      "id": "sickness_waiting_days_100_percent",
+      "institute": "sickness",
+      "variant": "waiting_days_100_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 45"
+      },
+      "discriminant": "waiting_days_100_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_waiting_days_100_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate; check the rate against Art. 45. Test days 1–3 separately; the generic sickness rate does not prove the impiegati service tiers or no-Cassa integration."
+    },
+    {
+      "id": "sickness_without_cassa_days_4_to_20",
+      "institute": "sickness",
+      "variant": "without_cassa_days_4_to_20",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 47"
+      },
+      "discriminant": "without_cassa_days_4_to_20",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 47",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_without_cassa_days_4_to_20 using Art. 47 (PDF p. 60)."
+    },
+    {
+      "id": "sickness_without_cassa_from_day_21",
+      "institute": "sickness",
+      "variant": "without_cassa_from_day_21",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 47"
+      },
+      "discriminant": "without_cassa_from_day_21",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 47",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_without_cassa_from_day_21 using Art. 47 (PDF p. 60)."
+    },
+    {
+      "id": "sunday_holiday_bread_75_percent",
+      "institute": "sunday_holiday",
+      "variant": "bread_75_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 35"
+      },
+      "discriminant": "bread_75_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 35",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sunday_holiday_bread_75_percent using Art. 35 (PDF p. 55)."
+    },
+    {
+      "id": "sunday_holiday_other_products_30_percent",
+      "institute": "sunday_holiday",
+      "variant": "other_products_30_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 35"
+      },
+      "discriminant": "other_products_30_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 35",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sunday_holiday_other_products_30_percent using Art. 35 (PDF p. 55)."
+    },
+    {
+      "id": "sunday_holiday_public_holiday_20_percent",
+      "institute": "sunday_holiday",
+      "variant": "public_holiday_20_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 35"
+      },
+      "discriminant": "public_holiday_20_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[1]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sunday_holiday_public_holiday_20_percent using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[1]; check the rate against Art. 35."
+    },
+    {
+      "id": "sunday_holiday_second_level_override",
+      "institute": "sunday_holiday",
+      "variant": "second_level_override",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 9 lett. c"
+      },
+      "discriminant": "second_level_override",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 9 lett. c",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sunday_holiday_second_level_override using Art. 9 lett. c (PDF p. 24)."
+    },
+    {
+      "id": "supplementary_pension_member_employer",
+      "institute": "supplementary_pension",
+      "variant": "member_employer",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 4 quinquies"
+      },
+      "discriminant": "member_employer",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 4 quinquies",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for supplementary_pension_member_employer using Art. 4 quinquies (PDF p. 13)."
+    },
+    {
+      "id": "supplementary_pension_member_tfr_cohort",
+      "institute": "supplementary_pension",
+      "variant": "member_tfr_cohort",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 4 quinquies"
+      },
+      "discriminant": "member_tfr_cohort",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 4 quinquies",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for supplementary_pension_member_tfr_cohort using Art. 4 quinquies (PDF p. 13)."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 28 lett. g"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 28 lett. g",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_notice_apprentice_end using Art. 28 lett. g (PDF p. 45)."
+    },
+    {
+      "id": "termination_notice_impiegati",
+      "institute": "termination_notice",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 54"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[panificazione-assipan-I-60-dismissal-impiegato-expected0]"
+      ],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for termination_notice_impiegati using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[0]; check the rate against Art. 54."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_iii_to_vi",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_iii_to_vi",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 54"
+      },
+      "discriminant": "impiegati_levels_iii_to_vi",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 54",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_notice_impiegati_levels_iii_to_vi using Art. 54 (PDF p. 66). Existing level-restricted bands exclude these impiegati: correct category/level eligibility and test it."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 54"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[1]",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_notice_tables_a.py::test_notice_table[panificazione-assipan-IIIA-61-resignation-operaio-expected1]"
+      ],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for termination_notice_operai using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.notice.bands[1]; check the rate against Art. 54."
+    },
+    {
+      "id": "termination_tfr_advance_first_home",
+      "institute": "termination_tfr",
+      "variant": "advance_first_home",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 56"
+      },
+      "discriminant": "advance_first_home",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 56",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_tfr_advance_first_home using Art. 56 (PDF p. 67)."
+    },
+    {
+      "id": "termination_tfr_annual_divisor_13_5",
+      "institute": "termination_tfr",
+      "variant": "annual_divisor_13_5",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 55"
+      },
+      "discriminant": "annual_divisor_13_5",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 55",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_tfr_annual_divisor_13_5 using Art. 55 (PDF p. 67)."
+    },
+    {
+      "id": "termination_tfr_contractual_inclusions",
+      "institute": "termination_tfr",
+      "variant": "contractual_inclusions",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 55"
+      },
+      "discriminant": "contractual_inclusions",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 55",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_tfr_contractual_inclusions using Art. 55 (PDF p. 67)."
+    },
+    {
+      "id": "termination_tfr_pre_1983_cohort",
+      "institute": "termination_tfr",
+      "variant": "pre_1983_cohort",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 55 dichiarazione"
+      },
+      "discriminant": "pre_1983_cohort",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 55 dichiarazione",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for termination_tfr_pre_1983_cohort using Art. 55 dichiarazione (PDF p. 67)."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 52"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for thirteenth_month_all using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#parameters.additional_months; check the rate against Art. 52."
+    },
+    {
+      "id": "turnist_premium_replacement_37_percent",
+      "institute": "turnist_premium",
+      "variant": "replacement_37_percent",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 57"
+      },
+      "discriminant": "replacement_37_percent",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 57",
+      "calculation": "turnist_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for turnist_premium_replacement_37_percent using Art. 57 (PDF p. 68)."
+    },
+    {
+      "id": "union_dues_authorised",
+      "institute": "union_dues",
+      "variant": "authorised",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 18"
+      },
+      "discriminant": "authorised",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 18",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_dues_authorised using Art. 18 (PDF p. 35)."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 17"
+      },
+      "discriminant": "assembly",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 17",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_leave_assembly using Art. 17 (PDF p. 34)."
+    },
+    {
+      "id": "union_leave_industrial_delegates",
+      "institute": "union_leave",
+      "variant": "industrial_delegates",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 21"
+      },
+      "discriminant": "industrial_delegates",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 21",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_leave_industrial_delegates using Art. 21 (PDF p. 35)."
+    },
+    {
+      "id": "union_leave_rls_large",
+      "institute": "union_leave",
+      "variant": "rls_large",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 13"
+      },
+      "discriminant": "rls_large",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 13",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_leave_rls_large using Art. 13 (PDF p. 29)."
+    },
+    {
+      "id": "union_leave_rls_small",
+      "institute": "union_leave",
+      "variant": "rls_small",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 13"
+      },
+      "discriminant": "rls_small",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 13",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_leave_rls_small using Art. 13 (PDF p. 29)."
+    },
+    {
+      "id": "union_leave_rls_training_industrial",
+      "institute": "union_leave",
+      "variant": "rls_training_industrial",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 13"
+      },
+      "discriminant": "rls_training_industrial",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 13",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_leave_rls_training_industrial using Art. 13 (PDF p. 30)."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 7 bis"
+      },
+      "discriminant": "rsu",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 7 bis",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for union_leave_rsu using Art. 7 bis (PDF p. 17)."
+    },
+    {
+      "id": "worker_category_industrial_levels",
+      "institute": "worker_category",
+      "variant": "industrial_levels",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 23"
+      },
+      "discriminant": "industrial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for worker_category_industrial_levels using src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#levels; check the rate against Art. 23."
+    },
+    {
+      "id": "workplace_injury_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "inail_advance",
+      "source": {
+        "document_id": "assipan-2025-full-agreement",
+        "section": "Art. 44-45"
+      },
+      "discriminant": "inail_advance",
+      "rule": "No executable CCNL-specific bundle value or engine path for Art. 44-45",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for workplace_injury_inail_advance using Art. 44-45 (PDF p. 57)."
+    }
+  ]
 }
