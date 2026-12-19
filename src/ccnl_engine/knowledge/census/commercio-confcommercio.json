@@ -456,8 +456,16 @@
       "rule": "ccnl/commercio-confcommercio:extraordinary_leave",
       "calculation": "extraordinary_leave",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 17; Art. 169; Art. 170; Art. 171; Art. 172; Art. 173; Art. 174; Art. 175; Art. 176; Art. 177; Art. 179; Art. 205 and confirm the reading for all"
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_a_paid_congedo_keeps_the_whole_month",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_a_congedo_taken_from_the_permits_deducts_nothing",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-170-mandate]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-172]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-176]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-179]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-205]"
+      ],
+      "remediation": "Tested: the paid congedi of arts. 169, 170 c. 2, 171, 173 and 174 keep the month whole, art. 169 taken from the hours of art. 161 as a LeaveTakenEvent; the unpaid aspettative of arts. 170 c. 3, 172, 176, 179 and 205 deduct their working days at the daily quota and suspend the ratei (AbsenceEvent no_pay_due, suspends_accrual). Art. 177 owes no amount. Open: art. 17, the leave of the women victims of gender violence (art. 24 D.Lgs. 80/2015, up to 90 working days, 'un'indennità corrispondente all'ultima retribuzione' advanced by the employer and offset with the INPS contributions as for maternity, figurative contribution, the days counted for ferie, permessi, 13th, 14th and TFR): the engine has no such event, and how to compute the indemnity waits for the maintainer decision."
     },
     {
       "id": "extraordinary_leave_part_time",
@@ -472,7 +480,7 @@
       "calculation": "extraordinary_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 95 and confirm the reading for part time"
+      "remediation": "Art. 95: for a part-time worker the hours of the paid permits of arts. 169 and 174 follow the criteria of art. 88 (in proportion). It sizes the yearly allowance of hours, not the pay: the pay of the hours taken stays whole (test_a_paid_congedo_keeps_the_whole_month). Open: the engine keeps no allowance of study permits, so the proportion has nothing to apply to; it closes with a counter of the paid permits."
     },
     {
       "id": "fringe_benefit_operatori_vendita",
