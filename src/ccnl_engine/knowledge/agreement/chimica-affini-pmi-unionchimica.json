@@ -340,6 +340,28 @@
           "The holiday on a Sunday paid the whole monthly pay over 26 for every holiday; the nota a verbale of art. 19 includes it in the minimum for Chimica-Concia since 1 May 1994, so only the statutory holidays of L. 260/1949 stay paid, at 1/25 of art. 25 A points 1-3.",
           "The rest-day and coincident-holiday pay of art. 19 stays for every listed holiday: only the holidays on a Sunday are in the minimum (sunday_paid)."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-chimica-pmi-minimi-2026",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Tabelle retributive Chimica - Concia of the ipotesi of 23 February 2026 (PDF p. 18), every level at the five tranches.",
+        "independence": "same_process",
+        "checked": [
+          "levels.*.base_salary"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "findings": [
+          "All 40 values match the minimo of 31/12/2025 plus the tranches of 01/01/2026, 01/04/2027, 01/12/2027, 01/06/2028 and 01/12/2028.",
+          "The 'aumento a regime' column is off by a cent on A, B, F and H against the sum of the tranches: a rounding of the text; the tranches govern."
+        ]
       }
     ]
   },
@@ -2322,7 +2344,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "4309bc6225703a56ce75a594db2cf6c60b6143212dceddbdd8b833df3e59adb8",
+    "source_hash": "7ee5c2c1b7efc63fc27ed4df4b8ad70954dfcb10caa72d567e3b8ef76079afaa",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
