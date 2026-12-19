@@ -40,6 +40,7 @@ def test_no_agreement_has_no_base_source() -> None:
     assert HourlyTerms().base_source is None
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("code", "divisor"),
     [
@@ -86,6 +87,7 @@ def test_a1_includes_printed_seniority_in_hourly_base() -> None:
     assert base.rate == Decimal("1250.42") / Decimal(195)
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_b_profile_keeps_contract_divisor_with_its_sourced_base() -> None:
     """B1's monthly EUR 1,519.10 uses 173 on the art. 117 base."""
     ccnl = load_ccnl(_AGREEMENT)

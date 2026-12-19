@@ -31,6 +31,7 @@ def _notice(
     )
 
 
+@pytest.mark.census("contoterzismo-caiagromec")
 @pytest.mark.parametrize(
     ("category", "amount"),
     [

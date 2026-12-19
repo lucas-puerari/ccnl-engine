@@ -13,6 +13,8 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["AddedHolidays", "ExHolidayPay", "SundayHolidayPay", "WeekDaysDivisor"]
 
+_SUNDAY = 6
+
 
 class ExHolidayPay(BaseModel):
     """The pay of the ex holiday of 4 November in a month of the CCNL's own.
@@ -126,6 +128,11 @@ class SundayHolidayPay(BaseModel):
             like its holidays (``MM-DD``; Marittimi art. 12: ``08-16``).
         half_days: Days owing half a quota (``MM-DD`` or ``good_friday``;
             Marittimi art. 12 c. 5: the semifestive days).
+        sunday_paid: The day codes paid when the holiday falls on a Sunday, in
+            place of ``holidays``, which keep the rest day and the coincident
+            holidays (Unionchimica art. 19: the holidays on a Sunday are in
+            the minimum since 1994, the civil holidays of the law stay paid);
+            ``None`` for ``holidays`` on every day.
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -152,6 +159,7 @@ class SundayHolidayPay(BaseModel):
     half_days: tuple[str, ...] = ()
     hours: Decimal | None = Field(default=None, gt=0)
     week_hours_divisor: Decimal | None = Field(default=None, gt=0)
+    sunday_paid: tuple[str, ...] | None = None
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     provenance: RuleProvenance
 
@@ -159,8 +167,11 @@ class SundayHolidayPay(BaseModel):
         """Return the day codes the clause pays on ``day``.
 
         Returns:
-            The holidays, with those added from ``day`` or earlier.
+            The holidays, with those added from ``day`` or earlier; on a
+            Sunday, ``sunday_paid`` when the clause has it.
         """
+        if self.sunday_paid is not None and day.weekday() == _SUNDAY:
+            return frozenset(self.sunday_paid)
         added = (
             code for a in self.added_from if a.valid_from <= day for code in a.holidays
         )

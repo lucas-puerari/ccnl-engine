@@ -6,7 +6,8 @@ employer 1.80% from July 2020, "dell'1,90%" from 1 July 2026; the worker
 and 30.18; July 2026: 2067.08, so 39.27 and 31.01.
 
 ALTEA, for "i lavoratori che decidano di aderire": 3 euro from the worker,
-12 from the employer from 1 January 2026.
+12 from the employer from 1 January 2026; the employer's share carries the
+10% INPS solidarity contribution, 1.20.
 """
 
 from __future__ import annotations
@@ -87,13 +88,16 @@ def test_arco_on_the_minimum_contingenza_and_edr(
 
 @pytest.mark.parametrize(
     ("opt_ins", "expected"),
-    [(frozenset({"altea"}), {"er": "12.00", "emp": "3.00"}), (frozenset(), {})],
+    [
+        (frozenset({"altea"}), {"er": "12.00", "solidarity": "1.20", "emp": "3.00"}),
+        (frozenset(), {}),
+    ],
     ids=["joined", "not-joined"],
 )
 def test_altea_only_for_the_worker_who_joins(
     opt_ins: frozenset[str], expected: dict[str, str]
 ) -> None:
-    """12 euro from the employer and 3 from the worker who joins; none otherwise."""
+    """12 euro and its 10% solidarity from the employer, 3 from the worker who joins."""
     items = {
         i.item_id.rsplit("_", 1)[-1]: i.amount
         for i in _run(3, opt_ins).pay_items

@@ -95,9 +95,9 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         level_code=ctx.request.level_code,
     )
     named = terms.fund.minimum_allowances
-    if named:
-        extra = sum((v for a, v in ctx.chain.allowances if a.code in named), _ZERO)
-        terms = replace(terms, minimum_base=terms.minimum_base + extra)
+    extra = sum((v for a, v in ctx.chain.allowances if a.code in named), _ZERO)
+    extra += ctx.chain.seniority if terms.fund.minimum_seniority else _ZERO
+    terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
     converted = converted_seniority(ctx)

@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """105 CCNLs have a survey; every census is still open: none is complete."""
+    """109 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 31
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 27
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -389,6 +389,7 @@ def test_the_complete_ccnls() -> None:
         "concia-unic",
         "consorzi-agrari-assocap",
         "consorzi-di-bonifica-snebi",
+        "contoterzismo-caiagromec",
         "cooperative-sociali",
         "dirigenza-funzioni-centrali-aran",
         "dirigenza-funzioni-locali-aran",
@@ -438,12 +439,14 @@ def test_the_complete_ccnls() -> None:
         "orafi-argentieri-industria-federorafi",
         "panificazione-assipan",
         "pelli-cuoio-industria-assopellettieri",
+        "portieri-fabbricati-confedilizia",
         "poste-italiane-k700",
         "pubblici-esercizi-fipe-angem",
         "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
         "rsa-aiop",
         "sanita-aran",
         "sanita-privata-aiop-aris",
+        "scuole-materne-fism",
         "scuole-private-agidae",
         "scuole-private-laiche-aninsei",
         "studi-professionali-confprofessioni",
@@ -462,6 +465,7 @@ def test_the_complete_ccnls() -> None:
         "vigilanza-privata-assiv",
         "vigilanza-privata-assiv-sf",
         "vigilanza-privata-federdat-gpg",
+        "vigilanza-privata-federdat-sf",
     ]
 
 
