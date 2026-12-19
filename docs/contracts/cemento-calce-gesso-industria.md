@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 66 verified / 33 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 67 verified / 32 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-08 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-10-01 |
 
 ## Review history
@@ -65,6 +65,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Art. 25 (CCNL 8 May 2025, PDF p. 62): the apprentice is paid the minimum (minimo tabellare, ex contingenza, EDR) of the level of each period, without increments; for a worker kept on, the apprenticeship counts in the seniority for every institute. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, supplements, overtime by category, shifts and trasferta. | corrected | Art. 71 (PDF pp. 173-174): the table from 2023, operai / intermedi / impiegati; the overtime bands held the impiegati column for everyone and now split operai (60%, 60%, 70%) and impiegati (75%, 75%, 100%); 30% to the night guardiania.<br>Art. 70 (PDF p. 116): shifts, night 42%, day 5.5% to 7% by date; art. 75 (PDF pp. 181-182): trasferta 22% / 10% of 8/175 of the monthly pay. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Annual leave, art. 46. | corrected | The bundle gave 20 days at every seniority; art. 46 adds 2 days beyond 15 years. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Sickness pay and comporto, art. 55. | corrected | The bundle paid 100% for the whole 420-day comporto of one episode; art. 55 pays 8 months in full and 4 at half, summing the episodes within 30 months. |
 
 ## Salary table
 
