@@ -51,20 +51,20 @@ def _chain(month: date, started_on: date | None) -> MonthlyPayChain:
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_junior_pay_and_cutoff() -> None:
-    """2025: 1464.53 + 7.58 = 1472.11; 2026: 1648.74 + 8.26 = 1657.00."""
+    """2025: 1464.53 + 7.58 = 1472.11; 2026: 1625.41 + EPA 23.33 + 8.26 = 1657.00."""
     junior = _chain(date(2025, 11, 1), date(2025, 6, 1))
     assert junior.base == Decimal("1464.53")
     assert sum((value for _, value in junior.allowances), Decimal()) == Decimal("7.58")
     promoted = _chain(date(2026, 1, 1), date(2025, 6, 1))
-    assert promoted.base == Decimal("1648.74")
+    assert promoted.base == Decimal("1625.41")
     assert sum((value for _, value in promoted.allowances), Decimal()) == Decimal(
-        "8.26"
+        "31.59"
     )
 
 
 def test_twelve_month_promotion_and_missing_start() -> None:
-    """A 2024 level start pays 1615.71; unknown start blocks 1464.53."""
-    assert _chain(date(2025, 6, 1), date(2024, 1, 1)).base == Decimal("1615.71")
+    """A 2024 level start pays the level-6 minimo 1592.38; unknown start 1464.53."""
+    assert _chain(date(2025, 6, 1), date(2024, 1, 1)).base == Decimal("1592.38")
     assert _chain(date(2025, 6, 1), None).base == Decimal("1464.53")
     ccnl = load_ccnl("logistica-trasporto-confetra")
 
@@ -93,7 +93,7 @@ def test_twelve_month_promotion_and_missing_start() -> None:
 
 
 def test_period_uses_promoted_level_without_entry_date() -> None:
-    """January 2026 gross: level 6 minimum 1648.74 + EDR 8.26 = 1657.00."""
+    """January 2026 gross: level 6 1625.41 + EPA 23.33 + EDR 8.26 = 1657.00."""
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year=2026, month=1),

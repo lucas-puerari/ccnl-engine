@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 65 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 77 verified / 31 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -96,6 +96,7 @@ minimo contrattuale. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The travelling bundle had no part-time premium although art. 56 names the parametri I and L (cc. 4, 8 bis, 12, 14): added the 18% supplementary band, the 40% past 30% of the agreed annual hours (cc. 16-17) and the 15% of the elastic clauses (c. 13). |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 64 of the signed consolidated text of 25 September 2025 (p. 90), read on the page image: the maternity top-up of the Sezione prima. | corrected | The travelling bundle had no maternity top-up: a travelling worker on maternity leave got the INPS indemnity alone. Art. 64 c. 1 b) gives the whole retribuzione globale for the first five months and half of it for the sixth, as the staff bundle already modelled.<br>Open: art. 64 imports the criteria of art. 63 A c. 14, which subtract only the part of the indemnity for the normal monthly pay, grossed up by the worker's contributions; the engine subtracts the whole indemnity, with no gross-up. The monthly top-up differs from the text. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 6 (Rider, p. 26) of the signed consolidated text of 25 September 2025, read on the page: the steps of the parametri 110, 116 and 119. | corrected | The rider levels had no step: a rider stated at parametro 110 stayed there. Art. 6: 'Lettera I [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116; Lettera L [...] parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119'. I110 and L110 now pass to 116 after 6 months on the level, L116 to L119 after 9 more. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The EPA of the minimum tables and the apprentice percentage of art. 57. | corrected | The base salary summed the minimo and the EPA, so the apprentice percentage reduced the EPA too; art. 57 c. 8 applies it 'sul minimo contrattuale' and the tables print the EPA apart: the EPA is now an allowance paid whole to the apprentices (maintainer decision of 2026-12-19). |
 
 ## Salary table
 
@@ -103,19 +104,19 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `C3` | Qualifica 3, lettera C (parametro 133.5): driver of the highest qualification | € 2,131.65 | 2027-06-01 |
-| `B3` | Qualifica 3, lettera B (parametro 133): driver | € 2,100.37 | 2027-06-01 |
-| `A3` | Qualifica 3, lettera A (parametro 132.5): driver | € 2,079.11 | 2027-06-01 |
-| `F2` | Qualifica 2, lettera F (parametro 129.5): driver | € 2,017.83 | 2027-06-01 |
-| `E2` | Qualifica 2, lettera E (parametro 129): driver | € 2,016.61 | 2027-06-01 |
-| `D2` | Qualifica 2, lettera D (parametro 128.5): driver | € 2,015.34 | 2027-06-01 |
-| `H1` | Qualifica 1, lettera H (parametro 124.5): driver | € 1,951.23 | 2027-06-01 |
-| `G1` | Qualifica 1, lettera G (parametro 124): driver | € 1,938.72 | 2027-06-01 |
-| `L119` | Lettera L, parametro 119: rider on a moped or motorcycle, after further 9 months | € 1,821.92 | 2027-06-01 |
-| `L116` | Lettera L, parametro 116: rider on a moped or motorcycle, after 6 months | € 1,777.23 | 2027-06-01 |
-| `I116` | Lettera I, parametro 116: rider on a bicycle, after 6 months | € 1,757.24 | 2027-06-01 |
-| `L110` | Lettera L, parametro 110: rider on a moped or motorcycle, first 6 months | € 1,687.91 | 2027-06-01 |
-| `I110` | Lettera I, parametro 110: rider on a bicycle, first 6 months | € 1,667.91 | 2027-06-01 |
+| `C3` | Qualifica 3, lettera C (parametro 133.5): driver of the highest qualification | € 1,981.65 | 2027-06-01 |
+| `B3` | Qualifica 3, lettera B (parametro 133): driver | € 1,980.37 | 2027-06-01 |
+| `A3` | Qualifica 3, lettera A (parametro 132.5): driver | € 1,979.11 | 2027-06-01 |
+| `F2` | Qualifica 2, lettera F (parametro 129.5): driver | € 1,927.83 | 2027-06-01 |
+| `E2` | Qualifica 2, lettera E (parametro 129): driver | € 1,926.61 | 2027-06-01 |
+| `D2` | Qualifica 2, lettera D (parametro 128.5): driver | € 1,925.34 | 2027-06-01 |
+| `H1` | Qualifica 1, lettera H (parametro 124.5): driver | € 1,866.23 | 2027-06-01 |
+| `G1` | Qualifica 1, lettera G (parametro 124): driver | € 1,858.72 | 2027-06-01 |
+| `L119` | Lettera L, parametro 119: rider on a moped or motorcycle, after further 9 months | € 1,771.92 | 2027-06-01 |
+| `L116` | Lettera L, parametro 116: rider on a moped or motorcycle, after 6 months | € 1,727.23 | 2027-06-01 |
+| `I116` | Lettera I, parametro 116: rider on a bicycle, after 6 months | € 1,727.24 | 2027-06-01 |
+| `L110` | Lettera L, parametro 110: rider on a moped or motorcycle, first 6 months | € 1,637.91 | 2027-06-01 |
+| `I110` | Lettera I, parametro 110: rider on a bicycle, first 6 months | € 1,637.91 | 2027-06-01 |
 
 ## Seniority increments
 
@@ -335,7 +336,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     RIDER PARAMETERS: letter I starts at parametro 110 and moves to 116 after 6 months; letter L starts at 110, moves to 116 after 6 months and to 119 after further 9 months (art. 2, p. 26). Each parametro is a level (I110, I116, L110, L116, L119): the request names the parametro reached, the engine does not move the worker.
     
-    TRANCHES: four tranches: 1.1.2025, 1.1.2026, 1.1.2027 (EPA), 1.6.2027 (minimo and EPA), +260.00 at B3 in all (140 minimo, 120 EPA, p. 82). base_salary is minimo plus EPA.
+    TRANCHES: four tranches: 1.1.2025, 1.1.2026, 1.1.2027 (EPA), 1.6.2027 (minimo and EPA), +260.00 at B3 in all (140 minimo, 120 EPA, p. 82). base_salary is the minimo, the EPA the allowance EPA.
     
     SENIORITY INCREMENTS: biennial, at most 5 bienni, amounts of the travelling column of art. 17 c. 2 (p. 41).
     
@@ -353,7 +354,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     ADDITIONAL MONTHS: 14 (tredicesima Art. 18 + quattordicesima Art. 19 consolidated text September 2025).
     
-    EPA: Elemento Professionale d'Area, a component introduced by the 6.12.2024 renewal. Included in base_salary values from 1.1.2025. Not shown separately because it forms an integral part of the minimum pay (it affects all contractual and statutory entitlements) — see Confetra circ283-2024.
+    EPA: Elemento Professionale d'Area, a component introduced by the 6.12.2024 renewal, from 1.1.2025. The bundle keeps it as the allowance EPA, apart from base_salary: Confetra circ. 283/2024 calls it an integral part of the minimum pay, which the allowance honours (it enters the extra months, the TFR, the absences and the hourly pay), but art. 57 c. 8 applies the apprentice percentage to the minimo contrattuale alone, so the apprentice is paid the EPA whole (maintainer decision of 2026-12-19).
     
     INPS: meta.inps_sectors lists industria (contribution/2026/industria.json) and terziario (contribution/2026/terziario.json); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)
     

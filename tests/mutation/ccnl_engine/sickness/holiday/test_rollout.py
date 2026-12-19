@@ -51,7 +51,7 @@ def _may(
 def test_logistica_holiday_is_not_topped_up_outside_its_section() -> None:
     """Art. 71 c. 5 is of the ex Magazzini Generali employers: no top-up."""
     assert _may("logistica-trasporto-confetra", "4", WorkerCategory.OPERAIO) == {
-        "abs": Decimal("504.61"),
+        "abs": Decimal("504.60"),
         "inps": Decimal("336.37"),
     }
 

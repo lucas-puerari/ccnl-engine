@@ -48,7 +48,7 @@
   "outputs": [
     {
       "output": "base_salary",
-      "value": "2000.37",
+      "value": "1970.37",
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -113,10 +113,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-12-16",
+    "date": "2026-12-19",
     "owner": "maintainer",
-    "review_by": "2027-06-16",
-    "rewritten_because": "first engine values of the logistica-trasporto-confetra packets, on its promotion to production"
+    "review_by": "2027-06-19",
+    "rewritten_because": "Logistica base salary is the minimo alone; the EPA is a fixed allowance paid whole to apprentices (art. 57 c. 8, maintainer decision of 2026-12-19); gross unchanged"
   },
   "versions": {
     "engine": "0.6.0",

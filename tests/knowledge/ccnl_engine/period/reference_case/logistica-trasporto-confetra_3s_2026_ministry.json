@@ -8,8 +8,8 @@
   ],
   "_description": "CCNL Logistica, trasporto merci e spedizione, impiegato of level 3S, January 2026 regular run, permanent, full time, against the labour cost table of the Ministry of Labour (DD 135 of 19 December 2025, personale non viaggiante, impiegati, January 2026).",
   "_notes": [
-    "Table 'Personale non viaggiante - IMPIEGATI (GENNAIO 2026)' (PDF p. 9), column 3S, section 'A-Elementi retributivi annui': 'Retribuzione base 23.644,44' and 'EPA 360,00' a year. The bundle pays the Elemento Professionale d'Area inside the conglobated minimum (it is an integral part of the minimo, Confetra circ. 283/2024): (23.644,44 + 360,00) / 12 = 2000,37.",
-    "Fixed allowances: EDR 120,00 over 12 = 10,00.",
+    "Table 'Personale non viaggiante - IMPIEGATI (GENNAIO 2026)' (PDF p. 9), column 3S, section 'A-Elementi retributivi annui': 'Retribuzione base 23.644,44' and 'EPA 360,00' a year. The bundle pays the Elemento Professionale d'Area as the allowance EPA, apart from the minimo (art. 57 c. 8, maintainer decision of 2026-12-19): base 23.644,44 / 12 = 1970,37, EPA 360,00 / 12 = 30,00.",
+    "Fixed allowances: EPA 360,00 and EDR 120,00 over 12 = 30,00 + 10,00 = 40,00.",
     "Not compared: the three seniority increments ('Aum.period.anzianità (n.3)') the Ministry assumes for its cost, the extra months, INPS 29.44%, INAIL, TFR, Ebilog, Sanilog and complementary pension of sections B to D, averages of the Ministry's own perimeter."
   ],
   "source": {
@@ -32,7 +32,7 @@
     "headcount": 30
   },
   "expected": {
-    "base_salary": "2000.37",
-    "fixed_allowances": "10.00"
+    "base_salary": "1970.37",
+    "fixed_allowances": "40.00"
   }
 }
