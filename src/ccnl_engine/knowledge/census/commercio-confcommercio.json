@@ -2049,9 +2049,11 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[True-expected1]",
         "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
         "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_no_top_up_after_the_180th_day"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_no_top_up_after_the_180th_day",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[whole-year]"
       ],
-      "remediation": "Recheck the linked injury tests against arts. 192-193 when the text changes; after the 180th day the top-up ends, while the extra-month ratei, leave and seniority the text also stops are still accrued by the engine"
+      "remediation": "Recheck the linked injury tests against arts. 192-193 when the text changes; after the 180th day the top-up and the 13th and 14th ratei end. Not modelled: the ferie of the CCNL beyond the four statutory weeks, also excluded by the clause, and seniority, which counts when the employment goes on."
     },
     {
       "id": "workplace_injury_lavoro_agile",
@@ -2109,7 +2111,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
       ],
-      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the ratei and leave after it are still accrued"
+      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the 13th and 14th ratei end with it, the leave after it still accrued"
     }
   ]
 }
