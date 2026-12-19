@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "42fbc43485432386749ef3a1964c41009c0e0afc95b6a46ca37473973e5af761",
+      "source_hash": "7a07e239aad103155db470d69f1d90cb033f161b33ac778591ded454c78b1d60",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -3661,7 +3661,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "eee9863f7eebc6df49782069bd8010050c46d6b49da187607c0e3cfc21a01f4a",
+      "source_hash": "76672a9acc098c0d13549491d83e2129b0825f6f277af2862d100a4ab5ae6e02",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/gas-acqua-utilitalia.json.gz",
