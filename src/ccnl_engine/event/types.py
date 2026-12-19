@@ -45,6 +45,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.standby.inputs import StandbyEvent
+from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
 __all__ = ["WORK_EVENT_TYPES", "WorkEvent"]
 
@@ -80,6 +81,7 @@ WorkEvent = (
     | BoardTakenEvent
     | MealIndennityEvent
     | HardshipWorkEvent
+    | TrainingHoursEvent
 )
 
 #: The classes of :data:`WorkEvent`, for ``isinstance`` checks.
@@ -115,4 +117,5 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     BoardTakenEvent,
     MealIndennityEvent,
     HardshipWorkEvent,
+    TrainingHoursEvent,
 )

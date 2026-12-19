@@ -1,39 +1,39 @@
 """The overtime a seasonal Turismo worker rests at the end of the contract.
 
-CCNL Turismo of 20 February 2010, art. 123 (p. 120): "(1) Le prestazioni
-lavorative straordinarie eccedenti il normale orario di lavoro settimanale
-potranno dare luogo, per i lavoratori stagionali, anziché al trattamento
-economico di cui all'articolo 122, al godimento di riposi compensativi di pari
-durata alla scadenza del contratto a termine che in tal caso deve intendersi
-automaticamente prorogato. [...] (5) Il dipendente che non intenda avvalersi
-di quanto previsto dal presente articolo è tenuto a darne comunicazione
-scritta al datore di lavoro all'atto dell'assunzione."
+Renewal of 18 January 2014, art. 114 bis c. 5 (pp. 15-16; art. 123 of the
+2010 text is abrogated by c. 12, p. 17): "Il contratto individuale potrà
+consentire che la data esatta di scadenza sia determinata tenendo conto di
+eventuali riposi compensativi [...]. In tal caso, in luogo del trattamento di
+cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della
+maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie,
+tredicesima e quattordicesima mensilità, con esclusione del trattamento di
+fine rapporto e di ogni altro istituto di legge e contrattuale."
 
-A level 4 on a seasonal fixed term from 1 June to 30 September 2026 works 10
-overtime hours on 10 July:
+The clause is opt-in by the individual contract.  A level 4 on a seasonal
+fixed term from 1 June to 30 September 2026 works 10 overtime hours on 10
+July:
 
-- rested (``OvertimeEvent.banked``): the month pays nothing for them, EUR 0;
-- the worker who opted out is paid by art. 122 and art. 219 c. 1 (p. 181:
+- rested under the clause (``OvertimeEvent.banked``): the month pays nothing
+  for them, EUR 0;
+- without the clause they are paid by art. 122 and art. 219 c. 1 (p. 181:
   "maggiorata del trenta per cento"), on the hour of art. 151 c. 1 (p. 135:
   "172 per il personale con orario normale di quaranta ore settimanali"):
   1,695.69 / 172 = 9.858662...; x 1.30 x 10 = 128.1626, EUR 128.16;
-- a worker not on a fixed term has no rest of art. 123: banked hours are
-  refused.
+- a worker not on a fixed term has no such rest: banked hours are refused.
 
-The rest extends the term (c. 1, "automaticamente prorogato"): three days of
-rest move the last day from 30 September to Saturday 3 October.  "(3) [...] la
-eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi
-di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le
-giornate risultanti": the October run pays 1,695.69 x 3 / 26 = 195.656, EUR
+Three days of rest move the last day from 30 September to Saturday 3
+October.  The October run pays the days, 1,695.69 x 3 / 26 = 195.656, EUR
 195.66, and settles the 13th on June-September and 3/26 of October,
-1,695.69 x (4 + 3/26) / 12 = 581.531, EUR 581.53, and the 14th (from July)
-1,695.69 x (3 + 3/26) / 12 = 440.227, EUR 440.23.  The ferie of October
-accrue in 26ths too (art. 225 c. 1), 3/26 of a twelfth, paid at the daily
-pay of 1/26 (1,695.69 x 3/26 / 12 = 16.304, EUR 16.30).  "(4) E' comunque
-escluso da tale criterio di computo il trattamento di fine rapporto": read
-for the worker, the TFR keeps its own rule and accrues on the pay of the
-extension: (195.66 + 581.53 + 440.23 + 16.30 + 9.86 of permits) / 13.5 =
-1,243.58 / 13.5 = 92.117, EUR 92.12.
+1,695.69 x (4 + 3/26) / 12 = 581.531, EUR 581.53, the 14th (from July)
+1,695.69 x (3 + 3/26) / 12 = 440.227, EUR 440.23, and the ferie of October,
+26 days x 3/26 / 12 = 0.25 days at 1/26 of the month, EUR 16.30.  "Ogni
+altro istituto" is left out: the permits of art. 111 do not accrue on the
+extension, so no hour of them is settled.  The TFR base leaves out the
+extension: the 195.66 of its days, 3/26 of 4 + 3/26 months of the 13th
+(581.53 x 0.115385 / 4.115385 = 16.30), the same of the 14th (440.23 x
+0.115385 / 3.115385 = 16.30) and the 0.25 days of ferie (16.30):
+195.66 + 581.53 + 440.23 + 16.30 - 244.56 = 989.16, quota 989.16 / 13.5 =
+73.271, EUR 73.27.  The INPS base keeps every euro paid.
 """
 
 from __future__ import annotations
@@ -103,25 +103,25 @@ def _overtime_pay(contract: FixedTerm | Permanent, *, banked: bool) -> Decimal:
 @pytest.mark.parametrize(
     ("banked", "expected"),
     [(True, "0"), (False, "128.16")],
-    ids=["rested", "opted-out"],
+    ids=["rested", "not-agreed"],
 )
 def test_the_rested_overtime_of_a_seasonal_worker_is_not_paid(
     *, banked: bool, expected: str
 ) -> None:
-    """Art. 123 c. 1: the rest of equal length replaces the treatment of art. 122."""
+    """C. 5: the rest at the term replaces the treatment of art. 122."""
     assert _overtime_pay(_SEASONAL, banked=banked) == Decimal(expected)
 
 
 @pytest.mark.census("turismo-federalberghi")
 def test_a_permanent_worker_has_no_seasonal_rest() -> None:
-    """Art. 123 is for the seasonal workers only."""
+    """C. 5 is for the seasonal and fixed-term workers only."""
     with pytest.raises(MissingRuleError, match="bank rule"):
         _overtime_pay(Permanent(), banked=True)
 
 
 @pytest.mark.census("turismo-federalberghi")
 def test_the_rest_extends_the_contract_and_its_ratei_by_26ths() -> None:
-    """Art. 123 c. 3: the days of rest past the term accrue in 26ths."""
+    """C. 5: the extension counts for the ratei alone, not the permits nor the TFR."""
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 10),
@@ -151,10 +151,16 @@ def test_the_rest_extends_the_contract_and_its_ratei_by_26ths() -> None:
         "base_salary_earning": [Decimal("195.66")],
         "extra_month_earning": [Decimal("581.53"), Decimal("440.23")],
     }
-    leave = [i.amount for i in result.pay_items if i.kind == "leave_settlement_item"]
-    assert Decimal("16.30") in leave
+    leave = {
+        i.item_id: i.amount
+        for i in result.pay_items
+        if i.kind == "leave_settlement_item"
+    }
+    assert leave == {"leave_ferie_2026-10-regular": Decimal("16.30")}
     (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
     assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
-        Decimal("1243.58"),
-        Decimal("92.12"),
+        Decimal("989.16"),
+        Decimal("73.27"),
     )
+    (inps,) = result.contribution_breakdown.components[:1]
+    assert inps.base == Decimal(1234)

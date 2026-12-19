@@ -4757,7 +4757,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "bd30a452d916bf39152ace508f145ad89f186a6e8f602f71cd692d943641cdfa",
+    "source_hash": "c1bff10f0f76a6176dad7b9ca00ec85b848c71c5e672583911809b3c62a0fc44",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6434,6 +6434,36 @@
       },
       "reference": "january",
       "payments": 14
+    },
+    "paid_training": {
+      "apprentices_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "72",
+          "section": "Articolo 65 - Modalità di erogazione della formazione aziendale",
+          "quote": "Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro."
+        },
+        "transformation": "The apprentice's training hours outside the shift (TrainingHoursEvent) are paid at the apprentice's hourly base (art. 160), with no premium: ordinary pay, not overtime, out of every limit of the working time.",
+        "note": "Quote read on the OCR of the scan ('tumo' for 'turno').",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-paid-training"
+        }
+      }
     }
   },
   "verification": {
@@ -7225,6 +7255,27 @@
         ],
         "findings": [
           "Art. 127 (PDF p. 100), read on the page text: a seasonal worker's overtime may be rested for an equal time at the term in place of the economic treatment of art. 125, the term extended by it and by the permits not taken; the ratei of ferie, 13th and 14th of the part month go by 26ths of a twelfth, the TFR excluded from that criterion; a written opt-out at hire keeps the pay. The 2024 renewal leaves art. 127 in place (it refers to it from art. 135)."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-paid-training",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The apprentice's training outside the shift, art. 65 c. 3",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.paid_training"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 65 c. 3 (PDF p. 72): training held outside the shift is paid and does not count in the working time; no rate is set: the ordinary hourly pay of the apprentice, no premium."
         ]
       }
     ],

@@ -22,6 +22,7 @@ _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _HIRED = date(2025, 1, 1)
 
 
+@pytest.mark.census("autoscuole-unasca")
 @pytest.mark.parametrize(
     ("level", "cause", "category", "months"),
     [

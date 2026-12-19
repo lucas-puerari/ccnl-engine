@@ -561,6 +561,31 @@
         "findings": [
           "The 180-day calendar-year limit and the 100%, 85%, 100% net target bands were checked with pdftotext against the signed edition. Employer top-up depends on the INPS indemnity being recognised."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-fiaip-una-tantum-texts",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hiring windows of the una tantum in the definitive CCNL text and in the signed ipotesi of 19 May 2025.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          },
+          {
+            "url": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
+            "sha256": "c23e46430f114b6a69a86a03fc461a16c1f417d8cc46c27e044135787fd8aaee"
+          }
+        ],
+        "findings": [
+          "The definitive text (art. 163, p. 98) pays the whole una tantum to a hire before 1 January 2024 and a share by months to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (art. 13, p. 8) says a hire before 1 January 2025 takes the whole amount and a hire from 1 January 2023 to 1 September 2025 a share: the two windows overlap for 2023 and 2024, so the ipotesi cannot be applied as written. The bundle keeps the definitive text, which is internally consistent and is the text the bilateral body publishes as the CCNL."
+        ]
       }
     ]
   },
@@ -2286,7 +2311,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "173975c14d23b693ecf227bcf47628c3e944b72be4035cb27ff6c80faf903d49"
+    "source_hash": "1cd503d0ced085d59d0c19181218f2def2ea14a227c8c1ccfc13460b52cefb95"
   },
   "work_rules": {
     "sickness_rules": {
