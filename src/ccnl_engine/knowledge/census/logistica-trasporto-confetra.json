@@ -1088,11 +1088,15 @@
         "section": "Art. 77"
       },
       "discriminant": "legacy_warehouse_six_plus_six",
-      "rule": "ccnl/logistica-trasporto-confetra:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.legacy_section_sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/legacy_warehouse_six_plus_six per Art. 77 (text 0 p. 95), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[after-twelve-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[first-six-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_section_two_sickness_text.py::test_six_months_whole_six_at_half_then_none[next-six-months-half]"
+      ],
+      "remediation": "Recheck art. 77 cc. 7-8 at the next renewal."
     },
     {
       "id": "sickness_repeated_adjacent_events",

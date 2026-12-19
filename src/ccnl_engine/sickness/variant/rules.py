@@ -17,8 +17,14 @@ if TYPE_CHECKING:
 __all__ = ["with_sickness_in_force", "with_sickness_variant"]
 
 
-def with_sickness_in_force(ccnl: CCNL, period_id: PeriodId) -> CCNL:
+def with_sickness_in_force(
+    ccnl: CCNL, period_id: PeriodId, legacy_section: bool | None = None
+) -> CCNL:
     """Return ``ccnl`` with the sickness rules of the month ``period_id``.
+
+    An employer of the legacy section (``legacy_section`` true) takes the
+    ``legacy_section_sickness_rules`` of the CCNL in place of its
+    ``sickness_rules``, when it has them.
 
     Every rule of the CCNL, general, by category and of the apprentices,
     becomes the one of its dated changes in force on the last day of the
@@ -32,6 +38,10 @@ def with_sickness_in_force(ccnl: CCNL, period_id: PeriodId) -> CCNL:
     work = ccnl.work_rules
     if work is None:
         return ccnl
+    legacy = work.legacy_section_sickness_rules
+    if legacy_section and legacy is not None:
+        work = work.model_copy(update={"sickness_rules": legacy})
+        ccnl = ccnl.model_copy(update={"work_rules": work})
     rules, apprentice = work.sickness_rules, work.apprentice_sickness_rules
     by_category, by_level = (
         work.sickness_rules_by_category,
