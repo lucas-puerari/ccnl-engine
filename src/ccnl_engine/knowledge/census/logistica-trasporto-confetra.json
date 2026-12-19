@@ -1233,9 +1233,12 @@
       "discriminant": "warehouse_sickness_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.holiday",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.sickness_rules.holiday: match all amounts, scope and dates against text 0 p. 93; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_injury_holiday_uses_same_employer_condition",
+        "tests/mutation/ccnl_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-deduction0-insurer0-top_up0]"
+      ],
+      "remediation": "Recheck art. 71 c. 5 (p. 93) and the eligibility of section two (p. 92) at the next renewal."
     },
     {
       "id": "termination_notice_artisan_fixed_term",

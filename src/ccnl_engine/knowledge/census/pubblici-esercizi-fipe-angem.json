@@ -2121,9 +2121,11 @@
       "discriminant": "apprentice_training_paid",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 65 c. 3 (PDF p. 72): 'Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro.' The hours are paid at the ordinary hourly pay (art. 160) without a premium and outside the working time: the engine has no event for paid hours that are not working time (an OvertimeEvent would count them toward the overtime limits and the tourism overtime benefit). Add a paid-training-hours fact or event kind outside the overtime counts, paid at the hourly base of art. 160, and collect a test"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_training_hours_text.py::test_the_training_hours_are_paid_at_the_apprentice_hour"
+      ],
+      "remediation": "Recheck work_rules.paid_training and the linked test against art. 65 c. 3 (PDF p. 72) when the text changes"
     },
     {
       "id": "worker_category_educational_apprentice",

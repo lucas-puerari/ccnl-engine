@@ -56,6 +56,7 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
     SicknessEpisode,
     StandbyEvent,
+    TrainingHoursEvent,
     WorkInjuryEvent,
 )
 from ccnl_engine.ledger.models import AccountKind
@@ -352,6 +353,7 @@ _FACTS_ONLY = frozenset({
     BoardLodgingEvent,
     MealIndennityEvent,
     HardshipWorkEvent,
+    TrainingHoursEvent,
 })
 
 

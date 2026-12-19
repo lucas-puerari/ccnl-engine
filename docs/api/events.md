@@ -41,6 +41,8 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.HardshipWorkEvent
 
+::: ccnl_engine.events.TrainingHoursEvent
+
 ::: ccnl_engine.events.MealIndennityEvent
 
 ::: ccnl_engine.events.NightShiftEvent

@@ -1,18 +1,18 @@
 """The contractual funds of a run: the shares, or the element instead.
 
-For every fund of the CCNL that covers the worker
-(:class:`~ccnl_engine.fund.health.models.ContractualFund`): a fund owed with
-no alternative is paid; for a fund with an elemento distinto, or one way of a
-group, the employer states whether it pays it (``EmployerProfile.
-contractual_funds``).  A fund paid posts the employer share as a cost, with
-the INPS solidarity contribution, and withholds the worker share, out of the
-IRPEF base for a health fund, the INPS base taking the ``inps_base_share`` of
-both less the worker share (rounded once on the total of the funds); a fund
-not paid owes its elemento distinto, an earning in the INPS and IRPEF bases
-(and the TFR base when the CCNL says so).  Shares are per capita (one in
-percent follows the minimo of the run); the element is pay, following the
-minimo unless owed in full.  Unstated choices are a missing fact: the owed
-funds are posted, the others are not, and the run is not payable.
+For every fund of the CCNL that covers the worker (:class:`~ccnl_engine.
+fund.health.models.ContractualFund`): a fund owed with no alternative is
+paid; for a fund with an elemento distinto, or one way of a group, the
+employer states whether it pays it (``EmployerProfile.contractual_funds``).
+A fund paid posts the employer share as a cost, with the INPS solidarity
+contribution, and withholds the worker share (with the months a fixed term
+bears whole at its end), out of the IRPEF base for a health fund, the INPS
+base taking the ``inps_base_share`` of both less the worker share (rounded
+once on the total of the funds); a fund not paid owes its elemento
+distinto, an earning in the INPS and IRPEF bases (and the TFR base when the
+CCNL says so).  Shares are per capita (one in percent follows the minimo);
+the element is pay, following the minimo unless owed in full.  Unstated
+choices are a missing fact: the owed funds are posted, the others are not.
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ from ccnl_engine.fund.health.default import (
     unknown_issue,
 )
 from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
+from ccnl_engine.fund.health.fixed_term.rules import idle_months
 from ccnl_engine.fund.health.rules import (
     cassa_edile_inps_delta,
     excluded,
@@ -119,8 +120,7 @@ def _a_choice(fund: ContractualFund) -> bool:
     """Whether the employer chooses between ``fund`` and something else.
 
     A fund with an elemento distinto, its own or another fund's, or one way
-    of a group, is a choice the employer states; a fund the CCNL owes with
-    no alternative is paid whatever the employer states.
+    of a group, is a choice; a fund owed with no alternative is paid.
 
     Returns:
         True when the fund needs ``EmployerProfile.contractual_funds``.
@@ -189,8 +189,8 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
     """Whether ``fund`` covers the worker on this run.
 
     Returns:
-        True when the category, the level and the contract type are covered
-        and the fund or its element is due on the kind of run.
+        True when the category, level and contract are covered and the fund
+        or its element is due on the kind of run.
     """
     if fund.categories is not None and ctx.worker_category not in fund.categories:
         return False
@@ -217,9 +217,8 @@ def _monthly(
 
     Returns:
         The fixed amount, scaled like the minimo when ``scaled``, plus the
-        rate of the minimo and of the allowances the fund names in
-        ``rate_allowances`` (or of the whole pay: ``rate_base``), to the cent;
-        zero for no amount.
+        rate of the minimo and the ``rate_allowances`` (or of the whole pay:
+        ``rate_base``), to the cent; zero for no amount.
     """
     if amount is None:
         return _ZERO
@@ -247,6 +246,8 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     employee = _monthly(ctx, fund, employee_share or fund.employee, share=share)
     if ctx.proration.idle:  # owed for the month, no pay to withhold the share
         employee = _ZERO
+    if months := idle_months(fund, ctx):  # a fixed term bears the months left whole
+        employee += months * (employer + _monthly(ctx, fund, fund.employee))
     solidarity = money(employer * fund.solidarity_rate)
     if fund.welfare:
         return _welfare(ctx, fund, employer)

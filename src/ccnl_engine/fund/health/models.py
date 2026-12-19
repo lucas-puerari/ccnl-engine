@@ -20,6 +20,7 @@ from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
+from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -90,11 +91,13 @@ class ContractualFund(BaseModel):
         apprentices_permanent: Whether an apprentice counts as permanent for
             ``permanent_only``, when the CCNL calls apprenticeship a contract
             "a tempo indeterminato" (Cooperative sociali art. 28).
+        fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
+            request (``Employment.fund_opt_ins``); ``None`` for none.
         fixed_term_only: Whether only fixed-term workers are covered, when
             the CCNL sets them a rate of their own (Operai agricoli art. 7:
             EBAN 0.60% for the operai a tempo determinato).
-        minimum_fixed_term_months: Months a fixed term must reach to be
-            covered, when its end is stated (FASDA: "almeno pari a 12 mesi").
+        minimum_fixed_term_months: Months a stated fixed term must reach to
+            be covered (FASDA: "almeno pari a 12 mesi").
         fixed_term_months_in_year: Whether ``minimum_fixed_term_months``
             counts only the months of the fixed term within the calendar
             year of the run (Alimentari art. 74 quater: FASA for the fixed
@@ -105,10 +108,9 @@ class ContractualFund(BaseModel):
             di prova (``EmploymentPeriod.probation_until``) is not covered.
         provinces: Work provinces the fund covers alone, ISO 3166-2:IT codes
             (Commercio, Sanimpresa: Lazio); ``None`` for every province.
-        group: Funds that are alternative ways to meet the same obligation
-            (e.g. the EBM contribution of a firm with or without an internal
-            RLS) share a group: the employer names the one it pays; naming
-            none owes the element of the first fund of the group once.
+        group: Funds that are alternative ways to meet one obligation (the
+            EBM contribution of a firm with or without an internal RLS): the
+            employer names the one it pays; none owes the first's element.
         rate_allowances: Codes of the fixed allowances of the level a rate
             reads besides the base salary: the contingenza of a CCNL whose
             table lists it apart from the paga base (Commercio Art. 23,
@@ -119,8 +121,7 @@ class ContractualFund(BaseModel):
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
-        reduced_up_to_weekly_hours: Weekly hours up to which the reduced
-            shares apply.
+        reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
         reduced_employee: Worker share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one
@@ -138,10 +139,9 @@ class ContractualFund(BaseModel):
             named once the employer states them (Sanedil: posted at its
             national rate unless the employer's Cassa Edile collects it).
         minimum_hours: Hours a month a rate is read on at least, for a
-            worker paid by the hour: the base is the full-time hourly base
-            of the named elements times the paid hours or this floor
-            (Sanedil: "da versare su un minimo di 120 ore"); ``None`` for
-            no floor.
+            worker paid by the hour: the full-time hourly base of the named
+            elements times the paid hours or this floor (Sanedil: "da
+            versare su un minimo di 120 ore"); ``None`` for no floor.
         alternative: Elemento distinto the worker is owed when the employer
             does not pay the fund, ``None`` when the CCNL grants none.
         alternative_in: Code of the fund whose element also stands for this
@@ -160,16 +160,14 @@ class ContractualFund(BaseModel):
         charged_in_month: Month of the year the yearly amounts are charged
             whole, by year (a value 1-12 from each ``valid_from``); ``None``
             charges them a twelfth a month.
-        charged_in_months: Months of the year the yearly amounts are
-            charged in equal instalments (FIA, impiegati agricoli art. 42:
-            January and June); empty charges them as ``charged_in_month``
-            says.
+        charged_in_months: Months the yearly amounts are charged in equal
+            instalments (FIA, impiegati agricoli art. 42: January and June);
+            empty charges them as ``charged_in_month`` says.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, as many
             twelfths as the months left after it and no instalment of that
             year, and one dismissed owes in the month of leaving the
-            instalments not yet charged (FIA regulation 2025 arts. 6, 11,
-            15).
+            instalments not yet charged (FIA regulation 2025 arts. 6, 11, 15).
         enrolment_fee: Quota una tantum at the enrolment (``enrolment.rules``).
         welfare: Whether the employer amount is a welfare benefit made
             available to the worker (goods and services, outside the pay)
@@ -192,6 +190,7 @@ class ContractualFund(BaseModel):
     levels: frozenset[str] | None = None
     permanent_only: bool = False
     apprentices_permanent: bool = False
+    fixed_term_opt_in: FixedTermOptIn | None = None
     fixed_term_only: bool = False
     minimum_fixed_term_months: int | None = Field(default=None, ge=1)
     fixed_term_months_in_year: bool = False

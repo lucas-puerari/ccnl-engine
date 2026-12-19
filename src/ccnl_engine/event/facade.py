@@ -61,6 +61,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
+from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 
 __all__ = [
     "WORK_EVENT_TYPES",
@@ -100,6 +101,7 @@ __all__ = [
     "StandbyEvent",
     "StandbyKind",
     "TerminationTFREvent",
+    "TrainingHoursEvent",
     "TravelAllowanceEvent",
     "WelfareEvent",
     "WorkEvent",

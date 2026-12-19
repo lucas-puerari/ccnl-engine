@@ -118,8 +118,8 @@ class Employment:
             undetermined contribution and a ``missing_fact`` blocker.
         sector: Private or public sector of the employment, for the regimes restricted
             to one sector.  ``None`` means not known: those regimes are then ``unknown``
-            and the result provisional.  It is not derived from the CCNL: a public
-            employer may apply a private CCNL.
+            and the result provisional; not derived from the CCNL (a public employer
+            may apply a private one).
         pension_fund: Enrolment in a complementary pension fund of the CCNL, or
             :class:`~ccnl_engine.pension_fund.inputs.NoPensionFund` to state that the
             worker is not enrolled: no fund contribution is computed, and on a CCNL that
@@ -127,9 +127,8 @@ class Employment:
             ``not_enrolled``.  ``None`` means not known: on every CCNL but domestic
             work the contributions are undetermined, with a ``missing_fact`` blocker.
         tfr_fund: TFR fund at 31 December of the year before the run, the base of the
-            revaluation at 31 December (art. 2120 c. 4 c.c.). ``None`` means not known:
-            the December run then has a ``missing_fact`` blocker, unless the employment
-            starts in the year of the run (no fund to revalue).
+            revaluation (art. 2120 c. 4 c.c.). ``None`` means not known: the December
+            run has a ``missing_fact`` blocker, unless the employment starts that year.
         tfr_treasury_fund: Whether the TFR not paid to a pension fund is paid to the
             Fondo Tesoreria INPS (L. 296/2006 art. 1 c. 756): the employer is obliged by
             its size and the worker is not excluded (DM 30 gennaio 2007 art. 1 cc. 5-8).
@@ -149,16 +148,17 @@ class Employment:
             (unknown; zero after December 2020 hires) gives an enrolled run, or a run
             paying the tredicesima, on that CCNL a ``missing_fact`` blocker.
         public_end_of_service: End-of-service regime of a public employee (TFS, TFR at
-            INPS or TFR at the employer), which sets the contributions to INPS Gestione
-            Dipendenti Pubblici and whether the run accrues the TFR.  ``None`` (unknown)
+            INPS or at the employer): the INPS Gestione Dipendenti Pubblici
+            contributions and whether the run accrues the TFR.  ``None`` (unknown)
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay above the CCNL minimum, each with its code.
         personal_withholdings: Garnishments and salary assignments notified.
-        union_dues_from: First month of the union delegation the worker signed:
-            the runs from it withhold the union dues of the CCNL.  ``None``: no
-            delegation.
-        fund_opt_ins: Funds whose optional worker share the worker pays (FASA,
-            FIA unless waived in writing); empty for none, ``None`` unknown.
+        union_dues_from: First month of the union delegation the worker signed, from
+            which the runs withhold the CCNL union dues; ``None``: no delegation.
+        fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
+            unless waived, FAST of a fixed term); empty none, ``None`` unknown.
+        elastic_clause_allowance: Yearly allowance agreed in place of the
+            clause premiums (Turismo art. 76 c. 2); ``None`` for none.
         tax_returns: The 730-4 statements the payslips settle.
         service_lodging: The lodging the worker is bound to live in, for its
             TFR and fringe values (Portieri art. 119); ``None`` not stated.
@@ -213,6 +213,7 @@ class Employment:
     type_b_disadvantaged: bool | None = None
     type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
+    elastic_clause_allowance: Decimal | None = None
     service_lodging: ServiceLodging | None = None
     impatriati: ImpatriatiRegime | None = None
 
@@ -263,6 +264,7 @@ class Employment:
             "una_tantum_reduced_months",
             "prior_extra_month_amount",
             "erc_amount",
+            "elastic_clause_allowance",
         ):
             require_decimal(
                 getattr(self, name),

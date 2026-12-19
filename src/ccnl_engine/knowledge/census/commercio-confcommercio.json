@@ -32,9 +32,14 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:absence",
       "calculation": "absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 7; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 22 for operatori vendita and add its scenario"
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV1-1-66.12]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV1-10-661.20]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-1-58.58]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-10-585.82]"
+      ],
+      "remediation": "Protocol 1 art. 7 a) (PDF pp. 494-495) and art. 22 point 4 (PDF p. 504) are tested: an unjustified absence, and a suspension of up to ten days, deduct one 26th of the monthly pay of the operatore (fisso, contingenza and third element) a day, as art. 239. Open: the fines, 'multa non eccedente un importo pari al 10%' of the daily pay (art. 7 a) and 'multa in misura non eccedente l'importo di mezza giornata di retribuzione' (art. 22 point 3), both destined to the INPS pension fund: maxima the employer sets case by case with no input yet, waiting for the same maintainer decision on their treatment as the fine of art. 242 (row absence_all). Art. 7 b) (dismissal past three days) owes no amount"
     },
     {
       "id": "assistance_contribution_all",
@@ -336,7 +341,7 @@
       "calculation": "company_supplement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 27 for operatori vendita and add its scenario"
+      "remediation": "Protocol 1 art. 27 (PDF p. 510): in the firms 'che occupano oltre sette Operatori di Vendita' a premio aziendale 'nella misura del 10% dei minimi garantiti previsti dall'art. 38 CCNL 5 marzo 1975', absorbable by advances and elements declared absorbable. The 2026 text does not print the minimi of art. 38 of the CCNL Viaggiatori e Piazzisti of 5 March 1975 (lire amounts of 1975, the only base of the 10%), and the engine has no count of the operatori di vendita of the employer (EmployerProfile.headcount counts every employee). Remediation: source the table of art. 38 of the CCNL of 5 March 1975 (and its euro conversion), then model the premio as a fixed monthly element of OV1 and OV2 gated by a new optional employer fact, the number of operatori di vendita (None: missing-fact blocker)"
     },
     {
       "id": "contract_renewal_arrears_all",
@@ -576,11 +581,15 @@
         "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5 (PDF p. 528)"
       },
       "discriminant": "the agenti immobiliari clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:leave",
+      "rule": "ccnl/commercio-confcommercio:work_rules.subsector_rules",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_another_employer_has_no_flexibility_permits",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_hours_left_are_paid_as_overtime_six_months_later",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_weeks_of_a_fimaa_agency"
+      ],
+      "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes a week over the contractual hours; point 2, up to 48: 70 minutes), the engine by the hours of the week, as no input states the regime: a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70. Remediation: an employer option naming the regime (EmployerProfile.options), unstated paying the 70 minutes of point 2 with a notice"
     },
     {
       "id": "leave_agenzie_scommesse",
@@ -591,11 +600,14 @@
         "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 (PDF p. 513)"
       },
       "discriminant": "the agenzie scommesse clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:leave",
+      "rule": "ccnl/commercio-confcommercio:work_rules.hire_cohorts",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_betting_leave_text.py::test_the_thirty_days_of_the_workers_hired_before_2000[hired-1999]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_betting_leave_text.py::test_the_thirty_days_of_the_workers_hired_before_2000[hired-2000]"
+      ],
+      "remediation": "Recheck the linked tests against protocol 2 art. 5 when the text changes. Thirty days go to every worker of the cohort (the clause keeps them to those who 'già usufruivano' of thirty days in 1999, a fact no input carries: worker-favourable reading). The permits of art. 4 are those of the CCNL; its assegno ad personam is the row special_supplement_agenzie_scommesse"
     },
     {
       "id": "leave_all",
@@ -992,7 +1004,7 @@
       "calculation": "pension_fund_contribution",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Allegato 10 for aderenti fondo and add its scenario"
+      "remediation": "Allegato 10 (PDF pp. 317-319), the founding protocol of Fon.Te. of 29 November 1996: its rates (0.55% each side) are superseded by art. 109 (1.55% employer, 0.55% worker minimum, row pension_fund_contribution_all, tested); the share of the TFR (50% for the workers already hired, 100% for the new ones) is the caller's PensionFundEnrolment.tfr_share. Open: point 4, 'un versamento al momento dell'adesione al Fondo a titolo di iscrizione, pari a lire 30.000 di cui 7.000 a carico del dipendente' (15.49 EUR, 3.62 of the worker, 11.88 of the employer): the engine has no enrolment fee of a pension fund (only of the health funds, at hiring) and no date of the enrolment in the fund. Remediation: an enrolment fee of the employer_funds entry with its worker share, charged in the month of a new optional PensionFundEnrolment.enrolled_on (None: missing-fact blocker in the month the fee could fall)"
     },
     {
       "id": "pension_fund_contribution_all",
@@ -1040,11 +1052,17 @@
         "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 6 (PDF p. 514)"
       },
       "discriminant": "the agenzie scommesse clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:seniority",
+      "rule": "ccnl/commercio-confcommercio:work_rules.hire_cohorts",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 6 for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_betting_seniority_text.py::test_the_increments_of_art_6[cohort-level-1]",
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_betting_seniority_text.py::test_the_increments_of_art_6[cohort-level-5]",
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_betting_seniority_text.py::test_the_increments_of_art_6[cohort-level-6]",
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_betting_seniority_text.py::test_the_increments_of_art_6[from-2000-level-1]",
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_betting_seniority_text.py::test_the_increments_of_art_6[from-2000-level-5]"
+      ],
+      "remediation": "Recheck the linked tests against protocol 2 art. 6 when the text changes. The increments matured before 30 September 1998 (5% of the minimo and contingenza of the level at the time, a hire before 1 October 1996) are not printed in the text: the caller states them as SeniorityFact.earned"
     },
     {
       "id": "seniority_all",
@@ -1109,11 +1127,14 @@
         "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 9 (PDF p. 515)"
       },
       "discriminant": "the agenzie scommesse clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:sickness",
+      "rule": "ccnl/commercio-confcommercio:work_rules.hire_cohorts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 9 for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_ten_months_of_art_9[hired-1999]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_ten_months_of_art_9[hired-2000]"
+      ],
+      "remediation": "Recheck the linked tests against protocol 2 art. 9 when the text changes. Ten months read as 304 calendar days counted over the calendar year, as art. 190 counts the general comporto; the ten years of service hold for the whole cohort from 2010"
     },
     {
       "id": "sickness_all",
@@ -1239,11 +1260,19 @@
         "section": "Allegato 4 (PDF p. 289)"
       },
       "discriminant": "the trieste gorizia clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:sickness",
+      "rule": "ccnl/commercio-confcommercio:work_rules.hire_cohorts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Allegato 4 for trieste gorizia and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_a_serious_illness_keeps_the_sixty_days_of_art_197[gorizia-1966]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_a_serious_illness_keeps_the_sixty_days_of_art_197[trieste-1966]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[gorizia-1966]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[gorizia-1976]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[trieste-1966]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[trieste-1977]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[udine]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 4 when the text changes. '100% della retribuzione' read on the gross pay (worker-favourable against the net of art. 191); the 181st to 270th day of point 3 counted on the illness, a later illness of the same year starting again at 100%. A documented serious illness keeps the 100% of days 181 to 240 of art. 197 in both cohorts"
     },
     {
       "id": "special_supplement_agenzie_scommesse",
@@ -1701,7 +1730,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model the transfer diaria of art. 10 (10 or 20 days plus one per child) and the 2/5 indemnity for the days not travelled of art. 11; the diaria fissa itself is the caller's (agreed_levels)"
+      "remediation": "Protocol 1 art. 10 (PDF pp. 495-496): to an operatore transferred by the employer 'la diaria per giorni 10' if single or without dependants living with him, 'per giorni 20 oltre un giorno per ogni figlio a carico' with a family; art. 11 (PDF p. 496): for the days not travelled of the period agreed in the hiring letter 'una indennità [...] nella misura di 2/5 della diaria'. The diaria fissa is agreed individually (work_rules.travel_allowance.agreed_levels), so the amount is the caller's TravelAllowanceEvent.daily_amount. Not modelled: (1) the transfer diaria is an indennità di trasferimento, income for 50% within an annual cap of 1,549.37 EUR (4,648.11 abroad) for the first year (art. 51 c. 7 TUIR), not the daily cap of art. 51 c. 5 that TravelAllowanceEvent applies, and the engine has no relocation allowance; the same gap leaves open the transfer diaria of art. 186 (row travel_allowance_all); (2) the 2/5 of art. 11 is pay for days the worker is not away, fully taxable, and needs the days not travelled of the year, a fact no input carries. Remediation: a relocation allowance event with the art. 51 c. 7 TUIR treatment, the days of art. 10 from the dependent children of the family facts, and an optional count of the days not travelled (None: missing-fact blocker). Defect noted, not fixed: art. 11 makes 50% of the diaria fissa 'parte integrante della retribuzione' for the istituti riflessi (norma di interpretazione autentica, PDF p. 497), and no input carries it into the ferie, the extra months or the TFR base (TravelAllowanceEvent.tfr_base offers none, whole or above_exempt)"
     },
     {
       "id": "travel_allowance_quadri",
