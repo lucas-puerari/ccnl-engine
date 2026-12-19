@@ -1624,11 +1624,14 @@
         "section": "Art. 15"
       },
       "discriminant": "azienda_2_3",
-      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.employer_funds[PREVIDENZA_COOPERATIVA]",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/azienda_2_3 from Art. 15 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[july-2026]",
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[march-2026]"
+      ],
+      "remediation": "Recheck art. 15 at the next renewal."
     },
     {
       "id": "pension_fund_lavoratore_1_2",
@@ -1639,11 +1642,14 @@
         "section": "Art. 15"
       },
       "discriminant": "lavoratore_1_2",
-      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.employer_funds[PREVIDENZA_COOPERATIVA]",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/lavoratore_1_2 from Art. 15 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[july-2026]",
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[march-2026]"
+      ],
+      "remediation": "Recheck art. 15 at the next renewal."
     },
     {
       "id": "pension_fund_under_35_50",
