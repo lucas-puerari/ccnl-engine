@@ -79,6 +79,30 @@ class TravelAllowanceCaps(BaseModel):
     both: Decimal = Field(gt=Decimal(0))
 
 
+class RelocationRules(BaseModel):
+    """Exempt part of a transfer allowance (indennità di trasferimento).
+
+    Art. 51 c. 7 TUIR: the allowances of a transfer of the place of work,
+    those of first settlement and their equivalents, are not income for
+    :attr:`share` of their amount, up to a yearly total of :attr:`italy`
+    (:attr:`abroad` for a transfer abroad or from abroad), for the first
+    year of the transfer only.
+
+    Attributes:
+        share: Share of the allowance left out of the income.
+        italy: Yearly exempt total of a transfer within Italy.
+        abroad: Yearly exempt total of a transfer abroad or from abroad.
+        provenance: Source and status of the amounts.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
+    italy: Decimal = Field(gt=Decimal(0))
+    abroad: Decimal = Field(gt=Decimal(0))
+    provenance: RuleProvenance | None = None
+
+
 class TravelAllowanceRules(BaseModel):
     """Exempt part of the travel allowance (indennità di trasferta).
 
@@ -91,6 +115,8 @@ class TravelAllowanceRules(BaseModel):
     Attributes:
         italy: Daily caps of a trasferta in Italy.
         abroad: Daily caps of a trasferta abroad.
+        relocation: Exempt part of a transfer allowance; ``None`` when the
+            year states none.
         ruleset: Ruleset the caps belong to.
         provenance: Source and status of the caps.
     """
@@ -99,6 +125,7 @@ class TravelAllowanceRules(BaseModel):
 
     italy: TravelAllowanceCaps
     abroad: TravelAllowanceCaps
+    relocation: RelocationRules | None = None
     ruleset: RulesetIdentity | None = None
     provenance: RuleProvenance | None = None
 

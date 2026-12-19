@@ -98,3 +98,26 @@ def test_the_diaria_of_art_183_and_its_discounts(
     amount, _ = _daily("4", **changes)
 
     assert amount == Decimal(daily)
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("changes", "daily"),
+    [
+        ({}, "137.05"),
+        ({"dependants": 1, "dependent_children": 2}, "438.56"),
+        ({"dependent_children": 1, "overnight": False}, "146.19"),
+    ],
+    ids=["not-capofamiglia", "capofamiglia", "child-no-night"],
+)
+def test_the_transfer_diaria_of_art_186(changes: dict[str, object], daily: str) -> None:
+    """Art. 186 (PDF p. 204): a diaria each, three fifths for a child.
+
+    "una diaria nella misura fissata per il personale in missione temporanea,
+    per sé e per ciascun convivente a carico; per i figli conviventi a carico
+    la diaria è ridotta a tre quinti": 137.05 x 2 + 82.23 x 2 = 438.56;
+    without the night 91.37 + 54.82 = 146.19.
+    """
+    amount, _ = _daily("4", relocation=True, **changes)
+
+    assert amount == Decimal(daily)
