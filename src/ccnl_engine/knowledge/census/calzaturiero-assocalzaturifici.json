@@ -1220,9 +1220,13 @@
       "discriminant": "impiegati six months full then half; l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
       "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.sickness_rules.tiers — l’impiegato non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa,",
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 107 impiegati_six_months_full_then_half (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[july]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[december]",
+        "tests/knowledge/ccnl_engine/sickness/test_calzaturiero_impiegati_sickness_text.py::test_six_months_full_then_half[past-month-six]"
+      ],
+      "remediation": "Art. 108 (CCNL 2013, PDF p. 158): 'l'intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa' past the sixth month, tested month by month over an illness of 200 days without INPS indemnity. Recheck when the text changes."
     },
     {
       "id": "sickness_intermedi_impiegati_cig_suspension_vs_reduction",
@@ -1252,7 +1256,7 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add a focused calzaturiero-assocalzaturifici pytest case exercising Art. 97 intermedi_six_months_full_then_half (including the quoted threshold/rate); check the bundle value and engine selection against the signed clause."
+      "remediation": "Art. 98 Parte intermedi (CCNL 2013, PDF p. 138) has the words of the impiegati (six months whole, then half), 'con deduzione di quanto comunque percepito [...] da parte degli istituti previdenziali' and with the employer's integration 'al netto'. The intermedi draw the INPS indemnity like the operai, so the impiegati test (no INPS, gross) does not cover them, and WorkerCategory has no intermedio: a caller stating impiegato gets the gross target, operaio the art. 86 schedule. Remediation: the intermedio category (engine gap of the industrial CCNLs) with its own sickness rules, net target and INPS deduction."
     },
     {
       "id": "sickness_missed_check_forfeiture",
