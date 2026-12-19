@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 52 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 53 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026. | corrected | Confirmed: tax_sector agricoltura with the CISOA 1.50% in the operaio and the apprentice rates; the associazioni allevatori are aggregated to the agricoltura with the CISOA (manual PDF p. 38) and circ. 1/2023 (pp. 3, 5) makes the CISOA due on the apprentices of the imprese agricole.<br>Corrected: the apprentice note no longer says both that no source settles the CISOA and that the CISOA is sourced. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice of art. 36 and 37, proposed by a separate model from the signed text and checked on its pages. | corrected | Art. 36 table, the cohort reduction, the halving for a resignation and the start from the middle or end of a month read on PDF pp. 39-40; the renewal of 12 December 2024 (Annex 2, pp. 62-63) changes pay only. Encoded: 48 bands over 13 levels. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 15 of the signed CCNL of 14 November 2023 (p. 21), the four overtime rates. | corrected | The night holiday overtime was 65%; the signed text says 'festivo notturno – 70%'. The day, holiday and night rates (30%, 50%, 50%) match and now cite the signed text instead of a press note. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 21 of the signed CCNL of 14 November 2023 (pp. 25-26), the ferie of the six- and five-day week and their accrual in twelfths. | corrected | The bundle held 26 days for every worker; art. 21 gives 30 with the six-day week. The five-day 26 stays the default.<br>The ferie had no accrual: the engine kept no balance. Art. 21 (p. 26) accrues them in twelfths, a month over 15 days counting whole. |
 
 ## Salary table
 

@@ -11,11 +11,14 @@
         "section": "Art. 21"
       },
       "discriminant": "five_six_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.leave_rules has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_aia_ferie_text.py::test_the_ferie_of_the_week[six-days]"
+      ],
+      "remediation": "Recheck the 30 and 26 days of art. 21 against the signed text when it changes."
     },
     {
       "id": "annual_leave_solidarity",
