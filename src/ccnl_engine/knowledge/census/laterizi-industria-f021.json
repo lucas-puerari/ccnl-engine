@@ -1139,11 +1139,15 @@
         "section": "Art. 33"
       },
       "discriminant": "life_saving_eight_plus_six",
-      "rule": "ccnl/laterizi-industria-f021:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 33 (per8 mesidi calendario (compresa la carenza) 100% della retribuzione netta;); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-240]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-241]",
+        "tests/knowledge/ccnl_engine/sickness/test_laterizi_serious_sickness_text.py::test_eight_months_full_and_six_half[day-421]"
+      ],
+      "remediation": "Recheck the 8 + 6 months of art. 33 (2025) when the text changes."
     },
     {
       "id": "sickness_operai_six_plus_six",
