@@ -34,6 +34,7 @@ from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 _DAY = date(2026, 3, 10)
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 @pytest.mark.parametrize(("travel", "amount"), [("5", "5.29"), ("0", "0")])
 def test_only_the_hours_of_travel_are_paid(travel: str, amount: str) -> None:
     """10% of the hourly minimo and contingenza for each hour of travel."""

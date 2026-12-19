@@ -1,5 +1,895 @@
 {
   "schema_version": 1,
   "ccnl_id": "occhiali-occhialeria-industria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_cig_operai_80_hours",
+      "institute": "annual_leave",
+      "variant": "cig_operai_80_hours",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 76"
+      },
+      "discriminant": "cig_operai_80_hours",
+      "rule": "ccnl/occhiali-occhialeria-industria:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model CIG 80-hour threshold (72 for 6x6) for monthly leave accrual."
+    },
+    {
+      "id": "annual_leave_impiegati_over_18_years",
+      "institute": "annual_leave",
+      "variant": "impiegati_over_18_years",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 95"
+      },
+      "discriminant": "impiegati_over_18_years",
+      "rule": "ccnl/occhiali-occhialeria-industria:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add impiegati service-duration tiers: 4 weeks, 4 weeks plus one day after 10 years, 5 weeks after 18 years."
+    },
+    {
+      "id": "annual_leave_intermedi",
+      "institute": "annual_leave",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 86"
+      },
+      "discriminant": "intermedi",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a four-week intermedi leave scenario."
+    },
+    {
+      "id": "annual_leave_operai",
+      "institute": "annual_leave",
+      "variant": "operai",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 76"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add an exact operai four-week accrual and pay test."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_ladder",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_ladder",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 24"
+      },
+      "discriminant": "professionalizzante_ladder",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#apprenticeship[*].periods",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/rules/test_occhialeria_ladder.py::test_the_apprentice_is_paid_at_the_level_of_the_period[4S-10-4]"
+      ],
+      "remediation": "Recheck ladder test against the definitive text."
+    },
+    {
+      "id": "apprenticeship_second_level_24_months",
+      "institute": "apprenticeship",
+      "variant": "second_level_24_months",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 24"
+      },
+      "discriminant": "second_level_24_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#apprenticeship[*].periods",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/rules/test_occhialeria_ladder.py::test_the_apprentice_is_paid_at_the_level_of_the_period[2-6-2]"
+      ],
+      "remediation": "Recheck the apprentice second-level exception."
+    },
+    {
+      "id": "base_salary_ern_2026_2027_levels",
+      "institute": "base_salary",
+      "variant": "ern_2026_2027_levels",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "All. 1 Tabelle retributive"
+      },
+      "discriminant": "ern_2026_2027_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Existing catalog test checks only level 4 in March 2026, not all ten 2026–27 tranches. Add exact occhiali ERN period tests and resolve printed May 2027 level 1 EUR 1,661.71 versus bundle EUR 1,661.17."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 44"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Catalog loader test checks the occhiali 173 parameter, but not the contractual hourly-pay calculation; add an exact occhiali monthly-pay/173 calculation test."
+    },
+    {
+      "id": "base_salary_hourly_divisor_six_by_six",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_six_by_six",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 75"
+      },
+      "discriminant": "hourly_divisor_six_by_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.week_divisors[weekly_hours=36]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Existing occhiali test checks selection of the 156 divisor, not actual hourly pay for 6x6 hours under Art. 75; add an exact occhiali 6x6 hourly-pay test."
+    },
+    {
+      "id": "bereavement_leave_expanded_family_2026",
+      "institute": "bereavement_leave",
+      "variant": "expanded_family_2026",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 49"
+      },
+      "discriminant": "expanded_family_2026",
+      "rule": "ccnl/occhiali-occhialeria-industria:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model three paid bereavement days including added 2026 in-laws, children and civil partner; extra three unpaid days."
+    },
+    {
+      "id": "bilateral_funds_employer_euro_monthly",
+      "institute": "bilateral_funds",
+      "variant": "employer_euro_monthly",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 7"
+      },
+      "discriminant": "employer_euro_monthly",
+      "rule": "ccnl/occhiali-occhialeria-industria:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EBO employer contribution of EUR 1 per permanent employee not on probation."
+    },
+    {
+      "id": "board_lodging_remote_worksite_compensation",
+      "institute": "board_lodging",
+      "variant": "remote_worksite_compensation",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 98"
+      },
+      "discriminant": "remote_worksite_compensation",
+      "rule": "ccnl/occhiali-occhialeria-industria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Input worksite-to-town distance, transport availability and negotiated adequate compensation."
+    },
+    {
+      "id": "cash_handling_impiegati_7_percent_ern",
+      "institute": "cash_handling",
+      "variant": "impiegati_7_percent_ern",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 92"
+      },
+      "discriminant": "impiegati_7_percent_ern",
+      "rule": "ccnl/occhiali-occhialeria-industria:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash handling 7% of level ERN for responsible impiegati."
+    },
+    {
+      "id": "clothing_allowance_operai_40_percent",
+      "institute": "clothing_allowance",
+      "variant": "operai_40_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 79"
+      },
+      "discriminant": "operai_40_percent",
+      "rule": "ccnl/occhiali-occhialeria-industria:clothing_allowance",
+      "calculation": "clothing_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 40% of replacement clothing cost when work accelerates wear."
+    },
+    {
+      "id": "damage_deduction_ten_percent_cap",
+      "institute": "damage_deduction",
+      "variant": "ten_percent_cap",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 67"
+      },
+      "discriminant": "ten_percent_cap",
+      "rule": "ccnl/occhiali-occhialeria-industria:damage_deduction",
+      "calculation": "damage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement actual-damage deduction installments with maximum 10% wage reduction."
+    },
+    {
+      "id": "equalisation_element_company_absence_360_eur",
+      "institute": "equalisation_element",
+      "variant": "company_absence_360_eur",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Allegato 2"
+      },
+      "discriminant": "company_absence_360_eur",
+      "rule": "ccnl/occhiali-occhialeria-industria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 360 in December if no company agreement by November; prorate part-time and service; exclude from TFR."
+    },
+    {
+      "id": "function_allowance_quadri_82_64_eur",
+      "institute": "function_allowance",
+      "variant": "quadri_82_64_eur",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 100"
+      },
+      "discriminant": "quadri_82_64_eur",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#levels[Q].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle Q allowance is EUR 82.63, versus contractual EUR 82.64 (61.98 + 20.66); correct the value and add an exact occhiali Q monthly/13th pay test. Existing catalog loader test asserts the mismatching 82.63, so it cannot verify this clause."
+    },
+    {
+      "id": "health_fund_sanimoda_2026_15_eur",
+      "institute": "health_fund",
+      "variant": "sanimoda_2026_15_eur",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 48"
+      },
+      "discriminant": "sanimoda_2026_15_eur",
+      "rule": "ccnl/occhiali-occhialeria-industria:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Contribute EUR 15 monthly x12 in 2026 for qualifying employees; eligibility from six-month fixed-term contract."
+    },
+    {
+      "id": "health_fund_sanimoda_2027_18_eur",
+      "institute": "health_fund",
+      "variant": "sanimoda_2027_18_eur",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 48"
+      },
+      "discriminant": "sanimoda_2027_18_eur",
+      "rule": "ccnl/occhiali-occhialeria-industria:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Increase monthly employer Sanimoda contribution to EUR 18 from January 2027."
+    },
+    {
+      "id": "higher_duties_temporary_level_pay",
+      "institute": "higher_duties",
+      "variant": "temporary_level_pay",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 30"
+      },
+      "discriminant": "temporary_level_pay",
+      "rule": "ccnl/occhiali-occhialeria-industria:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute higher-level wage during actual higher duties and upgrade after six months (including qualifying intermittent periods)."
+    },
+    {
+      "id": "homeworking_expenses_two_percent",
+      "institute": "homeworking_expenses",
+      "variant": "two_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Allegato 10, Art. 5"
+      },
+      "discriminant": "two_percent",
+      "rule": "ccnl/occhiali-occhialeria-industria:homeworking_expenses",
+      "calculation": "homeworking_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 2% expenses for home-worker premises, electricity, accessories."
+    },
+    {
+      "id": "hours_bank_overtime_first_24_and_half_remainder",
+      "institute": "hours_bank",
+      "variant": "overtime_first_24_and_half_remainder",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 39"
+      },
+      "discriminant": "overtime_first_24_and_half_remainder",
+      "rule": "ccnl/occhiali-occhialeria-industria:hours_bank",
+      "calculation": "hours_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 24 overtime hours, 12 supplemental part-time hours, 50% of later hours and paid supplements; monetize unused balances."
+    },
+    {
+      "id": "insurance_disability_previdenza_024_percent",
+      "institute": "insurance_disability",
+      "variant": "previdenza_024_percent",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 47, punto 5"
+      },
+      "discriminant": "previdenza_024_percent",
+      "rule": "ccnl/occhiali-occhialeria-industria:insurance_disability",
+      "calculation": "insurance_disability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer insurance premium 0.24% of ERN for enrolled workers from April 2025, subject to equivalent coverage exemption."
+    },
+    {
+      "id": "long_term_care_sanimoda_2_eur",
+      "institute": "long_term_care",
+      "variant": "sanimoda_2_eur",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 48"
+      },
+      "discriminant": "sanimoda_2_eur",
+      "rule": "ccnl/occhiali-occhialeria-industria:long_term_care",
+      "calculation": "long_term_care",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer LTC fund premium EUR 2/month x12."
+    },
+    {
+      "id": "marriage_leave_fifteen_calendar_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_calendar_days",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 55"
+      },
+      "discriminant": "fifteen_calendar_days",
+      "rule": "ccnl/occhiali-occhialeria-industria:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 consecutive calendar days, offset INPS allowance for operai/intermedi."
+    },
+    {
+      "id": "maternity_first_five_months_full_net",
+      "institute": "maternity",
+      "variant": "first_five_months_full_net",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 54"
+      },
+      "discriminant": "first_five_months_full_net",
+      "rule": "ccnl/occhiali-occhialeria-industria:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add employer top-up to full net salary during first five maternity months."
+    },
+    {
+      "id": "night_work_ordinary_30_percent",
+      "institute": "night_work",
+      "variant": "ordinary_30_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 35"
+      },
+      "discriminant": "ordinary_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect 22–06 ordinary-night 30% scenario."
+    },
+    {
+      "id": "overtime_saturday_35_percent",
+      "institute": "overtime",
+      "variant": "saturday_35_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 35"
+      },
+      "discriminant": "saturday_35_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect Saturday overtime 35% scenario."
+    },
+    {
+      "id": "overtime_weekday_25_percent",
+      "institute": "overtime",
+      "variant": "weekday_25_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 35"
+      },
+      "discriminant": "weekday_25_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect work-over-40-hours 25% test."
+    },
+    {
+      "id": "parental_leave_hourly_173_or_156_tfr",
+      "institute": "parental_leave",
+      "variant": "hourly_173_or_156_tfr",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 54"
+      },
+      "discriminant": "hourly_173_or_156_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parental_hourly only scales part-time; 173/156 divisors occur in parameters.hourly_divisor and work_rules.time_supplements.week_divisors, but hourly parental-pay equivalence and TFR-only accrual are not encoded. Add these and an exact occhiali parental-leave test."
+    },
+    {
+      "id": "piecework_homeworkers_full_tariff",
+      "institute": "piecework",
+      "variant": "homeworkers_full_tariff",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Allegato 10, Art. 4"
+      },
+      "discriminant": "homeworkers_full_tariff",
+      "rule": "ccnl/occhiali-occhialeria-industria:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement per-minute home-worker full piecework tariff, ERN plus minimum piecework percentage and accessory allowances."
+    },
+    {
+      "id": "piecework_operai_minimum_plus_8_percent",
+      "institute": "piecework",
+      "variant": "operai_minimum_plus_8_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 73"
+      },
+      "discriminant": "operai_minimum_plus_8_percent",
+      "rule": "ccnl/occhiali-occhialeria-industria:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement output-based piecework floor 108% of level minimum and salary integration."
+    },
+    {
+      "id": "professional_bonus_behavioural_levels_2_3_3s_4",
+      "institute": "professional_bonus",
+      "variant": "behavioural_levels_2_3_3s_4",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 28, punto 4"
+      },
+      "discriminant": "behavioural_levels_2_3_3s_4",
+      "rule": "ccnl/occhiali-occhialeria-industria:professional_bonus",
+      "calculation": "professional_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add PPVA 14/16/18/20 monthly by level, 6-month service, February annual payout, behaviour percentages and TFR exclusion."
+    },
+    {
+      "id": "reduced_hours_day_worker_56_shift_48",
+      "institute": "reduced_hours",
+      "variant": "day_worker_56_shift_48",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 31"
+      },
+      "discriminant": "day_worker_56_shift_48",
+      "rule": "ccnl/occhiali-occhialeria-industria:reduced_hours",
+      "calculation": "reduced_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 56 yearly daily-worker ROL, 48 shift-worker ROL, plus 8 for 50 night shifts and 6x6 special rules."
+    },
+    {
+      "id": "schedule_flexibility_urgent_22_percent",
+      "institute": "schedule_flexibility",
+      "variant": "urgent_22_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 34"
+      },
+      "discriminant": "urgent_22_percent",
+      "rule": "ccnl/occhiali-occhialeria-industria:schedule_flexibility",
+      "calculation": "schedule_flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 22% urgent flex premium while preserving regular salary and recovering flex hours."
+    },
+    {
+      "id": "schedule_flexibility_weekday_13_saturday_18",
+      "institute": "schedule_flexibility",
+      "variant": "weekday_13_saturday_18",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 33"
+      },
+      "discriminant": "weekday_13_saturday_18",
+      "rule": "ccnl/occhiali-occhialeria-industria:schedule_flexibility",
+      "calculation": "schedule_flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 13% weekday /18% Saturday flex premiums while balancing hours within 12 months."
+    },
+    {
+      "id": "seniority_five_biennials_level_rates",
+      "institute": "seniority",
+      "variant": "five_biennials_level_rates",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 43"
+      },
+      "discriminant": "five_biennials_level_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect each level rate and five-increment cap scenario."
+    },
+    {
+      "id": "shift_work_squadre_1_05_percent",
+      "institute": "shift_work",
+      "variant": "squadre_1_05_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 36"
+      },
+      "discriminant": "squadre_1_05_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands[U_DAY_SHIFT_6,U_NIGHT_SHIFT_7]",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle pays 1.05% for team-shift hours including rest; add an exact occhiali team-shift pay test (day and night)."
+    },
+    {
+      "id": "sickness_apprentices_50_100_70",
+      "institute": "sickness",
+      "variant": "apprentices_50_100_70",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 24"
+      },
+      "discriminant": "apprentices_50_100_70",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 100% carenza and full pay to 180 days, not apprentice-specific 50% days 1–3 or 70% thereafter; correct rates/category and add an exact occhiali apprentice sickness test."
+    },
+    {
+      "id": "sickness_impiegati_first_six_months",
+      "institute": "sickness",
+      "variant": "impiegati_first_six_months",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 93"
+      },
+      "discriminant": "impiegati_first_six_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has full-pay integration and 180 days but lacks impiegati-specific net-wage and later 70% tiers; model these and add an exact occhiali impiegati sickness test."
+    },
+    {
+      "id": "sickness_intermedi_first_six_months",
+      "institute": "sickness",
+      "variant": "intermedi_first_six_months",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 84"
+      },
+      "discriminant": "intermedi_first_six_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has full-pay integration and 180 days but lacks intermedi-specific net-wage and later 70% tiers; model these and add an exact occhiali intermedi sickness test."
+    },
+    {
+      "id": "sickness_operai_50_100_70",
+      "institute": "sickness",
+      "variant": "operai_50_100_70",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 77"
+      },
+      "discriminant": "operai_50_100_70",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle carenza_integration_rate=1 contradicts operai 50% days 1–3, and omits 70% after six months; correct category-specific rates, net integration, and add an exact occhiali operai sickness test."
+    },
+    {
+      "id": "sickness_thirty_month_comporto",
+      "institute": "sickness",
+      "variant": "thirty_month_comporto",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 52"
+      },
+      "discriminant": "thirty_month_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect multi-illness 13/18-month rolling comporto, excluding hospitalisation and oncology therapy (extra two months)."
+    },
+    {
+      "id": "study_leave_exam_days_2026",
+      "institute": "study_leave",
+      "variant": "exam_days_2026",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 59"
+      },
+      "discriminant": "exam_days_2026",
+      "rule": "ccnl/occhiali-occhialeria-industria:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add three paid days before exams after 2026 amendment and 100h/200h annual study/language caps."
+    },
+    {
+      "id": "sunday_holiday_festive_40_percent",
+      "institute": "sunday_holiday",
+      "variant": "festive_40_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 35"
+      },
+      "discriminant": "festive_40_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect festive 40%, festive overtime 50% and festive night overtime 70% scenarios."
+    },
+    {
+      "id": "sunday_holiday_weekend_1_26",
+      "institute": "sunday_holiday",
+      "variant": "weekend_1_26",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 38"
+      },
+      "discriminant": "weekend_1_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect Sunday/Saturday/leave holiday 1/26 pay test including patron and 6x6."
+    },
+    {
+      "id": "supplementary_pension_employer_2_2pct_2028",
+      "institute": "supplementary_pension",
+      "variant": "employer_2_2pct_2028",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 47"
+      },
+      "discriminant": "employer_2_2pct_2028",
+      "rule": "ccnl/occhiali-occhialeria-industria:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The 2.2% employer rate begins on 1 January 2028; it cannot apply in the 2026–2027 survey period. Reassess and implement for 2028."
+    },
+    {
+      "id": "supplementary_pension_employer_2pct_2026",
+      "institute": "supplementary_pension",
+      "variant": "employer_2pct_2026",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 47"
+      },
+      "discriminant": "employer_2pct_2026",
+      "rule": "ccnl/occhiali-occhialeria-industria:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate Previmoda employee 1.7% and employer 2% of ERN x13 plus TFR cohort routing."
+    },
+    {
+      "id": "termination_notice_impiegati_5_10_year_tiers",
+      "institute": "termination_notice",
+      "variant": "impiegati_5_10_year_tiers",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 99"
+      },
+      "discriminant": "impiegati_5_10_year_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect impiegati and quadri service tiers and pay in lieu."
+    },
+    {
+      "id": "termination_notice_intermedi_5_10_year_tiers",
+      "institute": "termination_notice",
+      "variant": "intermedi_5_10_year_tiers",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 89"
+      },
+      "discriminant": "intermedi_5_10_year_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect intermedi tier and half-duration resignation test."
+    },
+    {
+      "id": "termination_notice_operai_12_18_days",
+      "institute": "termination_notice",
+      "variant": "operai_12_18_days",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 82"
+      },
+      "discriminant": "operai_12_18_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect operai category level notice 12/18 calendar days."
+    },
+    {
+      "id": "termination_tfr_homeworker_7_4_percent",
+      "institute": "termination_tfr",
+      "variant": "homeworker_7_4_percent",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Allegato 10, Art. 5"
+      },
+      "discriminant": "homeworker_7_4_percent",
+      "rule": "ccnl/occhiali-occhialeria-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay home-worker TFR substitute of 7.4% of global earned wage."
+    },
+    {
+      "id": "thirteenth_month_cig_threshold_80_hours",
+      "institute": "thirteenth_month",
+      "variant": "cig_threshold_80_hours",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 46"
+      },
+      "discriminant": "cig_threshold_80_hours",
+      "rule": "ccnl/occhiali-occhialeria-industria:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue full 13th CIG rateo only when 80 actual hours/month, 72 for six-by-six."
+    },
+    {
+      "id": "thirteenth_month_monthly_actual_wage",
+      "institute": "thirteenth_month",
+      "variant": "monthly_actual_wage",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 46"
+      },
+      "discriminant": "monthly_actual_wage",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 13th based on entire actual monthly salary, not only tabular ERN."
+    },
+    {
+      "id": "transfer_allowance_operai_household_or_single",
+      "institute": "transfer_allowance",
+      "variant": "operai_household_or_single",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 81"
+      },
+      "discriminant": "operai_household_or_single",
+      "rule": "ccnl/occhiali-occhialeria-industria:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one actual monthly wage with dependent family, half otherwise, halved again if employer provides housing."
+    },
+    {
+      "id": "travel_allowance_all_categories_2026",
+      "institute": "travel_allowance",
+      "variant": "all_categories_2026",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. ... PARTE GENERALE - Trasferta"
+      },
+      "discriminant": "all_categories_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has 30% daily pay, 24-hour minimum and long-mission discount, but categories exclude operai/intermedi in breach of 2026 general clause. Extend eligibility and add an exact 2026 occhiali all-category travel test; existing art. 96 tests assert the obsolete restriction."
+    },
+    {
+      "id": "union_dues_one_percent_thirteen_months",
+      "institute": "union_dues",
+      "variant": "one_percent_thirteen_months",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 17"
+      },
+      "discriminant": "one_percent_thirteen_months",
+      "rule": "ccnl/occhiali-occhialeria-industria:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Optional 1% monthly deduction from net pay based on global pay over 13 months and final settlement."
+    },
+    {
+      "id": "violence_leave_company_paid_three_month_extension",
+      "institute": "violence_leave",
+      "variant": "company_paid_three_month_extension",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 49"
+      },
+      "discriminant": "company_paid_three_month_extension",
+      "rule": "ccnl/occhiali-occhialeria-industria:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay three additional months of certified violence-protection leave after statutory INPS period."
+    },
+    {
+      "id": "workplace_injury_full_net_until_recovery",
+      "institute": "workplace_injury",
+      "variant": "full_net_until_recovery",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 53"
+      },
+      "discriminant": "full_net_until_recovery",
+      "rule": "ccnl/occhiali-occhialeria-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate INAIL benefit to 100% ordinary net salary until clinical recovery; preserve seniority."
+    }
+  ]
 }

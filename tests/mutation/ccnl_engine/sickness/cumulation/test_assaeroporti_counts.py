@@ -30,6 +30,7 @@ def _rules() -> tuple[SicknessRules, SicknessCumulation]:
     return rules, rules.cumulation
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 def test_hospital_and_following_convalescence_count() -> None:
     """After 182 days + 2 excluded stay days, day 185 pays EUR 100, not 50."""
     rules, cumulation = _rules()
@@ -72,6 +73,7 @@ def test_hospital_does_not_exhaust_comporto() -> None:
     )
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 @pytest.mark.parametrize(
     "kind",
     [
