@@ -2746,7 +2746,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "85502f9e17f7e4cd5eb15be2214813a294c1d5c75370132a0411f9bd8b910282",
+    "source_hash": "63aef5bc89f44781eb23ecb7a2554235100e283bbeb377c97f94c95b9b2b2940",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3004,8 +3004,7 @@
             }
           }
         }
-      ],
-      "hourly_divisor_weekly_hours": 40
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

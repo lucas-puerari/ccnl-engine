@@ -8,7 +8,9 @@ e per l'orario collegato al turno notturno per 156."
 
 Level D2, March 2026, minimum 1543.15, eight holiday hours at 60%:
 operaio 1543.15 / 173 x 0.60 x 8 = 42.82; impiegato 1543.15 / 170 x 0.60
-x 8 = 43.57.  The night-shift 156 is not modelled.
+x 8 = 43.57.  The impiegato of the night shift, on its 36-hour week (Parte
+prima art. 27, p. 57), divides by 156: 1543.15 / 156 x 0.60 x 8 = 47.48; an
+operaio on the same week keeps 173.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.event.facade import HolidayWorkEvent
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -34,7 +37,8 @@ from ccnl_engine.run.types import PeriodId
 pytestmark = pytest.mark.census("grafica-editoria-aieg")
 
 
-def _holiday(category: WorkerCategory | None) -> Decimal:
+def _holiday(category: WorkerCategory | None, week: int | None = None) -> Decimal:
+    hours = None if week is None else WeeklyHours(Decimal(week))
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50)),
@@ -43,6 +47,8 @@ def _holiday(category: WorkerCategory | None) -> Decimal:
             ccnl_id="grafica-editoria-aieg",
             level_code="D2",
             category=category,
+            weekly_hours=hours,
+            full_time_weekly_hours=hours,
             opening_state=PeriodState.zero(),
             events=(HolidayWorkEvent(date(2026, 3, 10), hours=Decimal(8)),),
         ),
@@ -72,3 +78,24 @@ def test_the_hourly_quota_of_the_category(
 ) -> None:
     """The operai divide by 173, the impiegati by 170."""
     assert _holiday(category) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("category", "amount"),
+    [
+        (WorkerCategory.OPERAIO, "42.82"),
+        (WorkerCategory.IMPIEGATO, "47.48"),
+    ],
+    ids=["operaio-173", "impiegato-156"],
+)
+def test_the_night_shift_week_of_the_impiegati(
+    category: WorkerCategory, amount: str
+) -> None:
+    """On the 36-hour night-shift week the impiegati divide by 156."""
+    assert _holiday(category, 36) == Decimal(amount)
+
+
+@pytest.mark.parametrize("week", [38, 39, 40])
+def test_any_other_week_keeps_the_divisor_of_the_category(week: int) -> None:
+    """Parte terza art. 3: 170 whatever the week, but the night shift."""
+    assert _holiday(WorkerCategory.IMPIEGATO, week) == Decimal("43.57")

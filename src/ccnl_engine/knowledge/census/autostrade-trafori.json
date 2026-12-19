@@ -1,5 +1,1137 @@
 {
   "schema_version": 1,
   "ccnl_id": "autostrade-trafori",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_bonus_june",
+      "institute": "annual_bonus",
+      "variant": "june",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "june",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.additional_months",
+      "calculation": "annual_bonus",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement separate June annual bonus base excluding 13-month EDR 1992; collect June scenario."
+    },
+    {
+      "id": "annual_bonus_section_1_shift_night",
+      "institute": "annual_bonus",
+      "variant": "section_1_shift_night",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 78 c. 1"
+      },
+      "discriminant": "section_1_shift_night",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include night-work conventional 10% and special allowances in June annual bonus; collect tests."
+    },
+    {
+      "id": "annual_leave_five_six_days",
+      "institute": "annual_leave",
+      "variant": "five_six_days",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 18 c. 1"
+      },
+      "discriminant": "five_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 20/24 days and Section 1 overrides; collect test."
+    },
+    {
+      "id": "annual_leave_fixed_term_toll_operator",
+      "institute": "annual_leave",
+      "variant": "fixed_term_toll_operator",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 63 ferie"
+      },
+      "discriminant": "fixed_term_toll_operator",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On termination pay 1.65 accrued days per service month for fixed-term toll operators; collect test."
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 18 c. 13"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check annual part-time minimum-hours accrual; collect a scenario."
+    },
+    {
+      "id": "annual_leave_recall_100_euro",
+      "institute": "annual_leave",
+      "variant": "recall_100_euro",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 79 c. 11"
+      },
+      "discriminant": "recall_100_euro",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 100/day if recalled from holidays plus documented costs; test."
+    },
+    {
+      "id": "annual_leave_section_1_part_time_seniority",
+      "institute": "annual_leave",
+      "variant": "section_1_part_time_seniority",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 79 c. 17"
+      },
+      "discriminant": "section_1_part_time_seniority",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part-time leave annual minimum-hours bands with +25% and +50% beyond seniority cutoffs; test."
+    },
+    {
+      "id": "annual_leave_section_1_seniority_bands",
+      "institute": "annual_leave",
+      "variant": "section_1_seniority_bands",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 79 c. 1"
+      },
+      "discriminant": "section_1_seniority_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle/leave engine currently grant only 20 days irrespective of service; implement Section 1 20/25/30 working-day tiers at <=8, >8–15, >15 years and collect exact autostrade-trafori boundary tests."
+    },
+    {
+      "id": "base_salary_apprentice_first_year",
+      "institute": "base_salary",
+      "variant": "apprentice_first_year",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 10 c. 8"
+      },
+      "discriminant": "apprentice_first_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#apprenticeship[0]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check first-year 80% pay and collect apprentice case."
+    },
+    {
+      "id": "base_salary_apprentice_second_third_year",
+      "institute": "base_salary",
+      "variant": "apprentice_second_third_year",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 10 c. 8"
+      },
+      "discriminant": "apprentice_second_third_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#apprenticeship[0]",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 85% and 95% of target pay with separate apprentice scenarios."
+    },
+    {
+      "id": "base_salary_contingency_level_values",
+      "institute": "base_salary",
+      "variant": "contingency_level_values",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Tabella B"
+      },
+      "discriminant": "contingency_level_values",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all frozen contingency amounts per Section 1 level; collect test."
+    },
+    {
+      "id": "base_salary_edr_1992",
+      "institute": "base_salary",
+      "variant": "edr_1992",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 33 E.D.R. 1992"
+      },
+      "discriminant": "edr_1992",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 13 payments and TFR/holiday inclusion; collect an exact scenario."
+    },
+    {
+      "id": "base_salary_edr_1997_exclusions",
+      "institute": "base_salary",
+      "variant": "edr_1997_exclusions",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 75 c. 3"
+      },
+      "discriminant": "edr_1997_exclusions",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 14 payments and exclusion from overtime, TFR, cash handling and split shifts; collect test."
+    },
+    {
+      "id": "base_salary_idr_2021_level_values",
+      "institute": "base_salary",
+      "variant": "idr_2021_level_values",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Tabella I.D.R. 2021"
+      },
+      "discriminant": "idr_2021_level_values",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check signed level amounts and TFR eligibility versus bundle; collect test."
+    },
+    {
+      "id": "base_salary_idr_2021_tfr_from_2024",
+      "institute": "base_salary",
+      "variant": "idr_2021_tfr_from_2024",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 75 c. 5"
+      },
+      "discriminant": "idr_2021_tfr_from_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle describes IDR 2021 but verify TFR inclusion from 2024 and exclusion from other pay bases; collect test."
+    },
+    {
+      "id": "base_salary_late_renewal_coverage",
+      "institute": "base_salary",
+      "variant": "late_renewal_coverage",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 50 c. 4"
+      },
+      "discriminant": "late_renewal_coverage",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add conditional post-expiry inflation cover at 30%, increasing to 60% after six months, and collect a scenario."
+    },
+    {
+      "id": "base_salary_part_time_monthly",
+      "institute": "base_salary",
+      "variant": "part_time_monthly",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 8 c. 7"
+      },
+      "discriminant": "part_time_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify scheduled-hours ratio and monthly adjustment; collect part-time case."
+    },
+    {
+      "id": "base_salary_section_1_2025_table",
+      "institute": "base_salary",
+      "variant": "section_1_2025_table",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Tabella minimi"
+      },
+      "discriminant": "section_1_2025_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare every signed 2025 level amount and collect wage-table tests."
+    },
+    {
+      "id": "base_salary_section_1_2026_2027",
+      "institute": "base_salary",
+      "variant": "section_1_2026_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Parte economica"
+      },
+      "discriminant": "section_1_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all Section 1 levels and four tranche dates against table; collect a level-specific scenario."
+    },
+    {
+      "id": "bilateral_funds_substitute_2027",
+      "institute": "bilateral_funds",
+      "variant": "substitute_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 48"
+      },
+      "discriminant": "substitute_2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Inspect scan to confirm OCR-truncated replacement amount; implement contribution/substitute and test."
+    },
+    {
+      "id": "board_lodging_meal_substitute",
+      "institute": "board_lodging",
+      "variant": "meal_substitute",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. g"
+      },
+      "discriminant": "meal_substitute",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 2.58 meal substitute for qualifying presence, exclude travel and meal reimbursement days; test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 50 c. 11"
+      },
+      "discriminant": "company",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model negotiated company productivity agreements as inputs and collect test."
+    },
+    {
+      "id": "bonus_pdr_toll_collection_company",
+      "institute": "bonus_pdr",
+      "variant": "toll_collection_company",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 83"
+      },
+      "discriminant": "toll_collection_company",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model company-specific toll collection bonus from agreed input; collect scenario."
+    },
+    {
+      "id": "cash_handling_toll_and_cashiers",
+      "institute": "cash_handling",
+      "variant": "toll_and_cashiers",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. d"
+      },
+      "discriminant": "toll_and_cashiers",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 7% of minimum, EDR1997 and contingency for specified cash-handling roles, monthly or daily casual use; test."
+    },
+    {
+      "id": "equalisation_element_without_company_agreement",
+      "institute": "equalisation_element",
+      "variant": "without_company_agreement",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 50 c. 7"
+      },
+      "discriminant": "without_company_agreement",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3% of minimum plus contingency only when company bargaining and other collective additions absent; test."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 4 quadri"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[AQ].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check EUR 72.30 and 13th, annual bonus and TFR bases; collect test."
+    },
+    {
+      "id": "function_allowance_section_1_quadri_72_30",
+      "institute": "function_allowance",
+      "variant": "section_1_quadri_72_30",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 73 quadri"
+      },
+      "discriminant": "section_1_quadri_72_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#levels[AQ].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Match EUR 72.30 14-payment allowance and TFR/13th/annual bonus inclusions; collect test."
+    },
+    {
+      "id": "health_fund_substitute_2027",
+      "institute": "health_fund",
+      "variant": "substitute_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 47"
+      },
+      "discriminant": "substitute_2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 26 monthly 2027 premium or substitution if no coverage; test."
+    },
+    {
+      "id": "hygiene_allowance_acap_sewer_work",
+      "institute": "hygiene_allowance",
+      "variant": "acap_sewer_work",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. i"
+      },
+      "discriminant": "acap_sewer_work",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ACAP sewer-work hourly 6.7% frozen-base allowance; collect test."
+    },
+    {
+      "id": "lump_sum_july_2026",
+      "institute": "lump_sum",
+      "variant": "july_2026",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Una tantum 26 giugno 2026"
+      },
+      "discriminant": "july_2026",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement July 2026 section 1 level amounts, 60/70% part-time, monthly pro-rata and qualifying absences; test."
+    },
+    {
+      "id": "mountain_allowance_altitude_bands",
+      "institute": "mountain_allowance",
+      "variant": "altitude_bands",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. h"
+      },
+      "discriminant": "altitude_bands",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement altitude 900–1200m at 9%, over 1200m at 11% on frozen 1986 minimum plus historical contingency; test."
+    },
+    {
+      "id": "night_work_continuous_shift_40_percent",
+      "institute": "night_work",
+      "variant": "continuous_shift_40_percent",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 68 c. 10"
+      },
+      "discriminant": "continuous_shift_40_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_2,U_NIGHT_HOLIDAY_SHIFT_3]",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rates 0.40/0.80 are read by working_time/supplement/bands.py, but conventional 10% inclusion in 13th and June bonus is missing. Add that calculation and collect exact autostrade-trafori night-shift, night-holiday and extra-month tests."
+    },
+    {
+      "id": "on_call_pre_2026_weekday_weekend",
+      "institute": "on_call",
+      "variant": "pre_2026_weekday_weekend",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. f"
+      },
+      "discriminant": "pre_2026_weekday_weekend",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pre-renewal 13.5/23.5% and post-renewal 15/24/28%, call-out supplement €5.16; test."
+    },
+    {
+      "id": "on_call_weekday_weekend_holiday",
+      "institute": "on_call",
+      "variant": "weekday_weekend_holiday",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 82 lett. f"
+      },
+      "discriminant": "weekday_weekend_holiday",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15/24/28% on-call rates and weekend conditions, work interventions; collect tests."
+    },
+    {
+      "id": "overtime_call_back_min_four_hours",
+      "institute": "overtime",
+      "variant": "call_back_min_four_hours",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 68 c. 13"
+      },
+      "discriminant": "call_back_min_four_hours",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement minimum four hours with relevant premium for call-back; test."
+    },
+    {
+      "id": "overtime_four_bands",
+      "institute": "overtime",
+      "variant": "four_bands",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 68 c. 7"
+      },
+      "discriminant": "four_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare 30/50/65/85 percent against overtime bands and collect four CCNL-specific tests."
+    },
+    {
+      "id": "overtime_shift_divisor_170",
+      "institute": "overtime",
+      "variant": "shift_divisor_170",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 35 c. 1"
+      },
+      "discriminant": "shift_divisor_170",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.hourly_divisor",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Hourly-divisor engine reads bundle value 167 for all employees; Art. 35 requires 170 for shift workers. Add shift-specific 170 and extra-month shares in overtime base, and collect exact autostrade-trafori shift/non-shift overtime tests (loader test_i192_hourly_divisor only checks 167)."
+    },
+    {
+      "id": "paid_leave_childcare_grandparent_2027",
+      "institute": "paid_leave",
+      "variant": "childcare_grandparent_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 17 cc. 3bis-3quinquies"
+      },
+      "discriminant": "childcare_grandparent_2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add paid childcare/grandparent/caregiver leave from 2027, with separate scenarios."
+    },
+    {
+      "id": "paid_leave_marriage_and_birth",
+      "institute": "paid_leave",
+      "variant": "marriage_and_birth",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 17 cc. 2-3"
+      },
+      "discriminant": "marriage_and_birth",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15-day or 8-day marriage entitlement and two fatherhood days with INPS offset; test cases."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 20 c. 1"
+      },
+      "discriminant": "study",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 150-hour full-time and 105-hour part-time study entitlement; collect cases."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 56 lett. I"
+      },
+      "discriminant": "union_assembly",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay normal wages for up to ten annual hours of union assembly during scheduled working hours; test the annual cap."
+    },
+    {
+      "id": "paid_leave_union_negotiation_travel",
+      "institute": "paid_leave",
+      "variant": "union_negotiation_travel",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 56 cc. 18-19"
+      },
+      "discriminant": "union_negotiation_travel",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay permitted FEDERRETI negotiators and qualifying travel at normal hourly rates, subject to delegation and 20-person limits; test."
+    },
+    {
+      "id": "paid_leave_union_representative",
+      "institute": "paid_leave",
+      "variant": "union_representative",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 56 c. 17"
+      },
+      "discriminant": "union_representative",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recognise paid RSU/RSA representative hours by workplace headcount and applicable statutory allowances; test payroll for a permitted leave hour."
+    },
+    {
+      "id": "paid_leave_union_shift_assembly",
+      "institute": "paid_leave",
+      "variant": "union_shift_assembly",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 56 lett. I"
+      },
+      "discriminant": "union_shift_assembly",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay two normal hourly shares per demonstrated shift-worker assembly outside the shift, up to five times per year; test."
+    },
+    {
+      "id": "paid_leave_unused_non_shift",
+      "institute": "paid_leave",
+      "variant": "unused_non_shift",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 71 c. 13"
+      },
+      "discriminant": "unused_non_shift",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to three unused non-shift leave days in January; collect test."
+    },
+    {
+      "id": "part_time_elastic_10_percent",
+      "institute": "part_time",
+      "variant": "elastic_10_percent",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 8 c. 4"
+      },
+      "discriminant": "elastic_10_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement premium including 1/12 of thirteenth and annual bonus; collect scenario."
+    },
+    {
+      "id": "part_time_supplementary_excess_bank",
+      "institute": "part_time",
+      "variant": "supplementary_excess_bank",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 64 c. 6"
+      },
+      "discriminant": "supplementary_excess_bank",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 50% premium and substitute time-off for hours exceeding supplemental limits; collect scenario."
+    },
+    {
+      "id": "pension_fund_section_1_contractual",
+      "institute": "pension_fund",
+      "variant": "section_1_contractual",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 85 c. 8"
+      },
+      "discriminant": "section_1_contractual",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement non-voluntary contractual enrolment and employer rates; collect case."
+    },
+    {
+      "id": "pension_fund_section_1_voluntary_2027",
+      "institute": "pension_fund",
+      "variant": "section_1_voluntary_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 85 cc. 4-5"
+      },
+      "discriminant": "section_1_voluntary_2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Section 1 Astri elective worker 1%/2%, employer step increases in 2027, TFR choice; collect test."
+    },
+    {
+      "id": "seniority_part_time_service_60_70",
+      "institute": "seniority",
+      "variant": "part_time_service_60_70",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 64 c. 10"
+      },
+      "discriminant": "part_time_service_60_70",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60%/70% tenure conversion at >80 monthly hours for seniority increments; collect a scenario."
+    },
+    {
+      "id": "seniority_tenth_year_same_level_early",
+      "institute": "seniority",
+      "variant": "tenth_year_same_level_early",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 76 c. 5"
+      },
+      "discriminant": "tenth_year_same_level_early",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add extra advance increment upon 10th year in the same level; check interaction with nine-step cap; collect test."
+    },
+    {
+      "id": "shift_allowance_moved_rest_12_91",
+      "institute": "shift_allowance",
+      "variant": "moved_rest_12_91",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 66 c. 11"
+      },
+      "discriminant": "moved_rest_12_91",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 12.91 per rescheduled rest day with TFR incidence and replacement day banked; test."
+    },
+    {
+      "id": "shift_allowance_shift_change_15_percent",
+      "institute": "shift_allowance",
+      "variant": "shift_change_15_percent",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 66 c. 12"
+      },
+      "discriminant": "shift_change_15_percent",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% for company-requested scheduled shift change subject to annual cap; test."
+    },
+    {
+      "id": "shift_allowance_split_shifts",
+      "institute": "shift_allowance",
+      "variant": "split_shifts",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. b"
+      },
+      "discriminant": "split_shifts",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 18%, rising to 25% at four-hour interval, distinguish part-time hourly base; test."
+    },
+    {
+      "id": "shift_allowance_toll_operator_2027",
+      "institute": "shift_allowance",
+      "variant": "toll_operator_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 82 lett. a"
+      },
+      "discriminant": "toll_operator_2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2027 shift daily basis frozen at 1986 minimum plus historical contingency, differentiate tollgate profiles and presence; test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 21 c. 15"
+      },
+      "discriminant": "fixed_term",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 7 full-pay plus 7 three-quarter-pay days per contract month; collect test."
+    },
+    {
+      "id": "sickness_part_time",
+      "institute": "sickness",
+      "variant": "part_time",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 21 cc. 17-19"
+      },
+      "discriminant": "part_time",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement programmed-days-only pay and part-time-specific duration; collect scenario."
+    },
+    {
+      "id": "sickness_seniority_over_ten",
+      "institute": "sickness",
+      "variant": "seniority_over_ten",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 21 c. 5"
+      },
+      "discriminant": "seniority_over_ten",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 213 days 100% then 213 days 75% and 547-day window; collect case."
+    },
+    {
+      "id": "sickness_seniority_upto_ten",
+      "institute": "sickness",
+      "variant": "seniority_upto_ten",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 21 c. 5"
+      },
+      "discriminant": "seniority_upto_ten",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 183 days 100% then 182 days 75%, INPS offset, rolling 547 days; collect case."
+    },
+    {
+      "id": "sickness_severe_disease",
+      "institute": "sickness",
+      "variant": "severe_disease",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 21 c. 5"
+      },
+      "discriminant": "severe_disease",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement severe disease 100% for full entitlement, distinguish eligibility; test."
+    },
+    {
+      "id": "sunday_holiday_sunday_turn_2026",
+      "institute": "sunday_holiday",
+      "variant": "sunday_turn_2026",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Artt. 91bis/96bis/101bis/106bis"
+      },
+      "discriminant": "sunday_turn_2026",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add fixed EUR 10 Sunday turn >=4 hours from Sep 2026, including programmed holiday; exclude TFR; collect test."
+    },
+    {
+      "id": "termination_notice_over_ten_b_level",
+      "institute": "termination_notice",
+      "variant": "over_ten_b_level",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 45 c. 1 lett. c"
+      },
+      "discriminant": "over_ten_b_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autostrade-trafori-B-2-15-2026-03-16-2026-05-30]"
+      ],
+      "remediation": "Recheck age and level groups independently."
+    },
+    {
+      "id": "termination_notice_resignation_half",
+      "institute": "termination_notice",
+      "variant": "resignation_half",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 45 c. 2"
+      },
+      "discriminant": "resignation_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect resignation scenario with half-length notice."
+    },
+    {
+      "id": "thirteenth_month_full_time",
+      "institute": "thirteenth_month",
+      "variant": "full_time",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 37 c. 1"
+      },
+      "discriminant": "full_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check inclusion of EDR 1992, contingenza and function allowance and December amount; collect scenario."
+    },
+    {
+      "id": "thirteenth_month_section_1_shift_night",
+      "institute": "thirteenth_month",
+      "variant": "section_1_shift_night",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 77 c. 1"
+      },
+      "discriminant": "section_1_shift_night",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include conventional night-work amount for qualifying turn workers in December 13th; collect test."
+    },
+    {
+      "id": "travel_allowance_over_twelve_hours",
+      "institute": "travel_allowance",
+      "variant": "over_twelve_hours",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 40 c. 1 lett. c"
+      },
+      "discriminant": "over_twelve_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[over-12h]"
+      ],
+      "remediation": "Recheck the over-12h band on renewal."
+    },
+    {
+      "id": "travel_allowance_overnight",
+      "institute": "travel_allowance",
+      "variant": "overnight",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 40 c. 1 lett. c"
+      },
+      "discriminant": "overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[overnight]"
+      ],
+      "remediation": "Recheck 30 euro on renewal."
+    },
+    {
+      "id": "travel_allowance_private_vehicle_2026",
+      "institute": "travel_allowance",
+      "variant": "private_vehicle_2026",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 43"
+      },
+      "discriminant": "private_vehicle_2026",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace legacy engine kilometrage with EUR 0.15/km plus litre of green petrol per 8km from Sep 2026; collect test."
+    },
+    {
+      "id": "travel_allowance_toll_operator_over_35km",
+      "institute": "travel_allowance",
+      "variant": "toll_operator_over_35km",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 80 c. 3"
+      },
+      "discriminant": "toll_operator_over_35km",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement toll-station travel over 35 km and outside-zone distance bands; test."
+    },
+    {
+      "id": "union_dues_member_2027",
+      "institute": "union_dues",
+      "variant": "member_2027",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 56 c. 14"
+      },
+      "discriminant": "member_2027",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement delegated 0.8% contribution including 13th and annual bonus and exclusion of non-members; test."
+    },
+    {
+      "id": "union_dues_nonmember_service_fee_2026",
+      "institute": "union_dues",
+      "variant": "nonmember_service_fee_2026",
+      "source": {
+        "document_id": "autostrade-2026-06-26",
+        "section": "Art. 57 cc. 1-5"
+      },
+      "discriminant": "nonmember_service_fee_2026",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold one-off 2% of Art. 32(1) monthly salary base from non-members at renewal who did not opt out within 30 days, in the second following payroll month; test."
+    },
+    {
+      "id": "welfare_benefit_ongoing_30_month",
+      "institute": "welfare_benefit",
+      "variant": "ongoing_30_month",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Aumenti economici 2023 — welfare"
+      },
+      "discriminant": "ongoing_30_month",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement continuing EUR 30 for twelve months for permanent staff via company welfare or default pension-fund payment; test."
+    },
+    {
+      "id": "workplace_injury_full_time",
+      "institute": "workplace_injury",
+      "variant": "full_time",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 22 c. 2"
+      },
+      "discriminant": "full_time",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100% less statutory benefits until clinical recovery; test."
+    },
+    {
+      "id": "workplace_injury_part_time",
+      "institute": "workplace_injury",
+      "variant": "part_time",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 22 c. 6"
+      },
+      "discriminant": "part_time",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part-time injury 100% minimum pay less insurance and check schedule; test."
+    },
+    {
+      "id": "zone_allowance_distance_bands",
+      "institute": "zone_allowance",
+      "variant": "distance_bands",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 82 lett. c"
+      },
+      "discriminant": "distance_bands",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 6.85/8.85/10.75/13.25% and courier/ACAP deviations on frozen 1986 minimum plus historical contingency; test."
+    }
+  ]
 }
