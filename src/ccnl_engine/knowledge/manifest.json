@@ -3081,7 +3081,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5595571774d399c20c38046fa0d6562b15115d95da7c30324978b7b5a3b3b1d5",
+      "source_hash": "2406e43d6aa286f9ccc54b936a669264ebda1332f63be52fe68d3d82e14bbcb9",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/contoterzismo-caiagromec.json.gz",

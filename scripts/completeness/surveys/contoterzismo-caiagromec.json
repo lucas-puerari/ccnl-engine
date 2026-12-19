@@ -1,0 +1,728 @@
+{
+  "ccnl_id": "contoterzismo-caiagromec",
+  "texts": [
+    {
+      "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+      "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022",
+      "version": "CCNL 19 giugno 2024, 2024–2027",
+      "signed_on": "2024-06-19"
+    },
+    {
+      "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+      "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac",
+      "version": "CCNL 12 luglio 2021, 2021–2023",
+      "signed_on": "2021-07-12"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "weekly_five_six",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 18,
+      "quote": "26 giornate corrispondenti a 169 ore",
+      "requirement_ids": [
+        "annual_leave_weekly_five_six"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "national_underclassification",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 39,
+      "quote": "nel primo periodo: due livelli sotto quello di destinazione finale:",
+      "requirement_ids": [
+        "apprentice_pay_national_underclassification"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "territorial_percentage",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 39,
+      "quote": "70% del salario di",
+      "requirement_ids": [
+        "apprentice_pay_territorial_percentage"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_hourly_divisor",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 21,
+      "quote": "quella mensile per 26, mentre la quota di retribuzione oraria si",
+      "requirement_ids": [
+        "base_salary_daily_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "national_levels",
+      "clause": "Allegato 1",
+      "text": 0,
+      "page": 48,
+      "quote": "RETRIBUZIONE NAZIONALE CONGLOBATA MENSILE",
+      "requirement_ids": [
+        "base_salary_national_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "seasonal_agricultural",
+      "clause": "Allegato 1",
+      "text": 0,
+      "page": 50,
+      "quote": "RETRIBUZIONE NAZIONALE CONGLOBATA ORARIA",
+      "requirement_ids": [
+        "base_salary_seasonal_agricultural"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "without_territorial_contract",
+      "clause": "Art. 2",
+      "text": 0,
+      "page": 7,
+      "quote": "In mancanza del contratto integrativo territoriale",
+      "requirement_ids": [
+        "base_salary_without_territorial_contract"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "three_days",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 19,
+      "quote": "permesso retribuito di tre giorni lavorativi",
+      "requirement_ids": [
+        "bereavement_leave_three_days"
+      ]
+    },
+    {
+      "id": "care_leave",
+      "variant": "annual_twenty_four_hours",
+      "clause": "Art. 15 bis",
+      "text": 0,
+      "page": 20,
+      "quote": "24 ore di permessi retribuiti",
+      "requirement_ids": [
+        "care_leave_annual_twenty_four_hours"
+      ]
+    },
+    {
+      "id": "cisoa_supplement",
+      "variant": "agricultural",
+      "clause": "Art. 10bis",
+      "text": 0,
+      "page": 16,
+      "quote": "10 per cento del",
+      "requirement_ids": [
+        "cisoa_supplement_agricultural"
+      ]
+    },
+    {
+      "id": "contract_assistance",
+      "variant": "daily_shared",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 46,
+      "quote": "0,25% a carico dello stesso e lo 0,25% a carico del datore di lavoro",
+      "requirement_ids": [
+        "contract_assistance_daily_shared"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "permanent",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 22,
+      "quote": "I lavoratori hanno diritto alla corresponsione",
+      "requirement_ids": [
+        "fourteenth_month_permanent"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "territorial_legacy",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 25,
+      "quote": "saranno attribuiti in cifra ad personam.",
+      "requirement_ids": [
+        "hardship_allowance_territorial_legacy"
+      ]
+    },
+    {
+      "id": "harmful_work_break",
+      "variant": "twenty_minutes_hour",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 25,
+      "quote": "una sosta retribuita di 20 minuti.",
+      "requirement_ids": [
+        "harmful_work_break_twenty_minutes_hour"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "temporary_and_promotion",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 15,
+      "quote": "al trattamento economico previsto per la qualifica superiore.",
+      "requirement_ids": [
+        "higher_duties_temporary_and_promotion"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "paid_nonworking_and_working",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 18,
+      "quote": "a) se non lavorano sarà corrisposta una giornata normale di paga compreso ogni accessorio;",
+      "requirement_ids": [
+        "holiday_pay_paid_nonworking_and_working"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "suppressed_four",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 18,
+      "quote": "per le quattro festività soppresse",
+      "requirement_ids": [
+        "holiday_pay_suppressed_four"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "permanent_fixed_term",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 20,
+      "quote": "15 giorni di calendario",
+      "requirement_ids": [
+        "marriage_leave_permanent_fixed_term"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "five_months_full_pay",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 30,
+      "quote": "garantirà e anticiperà il 100 % della retribuzione in caso di maternità per i 5 mesi",
+      "requirement_ids": [
+        "maternity_five_months_full_pay"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "festive",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 17,
+      "quote": "e) lavoro notturno festivo 60%",
+      "requirement_ids": [
+        "night_work_festive"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 17,
+      "quote": "b) lavoro notturno 40%",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "banked_time",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 16,
+      "quote": "riposo compensativo",
+      "requirement_ids": [
+        "overtime_banked_time"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "festive",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 17,
+      "quote": "d) lavoro straordinario festivo 50%",
+      "requirement_ids": [
+        "overtime_festive"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 17,
+      "quote": "a) lavoro straordinario 29%",
+      "requirement_ids": [
+        "overtime_ordinary"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "one_month_full_topup",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 31,
+      "quote": "l'impresa integri per un massimo di un mese",
+      "requirement_ids": [
+        "parental_leave_one_month_full_topup"
+      ]
+    },
+    {
+      "id": "part_time_elastic",
+      "variant": "changed_schedule",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 45,
+      "quote": "nella misura del 50%.",
+      "requirement_ids": [
+        "part_time_elastic_changed_schedule"
+      ]
+    },
+    {
+      "id": "part_time_supplement",
+      "variant": "ordinary",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 44,
+      "quote": "maggiorato del 27% per cento",
+      "requirement_ids": [
+        "part_time_supplement_ordinary"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "two_days_birth_adoption",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 19,
+      "quote": "2 giorni di permesso retribuito",
+      "requirement_ids": [
+        "paternity_leave_two_days_birth_adoption"
+      ]
+    },
+    {
+      "id": "safety_representative_leave",
+      "variant": "company_size",
+      "clause": "Allegato 2",
+      "text": 0,
+      "page": 51,
+      "quote": "25 ore annue",
+      "requirement_ids": [
+        "safety_representative_leave_company_size"
+      ]
+    },
+    {
+      "id": "screen_break",
+      "variant": "paid_ten_minutes",
+      "clause": "Allegato 2",
+      "text": 0,
+      "page": 52,
+      "quote": "pause di 10 minuti ogni sessanta",
+      "requirement_ids": [
+        "screen_break_paid_ten_minutes"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "continuity",
+      "clause": "Art. 20 bis",
+      "text": 0,
+      "page": 22,
+      "quote": "- euro 50 al raggiungimento dei 5 anni di anzianità;",
+      "requirement_ids": [
+        "seniority_continuity"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 28,
+      "quote": "a) inferiore a 5 anni 3 3",
+      "requirement_ids": [
+        "sickness_impiegati"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_carence",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 27,
+      "quote": "90% della",
+      "requirement_ids": [
+        "sickness_operai_carence"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_topup",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 27,
+      "quote": "fino a raggiungere il 100% della retribuzione giornaliera",
+      "requirement_ids": [
+        "sickness_operai_topup"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "festive",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 17,
+      "quote": "c) lavoro festivo 40%",
+      "requirement_ids": [
+        "sunday_holiday_festive"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "alifond",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 23,
+      "quote": "1% a carico dell’azienda",
+      "requirement_ids": [
+        "supplementary_pension_alifond"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death_just_cause",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "La stessa indennità è dovuta dal datore di lavoro nel caso di cessazione del rapporto per la",
+      "requirement_ids": [
+        "termination_notice_death_just_cause"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_impiegati",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "20 giorni lavorativi.",
+      "requirement_ids": [
+        "termination_notice_fixed_term_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_operai",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "5 giorni lavorativi qualora il contratto di lavoro sia inferiore a 6 mesi;",
+      "requirement_ids": [
+        "termination_notice_fixed_term_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "permanent_impiegati",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "Anni di servizio Liv.59 e 4° Liv.3°, 2° e 1°",
+      "requirement_ids": [
+        "termination_notice_permanent_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "permanent_operai",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "a) operai: 2 mesi in caso di licenziamento ed 1 mese in caso di dimissioni",
+      "requirement_ids": [
+        "termination_notice_permanent_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_construction_stages",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 34,
+      "quote": "il 40% da liquidare entro il mese successivo",
+      "requirement_ids": [
+        "termination_tfr_advance_construction_stages"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "fixed_term",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 22,
+      "quote": "All'operaio a tempo determinato compete il trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_fixed_term"
+      ]
+    },
+    {
+      "id": "tfr_advance",
+      "variant": "seventy_percent",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 33,
+      "quote": "70% sul trattamento cui avrebbe diritto",
+      "requirement_ids": [
+        "tfr_advance_seventy_percent"
+      ]
+    },
+    {
+      "id": "third_element",
+      "variant": "fixed_term_operai",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 21,
+      "quote": "All'operaio a tempo determinato compete inoltre una indennità",
+      "requirement_ids": [
+        "third_element_fixed_term_operai"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "permanent",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 22,
+      "quote": "I lavoratori hanno diritto alla corresponsione",
+      "requirement_ids": [
+        "thirteenth_month_permanent"
+      ]
+    },
+    {
+      "id": "training_leave",
+      "variant": "annual_twelve_hours",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 16,
+      "quote": "12 ore annue di permesso retribuito",
+      "requirement_ids": [
+        "training_leave_annual_twelve_hours"
+      ]
+    },
+    {
+      "id": "training_leave",
+      "variant": "three_year_two_hundred_hours",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 29,
+      "quote": "200 ore nel triennio",
+      "requirement_ids": [
+        "training_leave_three_year_two_hundred_hours"
+      ]
+    },
+    {
+      "id": "transport_reimbursement",
+      "variant": "own_vehicle",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 25,
+      "quote": "prezzo del carburante per chilometro di percorrenza.",
+      "requirement_ids": [
+        "transport_reimbursement_own_vehicle"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "distance_bands",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 26,
+      "quote": "e dal6a30km, euro 28,00:",
+      "requirement_ids": [
+        "travel_allowance_distance_bands"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "documented",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 25,
+      "quote": "Le spese per vitto, alloggio, viaggio e simili",
+      "requirement_ids": [
+        "travel_reimbursement_documented"
+      ]
+    },
+    {
+      "id": "travel_time",
+      "variant": "machine_driver",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 25,
+      "quote": "è considerato lavorativo a tutti gli effetti.",
+      "requirement_ids": [
+        "travel_time_machine_driver"
+      ]
+    },
+    {
+      "id": "union_assembly_leave",
+      "variant": "ten_hours",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 9,
+      "quote": "Per le ore di cui sopra sarà corrisposta la normale retribuzione.",
+      "requirement_ids": [
+        "union_assembly_leave_ten_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 10,
+      "quote": "L'azienda provvederà a trattenere sulla retribuzione dei propri dipendenti la quota di",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "representatives",
+      "clause": "Art. 5",
+      "text": 0,
+      "page": 10,
+      "quote": "permessi retribuiti",
+      "requirement_ids": [
+        "union_leave_representatives"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "four_months_paid",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 31,
+      "quote": "mesi, di cui almeno 4 pagati,",
+      "requirement_ids": [
+        "violence_leave_four_months_paid"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_six_progression",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 14,
+      "quote": "maturano dopo dodici mesi il passaggio",
+      "requirement_ids": [
+        "worker_category_level_six_progression"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 28,
+      "quote": "L'impiegato in stato di infortunio o malattia professionale",
+      "requirement_ids": [
+        "workplace_injury_impiegati"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 28,
+      "quote": "INAIL fino a raggiungere il 100%",
+      "requirement_ids": [
+        "workplace_injury_operai"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "exclusion",
+      "clause": "Arts. 1, 3-4",
+      "text": 0,
+      "page": 6,
+      "quote": "Il presente contratto si applica alle imprese che svolgono attività agromeccaniche",
+      "reason": "scope, renewal and industrial-relations procedure only; economic clauses separately listed"
+    },
+    {
+      "institute": "exclusion",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 12,
+      "quote": "Il diritto di precedenza può essere esercitato",
+      "reason": "hiring and conversion procedure, not a payroll entitlement"
+    },
+    {
+      "institute": "exclusion",
+      "clause": "Art. 14 bis",
+      "text": 0,
+      "page": 19,
+      "quote": "L'applicazione dell’accordo non comporterà oneri aggiuntivi per l'Azienda.",
+      "reason": "voluntary donation of already accrued leave, no additional company payment"
+    },
+    {
+      "institute": "exclusion",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 29,
+      "quote": "E° ammesso l’utilizzo dell'istituto del distacco",
+      "reason": "secondment procedure, no contractual payment"
+    },
+    {
+      "institute": "exclusion",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 32,
+      "quote": "Tale periodo è considerato di aspettativa non retribuita.",
+      "reason": "unpaid rehabilitation leave"
+    },
+    {
+      "institute": "exclusion",
+      "clause": "Allegato 3, pp. 54-60",
+      "text": 0,
+      "page": 54,
+      "quote": "PROTOCOLLO DI INTESA PER LA COSTITUZIONE DELLE RSU",
+      "reason": "election procedure; economic union leave separately reviewed"
+    },
+    {
+      "institute": "exclusion",
+      "clause": "CCNL 2021, pp. 1-68",
+      "text": 1,
+      "page": 2,
+      "quote": "Il giorno 12 luglio 2021 in Roma",
+      "reason": "2021 schedules and main articles superseded by 2024; preserved legacy agreements require separate verification"
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The 2021 and 2024 texts are read; earlier agreements they keep in force are not yet read: the CCNL 2000-2003 (art. 26 hardship amounts), the assistance regulation of 25 January 1993, the representation agreement of 10 January 2014 and the territorial contracts."
+}
