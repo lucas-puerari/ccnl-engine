@@ -12,6 +12,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 
+import pytest
+
 from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -52,6 +54,7 @@ def test_the_fewest_payments_of_the_roles_held_apply() -> None:
     assert held.months_per_year == 12
 
 
+@pytest.mark.census("alimentaristi-cooperative-e016")
 def test_the_fourteenth_run_of_a_vp_leaves_the_iar_out() -> None:
     """The June fourteenth of a V.P. pays the IAR item of no other worker."""
     base = _january()

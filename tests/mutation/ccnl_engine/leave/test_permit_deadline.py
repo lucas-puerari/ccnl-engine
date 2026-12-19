@@ -346,6 +346,7 @@ def test_fiori_pays_the_permits_with_the_march_pay(
     assert "permit_carryover" not in {b.detail for b in result.blockers}
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_fiaip_pays_the_permits_with_the_december_pay() -> None:
     """FIAIP art. 105: paid in December; the ROL hold December's twelfth."""
     result = _run(

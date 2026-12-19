@@ -12,6 +12,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -71,6 +73,7 @@ def _posted(result: PeriodResult, account: AccountKind) -> Decimal:
     )
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_paid_qsc_is_a_share_of_the_whole_monthly_pay() -> None:
     """1.60% + 12 EUR from the employer, 0.30% from the worker."""
     result = _run(frozenset({"ebnaip_qsc", "ebnaip_quota_forfetaria"}))
@@ -87,6 +90,7 @@ def test_the_thirteenth_pays_the_qsc_without_the_flat_quota() -> None:
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == _pct("0.016")
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_unpaid_qsc_owes_the_worker_two_point_four_percent() -> None:
     """Art. 11 d): 2.40% of the monthly pay, also on the extra months."""
     for thirteenth in (False, True):

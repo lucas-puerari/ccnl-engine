@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 60 verified / 29 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 65 verified / 25 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-11-24 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -73,6 +73,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta diaria against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Artt. 10, 12, 18, 77, 88, 94 of the CCNL 2008 and the apprenticeship of the renewal of 3 May 2013 (page images), against the verbale of 24 November 2022 and the renewal 2025-2028. | corrected | The apprenticeship is the under-classification of 2013 (18 months to D one level below; 36 months to C-AS two levels, one, then the destination for the last six months), not a 1.00 percentage; the apprentice net cap and the increments at the entry level.<br>A day of absence is 8 hours at the hourly quota of 174, not 1/26.<br>The tredicesima (artt. 77, 88, 94) is the only additional month. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | Coverage note 11 called the cap across episodes unmodelled (limitation sickness_pay_cap_across_episodes), resolved on 2026-12-04 with SicknessCumulation. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The overtime maggiorazioni against art. 17 of the signed 2008 text (p. 26) and the renewals of 2013, 2022 and 2025, which do not amend it. | corrected | The overtime bands held 35%, 50%, 60% and 70% from an unverified payroll-consultant page. Art. 17 c. 8: overtime 30%, holiday overtime 50%, night overtime 50%, and the rates are not cumulative. The bands now hold 30%, 50%, 50% and 50%. The 40% of overtime on the sixth day (n. 2) is not modelled. The 2016 and 2019 renewals were not read; secondary consolidated texts print the same 30/40/50/50. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The ferie of the impiegati, art. 93 of the signed 2008 text (p. 56). | corrected | Every worker had 20 days. Art. 93 grants the impiegati four weeks up to 5 years of service, four weeks and 1 day to 15, four weeks and 4 days to 18, five weeks beyond. The impiegati and quadri now take 20, 21, 24 and 25 days. The intermedi tiers of art. 83 are not modelled: the engine has no intermedio category. |
 
 ## Salary table
 

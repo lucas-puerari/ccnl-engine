@@ -1,5 +1,1273 @@
 {
   "schema_version": 1,
   "ccnl_id": "aziende-termali-federterme",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_ordinary",
+      "institute": "annual_leave",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 31 I"
+      },
+      "discriminant": "160 hours annual leave",
+      "rule": "",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 160 hours annual leave; collect exact test."
+    },
+    {
+      "id": "base_salary_apprentice_fifth",
+      "institute": "base_salary",
+      "variant": "apprentice_fifth",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 13 II g"
+      },
+      "discriminant": "5th final: 6th base then 6th plus half differential",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/rules/test_midpoint.py::test_midpoint_averages_every_component"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "base_salary_apprentice_other",
+      "institute": "base_salary",
+      "variant": "apprentice_other",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 13 II h"
+      },
+      "discriminant": "other final levels two lower then one lower",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for base_salary_apprentice_other; verify the cited bundle values."
+    },
+    {
+      "id": "base_salary_contingency",
+      "institute": "base_salary",
+      "variant": "contingency",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 83 I"
+      },
+      "discriminant": "fixed contingency nine levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for base_salary_contingency; verify the cited bundle values."
+    },
+    {
+      "id": "base_salary_discontinuous_hours",
+      "institute": "base_salary",
+      "variant": "discontinuous_hours",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 19 V"
+      },
+      "discriminant": "45 hours at normal hourly pay for discontinuous occupations",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify 45 hours at normal hourly pay for discontinuous occupations with a collected test."
+    },
+    {
+      "id": "base_salary_edr",
+      "institute": "base_salary",
+      "variant": "edr",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 83 II"
+      },
+      "discriminant": "€10.32 EDR 13 installments",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.fixed_allowances; src/ccnl_engine/compensation/element/services.py",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5_2.py::TestLoadAziendeTermaliFederterme::test_aziende_termali_federterme_edr_on_thirteen_months"
+      ],
+      "remediation": "None for the €10.32 x13 bundle value; add a payslip test if end-to-end payment evidence is needed."
+    },
+    {
+      "id": "base_salary_extra_levels",
+      "institute": "base_salary",
+      "variant": "extra_levels",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 23-bis V"
+      },
+      "discriminant": "extra workers 4/4S €14.10; 5 €13.55; 6 €12.45",
+      "rule": "",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute extra workers 4/4S €14.10; 5 €13.55; 6 €12.45; collect exact test."
+    },
+    {
+      "id": "base_salary_nine_levels",
+      "institute": "base_salary",
+      "variant": "nine_levels",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 82"
+      },
+      "discriminant": "nine levels and five increments 2024-2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for base_salary_nine_levels; verify the cited bundle values."
+    },
+    {
+      "id": "base_salary_unworked_hours",
+      "institute": "base_salary",
+      "variant": "unworked_hours",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 35, mensilizzazione II b"
+      },
+      "discriminant": "unpaid hours monthly pay /173.33",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for base_salary_unworked_hours; verify the cited bundle values."
+    },
+    {
+      "id": "bilateral_funds_osservatorio",
+      "institute": "bilateral_funds",
+      "variant": "osservatorio",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 1 C, dichiarazione delle parti"
+      },
+      "discriminant": "all employees",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "board_lodging_remote_site",
+      "institute": "board_lodging",
+      "variant": "remote_site",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 50"
+      },
+      "discriminant": "remote site housing/transport compensation unspecified amount",
+      "rule": "",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute remote site housing/transport compensation unspecified amount; collect exact test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 39 I-III"
+      },
+      "discriminant": "company negotiated performance bonus",
+      "rule": "",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute company negotiated performance bonus; collect exact test."
+    },
+    {
+      "id": "cash_handling_impiegati",
+      "institute": "cash_handling",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 49 I"
+      },
+      "discriminant": "cash handling 7% base plus contingency",
+      "rule": "",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute cash handling 7% base plus contingency; collect exact test."
+    },
+    {
+      "id": "child_school_transport_remote_school",
+      "institute": "child_school_transport",
+      "variant": "remote_school",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 53 I-II"
+      },
+      "discriminant": "school transport pass or half regular pass",
+      "rule": "",
+      "calculation": "child_school_transport",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute school transport pass or half regular pass; collect exact test."
+    },
+    {
+      "id": "disciplinary_deduction_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "fine",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 62 II b"
+      },
+      "discriminant": "disciplinary fine <= three hours",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute disciplinary fine <= three hours; collect exact test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 62 II c"
+      },
+      "discriminant": "disciplinary suspension <= three days",
+      "rule": "",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute disciplinary suspension <= three days; collect exact test."
+    },
+    {
+      "id": "domestic_violence_leave_protected_worker",
+      "institute": "domestic_violence_leave",
+      "variant": "protected_worker",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 1 F V-VII"
+      },
+      "discriminant": "certified protected worker; 3+3 months",
+      "rule": "",
+      "calculation": "domestic_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement certified protected worker; 3+3 months; collect exact payroll test."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 37 I"
+      },
+      "discriminant": "14th monthly actual pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for fourteenth_month_all; verify the cited bundle values."
+    },
+    {
+      "id": "health_funds_nonpayment_edr",
+      "institute": "health_funds",
+      "variant": "nonpayment_edr",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 77 VIII"
+      },
+      "discriminant": "missing company health funds €16 x14",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.health_funds",
+      "calculation": "health_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_terme_funds.py::test_unpaid_health_fund_element_also_applies_to_fourteenth"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "health_funds_permanent",
+      "institute": "health_funds",
+      "variant": "permanent",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 77 III-IV"
+      },
+      "discriminant": "health fund €10 employer €2 worker per fund payment period",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.health_funds",
+      "calculation": "health_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
+      ],
+      "remediation": "Verify the periodicity against the signed art. 77 and the fund regulation separately."
+    },
+    {
+      "id": "health_funds_temporary",
+      "institute": "health_funds",
+      "variant": "temporary",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 77 VI"
+      },
+      "discriminant": "temporary >3 months opting in; worker pays nonworked periods",
+      "rule": "",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute temporary >3 months opting in; worker pays nonworked periods; collect exact test."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 16 II"
+      },
+      "discriminant": "higher duty minimum differential",
+      "rule": "",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute higher duty minimum differential; collect exact test."
+    },
+    {
+      "id": "hourly_base_monthly_divisor",
+      "institute": "hourly_base",
+      "variant": "monthly_divisor",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 XII"
+      },
+      "discriminant": "173.33 hourly divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.hourly_divisor; src/ccnl_engine/leave/permit/monetised.py",
+      "calculation": "hourly_base",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_5_2.py::TestLoadAziendeTermaliFederterme::test_aziende_termali_federterme_hourly_divisor"
+      ],
+      "remediation": "None for the 173.33 bundle divisor; an end-to-end hourly-payslip test would strengthen the evidence."
+    },
+    {
+      "id": "late_pay_interest_over_10_days",
+      "institute": "late_pay_interest",
+      "variant": "over_10_days",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 35 V"
+      },
+      "discriminant": "monthly wages more than 10 days overdue",
+      "rule": "",
+      "calculation": "late_pay_interest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement official discount rate plus 2 percentage points on late wages; collect a specific test."
+    },
+    {
+      "id": "night_work_impiegati",
+      "institute": "night_work",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 tabella"
+      },
+      "discriminant": "night impiegati 50%",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for night_work_impiegati; verify the cited bundle values."
+    },
+    {
+      "id": "night_work_operai",
+      "institute": "night_work",
+      "variant": "operai",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 tabella"
+      },
+      "discriminant": "night operai 45%",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for night_work_operai; verify the cited bundle values."
+    },
+    {
+      "id": "overtime_discontinuous_45",
+      "institute": "overtime",
+      "variant": "discontinuous_45",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 19 V"
+      },
+      "discriminant": "discontinuous 45-hour threshold",
+      "rule": "",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute discontinuous 45-hour threshold; collect exact test."
+    },
+    {
+      "id": "overtime_impiegati",
+      "institute": "overtime",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 tabella"
+      },
+      "discriminant": "overtime impiegati 40/65/65/90/100%",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for overtime_impiegati; verify the cited bundle values."
+    },
+    {
+      "id": "overtime_night_shift_extension",
+      "institute": "overtime",
+      "variant": "night_shift_extension",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 tabella 9"
+      },
+      "discriminant": "50% overtime after night shift beginning 22h",
+      "rule": "",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify 50% overtime after night shift beginning 22h with a collected test."
+    },
+    {
+      "id": "overtime_operai",
+      "institute": "overtime",
+      "variant": "operai",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 tabella"
+      },
+      "discriminant": "overtime operai rates 40/55/50/65/100%",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for overtime_operai; verify the cited bundle values."
+    },
+    {
+      "id": "paid_assembly_harassment",
+      "institute": "paid_assembly",
+      "variant": "harassment",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 1 E XIV"
+      },
+      "discriminant": "employee; annual hour",
+      "rule": "",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employee; annual hour; collect exact payroll test."
+    },
+    {
+      "id": "paid_assembly_union",
+      "institute": "paid_assembly",
+      "variant": "union",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 75 I"
+      },
+      "discriminant": "union assembly paid 10 hours/year",
+      "rule": "",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute union assembly paid 10 hours/year; collect exact test."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 10-bis II"
+      },
+      "discriminant": "bereavement or grave illness 3 days",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bereavement or grave illness 3 days; collect exact payroll test."
+    },
+    {
+      "id": "paid_leave_ex_holidays",
+      "institute": "paid_leave",
+      "variant": "ex_holidays",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 32"
+      },
+      "discriminant": "four abolished holidays paid days",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute four abolished holidays paid days; collect exact test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 33 I"
+      },
+      "discriminant": "15 calendar days paid marriage leave",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 15 calendar days paid marriage leave; collect exact test."
+    },
+    {
+      "id": "paid_leave_rol",
+      "institute": "paid_leave",
+      "variant": "rol",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 18 4 I"
+      },
+      "discriminant": "64 paid hours per year proportional",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 64 paid hours per year proportional; collect exact test."
+    },
+    {
+      "id": "paid_leave_student_exams",
+      "institute": "paid_leave",
+      "variant": "student_exams",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 47 III"
+      },
+      "discriminant": "student examination paid days plus two preceding university",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute student examination paid days plus two preceding university; collect exact test."
+    },
+    {
+      "id": "paid_leave_study_150",
+      "institute": "paid_leave",
+      "variant": "study_150",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 48 VI"
+      },
+      "discriminant": "basic education 150 hours per triennium",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute basic education 150 hours per triennium; collect exact test."
+    },
+    {
+      "id": "paid_leave_study_90",
+      "institute": "paid_leave",
+      "variant": "study_90",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 48 V"
+      },
+      "discriminant": "study 90 hours per 3 years",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute study 90 hours per 3 years; collect exact test."
+    },
+    {
+      "id": "paid_leave_union_directors",
+      "institute": "paid_leave",
+      "variant": "union_directors",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 71 III"
+      },
+      "discriminant": "union directors 75 paid hours/year",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute union directors 75 paid hours/year; collect exact test."
+    },
+    {
+      "id": "paid_leave_union_representatives",
+      "institute": "paid_leave",
+      "variant": "union_representatives",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 71 VI-VII"
+      },
+      "discriminant": "union representatives paid pool 1 hour per employee plus 10%",
+      "rule": "",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify union representatives paid pool 1 hour per employee plus 10% with a collected test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 10 V"
+      },
+      "discriminant": "parental hourly leave limit 120 hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for parental_leave_hourly; verify the cited bundle values."
+    },
+    {
+      "id": "part_time_elastic_hours_4_days",
+      "institute": "part_time",
+      "variant": "elastic_hours_4_days",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 20 VIII"
+      },
+      "discriminant": "additional hours 4 days 25%",
+      "rule": "",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute additional hours 4 days 25%; collect exact test."
+    },
+    {
+      "id": "part_time_elastic_hours_short",
+      "institute": "part_time",
+      "variant": "elastic_hours_short",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 20 VIII"
+      },
+      "discriminant": "additional hours shorter notice 30%",
+      "rule": "",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute additional hours shorter notice 30%; collect exact test."
+    },
+    {
+      "id": "part_time_elastic_schedule_4_days",
+      "institute": "part_time",
+      "variant": "elastic_schedule_4_days",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 20 V"
+      },
+      "discriminant": "schedule change 4 days 1.5%",
+      "rule": "",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute schedule change 4 days 1.5%; collect exact test."
+    },
+    {
+      "id": "part_time_elastic_schedule_short",
+      "institute": "part_time",
+      "variant": "elastic_schedule_short",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 20 V"
+      },
+      "discriminant": "schedule change shorter notice 3%",
+      "rule": "",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute schedule change shorter notice 3%; collect exact test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 20 XI 3"
+      },
+      "discriminant": "part-time pay proportional to hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.base_salary; src/ccnl_engine/compensation/element/services.py (weekly_hours / full_time_weekly_hours)",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected payroll test for this CCNL asserting proportional base pay and allowances at stated part-time hours; check Art. 20 XI 3 against the output."
+    },
+    {
+      "id": "seasonal_bonus_levels_1_3",
+      "institute": "seasonal_bonus",
+      "variant": "levels_1_3",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 38 II"
+      },
+      "discriminant": "seasonal fixed term 8.52/month",
+      "rule": "",
+      "calculation": "seasonal_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute seasonal fixed term 8.52/month; collect exact test."
+    },
+    {
+      "id": "seasonal_bonus_levels_4_6",
+      "institute": "seasonal_bonus",
+      "variant": "levels_4_6",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 38 II"
+      },
+      "discriminant": "seasonal fixed term 5.68/month",
+      "rule": "",
+      "calculation": "seasonal_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute seasonal fixed term 5.68/month; collect exact test."
+    },
+    {
+      "id": "seniority_general",
+      "institute": "seniority",
+      "variant": "general",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 36 1"
+      },
+      "discriminant": "five biennial increments by level",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for seniority_general; verify the cited bundle values."
+    },
+    {
+      "id": "seniority_legacy_1979",
+      "institute": "seniority",
+      "variant": "legacy_1979",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 36 norme transitorie"
+      },
+      "discriminant": "pre-1980 frozen increments and legacy max",
+      "rule": "",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute pre-1980 frozen increments and legacy max; collect exact test."
+    },
+    {
+      "id": "shift_work_continuous",
+      "institute": "shift_work",
+      "variant": "continuous",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 25 II-III"
+      },
+      "discriminant": "continuous shifts 6.5%",
+      "rule": "",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute continuous shifts 6.5%; collect exact test."
+    },
+    {
+      "id": "sickness_disabled_care_leave",
+      "institute": "sickness",
+      "variant": "disabled_care_leave",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 10-bis VIII"
+      },
+      "discriminant": "disabled workers care leave 30 days",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disabled workers care leave 30 days; collect exact payroll test."
+    },
+    {
+      "id": "sickness_integration",
+      "institute": "sickness",
+      "variant": "integration",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 44 4 I"
+      },
+      "discriminant": "day 4 through six months integrate to full net",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/unit/ccnl_engine/sickness/test_federterme.py::test_federterme_sickness_pay"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "sickness_life_saving_pregnancy_hospital",
+      "institute": "sickness",
+      "variant": "life_saving_pregnancy_hospital",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 44 4 IV"
+      },
+      "discriminant": "hospital, lifesaving treatments or pregnant 100% waiting",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/unit/ccnl_engine/sickness/test_federterme.py::test_a_point_iv_episode_is_paid_in_full_and_not_counted"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "sickness_short_fixed_term",
+      "institute": "sickness",
+      "variant": "short_fixed_term",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 44 4 III"
+      },
+      "discriminant": "fixed term <=4 months third event follows fifth rule",
+      "rule": "",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute fixed term <=4 months third event follows fifth rule; collect exact test."
+    },
+    {
+      "id": "sickness_waiting_days",
+      "institute": "sickness",
+      "variant": "waiting_days",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 44 4 II"
+      },
+      "discriminant": "first two events 100%; third 66%; fourth 50%; fifth days 1-2 zero day3 50%",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/unit/ccnl_engine/sickness/test_federterme.py::test_federterme_sickness_pay"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 32"
+      },
+      "discriminant": "4 November treated as Sunday coincident holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Implement or verify 4 November treated as Sunday coincident holiday with a collected test."
+    },
+    {
+      "id": "sunday_holiday_patron_sick_operaio",
+      "institute": "sunday_holiday",
+      "variant": "patron_sick_operaio",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 30 III"
+      },
+      "discriminant": "patron holiday on sickness or injury for operai",
+      "rule": "",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify patron holiday on sickness or injury for operai with a collected test."
+    },
+    {
+      "id": "sunday_holiday_sunday_festivity",
+      "institute": "sunday_holiday",
+      "variant": "sunday_festivity",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 30 IV"
+      },
+      "discriminant": "holiday falling Sunday 1/26",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for sunday_holiday_sunday_festivity; verify the cited bundle values."
+    },
+    {
+      "id": "sunday_holiday_sunday_ordinary",
+      "institute": "sunday_holiday",
+      "variant": "sunday_ordinary",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 24 X"
+      },
+      "discriminant": "Sunday work with other weekly rest 10%",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for sunday_holiday_sunday_ordinary; verify the cited bundle values."
+    },
+    {
+      "id": "supplementary_work_first_60",
+      "institute": "supplementary_work",
+      "variant": "first_60",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 20 XI D"
+      },
+      "discriminant": "first 60 additional hours ordinary pay",
+      "rule": "",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute first 60 additional hours ordinary pay; collect exact test."
+    },
+    {
+      "id": "termination_notice_general",
+      "institute": "termination_notice",
+      "variant": "general",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 42 II"
+      },
+      "discriminant": "notice indemnity ordinary wage",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected test exercises adjacent notice/injury behavior but does not assert this exact indemnity or injury-day earning; add a value-specific test."
+    },
+    {
+      "id": "termination_notice_levels_by_seniority",
+      "institute": "termination_notice",
+      "variant": "levels_by_seniority",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 42 VIII-IX"
+      },
+      "discriminant": "bands by level 15/20 days through 3 months and 5-year cutoff",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federterme_notice.py::test_the_band_of_the_level_and_the_service[dismissal-5-60-length0]"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 14 III"
+      },
+      "discriminant": "probation no notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.notice.bands; src/ccnl_engine/termination/notice/worker.py#in_probation",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test for this CCNL ending employment during probation, asserting zero notice and zero indemnity (Art. 14 III)."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 43 II"
+      },
+      "discriminant": "TFR statutory accrual restricted to listed compensation elements",
+      "rule": "",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute TFR statutory accrual restricted to listed compensation elements; collect exact test."
+    },
+    {
+      "id": "termination_tfr_legacy_1983_1987",
+      "institute": "termination_tfr",
+      "variant": "legacy_1983_1987",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 43 norma transitoria"
+      },
+      "discriminant": "old operative/intermediate service transitional TFR fractions",
+      "rule": "",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify old operative/intermediate service transitional TFR fractions with a collected test."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 14 IV"
+      },
+      "discriminant": "TFR and leave accrued in probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.base_salary; src/ccnl_engine/leave/accrual/rules.py (monthly service); generic termination TFR settlement",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected this-CCNL probation-termination test asserting the TFR and accrued leave amounts of Art. 14 IV; verify generic settlement does not omit probation."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 37 I"
+      },
+      "discriminant": "13th monthly actual pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected value-specific payroll test for thirteenth_month_all; verify the cited bundle values."
+    },
+    {
+      "id": "thirteenth_month_parental_accrual",
+      "institute": "thirteenth_month",
+      "variant": "parental_accrual",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 10 VI"
+      },
+      "discriminant": "parental leave accrual; fourteenth only from 2027-12-01",
+      "rule": "",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental leave accrual; fourteenth only from 2027-12-01; collect exact payroll test."
+    },
+    {
+      "id": "training_leave_ecm",
+      "institute": "training_leave",
+      "variant": "ecm",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 4 II b"
+      },
+      "discriminant": "ECM course hours during shift",
+      "rule": "",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ECM course hours during shift; collect exact payroll test."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 41 III"
+      },
+      "discriminant": "transfer with dependents one monthly wage, halved with lodging",
+      "rule": "",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute transfer with dependents one monthly wage, halved with lodging; collect exact test."
+    },
+    {
+      "id": "transfer_allowance_single",
+      "institute": "transfer_allowance",
+      "variant": "single",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 41 III"
+      },
+      "discriminant": "transfer without dependents half monthly wage, halved with lodging",
+      "rule": "",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute transfer without dependents half monthly wage, halved with lodging; collect exact test."
+    },
+    {
+      "id": "transport_allowance_own_vehicle",
+      "institute": "transport_allowance",
+      "variant": "own_vehicle",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 52"
+      },
+      "discriminant": "negotiated monthly own vehicle allowance",
+      "rule": "",
+      "calculation": "transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute negotiated monthly own vehicle allowance; collect exact test."
+    },
+    {
+      "id": "travel_time_beyond_8",
+      "institute": "travel_time",
+      "variant": "beyond_8",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 40 II"
+      },
+      "discriminant": "travel hours past eight 50% ordinary",
+      "rule": "",
+      "calculation": "travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute travel hours past eight 50% ordinary; collect exact test."
+    },
+    {
+      "id": "travel_time_first_8",
+      "institute": "travel_time",
+      "variant": "first_8",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 40 II"
+      },
+      "discriminant": "travel first eight hours ordinary wage",
+      "rule": "",
+      "calculation": "travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute travel first eight hours ordinary wage; collect exact test."
+    },
+    {
+      "id": "unpaid_leave_short",
+      "institute": "unpaid_leave",
+      "variant": "short",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 11 II"
+      },
+      "discriminant": "unpaid leave up to 3 days",
+      "rule": "",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid leave up to 3 days; collect exact payroll test."
+    },
+    {
+      "id": "worker_category_bagnino_cohort",
+      "institute": "worker_category",
+      "variant": "bagnino_cohort",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 15, 5° livello, nota 1"
+      },
+      "discriminant": "bagnino promoted after 15 months",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute bagnino promoted after 15 months and add a collected test."
+    },
+    {
+      "id": "worker_category_level_1sa_1sb",
+      "institute": "worker_category",
+      "variant": "level_1sa_1sb",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 15 I"
+      },
+      "discriminant": "1SA/1SB professional profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels[code=1SA|1SB].description,category,base_salary; engine level lookup",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected test for this CCNL selecting both 1SA and 1SB and asserting their profiles, category and salary; the engine does not infer a level from duties."
+    },
+    {
+      "id": "worker_category_operai_impiegati_intermedi",
+      "institute": "worker_category",
+      "variant": "operai_impiegati_intermedi",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 15, nota a verbale"
+      },
+      "discriminant": "category determined from assignment and work profile",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify category determined from assignment and work profile with a collected test."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 15, quadri I-II"
+      },
+      "discriminant": "quadri level 1SA and 1SB",
+      "rule": "",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement or verify quadri level 1SA and 1SB with a collected test."
+    },
+    {
+      "id": "workplace_injury_day_of_injury",
+      "institute": "workplace_injury",
+      "variant": "day_of_injury",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 46 III"
+      },
+      "discriminant": "injury date full normal pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The collected test exercises adjacent notice/injury behavior but does not assert this exact indemnity or injury-day earning; add a value-specific test."
+    },
+    {
+      "id": "workplace_injury_net_integration",
+      "institute": "workplace_injury",
+      "variant": "net_integration",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 46 III"
+      },
+      "discriminant": "injury 100% net less insurer",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_terme_injury.py::test_an_injury_into_february_goes_on_without_a_new_carenza"
+      ],
+      "remediation": "Recheck the linked text and test when the agreement changes."
+    }
+  ]
 }

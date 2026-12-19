@@ -23,6 +23,7 @@ _DAY = date(2026, 3, 10)
 _LEVEL = ("informatica-pmi-unimatica", "5")
 
 
+@pytest.mark.census("informatica-pmi-unimatica")
 @pytest.mark.parametrize(
     ("changes", "daily"),
     [
@@ -54,6 +55,7 @@ def test_half_the_daily_pay_falls_with_the_length_of_the_mission(
     } == expected
 
 
+@pytest.mark.census("informatica-pmi-unimatica")
 def test_ordinary_night_hours_add_fifty_five_percent() -> None:
     """The hours sit in the monthly pay: the band adds the 55% alone."""
     result = _run(NightShiftEvent(_DAY, hours=Decimal(8)), ccnl=_LEVEL)
