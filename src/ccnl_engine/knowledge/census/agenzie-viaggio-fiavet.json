@@ -146,11 +146,14 @@
         "section": "Articolo 146"
       },
       "discriminant": "hourly_divisor_172_192",
-      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes 172 for 40-hour staff but lacks 192 for 45-hour discontinuous staff; add category-specific divisor and a FIAVET test covering both cases. The collected loader test only checks 172."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fiavet_hourly_divisor_text.py::test_the_divisor_follows_the_normal_week[forty-five-hours-192]",
+        "tests/knowledge/ccnl_engine/working_time/test_fiavet_hourly_divisor_text.py::test_the_divisor_follows_the_normal_week[forty-hours-172]"
+      ],
+      "remediation": "Recheck art. 146 at the next renewal."
     },
     {
       "id": "base_salary_minor_agency_contingency",

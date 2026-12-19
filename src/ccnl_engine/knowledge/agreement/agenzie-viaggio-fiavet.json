@@ -2670,7 +2670,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "c5afffdb99ef45c1356953a31751ea4daec291034528c5513bdb704b4cc45ba0",
+    "source_hash": "49df51e1b2b34f90686c22a4c3816cb525943c6a5d754a61c9c112dfb20a46d6",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2896,7 +2896,40 @@
             }
           }
         }
-      ]
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": "45",
+          "divisor": "192",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-fiavet-2019",
+                "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "56",
+              "section": "Articolo 146 - Determinazione della retribuzione oraria",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione per: - 192 per il personale con orario normale di quarantacinque ore settimanali; - 172 per il personale con orario normale di quaranta ore settimanali."
+            },
+            "transformation": "The 45-hour week of the discontinuous staff of art. 106 c. 4 (custodi, portieri, telefonisti, autisti ...) takes 192; the 40-hour week keeps the 172 of parameters.hourly_divisor. The caller states the 45-hour full-time week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-fiavet-discontinuous-divisor"
+            }
+          }
+        }
+      ],
+      "hourly_divisor_weekly_hours": 40
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3636,6 +3669,27 @@
         ],
         "findings": [
           "The bundle had no health fund. Art. 161 enrols the permanent non-quadri in Fondo EST: 10 EUR a month from the employer (13 from January 2027) and 2 from the worker, or an element of 16 EUR on 14 months when the firm does not pay. Art. 139 enrols the quadri in Qu.A.S.: 340 EUR a year from the employer (360 from 2025, 380 from 2026) and 50 from the quadro, plus an enrolment fee of 340."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-discontinuous-divisor",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hourly divisor of art. 146 for the 45-hour week.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "Every worker took 172. Art. 146 sets 192 for the staff with a normal week of 45 hours (the discontinuous staff of art. 106 c. 4) and 172 for the 40-hour week."
         ]
       }
     ]
