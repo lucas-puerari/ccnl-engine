@@ -291,7 +291,7 @@
             "section": "Art. 2(2,5), Art. 3(2,3,3.1); CCNL Art. 77(III, IV, VIII), pp. 67-68",
             "quote": "è obbligatoria l’iscrizione in relazione ai rapporti di lavoro a tempo indeterminato, compresi gli apprendisti. [...] A decorrere dal 1° gennaio 2025 il contributo annuale è pari a centoquarantaquattro euro (€ 144), di cui centoventi euro a carico del datore di lavoro, per ciascun lavoratore assunto sia a tempo pieno sia a tempo parziale, e ventiquattro euro a carico del lavoratore. [...] la quota a carico del lavoratore, che sarà trattenuta mensilmente dalla retribuzione del dipendente."
           },
-          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 first-enrolment fee is not a recurring amount and remains a limitation.",
+          "transformation": "Accrue the annual EUR 120/24 as EUR 10/2 per ordinary month; the regulation requires one annual advance payment and prorates first-year enrolments, neither of which is represented by this accrual. CCNL Art. 77(VIII), PDF pp. 67-68, provides a EUR 16 gross non-absorbable element for 14 payments when the employer omits fund payments; it enters remuneration under Arts. 82-83. The EUR 15 first-enrolment fee is not a recurring amount and remains a limitation. Art. 77 V (p. 67): 'I contributi saranno versati al Fondo con la periodicità e le modalità stabilite nella regolamentazione dello stesso': the CCNL hands the periodicity of the 10 and 2 EUR of comma IV to the fund regulation, whose 120 and 24 EUR a year are these shares a month (maintainer check of 2026-12-19). A health fund: the employer owes the INPS solidarity contribution of 10% on its share (L. 166/1991 art. 9-bis), as for FONTUR in Turismo.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -302,7 +302,38 @@
             "verification_status": "verified",
             "review_id": "2026-11-10-ai-terme-funds"
           }
-        }
+        },
+        "fixed_term_opt_in": {
+          "initial_months_over": 3,
+          "idle_months_charged": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aziende-termali-ccnl-2024-pdf",
+                "title": "CCNL Aziende Termali 2024-2027",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "67",
+              "section": "Art. 77 VI - Assistenza sanitaria integrativa",
+              "quote": "E' consentita l'iscrizione al Fondo di lavoratrici/lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che la lavoratrice/il lavoratore ne faccia richiesta per iscritto all'azienda all'atto dell'assunzione, dichiarando di assumere a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati - che sarà pari a quello delle lavoratrici/dei lavoratori assunti a tempo indeterminato - ed autorizzando la trattenuta dei relativi importi dalle competenze di fine rapporto."
+            },
+            "transformation": "The worker names the fund in Employment.fund_opt_ins at the hiring; an initial term over three months is enrolled. The run of the end withholds the employer and worker shares of the months of the calendar year left (the Turismo art. 163 c. 3 wording, same mechanism).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T19:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-termali-fontur-fixed-term"
+            }
+          }
+        },
+        "solidarity_rate": "0.1"
       }
     ],
     "seniority_increments": {
@@ -2854,7 +2885,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8b88a525011939a8636f4c3c02cc50fddb5a225dd4073ab3a59ad8cdc1b8f181",
+    "source_hash": "bc0c9a270cbca3cb0287d1611343ce81a48dd69ccdb897e5ef740bf778329fba",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3344,12 +3375,12 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-20T03:00:00Z",
+              "extraction_timestamp": "2026-12-19T03:00:00Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-20T03:00:00Z",
+              "verified_at": "2026-12-19T03:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-20-ai-termali-overtime-shift"
+              "review_id": "2026-12-19-ai-termali-overtime-shift"
             }
           },
           "shift_workers": true
@@ -4483,8 +4514,8 @@
         ]
       },
       {
-        "id": "2026-12-20-ai-termali-overtime-shift",
-        "date": "2026-12-20",
+        "id": "2026-12-19-ai-termali-overtime-shift",
+        "date": "2026-12-19",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Art. 24 of the CCNL of 8 October 2024 (PDF p. 40), row 9 of the overtime table.",
@@ -4501,6 +4532,28 @@
         ],
         "findings": [
           "Row 9 (turnisti after the 8-hour night shift, 50%) was missing: a turnista's night overtime took row 6 (55% operai, 65% impiegati)."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-termali-fontur-fixed-term",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 77 of the CCNL 2024-2027 (PDF p. 67): the periodicity of the FONTUR shares, the fixed terms by request, the solidarity contribution.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[fontur_terme]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Comma V hands the periodicity to the fund regulation: 120 and 24 EUR a year, the 10 and 2 of comma IV a month; confirmed.",
+          "Added the fixed terms over three months enrolled by request (comma VI), and the 10% INPS solidarity on the employer share of a health fund, which was missing."
         ]
       }
     ]
