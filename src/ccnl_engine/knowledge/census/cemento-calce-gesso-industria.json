@@ -1,5 +1,2525 @@
 {
   "schema_version": 1,
   "ccnl_id": "cemento-calce-gesso-industria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_operai_deduction",
+      "institute": "absence",
+      "variant": "operai_deduction",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 72"
+      },
+      "discriminant": "operai_deduction",
+      "rule": "ccnl/cemento-calce-gesso-industria:absence",
+      "calculation": "absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 72 (operai_deduction; excerpt: viene detratta una quota oraria degli elementi mensilizza- ti). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "absence_unpaid_permission",
+      "institute": "absence",
+      "variant": "unpaid_permission",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 38"
+      },
+      "discriminant": "unpaid_permission",
+      "rule": "ccnl/cemento-calce-gesso-industria:absence",
+      "calculation": "absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 38 (unpaid_permission; excerpt: potranno essere accordati brevi permessi ai). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "annual_leave_apprentice",
+      "institute": "annual_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/cemento-calce-gesso-industria:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice; excerpt: Le ferie di cui all’art. 46 matureranno pro quota con riferimento al servi). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "annual_leave_service_bands",
+      "institute": "annual_leave",
+      "variant": "service_bands",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 46"
+      },
+      "discriminant": "service_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "20 days through 15 years are stored and read by leave/services.py; the 22-day entitlement after 15 years is missing. Add the >15-year tier and a CCNL-specific service-boundary accrual test."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 46"
+      },
+      "discriminant": "termination_payout",
+      "rule": "ccnl/cemento-calce-gesso-industria:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 46 (termination_payout; excerpt: La risoluzione del rapporto di lavoro per qualsiasi motivo non pregiudica il). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "base_salary_ae1_superminimum",
+      "institute": "base_salary",
+      "variant": "ae1_superminimum",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 44"
+      },
+      "discriminant": "ae1_superminimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AE1].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores levels[AE1].base_salary; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "base_salary_contingency_edr",
+      "institute": "base_salary",
+      "variant": "contingency_edr",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 45"
+      },
+      "discriminant": "contingency_edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores levels[*].fixed_allowances; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "base_salary_discontinuous_extra_hours",
+      "institute": "base_salary",
+      "variant": "discontinuous_extra_hours",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 35"
+      },
+      "discriminant": "discontinuous_extra_hours",
+      "rule": "ccnl/cemento-calce-gesso-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 35 (discontinuous_extra_hours; excerpt: Per i lavoratori addetti ai lavori discontinui o di semplice attesa o custo- dia,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "base_salary_edr_thirteen",
+      "institute": "base_salary",
+      "variant": "edr_thirteen",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 45"
+      },
+      "discriminant": "edr_thirteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].fixed_allowances[EDR]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores levels[*].fixed_allowances[EDR]; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 31"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/cemento-calce-gesso-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 31 (higher_duties; excerpt: ovvero percependo la differenza retributiva in caso di mansioni di un livello superiore.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 42"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadCementoCalceGessoIndustria::test_cemento_hourly_divisor"
+      ],
+      "remediation": "Recheck the linked tests against Art. 42 when the text changes."
+    },
+    {
+      "id": "base_salary_increases_2026_2027",
+      "institute": "base_salary",
+      "variant": "increases_2026_2027",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 44, aumenti retributivi mensili"
+      },
+      "discriminant": "increases_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores levels[*].base_salary; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "base_salary_monthly_levels",
+      "institute": "base_salary",
+      "variant": "monthly_levels",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 44, minimi tabellari"
+      },
+      "discriminant": "monthly_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores all 12 level pay tables: 2026-10-01 AS3 1751.82 and 2027-10-01 AS3 1806.82, matching the minimi table. Collected tests cover only 2024/2025 AS3, not these tranches or other levels; add focused 2026/2027 pay-calculation tests."
+    },
+    {
+      "id": "base_salary_monthly_operai",
+      "institute": "base_salary",
+      "variant": "monthly_operai",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 72"
+      },
+      "discriminant": "monthly_operai",
+      "rule": "ccnl/cemento-calce-gesso-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 72 (monthly_operai; excerpt: compensa tutte le ore lavorative e retribuibili comprese nell’ambito). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "base_salary_parameter_scale",
+      "institute": "base_salary",
+      "variant": "parameter_scale",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 29, tabella scala parametrale"
+      },
+      "discriminant": "parameter_scale",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores levels[*].base_salary; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "base_salary_permanent_promotion",
+      "institute": "base_salary",
+      "variant": "permanent_promotion",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 31"
+      },
+      "discriminant": "permanent_promotion",
+      "rule": "ccnl/cemento-calce-gesso-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 31 (permanent_promotion; excerpt: Trascorso un periodo di 5 mesi consecutivi nel disimpegno di mansioni). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "base_salary_probation",
+      "institute": "base_salary",
+      "variant": "probation",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 21"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/cemento-calce-gesso-industria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 21 probation payroll calculation and collect a specific test."
+    },
+    {
+      "id": "board_lodging_company_canteen",
+      "institute": "board_lodging",
+      "variant": "company_canteen",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 52"
+      },
+      "discriminant": "company_canteen",
+      "rule": "ccnl/cemento-calce-gesso-industria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 52 (company_canteen; excerpt: A partire dal 1° gennaio 2026 il costo del pasto sarà interamente soste- nuto). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "board_lodging_funeral_transport",
+      "institute": "board_lodging",
+      "variant": "funeral_transport",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 69"
+      },
+      "discriminant": "funeral_transport",
+      "rule": "ccnl/cemento-calce-gesso-industria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 69 (funeral_transport; excerpt: In caso di morte del lavoratore che si trova in trasferta, l’Azienda assumerà). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "board_lodging_housing_rent",
+      "institute": "board_lodging",
+      "variant": "housing_rent",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 78"
+      },
+      "discriminant": "housing_rent",
+      "rule": "ccnl/cemento-calce-gesso-industria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 78 (housing_rent; excerpt: verrà effettuata contro pagamento di un limitato canone di af- fitto,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "board_lodging_small_plant",
+      "institute": "board_lodging",
+      "variant": "small_plant",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 52"
+      },
+      "discriminant": "small_plant",
+      "rule": "ccnl/cemento-calce-gesso-industria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 52 (small_plant; excerpt: sarà riconosciuta una indennità sostitutiva di mensa nella misura di euro). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "board_lodging_substitute_2026",
+      "institute": "board_lodging",
+      "variant": "substitute_2026",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 52"
+      },
+      "discriminant": "substitute_2026",
+      "rule": "ccnl/cemento-calce-gesso-industria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 52 (substitute_2026; excerpt: viene definita in euro 2,00 (due/00) per ogni giorno di presenza.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "bonus_pdr_apprentice",
+      "institute": "bonus_pdr",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/cemento-calce-gesso-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice; excerpt: Il Premio di risultato di cui all’art. 51 verrà corrisposto a partire dal se- condo). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 1 B"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/cemento-calce-gesso-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company-agreement performance bonus using agreed targets and measured company results; collect a specific test."
+    },
+    {
+      "id": "bonus_pdr_frozen_company",
+      "institute": "bonus_pdr",
+      "variant": "frozen_company",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 29, chiarimenti a verbale"
+      },
+      "discriminant": "frozen_company",
+      "rule": "ccnl/cemento-calce-gesso-industria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 29, chiarimenti a verbale (frozen_company; excerpt: Premi aziendali mensili e/o annui congelati: la nuova classificazione non). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "call_back_day_night",
+      "institute": "call_back",
+      "variant": "day_night",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 71"
+      },
+      "discriminant": "day_night",
+      "rule": "ccnl/cemento-calce-gesso-industria:call_back",
+      "calculation": "call_back",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 71 (day_night; excerpt: Al lavoratore che venga occasionalmente e improvvisamente richiesta). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "cash_allowance_cashier",
+      "institute": "cash_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 79"
+      },
+      "discriminant": "cashier",
+      "rule": "ccnl/cemento-calce-gesso-industria:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 79 (cashier; excerpt: verrà corrisposta una indennità pari al 3,45 per cento del mini- mo). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "compensatory_rest_banked_overtime",
+      "institute": "compensatory_rest",
+      "variant": "banked_overtime",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.1, chiarimento 3"
+      },
+      "discriminant": "banked_overtime",
+      "rule": "ccnl/cemento-calce-gesso-industria:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.1, chiarimento 3 (banked_overtime; excerpt: eccedenti le 48 ore settimanali, potranno). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "compensatory_rest_christmas_eve_shift",
+      "institute": "compensatory_rest",
+      "variant": "christmas_eve_shift",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 47"
+      },
+      "discriminant": "christmas_eve_shift",
+      "rule": "ccnl/cemento-calce-gesso-industria:compensatory_rest",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 47 (christmas_eve_shift; excerpt: A partire dall’anno 2026 anche ai lavoratori turnisti del primo e del terzo). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "damages_material_loss",
+      "institute": "damages",
+      "variant": "material_loss",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 64"
+      },
+      "discriminant": "material_loss",
+      "rule": "ccnl/cemento-calce-gesso-industria:damages",
+      "calculation": "damages",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 64 (material_loss; excerpt: Il lavoratore risponderà - e l’Azienda potrà rivalersene sulle sue com- petenze). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "disciplinary_fine_maximum_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "maximum_three_hours",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 66"
+      },
+      "discriminant": "maximum_three_hours",
+      "rule": "ccnl/cemento-calce-gesso-industria:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 66 (maximum_three_hours; excerpt: c) multa fino al massimo di 3 ore di retribuzione). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "disciplinary_suspension_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "three_days",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 66"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/cemento-calce-gesso-industria:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 66 (three_days; excerpt: d) sospensione dal lavoro e dal trattamento economico per un periodo). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "equalisation_element_part_time",
+      "institute": "equalisation_element",
+      "variant": "part_time",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 51 bis"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/cemento-calce-gesso-industria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 51 bis (part_time; excerpt: Detto importo sarà riproporzionato per i lavoratori a tempo par- ziale). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "equalisation_element_permanent_2026",
+      "institute": "equalisation_element",
+      "variant": "permanent_2026",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 51 bis"
+      },
+      "discriminant": "permanent_2026",
+      "rule": "ccnl/cemento-calce-gesso-industria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 51 bis (permanent_2026; excerpt: A decorrere dal 1° gennaio 2026 l’importo dell’elemento di garanzia retri- butiva). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "equalisation_element_termination",
+      "institute": "equalisation_element",
+      "variant": "termination",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 51 bis"
+      },
+      "discriminant": "termination",
+      "rule": "ccnl/cemento-calce-gesso-industria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 51 bis (termination; excerpt: Nel caso di risoluzione del rapporto di lavoro antecedentemente al mo- mento). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "fixed_allowance_graduate_unrelated",
+      "institute": "fixed_allowance",
+      "variant": "graduate_unrelated",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 77"
+      },
+      "discriminant": "graduate_unrelated",
+      "rule": "ccnl/cemento-calce-gesso-industria:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 77 (graduate_unrelated; excerpt: mensile di importo pari al 4,15 per cento del minimo tabellare per tale). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "fixed_allowance_quadri_function",
+      "institute": "fixed_allowance",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 29 B"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[AD3].fixed_allowances[INDENNITA_FUNZIONE]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "EUR 41.32 is stored and paid as an AD3 allowance by compensation/element/rules.py. The collected loader test checks the amount but not quadro eligibility; condition payment on quadro qualification and test quadro versus non-quadro AD3 payroll."
+    },
+    {
+      "id": "hardship_allowance_averaged_accrual",
+      "institute": "hardship_allowance",
+      "variant": "averaged_accrual",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 73"
+      },
+      "discriminant": "averaged_accrual",
+      "rule": "ccnl/cemento-calce-gesso-industria:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 73 (averaged_accrual; excerpt: sulla base della maggiorazione media realizzata negli ultimi 12 mesi.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "hardship_allowance_calce_operai",
+      "institute": "hardship_allowance",
+      "variant": "calce_operai",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 73 B"
+      },
+      "discriminant": "calce_operai",
+      "rule": "ccnl/cemento-calce-gesso-industria:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 73 B (calce_operai; excerpt: B) Calce, Gesso e Malte - Operaiù). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "hardship_allowance_cemento_operai",
+      "institute": "hardship_allowance",
+      "variant": "cemento_operai",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 73 A"
+      },
+      "discriminant": "cemento_operai",
+      "rule": "ccnl/cemento-calce-gesso-industria:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 73 A (cemento_operai; excerpt: A) Cemento e lavorazioni promiscue (cemento, calce, gesso e malte) - Operai). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "hardship_allowance_intermedi",
+      "institute": "hardship_allowance",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 73 C"
+      },
+      "discriminant": "intermedi",
+      "rule": "ccnl/cemento-calce-gesso-industria:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 73 C (intermedi; excerpt: C) Cemento e lavorazioni promiscue (cemento, calce, gesso e malte) - Calce,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "health_fund_altea_2026",
+      "institute": "health_fund",
+      "variant": "altea_2026",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61"
+      },
+      "discriminant": "altea_2026",
+      "rule": "ccnl/cemento-calce-gesso-industria:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 (altea_2026; excerpt: Dal 1° gennaio 2026, la contribuzione a carico dell’azienda per ogni di- pendente). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "interruption_pay_at_disposal",
+      "institute": "interruption_pay",
+      "variant": "at_disposal",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 36"
+      },
+      "discriminant": "at_disposal",
+      "rule": "ccnl/cemento-calce-gesso-industria:interruption_pay",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 36 (at_disposal; excerpt: Qualora invece il lavoratore venga trattenuto a disposizione dell’Azien- da). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "interruption_pay_force_majeure",
+      "institute": "interruption_pay",
+      "variant": "force_majeure",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 36"
+      },
+      "discriminant": "force_majeure",
+      "rule": "ccnl/cemento-calce-gesso-industria:interruption_pay",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 36 (force_majeure; excerpt: In caso di interruzioni di breve durata dovute a causa di forza maggio- re,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "late_pay_interest",
+      "institute": "late_pay",
+      "variant": "interest",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 43"
+      },
+      "discriminant": "interest",
+      "rule": "ccnl/cemento-calce-gesso-industria:late_pay",
+      "calculation": "late_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 43 (interest; excerpt: Nel caso che l’Azienda ritardi di oltre 15 giorni il pagamento, decorre- ranno). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "laundry_allowance_operational_2027",
+      "institute": "laundry_allowance",
+      "variant": "operational_2027",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61 bis"
+      },
+      "discriminant": "operational_2027",
+      "rule": "ccnl/cemento-calce-gesso-industria:laundry_allowance",
+      "calculation": "laundry_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 bis (operational_2027; excerpt: valore di euro 10,00 (dieci/00) lordi mensili.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "legal_assistance_work_related",
+      "institute": "legal_assistance",
+      "variant": "work_related",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 54 bis"
+      },
+      "discriminant": "work_related",
+      "rule": "ccnl/cemento-calce-gesso-industria:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 54 bis (work_related; excerpt: ai lavoratori sarà assicurata la copertura delle spese per). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "night_work_category_rates",
+      "institute": "night_work",
+      "variant": "category_rates",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 71"
+      },
+      "discriminant": "category_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.time_supplements.supplement_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "night_work_shift_night",
+      "institute": "night_work",
+      "variant": "shift_night",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "shift_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.time_supplements.supplement_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "overtime_agile_work_default_no_overtime",
+      "institute": "overtime",
+      "variant": "agile_work_default_no_overtime",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 10, art. 3.4"
+      },
+      "discriminant": "agile_work_default_no_overtime",
+      "rule": "ccnl/cemento-calce-gesso-industria:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Handle prohibition of routinely authorizing overtime for agile-work days unless contract expressly provides otherwise; collect exact test."
+    },
+    {
+      "id": "overtime_category_rates",
+      "institute": "overtime",
+      "variant": "category_rates",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 71"
+      },
+      "discriminant": "category_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.time_supplements.overtime_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "overtime_combined_2023",
+      "institute": "overtime",
+      "variant": "combined_2023",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 71"
+      },
+      "discriminant": "combined_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.time_supplements.overtime_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "overtime_flexible_10",
+      "institute": "overtime",
+      "variant": "flexible_10",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.1 B"
+      },
+      "discriminant": "flexible_10",
+      "rule": "ccnl/cemento-calce-gesso-industria:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.1 B (flexible_10; excerpt: Esse sono soddi- sfatte). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "overtime_qualifying_absence",
+      "institute": "overtime",
+      "variant": "qualifying_absence",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.1, chiarimento 1"
+      },
+      "discriminant": "qualifying_absence",
+      "rule": "ccnl/cemento-calce-gesso-industria:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.1, chiarimento 1 (qualifying_absence; excerpt: Ai soli effetti della corresponsione delle maggiorazioni per lavoro). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "overtime_shift_rest_day",
+      "institute": "overtime",
+      "variant": "shift_rest_day",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "shift_rest_day",
+      "rule": "ccnl/cemento-calce-gesso-industria:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 34 (shift_rest_day; excerpt: Qualora il lavoratore turnista venga chiamato a lavorare nel suo giorno). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_ex_holidays",
+      "institute": "paid_leave",
+      "variant": "ex_holidays",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.3"
+      },
+      "discriminant": "ex_holidays",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.3 (ex_holidays; excerpt: tutti i lavoratori, quattro gruppi di 8 ore di permesso individuale retribuito.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_family_illness",
+      "institute": "paid_leave",
+      "variant": "family_illness",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 39 A"
+      },
+      "discriminant": "family_illness",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 39 A (family_illness; excerpt: hanno diritto a tre giorni complessivi di permesso retribuito all’anno in). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 39 B1"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 39 B1 (gender_violence; excerpt: per un periodo retribuito di ulteriori sei mesi.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_hours_bank_payout",
+      "institute": "paid_leave",
+      "variant": "hours_bank_payout",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.4"
+      },
+      "discriminant": "hours_bank_payout",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.4 (hours_bank_payout; excerpt: Al 31 dicembre dell’anno come sopra indicato le eventuali ore che risul- tassero). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_inlaw_bereavement",
+      "institute": "paid_leave",
+      "variant": "inlaw_bereavement",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 39 A"
+      },
+      "discriminant": "inlaw_bereavement",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 39 A (inlaw_bereavement; excerpt: il lavoratore ha diritto a un giorno di permesso retribuito per ciascun). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 53"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 53 (marriage; excerpt: un periodo della durata di 15 giorni consecutivi di calendario, con decor- 130). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_parent_bereavement",
+      "institute": "paid_leave",
+      "variant": "parent_bereavement",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 39 A"
+      },
+      "discriminant": "parent_bereavement",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 39 A (parent_bereavement; excerpt: tore ha diritto a tre giorni retribuiti per ciascun evento luttuoso.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_paternity",
+      "institute": "paid_leave",
+      "variant": "paternity",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 58"
+      },
+      "discriminant": "paternity",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 58 (paternity; excerpt: dieci giorni di “congedo obbligatorio” nonché “un giorno di astensione). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_rol",
+      "institute": "paid_leave",
+      "variant": "rol",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.2"
+      },
+      "discriminant": "rol",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.2 (rol; excerpt: Nel confermare la normativa di cui al precedente punto 1) del presente). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_leave_testimony",
+      "institute": "paid_leave",
+      "variant": "testimony",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 54"
+      },
+      "discriminant": "testimony",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 54 (testimony; excerpt: È mantenuto integro il trattamento economico del lavoratore chiamato). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_study_leave_course_150",
+      "institute": "paid_study_leave",
+      "variant": "course_150",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 60"
+      },
+      "discriminant": "course_150",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 60 (course_150; excerpt: Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_study_leave_exam",
+      "institute": "paid_study_leave",
+      "variant": "exam",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 60"
+      },
+      "discriminant": "exam",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 60 (exam; excerpt: Ai lavoratori studenti universitari saranno concessi, a richiesta, due gior- ni). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_study_leave_vocational_80",
+      "institute": "paid_study_leave",
+      "variant": "vocational_80",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 60"
+      },
+      "discriminant": "vocational_80",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_study_leave",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 60 (vocational_80; excerpt: non superiori a 80 ore complessive.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_training_leave_apprentice",
+      "institute": "paid_training_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_training_leave",
+      "calculation": "paid_training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice; excerpt: monte ore di 120 ore medie annue retribuite salvo il caso in cui le norma- tive). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_union_leave_assembly",
+      "institute": "paid_union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 16"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 16 assembly payroll calculation and collect a specific test."
+    },
+    {
+      "id": "paid_union_leave_pension_assembly",
+      "institute": "paid_union_leave",
+      "variant": "pension_assembly",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61"
+      },
+      "discriminant": "pension_assembly",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 (pension_assembly; excerpt: Ai lavoratori componenti dell’Assemblea di Concreto, le Aziende assicureran- no un permesso retribuito in). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "paid_union_leave_rsu",
+      "institute": "paid_union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 15"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 15 rsu payroll calculation and collect a specific test."
+    },
+    {
+      "id": "paid_union_leave_safety_representative",
+      "institute": "paid_union_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 6 A"
+      },
+      "discriminant": "safety_representative",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid RLSSA time by unit headcount and plant type, including additional training hours. Collect a specific test."
+    },
+    {
+      "id": "paid_union_leave_training_delegate",
+      "institute": "paid_union_leave",
+      "variant": "training_delegate",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 3"
+      },
+      "discriminant": "training_delegate",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12 paid hours per year for training delegates, no carryover. Collect a specific test."
+    },
+    {
+      "id": "paid_union_leave_union_officer_calce_gesso_malte",
+      "institute": "paid_union_leave",
+      "variant": "union_officer_calce_gesso_malte",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 17, chiarimento a verbale"
+      },
+      "discriminant": "union_officer_calce_gesso_malte",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 17, chiarimento a verbale union_officer_calce_gesso_malte payroll calculation and collect a specific test."
+    },
+    {
+      "id": "paid_union_leave_union_officer_cemento",
+      "institute": "paid_union_leave",
+      "variant": "union_officer_cemento",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 17"
+      },
+      "discriminant": "union_officer_cemento",
+      "rule": "ccnl/cemento-calce-gesso-industria:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 17 union_officer_cemento payroll calculation and collect a specific test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 58"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.parental_hourly; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "parental_leave_maternity_full_net",
+      "institute": "parental_leave",
+      "variant": "maternity_full_net",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 58"
+      },
+      "discriminant": "maternity_full_net",
+      "rule": "ccnl/cemento-calce-gesso-industria:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 58 (maternity_full_net; excerpt: fino al raggiungimento del 100%). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "parental_leave_parental_80",
+      "institute": "parental_leave",
+      "variant": "parental_80",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 58"
+      },
+      "discriminant": "parental_80",
+      "rule": "ccnl/cemento-calce-gesso-industria:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 58 (parental_80; excerpt: al raggiungimento dell'80% della retribuzione globale di fatto, per i primi). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "parental_leave_single_parent_extra",
+      "institute": "parental_leave",
+      "variant": "single_parent_extra",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 58"
+      },
+      "discriminant": "single_parent_extra",
+      "rule": "ccnl/cemento-calce-gesso-industria:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 58 (single_parent_extra; excerpt: • per il lavoratore/lavoratrice mono genitore, un ulteriore periodo retri- buito di due mesi, da usufruir). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "part_time_elastic_clause",
+      "institute": "part_time",
+      "variant": "elastic_clause",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 28"
+      },
+      "discriminant": "elastic_clause",
+      "rule": "ccnl/cemento-calce-gesso-industria:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 28 (elastic_clause; excerpt: il pagamento di una maggiorazione oraria del 15% omnicomprensiva dei). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "part_time_reduced_schedule",
+      "institute": "part_time",
+      "variant": "reduced_schedule",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 28"
+      },
+      "discriminant": "reduced_schedule",
+      "rule": "ccnl/cemento-calce-gesso-industria:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate pay and accruals to agreed reduced hours; collect exact test."
+    },
+    {
+      "id": "pension_fund_concrete_employer",
+      "institute": "pension_fund",
+      "variant": "concrete_employer",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61"
+      },
+      "discriminant": "concrete_employer",
+      "rule": "ccnl/cemento-calce-gesso-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 (concrete_employer; excerpt: • aliquota contributiva a carico dell’Azienda: 1,90% della retribuzione uti- le). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "pension_fund_default_5",
+      "institute": "pension_fund",
+      "variant": "default_5",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61"
+      },
+      "discriminant": "default_5",
+      "rule": "ccnl/cemento-calce-gesso-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 (default_5; excerpt: a euro 5,00 a carico dell’Azienda). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "pension_fund_employee_tfr_cohorts",
+      "institute": "pension_fund",
+      "variant": "employee_tfr_cohorts",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61"
+      },
+      "discriminant": "employee_tfr_cohorts",
+      "rule": "ccnl/cemento-calce-gesso-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 (employee_tfr_cohorts; excerpt: • 40% dell’accantonamento TFR annualmente maturato nell’anno, per gli). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "pension_fund_employer_2026_2027",
+      "institute": "pension_fund",
+      "variant": "employer_2026_2027",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 61"
+      },
+      "discriminant": "employer_2026_2027",
+      "rule": "ccnl/cemento-calce-gesso-industria:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 61 (employer_2026_2027; excerpt: Con decorrenza dal 1° luglio 2026, l’aliquota contributiva a carico dell’A- zienda). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_apprentice_confirmed",
+      "institute": "seniority",
+      "variant": "apprentice_confirmed",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_confirmed",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores parameters.seniority_increments.apprenticeship_credit_share; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "seniority_award_fifteen_years",
+      "institute": "seniority_award",
+      "variant": "fifteen_years",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 74"
+      },
+      "discriminant": "fifteen_years",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority_award",
+      "calculation": "seniority_award",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 74 (fifteen_years; excerpt: al compimento del quindicesimo anno di anzianità di servizio). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_award_operai_2025_2026_retirement",
+      "institute": "seniority_award",
+      "variant": "operai_2025_2026_retirement",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 74"
+      },
+      "discriminant": "operai_2025_2026_retirement",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority_award",
+      "calculation": "seniority_award",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 74 (operai_2025_2026_retirement; excerpt: alla data di sottoscrizione del presente ccnl). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_award_twenty_three_years",
+      "institute": "seniority_award",
+      "variant": "twenty_three_years",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 74"
+      },
+      "discriminant": "twenty_three_years",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority_award",
+      "calculation": "seniority_award",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 74 (twenty_three_years; excerpt: A far data dal 1° gennaio 2027 la quota relativa al già menzionato pun- to). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_biennial",
+      "institute": "seniority",
+      "variant": "biennial",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 48"
+      },
+      "discriminant": "biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadCementoCalceGessoIndustria::test_cemento_seniority_cadence"
+      ],
+      "remediation": "Recheck the linked tests against Art. 48 when the text changes."
+    },
+    {
+      "id": "seniority_category_change",
+      "institute": "seniority",
+      "variant": "category_change",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 30 A-B"
+      },
+      "discriminant": "category_change",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 30 A-B (category_change; excerpt: Nel caso di passaggio dalla categoria operaia a quella intermedia o im- piegatizia). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_intra_group_transfer",
+      "institute": "seniority",
+      "variant": "intra_group_transfer",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 59"
+      },
+      "discriminant": "intra_group_transfer",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 59 (intra_group_transfer; excerpt: al lavoratore stesso l’anzianità maturata nell’Azienda di provenienza e il). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_legacy_category_change",
+      "institute": "seniority",
+      "variant": "legacy_category_change",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 1"
+      },
+      "discriminant": "legacy_category_change",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 1 (legacy_category_change; excerpt: gli aumenti periodici di anzianità maturati nella qualifica operai saranno). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_level_values",
+      "institute": "seniority",
+      "variant": "level_values",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 48"
+      },
+      "discriminant": "level_values",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has all 12 Art. 48 scatto amounts, 7.70 AE1 through 14.80 AD3; collected test only checks cadence/max count. Add level-specific amounts and payable seniority tests."
+    },
+    {
+      "id": "seniority_pre_1979_intermediate",
+      "institute": "seniority",
+      "variant": "pre_1979_intermediate",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 1"
+      },
+      "discriminant": "pre_1979_intermediate",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 1 (pre_1979_intermediate; excerpt: fino al raggiungimento di un numero massimo). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_protected_absence",
+      "institute": "seniority",
+      "variant": "protected_absence",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 41"
+      },
+      "discriminant": "protected_absence",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 41 (protected_absence; excerpt: non interrompono l’anzianità di). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "seniority_transferred_company",
+      "institute": "seniority",
+      "variant": "transferred_company",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 7"
+      },
+      "discriminant": "transferred_company",
+      "rule": "ccnl/cemento-calce-gesso-industria:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve service and accrued rights across company transfer; collect test."
+    },
+    {
+      "id": "shift_work_averaged_accrual",
+      "institute": "shift_work",
+      "variant": "averaged_accrual",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "averaged_accrual",
+      "rule": "ccnl/cemento-calce-gesso-industria:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 34 (averaged_accrual; excerpt: sulla base della maggiorazione media di turno realizzata negli ultimi 12 mesi.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "shift_work_day",
+      "institute": "shift_work",
+      "variant": "day",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.time_supplements.supplement_bands; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "shift_work_former_shift_worker",
+      "institute": "shift_work",
+      "variant": "former_shift_worker",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "former_shift_worker",
+      "rule": "ccnl/cemento-calce-gesso-industria:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 34 (former_shift_worker; excerpt: Il calcolo sarà effettuato sulla base dell’indennità di turno percepita nei). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "shift_work_recurring_substitution",
+      "institute": "shift_work",
+      "variant": "recurring_substitution",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "recurring_substitution",
+      "rule": "ccnl/cemento-calce-gesso-industria:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 34 (recurring_substitution; excerpt: Nel caso di sostituzioni ricorrenti e continuative di lavoratori a turno con). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/cemento-calce-gesso-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice; excerpt: In caso di malattia viene mantenuto il rapporto e corrisposto il 50 per). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sickness_comporto_standard",
+      "institute": "sickness",
+      "variant": "comporto_standard",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "comporto_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The sickness engine reads 426 days in a 30-month window, while Art. 55 specifies 14 *calendar months* (and max_duration_days=420). Replace both approximations with exact calendar-month behavior and test this CCNL across month boundaries."
+    },
+    {
+      "id": "sickness_life_saving_comporto",
+      "institute": "sickness",
+      "variant": "life_saving_comporto",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "life_saving_comporto",
+      "rule": "ccnl/cemento-calce-gesso-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 55 (life_saving_comporto; excerpt: e pertanto per un periodo complessivo di 24 mesi di calendario, rag- giunti). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sickness_life_saving_payment",
+      "institute": "sickness",
+      "variant": "life_saving_payment",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "life_saving_payment",
+      "rule": "ccnl/cemento-calce-gesso-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 55 (life_saving_payment; excerpt: • 100% per i primi 10 mesi;). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sickness_missed_control_penalty",
+      "institute": "sickness",
+      "variant": "missed_control_penalty",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "missed_control_penalty",
+      "rule": "ccnl/cemento-calce-gesso-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 55 (missed_control_penalty; excerpt: decade dal diritto al trattamento economico contrattuale nelle misu- re). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sickness_restart_after_gap",
+      "institute": "sickness",
+      "variant": "restart_after_gap",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "restart_after_gap",
+      "rule": "ccnl/cemento-calce-gesso-industria:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 55 (restart_after_gap; excerpt: mento economico di cui sopra ricomincia ex novo:). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sickness_standard_payment",
+      "institute": "sickness",
+      "variant": "standard_payment",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "standard_payment",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The sickness engine reads full_pay_integration_rate=1 and max_duration_days=420; Art. 55 instead grants 100% for eight calendar months and 50% for the following four. Add payment bands and resets, and a CCNL-specific test of both bands."
+    },
+    {
+      "id": "sunday_holiday_shift_sunday",
+      "institute": "sunday_holiday",
+      "variant": "shift_sunday",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 34"
+      },
+      "discriminant": "shift_sunday",
+      "rule": "ccnl/cemento-calce-gesso-industria:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 34 (shift_sunday; excerpt: • 40 per cento per le ore lavorate di giorno nella domenica.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sunday_holiday_statutory_dates",
+      "institute": "sunday_holiday",
+      "variant": "statutory_dates",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 47"
+      },
+      "discriminant": "statutory_dates",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The holiday engine reads the listed dates, but the bundle encodes 4 November as fixed 11-04 and fourth_november_on_sunday=false. Model the first Sunday in November and test actual 2026/2027 dates for this CCNL."
+    },
+    {
+      "id": "sunday_holiday_sunday_overlap",
+      "institute": "sunday_holiday",
+      "variant": "sunday_overlap",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 47"
+      },
+      "discriminant": "sunday_overlap",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has divisor 26 for Sunday overlap and conditional rest-day logic; no collected test for this contract. Add date-specific tests including movable 4 November observance."
+    },
+    {
+      "id": "sunday_holiday_sunday_substituted",
+      "institute": "sunday_holiday",
+      "variant": "sunday_substituted",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 71"
+      },
+      "discriminant": "sunday_substituted",
+      "rule": "ccnl/cemento-calce-gesso-industria:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 71 (sunday_substituted; excerpt: Per le prestazioni domenicali previste dalla legge con spostamento ad altro). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "sunday_holiday_worked",
+      "institute": "sunday_holiday",
+      "variant": "worked",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 47"
+      },
+      "discriminant": "worked",
+      "rule": "ccnl/cemento-calce-gesso-industria:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 47 (worked; excerpt: Nel caso di prestazione di lavoro in una delle suddette festività, spette- rà). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice_end; excerpt: dal contratto dando un preavviso, ai sensi di quanto disposto dall’art. 2118 del codice civile, di quindi). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_notice_by_area",
+      "institute": "termination_notice",
+      "variant": "by_area",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 76"
+      },
+      "discriminant": "by_area",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AE1-60-0-15]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AQ2-61-1-0]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AQ1-121-1-15]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AS2-60-0-30]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AC3-120-2-0]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AS1-121-3-0]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD3-1-0-60]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD1-61-3-0]",
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_cemento_areas[AD2-121-4-0]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 76 when the text changes."
+    },
+    {
+      "id": "termination_notice_dismissal_for_cause",
+      "institute": "termination_notice",
+      "variant": "dismissal_for_cause",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 67"
+      },
+      "discriminant": "dismissal_for_cause",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 67 (dismissal_for_cause; excerpt: L’Azienda potrà procedere al licenziamento senza preavviso né indenni- tà). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_notice_injury_nonreturn",
+      "institute": "termination_notice",
+      "variant": "injury_nonreturn",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 56"
+      },
+      "discriminant": "injury_nonreturn",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 56 (injury_nonreturn; excerpt: integrato dalla indennità sostitutiva del preavviso.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_notice_payment_in_lieu",
+      "institute": "termination_notice",
+      "variant": "payment_in_lieu",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 76"
+      },
+      "discriminant": "payment_in_lieu",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The notice engine reads dismissal bands and computes indemnity for missing notice, but no collected CCNL-specific test verifies payment in lieu or its Art. 76 pay base. Add a termination payroll test of the indemnity by area and seniority."
+    },
+    {
+      "id": "termination_notice_resignations",
+      "institute": "termination_notice",
+      "variant": "resignations",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 76"
+      },
+      "discriminant": "resignations",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 76 (resignations; excerpt: In caso di dimissioni, i termini sopra indicati, sono ridotti di un terzo.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_notice_suspended_worker",
+      "institute": "termination_notice",
+      "variant": "suspended_worker",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 37"
+      },
+      "discriminant": "suspended_worker",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 37 (suspended_worker; excerpt: Al lavoratore che, ai sensi del comma precedente, richieda la risoluzione del). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_notice_transfer_refusal",
+      "institute": "termination_notice",
+      "variant": "transfer_refusal",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 59"
+      },
+      "discriminant": "transfer_refusal",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 59 (transfer_refusal; excerpt: dennità di preavviso.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_annual_divisor",
+      "institute": "termination_tfr",
+      "variant": "annual_divisor",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 50"
+      },
+      "discriminant": "annual_divisor",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 50 (annual_divisor; excerpt: La quota annua sarà ottenuta dividendo per 13,5 i su riportati elementi). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 50"
+      },
+      "discriminant": "included_elements",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 50 (included_elements; excerpt: Con riferimento al disposto di cui al 2° comma dell’art. 2120 codice civi- le,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_1949_intermediate",
+      "institute": "termination_tfr",
+      "variant": "legacy_1949_intermediate",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2, art. 91"
+      },
+      "discriminant": "legacy_1949_intermediate",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extraordinary 1949 intermediate-cohort pre-1982 accrued indemnity when applicable; test with historical service facts."
+    },
+    {
+      "id": "termination_tfr_legacy_calce_cohorts",
+      "institute": "termination_tfr",
+      "variant": "legacy_calce_cohorts",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2"
+      },
+      "discriminant": "legacy_calce_cohorts",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2 (legacy_calce_cohorts; excerpt: Per le anzianità di servizio maturate dai lavoratori dal 1° gennaio 1964). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_commissions",
+      "institute": "termination_tfr",
+      "variant": "legacy_commissions",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2, art. 116"
+      },
+      "discriminant": "legacy_commissions",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2, art. 116 (legacy_commissions; excerpt: I premi di produzione si intendono riferiti alla produzione già effettuata,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_impiegati",
+      "institute": "termination_tfr",
+      "variant": "legacy_impiegati",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2, art. 116"
+      },
+      "discriminant": "legacy_impiegati",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2, art. 116 (legacy_impiegati; excerpt: In ogni caso di risoluzione del rapporto di lavoro, è dovuta al lavoratore). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_intermediates",
+      "institute": "termination_tfr",
+      "variant": "legacy_intermediates",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2, art. 91"
+      },
+      "discriminant": "legacy_intermediates",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2, art. 91 (legacy_intermediates; excerpt: una in- dennità). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_lire_advance",
+      "institute": "termination_tfr",
+      "variant": "legacy_lire_advance",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2, norma transitoria"
+      },
+      "discriminant": "legacy_lire_advance",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2, norma transitoria (legacy_lire_advance; excerpt: a titolo di anticipazione su detta indennità). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_pre_1982_calce",
+      "institute": "termination_tfr",
+      "variant": "legacy_pre_1982_calce",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2"
+      },
+      "discriminant": "legacy_pre_1982_calce",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2 (legacy_pre_1982_calce; excerpt: B. CALCE E GESSO). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_legacy_pre_1982_cemento",
+      "institute": "termination_tfr",
+      "variant": "legacy_pre_1982_cemento",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 2"
+      },
+      "discriminant": "legacy_pre_1982_cemento",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 2 (legacy_pre_1982_cemento; excerpt: Per le anzianità di servizio maturate dai lavoratori fino al 31 dicembre 1962:). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "termination_tfr_survivor",
+      "institute": "termination_tfr",
+      "variant": "survivor",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 69"
+      },
+      "discriminant": "survivor",
+      "rule": "ccnl/cemento-calce-gesso-industria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 69 (survivor; excerpt: In caso di morte del lavoratore, il trattamento di fine rapporto e l’inden- nità). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "thirteenth_month_discontinuous",
+      "institute": "thirteenth_month",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 35"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/cemento-calce-gesso-industria:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 35 (discontinuous; excerpt: Per quanto riguarda la determinazione della gratifica natalizia o 13a). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 49"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores parameters.additional_months; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "transfer_allowance_family_bands",
+      "institute": "transfer_allowance",
+      "variant": "family_bands",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 59"
+      },
+      "discriminant": "family_bands",
+      "rule": "ccnl/cemento-calce-gesso-industria:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 59 (family_bands; excerpt: Tale indennità sarà aumentata a una mensilità e un terzo se il). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "transfer_allowance_moving_costs",
+      "institute": "transfer_allowance",
+      "variant": "moving_costs",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 59"
+      },
+      "discriminant": "moving_costs",
+      "rule": "ccnl/cemento-calce-gesso-industria:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 59 (moving_costs; excerpt: Se il trasferimento comporta come conseguenza il cambio di residenza,). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "transport_allowance_remote_plant",
+      "institute": "transport_allowance",
+      "variant": "remote_plant",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 78"
+      },
+      "discriminant": "remote_plant",
+      "rule": "ccnl/cemento-calce-gesso-industria:transport_allowance",
+      "calculation": "transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 78 (remote_plant; excerpt: l’Azienda, che). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "travel_allowance_day_10",
+      "institute": "travel_allowance",
+      "variant": "day_10",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 75"
+      },
+      "discriminant": "day_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle travel_allowance daily_share maps 10% to 0.22*(1-0.5454545455) with >8-hour trigger; numerical approximation may differ at cent rounding; test exactly 10% x 8/175 and boundary."
+    },
+    {
+      "id": "travel_allowance_overnight_22",
+      "institute": "travel_allowance",
+      "variant": "overnight_22",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 75"
+      },
+      "discriminant": "overnight_22",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle stores work_rules.travel_allowance; no collected test proves the full contractual value/variant. Add a focused calculation test."
+    },
+    {
+      "id": "travel_allowance_reimbursements",
+      "institute": "travel_allowance",
+      "variant": "reimbursements",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 75"
+      },
+      "discriminant": "reimbursements",
+      "rule": "ccnl/cemento-calce-gesso-industria:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 75 (reimbursements; excerpt: Al lavoratore, occasionalmente e temporaneamente comandato in servi- zio). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "underground_allowance_by_level",
+      "institute": "underground_allowance",
+      "variant": "by_level",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 79"
+      },
+      "discriminant": "by_level",
+      "rule": "ccnl/cemento-calce-gesso-industria:underground_allowance",
+      "calculation": "underground_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 79 (by_level; excerpt: Ai lavoratori addetti a lavori in sottosuolo sarà corrisposta una indennità). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "union_dues_standard",
+      "institute": "union_dues",
+      "variant": "standard",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 19"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/cemento-calce-gesso-industria:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 19 standard payroll calculation and collect a specific test."
+    },
+    {
+      "id": "unpaid_leave_discretionary_family",
+      "institute": "unpaid_leave",
+      "variant": "discretionary_family",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 40"
+      },
+      "discriminant": "discretionary_family",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 40 (discretionary_family; excerpt: Tale periodo non sarà retribuito né computato agli effetti dell’anzianità). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "unpaid_leave_educational",
+      "institute": "unpaid_leave",
+      "variant": "educational",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 39 C"
+      },
+      "discriminant": "educational",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 39 C (educational; excerpt: Durante il periodo di congedo il lavoratore conserva il posto di lavoro e). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "unpaid_leave_exam_prep",
+      "institute": "unpaid_leave",
+      "variant": "exam_prep",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 60"
+      },
+      "discriminant": "exam_prep",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 60 (exam_prep; excerpt: potranno essere concessi, a richiesta, permessi non retribu- iti). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "unpaid_leave_life_saving_extended",
+      "institute": "unpaid_leave",
+      "variant": "life_saving_extended",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 55"
+      },
+      "discriminant": "life_saving_extended",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 55 (life_saving_extended; excerpt: per un periodo prolungabile fino a un massimo di ventiquattro mesi.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation_family",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation_family",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 63"
+      },
+      "discriminant": "rehabilitation_family",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 63 (rehabilitation_family; excerpt: a domanda, in aspettativa non retribuita a tutti gli effetti di legge e di). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation_patient",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation_patient",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 63"
+      },
+      "discriminant": "rehabilitation_patient",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 63 (rehabilitation_patient; excerpt: conservazione del posto di lavoro, in aspettativa non retribuita a tutti). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "unpaid_leave_serious_family",
+      "institute": "unpaid_leave",
+      "variant": "serious_family",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 39 B"
+      },
+      "discriminant": "serious_family",
+      "rule": "ccnl/cemento-calce-gesso-industria:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 39 B (serious_family; excerpt: non ha diritto alla retribuzione né alla decor- renza). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "wage_advance_request",
+      "institute": "wage_advance",
+      "variant": "request",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 43"
+      },
+      "discriminant": "request",
+      "rule": "ccnl/cemento-calce-gesso-industria:wage_advance",
+      "calculation": "wage_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 43 (request; excerpt: Su richiesta dei singoli lavoratori dovranno essere corrisposti acconti se- condo). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "wage_integration_advance_calce_gesso_malte",
+      "institute": "wage_integration",
+      "variant": "advance_calce_gesso_malte",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 37"
+      },
+      "discriminant": "advance_calce_gesso_malte",
+      "rule": "ccnl/cemento-calce-gesso-industria:wage_integration",
+      "calculation": "wage_integration",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 37 (advance_calce_gesso_malte; excerpt: 120 ore). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "wage_integration_advance_cemento",
+      "institute": "wage_integration",
+      "variant": "advance_cemento",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 37"
+      },
+      "discriminant": "advance_cemento",
+      "rule": "ccnl/cemento-calce-gesso-industria:wage_integration",
+      "calculation": "wage_integration",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 37 (advance_cemento; excerpt: A decorrere dal 1° gennaio 1984, nel caso di sospensioni o riduzioni di). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "wage_integration_travelling_suspension",
+      "institute": "wage_integration",
+      "variant": "travelling_suspension",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 75"
+      },
+      "discriminant": "travelling_suspension",
+      "rule": "ccnl/cemento-calce-gesso-industria:wage_integration",
+      "calculation": "wage_integration",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 75 (travelling_suspension; excerpt: Nel caso di sospensione dal lavoro che si verifichi nello stabilimento). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "worker_category_ae1_progression",
+      "institute": "worker_category",
+      "variant": "ae1_progression",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 29"
+      },
+      "discriminant": "ae1_progression",
+      "rule": "ccnl/cemento-calce-gesso-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 29 (ae1_progression; excerpt: Il lavoratore dopo dodici mesi di permanenza nella presente area, ver- rà). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "worker_category_agile_equal_pay",
+      "institute": "worker_category",
+      "variant": "agile_equal_pay",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 10, art. 9"
+      },
+      "discriminant": "agile_equal_pay",
+      "rule": "ccnl/cemento-calce-gesso-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 10, art. 9 (agile_equal_pay; excerpt: allo stesso trattamen- to). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "worker_category_apprentice_periods",
+      "institute": "worker_category",
+      "variant": "apprentice_periods",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice_periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle apprenticeship periods match Art. 25 durations and levels; no collected apprentice remuneration test; add tests for 24-, 30-, 36-month paths and end-period destination-level pay."
+    },
+    {
+      "id": "worker_category_category_differentiation",
+      "institute": "worker_category",
+      "variant": "category_differentiation",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 29"
+      },
+      "discriminant": "category_differentiation",
+      "rule": "ccnl/cemento-calce-gesso-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 29 (category_differentiation; excerpt: La classificazione unica, mentre determina comuni livelli di retribuzione). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "worker_category_classification",
+      "institute": "worker_category",
+      "variant": "classification",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 29"
+      },
+      "discriminant": "classification",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#levels[*].code",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle includes all 12 level codes and one loader test checks their presence, but no test verifies the 5 area assignments, worker categories and job-profile mapping; add focused classification tests."
+    },
+    {
+      "id": "worker_category_graduate_relevant",
+      "institute": "worker_category",
+      "variant": "graduate_relevant",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 77"
+      },
+      "discriminant": "graduate_relevant",
+      "rule": "ccnl/cemento-calce-gesso-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 77 (graduate_relevant; excerpt: saranno assegnati). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "worker_category_mixed_duties",
+      "institute": "worker_category",
+      "variant": "mixed_duties",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 32"
+      },
+      "discriminant": "mixed_duties",
+      "rule": "ccnl/cemento-calce-gesso-industria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 32 (mixed_duties; excerpt: Il lavoratore che sia adibito, con carattere di continuità, a mansioni rela- tive). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "working_hours_discontinuous",
+      "institute": "working_hours",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 35"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/cemento-calce-gesso-industria:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 35 (discontinuous; excerpt: Per i lavoratori addetti ai lavori discontinui o di semplice attesa o cu- stodia). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "working_hours_normal_40",
+      "institute": "working_hours",
+      "variant": "normal_40",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 33.1"
+      },
+      "discriminant": "normal_40",
+      "rule": "ccnl/cemento-calce-gesso-industria:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 33.1 (normal_40; excerpt: La durata dell’orario normale contrattuale è di 40 ore settimanali.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "workplace_injury_agile_inail",
+      "institute": "workplace_injury",
+      "variant": "agile_inail",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Allegato 10, art. 7"
+      },
+      "discriminant": "agile_inail",
+      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Allegato 10, art. 7 (agile_inail; excerpt: Il lavoratore agile ha diritto alla tutela contro gli infortuni sul lavoro e). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 25"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice; excerpt: In caso di infortunio sul lavoro l’Azienda integrerà il trattamento Inail). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "workplace_injury_first_three_days",
+      "institute": "workplace_injury",
+      "variant": "first_three_days",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 56"
+      },
+      "discriminant": "first_three_days",
+      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 56 (first_three_days; excerpt: l’Azienda corrisponderà il 100 per cento della suddetta retribuzione.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    },
+    {
+      "id": "workplace_injury_standard_18_months",
+      "institute": "workplace_injury",
+      "variant": "standard_18_months",
+      "source": {
+        "document_id": "federbeton-ccnl-2025-05-08",
+        "section": "Art. 56"
+      },
+      "discriminant": "standard_18_months",
+      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No clause-specific bundle value and consuming engine path for Art. 56 (standard_18_months; excerpt: per un periodo massimo di 18). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+    }
+  ]
 }
