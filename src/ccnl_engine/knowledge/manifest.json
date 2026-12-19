@@ -422,7 +422,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-sanitaria-stoviglieria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "40380a3566f14827e66e003c601b4795afcb9716c6daedc0e3a8d7b701c49876",
+      "source_hash": "aaa34037c9e1f3fd6f82ab6ae78a484620ce93b92f03581166d810f713aa5109",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-sanitaria-stoviglieria-confindustria.json.gz"

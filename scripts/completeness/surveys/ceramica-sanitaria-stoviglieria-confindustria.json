@@ -42,12 +42,6 @@
       "sha256": "9245068fd18656462e7842915dc8757a930f18a20b903695141e7916ab4aa354",
       "version": "Stesura definitiva 12 giugno 2017, estratto",
       "signed_on": "2017-06-12"
-    },
-    {
-      "url": "https://www.uiltecfvg.it/wp-content/uploads/2019/10/CERAMICA-INDUSTRIA-2016-2019-.pdf",
-      "sha256": "454e066a404545d7f510df3046ee041c954d2a74874501ab3ab91e166868cb27",
-      "version": "Testo coordinato 2016-2019 (UILTEC FVG)",
-      "signed_on": "2017-06-12"
     }
   ],
   "institutes": [
@@ -3249,6 +3243,6 @@
       "reason": "Machine safety technical indications listed on request, not payroll."
     }
   ],
-  "perimeter_verified": true,
-  "perimeter_reason": "All pages of the 2014 CCNL, the 2012 apprenticeship agreement and the 2020 and 2024 renewals are read; the renewal of 16 November 2016 is read in its signed ipotesi, its definitive extract of 12 June 2017 and the consolidated text: for Capitolo VII it changes Foncer (1.8% from July 2019), the minimi and IPO tables (superseded by 2020 and 2024), the comporto of oncological illness and the leave donation. This bundle is Capitolo VII."
+  "perimeter_verified": false,
+  "perimeter_reason": "All pages of the 2014 CCNL, the 2012 apprenticeship agreement and the 2020 and 2024 renewals are read. Of the renewal of 16 November 2016 only the pages on Foncer, FASIE, ferie and notice of the signed ipotesi and of the definitive extract of 12 June 2017 are read: every page of both, and the agreements they cite as still in force, must be read before certifying."
 }

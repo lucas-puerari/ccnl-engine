@@ -12,7 +12,7 @@ FASIE (pp. 9-10), voluntary: "euro 140,00 a carico dell'azienda; euro
 140,00 a carico del lavoratore" a year, recovered "in dodici rate mensili":
 11.67 each a month, with the 10% solidarity contribution, 1.17.
 
-Ferie, Capitolo VII art. 36 (UILTEC consolidated text p. 172): "fino a 10
+Ferie, Capitolo VII art. 36 (CCNL 2014 p. 103, repeated in 2017): "fino a 10
 anni: 4 settimane; oltre i 10 anni: 5 settimane".
 """
 

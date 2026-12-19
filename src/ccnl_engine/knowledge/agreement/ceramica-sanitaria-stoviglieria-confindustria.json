@@ -4347,7 +4347,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "40380a3566f14827e66e003c601b4795afcb9716c6daedc0e3a8d7b701c49876",
+    "source_hash": "aaa34037c9e1f3fd6f82ab6ae78a484620ce93b92f03581166d810f713aa5109",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5054,17 +5054,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ceramica-uiltec-fvg-2016-2019",
-            "title": "CCNL Ceramica industria 2016-2019, testo coordinato (UILTEC FVG)",
-            "kind": "associazione",
-            "url": "https://www.uiltecfvg.it/wp-content/uploads/2019/10/CERAMICA-INDUSTRIA-2016-2019-.pdf",
-            "sha256": "454e066a404545d7f510df3046ee041c954d2a74874501ab3ab91e166868cb27"
+            "document_id": "ceramica-ccnl-2014",
+            "title": "CCNL Ceramica, 28 luglio 2014 (archivio CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
           },
-          "page": "172",
+          "page": "103",
           "section": "Capitolo VII, Art. 36 - Ferie",
-          "quote": "I periodi di ferie saranno i seguenti: Lavoratori con anzianità di servizio - fino a 10 anni: 4 settimane; - oltre i 10 anni: 5 settimane. [...] In caso di orario settimanale distribuito su cinque giorni, cinque giorni equivarranno ad una settimana"
+          "quote": "I periodi di ferie saranno i seguenti: Lavoratori con anzianità di servizio - fino a 10 anni: 4 settimane; - oltre | 10 anni: 5 settimane."
         },
-        "transformation": "Capitolo VII (ceramica sanitaria e stoviglieria, the industries governed by the chimica CCNL until 13 March 2008): 20 days, 25 beyond 10 years of service (from 120 months); same text in the CCNL of 2014 (p. 103) and in the definitive extract of 2017 (p. 32).",
+        "transformation": "Capitolo VII (ceramica sanitaria e stoviglieria, the industries governed by the chimica CCNL until 13 March 2008): 20 days, 25 beyond 10 years of service (from 120 months); the definitive extract of the 2016 renewal (p. 32) repeats the scale.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6031,20 +6031,20 @@
             "sha256": "9245068fd18656462e7842915dc8757a930f18a20b903695141e7916ab4aa354"
           },
           {
-            "url": "https://www.uiltecfvg.it/wp-content/uploads/2019/10/CERAMICA-INDUSTRIA-2016-2019-.pdf",
-            "sha256": "454e066a404545d7f510df3046ee041c954d2a74874501ab3ab91e166868cb27"
-          },
-          {
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/201126_CERAMICA_RINNOVO%20CCNL%202020-2023.pdf",
             "sha256": "6f931d1fe75ba974637eb4e3c6f2a4571864c56e05aff913f3c417e7b3b4d820"
           },
           {
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
             "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
           }
         ],
         "findings": [
-          "Neither fund was in the bundle and the ferie were 20 at every seniority from an unsigned web page. The renewal of 2016 (signed ipotesi febcf735, definitive extract 9245068f, UILTEC consolidated text 454e066a) sets Foncer at 1.7% then 1.8% from July 2019 plus 0.2% for Capitolo VII, FASIE 140 + 140 a year for the workers who join, and the ferie of Capitolo VII at 4 weeks up to 10 years, 5 beyond."
+          "Neither fund was in the bundle and the ferie were 20 at every seniority from an unsigned web page. The renewal of 2016 (signed ipotesi febcf735, definitive extract 9245068f) sets Foncer at 1.7% then 1.8% from July 2019 plus 0.2% for Capitolo VII, FASIE 140 + 140 a year for the workers who join, and the ferie of Capitolo VII at 4 weeks up to 10 years, 5 beyond."
         ]
       }
     ]
