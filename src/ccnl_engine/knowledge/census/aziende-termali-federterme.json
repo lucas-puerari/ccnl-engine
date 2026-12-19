@@ -60,9 +60,13 @@
       "discriminant": "fixed contingency nine levels",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.fixed_allowances",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for base_salary_contingency; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_contingency_text.py::test_the_contingenza_of_each_level[1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_contingency_text.py::test_the_contingenza_of_each_level[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_contingency_text.py::test_the_contingenza_is_paid_every_month"
+      ],
+      "remediation": "Recheck the contingenza of art. 83 when the text changes."
     },
     {
       "id": "base_salary_discontinuous_hours",

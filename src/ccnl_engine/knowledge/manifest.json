@@ -2721,7 +2721,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "50263107354058606094a038c08519e08396351416e2349fd3695a070c3175ca",
+      "source_hash": "4b4bbe26be1ca7878c444e0533b2a3931ca859288ade07a088cf8ab67bd7f692",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/aziende-termali-federterme.json.gz",
