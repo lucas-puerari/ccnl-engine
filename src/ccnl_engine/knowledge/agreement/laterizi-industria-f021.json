@@ -375,6 +375,27 @@
         "findings": [
           "The bundle paid every overtime hour 30% weekday, 50% night, 60% holiday and 80% night holiday for all categories, on an unverified derived source; the text pays 27% up to 48 weekly hours and 30% beyond, with night, holiday and night-holiday rates that differ between operai (37/50, 47/50, 57/60) and impiegati (47/50, 52/55, 72/75)."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-laterizi-impiegati-leave",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 88 of the signed CCNL of 12 February 2020 (p. 79), the ferie of the impiegati by seniority.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The bundle gave every worker 20 days; art. 88 gives the impiegati one more day after 10 years and five weeks after 16."
+        ]
       }
     ]
   },
@@ -4009,7 +4030,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "95dc9fe9989f331bb41a3b4d6ac388227a4942f51bf5f8b51f40107467fa38e7",
+    "source_hash": "59a9e273feea37eae8ff34cf6c5556b1617b62722388df6328100c911307e46d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5482,6 +5503,94 @@
         }
       }
     },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 120,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 192,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "79",
+            "section": "Parte terza, Art. 88 Ferie",
+            "quote": "— 4 settimane in caso di anzianità di servizio da 1 a 10 anni compiuti; — 4 settimane più 1 giorno in caso di anzianità di servizio da oltre 10 fino a 16 anni compiuti; — 5 settimane in caso di anzianità di servizio oltre i 16 anni compiuti. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
+          },
+          "transformation": "The impiegati and quadri (Parte terza): 20 days, 21 beyond 10 years of service (from 120 months), 25 beyond 16 (from 192 months), five working days a week.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2020-02-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-leave"
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 120,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 192,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-laterizi-manufatti-2020",
+              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+            },
+            "page": "79",
+            "section": "Parte terza, Art. 88 Ferie",
+            "quote": "— 4 settimane in caso di anzianità di servizio da 1 a 10 anni compiuti; — 4 settimane più 1 giorno in caso di anzianità di servizio da oltre 10 fino a 16 anni compiuti; — 5 settimane in caso di anzianità di servizio oltre i 16 anni compiuti. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
+          },
+          "transformation": "The impiegati and quadri (Parte terza): 20 days, 21 beyond 10 years of service (from 120 months), 25 beyond 16 (from 192 months), five working days a week.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2020-02-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-laterizi-leave"
+          }
+        }
+      }
+    },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
@@ -5638,94 +5747,6 @@
         "transformation": "Impiegati and quadri (art. 7): 15% of the normal daily pay, the monthly pay over 26 (the daily treatment of art. 15, 'pari ad 1/26 della retribuzione mensile'), for a day past 12 hours away outside the comune; not pay, no TFR. Operai (art. 76): documented expenses only, the overnight diaria left to company agreements: none. The hours of travel outside the working hours (TravelAllowanceEvent.travel_hours) are paid 35% of the hourly base of art. 23 (monthly over 174)."
       },
       "travel_hours_share": "0.35"
-    },
-    "leave_rules_by_category": {
-      "impiegato": {
-        "default_annual_days": "20",
-        "entitlement_tiers": [
-          {
-            "service_months_min": 0,
-            "annual_days": "20"
-          },
-          {
-            "service_months_min": 120,
-            "annual_days": "21"
-          },
-          {
-            "service_months_min": 192,
-            "annual_days": "25"
-          }
-        ],
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "ccnl-laterizi-manufatti-2020",
-              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
-              "kind": "associazione",
-              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
-              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
-            },
-            "page": "79",
-            "section": "Parte terza, Art. 88 Ferie",
-            "quote": "— 4 settimane in caso di anzianità di servizio da 1 a 10 anni compiuti; — 4 settimane più 1 giorno in caso di anzianità di servizio da oltre 10 fino a 16 anni compiuti; — 5 settimane in caso di anzianità di servizio oltre i 16 anni compiuti. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
-          },
-          "transformation": "The impiegati and quadri (Parte terza): 20 days, 21 beyond 10 years of service (from 120 months), 25 beyond 16 (from 192 months), five working days a week.",
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T00:00:00Z",
-            "effective_from": "2020-02-12",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-19-ai-laterizi-leave"
-          }
-        }
-      },
-      "quadro": {
-        "default_annual_days": "20",
-        "entitlement_tiers": [
-          {
-            "service_months_min": 0,
-            "annual_days": "20"
-          },
-          {
-            "service_months_min": 120,
-            "annual_days": "21"
-          },
-          {
-            "service_months_min": 192,
-            "annual_days": "25"
-          }
-        ],
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "ccnl-laterizi-manufatti-2020",
-              "title": "CCNL Laterizi e manufatti cementizi, industria, 12 febbraio 2020",
-              "kind": "associazione",
-              "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
-              "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
-            },
-            "page": "79",
-            "section": "Parte terza, Art. 88 Ferie",
-            "quote": "— 4 settimane in caso di anzianità di servizio da 1 a 10 anni compiuti; — 4 settimane più 1 giorno in caso di anzianità di servizio da oltre 10 fino a 16 anni compiuti; — 5 settimane in caso di anzianità di servizio oltre i 16 anni compiuti. In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono ad una settimana."
-          },
-          "transformation": "The impiegati and quadri (Parte terza): 20 days, 21 beyond 10 years of service (from 120 months), 25 beyond 16 (from 192 months), five working days a week.",
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T00:00:00Z",
-            "effective_from": "2020-02-12",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-19-ai-laterizi-leave"
-          }
-        }
-      }
     },
     "sickness_rules_by_category": {
       "impiegato": {

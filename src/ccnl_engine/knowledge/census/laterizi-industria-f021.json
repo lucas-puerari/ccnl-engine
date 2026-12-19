@@ -45,13 +45,9 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[0-20]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[119-20]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[120-21]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[191-21]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_impiegati_gain_days_with_seniority[192-25]"
+        "tests/knowledge/ccnl_engine/leave/test_laterizi_impiegati_leave_text.py::test_the_impiegati_tiers_of_art_88[impiegato]"
       ],
-      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
+      "remediation": "Recheck the tiers of art. 88 against the signed text when it changes."
     },
     {
       "id": "annual_leave_operai_four_weeks",
@@ -66,11 +62,9 @@
       "calculation": "src/ccnl_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_have_four_weeks[0]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_have_four_weeks[120]",
-        "tests/knowledge/ccnl_engine/sickness/test_laterizi_sickness_leave_text.py::test_the_operai_have_four_weeks[240]"
+        "tests/knowledge/ccnl_engine/leave/test_laterizi_impiegati_leave_text.py::test_the_operai_keep_four_weeks"
       ],
-      "remediation": "Recheck arts. 33, 77, 81, 88 and 93 at the next renewal."
+      "remediation": "Recheck the four weeks of art. 81 when the text changes."
     },
     {
       "id": "annual_leave_operai_piecework",
