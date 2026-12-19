@@ -95,6 +95,7 @@ def _arrears(result: PeriodResult) -> list[tuple[str, str, Decimal]]:
     )
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_may_2026_pays_the_whole_installment_apart() -> None:
     """Every covered month is of an earlier year."""
     result = _run(2026, 5)
@@ -129,6 +130,7 @@ def test_september_2025_splits_2024_from_2025() -> None:
     ) == ((), ())
 
 
+@pytest.mark.census("agenti-immobiliari-fiaip")
 def test_a_hire_within_the_vacancy_is_paid_its_months() -> None:
     """Hired 1 October 2024: October 2024 to April 2025, 7 of 16."""
     assert _arrears(_run(2026, 5, date(2024, 10, 1))) == [

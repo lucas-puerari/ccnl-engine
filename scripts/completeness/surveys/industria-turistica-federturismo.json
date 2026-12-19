@@ -1,0 +1,712 @@
+{
+  "ccnl_id": "industria-turistica-federturismo",
+  "texts": [
+    {
+      "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+      "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696",
+      "version": "Ipotesi di rinnovo 21 dicembre 2024",
+      "signed_on": "2024-12-21"
+    },
+    {
+      "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+      "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc",
+      "version": "CCNL 14 novembre 2016",
+      "signed_on": "2016-11-14"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "apprenticeship",
+      "variant": "artisan_duration",
+      "clause": "Allegato 4 ter",
+      "text": 1,
+      "page": 306,
+      "quote": "Durata massima 48 mesi",
+      "requirement_ids": [
+        "apprenticeship_artisan_duration"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "out_of_shift_training",
+      "clause": "Allegato 15 Articolo 3",
+      "text": 1,
+      "page": 346,
+      "quote": "retribuite con la retribuzione ordinaria",
+      "requirement_ids": [
+        "apprenticeship_out_of_shift_training"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "qualified_duration",
+      "clause": "Allegato 15 Articolo 2",
+      "text": 1,
+      "page": 344,
+      "quote": "30 mesi",
+      "requirement_ids": [
+        "apprenticeship_qualified_duration"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "seasonal_cycles",
+      "clause": "Allegato 5",
+      "text": 1,
+      "page": 307,
+      "quote": "54 mesi",
+      "requirement_ids": [
+        "apprenticeship_seasonal_cycles"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "seasonal_grade",
+      "clause": "Allegato 5",
+      "text": 1,
+      "page": 308,
+      "quote": "1 livello inferiore",
+      "requirement_ids": [
+        "apprenticeship_seasonal_grade"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "two_grade_lower",
+      "clause": "Allegato 15 Articolo 1",
+      "text": 1,
+      "page": 342,
+      "quote": "due (2) livelli inferiori",
+      "requirement_ids": [
+        "apprenticeship_two_grade_lower"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "minor_hotels",
+      "clause": "Articolo 178",
+      "text": 1,
+      "page": 159,
+      "quote": "Per gli Alberghi di 1 e 2 stelle e nelle pensioni e locande",
+      "requirement_ids": [
+        "base_salary_minor_hotels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "minor_travel_agencies",
+      "clause": "Articolo 203",
+      "text": 1,
+      "page": 176,
+      "quote": "sono ridotti delle seguenti misure:",
+      "requirement_ids": [
+        "base_salary_minor_travel_agencies"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "small_camps_discount",
+      "clause": "Articolo 341",
+      "text": 1,
+      "page": 255,
+      "quote": "milleduecento",
+      "requirement_ids": [
+        "base_salary_small_camps_discount"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "travel_tranches",
+      "clause": "Parte economica",
+      "text": 0,
+      "page": 37,
+      "quote": "settembre 2026: 30 euro",
+      "requirement_ids": [
+        "base_salary_travel_tranches"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employee_employer",
+      "clause": "Finanziamento",
+      "text": 0,
+      "page": 10,
+      "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura",
+      "requirement_ids": [
+        "bilateral_funds_employee_employer"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "omission_wage",
+      "clause": "Art. 111",
+      "text": 0,
+      "page": 26,
+      "quote": "pari a 0,60 % del TEM per ogni mese di mancata contribuzione.",
+      "requirement_ids": [
+        "bilateral_funds_omission_wage"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Articolo 23",
+      "text": 0,
+      "page": 15,
+      "quote": "La disciplina del premio di risultato è demandata all’accordo integrativo di secondo livello.",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "travel_custodian",
+      "clause": "Articolo 205",
+      "text": 1,
+      "page": 177,
+      "quote": "nella misura del cinque per cento",
+      "requirement_ids": [
+        "cash_allowance_travel_custodian"
+      ]
+    },
+    {
+      "id": "commission",
+      "variant": "travel_guaranteed_minimum",
+      "clause": "Articolo 204",
+      "text": 1,
+      "page": 177,
+      "quote": "almeno il cinque per cento rispetto alla paga base nazionale",
+      "requirement_ids": [
+        "commission_travel_guaranteed_minimum"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_second_level",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 16,
+      "quote": "Ai dipendenti in forza nelle aziende che nei tre anni precedenti la stipula del presente CCNL siano",
+      "requirement_ids": [
+        "equalisation_element_no_second_level"
+      ]
+    },
+    {
+      "id": "extra_work",
+      "variant": "hourly_fallback",
+      "clause": "Articolo 54",
+      "text": 1,
+      "page": 85,
+      "quote": "compenso orario onnicomprensivo lordo rapportato ad un servizio minimo di 4 ore",
+      "requirement_ids": [
+        "extra_work_hourly_fallback"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "parental_2027",
+      "clause": "Articolo 117",
+      "text": 0,
+      "page": 26,
+      "quote": "dicembre 2027, i periodi di congedo parentale saranno computati",
+      "requirement_ids": [
+        "fourteenth_month_parental_2027"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "quadri_a1_a2",
+      "clause": "Articolo 103",
+      "text": 1,
+      "page": 116,
+      "quote": "A1                         75,00",
+      "requirement_ids": [
+        "function_allowance_quadri_a1_a2"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "paid_extension",
+      "clause": "Articolo 130-bis",
+      "text": 0,
+      "page": 29,
+      "quote": "ulteriori 3 mesi con diritto al pagamento",
+      "requirement_ids": [
+        "gender_violence_leave_paid_extension"
+      ]
+    },
+    {
+      "id": "healthcare_fund",
+      "variant": "fontur",
+      "clause": "Articolo 118",
+      "text": 0,
+      "page": 27,
+      "quote": "a decorrere dal 1° gennaio 2027, il contributo dovuto al fondo di assistenza sanitaria integrativa",
+      "requirement_ids": [
+        "healthcare_fund_fontur"
+      ]
+    },
+    {
+      "id": "healthcare_fund",
+      "variant": "omission_wage",
+      "clause": "Art. 111",
+      "text": 0,
+      "page": 26,
+      "quote": "pari a € 16 lordi per ciascun mese di calendario in",
+      "requirement_ids": [
+        "healthcare_fund_omission_wage"
+      ]
+    },
+    {
+      "id": "healthcare_fund",
+      "variant": "quadri",
+      "clause": "Articolo 101",
+      "text": 0,
+      "page": 25,
+      "quote": "la relativa quota contributiva annua è fissata in euro 380",
+      "requirement_ids": [
+        "healthcare_fund_quadri"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "open_air_20",
+      "clause": "Articolo 339",
+      "text": 1,
+      "page": 255,
+      "quote": "venti per cento",
+      "requirement_ids": [
+        "holiday_work_open_air_20"
+      ]
+    },
+    {
+      "id": "income_support",
+      "variant": "employer_fund_025",
+      "clause": "Allegato 11",
+      "text": 1,
+      "page": 324,
+      "quote": "0,25%",
+      "requirement_ids": [
+        "income_support_employer_fund_025"
+      ]
+    },
+    {
+      "id": "income_support",
+      "variant": "net_60_3_months",
+      "clause": "Allegato 11",
+      "text": 1,
+      "page": 325,
+      "quote": "60% della retribuzione mensile netta",
+      "requirement_ids": [
+        "income_support_net_60_3_months"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "employer_topup",
+      "clause": "Integrazione congedo di maternità",
+      "text": 0,
+      "page": 34,
+      "quote": "in modo da raggiungere complessivamente la misura del cento per cento della",
+      "requirement_ids": [
+        "maternity_leave_employer_topup"
+      ]
+    },
+    {
+      "id": "meal_lodging",
+      "variant": "hotel_prices",
+      "clause": "Allegato 7",
+      "text": 1,
+      "page": 313,
+      "quote": "un pranzo € 0,90",
+      "requirement_ids": [
+        "meal_lodging_hotel_prices"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "hotel_night_qualified",
+      "clause": "Articolo 174",
+      "text": 1,
+      "page": 158,
+      "quote": "cui sopra compete nella misura del 12 per cento",
+      "requirement_ids": [
+        "night_work_hotel_night_qualified"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "hotel_ordinary",
+      "clause": "Articolo 174",
+      "text": 1,
+      "page": 158,
+      "quote": "Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei verranno retribuite",
+      "requirement_ids": [
+        "night_work_hotel_ordinary"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "open_air_25",
+      "clause": "Articolo 337",
+      "text": 1,
+      "page": 254,
+      "quote": "venticinque per cento",
+      "requirement_ids": [
+        "night_work_open_air_25"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "public_25",
+      "clause": "Articolo 263",
+      "text": 1,
+      "page": 225,
+      "quote": "venticinque per cento",
+      "requirement_ids": [
+        "night_work_public_25"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "open_air_30_60",
+      "clause": "Articolo 338",
+      "text": 1,
+      "page": 254,
+      "quote": "sessanta per cento",
+      "requirement_ids": [
+        "overtime_open_air_30_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "public_30_60",
+      "clause": "Articolo 264",
+      "text": 1,
+      "page": 225,
+      "quote": "sessanta per cento",
+      "requirement_ids": [
+        "overtime_public_30_60"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "annual_reduction",
+      "clause": "Articolo 71",
+      "text": 1,
+      "page": 97,
+      "quote": "una riduzione dell’orario annuale pari a centoquattro ore",
+      "requirement_ids": [
+        "paid_leave_annual_reduction"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "catering_120_alternative",
+      "clause": "Articolo 315",
+      "text": 1,
+      "page": 242,
+      "quote": "centoventi ore",
+      "requirement_ids": [
+        "paid_leave_catering_120_alternative"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_31_5",
+      "clause": "Articolo 48",
+      "text": 1,
+      "page": 81,
+      "quote": "una maggiorazione del 31,5 per cento della quota oraria della retribuzione.",
+      "requirement_ids": [
+        "part_time_elastic_31_5"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "flexible_1_5",
+      "clause": "Articolo 47",
+      "text": 1,
+      "page": 81,
+      "quote": "il pagamento di una maggiorazione del 1,5 per cento della retribuzione",
+      "requirement_ids": [
+        "part_time_flexible_1_5"
+      ]
+    },
+    {
+      "id": "probation",
+      "variant": "open_air_seasonal_10",
+      "clause": "Articolo 324",
+      "text": 1,
+      "page": 251,
+      "quote": "dieci giorni lavorativi",
+      "requirement_ids": [
+        "probation_open_air_seasonal_10"
+      ]
+    },
+    {
+      "id": "seasonal_supplement",
+      "variant": "open_air_territorial",
+      "clause": "Articolo 328",
+      "text": 1,
+      "page": 252,
+      "quote": "contratti integrativi territoriali",
+      "requirement_ids": [
+        "seasonal_supplement_open_air_territorial"
+      ]
+    },
+    {
+      "id": "seasonal_supplement",
+      "variant": "public_20_15_8",
+      "clause": "Articolo 254",
+      "text": 1,
+      "page": 223,
+      "quote": "venti per cento",
+      "requirement_ids": [
+        "seasonal_supplement_public_20_15_8"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "amount_by_level",
+      "clause": "Articolo 114",
+      "text": 1,
+      "page": 122,
+      "quote": "Gli scatti triennali decorreranno dal primo giorno del mese immediatamente successivo",
+      "requirement_ids": [
+        "seniority_amount_by_level"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "six_triennial",
+      "clause": "Articolo 114",
+      "text": 1,
+      "page": 121,
+      "quote": "A tutto il personale verranno riconosciuti sei scatti triennali per l’anzianità di servizio",
+      "requirement_ids": [
+        "seniority_six_triennial"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "travel_special_rates",
+      "clause": "Articolo 206",
+      "text": 1,
+      "page": 177,
+      "quote": "B1                      37,71",
+      "requirement_ids": [
+        "seniority_travel_special_rates"
+      ]
+    },
+    {
+      "id": "seniority_award",
+      "variant": "hotel_milestones",
+      "clause": "Allegato 9",
+      "text": 1,
+      "page": 316,
+      "quote": "una mensilità e mezza",
+      "requirement_ids": [
+        "seniority_award_hotel_milestones"
+      ]
+    },
+    {
+      "id": "service_percentage",
+      "variant": "night_clubs_16_18",
+      "clause": "Articolo 293",
+      "text": 1,
+      "page": 234,
+      "quote": "sedici per cento",
+      "requirement_ids": [
+        "service_percentage_night_clubs_16_18"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hotel_4_to_20",
+      "clause": "Articolo 183",
+      "text": 1,
+      "page": 161,
+      "quote": "settantacinque per cento per i giorni dal quarto al ventesimo",
+      "requirement_ids": [
+        "sickness_hotel_4_to_20"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "open_air_75_100",
+      "clause": "Articolo 346",
+      "text": 1,
+      "page": 257,
+      "quote": "settantacinque per cento per i giorni dal quarto al ventesimo e del cento per cento",
+      "requirement_ids": [
+        "sickness_open_air_75_100"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "public_80_and_carenza",
+      "clause": "Articolo 288",
+      "text": 1,
+      "page": 232,
+      "quote": "all’indennità di malattia da corrispondersi dall’INPS nella misura",
+      "requirement_ids": [
+        "sickness_public_80_and_carenza"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "travel_first_three",
+      "clause": "Articolo 212",
+      "text": 1,
+      "page": 180,
+      "quote": "il cento per cento della normale retribuzione per i primi tre giorni",
+      "requirement_ids": [
+        "sickness_travel_first_three"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_rest_other_day",
+      "clause": "Articolo 85",
+      "text": 1,
+      "page": 103,
+      "quote": "una indennità in cifra fissa pari al 10 per cento della quota oraria della paga base e della",
+      "requirement_ids": [
+        "sunday_holiday_sunday_rest_other_day"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "marco_polo",
+      "clause": "Articolo 119",
+      "text": 1,
+      "page": 126,
+      "quote": "1,65 per cento (di cui lo 0,05 per cento costituisce la quota associativa)",
+      "requirement_ids": [
+        "supplementary_pension_marco_polo"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "open_air_seasonal_15",
+      "clause": "Articolo 331",
+      "text": 1,
+      "page": 253,
+      "quote": "quindici giorni",
+      "requirement_ids": [
+        "termination_notice_open_air_seasonal_15"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "payment_30_days",
+      "clause": "Articolo 149",
+      "text": 0,
+      "page": 36,
+      "quote": "comunque non oltre 30 giorni dalla data di cessazione del rapporto",
+      "requirement_ids": [
+        "termination_tfr_payment_30_days"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "travel_day_away",
+      "clause": "Articolo 196",
+      "text": 1,
+      "page": 174,
+      "quote": "un’indennità di trasferta pari al quindici per cento di un ventiseiesimo",
+      "requirement_ids": [
+        "travel_allowance_travel_day_away"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary",
+      "clause": "Articolo 35",
+      "text": 1,
+      "page": 66,
+      "quote": "non sarà inferiore all’1% della paga base e contingenza",
+      "requirement_ids": [
+        "union_dues_voluntary"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_two_below",
+      "clause": "Articolo 40",
+      "text": 1,
+      "page": 72,
+      "quote": "la retribuzione sarà corrispondente a quella minima contrattualmente prevista per tale",
+      "requirement_ids": [
+        "worker_category_apprentice_two_below"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "hotel_flexible_divisor",
+      "clause": "Articolo 173",
+      "text": 1,
+      "page": 157,
+      "quote": "la retribuzione per 165.",
+      "requirement_ids": [
+        "working_hours_hotel_flexible_divisor"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "public_100",
+      "clause": "Articolo 289",
+      "text": 1,
+      "page": 233,
+      "quote": "cento per cento",
+      "requirement_ids": [
+        "workplace_injury_public_100"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "special_indemnity",
+      "clause": "Articolo 314",
+      "text": 1,
+      "page": 241,
+      "quote": "per dodici mesi consecutivi a partire dal 1° ottobre 1990",
+      "reason": "1990–91 one-off special indemnity expired."
+    },
+    {
+      "institute": "contingency_allowance",
+      "clause": "Allegato 6",
+      "text": 1,
+      "page": 309,
+      "quote": "1° febbraio 1977",
+      "reason": "1977–91 historical inflation-indexation figures do not set 2026–27 amounts."
+    },
+    {
+      "institute": "apprenticeship_training_curriculum",
+      "clause": "Allegato 4",
+      "text": 1,
+      "page": 270,
+      "quote": "CONOSCENZE E COMPETENZE TECNICO-PROFESSIONALI SPECIFICHE",
+      "reason": "Apprentice occupation training curriculum, not an individual pay rule."
+    },
+    {
+      "institute": "bilateral_entity_governance",
+      "clause": "Allegato 10",
+      "text": 1,
+      "page": 317,
+      "quote": "STATUTO ENTE BILATERALE",
+      "reason": "EBIT incorporation and internal governance, not individual payroll."
+    },
+    {
+      "institute": "fixed_term_interval",
+      "clause": "Allegato 16",
+      "text": 1,
+      "page": 352,
+      "quote": "giugno 2013",
+      "reason": "Fixed-term interval agreement expressly limited to contracts signed through June 2013."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 391 signed PDF pages have page-by-page decisions in read.log, but not every economic clause has been mapped to a distinct census variant, some image pages need visual verification, and bundle parity and tests remain incomplete."
+}

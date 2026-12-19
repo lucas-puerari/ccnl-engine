@@ -1,0 +1,1944 @@
+{
+  "ccnl_id": "alimentaristi-cooperative-e016",
+  "texts": [
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+      "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3",
+      "version": "Accordo di rinnovo 14 maggio 2024",
+      "signed_on": "2024-05-14"
+    },
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+      "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a",
+      "version": "CCNL 2 dicembre 2020, testo 2019-2023",
+      "signed_on": "2020-12-02"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "accrual",
+      "clause": "Art. 35",
+      "text": 1,
+      "page": 43,
+      "quote": "mese intero. La frazione inferiore a 15 giorni non viene considerata.",
+      "requirement_ids": [
+        "annual_leave_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "annex_2001_residual_deadline",
+      "clause": "Allegato 10",
+      "text": 1,
+      "page": 110,
+      "quote": "entro il 30° mese successivo al termine dell’anno di matura-\n                                                                                                                                                           zione delle stesse.",
+      "requirement_ids": [
+        "annual_leave_annex_2001_residual_deadline"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "apprentice",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 34,
+      "quote": "matureranno pro quota",
+      "requirement_ids": [
+        "annual_leave_apprentice"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_six_day",
+      "clause": "Art. 35",
+      "text": 1,
+      "page": 43,
+      "quote": "22 gg. lavorativi (173 ore)",
+      "requirement_ids": [
+        "annual_leave_five_six_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 30,
+      "quote": "frazionati per 365esimi",
+      "requirement_ids": [
+        "annual_leave_fixed_term"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_discontinuous",
+      "clause": "Saccarifero 9",
+      "text": 1,
+      "page": 76,
+      "quote": "ore 176",
+      "requirement_ids": [
+        "annual_leave_sugar_discontinuous"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "sugar_seniority_tiers",
+      "clause": "Saccarifero 14",
+      "text": 1,
+      "page": 81,
+      "quote": "25 giorni per anzianità",
+      "requirement_ids": [
+        "annual_leave_sugar_seniority_tiers"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "classification_periods",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 34,
+      "quote": "nel terzo ed ultimo periodo: inquadramento al livello di destinazione finale.",
+      "requirement_ids": [
+        "apprenticeship_classification_periods"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency_edr",
+      "clause": "Art. 45 B",
+      "text": 0,
+      "page": 50,
+      "quote": "10,33 mensili",
+      "requirement_ids": [
+        "base_salary_contingency_edr"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Art. 45 A",
+      "text": 0,
+      "page": 49,
+      "quote": "per 26.",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "frozen_1991",
+      "clause": "Art. 5 A",
+      "text": 1,
+      "page": 7,
+      "quote": "IMPORTI CONGELATI DERIVANTI",
+      "requirement_ids": [
+        "base_salary_frozen_1991"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 32,
+      "quote": "di fatto percepita e quella minima del predetto livello superiore.",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 45 A",
+      "text": 0,
+      "page": 49,
+      "quote": "per 173",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "iar_2027",
+      "clause": "Art. 45 E",
+      "text": 0,
+      "page": 51,
+      "quote": "1 settembre 2027",
+      "requirement_ids": [
+        "base_salary_iar_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2026_2027",
+      "clause": "Art. 45 A",
+      "text": 0,
+      "page": 49,
+      "quote": "2.670,12",
+      "requirement_ids": [
+        "base_salary_levels_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_higher_duties",
+      "clause": "Saccarifero 10",
+      "text": 1,
+      "page": 77,
+      "quote": "minimo tabellare del livello superiore",
+      "requirement_ids": [
+        "base_salary_sugar_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_hourly_divisor_174",
+      "clause": "Saccarifero 16",
+      "text": 1,
+      "page": 84,
+      "quote": "per 174.",
+      "requirement_ids": [
+        "base_salary_sugar_hourly_divisor_174"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sugar_zone_genova_milano_roma",
+      "clause": "Saccarifero 28",
+      "text": 1,
+      "page": 91,
+      "quote": "2% per gli operai e del 3%",
+      "requirement_ids": [
+        "base_salary_sugar_zone_genova_milano_roma"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "travelling_salespeople",
+      "clause": "Art. 45 A",
+      "text": 0,
+      "page": 49,
+      "quote": "Viaggiatori o piazzisti",
+      "requirement_ids": [
+        "base_salary_travelling_salespeople"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "filcoop_employer_2025",
+      "clause": "Art. 7 B",
+      "text": 0,
+      "page": 12,
+      "quote": "1,50 euro per ciascun lavoratore",
+      "requirement_ids": [
+        "bilateral_funds_filcoop_employer_2025"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "in_kind",
+      "clause": "Art. 53",
+      "text": 1,
+      "page": 53,
+      "quote": "monetizzazione",
+      "requirement_ids": [
+        "board_lodging_in_kind"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 5 A",
+      "text": 1,
+      "page": 6,
+      "quote": "Premio annuale correlato direttamente",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "sugar_fixed",
+      "clause": "Saccarifero 19",
+      "text": 1,
+      "page": 86,
+      "quote": "70,87",
+      "requirement_ids": [
+        "bonus_pdr_sugar_fixed"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "sugar_quintal",
+      "clause": "Saccarifero 19",
+      "text": 1,
+      "page": 86,
+      "quote": "€ 0,047",
+      "requirement_ids": [
+        "bonus_pdr_sugar_quintal"
+      ]
+    },
+    {
+      "id": "cadre_allowance",
+      "variant": "levels_1a_1",
+      "clause": "Art. 23",
+      "text": 1,
+      "page": 33,
+      "quote": "€. 120,00",
+      "requirement_ids": [
+        "cadre_allowance_levels_1a_1"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "salespeople_650",
+      "clause": "Protocollo V.P. art. 6",
+      "text": 1,
+      "page": 64,
+      "quote": "6,50%",
+      "requirement_ids": [
+        "cash_handling_salespeople_650"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "seven_percent",
+      "clause": "Art. 48",
+      "text": 1,
+      "page": 52,
+      "quote": "7 per cento",
+      "requirement_ids": [
+        "cash_handling_seven_percent"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "sugar_five_percent",
+      "clause": "Saccarifero 20",
+      "text": 1,
+      "page": 88,
+      "quote": "5% sulla retribuzione",
+      "requirement_ids": [
+        "cash_handling_sugar_five_percent"
+      ]
+    },
+    {
+      "id": "commissions",
+      "variant": "earned_sales",
+      "clause": "Protocollo V.P. art. 4",
+      "text": 1,
+      "page": 63,
+      "quote": "affari andati a buon fine",
+      "requirement_ids": [
+        "commissions_earned_sales"
+      ]
+    },
+    {
+      "id": "contract_vacancy",
+      "variant": "annex_1993_30_50_percent",
+      "clause": "Allegato 5, Indennità di vacanza contrattuale",
+      "text": 1,
+      "page": 101,
+      "quote": "Dopo 6 mesi di vacanza contrattuale, detto importo sarà pari al 50% dell’inflazione",
+      "requirement_ids": [
+        "contract_vacancy_annex_1993_30_50_percent"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fines_and_suspension",
+      "clause": "Art. 55 B",
+      "text": 0,
+      "page": 53,
+      "quote": "tre ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_deduction_fines_and_suspension"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_second_level_2026",
+      "clause": "Art. 5 C",
+      "text": 1,
+      "page": 8,
+      "quote": "erogati per 12 mensilità",
+      "requirement_ids": [
+        "equalisation_element_no_second_level_2026"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_second_level_2027",
+      "clause": "Art. 5 C, tabella dal 1 gennaio 2027",
+      "text": 0,
+      "page": 4,
+      "quote": "Gli importi di indennità per mancata contrattazione di secondo livello,",
+      "requirement_ids": [
+        "equalisation_element_no_second_level_2027"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "eighty_eight_hours_20",
+      "clause": "Art. 28",
+      "text": 1,
+      "page": 37,
+      "quote": "maggiorazione del 20%",
+      "requirement_ids": [
+        "flexibility_eighty_eight_hours_20"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "fixed_term",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 30,
+      "quote": "frazionati per 365esimi",
+      "requirement_ids": [
+        "fourteenth_month_fixed_term"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "ordinary_edr_excluded",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 52,
+      "quote": "detraendo dalla",
+      "requirement_ids": [
+        "fourteenth_month_ordinary_edr_excluded"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "salesperson_special_base",
+      "clause": "Protocollo V.P. art. 5",
+      "text": 1,
+      "page": 63,
+      "quote": "minimo tabellare,",
+      "requirement_ids": [
+        "fourteenth_month_salesperson_special_base"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "sugar_226_hours",
+      "clause": "Saccarifero 18",
+      "text": 1,
+      "page": 85,
+      "quote": "226 ore",
+      "requirement_ids": [
+        "fourteenth_month_sugar_226_hours"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "grandfathered",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 52,
+      "quote": "Indennità di disagio",
+      "requirement_ids": [
+        "hardship_allowance_grandfathered"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "employer_2025",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 61,
+      "quote": "1,50 euro/mese",
+      "requirement_ids": [
+        "health_fund_employer_2025"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "nonmember_edr",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 62,
+      "quote": "20 lordi mensili",
+      "requirement_ids": [
+        "health_fund_nonmember_edr"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "nonmember_part_time_apprentice",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 62,
+      "quote": "Per gli apprendisti, l'importo",
+      "requirement_ids": [
+        "health_fund_nonmember_part_time_apprentice"
+      ]
+    },
+    {
+      "id": "interruption_wages",
+      "variant": "force_majeure",
+      "clause": "Art. 33",
+      "text": 1,
+      "page": 42,
+      "quote": "50 minuti",
+      "requirement_ids": [
+        "interruption_wages_force_majeure"
+      ]
+    },
+    {
+      "id": "late_wages",
+      "variant": "interest_and_damages",
+      "clause": "Art. 45, pagamento",
+      "text": 0,
+      "page": 52,
+      "quote": "2 per cento in più",
+      "requirement_ids": [
+        "late_wages_interest_and_damages"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_days",
+      "clause": "Art. 38",
+      "text": 1,
+      "page": 44,
+      "quote": "15 consecutivi di calendario",
+      "requirement_ids": [
+        "marriage_leave_fifteen_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "full_net",
+      "clause": "Art. 43",
+      "text": 1,
+      "page": 48,
+      "quote": "mensile di fatto netta per il periodo, di assenza obbligatoria.",
+      "requirement_ids": [
+        "maternity_full_net"
+      ]
+    },
+    {
+      "id": "meal_break",
+      "variant": "continuous_650",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 41,
+      "quote": "6,50 per cento",
+      "requirement_ids": [
+        "meal_break_continuous_650"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift_30",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "dal 1.1. 1993 lavoro a turni notturni",
+      "requirement_ids": [
+        "night_work_night_shift_30"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "outside_shift_40",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "non compreso in turni | 40%",
+      "requirement_ids": [
+        "night_work_outside_shift_40"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "sugar_guard_10",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 79,
+      "quote": "maggiorazione del 10%",
+      "requirement_ids": [
+        "night_work_sugar_guard_10"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "sugar_shift_30",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 79,
+      "quote": "maggiorazione del 30%",
+      "requirement_ids": [
+        "night_work_sugar_shift_30"
+      ]
+    },
+    {
+      "id": "normal_hours",
+      "variant": "thirty_nine_week",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 37,
+      "quote": "in 39 ore settimanali",
+      "requirement_ids": [
+        "normal_hours_thirty_nine_week"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 33,
+      "quote": "maggiorazione del 45 per",
+      "requirement_ids": [
+        "overtime_discontinuous"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_60",
+      "clause": "Art. 29",
+      "text": 1,
+      "page": 39,
+      "quote": "oltre le 60 ore settimanali",
+      "requirement_ids": [
+        "overtime_discontinuous_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "feed_industry_flex_50",
+      "clause": "Art. 27, mangimistica",
+      "text": 0,
+      "page": 38,
+      "quote": "una maggiorazione del 50%",
+      "requirement_ids": [
+        "overtime_feed_industry_flex_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_60",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "festivo (oltre 8 ore) | 60%",
+      "requirement_ids": [
+        "overtime_holiday_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_50",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "feriale notturno | 50%",
+      "requirement_ids": [
+        "overtime_night_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "seasonal",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 33,
+      "quote": "maggiorazione del 45 per cento.",
+      "requirement_ids": [
+        "overtime_seasonal"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "slaughter_50",
+      "clause": "Art. 29, quarta nota",
+      "text": 0,
+      "page": 39,
+      "quote": "maggiorazione pari al 50%",
+      "requirement_ids": [
+        "overtime_slaughter_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_callback_80",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 79,
+      "quote": "maggiorazione dell’80%",
+      "requirement_ids": [
+        "overtime_sugar_callback_80"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_discontinuous_40_50_60",
+      "clause": "Saccarifero 9",
+      "text": 1,
+      "page": 76,
+      "quote": "Le percentuali di maggiorazione per lavoro straordinario oltre i limiti di cui al prece-\n                                                                                                                                                         dente comma (50% o 60%) si applicheranno:",
+      "requirement_ids": [
+        "overtime_sugar_discontinuous_40_50_60"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_overtime_50",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 78,
+      "quote": "maggiorazione del 50%",
+      "requirement_ids": [
+        "overtime_sugar_overtime_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sugar_supplemental_40",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 78,
+      "quote": "maggiorazione del 40%",
+      "requirement_ids": [
+        "overtime_sugar_supplemental_40"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_45",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "Lavoro oltre le 40 ore settimanali diurno 45%",
+      "requirement_ids": [
+        "overtime_weekday_45"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "basic_education",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 42,
+      "quote": "elevato a 250",
+      "requirement_ids": [
+        "paid_leave_basic_education"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement_four_days",
+      "clause": "Art. 63 A",
+      "text": 1,
+      "page": 59,
+      "quote": "quattro giorni complessivi",
+      "requirement_ids": [
+        "paid_leave_bereavement_four_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disabled_child",
+      "clause": "Art. 62 A",
+      "text": 0,
+      "page": 60,
+      "quote": "due ore di permesso giornaliero",
+      "requirement_ids": [
+        "paid_leave_disabled_child"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "disabled_family_30_24h",
+      "clause": "Art. 44",
+      "text": 1,
+      "page": 49,
+      "quote": "massimo complessivo nell’anno pari a 24 ore",
+      "requirement_ids": [
+        "paid_leave_disabled_family_30_24h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "domestic_violence",
+      "clause": "Art. 62 E",
+      "text": 0,
+      "page": 60,
+      "quote": "fino ad un massimo complessivo di 6 mesi",
+      "requirement_ids": [
+        "paid_leave_domestic_violence"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "elder_care",
+      "clause": "Art. 62 F",
+      "text": 0,
+      "page": 61,
+      "quote": "permesso retribuito all'anno",
+      "requirement_ids": [
+        "paid_leave_elder_care"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "father_birth",
+      "clause": "Art. 62 A",
+      "text": 0,
+      "page": 59,
+      "quote": "due giorni di permesso retribuito",
+      "requirement_ids": [
+        "paid_leave_father_birth"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "former_holidays",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 33,
+      "quote": "pari\na 32 ore, maturabili per dodicesimi",
+      "requirement_ids": [
+        "paid_leave_former_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "italian_language",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 42,
+      "quote": "apprendimento della lingua italiana",
+      "requirement_ids": [
+        "paid_leave_italian_language"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "office_unused_rol_cash",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 35,
+      "quote": "dovranno essere liquidati unitamente alla mensilità di aprile",
+      "requirement_ids": [
+        "paid_leave_office_unused_rol_cash"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_by_size",
+      "clause": "Allegato 7 bis, 5.1-5.2",
+      "text": 1,
+      "page": 107,
+      "quote": "- 12 nelle imprese cooperative o unità produttive fino a 5 lavoratori;",
+      "requirement_ids": [
+        "paid_leave_rls_by_size"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rls_training",
+      "clause": "Art. 8 d-bis",
+      "text": 0,
+      "page": 20,
+      "quote": "ulteriori 10 ore di formazione retribuita",
+      "requirement_ids": [
+        "paid_leave_rls_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rol_general_2027",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 33,
+      "quote": "a titolo di riposi individuali.",
+      "requirement_ids": [
+        "paid_leave_rol_general_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "salespeople_annual_days",
+      "clause": "Protocollo V.P. art. 10",
+      "text": 1,
+      "page": 65,
+      "quote": "7 giornate e",
+      "requirement_ids": [
+        "paid_leave_salespeople_annual_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "salesperson_union_reps",
+      "clause": "V.P. artt. 18-21",
+      "text": 1,
+      "page": 68,
+      "quote": "ulteriori 5 giorni",
+      "requirement_ids": [
+        "paid_leave_salesperson_union_reps"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "severe_child_two_days",
+      "clause": "Art. 63 A",
+      "text": 1,
+      "page": 59,
+      "quote": "ulteriori 2",
+      "requirement_ids": [
+        "paid_leave_severe_child_two_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "shift_nights_accrual_2026_2027",
+      "clause": "Art. 27, quarta nota",
+      "text": 0,
+      "page": 36,
+      "quote": "A decorrere dal 1° gennaio 2026",
+      "requirement_ids": [
+        "paid_leave_shift_nights_accrual_2026_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sick_child_3_12",
+      "clause": "Art. 62 B",
+      "text": 0,
+      "page": 60,
+      "quote": "di cui un giorno retribuito",
+      "requirement_ids": [
+        "paid_leave_sick_child_3_12"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "specialisation",
+      "clause": "Art. 9, Patto formativo",
+      "text": 0,
+      "page": 24,
+      "quote": "specifici permessi\nretribuiti fino ad un massimo di 2 ore",
+      "requirement_ids": [
+        "paid_leave_specialisation"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exam",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 43,
+      "quote": "permessi retribuiti per tutti i",
+      "requirement_ids": [
+        "paid_leave_student_exam"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_standard",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 42,
+      "quote": "massimo di duecento",
+      "requirement_ids": [
+        "paid_leave_study_standard"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sugar_assembly_12h",
+      "clause": "Saccarifero 4",
+      "text": 1,
+      "page": 70,
+      "quote": "ore 12",
+      "requirement_ids": [
+        "paid_leave_sugar_assembly_12h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sugar_night_shift_30_min",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 79,
+      "quote": "trenta minuti primi",
+      "requirement_ids": [
+        "paid_leave_sugar_night_shift_30_min"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sugar_safety_rep",
+      "clause": "Saccarifero 23",
+      "text": 1,
+      "page": 89,
+      "quote": "40 ore annue",
+      "requirement_ids": [
+        "paid_leave_sugar_safety_rep"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sugar_union_120h",
+      "clause": "Saccarifero 5",
+      "text": 1,
+      "page": 71,
+      "quote": "120 ore annue",
+      "requirement_ids": [
+        "paid_leave_sugar_union_120h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "three_shift_5_days",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 34,
+      "quote": "50 notti di prestazione effettiva",
+      "requirement_ids": [
+        "paid_leave_three_shift_5_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "three_shift_6_days_2026_2027",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 34,
+      "quote": "Ulteriori 4 ore a titolo di riduzione verranno",
+      "requirement_ids": [
+        "paid_leave_three_shift_6_days_2026_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "three_shift_7_days_2026_2027",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 34,
+      "quote": "Ulteriori 4 ore a titolo di riduzione",
+      "requirement_ids": [
+        "paid_leave_three_shift_7_days_2026_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "training_general",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 23,
+      "quote": "ai permessi retribuiti e al monte ore di cui all'art. 36",
+      "requirement_ids": [
+        "paid_leave_training_general"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly",
+      "clause": "Art. 11 B",
+      "text": 0,
+      "page": 26,
+      "quote": "limite\nmassimo di 6 ore annue retribuite",
+      "requirement_ids": [
+        "paid_leave_union_assembly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly_annex_2003",
+      "clause": "Allegato 9",
+      "text": 1,
+      "page": 110,
+      "quote": "nei limiti di un’ora annua per ciascuna delle",
+      "requirement_ids": [
+        "paid_leave_union_assembly_annex_2003"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_representative",
+      "clause": "Art. 11 C",
+      "text": 1,
+      "page": 21,
+      "quote": "3 ore annue per dipendente",
+      "requirement_ids": [
+        "paid_leave_union_representative"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "apprentice",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 34,
+      "quote": "80 ore medie annue retribuite",
+      "requirement_ids": [
+        "paid_training_apprentice"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Art. 62 A",
+      "text": 0,
+      "page": 59,
+      "quote": "gruppi minimi di 4 ore giornaliere",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_15_20",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 27,
+      "quote": "elevata al 20%",
+      "requirement_ids": [
+        "part_time_elastic_15_20"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "overtime_45",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 27,
+      "quote": "maggiorazione del 45%",
+      "requirement_ids": [
+        "part_time_overtime_45"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 26,
+      "quote": "criteri di proporzionalità",
+      "requirement_ids": [
+        "part_time_proportional"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "sugar_elastic_40",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 28,
+      "quote": "Per il settore saccarifero nella fattispecie di cui al comma 18 la maggiorazione sarà",
+      "requirement_ids": [
+        "part_time_sugar_elastic_40"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_15_30",
+      "clause": "Art. 18",
+      "text": 1,
+      "page": 27,
+      "quote": "maggiorata del 15%",
+      "requirement_ids": [
+        "part_time_supplemental_15_30"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "employee_and_tfr",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 58,
+      "quote": "1% a carico del lavoratore",
+      "requirement_ids": [
+        "pension_fund_employee_and_tfr"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "employer_2025",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 58,
+      "quote": "1,50% dal 1 gennaio 2025",
+      "requirement_ids": [
+        "pension_fund_employer_2025"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "sugar_legacy_cassa_cohort",
+      "clause": "Allegato B",
+      "text": 1,
+      "page": 93,
+      "quote": "€ 43,38 se impiegati",
+      "requirement_ids": [
+        "pension_fund_sugar_legacy_cassa_cohort"
+      ]
+    },
+    {
+      "id": "probation",
+      "variant": "level_duration",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 27,
+      "quote": "a sei mesi per i lavoratori del 1° livello A e del 1° livello;",
+      "requirement_ids": [
+        "probation_level_duration"
+      ]
+    },
+    {
+      "id": "probation",
+      "variant": "sugar_operai_six_days",
+      "clause": "Saccarifero 7",
+      "text": 1,
+      "page": 73,
+      "quote": "Operai: 6 giorni.",
+      "requirement_ids": [
+        "probation_sugar_operai_six_days"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "family_and_housing",
+      "clause": "Art. 40",
+      "text": 1,
+      "page": 45,
+      "quote": "se avente familiari a carico e mezza mensilità se non avente carichi di famiglia.",
+      "requirement_ids": [
+        "relocation_family_and_housing"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "sugar_hours_family",
+      "clause": "Saccarifero 22",
+      "text": 1,
+      "page": 89,
+      "quote": "120 ore di retribuzione",
+      "requirement_ids": [
+        "relocation_sugar_hours_family"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "five_biennial_scatti",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 51,
+      "quote": "cinque",
+      "requirement_ids": [
+        "seniority_five_biennial_scatti"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "passage_recalculation",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 51,
+      "quote": "livello di arrivo",
+      "requirement_ids": [
+        "seniority_passage_recalculation"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "sugar_category",
+      "clause": "Saccarifero 17",
+      "text": 1,
+      "page": 85,
+      "quote": "Impiegati: dal mese",
+      "requirement_ids": [
+        "seniority_sugar_category"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "sugar_twenty_five_year_gratuity",
+      "clause": "Saccarifero 27",
+      "text": 1,
+      "page": 91,
+      "quote": "gratifica venticinquennale",
+      "requirement_ids": [
+        "seniority_sugar_twenty_five_year_gratuity"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_50",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 34,
+      "quote": "50 per cento della",
+      "requirement_ids": [
+        "sickness_apprentice_50"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_186_365",
+      "clause": "Art. 41.1",
+      "text": 0,
+      "page": 46,
+      "quote": "186 giorni di calendario",
+      "requirement_ids": [
+        "sickness_comporto_186_365"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disabled_comporto",
+      "clause": "Art. 41.1",
+      "text": 0,
+      "page": 47,
+      "quote": "aumentati di",
+      "requirement_ids": [
+        "sickness_disabled_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "economic_186_179",
+      "clause": "Art. 41.3",
+      "text": 0,
+      "page": 48,
+      "quote": "179 giorni di",
+      "requirement_ids": [
+        "sickness_economic_186_179"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_four_months",
+      "clause": "Art. 41",
+      "text": 1,
+      "page": 47,
+      "quote": "periodo massimo di 4 mesi",
+      "requirement_ids": [
+        "sickness_fixed_term_four_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "salesperson_5_3_6_6",
+      "clause": "Protocollo V.P. art. 11",
+      "text": 1,
+      "page": 65,
+      "quote": "fino a 6 anni",
+      "requirement_ids": [
+        "sickness_salesperson_5_3_6_6"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seasonal_carenza",
+      "clause": "Art. 41",
+      "text": 1,
+      "page": 47,
+      "quote": "3 (tre) giorni di franchigia",
+      "requirement_ids": [
+        "sickness_seasonal_carenza"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_impiegati_6_8_12",
+      "clause": "Saccarifero 15",
+      "text": 1,
+      "page": 83,
+      "quote": "8 mesi da oltre 5",
+      "requirement_ids": [
+        "sickness_sugar_impiegati_6_8_12"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "sugar_operai_no_carenza",
+      "clause": "Saccarifero 15",
+      "text": 1,
+      "page": 82,
+      "quote": "senza carenza alcuna",
+      "requirement_ids": [
+        "sickness_sugar_operai_no_carenza"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "vacation_interruption",
+      "clause": "Art. 41.2",
+      "text": 0,
+      "page": 48,
+      "quote": "ne\nsospendono la fruizione",
+      "requirement_ids": [
+        "sickness_vacation_interruption"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_50",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "Lavoro eseguito nelle festività | 50%",
+      "requirement_ids": [
+        "sunday_holiday_holiday_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "patron",
+      "clause": "Art. 32",
+      "text": 1,
+      "page": 41,
+      "quote": "giorno del Santo Patrono",
+      "requirement_ids": [
+        "sunday_holiday_patron"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sugar_holiday_60",
+      "clause": "Saccarifero 12",
+      "text": 1,
+      "page": 79,
+      "quote": "maggiorazione del 60%",
+      "requirement_ids": [
+        "sunday_holiday_sugar_holiday_60"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_coincidence_1_26",
+      "clause": "Art. 32",
+      "text": 1,
+      "page": 42,
+      "quote": "1/26 della retribuzione",
+      "requirement_ids": [
+        "sunday_holiday_sunday_coincidence_1_26"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_compensatory_10",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "lavoro domenicale con riposo compensativo",
+      "requirement_ids": [
+        "sunday_holiday_sunday_compensatory_10"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_rest_50",
+      "clause": "Art. 29, tabella",
+      "text": 0,
+      "page": 39,
+      "quote": "giorno di riposo compensativo) | 50%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_rest_50"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 34,
+      "quote": "di 15 giorni.",
+      "requirement_ids": [
+        "termination_notice_apprentice"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "gross_misconduct",
+      "clause": "Art. 55 B",
+      "text": 0,
+      "page": 55,
+      "quote": "perdita dell'indennità di preavviso",
+      "requirement_ids": [
+        "termination_notice_gross_misconduct"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "level_and_seniority",
+      "clause": "Art. 56",
+      "text": 1,
+      "page": 55,
+      "quote": "termini di preavviso",
+      "requirement_ids": [
+        "termination_notice_level_and_seniority"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 28,
+      "quote": "senza obbligo di preavviso né di indennità.",
+      "requirement_ids": [
+        "termination_notice_probation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_categories",
+      "clause": "Saccarifero 24",
+      "text": 1,
+      "page": 90,
+      "quote": "48 ore lavorative",
+      "requirement_ids": [
+        "termination_notice_sugar_categories"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "sugar_discontinuous",
+      "clause": "Saccarifero 9",
+      "text": 1,
+      "page": 77,
+      "quote": "ore 48",
+      "requirement_ids": [
+        "termination_notice_sugar_discontinuous"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advances",
+      "clause": "Art. 57 B",
+      "text": 1,
+      "page": 56,
+      "quote": "anticipazioni sul TFR",
+      "requirement_ids": [
+        "termination_tfr_advances"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "annual_quota",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 57,
+      "quote": "dividendo per 13,5",
+      "requirement_ids": [
+        "termination_tfr_annual_quota"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "fixed_term",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 30,
+      "quote": "un premio di fine lavoro",
+      "requirement_ids": [
+        "termination_tfr_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_components",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 56,
+      "quote": "trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_included_components"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "sugar_components",
+      "clause": "Saccarifero 25",
+      "text": 1,
+      "page": 90,
+      "quote": "dividendo per 13,5",
+      "requirement_ids": [
+        "termination_tfr_sugar_components"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "commissioned_salesperson",
+      "clause": "Protocollo V.P. art. 2",
+      "text": 1,
+      "page": 63,
+      "quote": "media mensile di tali elementi",
+      "requirement_ids": [
+        "thirteenth_month_commissioned_salesperson"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fixed_term",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 30,
+      "quote": "frazionati per 365esimi",
+      "requirement_ids": [
+        "thirteenth_month_fixed_term"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "ordinary",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 52,
+      "quote": "pari alla retribuzione mensile di fatto percepita dal lavoratore, con l’aggiunta,",
+      "requirement_ids": [
+        "thirteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "sugar_174_hours",
+      "clause": "Saccarifero 18",
+      "text": 1,
+      "page": 86,
+      "quote": "174 ore",
+      "requirement_ids": [
+        "thirteenth_month_sugar_174_hours"
+      ]
+    },
+    {
+      "id": "training_recovery",
+      "variant": "early_exit",
+      "clause": "Art. 9, Patto formativo",
+      "text": 0,
+      "page": 25,
+      "quote": "una\nsomma pari all'importo retributivo orario equivalente.",
+      "requirement_ids": [
+        "training_recovery_early_exit"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "reimbursement",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 44,
+      "quote": "spese di viaggio, di vitto e di alloggio",
+      "requirement_ids": [
+        "travel_allowance_reimbursement"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "salesperson_diaria",
+      "clause": "Protocollo V.P. art. 8",
+      "text": 1,
+      "page": 64,
+      "quote": "50 per\n                                                                                                                                                         cento parte integrante",
+      "requirement_ids": [
+        "travel_allowance_salesperson_diaria"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "salesperson_missed_trip",
+      "clause": "Protocollo V.P. art. 8",
+      "text": 1,
+      "page": 64,
+      "quote": "2/5 della diaria",
+      "requirement_ids": [
+        "travel_allowance_salesperson_missed_trip"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "sugar_diaria",
+      "clause": "Saccarifero 21",
+      "text": 1,
+      "page": 88,
+      "quote": "€ 30,99",
+      "requirement_ids": [
+        "travel_allowance_sugar_diaria"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "travel_hours",
+      "clause": "Art. 39",
+      "text": 1,
+      "page": 44,
+      "quote": "65 per cento",
+      "requirement_ids": [
+        "travel_allowance_travel_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "sugar_voluntary_080",
+      "clause": "Saccarifero 6",
+      "text": 1,
+      "page": 71,
+      "quote": "0,80%",
+      "requirement_ids": [
+        "union_dues_sugar_voluntary_080"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary_085",
+      "clause": "Art. 11 F",
+      "text": 1,
+      "page": 22,
+      "quote": "0,85 per cento",
+      "requirement_ids": [
+        "union_dues_voluntary_085"
+      ]
+    },
+    {
+      "id": "wage_advance",
+      "variant": "cigs",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 40,
+      "quote": "sarà anticipata dall'azienda",
+      "requirement_ids": [
+        "wage_advance_cigs"
+      ]
+    },
+    {
+      "id": "wage_integration",
+      "variant": "sugar_seasonal",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 41,
+      "quote": "le ore di flessibilità, di riduzione dell'orario di lavoro e delle ferie maturate od in via di maturazione.",
+      "requirement_ids": [
+        "wage_integration_sugar_seasonal"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_6_to_5",
+      "clause": "Art. 21 II",
+      "text": 1,
+      "page": 31,
+      "quote": "dopo un periodo di sei mesi",
+      "requirement_ids": [
+        "worker_category_level_6_to_5"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "piazzista_third_level",
+      "clause": "Protocollo V.P. art. 1",
+      "text": 1,
+      "page": 62,
+      "quote": "inquadrato nel terzo livello",
+      "requirement_ids": [
+        "worker_category_piazzista_third_level"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice_100",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 34,
+      "quote": "fino al 100%",
+      "requirement_ids": [
+        "workplace_injury_apprentice_100"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "operai_100",
+      "clause": "Art. 42",
+      "text": 1,
+      "page": 48,
+      "quote": "normale netta.",
+      "requirement_ids": [
+        "workplace_injury_operai_100"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "salespeople_insurance",
+      "clause": "Protocollo V.P. art. 11",
+      "text": 1,
+      "page": 66,
+      "quote": "38.000,00",
+      "requirement_ids": [
+        "workplace_injury_salespeople_insurance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sugar_impiegati_100",
+      "clause": "Saccarifero 15",
+      "text": 1,
+      "page": 82,
+      "quote": "Agli impiegati le Aziende",
+      "requirement_ids": [
+        "workplace_injury_sugar_impiegati_100"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sugar_impiegati_insurance",
+      "clause": "Saccarifero 29",
+      "text": 1,
+      "page": 92,
+      "quote": "5 annualità",
+      "requirement_ids": [
+        "workplace_injury_sugar_impiegati_insurance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "sugar_operai_100",
+      "clause": "Saccarifero 15",
+      "text": 1,
+      "page": 82,
+      "quote": "100% della retribuzione normale",
+      "requirement_ids": [
+        "workplace_injury_sugar_operai_100"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "non_payroll_material",
+      "clause": "Verbale di accordo",
+      "text": 0,
+      "page": 1,
+      "quote": "Verbale di accordo",
+      "reason": "Signatures and party identities, no individual payroll obligation."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 5-26: industrial relations and safety procedure",
+      "text": 0,
+      "page": 5,
+      "quote": "Art. 6",
+      "reason": "Only procedural and normative parts excluded; separately inventoried monetary and paid-time clauses remain in scope."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 27-64: normative and administrative portions",
+      "text": 0,
+      "page": 27,
+      "quote": "favorire l'adozione della dichiarazione allegata",
+      "reason": "Exclude the non-payroll training, anti-harassment and administrative clauses only; monetary entitlements on these pages are listed as institutes."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 1-24: cover and industrial relations",
+      "text": 1,
+      "page": 1,
+      "quote": "CONTRATTO COLLETTIVO",
+      "reason": "Exclude cover and normative bargaining, information and safety clauses only; monetary terms individually inventoried."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 25-61: normative portions of employment chapters",
+      "text": 1,
+      "page": 25,
+      "quote": "L’assunzione con contratto a tempo determinato",
+      "reason": "Exclude only recruitment, scheduling and procedural terms; quantified pay and leave clauses are institutes."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 62-97: normative portions of salesperson and sugar protocols",
+      "text": 1,
+      "page": 62,
+      "quote": "Relazioni industriali",
+      "reason": "Exclude industrial relations and procedures only; salesperson and sugar economic variants inventoried."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 98-99: Allegato 4",
+      "text": 1,
+      "page": 98,
+      "quote": "Osservatorio Nazionale sulla Cooperazione",
+      "reason": "Cooperative observatory and industrial relations, not individual payroll."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 100-102: Allegato 5, policy sections",
+      "text": 1,
+      "page": 100,
+      "quote": "1. Politica dei redditi e dell’occupazione",
+      "reason": "1993 macroeconomic and incomes policy, not an individual pay calculation; vacancy rule inventoried separately pending applicability."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 102-105: Allegato 6, procedural sections",
+      "text": 1,
+      "page": 102,
+      "quote": "Roma, 7 febbraio 1994",
+      "reason": "1994 collective-bargaining procedure, not itself an amount payable to an individual; economic awards inventoried."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 105-109: Allegati 7 and 7 bis, safety procedure",
+      "text": 1,
+      "page": 105,
+      "quote": "promuovere ricerche di fabbisogni e programmare interventi formativi",
+      "reason": "Safety committees and elections; paid RLS time inventoried separately."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "p. 109: Allegato 8",
+      "text": 1,
+      "page": 109,
+      "quote": "Orario di lavoro",
+      "reason": "Correspondence concerning legislative working-time exemptions, without a specific payroll formula."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 111-141: Allegato 11",
+      "text": 1,
+      "page": 111,
+      "quote": "Elenco delle figure professionali e relative conoscenze",
+      "reason": "Apprenticeship training skills and profile inventory, without payroll amount; apprentice pay rule separately inventoried."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 141-150: Allegato 12",
+      "text": 1,
+      "page": 141,
+      "quote": "Allegato 12",
+      "reason": "Union representation measurement and election procedure, not a payroll entitlement."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "p. 151: Allegato 13",
+      "text": 1,
+      "page": 151,
+      "quote": "Fac-simile Attestazione dell’attività formativa",
+      "reason": "Specimen training certificate, not an individual payroll computation."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "p. 152: Allegato 14",
+      "text": 1,
+      "page": 152,
+      "quote": "MODELLO DI DICHIARAZIONE PER IMPRESA COOPERATIVA",
+      "reason": "Model anti-harassment statement, not an individual payroll computation."
+    },
+    {
+      "institute": "non_payroll_material",
+      "clause": "pp. 152-157: index",
+      "text": 1,
+      "page": 152,
+      "quote": "INDICE",
+      "reason": "Index of clauses, no independent entitlement."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 225 signed PDF pages read and logged; monetary variants inventoried, but legacy applicability, OCR of numeric tables and test parity remain unresolved."
+}

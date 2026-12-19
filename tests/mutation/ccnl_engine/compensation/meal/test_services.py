@@ -288,6 +288,7 @@ def test_headcount_is_a_strict_threshold() -> None:
         _run(year=2026, month=10, days=1, headcount=10)
 
 
+@pytest.mark.census("autorimesse-ic35")
 @pytest.mark.parametrize(
     ("year", "month", "amount"), [(2026, 10, "16.00"), (2027, 4, "20.00")]
 )

@@ -58,6 +58,7 @@ def _seniority(months: int) -> Decimal:
     )
 
 
+@pytest.mark.census("autoscuole-unasca")
 @pytest.mark.parametrize(("months", "amount"), [(38, "14.98"), (20, "14.46")])
 def test_the_apprentice_takes_the_scatto_of_his_level(months: int, amount: str) -> None:
     """Third period at level 3; second period one level below, at level 2."""

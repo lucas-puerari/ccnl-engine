@@ -11,11 +11,13 @@
         "section": "Art. 10"
       },
       "discriminant": "anzianita_5_16_22",
-      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/anzianita_5_16_22 from Art. 10 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metalcoop_leave_seniority_text.py::test_the_seniority_tiers_of_art_10"
+      ],
+      "remediation": "Recheck art. 10 at the next renewal."
     },
     {
       "id": "annual_leave_apprendista_primo_livello",
@@ -101,11 +103,13 @@
         "section": "Art. 10"
       },
       "discriminant": "quattro_settimane",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metalcoop_leave_seniority_text.py::test_the_seniority_tiers_of_art_10"
+      ],
+      "remediation": "Recheck art. 10 at the next renewal."
     },
     {
       "id": "annual_leave_sospensione_malattia",
@@ -2502,9 +2506,19 @@
       "discriminant": "forfait_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.quotas",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle still uses 2024 €49.68/€12.89/€23.90 instead of the signed 2025 amounts; correct dated quotas and collect a 2025 CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day0-2-True-50.67]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day1-1-False-13.15]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day2-1-True-37.53]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day3-0-True-24.38]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day4-2-True-50.67]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
+      ],
+      "remediation": "Add the quotas of the next verbale."
     },
     {
       "id": "travel_allowance_forfait_2026",
@@ -2517,9 +2531,19 @@
       "discriminant": "forfait_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.travel_allowance.quotas",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle still uses 2024 quotas, not signed 2026 €51.68/€13.40/€24.86; update quotas and collect a 2026 CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day0-2-True-50.67]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day1-1-False-13.15]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day2-1-True-37.53]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day3-0-True-24.38]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day4-2-True-50.67]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
+      ],
+      "remediation": "Add the quotas of the next verbale."
     },
     {
       "id": "travel_allowance_pasti_pernottamento",
