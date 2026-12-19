@@ -30,7 +30,8 @@ from typing import TYPE_CHECKING, Protocol
 
 from ccnl_engine.leave.permit.models import PermitHours
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.week.long.rules import long_week_bands
+from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
+from ccnl_engine.working_time.week.long.rules import long_week_bands, with_role_rate
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -104,13 +105,20 @@ def with_week_divisor(
         }
     )
     excluded = frozenset(supplements.hourly_base_excluded)
+    levels = ccnl.levels
+    if share is not None:
+        levels = tuple(_long_week(level, share, excluded) for level in levels)
+    if share is not None and week.role_rate is not None:
+        levels = tuple(with_role_rate(lv, week.role_rate, share) for lv in levels)
+        base_excluded = (*supplements.hourly_base_excluded, LONG_WEEK_RATE)
+        supplements = supplements.model_copy(
+            update={"hourly_base_excluded": base_excluded}
+        )
     return ccnl.model_copy(
         update={
             "parameters": params.model_copy(update={"hourly_divisor": divisor}),
             "work_rules": rules.model_copy(update={"time_supplements": supplements}),
-            "levels": ccnl.levels
-            if share is None
-            else tuple(_long_week(level, share, excluded) for level in ccnl.levels),
+            "levels": levels,
         }
     )
 
