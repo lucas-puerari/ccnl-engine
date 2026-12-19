@@ -74,6 +74,9 @@ class SicknessSeniorityBand(BaseModel):
             when it does not.
         serious_full_pay_days: Full-pay days within the same window when
             the serious comporto applies (Poste Art. 41 II: 730).
+        serious_steps: The ``steps`` of an illness eligible for
+            ``serious_full_pay_days``, in place of the ordinary ones
+            (Laterizi 2025 art. 33: 8 months at 100%, then 6 at 50%).
         single_comporto_days: Comporto of one illness and the relapses it
             continues, shorter than the window's (Orafi art. 35: 183 of 274);
             a serious illness reaches ``serious_comporto_days`` if longer.
@@ -96,6 +99,7 @@ class SicknessSeniorityBand(BaseModel):
     window_days: int | None = Field(default=None, ge=1)
     pay_window_months: int | None = Field(default=None, ge=1)
     steps: tuple[SicknessDayBand, ...] = ()
+    serious_steps: tuple[SicknessDayBand, ...] = ()
     extra_steps: tuple[SicknessDayBand, ...] = ()
 
     @model_validator(mode="after")
@@ -129,13 +133,29 @@ class SicknessSeniorityBand(BaseModel):
             raise ValueError(msg)
         return self
 
-    def step_rate(self, count: int) -> Decimal | None:
+    @model_validator(mode="after")
+    def _serious_steps_after_serious_full_pay(self) -> Self:
+        full = self.serious_full_pay_days
+        if self.serious_steps and (
+            full is None or any(s.day_from <= full for s in self.serious_steps)
+        ):
+            msg = "serious_steps must start after the serious_full_pay_days"
+            raise ValueError(msg)
+        return self
+
+    def step_rate(self, count: int, *, serious: bool = False) -> Decimal | None:
         """Return the rate of day ``count`` of the count, if a step holds it.
+
+        Args:
+            count: The day of the count.
+            serious: Whether the illness takes the serious full-pay days,
+                and so the ``serious_steps`` when the band has any.
 
         Returns:
             The rate of the first step holding ``count``, ``None`` otherwise.
         """
-        return next((s.integration_rate for s in self.steps if s.holds(count)), None)
+        steps = self.serious_steps if serious and self.serious_steps else self.steps
+        return next((s.integration_rate for s in steps if s.holds(count)), None)
 
 
 class SicknessTermBand(SicknessSeniorityBand):
