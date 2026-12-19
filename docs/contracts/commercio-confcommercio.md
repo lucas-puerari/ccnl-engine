@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-20 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -114,7 +114,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The sickness of the workers in service on 1 October 1976 in the provinces of Trieste and Gorizia, Allegato 4 of the 2026 text. | confirmed | Allegato 4 point 2 (PDF p. 289): the employer tops the INPS indemnity up to 100% of the pay for the workers in service on 1 October 1976; those hired later have the national rules in full. Read as 100% of the gross pay on every day of the comporto of art. 190, carenza included.<br>Point 3: in the province of Trieste, with more than ten years of service on 1 October 1976 (hired by 30 September 1966), 50% of the pay from the 181st to the 270th day of sickness, the job kept for those days.<br>Point 1 (contributions at the statutory INPS rates) sets no rate of the CCNL: row inps_employer_trieste_gorizia.<br>A documented serious illness keeps the 100% of days 181 to 240 of art. 197 in both cohorts; in Trieste the 50% of point 3 runs on the days after them, to day 270. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The flexibility of the working week of the agenti immobiliari FIMAA, protocol 4 art. 5 of the 2026 text. | confirmed | Art. 5 (PDF pp. 528-529): a programme may raise the week to 44 hours (point 1) or 48 (point 2) for up to 24 weeks; each week over the 40 contractual hours adds 45 or 70 minutes to the paid permits of art. 161, the week paid as the contractual one; the hours not taken are paid with the overtime premium (art. 8: 15%) within the sixth month after the end of the programme.<br>The permit follows the regime of the programme, not the hours of the week; no input states the regime, so a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes instead of 70 (recorded in the transformation and in the census row). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 193 of the 2026 testo unico (PDF p. 211), the accrual after the 180th day of an injury. | corrected | After the 180th day the engine still accrued the 13th and 14th ratei; art. 193 excludes the contractual institutes. The statutory ferie and the TFR keep accruing. |
-| 2026-12-20 | claude-opus-5-5 (ai) | Art. 186 of the 2026 testo unico (PDF p. 204), the diaria of a transfer for the worker and the family. | corrected | The bundle paid no diaria for the dependants moving with the worker: art. 186 b) 4 pays one each, three fifths for a child. The transfer diaria is taxed as art. 51 c. 7 TUIR (half exempt up to 1,549.37 a year), not as a trasferta. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Art. 186 of the 2026 testo unico (PDF p. 204), the diaria of a transfer for the worker and the family. | corrected | The bundle paid no diaria for the dependants moving with the worker: art. 186 b) 4 pays one each, three fifths for a child. The transfer diaria is taxed as art. 51 c. 7 TUIR (half exempt up to 1,549.37 a year), not as a trasferta. |
 
 ## Salary table
 
