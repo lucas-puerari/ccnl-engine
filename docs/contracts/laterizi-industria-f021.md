@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 88 of the signed CCNL of 12 February 2020 (p. 79), the ferie of the impiegati by seniority. | corrected | The bundle gave every worker 20 days; art. 88 gives the impiegati one more day after 10 years and five weeks after 16. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 35 ter of the renewal of 31 May 2022 (p. 10), the maternity top-up. | corrected | The bundle had no maternity top-up: INPS 80% alone. The 2022 renewal tops it up to 100% of the ordinary pay. |
 | 2026-12-20 | claude-opus-5-5 (ai) | Art. 33 of the renewal of 31 October 2025 (p. 10), the sick pay of the serious illnesses. | corrected | The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%. |
+| 2026-12-20 | claude-opus-5-5 (ai) | Art. 23 of the CCNL of 12 February 2020 (PDF p. 40), the hourly quota of the discontinuous workers. | corrected | The bundle divided by 174 for every worker; the discontinuous workers of 50 weekly hours divide by 217.5, proportionally less below 50 hours. |
 
 ## Salary table
 

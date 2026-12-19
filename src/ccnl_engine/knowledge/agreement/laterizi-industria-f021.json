@@ -438,6 +438,27 @@
         "findings": [
           "The bundle paid a serious illness like any other (6 + 6 months); the 2025 renewal gives 8 months at 100% and 6 at 50%."
         ]
+      },
+      {
+        "id": "2026-12-20-ai-laterizi-discontinuous-divisor",
+        "date": "2026-12-20",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 of the CCNL of 12 February 2020 (PDF p. 40), the hourly quota of the discontinuous workers.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "The bundle divided by 174 for every worker; the discontinuous workers of 50 weekly hours divide by 217.5, proportionally less below 50 hours."
+        ]
       }
     ]
   },
@@ -4072,7 +4093,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "a6c7ad38c566f487d37d722a787fb8fce8969044d8452fe3e7e29a4645942ef1",
+    "source_hash": "dfcd1b181566df2377a23e41edf47747e1afaa216137670963da5cd4c8ef87cd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5485,6 +5506,308 @@
             "impiegato",
             "quadro"
           ]
+        }
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": 41,
+          "divisor": "178.35",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 41 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 41 / 50 = 178.35. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 42,
+          "divisor": "182.70",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 42 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 42 / 50 = 182.70. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 43,
+          "divisor": "187.05",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 43 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 43 / 50 = 187.05. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 44,
+          "divisor": "191.40",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 44 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 44 / 50 = 191.40. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 45,
+          "divisor": "195.75",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 45 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 45 / 50 = 195.75. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 46,
+          "divisor": "200.10",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 46 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 46 / 50 = 200.10. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 47,
+          "divisor": "204.45",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 47 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 47 / 50 = 204.45. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 48,
+          "divisor": "208.80",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 48 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 48 / 50 = 208.80. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 49,
+          "divisor": "213.15",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 49 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 49 / 50 = 213.15. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
+        },
+        {
+          "weekly_hours": 50,
+          "divisor": "217.50",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-laterizi-12-02-2020",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23 - Determinazione delle quote orarie",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174. Per quanto concerne gli addetti ai lavori discontinui con 50 ore settimanali di lavoro, la quota oraria si ottiene dividendo l’importo mensile per 217,5. Per i lavoratori con orario inferiore alle 50 ore settimanali il coefficiente 217,5 sarà proporzionalmente ridotto."
+            },
+            "transformation": "A discontinuous worker of 50 normal weekly hours (Employment.full_time_weekly_hours): 217.5 x 50 / 50 = 217.50. The ordinary 40-hour week keeps 174 (parameters.hourly_divisor); 4.35 an hour of the week throughout. Only whole weekly hours are listed: a week with a fraction of an hour keeps 174.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-20T05:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-20T05:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-20-ai-laterizi-discontinuous-divisor"
+            }
+          }
         }
       ]
     },

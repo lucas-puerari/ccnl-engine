@@ -180,11 +180,14 @@
         "section": "Art. 23"
       },
       "discriminant": "discontinuous_divisor",
-      "rule": "ccnl/laterizi-industria-f021:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #parameters.hourly_divisor holds 174 but not the 217.5 divisor for discontinuous 50-hour workers; add the variant and a CCNL-specific calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_of_the_week[discontinuous-50]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_of_the_week[discontinuous-45]"
+      ],
+      "remediation": "Recheck art. 23 when the text changes. A normal week with a fraction of an hour keeps 174."
     },
     {
       "id": "base_salary_discontinuous_operai",
@@ -227,9 +230,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#parameters.hourly_divisor is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 23 (A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174). No collected clause-specific test exists."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_discontinuous_divisor_text.py::test_the_hourly_quota_of_the_week[ordinary]"
+      ],
+      "remediation": "Recheck the divisor 174 of art. 23 when the text changes."
     },
     {
       "id": "base_salary_minimum_2026_2027",
