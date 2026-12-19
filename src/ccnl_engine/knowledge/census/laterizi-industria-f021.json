@@ -639,11 +639,16 @@
         "section": "Art. 87"
       },
       "discriminant": "impiegati_weekly_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted)",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 87 (10 - lavoro straordinario (fino a 48 ore settimanali)                                     27%). Correct partial/mismatched values before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-27]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-holiday-52]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[impiegato-holiday-55]"
+      ],
+      "remediation": "Recheck arts. 67 and 87 at the next renewal."
     },
     {
       "id": "overtime_operai_weekly_bands",
@@ -654,11 +659,18 @@
         "section": "Art. 67"
       },
       "discriminant": "operai_weekly_bands",
-      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted)",
+      "rule": "src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.time_supplements.overtime_bands (30% only; 27% omitted) is read by the engine; collect an exact pytest node ID exercising laterizi-industria-f021 Art. 67 (11 - lavoro straordinario (fino a 48 ore settimanali)                                      27%). Correct partial/mismatched values before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-27]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-holiday-47]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-holiday-50]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_overtime_pays_more_beyond_48_weekly_hours[operaio-straddling-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_laterizi_overtime_48_text.py::test_without_the_hours_of_the_week_the_lower_rate_with_a_notice"
+      ],
+      "remediation": "Recheck arts. 67 and 87 at the next renewal."
     },
     {
       "id": "overtime_preparatory_27",

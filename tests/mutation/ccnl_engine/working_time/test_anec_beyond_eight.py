@@ -52,6 +52,7 @@ def _decision(event: NightShiftEvent | HolidayWorkEvent) -> tuple[str, Decimal |
     return str(decision.inputs["band_code"]), decision.amount
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 @pytest.mark.parametrize(
     ("service", "band", "amount"),
     [(None, "U_NIGHT_0", "3.25"), ("beyond_8", "U_NIGHT_BEYOND_8", "6.50")],
@@ -64,6 +65,7 @@ def test_night_hours_beyond_the_eighth(
     assert _decision(event) == (band, Decimal(amount))
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 @pytest.mark.parametrize(
     ("kind", "band"),
     [

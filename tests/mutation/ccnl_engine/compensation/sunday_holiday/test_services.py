@@ -528,6 +528,7 @@ def test_easter_sunday_is_paid_where_the_clause_lists_it() -> None:
     assert not _limited(result)
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 def test_anec_pays_easter_sunday() -> None:
     """Esercizi cinematografici art. 61 lists 'il giorno di Pasqua': 28 March 2027."""
     result = _run(("esercizi-cinematografici-anec", "3"), 2027, 3)

@@ -1,0 +1,916 @@
+{
+  "ccnl_id": "esercizi-cinematografici-anec",
+  "texts": [
+    {
+      "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+      "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382",
+      "version": "CCNL 16 ottobre 2025 (2023-2026)",
+      "signed_on": "2025-10-16"
+    },
+    {
+      "url": "https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf",
+      "sha256": "e6522a5586305ef79acc58d62615c19efb013abf640f7c8573cc0885aaca49cf",
+      "version": "Verbale IPCA 12 febbraio 2026",
+      "signed_on": "2026-02-12"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "full_time",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 26,
+      "quote": "pari a 24 giorni lavorativi.",
+      "requirement_ids": [
+        "annual_leave_full_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_fraction",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 27,
+      "quote": "computandosi come mese intero le frazioni di mese superiori a 15 giorni.",
+      "requirement_ids": [
+        "annual_leave_termination_fraction"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "vertical_part_time",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 24,
+      "quote": "ha diritto ad un periodo feriale proporzionato alle giornate di lavoro prestate nell’anno.",
+      "requirement_ids": [
+        "annual_leave_vertical_part_time"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_year",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 25,
+      "quote": "1° anno: 70%;",
+      "requirement_ids": [
+        "apprenticeship_first_year"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "second_year",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 25,
+      "quote": "2° anno: 80%;",
+      "requirement_ids": [
+        "apprenticeship_second_year"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "third_year",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 25,
+      "quote": "3° anno: 90%.",
+      "requirement_ids": [
+        "apprenticeship_third_year"
+      ]
+    },
+    {
+      "id": "backpay",
+      "variant": "february_2026_cohort",
+      "clause": "Verbale punti 3-4",
+      "text": 1,
+      "page": 1,
+      "quote": "Arretrati per tutto il personale dipendente in forza alla data odierna 12 Febbraio 2026",
+      "requirement_ids": [
+        "backpay_february_2026_cohort"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "agency_equal_pay",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 23,
+      "quote": "trattamento economico non inferiore a quello cui hanno diritto i dipendenti di pari livello",
+      "requirement_ids": [
+        "base_salary_agency_equal_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "company_configuration",
+      "clause": "Nota di chiarimento applicativo",
+      "text": 0,
+      "page": 6,
+      "quote": "dipenderà solo dalla configurazione aziendale e non dalle",
+      "requirement_ids": [
+        "base_salary_company_configuration"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "clause": "Art. 63 dichiarazione a verbale",
+      "text": 0,
+      "page": 49,
+      "quote": "La retribuzione giornaliera si ottiene dividendo quella mensile per 26.",
+      "requirement_ids": [
+        "base_salary_hourly_daily_divisors"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monosala_2026",
+      "clause": "IPCA tabella monosale",
+      "text": 1,
+      "page": 2,
+      "quote": "Lordo dal 01/01/2026                     1.186,72        1.268,67       1.405,55      1.590,07        1.706,74      1.767,40        2.006,90",
+      "requirement_ids": [
+        "base_salary_monosala_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monosala_profiles",
+      "clause": "Art. 2",
+      "text": 0,
+      "page": 9,
+      "quote": "Livello 1",
+      "requirement_ids": [
+        "base_salary_monosala_profiles"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "multiplex_2026",
+      "clause": "IPCA tabella multiplex",
+      "text": 1,
+      "page": 3,
+      "quote": "Lordo dal 01/01/2026                    1.186,72      1.337,01      1.460,35     1.528,69       1.630,75       1.767,40        2.006,90         2.143,57",
+      "requirement_ids": [
+        "base_salary_multiplex_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "multiplex_profiles",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 11,
+      "quote": "Livello A",
+      "requirement_ids": [
+        "base_salary_multiplex_profiles"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 23,
+      "quote": "saranno proporzionalmente commisurati alla ridotta durata",
+      "requirement_ids": [
+        "base_salary_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "short_hours_208",
+      "clause": "Art. 63 dichiarazione a verbale",
+      "text": 0,
+      "page": 49,
+      "quote": "la retribuzione oraria si ottiene dividendo quella mensile per 208.",
+      "requirement_ids": [
+        "base_salary_short_hours_208"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "family_three_days",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 28,
+      "quote": "tre giorni di permesso retribuito in caso di gravissimo lutto di famiglia.",
+      "requirement_ids": [
+        "bereavement_leave_family_three_days"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company_territorial",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "Il premio-di risultato sarà variabile e non predeterminabile",
+      "requirement_ids": [
+        "bonus_pdr_company_territorial"
+      ]
+    },
+    {
+      "id": "cash_allowance",
+      "variant": "cash_responsibility",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 48,
+      "quote": "L’indennità non è dovuta in alcuna misura al dipendente, nel caso in cui sia l’Azienda ad assumersi",
+      "requirement_ids": [
+        "cash_allowance_cash_responsibility"
+      ]
+    },
+    {
+      "id": "death_indemnity",
+      "variant": "survivors",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 42,
+      "quote": "il trattamento di fine rapporto e l'indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "death_indemnity_survivors"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "annual",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 27,
+      "quote": "Alla data del 1° luglio di ciascun anno",
+      "requirement_ids": [
+        "fourteenth_month_annual"
+      ]
+    },
+    {
+      "id": "healthcare_fund",
+      "variant": "salute_sempre",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 40,
+      "quote": "120 euro annui suddiviso su dodici mensilità",
+      "requirement_ids": [
+        "healthcare_fund_salute_sempre"
+      ]
+    },
+    {
+      "id": "intermittent_work",
+      "variant": "availability",
+      "clause": "Art. 12 c. 3",
+      "text": 0,
+      "page": 20,
+      "quote": "pari al 25% della",
+      "requirement_ids": [
+        "intermittent_work_availability"
+      ]
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 48,
+      "quote": "gli interessi del 2% in più del tasso",
+      "requirement_ids": [
+        "late_payment_interest"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "paid_fifteen_days",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 28,
+      "quote": "un periodo di congedo di 15 giorni di calendario con decorrenza della retribuzione.",
+      "requirement_ids": [
+        "marriage_leave_paid_fifteen_days"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "compulsory_top_up",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 50,
+      "quote": "consenta di raggiungere il 100% della normale retribuzione.",
+      "requirement_ids": [
+        "maternity_compulsory_top_up"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "smart_work",
+      "clause": "Art. 13 lett. b",
+      "text": 0,
+      "page": 22,
+      "quote": "il buono pasto, se previsto, viene riconosciuto anche nelle giornate",
+      "requirement_ids": [
+        "meal_voucher_smart_work"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "beyond_eight_hours",
+      "clause": "Art. 60 lett. d",
+      "text": 0,
+      "page": 46,
+      "quote": "d) lavoro notturno oltre le 8 ore giornaliere 40%",
+      "requirement_ids": [
+        "night_work_beyond_eight_hours"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "first_eight_hours",
+      "clause": "Art. 60 lett. c",
+      "text": 0,
+      "page": 46,
+      "quote": "c) lavoro notturno fino ad 8 ore giornaliere 20%",
+      "requirement_ids": [
+        "night_work_first_eight_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_hours",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 44,
+      "quote": "oltre le 40 ore settimanali e fino a 60 ore settimanali sono retribuite con la paga oraria ordinaria senza alcuna maggiorazione.",
+      "requirement_ids": [
+        "overtime_discontinuous_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary",
+      "clause": "Art. 60 lett. a",
+      "text": 0,
+      "page": 46,
+      "quote": "a) lavoro straordinario 30%",
+      "requirement_ids": [
+        "overtime_ordinary"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_hours",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 24,
+      "quote": "una maggiorazione del 10% della retribuzione",
+      "requirement_ids": [
+        "part_time_elastic_hours"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "byblos_member",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 39,
+      "quote": "dell’1% della retribuzione contrattuale",
+      "requirement_ids": [
+        "pension_fund_byblos_member"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "transfer_family",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 51,
+      "quote": "una diaria supplementare di giorni 4 per ogni familiare",
+      "requirement_ids": [
+        "relocation_transfer_family"
+      ]
+    },
+    {
+      "id": "rol",
+      "variant": "forty_four_hours",
+      "clause": "Art. 55 dichiarazione a verbale",
+      "text": 0,
+      "page": 44,
+      "quote": "Per un totale di 44 ore annue.",
+      "requirement_ids": [
+        "rol_forty_four_hours"
+      ]
+    },
+    {
+      "id": "seasonal_closure",
+      "variant": "first_twenty_five",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 45,
+      "quote": "un'indennità pari al 50%, per i primi 25 giorni lavorativi",
+      "requirement_ids": [
+        "seasonal_closure_first_twenty_five"
+      ]
+    },
+    {
+      "id": "seasonal_closure",
+      "variant": "next_twenty_five",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 46,
+      "quote": "ulteriori 25 giorni lavorativi, della retribuzione giornaliera",
+      "requirement_ids": [
+        "seasonal_closure_next_twenty_five"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_start",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 25,
+      "quote": "decorre dalla data di trasformazione del rapporto.",
+      "requirement_ids": [
+        "seniority_apprentice_start"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "monosala",
+      "clause": "Art. 22 e Tabella A",
+      "text": 0,
+      "page": 57,
+      "quote": "13,26     A            9,64      3,62          13,26",
+      "requirement_ids": [
+        "seniority_monosala"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "multiplex",
+      "clause": "Art. 22 e Tabella A",
+      "text": 0,
+      "page": 57,
+      "quote": "QA           23,13      3,62          26,75",
+      "requirement_ids": [
+        "seniority_multiplex"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "days_181_to_360",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 50,
+      "quote": "50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.).",
+      "requirement_ids": [
+        "sickness_days_181_to_360"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "days_1_to_180",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 50,
+      "quote": "100% della normale retribuzione netta, per la prima metà del periodo suindicato (180 gg.)",
+      "requirement_ids": [
+        "sickness_days_1_to_180"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_exclusions",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 50,
+      "quote": "le assenze dovute a ricovero ospedaliero, compreso il day hospital;",
+      "requirement_ids": [
+        "sickness_hospital_exclusions"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "examinations",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 39,
+      "quote": "permessi retribuiti per i giorni di esame.",
+      "requirement_ids": [
+        "study_leave_examinations"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "easter_sunday",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 47,
+      "quote": "il giorno di Pasqua",
+      "requirement_ids": [
+        "sunday_holiday_easter_sunday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_beyond_eight",
+      "clause": "Art. 60 lett. h",
+      "text": 0,
+      "page": 46,
+      "quote": "h) lavoro festivo compiuto nelle giornate di cui all'art. 61 oltre le 8 ore giornaliere 65%",
+      "requirement_ids": [
+        "sunday_holiday_holiday_beyond_eight"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_first_eight",
+      "clause": "Art. 60 lett. g",
+      "text": 0,
+      "page": 46,
+      "quote": "g) lavoro festivo compiuto nelle giornate di cui all'art. 61 fino ad 8 ore giornaliere 55%",
+      "requirement_ids": [
+        "sunday_holiday_holiday_first_eight"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "insured_absence",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 47,
+      "quote": "fino a raggiungere l'intera retribuzione giornaliera prevista dal 2° comma del presente",
+      "requirement_ids": [
+        "sunday_holiday_insured_absence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_beyond_eight",
+      "clause": "Art. 60 lett. f",
+      "text": 0,
+      "page": 46,
+      "quote": "f) lavoro festivo oltre le 8 ore giornaliere 100%",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_beyond_eight"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_eight_hours",
+      "clause": "Art. 60 lett. e",
+      "text": 0,
+      "page": 46,
+      "quote": "e) lavoro festivo fino ad 8 ore giornaliere 80%",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_eight_hours"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_ordinary",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 26,
+      "quote": "la maggiorazione del 10% del solo minimo tabellare.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_ordinary"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "over_fifty_percent",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 24,
+      "quote": "la percentuale di maggiorazione sarà del 24%",
+      "requirement_ids": [
+        "supplemental_work_over_fifty_percent"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "within_fifty_percent",
+      "clause": "Art. 15",
+      "text": 0,
+      "page": 24,
+      "quote": "sono retribuite con la maggiorazione del 20%",
+      "requirement_ids": [
+        "supplemental_work_within_fifty_percent"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "show_not_started",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 45,
+      "quote": "la metà della retribuzione giornaliera.",
+      "requirement_ids": [
+        "suspension_pay_show_not_started"
+      ]
+    },
+    {
+      "id": "suspension_pay",
+      "variant": "show_started",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 45,
+      "quote": "la normale retribuzione per la prima giornata di sospensione.",
+      "requirement_ids": [
+        "suspension_pay_show_started"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_levels_tenure",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 41,
+      "quote": "Fino a 5 anni                 2 Mesi                  1 mese                15 giorni calendario",
+      "requirement_ids": [
+        "termination_notice_impiegati_levels_tenure"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 42,
+      "quote": "Livello 1° Mono Multisala - Livello A multiplex = 15 giorni",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "ordinary",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 42,
+      "quote": "Con decorrenza dal 1° giugno 1982 trova applicazione la legge 29 maggio 1982 n.297.",
+      "requirement_ids": [
+        "termination_tfr_ordinary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "annual",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "una mensilità di importo pari",
+      "requirement_ids": [
+        "thirteenth_month_annual"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "temporary_mission",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 28,
+      "quote": "una diaria giornaliera da determinarsi d'accordo fra le parti.",
+      "requirement_ids": [
+        "travel_allowance_temporary_mission"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "one_percent",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 32,
+      "quote": "nella misura dell’1% sul solo minimo tabellare",
+      "requirement_ids": [
+        "union_dues_one_percent"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 32,
+      "quote": "fino ad un massimo di 10 ore",
+      "requirement_ids": [
+        "union_leave_assembly"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "officers",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 32,
+      "quote": "non superiore a 7 giorni all'anno.",
+      "requirement_ids": [
+        "union_leave_officers"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "unjustified",
+      "clause": "Art. 29 c. 3",
+      "text": 0,
+      "page": 29,
+      "quote": "trattenuta di tante quote giornaliere della normale retribuzione",
+      "requirement_ids": [
+        "unpaid_absence_unjustified"
+      ]
+    },
+    {
+      "id": "unpaid_training_leave",
+      "variant": "long_term",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 38,
+      "quote": "Durante il periodo di congedo il lavoratore conserva il posto di lavoro e non ha diritto alla retribuzione.",
+      "requirement_ids": [
+        "unpaid_training_leave_long_term"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "absence_accrual",
+      "clause": "Allegato art. 4",
+      "text": 0,
+      "page": 54,
+      "quote": "l’importo spettante andrà accantonato",
+      "requirement_ids": [
+        "welfare_absence_accrual"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "carry_over",
+      "clause": "Allegato art. 8",
+      "text": 0,
+      "page": 55,
+      "quote": "le stesse transiteranno all’anno successivo",
+      "requirement_ids": [
+        "welfare_carry_over"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "intermittent_hourly",
+      "clause": "Tabella B",
+      "text": 0,
+      "page": 58,
+      "quote": "Colonna E importo orario da utilizzare solo per i lavoratori a chiamata",
+      "requirement_ids": [
+        "welfare_intermittent_hourly"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "levels_part_time",
+      "clause": "Tabella B",
+      "text": 0,
+      "page": 58,
+      "quote": "Mensilmente avremo quindi una quota mensile (D) da",
+      "requirement_ids": [
+        "welfare_levels_part_time"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "termination_voucher",
+      "clause": "Allegato art. 7",
+      "text": 0,
+      "page": 55,
+      "quote": "verrà emesso in suo favore un numero di voucher",
+      "requirement_ids": [
+        "welfare_termination_voucher"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "days_1_to_270",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 51,
+      "quote": "normale retribuzione netta dal 1° al 270° giorno.",
+      "requirement_ids": [
+        "workplace_injury_days_1_to_270"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "ytitle_and_index",
+      "clause": "pp. 1-5",
+      "text": 0,
+      "page": 4,
+      "quote": "Art. 1) Sfera di Applicazione",
+      "reason": "The title, signatures, preamble and index contain no separately payable amount."
+    },
+    {
+      "institute": "yminor_workers",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 16,
+      "quote": "Per il lavoro dei minori si richiamano le disposizioni di legge in vigore.",
+      "reason": "Only a statutory cross-reference, no separate contractual payroll rule."
+    },
+    {
+      "institute": "yrestructuring_consultation",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 16,
+      "quote": "le Direzioni aziendali informeranno",
+      "reason": "Information/consultation procedure, not a payroll entitlement."
+    },
+    {
+      "institute": "yfixed_term_quota",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 19,
+      "quote": "fino ad un massimo del 40% lavoratori a tempo indeterminato",
+      "reason": "Hiring ceiling rather than amount owed to a worker."
+    },
+    {
+      "institute": "ysmart_work_privacy",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 22,
+      "quote": "Privacy",
+      "reason": "Data protection and organisational duties, not salary."
+    },
+    {
+      "institute": "yunion_representation_framework",
+      "clause": "Arts. 33-38",
+      "text": 0,
+      "page": 33,
+      "quote": "LIVELLO NAZIONALE",
+      "reason": "Consultations, union representation and bargaining procedure do not fix a payroll amount; payable assembly, dues and bonus have separate rows."
+    },
+    {
+      "institute": "yarbitration_penalty",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 41,
+      "quote": "Il Collegio, giudicando secondo equità, stabilisce una penale",
+      "reason": "Equitable litigation remedy conditional on arbitral ruling, not ordinary payroll calculation."
+    },
+    {
+      "institute": "ycompany_better_terms",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 43,
+      "quote": "Il presente contratto non esplica effetti nei confronti delle condizioni di miglior favore",
+      "reason": "Unknown individual or local agreement amounts cannot be inferred from this national text."
+    },
+    {
+      "institute": "yexpired_byblos_fixed_fee",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 39,
+      "quote": "Dal 01/01/2023 non è più prevista una quota pro-capite di € 5,00",
+      "reason": "Expressly discontinued before 2026; separate historic reference in welfare table does not revive this employer-fund fee."
+    },
+    {
+      "institute": "yformer_salary_tranches",
+      "clause": "pp. 59-60",
+      "text": 0,
+      "page": 59,
+      "quote": "Lordo dal 01/11/2024",
+      "reason": "Superseded by January 2026 signed IPCA table for 2026 payroll."
+    },
+    {
+      "institute": "yexpired_conscription",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 29,
+      "quote": "ora sospeso per effetto della",
+      "reason": "Mandatory military service suspended, no specific CCNL payroll rate."
+    },
+    {
+      "institute": "yprovider_services",
+      "clause": "Allegato artt. 3 e 9",
+      "text": 0,
+      "page": 54,
+      "quote": "a) istruzione, il dipendente potrà scegliere",
+      "reason": "Catalog of welfare-provider benefits; monetary welfare credit is surveyed separately."
+    },
+    {
+      "institute": "yno_cash_welfare_substitution",
+      "clause": "Allegato art. 5",
+      "text": 0,
+      "page": 54,
+      "quote": "non è in alcun modo possibile monetizzare il credito welfare.",
+      "reason": "Express exclusion of a cash-payroll entitlement; credit/voucher remains payable separately."
+    },
+    {
+      "institute": "yworkplace_discipline",
+      "clause": "Art. 30-31",
+      "text": 0,
+      "page": 30,
+      "quote": "Il datore di lavoro non può adottare alcun provvedimento disciplinare",
+      "reason": "Disciplinary process, not an ordinary wage institute; monetary fine is a conditional sanction, not employer-owed pay."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "The signed CCNL texts are read; the renewal of 23 January 2025, the welfare agreement of 6 June 2025 and the 2016 ex-Byblos agreement are not yet read."
+}

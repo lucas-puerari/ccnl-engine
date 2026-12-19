@@ -8,11 +8,14 @@ sick day at count 180 (EUR 100); without stated stays it is count 182
 from datetime import date, timedelta
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
 from ccnl_engine.sickness.models import SicknessEpisode
 
 
+@pytest.mark.census("esercizi-cinematografici-anec")
 def test_stated_hospital_days_do_not_exhaust_full_pay() -> None:
     """The day after a two-day stay pays EUR 100 instead of EUR 50."""
     agreement = load_ccnl("esercizi-cinematografici-anec")

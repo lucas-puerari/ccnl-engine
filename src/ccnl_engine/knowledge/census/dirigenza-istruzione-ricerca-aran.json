@@ -1,5 +1,608 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-istruzione-ricerca-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_first_hire_five_day",
+      "institute": "annual_leave",
+      "variant": "first_hire_five_day",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 3 c. 4"
+      },
+      "discriminant": "first_hire_five_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers`: The 26-day tier exists but service_months_min=0 applies to everyone; add a first-PA-hire selection fact and an exact collected CCNL-specific 26/28-day transition test."
+    },
+    {
+      "id": "annual_leave_first_hire_six_day",
+      "institute": "annual_leave",
+      "variant": "first_hire_six_day",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 3 c. 4"
+      },
+      "discriminant": "first_hire_six_day",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "annual_leave_five_day",
+      "institute": "annual_leave",
+      "variant": "five_day",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 3 c. 2"
+      },
+      "discriminant": "five_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers`: The 28-day default exists but the 26-day tier applies to everyone with under 36 months, not only first PA hires; add the selection fact and a collected CCNL-specific 28-day test."
+    },
+    {
+      "id": "annual_leave_prorata",
+      "institute": "annual_leave",
+      "variant": "prorata",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 3 c. 7"
+      },
+      "discriminant": "prorata",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement twelfths of service and fraction exceeding fifteen days; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "annual_leave_six_day",
+      "institute": "annual_leave",
+      "variant": "six_day",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 3 c. 3"
+      },
+      "discriminant": "six_day",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement six-day annual leave 32/30 days and service-tier selection; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "base_salary_first_fascia",
+      "institute": "base_salary",
+      "variant": "first_fascia",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 7 cc. 1, 3"
+      },
+      "discriminant": "first_fascia",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[PRIMA_FASCIA].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[PRIMA_FASCIA].base_salary`: 4908.30 × 13 = 63807.90, not the quoted 63807.87; reconcile annual-cent rounding and add a collected CCNL-specific payroll/annual-value test (the collected loader tranche2 test checks monthly only)."
+    },
+    {
+      "id": "base_salary_schools_afam",
+      "institute": "base_salary",
+      "variant": "schools_afam",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 11 cc. 1, 3"
+      },
+      "discriminant": "schools_afam",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].base_salary`: 3846.59 × 13 = 50005.67, not 50005.73; reconcile annual-cent rounding, distinguish school/AFAM roles, add a collected CCNL-specific annual payroll test (no second-fascia 2024 loader test)."
+    },
+    {
+      "id": "base_salary_second_fascia_general_assignment",
+      "institute": "base_salary",
+      "variant": "second_fascia_general_assignment",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 37 c. 1"
+      },
+      "discriminant": "second_fascia_general_assignment",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Select first-fascia pay during second-fascia general-director assignment; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "base_salary_university_research_second_fascia",
+      "institute": "base_salary",
+      "variant": "university_research_second_fascia",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 15 cc. 1, 3"
+      },
+      "discriminant": "university_research_second_fascia",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].base_salary`: 3846.59 × 13 = 50005.67, not 50005.73; reconcile rounding and university/research selection, add a collected CCNL-specific annual payroll test."
+    },
+    {
+      "id": "child_sickness_under_three",
+      "institute": "child_sickness",
+      "variant": "under_three",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 14 c. 4 CCNL 7/8/2024"
+      },
+      "discriminant": "under_three",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 30 days per child-year before age 3 shared by parents at full pay; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "contractual_advance_renewal_2025_2027",
+      "institute": "contractual_advance",
+      "variant": "renewal_2025_2027",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "renewal_2025_2027",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory 2025-2027 advance without double counting salary increases; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "domestic_violence_leave_all",
+      "institute": "domestic_violence_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 15 c. 3 CCNL 7/8/2024"
+      },
+      "discriminant": "all",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "maternity_leave_all",
+      "institute": "maternity_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 14 c. 2 CCNL 7/8/2024"
+      },
+      "discriminant": "all",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute full fixed pay plus position, and result pay when performance evaluable; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 4 c. 1 lett. b"
+      },
+      "discriminant": "bereavement",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_exams",
+      "institute": "paid_leave",
+      "variant": "exams",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 4 c. 1 lett. a, c. 4"
+      },
+      "discriminant": "exams",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 4 c. 2"
+      },
+      "discriminant": "marriage",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_personal",
+      "institute": "paid_leave",
+      "variant": "personal",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 4 c. 1 lett. c"
+      },
+      "discriminant": "personal",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_rest_days_all",
+      "institute": "paid_rest_days",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 3 c. 6"
+      },
+      "discriminant": "all",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four additional rest days under law 937/1977; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 14 c. 3 CCNL 7/8/2024"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute first 30 shared days at full pay, with preserved leave and service; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "position_pay_first_fascia_fixed",
+      "institute": "position_pay",
+      "variant": "first_fascia_fixed",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 7 cc. 5-6"
+      },
+      "discriminant": "first_fascia_fixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA]",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA]`: 3276.78 × 13 = 42598.14, not 42598.20; reconcile rounding and add a collected CCNL-specific annual pay test (existing loader test checks monthly only)."
+    },
+    {
+      "id": "position_pay_schools_afam_fixed",
+      "institute": "position_pay",
+      "variant": "schools_afam_fixed",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 11 cc. 4-5"
+      },
+      "discriminant": "schools_afam_fixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA]",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA]`: 1116.55 × 13 = 14515.15, not 14515.11; reconcile rounding and school/AFAM selection, add a collected CCNL-specific annual pay test (loader checks monthly only)."
+    },
+    {
+      "id": "position_pay_schools_afam_variable",
+      "institute": "position_pay",
+      "variant": "schools_afam_variable",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 11 c. 5; art. 31 CCNL 7/8/2024"
+      },
+      "discriminant": "schools_afam_variable",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept graded assignment value, enforce annual cap 48,084.81 including fixed part; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "position_pay_university_research_fixed",
+      "institute": "position_pay",
+      "variant": "university_research_fixed",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 15 cc. 5-6"
+      },
+      "discriminant": "university_research_fixed",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA]",
+      "calculation": "src/ccnl_engine: position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA]`: 1116.55 × 13 = 14515.15, not 14515.11; reconcile rounding and university/research selection, add a collected CCNL-specific annual pay test."
+    },
+    {
+      "id": "position_pay_university_research_variable",
+      "institute": "position_pay",
+      "variant": "university_research_variable",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 15 c. 6"
+      },
+      "discriminant": "university_research_variable",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept graded assignment value, enforce annual cap 48,084.81 including fixed part; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "result_pay_school_regency",
+      "institute": "result_pay",
+      "variant": "school_regency",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 43 c. 1 CCNL 8/7/2019"
+      },
+      "discriminant": "school_regency",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add employer/regional negotiated regency result remuneration; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "result_pay_top_rated",
+      "institute": "result_pay",
+      "variant": "top_rated",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 21 c. 3 CCNL 7/8/2024"
+      },
+      "discriminant": "top_rated",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute at least 30% above employer average for top-rated at most 20% cohort; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "seniority_individual_retained",
+      "institute": "seniority",
+      "variant": "individual_retained",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 7 c. 4"
+      },
+      "discriminant": "individual_retained",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve individual pre-existing anzianità and ad-personam amounts instead of assuming automatic new steps; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "sickness_comporto_window",
+      "institute": "sickness",
+      "variant": "comporto_window",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 21 c. 1 CCNL 8/7/2019"
+      },
+      "discriminant": "comporto_window",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[dirigenza-istruzione-ricerca-aran-36-540]"
+      ],
+      "remediation": "Recheck the collected test against the clause when the text changes."
+    },
+    {
+      "id": "sickness_full_first_nine_months",
+      "institute": "sickness",
+      "variant": "full_first_nine_months",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 21 c. 10 lett. a CCNL 8/7/2019"
+      },
+      "discriminant": "full_first_nine_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.tiers",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.tiers`: Bundle tier 1 is months [1,10) at rate 1; add a collected CCNL-specific test of nine months at 100%, including boundaries and actual pay."
+    },
+    {
+      "id": "sickness_half_months_thirteen_eighteen",
+      "institute": "sickness",
+      "variant": "half_months_thirteen_eighteen",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 21 c. 10 lett. c CCNL 8/7/2019"
+      },
+      "discriminant": "half_months_thirteen_eighteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.tiers",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.tiers`: Bundle tier 3 starts at month 13 with no upper bound but max_duration_days=540; add a collected CCNL-specific test for months 13–18 at 50% and post-comporto boundary."
+    },
+    {
+      "id": "sickness_lifesaving_therapy",
+      "institute": "sickness",
+      "variant": "lifesaving_therapy",
+      "source": {
+        "document_id": "ccnl-area-ir-2019-2021",
+        "section": "Art. 13 CCNL 7/8/2024"
+      },
+      "discriminant": "lifesaving_therapy",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude qualifying therapy and side-effect days from comporto while maintaining full remuneration; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "sickness_ninety_percent_months_ten_twelve",
+      "institute": "sickness",
+      "variant": "ninety_percent_months_ten_twelve",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 21 c. 10 lett. b CCNL 8/7/2019"
+      },
+      "discriminant": "ninety_percent_months_ten_twelve",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.tiers",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.sickness_rules.tiers`: Bundle tier 2 is months [10,13) at rate 0.9; add a collected CCNL-specific test of months 10–12 and boundary pay."
+    },
+    {
+      "id": "subsistence_allowance_penal_suspension",
+      "institute": "subsistence_allowance",
+      "variant": "penal_suspension",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 30 c. 7 CCNL 8/7/2019"
+      },
+      "discriminant": "penal_suspension",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 50% tabellare plus retained individual seniority and family allowances, with acquittal reconciliation; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "termination_notice_inability_indemnity",
+      "institute": "termination_notice",
+      "variant": "inability_indemnity",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 21 c. 5 CCNL 8/7/2019"
+      },
+      "discriminant": "inability_indemnity",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Find continuing Area V/VII/ASI notice durations and calculate indemnity when applicable; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "termination_tfr_position_component",
+      "institute": "termination_tfr",
+      "variant": "position_component",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "position_component",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include fixed and variable position amounts earned at termination in TFR/buonuscita/notice base; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Artt. 7, 11, 15 c. 1"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#parameters.additional_months`: 13 payments are recorded, and a loader test checks the number, not this clause’s actual 13th-month payment; add a collected CCNL-specific payroll test including tabellare and position pay."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 11 cc. 1-4 CCNL 8/7/2019"
+      },
+      "discriminant": "delegated",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept union mandate and deduction amount, monthly start and cessation; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "unlawful_dismissal_supplement_age_adjusted",
+      "institute": "unlawful_dismissal_supplement",
+      "variant": "age_adjusted",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 33 cc. 1-3 CCNL 8/7/2019"
+      },
+      "discriminant": "age_adjusted",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute discretionary award range and age-related added months for agreed substitute to reinstatement; add a collected test exercising exactly this CCNL and clause."
+    },
+    {
+      "id": "unused_leave_pay_unavoidable_termination",
+      "institute": "unused_leave_pay",
+      "variant": "unavoidable_termination",
+      "source": {
+        "document_id": "ccnl-area-ir-2022-2024",
+        "section": "Dichiarazione congiunta n. 1"
+      },
+      "discriminant": "unavoidable_termination",
+      "rule": "not encoded in this bundle",
+      "calculation": "not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement entitlement and selection facts for this variant, then add a contract-specific collected pytest scenario."
+    },
+    {
+      "id": "workplace_injury_all",
+      "institute": "workplace_injury",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-ir-2016-2018",
+        "section": "Art. 23 cc. 1-2 CCNL 8/7/2019"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle `src/ccnl_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#work_rules.insured_absence.injury`: Bundle injury rates are 1 for waiting and integration days; add a collected CCNL-specific injury-event test checking full contractual pay for the quoted period."
+    }
+  ]
 }
