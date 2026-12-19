@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 41 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 44 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-22 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2025-12-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The leave of the operai (art. 78) and of the impiegati and quadri (art. 94) against the signed text. | corrected | Every worker took the fifth week after 96 months; only the impiegati and quadri do. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The level 1 minimo the signed table leaves blank from 1/12/2024, settled by the maintainer decision of 2026-12-05. | corrected | The level 1 takes the increases of the other levels. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of artt. 81, 89 and 98, from a proposal by gpt-6-sol on the OCR of the signed definitive text. | corrected | The quotes of the proposal match the OCR of the signed text (sha256 recorded); the operai tables apply to both causes, the impiegati and intermedi tables to the dismissal only. |
+| 2026-12-19 | claude-opus-5-5 (ai) | Previmoda and Sanimoda, arts. 105 and 106. | corrected | Neither fund was in the bundle. Art. 105: employer 2.30% from July 2025 plus 0.20% insurance on the ERN (read on the page image: 0,20%, not the 1,20% of the OCR), worker 1.50%. Art. 106: Sanimoda 15 euro from January 2024 plus 2 euro LTC from October 2023, employer only. |
 
 ## Salary table
 
