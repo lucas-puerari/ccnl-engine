@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 7 verified / 71 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 7 verified / 116 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:holiday], bands[5:day_shift], bands[6:night_shift], travel.<br>Left out: bands[0:night]: quote quote_not_in_file; bands[2:sunday]: quote quote_not_in_file; bands[3:sunday]: quote quote_not_in_file; bands[4:rest_day]: quote quote_not_in_file; bands[7:night_early]: quote skipped. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Identity of the CCNL, overtime and leave against the signed 2024-2026 text and the CNEL deposit G011/196244; minima checked by a pi job (60 of 60 conglobated totals equal). | corrected | No CCNL signed by AIEG or Acigraf is on the CNEL archive; the values are those of the Assografici, AIE, ANES CCNL (G011): name and signatories corrected, the ccnl_id kept.<br>Night holiday overtime 60% (was 80%).<br>Leave 27 days on six days, 22.5 on five (was 20). |
 | 2026-12-19 | claude-opus-5-5 (ai) | The hourly divisor of operai and impiegati against Parte seconda art. 3 (p. 84) and Parte terza art. 3 (p. 96) of the signed 2021 text. | corrected | The bundle divided every worker's pay by 173. Only the operai do (Parte seconda art. 3: 'dividendo gli importi mensili stessi per 173'); the impiegati divide by 170 (Parte terza art. 3), 156 on the night-shift schedule. The impiegati now take 170; the night-shift 156 is not modelled. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The editori levels: minimi, contingenza, EDR, TEM increments 2024-2026 and seniority increments. | corrected | The bundle modelled only the grafici levels. The same file prints the editori minimi (p. 146), their contingenza (p. 150), the EDR (p. 147), the TEM increments 2024-2026 (p. 19) and the scatti (Parte seconda and terza art. 9): the nine editori levels Q and 1-8 are added on a ladder of their own, as ED-prefixed codes. |
 
 ## Salary table
 
@@ -75,6 +76,15 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `EDQ` | Quadro (editori) | € 2,790.87 | 2026-07-01 |
+| `ED1` | Level 1 (editori) | € 2,780.28 | 2026-07-01 |
+| `ED2` | Level 2 (editori) | € 2,426.32 | 2026-07-01 |
+| `ED3` | Level 3 (editori) | € 2,307.00 | 2026-07-01 |
+| `ED4` | Level 4 (editori) | € 2,186.76 | 2026-07-01 |
+| `ED5` | Level 5 (editori) | € 2,063.70 | 2026-07-01 |
+| `ED6` | Level 6 (editori) | € 1,804.85 | 2026-07-01 |
+| `ED7` | Level 7 (editori) | € 1,602.87 | 2026-07-01 |
+| `ED8` | Level 8 (editori) | € 1,424.42 | 2026-07-01 |
 | `Q` | Q — quadro, highest technical or managerial responsibility | € 2,882.10 | 2026-07-01 |
 | `AS` | AS — special grade, senior technical-editorial manager | € 2,834.75 | 2026-07-01 |
 | `A` | A — 6th category worker, production manager | € 2,473.60 | 2026-07-01 |
@@ -107,6 +117,15 @@ Latest effective values per level (monthly gross, EUR).
 | `D1` | € 11.88 |
 | `D2` | € 11.36 |
 | `E` | € 10.33 |
+| `EDQ` | € 16.01 |
+| `ED1` | € 16.01 |
+| `ED2` | € 16.01 |
+| `ED3` | € 14.46 |
+| `ED4` | € 13.94 |
+| `ED5` | € 13.43 |
+| `ED6` | € 12.91 |
+| `ED7` | € 11.88 |
+| `ED8` | € 10.33 |
 
 ## Apprenticeship
 
