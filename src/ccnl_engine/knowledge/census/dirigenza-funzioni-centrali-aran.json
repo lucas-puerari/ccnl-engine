@@ -1,5 +1,1600 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-funzioni-centrali-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "advance_pay_statutory_2025_2027",
+      "institute": "advance_pay",
+      "variant": "statutory_2025_2027",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "statutory_2025_2027",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:advance_pay",
+      "calculation": "advance_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the statutory provisional 2025-2027 advance under L. 207/2024 art. 1 c. 128, including offset against future increases; add a collected variant-specific test."
+    },
+    {
+      "id": "aeronautical_allowance_professional_enac",
+      "institute": "aeronautical_allowance",
+      "variant": "professional_enac",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 102 c. 1 lett. f-g"
+      },
+      "discriminant": "professional_enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:aeronautical_allowance",
+      "calculation": "aeronautical_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire predecessor signed ENAC agreements governing aeronautical and substitute allowances; model eligibility/amount and test."
+    },
+    {
+      "id": "annual_leave_five_day",
+      "institute": "annual_leave",
+      "variant": "five_day",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 15 cc. 2, 5"
+      },
+      "discriminant": "five_day",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[1].annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[1].annual_days; Bundle work_rules.leave_rules 28 days after 36 months; need five-day schedule-specific collected test."
+    },
+    {
+      "id": "annual_leave_healthcare_four_day",
+      "institute": "annual_leave",
+      "variant": "healthcare_four_day",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 31 c. 4"
+      },
+      "discriminant": "healthcare_four_day",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate annual leave and daily absences for opted-in four-day weeks, exempt marriage leave; test."
+    },
+    {
+      "id": "annual_leave_new_hire",
+      "institute": "annual_leave",
+      "variant": "new_hire",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 15 cc. 4-5"
+      },
+      "discriminant": "new_hire",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[0].annual_days",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.leave_rules.entitlement_tiers[0].annual_days; Bundle 26 days before 36 months on five-day week; missing six-day 30 days, both need tests; split variants at final review."
+    },
+    {
+      "id": "annual_leave_professional_medical_four_day",
+      "institute": "annual_leave",
+      "variant": "professional_medical_four_day",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 54 c. 4"
+      },
+      "discriminant": "professional_medical_four_day",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add opt-in four-day medical professional leave proration except marriage; test."
+    },
+    {
+      "id": "annual_leave_six_day",
+      "institute": "annual_leave",
+      "variant": "six_day",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 15 cc. 3, 5"
+      },
+      "discriminant": "six_day",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support 32 annual days on six-day schedule after three years, test."
+    },
+    {
+      "id": "annual_leave_termination_exception",
+      "institute": "annual_leave",
+      "variant": "termination_exception",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 15 c. 11"
+      },
+      "discriminant": "termination_exception",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional unused-leave payout only on termination for service needs and within statutory restrictions; test."
+    },
+    {
+      "id": "base_salary_enac",
+      "institute": "base_salary",
+      "variant": "enac",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 41 cc. 1-3"
+      },
+      "discriminant": "enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC manager salary €73468.01 per year over 13 payments; test."
+    },
+    {
+      "id": "base_salary_healthcare",
+      "institute": "base_salary",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 34 c. 3"
+      },
+      "discriminant": "healthcare",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[DIRIGENTE_SANITARIO].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[DIRIGENTE_SANITARIO].base_salary.periods; Bundle levels.DIRIGENTE_SANITARIO.base_salary.periods 3846.60/month and level.hourly_divisor 156; annual €50005.77 is €0.03 less than 13 rounded monthly payments. A collected test checks the monthly value/divisor but not exact annual payroll reconciliation."
+    },
+    {
+      "id": "base_salary_prima_fascia",
+      "institute": "base_salary",
+      "variant": "prima_fascia",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 23 cc. 1, 3"
+      },
+      "discriminant": "prima_fascia",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods; Bundle levels.PRIMA_FASCIA.base_salary.periods 4908.30 monthly, annual text 63807.87 differs by €0.03 when multiplied by 13; no collected matching test."
+    },
+    {
+      "id": "base_salary_professional_enac",
+      "institute": "base_salary",
+      "variant": "professional_enac",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 62 cc. 1-2"
+      },
+      "discriminant": "professional_enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC professional first qualification grades and table 11 salary; test."
+    },
+    {
+      "id": "base_salary_professional_enac_pi1",
+      "institute": "base_salary",
+      "variant": "professional_enac_pi1",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 11"
+      },
+      "discriminant": "professional_enac_pi1",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC professional PI1 annual base €34693.25/12 plus 13th; test."
+    },
+    {
+      "id": "base_salary_professional_enac_pi2",
+      "institute": "base_salary",
+      "variant": "professional_enac_pi2",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 11"
+      },
+      "discriminant": "professional_enac_pi2",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC professional PI2 annual base €37933.50/12 plus 13th; test."
+    },
+    {
+      "id": "base_salary_professional_enac_pi3",
+      "institute": "base_salary",
+      "variant": "professional_enac_pi3",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 11"
+      },
+      "discriminant": "professional_enac_pi3",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC professional PI3 annual base €44418.51/12 plus 13th; test."
+    },
+    {
+      "id": "base_salary_professional_enac_pi4",
+      "institute": "base_salary",
+      "variant": "professional_enac_pi4",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 11"
+      },
+      "discriminant": "professional_enac_pi4",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC professional PI4 annual base €60628.91/12 plus 13th; test."
+    },
+    {
+      "id": "base_salary_professional_enac_pi4_super",
+      "institute": "base_salary",
+      "variant": "professional_enac_pi4_super",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 11"
+      },
+      "discriminant": "professional_enac_pi4_super",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC professional PI4 super annual base €65497.59/12 plus 13th; test."
+    },
+    {
+      "id": "base_salary_professional_level_i",
+      "institute": "base_salary",
+      "variant": "professional_level_i",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 7"
+      },
+      "discriminant": "professional_level_i",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Professional I salary €42105.94 over 12 payments plus thirteenth; add grade and test."
+    },
+    {
+      "id": "base_salary_professional_level_ii",
+      "institute": "base_salary",
+      "variant": "professional_level_ii",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 7"
+      },
+      "discriminant": "professional_level_ii",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Professional II salary €48525.22 over 12 payments plus thirteenth; add grade and test."
+    },
+    {
+      "id": "base_salary_professional_levels",
+      "institute": "base_salary",
+      "variant": "professional_levels",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 49 cc. 1-2"
+      },
+      "discriminant": "professional_levels",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional grade salaries from table 7, qualification selection and tests."
+    },
+    {
+      "id": "base_salary_professional_medical",
+      "institute": "base_salary",
+      "variant": "professional_medical",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 57 cc. 1-2"
+      },
+      "discriminant": "professional_medical",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add medical professional levels and table 9 salaries with tests."
+    },
+    {
+      "id": "base_salary_professional_medical_i_defined",
+      "institute": "base_salary",
+      "variant": "professional_medical_i_defined",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 9"
+      },
+      "discriminant": "professional_medical_i_defined",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional medical level I defined-time annual base €27626.32/12 plus thirteenth; test."
+    },
+    {
+      "id": "base_salary_professional_medical_i_full",
+      "institute": "base_salary",
+      "variant": "professional_medical_i_full",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 9"
+      },
+      "discriminant": "professional_medical_i_full",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional medical level I full-time annual 12-month base €38588.32 plus thirteenth; test."
+    },
+    {
+      "id": "base_salary_professional_medical_ii_defined",
+      "institute": "base_salary",
+      "variant": "professional_medical_ii_defined",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 9"
+      },
+      "discriminant": "professional_medical_ii_defined",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional medical level II defined-time annual base €36217.80/12 plus thirteenth; test."
+    },
+    {
+      "id": "base_salary_professional_medical_ii_full",
+      "institute": "base_salary",
+      "variant": "professional_medical_ii_full",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 9"
+      },
+      "discriminant": "professional_medical_ii_full",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional medical level II full-time annual 12-month base €48365.53 plus thirteenth; test."
+    },
+    {
+      "id": "base_salary_seconda_fascia",
+      "institute": "base_salary",
+      "variant": "seconda_fascia",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 26 cc. 1, 3"
+      },
+      "discriminant": "seconda_fascia",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods; Bundle levels.SECONDA_FASCIA.base_salary.periods 3846.60 monthly, x13 €50005.80 versus annual €50005.77; collect test."
+    },
+    {
+      "id": "bilingual_allowance_bolzano_trento_valle",
+      "institute": "bilingual_allowance",
+      "variant": "bolzano_trento_valle",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 17 cc. 1-4"
+      },
+      "discriminant": "bolzano_trento_valle",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:bilingual_allowance",
+      "calculation": "bilingual_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €300/month x 12 from 2025 for qualifying offices in Bolzano, Trento and Valle d’Aosta, test location eligibility."
+    },
+    {
+      "id": "child_sickness_first_30_days_under_three",
+      "institute": "child_sickness",
+      "variant": "first_30_days_under_three",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Congedi dei genitori c. 4"
+      },
+      "discriminant": "first_30_days_under_three",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 30 fully paid days per year per child under three across parents; test."
+    },
+    {
+      "id": "complex_structure_allowance_healthcare",
+      "institute": "complex_structure_allowance",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 65 cc. 1-3"
+      },
+      "discriminant": "healthcare",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:complex_structure_allowance",
+      "calculation": "complex_structure_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay €10218/year over 13 months during complex structure leadership only; test."
+    },
+    {
+      "id": "disciplinary_deduction_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "fine",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 35 c. 1 a)"
+      },
+      "discriminant": "fine",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support externally adjudicated fine €200-€500 in payroll deduction and test."
+    },
+    {
+      "id": "disciplinary_deduction_result_double_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "result_double_suspension",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 36 c. 6"
+      },
+      "discriminant": "result_double_suspension",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold bonus corresponding to double suspension interval for specified offences; test."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 35 c. 1 b), Art. 36 cc. 5-6"
+      },
+      "discriminant": "suspension",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support suspension days with no salary and selected result reductions, based on disciplinary decision, test."
+    },
+    {
+      "id": "exclusivity_allowance_healthcare",
+      "institute": "exclusivity_allowance",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Indennità di esclusività cc. 1-2"
+      },
+      "discriminant": "healthcare",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:exclusivity_allowance",
+      "calculation": "exclusivity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare exclusivity allowance by qualifying prior health-service seniority and table 3; verify later statutory increases and test."
+    },
+    {
+      "id": "interim_assignment_other_city",
+      "institute": "interim_assignment",
+      "variant": "other_city",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Sostituzione del dirigente c. 3"
+      },
+      "discriminant": "other_city",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up-to-40% of replaced manager position pay for interim at a different municipality; test."
+    },
+    {
+      "id": "interim_assignment_same_city",
+      "institute": "interim_assignment",
+      "variant": "same_city",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Sostituzione del dirigente c. 3"
+      },
+      "discriminant": "same_city",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15%-30% of replaced manager position pay as additional result bonus for interim assignment; collective agreement rate input, test."
+    },
+    {
+      "id": "maternity_leave_full_fixed_position",
+      "institute": "maternity_leave",
+      "variant": "full_fixed_position",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Congedi dei genitori c. 2"
+      },
+      "discriminant": "full_fixed_position",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Ensure full fixed salary incl. position and evaluated result remuneration during maternity/paternity, test."
+    },
+    {
+      "id": "meal_voucher_healthcare_remote",
+      "institute": "meal_voucher",
+      "variant": "healthcare_remote",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 30 c. 1"
+      },
+      "discriminant": "healthcare_remote",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare manager remote-day meal voucher eligibility for scheduled days; value supplied by administration; test."
+    },
+    {
+      "id": "meal_voucher_professional_medical_remote",
+      "institute": "meal_voucher",
+      "variant": "professional_medical_remote",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 53"
+      },
+      "discriminant": "professional_medical_remote",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal voucher eligibility on remote days for medical professionals; test."
+    },
+    {
+      "id": "medical_leave_healthcare",
+      "institute": "medical_leave",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 32 cc. 1-6"
+      },
+      "discriminant": "healthcare",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:medical_leave",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "18 annual hours plus 2 from age 60, 6 hours=one comporto day, hourly leave not subject to first-ten-day ancillary pay cut but daily leave is; test."
+    },
+    {
+      "id": "medical_leave_professional_medical",
+      "institute": "medical_leave",
+      "variant": "professional_medical",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 55 cc. 1-6"
+      },
+      "discriminant": "professional_medical",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:medical_leave",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "18h+2h over 60; 6h per comporto day, distinguish hourly/daily ancillary pay; test."
+    },
+    {
+      "id": "medical_training_secondment",
+      "institute": "medical_training",
+      "variant": "secondment",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Ulteriori linee guida generali in materia di formazione c. 3"
+      },
+      "discriminant": "secondment",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:medical_training",
+      "calculation": "medical_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Medical professionals seconded for study lose salary unless employer authorizes tabellare and position; result and presence-related pay always excluded, max two years in five; test."
+    },
+    {
+      "id": "military_service_salary_difference",
+      "institute": "military_service",
+      "variant": "salary_difference",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 17 cc. 1-2"
+      },
+      "discriminant": "salary_difference",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:military_service",
+      "calculation": "military_service",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute positive differential between civilian and military pay during recall; test."
+    },
+    {
+      "id": "on_call_healthcare_short",
+      "institute": "on_call",
+      "variant": "healthcare_short",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 70 c. 3"
+      },
+      "discriminant": "healthcare_short",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Short on-call shift >=4h pays proportional €20.66/12h plus 10%; test."
+    },
+    {
+      "id": "on_call_healthcare_standard",
+      "institute": "on_call",
+      "variant": "healthcare_standard",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 70 cc. 3-5"
+      },
+      "discriminant": "healthcare_standard",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Healthcare managers without complex structure: €20.66/12h scheduled on call, max 6 turns/month as rule; test."
+    },
+    {
+      "id": "overtime_healthcare_day",
+      "institute": "overtime",
+      "variant": "healthcare_day",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 71 cc. 1, 3-4"
+      },
+      "discriminant": "healthcare_day",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_dirigenza_fc_healthcare_overtime.py::test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor"
+      ],
+      "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
+    },
+    {
+      "id": "overtime_healthcare_night_holiday",
+      "institute": "overtime",
+      "variant": "healthcare_night_holiday",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 71 cc. 1, 3-4"
+      },
+      "discriminant": "healthcare_night_holiday",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO].rate",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_dirigenza_night_holiday_overtime_from_march_2020[day0-1.50]"
+      ],
+      "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
+    },
+    {
+      "id": "overtime_healthcare_night_or_holiday",
+      "institute": "overtime",
+      "variant": "healthcare_night_or_holiday",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 71 cc. 1, 3-4"
+      },
+      "discriminant": "healthcare_night_or_holiday",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_O_FESTIVO].rate",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rate is 30% for night or holiday for DIRIGENTE_SANITARIO; engine working_time.overtime.policies.resolve_overtime_rate reads the band. Missing collected test for this exact CCNL, kind and 30% rate (and end-to-end hourly pay)."
+    },
+    {
+      "id": "paid_leave_events",
+      "institute": "paid_leave",
+      "variant": "events",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 18 cc. 1-5"
+      },
+      "discriminant": "events",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "8 training/exam days, 3 bereavement, 3 personal, 15 marriage at full pay including coordination but excluding attendance/overtime; test."
+    },
+    {
+      "id": "parental_leave_first_30_days",
+      "institute": "parental_leave",
+      "variant": "first_30_days",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Congedi dei genitori c. 3"
+      },
+      "discriminant": "first_30_days",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track shared 30 days fully paid across parents, count leave and service; test."
+    },
+    {
+      "id": "performance_bonus_top_evaluation",
+      "institute": "performance_bonus",
+      "variant": "top_evaluation",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 15 cc. 1-6"
+      },
+      "discriminant": "top_evaluation",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support performance evaluation ranking, local bargaining adjustment 20%-30%, and result pool allocation; test."
+    },
+    {
+      "id": "position_pay_enac",
+      "institute": "position_pay",
+      "variant": "enac",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 41 cc. 4-5"
+      },
+      "discriminant": "enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ENAC fixed position €16908.26 annual, cap €48928.26 and test."
+    },
+    {
+      "id": "position_pay_healthcare",
+      "institute": "position_pay",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 35 cc. 1-2, tabelle 3-5"
+      },
+      "discriminant": "healthcare",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement healthcare position classes fixed pay and maxima by tables 3-5; test each."
+    },
+    {
+      "id": "position_pay_healthcare_2019_cohort",
+      "institute": "position_pay",
+      "variant": "healthcare_2019_cohort",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 63 cc. 4-5"
+      },
+      "discriminant": "healthcare_2019_cohort",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €2500 or €2815.67/year legacy biologist/chemist/pharmacist/psychologist cohort at 2020 signing, maintain on appointment type; test."
+    },
+    {
+      "id": "position_pay_healthcare_complex",
+      "institute": "position_pay",
+      "variant": "healthcare_complex",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 4"
+      },
+      "discriminant": "healthcare_complex",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare complex structure fixed position €15056.11/13 and cap €52491; test."
+    },
+    {
+      "id": "position_pay_healthcare_higher_appointment",
+      "institute": "position_pay",
+      "variant": "healthcare_higher_appointment",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 35 c. 3"
+      },
+      "discriminant": "healthcare_higher_appointment",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reduce individual position differential by 30% on assignment to higher appointment; test."
+    },
+    {
+      "id": "position_pay_healthcare_professional",
+      "institute": "position_pay",
+      "variant": "healthcare_professional",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 4"
+      },
+      "discriminant": "healthcare_professional",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare professional position fixed €8986/13 and cap €31486; test."
+    },
+    {
+      "id": "position_pay_healthcare_simple",
+      "institute": "position_pay",
+      "variant": "healthcare_simple",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 4"
+      },
+      "discriminant": "healthcare_simple",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare simple structure fixed position €13181/13 and cap €44181; test."
+    },
+    {
+      "id": "position_pay_healthcare_under_five",
+      "institute": "position_pay",
+      "variant": "healthcare_under_five",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 4"
+      },
+      "discriminant": "healthcare_under_five",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare under-five-year professional fixed €5272/13 and cap €25872; test."
+    },
+    {
+      "id": "position_pay_medical_reallocation",
+      "institute": "position_pay",
+      "variant": "medical_reallocation",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 63 c. 7"
+      },
+      "discriminant": "medical_reallocation",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Move €800 or €1050 from variable to fixed position for qualifying doctors/veterinarians; test."
+    },
+    {
+      "id": "position_pay_prima_fascia",
+      "institute": "position_pay",
+      "variant": "prima_fascia",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 23 cc. 4-5"
+      },
+      "discriminant": "prima_fascia",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly",
+      "calculation": "position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly; Bundle levels.PRIMA_FASCIA.fixed_allowances.POSIZIONE_FISSA monthly 3276.78 rounds annual €42598.14, €0.06 below exact annual; collect text-specific test."
+    },
+    {
+      "id": "position_pay_professional_medical",
+      "institute": "position_pay",
+      "variant": "professional_medical",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 57 c. 4"
+      },
+      "discriminant": "professional_medical",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €1040/12 fixed position increment from 2024 for medical professionals, based on 2023 amount; test."
+    },
+    {
+      "id": "position_pay_second_tier_general_assignment",
+      "institute": "position_pay",
+      "variant": "second_tier_general_assignment",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 53"
+      },
+      "discriminant": "second_tier_general_assignment",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Second-tier manager assigned general manager role must temporarily receive first-tier pay; test."
+    },
+    {
+      "id": "position_pay_seconda_fascia",
+      "institute": "position_pay",
+      "variant": "seconda_fascia",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 26 cc. 4-5"
+      },
+      "discriminant": "seconda_fascia",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly",
+      "calculation": "position_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].fixed_allowances[POSIZIONE_FISSA].monthly; Bundle levels.SECONDA_FASCIA.fixed_allowances.POSIZIONE_FISSA €1116.55 x13 = €14515.15 versus annual €14515.11; collect test."
+    },
+    {
+      "id": "position_pay_seconda_fascia_cap",
+      "institute": "position_pay",
+      "variant": "seconda_fascia_cap",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 26 c. 5"
+      },
+      "discriminant": "seconda_fascia_cap",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce maximum €48084.81/year for second-tier position pay (subject to referenced Area VI exception), collect test."
+    },
+    {
+      "id": "position_safeguard_contract_expiry",
+      "institute": "position_safeguard",
+      "variant": "contract_expiry",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 54 cc. 7-8"
+      },
+      "discriminant": "contract_expiry",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_safeguard",
+      "calculation": "position_safeguard",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On renewal of lower-paid assignment, protect up to 90% former position and taper by thirds over two later years; exclusions in c. 8; test."
+    },
+    {
+      "id": "position_safeguard_reorganization",
+      "institute": "position_safeguard",
+      "variant": "reorganization",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 54 cc. 1-6"
+      },
+      "discriminant": "reorganization",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:position_safeguard",
+      "calculation": "position_safeguard",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Protect up to 100% old position pay after reorganization until prior appointment end then taper by thirds; deny following negative evaluation, test."
+    },
+    {
+      "id": "precautionary_suspension_criminal_maintenance",
+      "institute": "precautionary_suspension",
+      "variant": "criminal_maintenance",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 38 cc. 1-9"
+      },
+      "discriminant": "criminal_maintenance",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:precautionary_suspension",
+      "calculation": "precautionary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% tabellare plus RIA/family allowances during criminal suspension, post-judgment adjustments; test."
+    },
+    {
+      "id": "precautionary_suspension_paid_investigation",
+      "institute": "precautionary_suspension",
+      "variant": "paid_investigation",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 37 cc. 1-3"
+      },
+      "discriminant": "paid_investigation",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:precautionary_suspension",
+      "calculation": "precautionary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full during up to 30/60-day pre-discipline investigation, retroactively net actual sanction days; test."
+    },
+    {
+      "id": "professional_allowance_legal_nonlegal",
+      "institute": "professional_allowance",
+      "variant": "legal_nonlegal",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 49 c. 4"
+      },
+      "discriminant": "legal_nonlegal",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:professional_allowance",
+      "calculation": "professional_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement professional legal/nonlegal allowance increased by €1105 annually/12 from 2024, base from 2023 text; test."
+    },
+    {
+      "id": "reinstatement_backpay_acquittal",
+      "institute": "reinstatement_backpay",
+      "variant": "acquittal",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 39 cc. 3-4"
+      },
+      "discriminant": "acquittal",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:reinstatement_backpay",
+      "calculation": "reinstatement_backpay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reinstatement backpay incl. position, excluding attendance supplements/overtime, to heirs on death; test."
+    },
+    {
+      "id": "reinstatement_settlement_age_band",
+      "institute": "reinstatement_settlement",
+      "variant": "age_band",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 41 cc. 1-3"
+      },
+      "discriminant": "age_band",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:reinstatement_settlement",
+      "calculation": "reinstatement_settlement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Optional settlement in lieu of reinstatement: notice+2 to 24 monthly amounts plus age 46-56 increment 2-7 months, include position pay; test."
+    },
+    {
+      "id": "seniority_legacy_ria",
+      "institute": "seniority",
+      "variant": "legacy_ria",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 23 c. 6 e art. 26 c. 6"
+      },
+      "discriminant": "legacy_ria",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support grandfathered RIA and personal allowance with individual amounts, preserved on change of rank; test."
+    },
+    {
+      "id": "shared_leave_donated_days",
+      "institute": "shared_leave",
+      "variant": "donated_days",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 16 cc. 1-9"
+      },
+      "discriminant": "donated_days",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:shared_leave",
+      "calculation": "shared_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add voluntary donation of up to 8 extra annual leave days plus 4 former-holiday days, recipient 30/request and balance transfer; test."
+    },
+    {
+      "id": "shift_work_healthcare_day",
+      "institute": "shift_work",
+      "variant": "healthcare_day",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 72 c. 4 a)"
+      },
+      "discriminant": "healthcare_day",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add rotating day shift 10% of tabellare hourly for eligible healthcare managers; test."
+    },
+    {
+      "id": "shift_work_healthcare_midweek_holiday",
+      "institute": "shift_work",
+      "variant": "healthcare_midweek_holiday",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 72 c. 4 d)"
+      },
+      "discriminant": "healthcare_midweek_holiday",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add additional 10% for midweek public holidays on top of shift 30/50%, test."
+    },
+    {
+      "id": "shift_work_healthcare_night_holiday",
+      "institute": "shift_work",
+      "variant": "healthcare_night_holiday",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 72 c. 4 c)"
+      },
+      "discriminant": "healthcare_night_holiday",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add holiday night shift 50% of tabellare hourly, test."
+    },
+    {
+      "id": "shift_work_healthcare_night_or_holiday",
+      "institute": "shift_work",
+      "variant": "healthcare_night_or_holiday",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 72 c. 4 b)"
+      },
+      "discriminant": "healthcare_night_or_holiday",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add night/holiday rotating shift 30% of tabellare hourly; test."
+    },
+    {
+      "id": "sickness_comporto_36_month_window",
+      "institute": "sickness",
+      "variant": "comporto_36_month_window",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Assenze per malattia cc. 1-2"
+      },
+      "discriminant": "comporto_36_month_window",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.comporto_windows[0]; Bundle work_rules.sickness_rules.comporto_windows 36 months/540 days; collect matching test for rolling lookback."
+    },
+    {
+      "id": "sickness_lifesaving",
+      "institute": "sickness",
+      "variant": "lifesaving",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Assenze per malattia in caso di gravi patologie c. 1"
+      },
+      "discriminant": "lifesaving",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude lifesaving therapy, hospital and related side effect days from comporto; pay 100% including accessory salary, test."
+    },
+    {
+      "id": "sickness_pay_tiers",
+      "institute": "sickness",
+      "variant": "pay_tiers",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Assenze per malattia c. 10"
+      },
+      "discriminant": "pay_tiers",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.tiers",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.sickness_rules.tiers; Bundle work_rules.sickness_rules.tiers 1/0.9/0.5 for 9/3/6 months, but verify composition of pay including position and hospital first-ten-day deductions; collect test."
+    },
+    {
+      "id": "specificity_allowance_medical_veterinary",
+      "institute": "specificity_allowance",
+      "variant": "medical_veterinary",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 36 cc. 1-2"
+      },
+      "discriminant": "medical_veterinary",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:specificity_allowance",
+      "calculation": "specificity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €9162.22 annually/13 for eligible medical/veterinary healthcare managers from 2024; test."
+    },
+    {
+      "id": "specificity_allowance_other_healthcare",
+      "institute": "specificity_allowance",
+      "variant": "other_healthcare",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 37 cc. 1-2"
+      },
+      "discriminant": "other_healthcare",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:specificity_allowance",
+      "calculation": "specificity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €600 annual for healthcare managers not doctors/veterinarians from 2024, 13 payments; test."
+    },
+    {
+      "id": "specificity_allowance_professional_medical",
+      "institute": "specificity_allowance",
+      "variant": "professional_medical",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 59 c. 1"
+      },
+      "discriminant": "professional_medical",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:specificity_allowance",
+      "calculation": "specificity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add €769.81 annual increment from 2024 to medical specificity allowance, base from 2023; test."
+    },
+    {
+      "id": "sunday_holiday_healthcare_midweek_holiday",
+      "institute": "sunday_holiday",
+      "variant": "healthcare_midweek_holiday",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 73 c. 2"
+      },
+      "discriminant": "healthcare_midweek_holiday",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Non-shift midweek holiday: elect rest or overtime holiday premium, healthcare non-complex only, test."
+    },
+    {
+      "id": "sunday_holiday_healthcare_weekly_rest",
+      "institute": "sunday_holiday",
+      "variant": "healthcare_weekly_rest",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 73 c. 1"
+      },
+      "discriminant": "healthcare_weekly_rest",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Non-shift weekly rest worked: extra 50% hourly + compensatory rest for non-complex healthcare managers, test."
+    },
+    {
+      "id": "termination_notice_medical_unfitness",
+      "institute": "termination_notice",
+      "variant": "medical_unfitness",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Assenze per malattia c. 5"
+      },
+      "discriminant": "medical_unfitness",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide notice indemnity on permanent absolute medical incapacity; collect notice formula from predecessor texts, test."
+    },
+    {
+      "id": "termination_tfr_enac",
+      "institute": "termination_tfr",
+      "variant": "enac",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 42 cc. 1-3"
+      },
+      "discriminant": "enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ENAC category TFR treatment including variable position and test."
+    },
+    {
+      "id": "termination_tfr_healthcare",
+      "institute": "termination_tfr",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 38 cc. 1-2"
+      },
+      "discriminant": "healthcare",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare managers, apply new salary/position to termination accrual; test."
+    },
+    {
+      "id": "termination_tfr_prima_fascia",
+      "institute": "termination_tfr",
+      "variant": "prima_fascia",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 24 cc. 1-3"
+      },
+      "discriminant": "prima_fascia",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[PRIMA_FASCIA].base_salary.periods; Verify TFR base includes both tabellare and fixed/variable position with proper end-of-service revaluation; collect test."
+    },
+    {
+      "id": "termination_tfr_professional_enac",
+      "institute": "termination_tfr",
+      "variant": "professional_enac",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 63 cc. 1-2"
+      },
+      "discriminant": "professional_enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ENAC professional termination accrual and test."
+    },
+    {
+      "id": "termination_tfr_professional_medical",
+      "institute": "termination_tfr",
+      "variant": "professional_medical",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 58 cc. 1-2"
+      },
+      "discriminant": "professional_medical",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement medical professional TFR treatment and test."
+    },
+    {
+      "id": "termination_tfr_professionals",
+      "institute": "termination_tfr",
+      "variant": "professionals",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 50 cc. 1-2"
+      },
+      "discriminant": "professionals",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model professional TFR base and allowances with applicable statutory rules; test."
+    },
+    {
+      "id": "termination_tfr_seconda_fascia",
+      "institute": "termination_tfr",
+      "variant": "seconda_fascia",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 27 cc. 1-3"
+      },
+      "discriminant": "seconda_fascia",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#levels[SECONDA_FASCIA].base_salary.periods; Verify TFR/end-of-service base includes first and second-tier components; collect test."
+    },
+    {
+      "id": "termination_tfr_transferred_seniority",
+      "institute": "termination_tfr",
+      "variant": "transferred_seniority",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Dichiarazione congiunta n. 10"
+      },
+      "discriminant": "transferred_seniority",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For transferred manager TFS combine recognised service periods subject to statutory rules and recover prior paid TFS with legal interest, if applicable; test."
+    },
+    {
+      "id": "territorial_mobility_incentive",
+      "institute": "territorial_mobility",
+      "variant": "incentive",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 30 cc. 1-2"
+      },
+      "discriminant": "incentive",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:territorial_mobility",
+      "calculation": "territorial_mobility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model locally negotiated mobility result bonus within 5% of total result pay fund; collect test."
+    },
+    {
+      "id": "thirteenth_month_healthcare",
+      "institute": "thirteenth_month",
+      "variant": "healthcare",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 34 c. 1"
+      },
+      "discriminant": "healthcare",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value; Bundle parameters.additional_months=13; collect healthcare-specific payroll thirteenth scenario."
+    },
+    {
+      "id": "thirteenth_month_managers",
+      "institute": "thirteenth_month",
+      "variant": "managers",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 23 c. 1; Art. 26 c. 1"
+      },
+      "discriminant": "managers",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#parameters.additional_months.periods[0].value; Bundle parameters.additional_months=13; loader test checks configured number, not computed thirteenth amount; collect a calculation scenario."
+    },
+    {
+      "id": "thirteenth_month_professionals",
+      "institute": "thirteenth_month",
+      "variant": "professionals",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Tabella 7"
+      },
+      "discriminant": "professionals",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add professional grade salaries and compute their thirteenth; collect payroll scenario."
+    },
+    {
+      "id": "travel_allowance_professional_enac",
+      "institute": "travel_allowance",
+      "variant": "professional_enac",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 65"
+      },
+      "discriminant": "professional_enac",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model locally negotiated hourly travel allowance increase capped at 20% if allowance still payable; retrieve referenced ENAC/RAI text and test."
+    },
+    {
+      "id": "union_contributions_delegated",
+      "institute": "union_contributions",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 10 cc. 1-4"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly elected union dues withholding at individually delegated rate, effective/revoked next month; test."
+    },
+    {
+      "id": "union_secondment_guarantee",
+      "institute": "union_secondment",
+      "variant": "guarantee",
+      "source": {
+        "document_id": "ccnl-area-funzioni-centrali-2022-2024",
+        "section": "Art. 18 cc. 1-7"
+      },
+      "discriminant": "guarantee",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:union_secondment",
+      "calculation": "union_secondment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model locally negotiated 60%-90% of historical fund pay, excluding interim/extra tasks, prorate partial secondment, fixed quota and TFR treatment; test."
+    },
+    {
+      "id": "unpaid_leave_spouse_abroad",
+      "institute": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 22 c. 1"
+      },
+      "discriminant": "spouse_abroad",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend pay during approved spouse-abroad leave; test."
+    },
+    {
+      "id": "violence_leave_ninety_days_paid",
+      "institute": "violence_leave",
+      "variant": "ninety_days_paid",
+      "source": {
+        "document_id": "ccnl-area-fc-2019-2021",
+        "section": "Congedi per le donne vittime di violenza cc. 1-4"
+      },
+      "discriminant": "ninety_days_paid",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 90 working days over three years at maternity rate, preserve leave/thirteenth/seniority; test."
+    },
+    {
+      "id": "working_time_healthcare_38_hours",
+      "institute": "working_time",
+      "variant": "healthcare_38_hours",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 56 c. 2"
+      },
+      "discriminant": "healthcare_38_hours",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add healthcare manager 38h weekly schedule with 156 hourly divisor art. 71; test."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 21 cc. 1-2, 5"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full normal pay to clinical recovery with no sickness comporto consumption; result only if evaluable, test."
+    },
+    {
+      "id": "workplace_injury_prior_service_cause",
+      "institute": "workplace_injury",
+      "variant": "prior_service_cause",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 21 cc. 3-4"
+      },
+      "discriminant": "prior_service_cause",
+      "rule": "ccnl/dirigenza-funzioni-centrali-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Legacy service-caused sickness recognised before 2011 has full pay throughout comporto; cohort eligibility test."
+    }
+  ]
 }

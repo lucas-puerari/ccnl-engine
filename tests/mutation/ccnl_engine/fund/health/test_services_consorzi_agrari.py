@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -30,6 +32,7 @@ from ccnl_engine.inputs import (
 _HIRED = date(2026, 1, 1)
 
 
+@pytest.mark.census("consorzi-agrari-assocap")
 def test_filcoop_sanitario_charges_a_twelfth_of_each_share() -> None:
     """10.33 EUR the employer, 5.17 the worker, 10% solidarity on the first."""
     result = PayrollEngine.bundled().calculate_period(

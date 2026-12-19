@@ -28,6 +28,7 @@ def _rules(subsector: str | None) -> NoticeRules:
     return notice
 
 
+@pytest.mark.census("comunicazione-artigianato-confartigianato")
 @pytest.mark.parametrize(
     ("subsector", "level", "category", "ground", "expected"),
     [

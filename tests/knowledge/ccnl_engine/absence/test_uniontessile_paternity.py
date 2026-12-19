@@ -89,6 +89,7 @@ def _lines(
     }
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 @pytest.mark.parametrize(
     ("days", "multiple_birth", "expected"),
     [

@@ -351,19 +351,21 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """89 CCNLs have a survey; every census is still open: none is complete."""
+    """99 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 47
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 37
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
+        "afam-aran",
         "agenti-immobiliari-fiaip",
         "agenzie-marittime-i481",
         "agenzie-viaggio-fiavet",
         "alimentari-federalimentare",
         "alimentari-pmi-unionalimentari",
         "alimentaristi-cooperative-e016",
+        "anas",
         "assicurazioni-ania",
         "attivita-minerarie-assorisorse",
         "autoferrotranvieri-internavigatori",
@@ -381,9 +383,14 @@ def test_the_complete_ccnls() -> None:
         "ceramica-sanitaria-stoviglieria-confindustria",
         "chimica-affini-pmi-unionchimica",
         "chimica-farmaceutica-federchimica",
+        "cinema-audiovisivi-industria",
         "commercio-confcommercio",
+        "comunicazione-artigianato-confartigianato",
         "concia-unic",
+        "consorzi-agrari-assocap",
+        "consorzi-di-bonifica-snebi",
         "cooperative-sociali",
+        "dirigenza-funzioni-centrali-aran",
         "distribuzione-cooperativa-ancc",
         "dmo-federdistribuzione",
         "edilizia-ance",
@@ -425,6 +432,7 @@ def test_the_complete_ccnls() -> None:
         "noleggio-autobus-conducente-anav",
         "ooss-unsic-confsal",
         "operai-agricoli-florovivaisti",
+        "orafi-argentieri-industria-federorafi",
         "pelli-cuoio-industria-assopellettieri",
         "poste-italiane-k700",
         "pubblici-esercizi-fipe-angem",
@@ -434,8 +442,10 @@ def test_the_complete_ccnls() -> None:
         "sanita-privata-aiop-aris",
         "scuole-private-agidae",
         "studi-professionali-confprofessioni",
+        "tabacco-apti",
         "telecomunicazioni-asstel",
         "terziario-confesercenti",
+        "tessile-pmi-uniontessile",
         "tessile-smi",
         "trasporto-ferroviario-agens",
         "turismo-confesercenti",
