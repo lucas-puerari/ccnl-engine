@@ -14,7 +14,16 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.variable_pay.travel.rules import capped, divided_band, travel_hours_pay
+from ccnl_engine.variable_pay.travel.relocation.rules import (
+    RelocationAssessment,
+    relocation_assessment,
+)
+from ccnl_engine.variable_pay.travel.rules import (
+    capped,
+    divided_band,
+    tfr_base_of,
+    travel_hours_pay,
+)
 from ccnl_engine.working_time.travel.night.rules import night_amount
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
@@ -206,43 +215,11 @@ def _discounted_daily(
     return money(daily * (Decimal(1) - discount)) if discount else daily
 
 
-def _tfr_base(event: TravelAllowanceEvent, terms: TravelTerms | None) -> str:
-    """Return what of the allowance enters the TFR base.
+def _tax(ctx: _EventHandlerCtx) -> tuple[TravelAllowanceRules, int]:
+    """Return the travel rules and the tax year of the run.
 
     Returns:
-        The event's choice, else the CCNL's.
-
-    Raises:
-        MissingRuleError: When neither states it.
-    """
-    if event.tfr_base is not None:
-        return event.tfr_base
-    rules = None if terms is None else terms.resolved(event.event_date)
-    if rules is None or rules.tfr_base is None:
-        msg = (
-            "the CCNL states no TFR rule for the allowance (art. 2120 c.c. "
-            "leaves it to the CCNL)"
-        )
-        raise MissingRuleError(
-            msg,
-            as_of=event.event_date,
-            feature=_FEATURE,
-            remediation="Pass TravelAllowanceEvent.tfr_base.",
-        )
-    return rules.tfr_base
-
-
-def _handle_travel_allowance(
-    event: TravelAllowanceEvent, ctx: _EventHandlerCtx
-) -> EventEffect:
-    """Handle a block of trasferta days.
-
-    The whole allowance is cash pay; only the part above the cap enters the
-    IRPEF and INPS bases, and the TFR base what the event or the CCNL says.
-
-    Returns:
-        Handler result with the travel allowance item, its ledger entry, the
-        base deltas and the ``travel_allowance`` decision.
+        The caps of art. 51 TUIR and the tax year.
 
     Raises:
         ValueError: When the run carries no travel allowance rules.
@@ -250,13 +227,29 @@ def _handle_travel_allowance(
     if ctx.travel_allowance is None:
         msg = "the travel allowance rules of the tax year are not loaded"
         raise ValueError(msg)
-    tfr_base = _tfr_base(event, ctx.ccnl_travel)
+    return ctx.travel_allowance, ctx.tax_year
+
+
+def _handle_travel_allowance(
+    event: TravelAllowanceEvent, ctx: _EventHandlerCtx
+) -> EventEffect:
+    """Handle a block of trasferta days.
+
+    The whole allowance is cash pay; only the part above the cap (of art. 51
+    c. 7 TUIR for a transfer) enters the IRPEF and INPS bases, and the TFR
+    base what the event or the CCNL says.
+
+    Returns:
+        Handler result with the travel allowance item, its ledger entry, the
+        base deltas and the ``travel_allowance`` decision.
+    """
+    tfr_base = tfr_base_of(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
-    assessment = TravelAllowanceAssessment(
-        paid,
-        ctx.travel_allowance,
-        ctx.tax_year,
-        daily + travel_hours_pay(event, ctx.ccnl_travel, daily),
+    daily += travel_hours_pay(event, ctx.ccnl_travel, daily)
+    assessment: TravelAllowanceAssessment | RelocationAssessment = (
+        relocation_assessment(paid, *_tax(ctx), daily, ctx.ccnl_travel)
+        if event.relocation
+        else TravelAllowanceAssessment(paid, *_tax(ctx), daily)
     )
     gross, taxable = assessment.gross, assessment.taxable
     tfr = {"none": _ZERO, "whole": gross, "above_exempt": taxable}[tfr_base]

@@ -1,0 +1,145 @@
+"""The diaria of a transfer (trasferimento) and its exempt part, art. 51 c. 7 TUIR."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from ccnl_engine.variable_pay.models import RelocationRules, TravelAllowanceRules
+    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from ccnl_engine.variable_pay.travel.terms import TravelTerms
+
+__all__ = ["RelocationAssessment", "family_daily", "relocation_assessment"]
+
+_FEATURE = "travel_allowance"
+_ZERO = Decimal(0)
+
+
+def family_daily(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> Decimal:
+    """Return the diaria of a day of transfer for the worker and the family.
+
+    Commercio art. 186 b) 4: "una diaria [...] per sé e per ciascun convivente
+    a carico; per i figli conviventi a carico la diaria è ridotta a tre
+    quinti".  Each diaria is rounded, then summed.
+
+    Returns:
+        ``daily`` alone without dependants, else the sum of the diarie.
+
+    Raises:
+        MissingRuleError: When dependants move and the CCNL states no diaria
+            for them.
+    """
+    if not (event.dependants or event.dependent_children):
+        return daily
+    rules = None if terms is None else terms.resolved(event.event_date)
+    share = None if rules is None else rules.relocation_child_share
+    if share is None:
+        msg = "the CCNL of the run states no diaria of a transfer for the family"
+        raise MissingRuleError(
+            msg,
+            as_of=event.event_date,
+            feature=_FEATURE,
+            remediation="Pass the family's diaria as daily_amount, no dependants.",
+        )
+    child = money(daily * share)
+    return daily * (1 + event.dependants) + child * event.dependent_children
+
+
+@dataclass(frozen=True)
+class RelocationAssessment:
+    """Exempt and taxable parts of the diaria of a transfer.
+
+    Attributes:
+        event: The days of the transfer.
+        rules: The yearly exempt total and share of art. 51 c. 7 TUIR.
+        tax_year: Tax year of the run.
+        daily: Diaria of each day, the family's included.
+    """
+
+    event: TravelAllowanceEvent
+    rules: RelocationRules
+    tax_year: int
+    daily: Decimal
+
+    @property
+    def gross(self) -> Decimal:
+        """Allowance of the block: the days times the daily amount."""
+        return money(self.daily * self.event.days)
+
+    @property
+    def cap(self) -> Decimal:
+        """Exempt total left for the transfer in the year."""
+        total = self.rules.abroad if self.event.abroad else self.rules.italy
+        return max(total - self.event.relocation_exempt_used, _ZERO)
+
+    @property
+    def exempt(self) -> Decimal:
+        """Share of the allowance within the total left."""
+        return min(money(self.gross * self.rules.share), self.cap)
+
+    @property
+    def taxable(self) -> Decimal:
+        """Part that is income."""
+        return self.gross - self.exempt
+
+    def decision(self) -> CalculationDecision:
+        """Return the ``travel_allowance`` decision of the transfer.
+
+        Returns:
+            A final decision whose amount is the taxable part.
+        """
+        event = self.event
+        above = money(self.gross * self.rules.share) > self.cap
+        return CalculationDecision(
+            capability=_FEATURE,
+            status=CalculationStatus.FINAL,
+            reason_code="relocation_above_cap" if above else "relocation_within_cap",
+            rule=_FEATURE,
+            rule_version=str(self.tax_year),
+            inputs={
+                "days": str(event.days),
+                "daily_amount": self.daily,
+                "dependants": str(event.dependants),
+                "dependent_children": str(event.dependent_children),
+                "abroad": str(event.abroad).lower(),
+                "exempt_share": self.rules.share,
+                "exempt_left": self.cap,
+                "exempt_amount": self.exempt,
+            },
+            source=None
+            if self.rules.provenance is None
+            else self.rules.provenance.location,
+            amount=self.taxable,
+        )
+
+
+def relocation_assessment(
+    event: TravelAllowanceEvent,
+    rules: TravelAllowanceRules,
+    tax_year: int,
+    daily: Decimal,
+    terms: TravelTerms | None,
+) -> RelocationAssessment:
+    """Return the assessment of the days of a transfer.
+
+    Returns:
+        The family's diaria, taxed as art. 51 c. 7 TUIR.
+
+    Raises:
+        MissingRuleError: When the tax year states no exempt part of a
+            transfer allowance.
+    """
+    if rules.relocation is None:
+        msg = "the tax year states no exempt part of a transfer allowance"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    return RelocationAssessment(
+        event, rules.relocation, tax_year, family_daily(event, terms, daily)
+    )

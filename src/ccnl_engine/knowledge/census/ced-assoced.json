@@ -934,9 +934,12 @@
       "discriminant": "hours_outside_normal",
       "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 15% only hours outside regular schedules at eligible continuous CED; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ced_shift_hours_text.py::test_fifteen_percent_of_the_shift_hours[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_ced_shift_hours_text.py::test_fifteen_percent_of_the_shift_hours[night]"
+      ],
+      "remediation": "Recheck the 15% of art. 111 lett. a when the text changes."
     },
     {
       "id": "sickness_apprentice_hospital",
