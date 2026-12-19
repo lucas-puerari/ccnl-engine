@@ -439,6 +439,38 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
+    },
+    "parental_leave_accrual": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "accrues_from": "2027-12-01",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aziende-termali-federterme-ccnl-2024",
+            "title": "CCNL Aziende termali (Federterme), 8 ottobre 2024",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "47",
+          "section": "Art. 37 IV-V (13ª e 14ª mensilità); art. 10 VI, p. 19",
+          "quote": "IV. I periodi di congedo di maternità e paternità (“alternativo” e “obbligatorio”) ed i periodi di congedo parentale sono computati ai fini della maturazione e della corresponsione della tredicesima mensilità. V. I periodi di congedo di maternità e paternità (“alternativo” e “obbligatorio”) sono computati ai fini della maturazione e della corresponsione della quattordicesima mensilità. A far data dal 1° dicembre 2027 i periodi di congedo parentale sono computati ai fini della maturazione e della corresponsione della quattordicesima mensilità."
+        },
+        "transformation": "A day of parental leave before 1 December 2027 is an unpaid absence for the quattordicesima and takes its share off the rateo, by the rule of the month (more than 15 days); the tredicesima keeps every parental leave (IV, and art. 34 c. 5 D.Lgs. 151/2001), as do both extra months for maternity and paternity. From 1 December 2027 the parental leave accrues the quattordicesima too.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T13:00:00Z",
+          "effective_from": "2024-10-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T13:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-termali-parental-fourteenth"
+        }
+      }
     }
   },
   "levels": [
@@ -2854,7 +2886,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8b88a525011939a8636f4c3c02cc50fddb5a225dd4073ab3a59ad8cdc1b8f181",
+    "source_hash": "80267ffa711bb62c7c4d6cc812bd979ba5b2351df2cbe2b27dd82c5d10b5fe8d",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3344,12 +3376,12 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-20T03:00:00Z",
+              "extraction_timestamp": "2026-12-19T03:00:00Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-20T03:00:00Z",
+              "verified_at": "2026-12-19T03:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-20-ai-termali-overtime-shift"
+              "review_id": "2026-12-19-ai-termali-overtime-shift"
             }
           },
           "shift_workers": true
@@ -4483,8 +4515,8 @@
         ]
       },
       {
-        "id": "2026-12-20-ai-termali-overtime-shift",
-        "date": "2026-12-20",
+        "id": "2026-12-19-ai-termali-overtime-shift",
+        "date": "2026-12-19",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Art. 24 of the CCNL of 8 October 2024 (PDF p. 40), row 9 of the overtime table.",
@@ -4501,6 +4533,27 @@
         ],
         "findings": [
           "Row 9 (turnisti after the 8-hour night shift, 50%) was missing: a turnista's night overtime took row 6 (55% operai, 65% impiegati)."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-termali-parental-fourteenth",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 10 VI and 37 IV-V of the CCNL of 8 October 2024 (PDF pp. 19, 47), the extra months in a parental leave.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.parental_leave_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The bundle accrued the quattordicesima in every parental leave; art. 37 V counts the parental leave for it only from 1 December 2027."
         ]
       }
     ]
