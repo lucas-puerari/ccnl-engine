@@ -515,6 +515,7 @@ def test_a_misplaced_notice_is_rejected(
     )
 
 
+@pytest.mark.census("organizzazioni-allevatori-aia")
 @pytest.mark.parametrize(
     ("level", "months", "last_day"),
     [("1/2", 8, "2026-11-15"), ("2/3", 6, "2026-09-15"), ("3/1", 3, "2026-06-15")],

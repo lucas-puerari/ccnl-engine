@@ -175,6 +175,7 @@ class TestLoadConsorziAgrariAssocap:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("organizzazioni-allevatori-aia")
 class TestLoadOrganizzazioniAllevatoriAia:
     """Tests for CCNL Organizzazioni Allevatori A221."""
 

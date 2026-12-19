@@ -176,6 +176,7 @@ def test_alimentari_caps_a_fixed_term_comporto_at_four_months() -> None:
     assert cumulation.fixed_term_comporto_days == 120
 
 
+@pytest.mark.census("ortofrutticoli-agrumari")
 def test_ortofrutticoli_counts_the_year_from_the_first_episode() -> None:
     """180 days over 12 months anchored on the first episode, no calendar year."""
     rules = _sickness("ortofrutticoli-agrumari")

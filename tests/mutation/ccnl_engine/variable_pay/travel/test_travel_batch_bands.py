@@ -33,6 +33,7 @@ def _daily(ccnl_id: str, **fields: object) -> object:
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("organizzazioni-allevatori-aia")
 @pytest.mark.parametrize(
     ("hours", "abroad", "daily"),
     [

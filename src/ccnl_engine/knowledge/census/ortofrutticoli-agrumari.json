@@ -1,5 +1,2055 @@
 {
   "schema_version": 1,
   "ccnl_id": "ortofrutticoli-agrumari",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "abolished_holidays_ordinary",
+      "institute": "abolished_holidays",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 61"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sunday_holidays",
+      "calculation": "abolished_holidays",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "annual_leave_commission",
+      "institute": "annual_leave",
+      "variant": "commission",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 62"
+      },
+      "discriminant": "commission",
+      "rule": "ccnl/ortofrutticoli-agrumari:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "annual_leave_migrant_combination",
+      "institute": "annual_leave",
+      "variant": "migrant_combination",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 20"
+      },
+      "discriminant": "migrant_combination",
+      "rule": "ccnl/ortofrutticoli-agrumari:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "annual_leave_permanent",
+      "institute": "annual_leave",
+      "variant": "permanent",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 62"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "annual_leave_termination_divisor",
+      "institute": "annual_leave",
+      "variant": "termination_divisor",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 62 chiarimento a verbale"
+      },
+      "discriminant": "termination_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "apprentice_pay_advanced_track",
+      "institute": "apprentice_pay",
+      "variant": "advanced_track",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 8 c)"
+      },
+      "discriminant": "advanced_track",
+      "rule": "ccnl/ortofrutticoli-agrumari:apprentice_pay",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "apprentice_pay_professional_track",
+      "institute": "apprentice_pay",
+      "variant": "professional_track",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 8 b)"
+      },
+      "discriminant": "professional_track",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#apprenticeship",
+      "calculation": "apprentice_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "apprentice_pay_qualification_track",
+      "institute": "apprentice_pay",
+      "variant": "qualification_track",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 8 a)"
+      },
+      "discriminant": "qualification_track",
+      "rule": "ccnl/ortofrutticoli-agrumari:apprentice_pay",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "apprentice_pay_underclassification",
+      "institute": "apprentice_pay",
+      "variant": "underclassification",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 42"
+      },
+      "discriminant": "underclassification",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#apprenticeship",
+      "calculation": "apprentice_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l1",
+      "institute": "base_salary",
+      "variant": "aug_2027_l1",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 1"
+      },
+      "discriminant": "aug_2027_l1",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l2",
+      "institute": "base_salary",
+      "variant": "aug_2027_l2",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 2"
+      },
+      "discriminant": "aug_2027_l2",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l3",
+      "institute": "base_salary",
+      "variant": "aug_2027_l3",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 3"
+      },
+      "discriminant": "aug_2027_l3",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l4",
+      "institute": "base_salary",
+      "variant": "aug_2027_l4",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 4"
+      },
+      "discriminant": "aug_2027_l4",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l5",
+      "institute": "base_salary",
+      "variant": "aug_2027_l5",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 5"
+      },
+      "discriminant": "aug_2027_l5",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l6",
+      "institute": "base_salary",
+      "variant": "aug_2027_l6",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 6"
+      },
+      "discriminant": "aug_2027_l6",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l6s",
+      "institute": "base_salary",
+      "variant": "aug_2027_l6s",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 6 SUPER"
+      },
+      "discriminant": "aug_2027_l6s",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_l7",
+      "institute": "base_salary",
+      "variant": "aug_2027_l7",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 7"
+      },
+      "discriminant": "aug_2027_l7",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_aug_2027_quadri",
+      "institute": "base_salary",
+      "variant": "aug_2027_quadri",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, Q"
+      },
+      "discriminant": "aug_2027_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisors",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 70"
+      },
+      "discriminant": "daily_hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.hourly_divisor;work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l1",
+      "institute": "base_salary",
+      "variant": "jun_2026_l1",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 1"
+      },
+      "discriminant": "jun_2026_l1",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l2",
+      "institute": "base_salary",
+      "variant": "jun_2026_l2",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 2"
+      },
+      "discriminant": "jun_2026_l2",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l3",
+      "institute": "base_salary",
+      "variant": "jun_2026_l3",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 3"
+      },
+      "discriminant": "jun_2026_l3",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l4",
+      "institute": "base_salary",
+      "variant": "jun_2026_l4",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 4"
+      },
+      "discriminant": "jun_2026_l4",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l5",
+      "institute": "base_salary",
+      "variant": "jun_2026_l5",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 5"
+      },
+      "discriminant": "jun_2026_l5",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l6",
+      "institute": "base_salary",
+      "variant": "jun_2026_l6",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 6"
+      },
+      "discriminant": "jun_2026_l6",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l6s",
+      "institute": "base_salary",
+      "variant": "jun_2026_l6s",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 6 SUPER"
+      },
+      "discriminant": "jun_2026_l6s",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_l7",
+      "institute": "base_salary",
+      "variant": "jun_2026_l7",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, 7"
+      },
+      "discriminant": "jun_2026_l7",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "base_salary_jun_2026_quadri",
+      "institute": "base_salary",
+      "variant": "jun_2026_quadri",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 1, Q"
+      },
+      "discriminant": "jun_2026_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "bereavement_leave_paid_and_unpaid",
+      "institute": "bereavement_leave",
+      "variant": "paid_and_unpaid",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 57"
+      },
+      "discriminant": "paid_and_unpaid",
+      "rule": "ccnl/ortofrutticoli-agrumari:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "board_lodging_default",
+      "institute": "board_lodging",
+      "variant": "default",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 85"
+      },
+      "discriminant": "default",
+      "rule": "ccnl/ortofrutticoli-agrumari:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "board_lodging_nonresident",
+      "institute": "board_lodging",
+      "variant": "nonresident",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 87"
+      },
+      "discriminant": "nonresident",
+      "rule": "ccnl/ortofrutticoli-agrumari:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 2"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/ortofrutticoli-agrumari:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "break_paid_turnist",
+      "institute": "break_paid",
+      "variant": "turnist",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 48"
+      },
+      "discriminant": "turnist",
+      "rule": "ccnl/ortofrutticoli-agrumari:break_paid",
+      "calculation": "break_paid",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "cash_allowance_cashier",
+      "institute": "cash_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 75"
+      },
+      "discriminant": "cashier",
+      "rule": "ccnl/ortofrutticoli-agrumari:cash_allowance",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "child_sickness_leave_unpaid",
+      "institute": "child_sickness_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/ortofrutticoli-agrumari:child_sickness_leave",
+      "calculation": "child_sickness_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "contractual_assistance_contribution_employee_016",
+      "institute": "contractual_assistance_contribution",
+      "variant": "employee_016",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 3 Art. 3"
+      },
+      "discriminant": "employee_016",
+      "rule": "ccnl/ortofrutticoli-agrumari:contractual_assistance_contribution",
+      "calculation": "contractual_assistance_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "contractual_assistance_contribution_employer_020",
+      "institute": "contractual_assistance_contribution",
+      "variant": "employer_020",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 3 Art. 4"
+      },
+      "discriminant": "employer_020",
+      "rule": "ccnl/ortofrutticoli-agrumari:contractual_assistance_contribution",
+      "calculation": "contractual_assistance_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "disability_care_leave_thirty_days",
+      "institute": "disability_care_leave",
+      "variant": "thirty_days",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 25"
+      },
+      "discriminant": "thirty_days",
+      "rule": "ccnl/ortofrutticoli-agrumari:disability_care_leave",
+      "calculation": "disability_care_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "disability_leave_statutory",
+      "institute": "disability_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 64"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/ortofrutticoli-agrumari:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "disciplinary_deductions_criminal_suspension",
+      "institute": "disciplinary_deductions",
+      "variant": "criminal_suspension",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 100"
+      },
+      "discriminant": "criminal_suspension",
+      "rule": "ccnl/ortofrutticoli-agrumari:disciplinary_deductions",
+      "calculation": "disciplinary_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "disciplinary_deductions_fines_suspension",
+      "institute": "disciplinary_deductions",
+      "variant": "fines_suspension",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 98"
+      },
+      "discriminant": "fines_suspension",
+      "rule": "ccnl/ortofrutticoli-agrumari:disciplinary_deductions",
+      "calculation": "disciplinary_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "domestic_violence_leave_six_months",
+      "institute": "domestic_violence_leave",
+      "variant": "six_months",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 17"
+      },
+      "discriminant": "six_months",
+      "rule": "ccnl/ortofrutticoli-agrumari:domestic_violence_leave",
+      "calculation": "domestic_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "electoral_leave_paid",
+      "institute": "electoral_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 65"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/ortofrutticoli-agrumari:electoral_leave",
+      "calculation": "electoral_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "fixed_term_accrual_from_2025",
+      "institute": "fixed_term_accrual",
+      "variant": "from_2025",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 31 norma transitoria"
+      },
+      "discriminant": "from_2025",
+      "rule": "ccnl/ortofrutticoli-agrumari:fixed_term_accrual",
+      "calculation": "fixed_term_accrual",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "fixed_term_accrual_ordinary",
+      "institute": "fixed_term_accrual",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 70-bis"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
+      "calculation": "fixed_term_accrual",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "fourteenth_month_maternity",
+      "institute": "fourteenth_month",
+      "variant": "maternity",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 78"
+      },
+      "discriminant": "maternity",
+      "rule": "ccnl/ortofrutticoli-agrumari:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "fourteenth_month_ordinary",
+      "institute": "fourteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 78"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 30"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/ortofrutticoli-agrumari:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "guaranteed_employment_reduced_year",
+      "institute": "guaranteed_employment",
+      "variant": "reduced_year",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Arts. 31, 34"
+      },
+      "discriminant": "reduced_year",
+      "rule": "ccnl/ortofrutticoli-agrumari:guaranteed_employment",
+      "calculation": "guaranteed_employment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "hardship_allowance_cold",
+      "institute": "hardship_allowance",
+      "variant": "cold",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 84"
+      },
+      "discriminant": "cold",
+      "rule": "ccnl/ortofrutticoli-agrumari:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "hardship_allowance_heat",
+      "institute": "hardship_allowance",
+      "variant": "heat",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 84"
+      },
+      "discriminant": "heat",
+      "rule": "ccnl/ortofrutticoli-agrumari:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "healthcare_fund_est",
+      "institute": "healthcare_fund",
+      "variant": "est",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 23"
+      },
+      "discriminant": "est",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.health_funds",
+      "calculation": "healthcare_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[ortofrutticoli-agrumari-4-funds4-paid4]"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "healthcare_fund_est_may_2027",
+      "institute": "healthcare_fund",
+      "variant": "est_may_2027",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 23 nota a verbale"
+      },
+      "discriminant": "est_may_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.health_funds",
+      "calculation": "healthcare_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "healthcare_fund_qu_as",
+      "institute": "healthcare_fund",
+      "variant": "qu_as",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 30"
+      },
+      "discriminant": "qu_as",
+      "rule": "ccnl/ortofrutticoli-agrumari:healthcare_fund",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "higher_duties_promotion",
+      "institute": "higher_duties",
+      "variant": "promotion",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 29"
+      },
+      "discriminant": "promotion",
+      "rule": "ccnl/ortofrutticoli-agrumari:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "higher_duties_quadri",
+      "institute": "higher_duties",
+      "variant": "quadri",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 30"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/ortofrutticoli-agrumari:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "liability_insurance_quadri",
+      "institute": "liability_insurance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 30"
+      },
+      "discriminant": "quadri",
+      "rule": "ccnl/ortofrutticoli-agrumari:liability_insurance",
+      "calculation": "liability_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "marriage_leave_seasonal",
+      "institute": "marriage_leave",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 67"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/ortofrutticoli-agrumari:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "maternity_leave_full_pay",
+      "institute": "maternity_leave",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 27"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/ortofrutticoli-agrumari:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "maternity_leave_statutory",
+      "institute": "maternity_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/ortofrutticoli-agrumari:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "merit_allowance_non_absorbable",
+      "institute": "merit_allowance",
+      "variant": "non_absorbable",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 74"
+      },
+      "discriminant": "non_absorbable",
+      "rule": "ccnl/ortofrutticoli-agrumari:merit_allowance",
+      "calculation": "merit_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "military_recall_pay_eligible",
+      "institute": "military_recall_pay",
+      "variant": "eligible",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 69"
+      },
+      "discriminant": "eligible",
+      "rule": "ccnl/ortofrutticoli-agrumari:military_recall_pay",
+      "calculation": "military_recall_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "night_work_shift",
+      "institute": "night_work",
+      "variant": "shift",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 48"
+      },
+      "discriminant": "shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "nursing_breaks_first_year",
+      "institute": "nursing_breaks",
+      "variant": "first_year",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "first_year",
+      "rule": "ccnl/ortofrutticoli-agrumari:nursing_breaks",
+      "calculation": "nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "overtime_holiday_night",
+      "institute": "overtime",
+      "variant": "holiday_night",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 50"
+      },
+      "discriminant": "holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "overtime_manager_exceptions",
+      "institute": "overtime",
+      "variant": "manager_exceptions",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 50"
+      },
+      "discriminant": "manager_exceptions",
+      "rule": "ccnl/ortofrutticoli-agrumari:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 50"
+      },
+      "discriminant": "weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "paid_leave_annual_66_hours",
+      "institute": "paid_leave",
+      "variant": "annual_66_hours",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 56"
+      },
+      "discriminant": "annual_66_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.leave_rules",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_permit_deadline.py::test_ortofrutticoli_pays_the_66_hours_at_the_deadline[False-period0-paid0]"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "paid_leave_seasonal",
+      "institute": "paid_leave",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 56"
+      },
+      "discriminant": "seasonal",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "parental_leave_parents",
+      "institute": "parental_leave",
+      "variant": "parents",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "parents",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "part_time_supplemental",
+      "institute": "part_time",
+      "variant": "supplemental",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 50-quater"
+      },
+      "discriminant": "supplemental",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "probation_apprentice",
+      "institute": "probation",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 41"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/ortofrutticoli-agrumari:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "probation_fixed_term",
+      "institute": "probation",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 38"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/ortofrutticoli-agrumari:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "probation_permanent",
+      "institute": "probation",
+      "variant": "permanent",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 38"
+      },
+      "discriminant": "permanent",
+      "rule": "ccnl/ortofrutticoli-agrumari:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "probation_seasonal",
+      "institute": "probation",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 38"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/ortofrutticoli-agrumari:probation",
+      "calculation": "probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "rehabilitation_leave_unpaid",
+      "institute": "rehabilitation_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 68"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/ortofrutticoli-agrumari:rehabilitation_leave",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "relocation_allowance_family",
+      "institute": "relocation_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 88"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/ortofrutticoli-agrumari:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "safety_leave_rls_hours",
+      "institute": "safety_leave",
+      "variant": "rls_hours",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 5 Art. 2"
+      },
+      "discriminant": "rls_hours",
+      "rule": "ccnl/ortofrutticoli-agrumari:safety_leave",
+      "calculation": "safety_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "seasonal_compensation_composite_3445",
+      "institute": "seasonal_compensation",
+      "variant": "composite_3445",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 72"
+      },
+      "discriminant": "composite_3445",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "calculation": "seasonal_compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_ortofrutticoli.py::test_a_seasonal_worker_is_paid_the_hours_and_the_indemnity"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 42"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "seniority_level_rates",
+      "institute": "seniority",
+      "variant": "level_rates",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 81"
+      },
+      "discriminant": "level_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "seniority_month_rounding",
+      "institute": "seniority",
+      "variant": "month_rounding",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 79"
+      },
+      "discriminant": "month_rounding",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.accrual_rule",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "seniority_permanent",
+      "institute": "seniority",
+      "variant": "permanent",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 81"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "seniority_reduced_year",
+      "institute": "seniority",
+      "variant": "reduced_year",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 71"
+      },
+      "discriminant": "reduced_year",
+      "rule": "ccnl/ortofrutticoli-agrumari:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "serious_illness_leave_family",
+      "institute": "serious_illness_leave",
+      "variant": "family",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 57"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/ortofrutticoli-agrumari:serious_illness_leave",
+      "calculation": "serious_illness_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "shared_leave_donated",
+      "institute": "shared_leave",
+      "variant": "donated",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 50-ter"
+      },
+      "discriminant": "donated",
+      "rule": "ccnl/ortofrutticoli-agrumari:shared_leave",
+      "calculation": "shared_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 43"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/ortofrutticoli-agrumari:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 25"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_ortofrutticoli_counts_the_year_from_the_first_episode"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/ortofrutticoli-agrumari:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "sickness_permanent",
+      "institute": "sickness",
+      "variant": "permanent",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 22"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_p1_sickness_texts.py::test_sick_pay_bands_from_the_texts[ortofrutticoli-agrumari-1-rates0-180]"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "study_leave_paid",
+      "institute": "study_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 60"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/ortofrutticoli-agrumari:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "study_leave_seasonal",
+      "institute": "study_leave",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 60"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/ortofrutticoli-agrumari:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "study_leave_unpaid",
+      "institute": "study_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 59"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/ortofrutticoli-agrumari:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "sunday_holiday_maternity_holidays",
+      "institute": "sunday_holiday",
+      "variant": "maternity_holidays",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "maternity_holidays",
+      "rule": "ccnl/ortofrutticoli-agrumari:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "sunday_holiday_seasonal",
+      "institute": "sunday_holiday",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 55"
+      },
+      "discriminant": "seasonal",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_ortofrutticoli.py::test_the_seasonal_worker_takes_no_sunday_holiday_quota"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 55"
+      },
+      "discriminant": "sunday_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[ortofrutticoli-agrumari-4]"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 54"
+      },
+      "discriminant": "sunday_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "supplementary_pension_fon_te",
+      "institute": "supplementary_pension",
+      "variant": "fon_te",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 16"
+      },
+      "discriminant": "fon_te",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.employer_funds",
+      "calculation": "supplementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 46"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_notice_conventional_seniority",
+      "institute": "termination_notice",
+      "variant": "conventional_seniority",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 80"
+      },
+      "discriminant": "conventional_seniority",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_notice_fixed_term",
+      "institute": "termination_notice",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 94"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_notice_level_seniority",
+      "institute": "termination_notice",
+      "variant": "level_seniority",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 94"
+      },
+      "discriminant": "level_seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-ortofrutticoli-agrumari-Q-120-90]"
+      ],
+      "remediation": "Recheck exact values and scope in the cited bundle path and test."
+    },
+    {
+      "id": "termination_notice_seasonal",
+      "institute": "termination_notice",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 94"
+      },
+      "discriminant": "seasonal",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.fixed_term_pay",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "termination_tfr_advance_70_percent",
+      "institute": "termination_tfr",
+      "variant": "advance_70_percent",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 96"
+      },
+      "discriminant": "advance_70_percent",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_exclusions_timing",
+      "institute": "termination_tfr",
+      "variant": "exclusions_timing",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 95"
+      },
+      "discriminant": "exclusions_timing",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_historical_1979",
+      "institute": "termination_tfr",
+      "variant": "historical_1979",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 95"
+      },
+      "discriminant": "historical_1979",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_home_advance_stages",
+      "institute": "termination_tfr",
+      "variant": "home_advance_stages",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 96"
+      },
+      "discriminant": "home_advance_stages",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_marriage",
+      "institute": "termination_tfr",
+      "variant": "marriage",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 92"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_military_recall",
+      "institute": "termination_tfr",
+      "variant": "military_recall",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 69"
+      },
+      "discriminant": "military_recall",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_parental_advance",
+      "institute": "termination_tfr",
+      "variant": "parental_advance",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 26"
+      },
+      "discriminant": "parental_advance",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_resignation",
+      "institute": "termination_tfr",
+      "variant": "resignation",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 92"
+      },
+      "discriminant": "resignation",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "termination_tfr_seasonal_740",
+      "institute": "termination_tfr",
+      "variant": "seasonal_740",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 72"
+      },
+      "discriminant": "seasonal_740",
+      "rule": "ccnl/ortofrutticoli-agrumari:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "thirteenth_month_maternity",
+      "institute": "thirteenth_month",
+      "variant": "maternity",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 77"
+      },
+      "discriminant": "maternity",
+      "rule": "ccnl/ortofrutticoli-agrumari:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 77"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "time_bank_individual",
+      "institute": "time_bank",
+      "variant": "individual",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 50-bis"
+      },
+      "discriminant": "individual",
+      "rule": "ccnl/ortofrutticoli-agrumari:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "training_leave_apprentice",
+      "institute": "training_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 44"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/ortofrutticoli-agrumari:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "travel_allowance_driver",
+      "institute": "travel_allowance",
+      "variant": "driver",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 88"
+      },
+      "discriminant": "driver",
+      "rule": "ccnl/ortofrutticoli-agrumari:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "travel_allowance_mission",
+      "institute": "travel_allowance",
+      "variant": "mission",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 88"
+      },
+      "discriminant": "mission",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "travel_reimbursement_remote_work",
+      "institute": "travel_reimbursement",
+      "variant": "remote_work",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 86"
+      },
+      "discriminant": "remote_work",
+      "rule": "ccnl/ortofrutticoli-agrumari:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 12"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/ortofrutticoli-agrumari:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "union_leave_assemblies",
+      "institute": "union_leave",
+      "variant": "assemblies",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 14"
+      },
+      "discriminant": "assemblies",
+      "rule": "ccnl/ortofrutticoli-agrumari:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "union_leave_national_leaders",
+      "institute": "union_leave",
+      "variant": "national_leaders",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 11"
+      },
+      "discriminant": "national_leaders",
+      "rule": "ccnl/ortofrutticoli-agrumari:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "union_leave_representatives",
+      "institute": "union_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 13"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/ortofrutticoli-agrumari:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "union_leave_rsu",
+      "institute": "union_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Allegato 4 Art. 7"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/ortofrutticoli-agrumari:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "unpaid_family_leave_two_years",
+      "institute": "unpaid_family_leave",
+      "variant": "two_years",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 58"
+      },
+      "discriminant": "two_years",
+      "rule": "ccnl/ortofrutticoli-agrumari:unpaid_family_leave",
+      "calculation": "unpaid_family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "work_suspension_employer",
+      "institute": "work_suspension",
+      "variant": "employer",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 53"
+      },
+      "discriminant": "employer",
+      "rule": "ccnl/ortofrutticoli-agrumari:work_suspension",
+      "calculation": "work_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "worker_category_level_seven_training",
+      "institute": "worker_category",
+      "variant": "level_seven_training",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 28"
+      },
+      "discriminant": "level_seven_training",
+      "rule": "ccnl/ortofrutticoli-agrumari:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "worker_category_levels",
+      "institute": "worker_category",
+      "variant": "levels",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 28"
+      },
+      "discriminant": "levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/ortofrutticoli-agrumari.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an exact test of the cited bundle values and all conditions."
+    },
+    {
+      "id": "worker_category_seasonal_six_super",
+      "institute": "worker_category",
+      "variant": "seasonal_six_super",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 28"
+      },
+      "discriminant": "seasonal_six_super",
+      "rule": "ccnl/ortofrutticoli-agrumari:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "working_hours_discontinuous",
+      "institute": "working_hours",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 49"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/ortofrutticoli-agrumari:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "working_hours_flexibility_credits",
+      "institute": "working_hours",
+      "variant": "flexibility_credits",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 52"
+      },
+      "discriminant": "flexibility_credits",
+      "rule": "ccnl/ortofrutticoli-agrumari:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "working_hours_standard",
+      "institute": "working_hours",
+      "variant": "standard",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 48"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/ortofrutticoli-agrumari:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 43"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/ortofrutticoli-agrumari:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "workplace_injury_fixed_term",
+      "institute": "workplace_injury",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 24"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/ortofrutticoli-agrumari:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    },
+    {
+      "id": "workplace_injury_permanent",
+      "institute": "workplace_injury",
+      "variant": "permanent",
+      "source": {
+        "document_id": "cnel-h341-2024",
+        "section": "Art. 24"
+      },
+      "discriminant": "permanent",
+      "rule": "ccnl/ortofrutticoli-agrumari:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+    }
+  ]
 }
