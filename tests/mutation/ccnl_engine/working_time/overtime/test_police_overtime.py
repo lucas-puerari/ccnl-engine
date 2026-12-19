@@ -25,6 +25,7 @@ from ccnl_engine.working_time.overtime.policies import (
 _POLICE = load_ccnl("forze-polizia-ordinamento-civile")
 
 
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 @pytest.mark.parametrize(
     ("level", "day", "kind", "amount"),
     [

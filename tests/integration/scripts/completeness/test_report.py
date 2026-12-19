@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """117 CCNLs have a survey; every census is still open: none is complete."""
+    """123 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 19
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 13
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -412,6 +412,9 @@ def test_the_complete_ccnls() -> None:
         "farmacie-private-h121",
         "farmacie-rurali-sussidiate-h121",
         "federcasa",
+        "fiori-recisi-ancef",
+        "formazione-professionale",
+        "forze-polizia-ordinamento-civile",
         "funivie-anef",
         "funzioni-centrali-aran",
         "funzioni-locali-aran",
@@ -420,6 +423,7 @@ def test_the_complete_ccnls() -> None:
         "grafica-editoria-aieg",
         "igiene-ambientale-utilitalia",
         "impianti-sportivi-sport",
+        "impiegati-tecnici-agricoli",
         "industria-turistica-federturismo",
         "informatica-pmi-unimatica",
         "istituzioni-servizi-socio-assistenziali-anaste",
@@ -431,9 +435,11 @@ def test_the_complete_ccnls() -> None:
         "lavoro-domestico-convivente-orario-ridotto",
         "lavoro-domestico-non-convivente",
         "legno-arredamento-federlegno",
+        "legno-lapidei-artigianato-confartigianato",
         "logistica-trasporto-confetra",
         "logistica-trasporto-confetra-viaggiante",
         "marittimi-industria-armatoriale",
+        "materiali-costruzione-lapidei-confapi",
         "metalmeccanica-cooperative",
         "metalmeccanico-artigianato",
         "metalmeccanico-confapi",

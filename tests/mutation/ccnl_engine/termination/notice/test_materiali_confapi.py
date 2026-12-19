@@ -20,6 +20,7 @@ _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _INTER = frozenset({"intermedio"})
 
 
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 @pytest.mark.parametrize(
     ("level", "category", "roles", "cause", "months", "expected"),
     [

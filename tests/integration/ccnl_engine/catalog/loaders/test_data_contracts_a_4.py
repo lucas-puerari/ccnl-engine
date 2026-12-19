@@ -17,6 +17,7 @@ from ccnl_engine.apprenticeship.models import (
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
+@pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 class TestLoadLegnoLapideiArtigianatoConfartigianato:
     """Tests for CCNL Area Legno-Lapidei Artigianato (CNEL F060)."""
 
@@ -511,6 +512,7 @@ class TestLoadOrafiArgentieriIndustriaFederorafi:
         assert track.periods[2].months_until is None
 
 
+@pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 def test_lapidei_tables_and_seniority() -> None:
     """15 March 2024 tables, level 5; Art. 45 bis scatti before and from 2025."""
     ccnl = load_ccnl("legno-lapidei-artigianato-confartigianato")

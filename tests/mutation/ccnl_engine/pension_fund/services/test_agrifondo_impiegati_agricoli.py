@@ -100,6 +100,7 @@ def _inputs(result: PeriodResult) -> dict[str, object]:
     return {"reason": decision.reason_code, **decision.inputs}
 
 
+@pytest.mark.census("impiegati-tecnici-agricoli")
 def test_ten_euros_without_enrolment() -> None:
     """Not enrolled: the 10.00 of the nota a verbale, 1.00 of solidarity."""
     result = _january(NoPensionFund())
@@ -110,6 +111,7 @@ def test_ten_euros_without_enrolment() -> None:
     assert _PARTIAL not in {lim.id for lim in result.assurance.limitations}
 
 
+@pytest.mark.census("impiegati-tecnici-agricoli")
 def test_enrolled_pays_the_rates_and_the_ten_euros() -> None:
     """1217.23 x 1.2% = 14.61 each side; the employer adds 10.00: 24.61."""
     result = _january(
@@ -137,6 +139,7 @@ def test_the_assistance_contribution_is_split_in_half() -> None:
     assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("50.86")
 
 
+@pytest.mark.census("impiegati-tecnici-agricoli")
 @pytest.mark.parametrize(
     ("month", "employer", "worker"),
     [
