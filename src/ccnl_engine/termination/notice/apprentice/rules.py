@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.termination.notice.models import NoticeBand
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import period_of
 

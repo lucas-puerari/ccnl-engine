@@ -14,9 +14,10 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import covers
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
+from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.termination.notice.rules import notice_period
 from ccnl_engine.termination.notice.selection import _band as _band_of
 from ccnl_engine.termination.notice.services import NoticeTerms
@@ -414,7 +415,7 @@ def test_a_calendar_notice_keeps_calendar_days() -> None:
         ("4", WorkerCategory.OPERAIO, frozenset(), 30, (0, 28)),
         ("3", WorkerCategory.OPERAIO, frozenset(), 130, (0, 28)),
         ("6", WorkerCategory.IMPIEGATO, frozenset(), 70, (3, 0)),
-        ("4", WorkerCategory.IMPIEGATO, frozenset(), 130, (3, 15)),
+        ("4", WorkerCategory.IMPIEGATO, frozenset(), 130, (2, 15)),
         ("4", WorkerCategory.IMPIEGATO, frozenset({"intermedio"}), 130, (2, 15)),
     ],
 )
@@ -432,7 +433,9 @@ def test_the_pelletteria_notice(
     band = work.notice.band(level, _D, service, category, roles=roles)
     assert band is not None
     assert (band.months, band.days) == term
-    assert work.notice.band("6", _R, service, WorkerCategory.IMPIEGATO) is None
+    resigned = work.notice.band("6", _R, 70, WorkerCategory.IMPIEGATO)
+    assert resigned is not None
+    assert (resigned.months, resigned.days) == (1, 15)
 
 
 def test_the_start_applies_from_its_day() -> None:

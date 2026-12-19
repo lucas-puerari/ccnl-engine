@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.band.models import NoticeBand
 
 __all__ = ["applies", "covers", "fits", "in_force"]
 
