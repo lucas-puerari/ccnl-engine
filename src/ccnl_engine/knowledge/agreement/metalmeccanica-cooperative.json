@@ -293,6 +293,52 @@
         "findings": [
           "The cited 2025 coordinated text is relied on for the 2025 renewal."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-travel-quotas",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The forfait trasferta quotas of art. 7 lett. B from June 2025 and June 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.quotas"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          },
+          {
+            "url": "https://www.fiom-cgil.it/attachments/article/13099/verbale-di-incontro-23-giugno-2026-ipca-2025-cooperative-metalmeccaniche.pdf",
+            "sha256": "6a971bac9737318d0de22909dbde81c66caf9efe6f1d113d273cade26885cd1a"
+          }
+        ],
+        "findings": [
+          "The quotas stopped at June 2024 (49.68 / 12.89 / 23.90). The CCNL of 22 July 2025 (p. 41) sets 50.67 / 13.15 / 24.38 from 1 June 2025; the verbale of 23 June 2026 (p. 2) sets 51.68 / 13.40 / 24.86 from 1 June 2026. The verbale restates the 2025 meal and overnight as 13.14 and 24.37: the signed CCNL values are kept."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-leave-seniority",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The ferie of art. 10 of the CCNL of 22 July 2025 (p. 103).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "Every worker had 20 days from a secondary page. Art. 10 adds 1 day after 5 years of service, 2 after 16 and 5 after 22: 21, 22 and 25 days on a five-day week."
+        ]
       }
     ]
   },
@@ -2016,7 +2062,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "0c66192eeac383b96253c895ec171bfd2cbd285190689424a336b341f9904f48",
+    "source_hash": "37d4e54878a8284d0e28913d7862b85b0d9adebbe7bbb7ad6313826dbe1c6512",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2803,24 +2849,44 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
+        },
+        {
+          "service_months_min": 60,
+          "annual_days": "21"
+        },
+        {
+          "service_months_min": 192,
+          "annual_days": "22"
+        },
+        {
+          "service_months_min": 264,
+          "annual_days": "25"
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-metalmeccanica-cooperative-2024",
-            "title": "CCNL Metalmeccanica Cooperative (Legacooproduzione) 2024-2028",
-            "kind": "tabella_retributiva",
-            "url": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/"
+            "document_id": "cnel-242519",
+            "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
           },
-          "section": "Art. ferie — 20 giorni lavorativi (4 settimane)"
+          "page": "103",
+          "section": "Disciplina generale, Sezione terza, Art. 10 - Ferie",
+          "quote": "I lavoratori maturano per ogni anno di servizio un periodo di ferie retribuito pari a 4 settimane. Salvo quanto previsto dalla successiva Norma transitoria 1, i lavoratori che maturano un’anzianità di servizio hanno diritto a un giorno di ferie aggiuntivo per i lavoratori con più di 5 anni di anzianità, un ulteriore giorno di ferie aggiuntivo - 2 complessivi - per i lavoratori con più di 16 anni di anzianità, tre ulteriori giorni di ferie aggiuntivi - 5 complessivi - per i lavoratori con più di 22 anni di anzianità rispetto alla misura di cui al comma precedente."
         },
+        "transformation": "Days of a five-day week: 20, 21 from 5 years of service, 22 from 16, 25 from 22. Norma transitoria 1 (p. 104) counts the seniority of the workers in force on 31 December 2007 under the Disciplina speciale, Parte prima, from 1 January 2008: a historical case the caller states through the seniority date (general criterion of 2026-12-06 on rare cases).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-11-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2025-07-22",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-metalcoop-leave-seniority"
         }
       }
     },
@@ -2956,8 +3022,18 @@
             },
             {
               "valid_from": "2024-06-01",
-              "valid_until": null,
+              "valid_until": "2025-06-01",
               "value": "49.68"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "50.67"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "51.68"
             }
           ]
         },
@@ -2970,8 +3046,18 @@
             },
             {
               "valid_from": "2024-06-01",
-              "valid_until": null,
+              "valid_until": "2025-06-01",
               "value": "12.89"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "13.15"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "13.40"
             }
           ]
         },
@@ -2984,8 +3070,18 @@
             },
             {
               "valid_from": "2024-06-01",
-              "valid_until": null,
+              "valid_until": "2025-06-01",
               "value": "23.90"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "24.38"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "24.86"
             }
           ]
         },
@@ -3020,26 +3116,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
-            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
-            "kind": "associazione",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
-            "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+            "document_id": "cnel-242519",
+            "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
           },
-          "page": "43",
+          "page": "41",
           "section": "Art. 7, Sezione quarta, Titolo I, lett. B",
-          "quote": "B) In alternativa al rimborso delle spese come sopra specificato, è possibile sostituire, anche in modo parziale, il rimborso con un'indennità di trasferta forfettaria per ciascun pasto, meridiano o serale e per il pernottamento i cui importi sono pari a: Misura Dal 1/0612023 Dal I/06/2024 deff'i11de1111ità Trasfc11a intera 49,68 46,47 Quota per il pasto 12,89 12,41 meridiano o serale Q11C1la per ii 23,90 21,65 pcmotlamcnto"
+          "quote": "Misura dell’indennità Dal 1/06/2024 Dal 1/06/2025 Trasferta intera 49,68 50,67 Quota per il pasto meridiano o serale 12,89 13,15 Quota per il pernottamento 23,90 24,38"
         },
-        "transformation": "The forfait quotas of the trasferta (art. 7 lett. B), in place of the refund of the costs, from 1 June 2023 and 1 June 2024; outside every institute, so outside the TFR. The 10% more in high mountains or underground is not modelled: the caller states it as daily_amount.",
+        "transformation": "The forfait quotas of the trasferta (art. 7 lett. B), in place of the refund of the costs: from 1 June 2023 46.47 / 12.41 / 21.65 (testo coordinato 2025, p. 43), from 1 June 2024 49.68 / 12.89 / 23.90, from 1 June 2025 50.67 / 13.15 / 24.38 (CCNL 2025, p. 41), from 1 June 2026 51.68 / 13.40 / 24.86 (verbale of 23 June 2026, p. 2, https://www.fiom-cgil.it/attachments/article/13099/verbale-di-incontro-23-giugno-2026-ipca-2025-cooperative-metalmeccaniche.pdf, sha256 6a971bac9737318d0de22909dbde81c66caf9efe6f1d113d273cade26885cd1a). The verbale restates the 2025 meal and overnight quotas as 13.14 and 24.37; the signed CCNL's 13.15 and 24.38 are kept (worker-favourable reading). Outside every institute, so outside the TFR. The 10% more in high mountains or underground is not modelled: the caller states it as daily_amount.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-19T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+          "review_id": "2026-12-19-ai-metalcoop-travel-quotas"
         }
       }
     },
