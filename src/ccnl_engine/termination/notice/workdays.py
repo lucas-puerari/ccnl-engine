@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.band.models import NoticeBand
 
 __all__ = ["band_months", "period_months", "period_of"]
 

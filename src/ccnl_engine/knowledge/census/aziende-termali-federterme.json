@@ -1078,14 +1078,19 @@
       "variant": "parental_accrual",
       "source": {
         "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
-        "section": "Art. 10 VI"
+        "section": "Art. 10 VI; art. 37 IV-V"
       },
       "discriminant": "parental leave accrual; fourteenth only from 2027-12-01",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.parental_leave_accrual",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental leave accrual; fourteenth only from 2027-12-01; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_parental_extra_months_text.py::test_a_parental_leave_accrues_the_14th_from_december_2027[before-december-2027]",
+        "tests/knowledge/ccnl_engine/absence/test_termali_parental_extra_months_text.py::test_a_parental_leave_accrues_the_14th_from_december_2027[after]",
+        "tests/knowledge/ccnl_engine/absence/test_termali_parental_extra_months_text.py::test_a_maternity_leave_keeps_both_extra_months",
+        "tests/knowledge/ccnl_engine/absence/test_termali_parental_extra_months_text.py::test_the_bundle_states_the_day"
+      ],
+      "remediation": "Recheck art. 37 V at the next renewal."
     },
     {
       "id": "training_leave_ecm",

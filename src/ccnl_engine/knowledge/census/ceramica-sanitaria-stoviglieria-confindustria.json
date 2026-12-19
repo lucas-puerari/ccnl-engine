@@ -1346,9 +1346,12 @@
       "discriminant": "comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No collected exact test for this CCNL and clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_the_comporto_by_seniority_over_36_months",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_hospital_stays_up_to_60_days"
+      ],
+      "remediation": "Recheck art. 37 at the next renewal; the comporto of a vertical part-timer (Parte V) is a separate row."
     },
     {
       "id": "sickness_hospital_extension",
@@ -1389,11 +1392,16 @@
         "section": "Art. 37 amended 2024"
       },
       "discriminant": "salvavita_2024",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_therapy_days_up_to_the_whole_comporto[8-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_therapy_days_up_to_the_whole_comporto[12-months]",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_the_stays_and_the_therapies_of_a_serious_illness_add_up",
+        "tests/knowledge/ccnl_engine/sickness/test_ceramica_sanitaria_comporto_exclusions_text.py::test_the_therapy_days_of_an_illness_that_is_not_serious_count"
+      ],
+      "remediation": "The caller states the illness (SicknessEpisode.serious_illness) and the therapy days (excluded_comporto_days); the 50% of the 2014 text before 22 July 2024 is not modelled."
     },
     {
       "id": "sunday_holiday_coincident_sunday",

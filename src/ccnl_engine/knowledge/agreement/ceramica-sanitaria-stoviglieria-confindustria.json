@@ -86,7 +86,7 @@
       },
       {
         "kind": "info",
-        "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 37 (CNEL 2014, scanned), PDF p. 60, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154): '1) 8 mesi per anzianità di servizio fino a 3 anni compiuti; 2) 10 mesi per anzianità di servizio oltre i 3 e fino a 6 anni compiuti; 3) 12 mesi per anzianità di servizio oltre i 6 anni compiuti. [...] In caso di più assenze i periodi di conservazione del posto suindicati si intendono riferiti ad un arco temporale pari a 36 mesi.' Modelled as sickness_rules.comporto_windows; 8, 10 and 12 months as 243, 304 and 365 days (x 365/12); the 'arco temporale' read as the 36 months before the day; the hospital stays (up to 60 days) and the life-saving therapy days (up to half the comporto) left out of the count are not modelled."
+        "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 37 (CNEL 2014, scanned), PDF p. 60, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154): '1) 8 mesi per anzianità di servizio fino a 3 anni compiuti; 2) 10 mesi per anzianità di servizio oltre i 3 e fino a 6 anni compiuti; 3) 12 mesi per anzianità di servizio oltre i 6 anni compiuti. [...] In caso di più assenze i periodi di conservazione del posto suindicati si intendono riferiti ad un arco temporale pari a 36 mesi.' Modelled as sickness_rules.comporto_windows; 8, 10 and 12 months as 243, 304 and 365 days (x 365/12); the 'arco temporale' read as the 36 months before the day. Left out of the count (comporto_windows[].exclusions): 'a) [...] i periodi di ricovero ospedaliero fino ad un massimo di 60 giorni complessivi di calendario', hospital_max_days 60 over the window, the stays of a serious illness included; 'b) [...] per i lavoratori affetti da patologie oncologiche, Sclerosi Laterale Amiotrofica (SLA), Parkinson e Alzheimer i giorni di assenza per malattia, anche non continuativi, richiesti per terapie salvavita, certificati dalla struttura pubblica o convenzionata, fino ad un massimo di periodo pari al 100% del periodo di comporto spettante' (renewal of 22 July 2024, p. 4, https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf, sha256 b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d), serious_max_days equal to the comporto of the band (243, 304, 365): the caller states the illness as SicknessEpisode.serious_illness and the therapy days as excluded_comporto_days. The 50% of the 2014 text, in force before 22 July 2024, is not modelled."
       },
       {
         "kind": "info",
@@ -4412,7 +4412,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "032ff4a8d5229c2aafb5bba4477d31892b7145f72ab7e30be77594949e4c5f2c",
+    "source_hash": "d2ac525e0fc9776d2293de02f5c584ef70c335535aec639a8bee61ebf8044ad5",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5168,17 +5168,32 @@
         {
           "seniority_months_from": 0,
           "window_months": 36,
-          "comporto_days": 243
+          "comporto_days": 243,
+          "exclusions": {
+            "hospital_max_days": 60,
+            "serious_max_days": 243,
+            "serious_stays_apart": true
+          }
         },
         {
           "seniority_months_from": 36,
           "window_months": 36,
-          "comporto_days": 304
+          "comporto_days": 304,
+          "exclusions": {
+            "hospital_max_days": 60,
+            "serious_max_days": 304,
+            "serious_stays_apart": true
+          }
         },
         {
           "seniority_months_from": 72,
           "window_months": 36,
-          "comporto_days": 365
+          "comporto_days": 365,
+          "exclusions": {
+            "hospital_max_days": 60,
+            "serious_max_days": 365,
+            "serious_stays_apart": true
+          }
         }
       ]
     },
@@ -6110,6 +6125,31 @@
         ],
         "findings": [
           "Neither fund was in the bundle and the ferie were 20 at every seniority from an unsigned web page. The renewal of 2016 (signed ipotesi febcf735, definitive extract 9245068f) sets Foncer at 1.7% then 1.8% from July 2019 plus 0.2% for Capitolo VII, FASIE 140 + 140 a year for the workers who join, and the ferie of Capitolo VII at 4 weeks up to 10 years, 5 beyond."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-ceramica-sanitaria-comporto-exclusions",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 37 of the CCNL of 28 July 2014 (PDF p. 60) and its letter b) as amended by the renewal of 22 July 2024 (p. 4): what the comporto count leaves out.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.comporto_windows"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+            "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d"
+          }
+        ],
+        "findings": [
+          "The comporto counted every sick day: the hospital stays up to 60 days and the life-saving therapy days of a serious illness up to the comporto of the band are now left out."
         ]
       },
       {
