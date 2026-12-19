@@ -221,11 +221,21 @@
         "section": "Art. 172, Tabella A"
       },
       "discriminant": "national_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[*].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels.base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify every grade and 2026/2027 tranche with collected tests. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[QDIR]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[Q]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[1]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[2]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[3S]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[3]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[4]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[5]",
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_table_a_every_tranche[6]"
+      ],
+      "remediation": "Recheck against the next renewal's tables."
     },
     {
       "id": "base_salary_quadri_direzione_function",
@@ -236,11 +246,13 @@
         "section": "Art. 11"
       },
       "discriminant": "quadri_direzione_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[QDIR].fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels.fixed_allowances",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check QDIR function allowance EUR 296 from Sept 2026, EUR 306 from Sept 2027, collect test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_quadri_function_allowance[QDIR]"
+      ],
+      "remediation": "Recheck against the next renewal's tables."
     },
     {
       "id": "base_salary_quadri_function",
@@ -251,11 +263,13 @@
         "section": "Art. 11"
       },
       "discriminant": "quadri_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels[Q].fixed_allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#levels.fixed_allowances",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check Q allowance EUR 258 from Sept 2026, EUR 266 from Sept 2027, collect test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_ced_table_a_text.py::test_quadri_function_allowance[Q]"
+      ],
+      "remediation": "Recheck against the next renewal's tables."
     },
     {
       "id": "bonus_pdr_agency_workers",
