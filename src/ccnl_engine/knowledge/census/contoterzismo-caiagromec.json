@@ -1,5 +1,900 @@
 {
   "schema_version": 1,
   "ccnl_id": "contoterzismo-caiagromec",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_weekly_five_six",
+      "institute": "annual_leave",
+      "variant": "weekly_five_six",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 14"
+      },
+      "discriminant": "weekly_five_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.leave_rules; test 26 days/six-day and 22/five-day."
+    },
+    {
+      "id": "apprentice_pay_national_underclassification",
+      "institute": "apprentice_pay",
+      "variant": "national_underclassification",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 40"
+      },
+      "discriminant": "national_underclassification",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement two/one/zero level stage progression."
+    },
+    {
+      "id": "apprentice_pay_territorial_percentage",
+      "institute": "apprentice_pay",
+      "variant": "territorial_percentage",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 40"
+      },
+      "discriminant": "territorial_percentage",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "apprentice_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement territorial percentage option with first-stage >=70%."
+    },
+    {
+      "id": "base_salary_daily_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "daily_hourly_divisor",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 19"
+      },
+      "discriminant": "daily_hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.hourly_divisor,work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Loader test checks 169 alone; add exact-CCNL pay calculation tests for monthly/169 hourly and monthly/26 daily rates."
+    },
+    {
+      "id": "base_salary_national_levels",
+      "institute": "base_salary",
+      "variant": "national_levels",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Allegato 1"
+      },
+      "discriminant": "national_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "levels[*].base_salary.periods; test every level/tranche."
+    },
+    {
+      "id": "base_salary_seasonal_agricultural",
+      "institute": "base_salary",
+      "variant": "seasonal_agricultural",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Allegato 1"
+      },
+      "discriminant": "seasonal_agricultural",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agricultural seasonal hourly floors by level/date."
+    },
+    {
+      "id": "base_salary_without_territorial_contract",
+      "institute": "base_salary",
+      "variant": "without_territorial_contract",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 2"
+      },
+      "discriminant": "without_territorial_contract",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add EUR 20/month without territorial contract; bundle floors use CON C.I.T."
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 15"
+      },
+      "discriminant": "three_days",
+      "rule": "ccnl/contoterzismo-caiagromec:bereavement_leave",
+      "calculation": "bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay three working days for family or cohabitant bereavement."
+    },
+    {
+      "id": "care_leave_annual_twenty_four_hours",
+      "institute": "care_leave",
+      "variant": "annual_twenty_four_hours",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 15 bis"
+      },
+      "discriminant": "annual_twenty_four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "care_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24 paid hours yearly for qualifying parent or child care."
+    },
+    {
+      "id": "cisoa_supplement_agricultural",
+      "institute": "cisoa_supplement",
+      "variant": "agricultural",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 10bis"
+      },
+      "discriminant": "agricultural",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "cisoa_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate 10% of February 1 daily contractual pay."
+    },
+    {
+      "id": "contract_assistance_daily_shared",
+      "institute": "contract_assistance",
+      "variant": "daily_shared",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 42"
+      },
+      "discriminant": "daily_shared",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "contract_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct and accrue 0.25% daily remuneration per worked day for both sides."
+    },
+    {
+      "id": "fourteenth_month_permanent",
+      "institute": "fourteenth_month",
+      "variant": "permanent",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 20"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.additional_months,parameters.accrual_rule",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "parameters.additional_months; test June instalment."
+    },
+    {
+      "id": "hardship_allowance_territorial_legacy",
+      "institute": "hardship_allowance",
+      "variant": "territorial_legacy",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 23"
+      },
+      "discriminant": "territorial_legacy",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire territorial rules and CCNL 2000–2003 art. 26 grandfathered values."
+    },
+    {
+      "id": "harmful_work_break_twenty_minutes_hour",
+      "institute": "harmful_work_break",
+      "variant": "twenty_minutes_hour",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 22"
+      },
+      "discriminant": "twenty_minutes_hour",
+      "rule": "ccnl/contoterzismo-caiagromec:harmful_work_break",
+      "calculation": "harmful_work_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 20 paid rest minutes for each hazardous-work hour."
+    },
+    {
+      "id": "higher_duties_temporary_and_promotion",
+      "institute": "higher_duties",
+      "variant": "temporary_and_promotion",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 9"
+      },
+      "discriminant": "temporary_and_promotion",
+      "rule": "ccnl/contoterzismo-caiagromec:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher rate immediately during higher duties; promotion after category-specific thresholds."
+    },
+    {
+      "id": "holiday_pay_paid_nonworking_and_working",
+      "institute": "holiday_pay",
+      "variant": "paid_nonworking_and_working",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 13"
+      },
+      "discriminant": "paid_nonworking_and_working",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_1],work_rules.sunday_holidays",
+      "calculation": "holiday_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine reads the 40% festive second pay and Sunday-coincident holiday daily divisor 26; add exact-CCNL tests for worked and nonworked holidays, including ordinary midweek holiday pay (not explicitly represented by sunday_holidays)."
+    },
+    {
+      "id": "holiday_pay_suppressed_four",
+      "institute": "holiday_pay",
+      "variant": "suppressed_four",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 13"
+      },
+      "discriminant": "suppressed_four",
+      "rule": "ccnl/contoterzismo-caiagromec:holiday_pay",
+      "calculation": "holiday_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add ordinary daily pay on four suppressed holidays worked, or agreed paid rest."
+    },
+    {
+      "id": "marriage_leave_permanent_fixed_term",
+      "institute": "marriage_leave",
+      "variant": "permanent_fixed_term",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 16"
+      },
+      "discriminant": "permanent_fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 calendar days permanent and 10 days fixed-term."
+    },
+    {
+      "id": "maternity_five_months_full_pay",
+      "institute": "maternity",
+      "variant": "five_months_full_pay",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 32"
+      },
+      "discriminant": "five_months_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance and top up maternity wages for five months."
+    },
+    {
+      "id": "night_work_festive",
+      "institute": "night_work",
+      "variant": "festive",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "festive",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_3]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.time_supplements; collect 60% test."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.time_supplements; collect 40% test."
+    },
+    {
+      "id": "overtime_banked_time",
+      "institute": "overtime",
+      "variant": "banked_time",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 10"
+      },
+      "discriminant": "banked_time",
+      "rule": "ccnl/contoterzismo-caiagromec:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay overtime premium immediately and ordinary wage for banked hours not used within 18 months."
+    },
+    {
+      "id": "overtime_festive",
+      "institute": "overtime",
+      "variant": "festive",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "festive",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.time_supplements; collect 50% test."
+    },
+    {
+      "id": "overtime_ordinary",
+      "institute": "overtime",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.time_supplements.overtime_bands[OT_DIURNO].rate is 20%, contradicting signed Art. 11's 29%; correct the bundle and add an exact-CCNL 29% overtime payment test. Do not treat the current 20% computation as correct."
+    },
+    {
+      "id": "parental_leave_one_month_full_topup",
+      "institute": "parental_leave",
+      "variant": "one_month_full_topup",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 32"
+      },
+      "discriminant": "one_month_full_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up optional parental leave to 100% for one month."
+    },
+    {
+      "id": "part_time_elastic_changed_schedule",
+      "institute": "part_time_elastic",
+      "variant": "changed_schedule",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 41"
+      },
+      "discriminant": "changed_schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "part_time_elastic",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% of actual hourly rate on changed schedule."
+    },
+    {
+      "id": "part_time_supplement_ordinary",
+      "institute": "part_time_supplement",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 41"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "part_time_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 27% supplement, 40% festive/night, 60% combined and 50% emergency."
+    },
+    {
+      "id": "paternity_leave_two_days_birth_adoption",
+      "institute": "paternity_leave",
+      "variant": "two_days_birth_adoption",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 15"
+      },
+      "discriminant": "two_days_birth_adoption",
+      "rule": "ccnl/contoterzismo-caiagromec:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay two days for birth, adoption or fostering."
+    },
+    {
+      "id": "safety_representative_leave_company_size",
+      "institute": "safety_representative_leave",
+      "variant": "company_size",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Allegato 2"
+      },
+      "discriminant": "company_size",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "safety_representative_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 25 hours/year up to 1350 annual workdays; 30 above."
+    },
+    {
+      "id": "screen_break_paid_ten_minutes",
+      "institute": "screen_break",
+      "variant": "paid_ten_minutes",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Allegato 2"
+      },
+      "discriminant": "paid_ten_minutes",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "screen_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid screen breaks for >=4 hours/day screen work."
+    },
+    {
+      "id": "seniority_continuity",
+      "institute": "seniority",
+      "variant": "continuity",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 20 bis"
+      },
+      "discriminant": "continuity",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#levels[*].fixed_allowances[PREMIO_CONTINUITA_5YR/10YR/15YR]",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Annual EUR 50/150/180 with 60/120/180-month thresholds are fixed allowances (not parameters.seniority_increments, whose maximum_count=0). Loader test checks thresholds only; add exact-CCNL payment tests for thresholds, September/monthly choice and territorial offset (not encoded)."
+    },
+    {
+      "id": "sickness_impiegati",
+      "institute": "sickness",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 27"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.sickness_rules_by_category; test seniority bands."
+    },
+    {
+      "id": "sickness_operai_carence",
+      "institute": "sickness",
+      "variant": "operai_carence",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 27"
+      },
+      "discriminant": "operai_carence",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.sickness_rules_by_category; test first three days."
+    },
+    {
+      "id": "sickness_operai_topup",
+      "institute": "sickness",
+      "variant": "operai_topup",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 27"
+      },
+      "discriminant": "operai_topup",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.sickness_rules_by_category; test INPS top-up."
+    },
+    {
+      "id": "sunday_holiday_festive",
+      "institute": "sunday_holiday",
+      "variant": "festive",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 11"
+      },
+      "discriminant": "festive",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "work_rules.time_supplements; collect 40% test."
+    },
+    {
+      "id": "supplementary_pension_alifond",
+      "institute": "supplementary_pension",
+      "variant": "alifond",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 21"
+      },
+      "discriminant": "alifond",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement optional employer/employee 1% on TFR base and TFR allocation by cohort."
+    },
+    {
+      "id": "termination_notice_death_just_cause",
+      "institute": "termination_notice",
+      "variant": "death_just_cause",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "death_just_cause",
+      "rule": "ccnl/contoterzismo-caiagromec:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer notice indemnity on death or justified immediate resignation."
+    },
+    {
+      "id": "termination_notice_fixed_term_impiegati",
+      "institute": "termination_notice",
+      "variant": "fixed_term_impiegati",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "fixed_term_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement twenty working days for fixed-term impiegati."
+    },
+    {
+      "id": "termination_notice_fixed_term_operai",
+      "institute": "termination_notice",
+      "variant": "fixed_term_operai",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "fixed_term_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement five/eight working days for fixed-term operai."
+    },
+    {
+      "id": "termination_notice_permanent_impiegati",
+      "institute": "termination_notice",
+      "variant": "permanent_impiegati",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "permanent_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]"
+      ],
+      "remediation": "work_rules.notice; impiegato level-four test; remaining bands untested."
+    },
+    {
+      "id": "termination_notice_permanent_operai",
+      "institute": "termination_notice",
+      "variant": "permanent_operai",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 38"
+      },
+      "discriminant": "permanent_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]"
+      ],
+      "remediation": "work_rules.notice; operaio level-four collected test."
+    },
+    {
+      "id": "termination_tfr_advance_construction_stages",
+      "institute": "termination_tfr",
+      "variant": "advance_construction_stages",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 35"
+      },
+      "discriminant": "advance_construction_stages",
+      "rule": "ccnl/contoterzismo-caiagromec:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Disburse approved TFR home-construction advances in 40/30/30 instalments."
+    },
+    {
+      "id": "termination_tfr_fixed_term",
+      "institute": "termination_tfr",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 19"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 9% of national/territorial remuneration excluding third element."
+    },
+    {
+      "id": "tfr_advance_seventy_percent",
+      "institute": "tfr_advance",
+      "variant": "seventy_percent",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 35"
+      },
+      "discriminant": "seventy_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "tfr_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eight-year eligibility, 70%-of-TFR ceiling and eligible reasons."
+    },
+    {
+      "id": "third_element_fixed_term_operai",
+      "institute": "third_element",
+      "variant": "fixed_term_operai",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 19"
+      },
+      "discriminant": "fixed_term_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "third_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30.44% on national plus territorial pay."
+    },
+    {
+      "id": "thirteenth_month_permanent",
+      "institute": "thirteenth_month",
+      "variant": "permanent",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 20"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#parameters.additional_months,parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "parameters.additional_months; test December instalment."
+    },
+    {
+      "id": "training_leave_annual_twelve_hours",
+      "institute": "training_leave",
+      "variant": "annual_twelve_hours",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 10"
+      },
+      "discriminant": "annual_twelve_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12 hours annual training leave."
+    },
+    {
+      "id": "training_leave_three_year_two_hundred_hours",
+      "institute": "training_leave",
+      "variant": "three_year_two_hundred_hours",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 29"
+      },
+      "discriminant": "three_year_two_hundred_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 200 hours/three years and 150 hours/year training leave."
+    },
+    {
+      "id": "transport_reimbursement_own_vehicle",
+      "institute": "transport_reimbursement",
+      "variant": "own_vehicle",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 24"
+      },
+      "discriminant": "own_vehicle",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "transport_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1/5 fuel price times kilometres."
+    },
+    {
+      "id": "travel_allowance_distance_bands",
+      "institute": "travel_allowance",
+      "variant": "distance_bands",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 25"
+      },
+      "discriminant": "distance_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[5-16.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-28.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[31-38.00]",
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[51-44.00]"
+      ],
+      "remediation": "work_rules.travel_allowance: 16/28/38/44; collected band boundary tests."
+    },
+    {
+      "id": "travel_reimbursement_documented",
+      "institute": "travel_reimbursement",
+      "variant": "documented",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 25"
+      },
+      "discriminant": "documented",
+      "rule": "ccnl/contoterzismo-caiagromec:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented food/lodging/travel expenses in same month."
+    },
+    {
+      "id": "travel_time_machine_driver",
+      "institute": "travel_time",
+      "variant": "machine_driver",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 25"
+      },
+      "discriminant": "machine_driver",
+      "rule": "ccnl/contoterzismo-caiagromec:travel_time",
+      "calculation": "travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include machinery driving between employer and field in worked hours; overtime on excess."
+    },
+    {
+      "id": "union_assembly_leave_ten_hours",
+      "institute": "union_assembly_leave",
+      "variant": "ten_hours",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 5"
+      },
+      "discriminant": "ten_hours",
+      "rule": "ccnl/contoterzismo-caiagromec:union_assembly_leave",
+      "calculation": "union_assembly_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to ten annual assembly hours under employer-size conditions."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 5"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/contoterzismo-caiagromec:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker-authorized union dues deduction with amount on individual delegation."
+    },
+    {
+      "id": "union_leave_representatives",
+      "institute": "union_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 5"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/contoterzismo-caiagromec:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSA 5 hours monthly; provincial 6 days/six months; national/regional 12 days."
+    },
+    {
+      "id": "violence_leave_four_months_paid",
+      "institute": "violence_leave",
+      "variant": "four_months_paid",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 33"
+      },
+      "discriminant": "four_months_paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay four months of six at last pay."
+    },
+    {
+      "id": "worker_category_level_six_progression",
+      "institute": "worker_category",
+      "variant": "level_six_progression",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 8"
+      },
+      "discriminant": "level_six_progression",
+      "rule": "ccnl/contoterzismo-caiagromec:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Automatically promote permanent level-six operai to level five after twelve months."
+    },
+    {
+      "id": "workplace_injury_impiegati",
+      "institute": "workplace_injury",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 27"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3+3, 5+5, 6+6 months full/half pay."
+    },
+    {
+      "id": "workplace_injury_operai",
+      "institute": "workplace_injury",
+      "variant": "operai",
+      "source": {
+        "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+        "section": "Art. 27"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 100% first day, carence and INAIL integration days 4–180."
+    }
+  ]
 }

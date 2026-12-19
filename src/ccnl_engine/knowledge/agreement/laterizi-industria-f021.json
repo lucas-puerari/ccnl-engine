@@ -660,7 +660,7 @@
             "section": "2020 Art. 55, Assistenza sanitaria integrativa; rinnovo 2022; rinnovo 2025 Art. 55",
             "quote": "A partire dalla data dell’1.11.2016 viene individuato come Fondo di assistenza sanitaria il FONDO ALTEA. La contribuzione [...] sarà pari ad € 3 mensili a carico dei lavoratori che decidano di aderire e di € 6 mensili da parte delle aziende in favore degli stessi dipendenti che aderiranno al Fondo. || 2025: A partire dalla data dell’1.1.2026 la contribuzione [...] al Fondo Altea sarà pari ad 3 euro mensili a carico dei lavoratori che decidano di aderire e di 12 euro mensili da parte delle aziende in favore degli stessi dipendenti che aderiranno al Fondo. || 2022: A partire dalla retribuzione del mese di gennaio 2025 la contribuzione da parte dell’azienda passerà da 6 a 7 euro mensili, fermo restando il contributo di 3 euro da parte del lavoratore iscritto."
           },
-          "transformation": "Only for the workers who join (Employment.fund_opt_ins): employer 6 euro a month from November 2016, 7 from January 2025 (renewal of 31 May 2022, p. 11), 12 from January 2026 (renewal of 31 October 2025, p. 12); worker 3.",
+          "transformation": "Only for the workers who join (Employment.fund_opt_ins): employer 6 euro a month from November 2016, 7 from January 2025 (renewal of 31 May 2022, p. 11), 12 from January 2026 (renewal of 31 October 2025, p. 12); worker 3. The employer share carries the 10% INPS solidarity contribution (L. 166/1991 art. 9-bis) and the worker share leaves the IRPEF base (TUIR art. 51 c. 2 lett. a), as for the other contractual health funds.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -671,7 +671,9 @@
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-laterizi-arco-altea"
           }
-        }
+        },
+        "solidarity_rate": "0.10",
+        "employee_deductible": true
       }
     ]
   },
@@ -3986,7 +3988,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "be84a14b8d8a1fcffe3185e1abe1f7883b346fc4154a0877b41cd628723d32d5",
+    "source_hash": "584f77e68f195f0acd5a87746b06efa790fcfb1f42f47a82282af86d8d8da30b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

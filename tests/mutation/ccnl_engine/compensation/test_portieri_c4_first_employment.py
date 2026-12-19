@@ -29,6 +29,7 @@ from ccnl_engine.inputs import (
 )
 
 
+@pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("level_code", "expected"),
     [("C4_PRIMO_IMPIEGO", Decimal("1290.52")), ("C4", Decimal("1512.61"))],
