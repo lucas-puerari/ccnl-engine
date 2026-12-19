@@ -58,9 +58,14 @@
       "discriminant": "service_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "20 days through 15 years are stored and read by leave/services.py; the 22-day entitlement after 15 years is missing. Add the >15-year tier and a CCNL-specific service-boundary accrual test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[0-20]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[179-20]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[180-22]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_two_more_days_of_ferie_beyond_fifteen_years[240-22]"
+      ],
+      "remediation": "Recheck art. 46 at the next renewal."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -1560,11 +1565,14 @@
         "section": "Art. 55"
       },
       "discriminant": "comporto_standard",
-      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The sickness engine reads 426 days in a 30-month window, while Art. 55 specifies 14 *calendar months* (and max_duration_days=420). Replace both approximations with exact calendar-month behavior and test this CCNL across month boundaries."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-361]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-421]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "sickness_life_saving_comporto",
@@ -1637,9 +1645,16 @@
       "discriminant": "standard_payment",
       "rule": "src/ccnl_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The sickness engine reads full_pay_integration_rate=1 and max_duration_days=420; Art. 55 instead grants 100% for eight calendar months and 50% for the following four. Add payment bands and resets, and a CCNL-specific test of both bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-240]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-241]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-360]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-361]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[day-421]",
+        "tests/knowledge/ccnl_engine/sickness/test_cemento_sickness_leave_text.py::test_eight_months_in_full_four_at_half[first-day]"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal."
     },
     {
       "id": "sunday_holiday_shift_sunday",

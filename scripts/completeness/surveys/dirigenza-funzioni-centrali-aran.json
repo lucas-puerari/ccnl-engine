@@ -1,0 +1,1627 @@
+{
+  "ccnl_id": "dirigenza-funzioni-centrali-aran",
+  "texts": [
+    {
+      "url": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
+      "sha256": "174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f",
+      "version": "CCNL 2022-2024",
+      "signed_on": "2025-10-28"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+      "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57",
+      "version": "CCNL 2019-2021",
+      "signed_on": "2023-11-16"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+      "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef",
+      "version": "CCNL 2016-2018",
+      "signed_on": "2020-03-09"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "advance_pay",
+      "variant": "statutory_2025_2027",
+      "clause": "Art. 2 c. 6",
+      "text": 0,
+      "page": 10,
+      "quote": "continua ad essere corrisposta nelle misure e con le modalità previste dall’art. 1, comma 128 della legge 30 dicembre 2024, n. 207 (Legge di Bilancio per il 2025).",
+      "requirement_ids": [
+        "advance_pay_statutory_2025_2027"
+      ]
+    },
+    {
+      "id": "aeronautical_allowance",
+      "variant": "professional_enac",
+      "clause": "Art. 102 c. 1 lett. f-g",
+      "text": 2,
+      "page": 94,
+      "quote": "f) indennità aeronautica;\ng) indennità sostitutiva dell’indennità aeronautica;",
+      "requirement_ids": [
+        "aeronautical_allowance_professional_enac"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day",
+      "clause": "Art. 15 cc. 2, 5",
+      "text": 2,
+      "page": 21,
+      "quote": "la durata\ndelle ferie è di 28 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_five_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "healthcare_four_day",
+      "clause": "Art. 31 c. 4",
+      "text": 0,
+      "page": 42,
+      "quote": "comporta un\n      riproporzionamento delle giornate di ferie annue nonché di tutte le altre assenze\n      giornaliere",
+      "requirement_ids": [
+        "annual_leave_healthcare_four_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "new_hire",
+      "clause": "Art. 15 cc. 4-5",
+      "text": 2,
+      "page": 21,
+      "quote": "la\ndurata delle ferie è rispettivamente di 26 e di 30 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_new_hire"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "professional_medical_four_day",
+      "clause": "Art. 54 c. 4",
+      "text": 0,
+      "page": 64,
+      "quote": "riproporzionamento delle giornate di ferie annue nonché di tutte le altre assenze",
+      "requirement_ids": [
+        "annual_leave_professional_medical_four_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_day",
+      "clause": "Art. 15 cc. 3, 5",
+      "text": 2,
+      "page": 21,
+      "quote": "la durata del\nperiodo di ferie è di 32 giorni",
+      "requirement_ids": [
+        "annual_leave_six_day"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_exception",
+      "clause": "Art. 15 c. 11",
+      "text": 2,
+      "page": 22,
+      "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo\nall’atto della cessazione del rapporto di lavoro",
+      "requirement_ids": [
+        "annual_leave_termination_exception"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "enac",
+      "clause": "Art. 41 cc. 1-3",
+      "text": 0,
+      "page": 49,
+      "quote": "73.468,01.",
+      "requirement_ids": [
+        "base_salary_enac"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "healthcare",
+      "clause": "Art. 34 c. 3",
+      "text": 0,
+      "page": 46,
+      "quote": "per 13 mensilità dello stipendio tabellare dei dirigenti di seconda fascia è\n   rideterminato in € 50.005,77.",
+      "requirement_ids": [
+        "base_salary_healthcare"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "prima_fascia",
+      "clause": "Art. 23 cc. 1, 3",
+      "text": 0,
+      "page": 35,
+      "quote": "il nuovo valore a regime annuo lordo\n   per 13 mensilità dello stipendio tabellare dei dirigenti di prima fascia è\n   rideterminato in € 63.807,87.",
+      "requirement_ids": [
+        "base_salary_prima_fascia"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_enac",
+      "clause": "Art. 62 cc. 1-2",
+      "text": 0,
+      "page": 70,
+      "quote": "nelle misure\n   stabilite dalla allegata tabella 11.",
+      "requirement_ids": [
+        "base_salary_professional_enac"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_enac_pi1",
+      "clause": "Tabella 11",
+      "text": 0,
+      "page": 79,
+      "quote": "PI 1                                              34.693,25",
+      "requirement_ids": [
+        "base_salary_professional_enac_pi1"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_enac_pi2",
+      "clause": "Tabella 11",
+      "text": 0,
+      "page": 79,
+      "quote": "PI 2                                              37.933,50",
+      "requirement_ids": [
+        "base_salary_professional_enac_pi2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_enac_pi3",
+      "clause": "Tabella 11",
+      "text": 0,
+      "page": 79,
+      "quote": "PI 3                                              44.418,51",
+      "requirement_ids": [
+        "base_salary_professional_enac_pi3"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_enac_pi4",
+      "clause": "Tabella 11",
+      "text": 0,
+      "page": 79,
+      "quote": "PI 4                                              60.628,91",
+      "requirement_ids": [
+        "base_salary_professional_enac_pi4"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_enac_pi4_super",
+      "clause": "Tabella 11",
+      "text": 0,
+      "page": 79,
+      "quote": "P I 4 super                                           65.497,59",
+      "requirement_ids": [
+        "base_salary_professional_enac_pi4_super"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_level_i",
+      "clause": "Tabella 7",
+      "text": 0,
+      "page": 77,
+      "quote": "I livello                      42.105,94",
+      "requirement_ids": [
+        "base_salary_professional_level_i"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_level_ii",
+      "clause": "Tabella 7",
+      "text": 0,
+      "page": 77,
+      "quote": "II livello                      48.525,22",
+      "requirement_ids": [
+        "base_salary_professional_level_ii"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_levels",
+      "clause": "Art. 49 cc. 1-2",
+      "text": 0,
+      "page": 61,
+      "quote": "sono rideterminati, a decorrere dal 1° gennaio\n   2024, nelle misure stabilite dalla allegata tabella 7.",
+      "requirement_ids": [
+        "base_salary_professional_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_medical",
+      "clause": "Art. 57 cc. 1-2",
+      "text": 0,
+      "page": 67,
+      "quote": "nelle misure stabilite dalla allegata tabella 9.",
+      "requirement_ids": [
+        "base_salary_professional_medical"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_medical_i_defined",
+      "clause": "Tabella 9",
+      "text": 0,
+      "page": 78,
+      "quote": "I livello - tempo definito                  27.626,32",
+      "requirement_ids": [
+        "base_salary_professional_medical_i_defined"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_medical_i_full",
+      "clause": "Tabella 9",
+      "text": 0,
+      "page": 78,
+      "quote": "I livello - tempo pieno                   38.588,32",
+      "requirement_ids": [
+        "base_salary_professional_medical_i_full"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_medical_ii_defined",
+      "clause": "Tabella 9",
+      "text": 0,
+      "page": 78,
+      "quote": "II livello - tempo definito                 36.217,80",
+      "requirement_ids": [
+        "base_salary_professional_medical_ii_defined"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "professional_medical_ii_full",
+      "clause": "Tabella 9",
+      "text": 0,
+      "page": 78,
+      "quote": "II livello - tempo pieno                   48.365,53",
+      "requirement_ids": [
+        "base_salary_professional_medical_ii_full"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "seconda_fascia",
+      "clause": "Art. 26 cc. 1, 3",
+      "text": 0,
+      "page": 38,
+      "quote": "per 13 mensilità dello stipendio tabellare dei dirigenti di seconda fascia è\n   rideterminato in € 50.005,77.",
+      "requirement_ids": [
+        "base_salary_seconda_fascia"
+      ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "bolzano_trento_valle",
+      "clause": "Art. 17 cc. 1-4",
+      "text": 0,
+      "page": 27,
+      "quote": "la misura economica dell’indennità di bilinguismo di cui al comma 1 è rideterminata in €\n   300 mensili per dodici mensilità.",
+      "requirement_ids": [
+        "bilingual_allowance_bolzano_trento_valle"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "first_30_days_under_three",
+      "clause": "Congedi dei genitori c. 4",
+      "text": 1,
+      "page": 24,
+      "quote": "trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori,",
+      "requirement_ids": [
+        "child_sickness_first_30_days_under_three"
+      ]
+    },
+    {
+      "id": "complex_structure_allowance",
+      "variant": "healthcare",
+      "clause": "Art. 65 cc. 1-3",
+      "text": 2,
+      "page": 67,
+      "quote": "€ 10.218,00 comprensivi della tredicesima mensilità.",
+      "requirement_ids": [
+        "complex_structure_allowance_healthcare"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine",
+      "clause": "Art. 35 c. 1 a)",
+      "text": 2,
+      "page": 38,
+      "quote": "sanzione pecuniaria da un minimo di € 200 ad un massimo di € 500;",
+      "requirement_ids": [
+        "disciplinary_deduction_fine"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "result_double_suspension",
+      "clause": "Art. 36 c. 6",
+      "text": 2,
+      "page": 40,
+      "quote": "con la mancata attribuzione della retribuzione di risultato per un importo pari\na quello spettante per il doppio del periodo di durata della sospensione",
+      "requirement_ids": [
+        "disciplinary_deduction_result_double_suspension"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension",
+      "clause": "Art. 35 c. 1 b), Art. 36 cc. 5-6",
+      "text": 2,
+      "page": 38,
+      "quote": "sospensione dal servizio con privazione della retribuzione, secondo le previsioni",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension"
+      ]
+    },
+    {
+      "id": "exclusivity_allowance",
+      "variant": "healthcare",
+      "clause": "Indennità di esclusività e tabella 3",
+      "text": 1,
+      "page": 71,
+      "quote": "Incarichi di direzione di struttura complessa                                   18.473,29          18.473,29",
+      "requirement_ids": [
+        "exclusivity_allowance_healthcare"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "other_city",
+      "clause": "Sostituzione del dirigente c. 3",
+      "text": 1,
+      "page": 36,
+      "quote": "la percentuale massima è elevabile fino al 40%.",
+      "requirement_ids": [
+        "interim_assignment_other_city"
+      ]
+    },
+    {
+      "id": "interim_assignment",
+      "variant": "same_city",
+      "clause": "Sostituzione del dirigente c. 3",
+      "text": 1,
+      "page": 36,
+      "quote": "dal 15% al 30% del valore economico della retribuzione di\n   posizione prevista per l’incarico del dirigente sostituito.",
+      "requirement_ids": [
+        "interim_assignment_same_city"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "full_fixed_position",
+      "clause": "Congedi dei genitori c. 2",
+      "text": 1,
+      "page": 23,
+      "quote": "spettano l’intera retribuzione\n     fissa mensile, inclusa la retribuzione di posizione",
+      "requirement_ids": [
+        "maternity_leave_full_fixed_position"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "healthcare_remote",
+      "clause": "Art. 30 c. 1",
+      "text": 0,
+      "page": 41,
+      "quote": "in caso di effettuazione di lavoro agile è\n   riconosciuto il buono pasto.",
+      "requirement_ids": [
+        "meal_voucher_healthcare_remote"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "professional_medical_remote",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 64,
+      "quote": "in caso di effettuazione di lavoro agile è riconosciuto il buono pasto.",
+      "requirement_ids": [
+        "meal_voucher_professional_medical_remote"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "healthcare",
+      "clause": "Art. 32 cc. 1-6",
+      "text": 0,
+      "page": 42,
+      "quote": "nella misura massima di\n      18 ore annuali, comprensive anche dei tempi di percorrenza da e per la sede di\n      lavoro.",
+      "requirement_ids": [
+        "medical_leave_healthcare"
+      ]
+    },
+    {
+      "id": "medical_leave",
+      "variant": "professional_medical",
+      "clause": "Art. 55 cc. 1-6",
+      "text": 0,
+      "page": 64,
+      "quote": "nella misura massima di\n      18 ore annuali, comprensive anche dei tempi di percorrenza da e per la sede di\n      lavoro.",
+      "requirement_ids": [
+        "medical_leave_professional_medical"
+      ]
+    },
+    {
+      "id": "medical_training",
+      "variant": "secondment",
+      "clause": "Ulteriori linee guida generali in materia di formazione c. 3",
+      "text": 1,
+      "page": 66,
+      "quote": "per la sua durata\n   non competono gli assegni relativi al rapporto di lavoro.",
+      "requirement_ids": [
+        "medical_training_secondment"
+      ]
+    },
+    {
+      "id": "military_service",
+      "variant": "salary_difference",
+      "clause": "Art. 17 cc. 1-2",
+      "text": 2,
+      "page": 23,
+      "quote": "l’amministrazione corrisponde l’eventuale differenza tra lo stipendio in godimento e\nquello erogato dall’amministrazione militare.",
+      "requirement_ids": [
+        "military_service_salary_difference"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "healthcare_short",
+      "clause": "Art. 70 c. 3",
+      "text": 2,
+      "page": 70,
+      "quote": "maggiorata del 10%.",
+      "requirement_ids": [
+        "on_call_healthcare_short"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "healthcare_standard",
+      "clause": "Art. 70 cc. 3-5",
+      "text": 2,
+      "page": 70,
+      "quote": "La pronta disponibilità dà diritto ad una indennità di € 20,66 per ogni dodici ore.",
+      "requirement_ids": [
+        "on_call_healthcare_standard"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "healthcare_day",
+      "clause": "Art. 71 cc. 1, 3-4",
+      "text": 2,
+      "page": 71,
+      "quote": "15% per lavoro straordinario diurno;",
+      "requirement_ids": [
+        "overtime_healthcare_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "healthcare_night_holiday",
+      "clause": "Art. 71 cc. 1, 3-4",
+      "text": 2,
+      "page": 71,
+      "quote": "50% per quello prestato in orario notturno festivo.",
+      "requirement_ids": [
+        "overtime_healthcare_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "healthcare_night_or_holiday",
+      "clause": "Art. 71 cc. 1, 3-4",
+      "text": 2,
+      "page": 71,
+      "quote": "30% per lavoro straordinario prestato nei giorni festivi o in orario notturno",
+      "requirement_ids": [
+        "overtime_healthcare_night_or_holiday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "events",
+      "clause": "Art. 18 cc. 1-5",
+      "text": 2,
+      "page": 24,
+      "quote": "Durante i predetti periodi di assenza spetta l’intera retribuzione, ivi compresa\nl’indennità per incarichi di coordinamento",
+      "requirement_ids": [
+        "paid_leave_events"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_30_days",
+      "clause": "Congedi dei genitori c. 3",
+      "text": 1,
+      "page": 24,
+      "quote": "fruibili anche frazionatamente, non riducono le ferie, sono valutati ai fini\n     dell’anzianità di servizio",
+      "requirement_ids": [
+        "parental_leave_first_30_days"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "top_evaluation",
+      "clause": "Art. 15 cc. 1-6",
+      "text": 0,
+      "page": 25,
+      "quote": "è attribuita una retribuzione di risultato con importo più elevato di almeno il 30%, rispetto al valore medio pro-capite delle risorse",
+      "requirement_ids": [
+        "performance_bonus_top_evaluation"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "enac",
+      "clause": "Art. 41 cc. 4-5",
+      "text": 0,
+      "page": 50,
+      "quote": "posizione parte fissa dei dirigenti Enac è rideterminato in € 16.908,26;",
+      "requirement_ids": [
+        "position_pay_enac"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare",
+      "clause": "Art. 35 cc. 1-2, tabelle 3-5",
+      "text": 0,
+      "page": 46,
+      "quote": "i nuovi valori annui lordi per tredici mensilità della retribuzione di posizione\n       parte fissa sono rideterminati nelle misure di cui all’allegata tabella 4;",
+      "requirement_ids": [
+        "position_pay_healthcare"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare_2019_cohort",
+      "clause": "Art. 63 cc. 4-5",
+      "text": 2,
+      "page": 65,
+      "quote": "un differenziale individuale\ndi retribuzione di posizione",
+      "requirement_ids": [
+        "position_pay_healthcare_2019_cohort"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare_complex",
+      "clause": "Tabella 4",
+      "text": 0,
+      "page": 75,
+      "quote": "Incarico di struttura complessa                                             15.056,11",
+      "requirement_ids": [
+        "position_pay_healthcare_complex"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare_higher_appointment",
+      "clause": "Art. 35 c. 3",
+      "text": 0,
+      "page": 46,
+      "quote": "continua ad essere ridotto del 30%.",
+      "requirement_ids": [
+        "position_pay_healthcare_higher_appointment"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare_professional",
+      "clause": "Tabella 4",
+      "text": 0,
+      "page": 75,
+      "quote": "8.986,00",
+      "requirement_ids": [
+        "position_pay_healthcare_professional"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare_simple",
+      "clause": "Tabella 4",
+      "text": 0,
+      "page": 75,
+      "quote": "Incarico di struttura semplice                                              13.181,00",
+      "requirement_ids": [
+        "position_pay_healthcare_simple"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "healthcare_under_five",
+      "clause": "Tabella 4",
+      "text": 0,
+      "page": 75,
+      "quote": "5.272,00",
+      "requirement_ids": [
+        "position_pay_healthcare_under_five"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "medical_reallocation",
+      "clause": "Art. 63 c. 7",
+      "text": 2,
+      "page": 66,
+      "quote": "€ 800,00, per gli incarichi di cui al comma 1, lett. b);",
+      "requirement_ids": [
+        "position_pay_medical_reallocation"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "prima_fascia",
+      "clause": "Art. 23 cc. 4-5",
+      "text": 0,
+      "page": 35,
+      "quote": "per 13 mensilità della retribuzione di posizione parte fissa dei dirigenti di prima\n   fascia è rideterminato in € 42.598,20.",
+      "requirement_ids": [
+        "position_pay_prima_fascia"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "professional_medical",
+      "clause": "Art. 57 c. 4",
+      "text": 0,
+      "page": 68,
+      "quote": "di € 1.040,00 annui lordi, da\n   corrispondersi per dodici mensilità.",
+      "requirement_ids": [
+        "position_pay_professional_medical"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "second_tier_general_assignment",
+      "clause": "Art. 53",
+      "text": 2,
+      "page": 58,
+      "quote": "la retribuzione stabilita per i dirigenti di prima\nfascia",
+      "requirement_ids": [
+        "position_pay_second_tier_general_assignment"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "seconda_fascia",
+      "clause": "Art. 26 cc. 4-5",
+      "text": 0,
+      "page": 38,
+      "quote": "14.515,11.",
+      "requirement_ids": [
+        "position_pay_seconda_fascia"
+      ]
+    },
+    {
+      "id": "position_pay",
+      "variant": "seconda_fascia_cap",
+      "clause": "Art. 26 c. 5",
+      "text": 0,
+      "page": 38,
+      "quote": "48.084,81 annui lordi per 13\n         mensilità,",
+      "requirement_ids": [
+        "position_pay_seconda_fascia_cap"
+      ]
+    },
+    {
+      "id": "position_safeguard",
+      "variant": "contract_expiry",
+      "clause": "Art. 54 cc. 7-8",
+      "text": 2,
+      "page": 60,
+      "quote": "fino al 90% di quella connessa al precedente\nincarico.",
+      "requirement_ids": [
+        "position_safeguard_contract_expiry"
+      ]
+    },
+    {
+      "id": "position_safeguard",
+      "variant": "reorganization",
+      "clause": "Art. 54 cc. 1-6",
+      "text": 2,
+      "page": 59,
+      "quote": "si riduce di 1/3 il primo anno, di un ulteriore terzo il secondo\nanno e cessa di essere corrisposto dall’anno successivo.",
+      "requirement_ids": [
+        "position_safeguard_reorganization"
+      ]
+    },
+    {
+      "id": "precautionary_suspension",
+      "variant": "criminal_maintenance",
+      "clause": "Art. 38 cc. 1-9",
+      "text": 2,
+      "page": 45,
+      "quote": "un’indennità alimentare pari al 50% dello stipendio tabellare, nonché la retribuzione\nindividuale di anzianità e gli assegni familiari",
+      "requirement_ids": [
+        "precautionary_suspension_criminal_maintenance"
+      ]
+    },
+    {
+      "id": "precautionary_suspension",
+      "variant": "paid_investigation",
+      "clause": "Art. 37 cc. 1-3",
+      "text": 2,
+      "page": 43,
+      "quote": "con la corresponsione del trattamento economico complessivo in\ngodimento.",
+      "requirement_ids": [
+        "precautionary_suspension_paid_investigation"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "legal_nonlegal",
+      "clause": "Art. 49 c. 4",
+      "text": 0,
+      "page": 62,
+      "quote": "di € 1.105,00 annui lordi, da\n   corrispondersi per 12 mensilità.",
+      "requirement_ids": [
+        "professional_allowance_legal_nonlegal"
+      ]
+    },
+    {
+      "id": "reinstatement_backpay",
+      "variant": "acquittal",
+      "clause": "Art. 39 cc. 3-4",
+      "text": 2,
+      "page": 46,
+      "quote": "Dalla data di riammissione di cui al comma 3, il personale ha diritto a tutti gli assegni\nche sarebbero stati corrisposti nel periodo di licenziamento",
+      "requirement_ids": [
+        "reinstatement_backpay_acquittal"
+      ]
+    },
+    {
+      "id": "reinstatement_settlement",
+      "variant": "age_band",
+      "clause": "Art. 41 cc. 1-3",
+      "text": 2,
+      "page": 48,
+      "quote": "tra un minimo pari al corrispettivo del preavviso maturato, maggiorato\ndell’importo equivalente a due mensilità, ed un massimo pari al corrispettivo di\nventiquattro mensilità.",
+      "requirement_ids": [
+        "reinstatement_settlement_age_band"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "legacy_ria",
+      "clause": "Art. 23 c. 6 e art. 26 c. 6",
+      "text": 0,
+      "page": 36,
+      "quote": "Restano confermati la retribuzione individuale di anzianità nonché gli eventuali\n        assegni ad personam, ove acquisiti o spettanti, nella misura in godimento di\n        ciascun dirigente.",
+      "requirement_ids": [
+        "seniority_legacy_ria"
+      ]
+    },
+    {
+      "id": "shared_leave",
+      "variant": "donated_days",
+      "clause": "Art. 16 cc. 1-9",
+      "text": 2,
+      "page": 22,
+      "quote": "le quattro giornate di riposo per le festività soppresse di cui all’art. 15.",
+      "requirement_ids": [
+        "shared_leave_donated_days"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "healthcare_day",
+      "clause": "Art. 72 c. 4 a)",
+      "text": 2,
+      "page": 72,
+      "quote": "maggiorazione\noraria del 10% della retribuzione di cui all’art. 61, comma 1, lett. a);",
+      "requirement_ids": [
+        "shift_work_healthcare_day"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "healthcare_midweek_holiday",
+      "clause": "Art. 72 c. 4 d)",
+      "text": 2,
+      "page": 72,
+      "quote": "ulteriore maggiorazione oraria del 10% rispetto a\nquanto previsto alle lettere b) e c).",
+      "requirement_ids": [
+        "shift_work_healthcare_midweek_holiday"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "healthcare_night_holiday",
+      "clause": "Art. 72 c. 4 c)",
+      "text": 2,
+      "page": 72,
+      "quote": "maggiorazione oraria del 50% della retribuzione di cui all’art.\n61, comma 1, lett. a);",
+      "requirement_ids": [
+        "shift_work_healthcare_night_holiday"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "healthcare_night_or_holiday",
+      "clause": "Art. 72 c. 4 b)",
+      "text": 2,
+      "page": 72,
+      "quote": "maggiorazione oraria del 30% della retribuzione di cui\nall’art. 61, comma 1, lett. a);",
+      "requirement_ids": [
+        "shift_work_healthcare_night_or_holiday"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_36_month_window",
+      "clause": "Assenze per malattia cc. 1-2",
+      "text": 1,
+      "page": 21,
+      "quote": "si sommano tutte le assenze per malattia intervenute nei tre\n   anni precedenti l’ultimo episodio morboso in corso.",
+      "requirement_ids": [
+        "sickness_comporto_36_month_window"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "lifesaving",
+      "clause": "Assenze per malattia in caso di gravi patologie c. 1",
+      "text": 1,
+      "page": 23,
+      "quote": "In tali giornate il personale ha diritto all’intero trattamento economico.",
+      "requirement_ids": [
+        "sickness_lifesaving"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "pay_tiers",
+      "clause": "Assenze per malattia c. 10",
+      "text": 1,
+      "page": 22,
+      "quote": "intera retribuzione mensile per i primi 9 mesi di assenza;",
+      "requirement_ids": [
+        "sickness_pay_tiers"
+      ]
+    },
+    {
+      "id": "specificity_allowance",
+      "variant": "medical_veterinary",
+      "clause": "Art. 36 cc. 1-2",
+      "text": 0,
+      "page": 47,
+      "quote": "rideterminato, con le medesime decorrenze, in € 9.162,22.",
+      "requirement_ids": [
+        "specificity_allowance_medical_veterinary"
+      ]
+    },
+    {
+      "id": "specificity_allowance",
+      "variant": "other_healthcare",
+      "clause": "Art. 37 cc. 1-2",
+      "text": 0,
+      "page": 47,
+      "quote": "pari a € 600,00.",
+      "requirement_ids": [
+        "specificity_allowance_other_healthcare"
+      ]
+    },
+    {
+      "id": "specificity_allowance",
+      "variant": "professional_medical",
+      "clause": "Art. 59 c. 1",
+      "text": 0,
+      "page": 69,
+      "quote": "gennaio 2024 di € 769,81 annui lordi per tredici mensilità.",
+      "requirement_ids": [
+        "specificity_allowance_professional_medical"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "healthcare_midweek_holiday",
+      "clause": "Art. 73 c. 2",
+      "text": 2,
+      "page": 72,
+      "quote": "ad equivalente riposo compensativo per\nle ore lavorate oppure, in alternativa, alla corresponsione del compenso per lavoro\nstraordinario",
+      "requirement_ids": [
+        "sunday_holiday_healthcare_midweek_holiday"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "healthcare_weekly_rest",
+      "clause": "Art. 73 c. 1",
+      "text": 2,
+      "page": 72,
+      "quote": "un compenso pari al\n50% della retribuzione oraria di cui all’art. 71, comma 4.",
+      "requirement_ids": [
+        "sunday_holiday_healthcare_weekly_rest"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "medical_unfitness",
+      "clause": "Assenze per malattia c. 5",
+      "text": 1,
+      "page": 21,
+      "quote": "risolve il rapporto di lavoro, previa comunicazione\n   all’interessato, entro trenta giorni dal ricevimento del verbale di accertamento\n   medico, corrispondendo l’indennità di preavviso.",
+      "requirement_ids": [
+        "termination_notice_medical_unfitness"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "enac",
+      "clause": "Art. 42 cc. 1-3",
+      "text": 0,
+      "page": 50,
+      "quote": "sul trattamento di quiescenza, sull’indennità di buonuscita o\n   di anzianità, sul trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_enac"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "healthcare",
+      "clause": "Art. 38 cc. 1-2",
+      "text": 0,
+      "page": 47,
+      "quote": "sul trattamento\n   di quiescenza, sull’indennità di buonuscita o di anzianità, sul trattamento di fine\n   rapporto",
+      "requirement_ids": [
+        "termination_tfr_healthcare"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "prima_fascia",
+      "clause": "Art. 24 cc. 1-3",
+      "text": 0,
+      "page": 36,
+      "quote": "Le retribuzioni risultanti dall’applicazione dell’art. 23 (Trattamento economico\n        fisso per i dirigenti di prima fascia), commi 1 e 4 hanno effetto, in base alle\n        norme vigenti in materia, sul trattamento di quiescenza",
+      "requirement_ids": [
+        "termination_tfr_prima_fascia"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "professional_enac",
+      "clause": "Art. 63 cc. 1-2",
+      "text": 0,
+      "page": 71,
+      "quote": "sul\n    trattamento di fine rapporto, sull’indennità alimentare",
+      "requirement_ids": [
+        "termination_tfr_professional_enac"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "professional_medical",
+      "clause": "Art. 58 cc. 1-2",
+      "text": 0,
+      "page": 68,
+      "quote": "sul\n   trattamento di fine rapporto, sull’indennità alimentare",
+      "requirement_ids": [
+        "termination_tfr_professional_medical"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "professionals",
+      "clause": "Art. 50 cc. 1-2",
+      "text": 0,
+      "page": 62,
+      "quote": "sul trattamento di quiescenza, sull’indennità di buonuscita o di anzianità, sul\n   trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_professionals"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "seconda_fascia",
+      "clause": "Art. 27 cc. 1-3",
+      "text": 0,
+      "page": 39,
+      "quote": "sul trattamento di quiescenza, sull’indennità di\n     buonuscita o di anzianità, sul trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_seconda_fascia"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "transferred_seniority",
+      "clause": "Dichiarazione congiunta n. 10",
+      "text": 2,
+      "page": 103,
+      "quote": "possa far\nvalere l’intera anzianità di servizio, previa riunione delle anzianità di servizio\ncomplessivamente riconosciute.",
+      "requirement_ids": [
+        "termination_tfr_transferred_seniority"
+      ]
+    },
+    {
+      "id": "territorial_mobility",
+      "variant": "incentive",
+      "clause": "Art. 30 cc. 1-2",
+      "text": 2,
+      "page": 33,
+      "quote": "Gli incentivi di cui al comma 1 sono corrisposti ad integrazione della retribuzione di\nrisultato",
+      "requirement_ids": [
+        "territorial_mobility_incentive"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "healthcare",
+      "clause": "Art. 34 c. 1",
+      "text": 0,
+      "page": 45,
+      "quote": "comprensivo del rateo di tredicesima\n   mensilità",
+      "requirement_ids": [
+        "thirteenth_month_healthcare"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "managers",
+      "clause": "Art. 23 c. 1; Art. 26 c. 1",
+      "text": 0,
+      "page": 35,
+      "quote": "comprensivo del rateo di tredicesima\n   mensilità",
+      "requirement_ids": [
+        "thirteenth_month_managers"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "professionals",
+      "clause": "Tabella 7",
+      "text": 0,
+      "page": 77,
+      "quote": "Valori in Euro annui per 12 mensilità a cui aggiungere la tredicesima mensilità.",
+      "requirement_ids": [
+        "thirteenth_month_professionals"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "professional_enac",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 72,
+      "quote": "nel limite di un ulteriore 20%.",
+      "requirement_ids": [
+        "travel_allowance_professional_enac"
+      ]
+    },
+    {
+      "id": "union_contributions",
+      "variant": "delegated",
+      "clause": "Art. 10 cc. 1-4",
+      "text": 2,
+      "page": 18,
+      "quote": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni\nin base alle deleghe ricevute",
+      "requirement_ids": [
+        "union_contributions_delegated"
+      ]
+    },
+    {
+      "id": "union_secondment",
+      "variant": "guarantee",
+      "clause": "Art. 18 cc. 1-7",
+      "text": 0,
+      "page": 27,
+      "quote": "di un elemento di garanzia della retribuzione, in una percentuale non inferiore al\n    60% e non superiore al 90% delle voci retributive conseguite dall’interessato",
+      "requirement_ids": [
+        "union_secondment_guarantee"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "clause": "Art. 22 c. 1",
+      "text": 2,
+      "page": 28,
+      "quote": "il\ncollocamento in aspettativa senza assegni",
+      "requirement_ids": [
+        "unpaid_leave_spouse_abroad"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "ninety_days_paid",
+      "clause": "Congedi per le donne vittime di violenza cc. 1-4",
+      "text": 1,
+      "page": 24,
+      "quote": "per un periodo massimo di\n     congedo di novanta giorni lavorativi,",
+      "requirement_ids": [
+        "violence_leave_ninety_days_paid"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "healthcare_38_hours",
+      "clause": "Art. 56 c. 2",
+      "text": 2,
+      "page": 61,
+      "quote": "è stabilito in 38 ore settimanali",
+      "requirement_ids": [
+        "working_time_healthcare_38_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_pay",
+      "clause": "Art. 21 cc. 1-2, 5",
+      "text": 2,
+      "page": 28,
+      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 19, comma 10, lett. a)",
+      "requirement_ids": [
+        "workplace_injury_full_pay"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "prior_service_cause",
+      "clause": "Art. 21 cc. 3-4",
+      "text": 2,
+      "page": 28,
+      "quote": "solo al personale che ha avuto il riconoscimento della causa di servizio prima\ndell’entrata in vigore delle citate disposizioni.",
+      "requirement_ids": [
+        "workplace_injury_prior_service_cause"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "documentary_frontmatter",
+      "clause": "pp. 1-7",
+      "text": 0,
+      "page": 1,
+      "quote": "Al termine della riunione le parti sottoscrivono l’allegato Contratto Collettivo Nazionale di Lavoro.",
+      "reason": "Signature, cover, table of contents and section divider; no payroll computation."
+    },
+    {
+      "institute": "scope_and_duration",
+      "clause": "Artt. 1-2 cc. 1-5, 7",
+      "text": 0,
+      "page": 8,
+      "quote": "Il presente contratto si applica a tutto il personale con rapporto di lavoro a tempo",
+      "reason": "Definitions, territorial scope, duration and procedure, not independent pay amounts; c. 6 separately surveyed."
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "Artt. 3-9 e dichiarazione congiunta n. 1, pp. 11-18",
+      "text": 0,
+      "page": 11,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili tra",
+      "reason": "Union information, consultation and bargaining procedures; locally bargained monetary terms are not fixed here."
+    },
+    {
+      "institute": "remote_work",
+      "clause": "Art. 10, pp. 19-20",
+      "text": 0,
+      "page": 19,
+      "quote": "Il lavoro agile è una modalità di esecuzione del rapporto di lavoro subordinato",
+      "reason": "Defines working arrangements and equal treatment, no standalone CCNL pay amount."
+    },
+    {
+      "institute": "training_and_age_management",
+      "clause": "Artt. 11-14, pp. 20-24",
+      "text": 0,
+      "page": 21,
+      "quote": "Le iniziative di formazione hanno carattere continuo e obbligatorio.",
+      "reason": "Training budgets, mentoring and age policy; do not establish worker payroll rates."
+    },
+    {
+      "institute": "welfare_local",
+      "clause": "Art. 16, pp. 26-27",
+      "text": 0,
+      "page": 26,
+      "quote": "Le amministrazioni disciplinano - in sede di contrattazione collettiva integrativa",
+      "reason": "Welfare choices and amounts depend on local agreement, no national fixed worker benefit."
+    },
+    {
+      "institute": "manager_scope",
+      "clause": "Art. 19, pp. 29-30",
+      "text": 0,
+      "page": 30,
+      "quote": "La presente Sezione si applica ai dirigenti con rapporto di lavoro a tempo",
+      "reason": "Defines covered population; page 29 is a section divider, not pay."
+    },
+    {
+      "institute": "managerial_bargaining",
+      "clause": "Artt. 20-22, pp. 31-34",
+      "text": 0,
+      "page": 31,
+      "quote": "Sono oggetto di confronto:",
+      "reason": "Negotiation subjects and appointment procedures; worker-level amounts determined by individual/local agreement, not these clauses."
+    },
+    {
+      "institute": "collective_fund",
+      "clause": "Artt. 25, 28, pp. 36-40",
+      "text": 0,
+      "page": 36,
+      "quote": "A decorrere dal 1° gennaio 2024 il Fondo per il finanziamento della retribuzione",
+      "reason": "Aggregate employer fund financing as percentage of 2021 payroll, not direct per-employee entitlement."
+    },
+    {
+      "institute": "healthcare_scope_and_admin",
+      "clause": "Artt. 29, 32 cc. 7-15, 33, pp. 41-45",
+      "text": 0,
+      "page": 41,
+      "quote": "Il presente Capo contiene le disposizioni speciali che si applicano ai dirigenti,",
+      "reason": "Coverage, medical certificates and list of pay components; each computable component surveyed separately."
+    },
+    {
+      "institute": "healthcare_fund",
+      "clause": "Art. 39, p. 48",
+      "text": 0,
+      "page": 48,
+      "quote": "A decorrere dal 1° gennaio 2024 il Fondo risorse decentrate destinato al",
+      "reason": "Aggregate salary fund financing, not direct worker-level amount."
+    },
+    {
+      "institute": "enac_fund",
+      "clause": "Art. 43, p. 51",
+      "text": 0,
+      "page": 51,
+      "quote": "è stabilmente\n     incrementato di un importo pari al 2,23% del monte salari 2021.",
+      "reason": "Employer collective fund rather than independently owed salary."
+    },
+    {
+      "institute": "professional_scope_and_bargaining",
+      "clause": "Artt. 44-46, pp. 52-58",
+      "text": 0,
+      "page": 53,
+      "quote": "La presente Sezione del contratto collettivo nazionale di lavoro si applica ai\n   professionisti",
+      "reason": "Coverage, union negotiation and local allocation conditions, not numerical individual entitlements; professional salary sections follow."
+    },
+    {
+      "institute": "travel_reimbursement",
+      "clause": "Art. 47, pp. 59-60",
+      "text": 0,
+      "page": 59,
+      "quote": "il rimborso delle spese effettivamente sostenute per i viaggi in ferrovia, aereo,",
+      "reason": "Repayment of actual documented travel, meals and lodging costs rather than payroll remuneration; advance also reimburses costs."
+    },
+    {
+      "institute": "professional_collective_funds",
+      "clause": "Artt. 51, 60, pp. 63-69",
+      "text": 0,
+      "page": 63,
+      "quote": "è incrementato del 3,64%, calcolato sul monte\n   salari anno 2021 relativo all’Area dei professionisti.",
+      "reason": "Employer-wide resource pool, not fixed individual remuneration."
+    },
+    {
+      "institute": "medical_certification",
+      "clause": "Art. 55 cc. 7-15, pp. 65-66",
+      "text": 0,
+      "page": 66,
+      "quote": "la relativa assenza è imputata alla malattia,",
+      "reason": "Evidentiary procedures and classification of ordinary sickness; numeric medical leave entitlement separately surveyed."
+    },
+    {
+      "institute": "enac_professional_fund",
+      "clause": "Art. 64 e tabelle 1-2, pp. 71-73",
+      "text": 0,
+      "page": 71,
+      "quote": "è incrementato dell’1,41%, calcolato sul monte salari anno 2021",
+      "reason": "Aggregate funds and employer budget increases, not employee-specific pay entitlements."
+    },
+    {
+      "institute": "joint_declarations",
+      "clause": "Dichiarazioni congiunte n. 2-4, p. 80",
+      "text": 0,
+      "page": 80,
+      "quote": "Le parti auspicano un rapido avvio della stagione negoziale 2025-2027",
+      "reason": "Statements of intent for future laws and bargaining, no current payable rates."
+    },
+    {
+      "institute": "bilingual_declaration",
+      "clause": "Dichiarazione congiunta, p. 81",
+      "text": 0,
+      "page": 81,
+      "quote": "ha partecipato\nalle trattative relative alla definizione dell’indennità di bilinguismo",
+      "reason": "Describes procedure behind already surveyed €300 allowance and hopes for future harmonization, no further 2026 payroll amount."
+    },
+    {
+      "institute": "frontmatter_2023",
+      "clause": "pp. 1-8",
+      "text": 1,
+      "page": 1,
+      "quote": "Al termine della riunione, alle ore 16:40 le parti sottoscrivono l’allegato Contratto Collettivo",
+      "reason": "Signature, index, section title and definitions only."
+    },
+    {
+      "institute": "advance_pay_2023_replaced",
+      "clause": "Durata c. 6, p. 9",
+      "text": 1,
+      "page": 9,
+      "quote": "L’importo di tale\n   copertura è pari al 30% della previsione Istat dell’inflazione",
+      "reason": "Previous renewal anticipation superseded for 2025-2027 by 2025 CCNL art. 2 c. 6 and statutory L. 207/2024."
+    },
+    {
+      "institute": "union_relations_2023",
+      "clause": "Relazioni sindacali, p. 10",
+      "text": 1,
+      "page": 10,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili tra",
+      "reason": "Non-payroll relationship framework, superseded in 2025."
+    },
+    {
+      "institute": "union_and_remote_work_2023",
+      "clause": "Relazioni sindacali e lavoro agile, pp. 11-20",
+      "text": 1,
+      "page": 11,
+      "quote": "La partecipazione è finalizzata ad instaurare forme costruttive di dialogo tra le parti,",
+      "reason": "Union and remote-work procedures, superseded by 2025 agreement; no standalone worker-level pay; alias identity purely administrative."
+    },
+    {
+      "institute": "insurance_and_mentoring",
+      "clause": "Copertura assicurativa e attività di affiancamento, pp. 25-26",
+      "text": 1,
+      "page": 25,
+      "quote": "Le amministrazioni stipulano una apposita polizza assicurativa",
+      "reason": "Employer insurance contract and mentoring are not monthly payroll; separately listed paid violence leave."
+    },
+    {
+      "institute": "superseded_2023_pay",
+      "clause": "Retribuzione risultato, welfare, bilinguismo e distacco, pp. 27-30",
+      "text": 1,
+      "page": 27,
+      "quote": "ai dirigenti e professionisti che\n   conseguano le valutazioni più elevate",
+      "reason": "2025 agreement replaces these clauses; 2025 versions separately surveyed."
+    },
+    {
+      "institute": "managerial_negotiation_2023",
+      "clause": "Sezione dirigenti e relazioni sindacali, pp. 31-35",
+      "text": 1,
+      "page": 32,
+      "quote": "La presente Sezione si applica ai dirigenti con rapporto di lavoro",
+      "reason": "Coverage and union procedures superseded or continued, no distinct fixed pay."
+    },
+    {
+      "institute": "superseded_2023_pay_levels",
+      "clause": "Trattamento economico e fondi, pp. 37-40",
+      "text": 1,
+      "page": 37,
+      "quote": "€ 60.102,87.",
+      "reason": "Older pay values replaced by 2025 agreement for 2026-27; fund aggregates are not individual payroll entitlements."
+    },
+    {
+      "institute": "superseded_2023_positions_and_salaries",
+      "clause": "Retribuzione e fondi, pp. 41-50",
+      "text": 1,
+      "page": 41,
+      "quote": "entro i valori annui lordi, a regime, minimo e massimo",
+      "reason": "Previous salary/position figures replaced in 2025; general class handling and healthcare exclusivity separately surveyed; collective funds are employer budgets."
+    },
+    {
+      "institute": "enac_ispesl_collective_funds",
+      "clause": "Fondi ENAC e INAIL ex ISPESL, pp. 51-52",
+      "text": 1,
+      "page": 51,
+      "quote": "sono computate in apposita e distinta sezione del Fondo",
+      "reason": "Aggregate institution-level earmarking without directly payable worker-level rate."
+    },
+    {
+      "institute": "professional_relations_2023",
+      "clause": "Sezione professionisti e relazioni sindacali, pp. 53-58",
+      "text": 1,
+      "page": 54,
+      "quote": "La presente Sezione del contratto collettivo nazionale di lavoro si applica ai",
+      "reason": "Scope and local bargaining, no specific numerical payroll rule; replaced by 2025 text."
+    },
+    {
+      "institute": "older_professional_pay",
+      "clause": "Trattamento professionisti, pp. 59-60",
+      "text": 1,
+      "page": 59,
+      "quote": "Gli stipendi tabellari del personale ricompreso nell’Area dei professionisti",
+      "reason": "Historical amounts superseded by 2025 salary tables; individual grandfathered allowances surveyed under 2025 text."
+    },
+    {
+      "institute": "old_medical_and_enac_pay",
+      "clause": "Medical and ENAC articles and tables, pp. 61-70",
+      "text": 1,
+      "page": 61,
+      "quote": "Livelli differenziati di professionalità",
+      "reason": "Old salaries and medical leave superseded by 2025 renewal; table 1-2 employer funds, no per-worker payroll; special training secondment separately surveyed."
+    },
+    {
+      "institute": "old_2023_salary_tables",
+      "clause": "Tabelle 4-11, pp. 71-74",
+      "text": 1,
+      "page": 71,
+      "quote": "Tabella 4",
+      "reason": "Historical position/salary levels superseded by 2025 tables, which are surveyed; exclusivity table 3 remains live."
+    },
+    {
+      "institute": "old_bilingual_declaration",
+      "clause": "Dichiarazione congiunta, p. 75",
+      "text": 1,
+      "page": 75,
+      "quote": "ha partecipato\nalle trattative relative alla definizione dell’indennità di bilinguismo",
+      "reason": "Procedural record about previous amount; 2025 bilingual amount surveyed."
+    },
+    {
+      "institute": "frontmatter_2020",
+      "clause": "pp. 1-9",
+      "text": 2,
+      "page": 1,
+      "quote": "Al termine della riunione le parti sottoscrivono l’allegato Contratto Collettivo Nazionale di",
+      "reason": "Signed cover, index and scope definitions; no separate payable amounts."
+    },
+    {
+      "institute": "older_advance_pay",
+      "clause": "Art. 2 c. 6, p. 10",
+      "text": 2,
+      "page": 10,
+      "quote": "L’importo di tale\ncopertura è pari al 30% della previsione Istat dell’inflazione",
+      "reason": "Earlier advance rule superseded for 2025-27 by 2025 CCNL art. 2 c. 6."
+    },
+    {
+      "institute": "union_relations_2020",
+      "clause": "Artt. 3-9, pp. 12-17",
+      "text": 2,
+      "page": 12,
+      "quote": "Il sistema delle relazioni sindacali è lo strumento per costruire relazioni stabili tra",
+      "reason": "Union procedural architecture replaced by later agreements; no direct salary."
+    },
+    {
+      "institute": "assembly_contract_and_old_violence",
+      "clause": "Artt. 11-14, pp. 18-20",
+      "text": 2,
+      "page": 18,
+      "quote": "Il personale destinatario del presente CCNL ha diritto a partecipare",
+      "reason": "Union assemblies governed by separate framework, employment administration; violence leave superseded and surveyed in 2023 text."
+    },
+    {
+      "institute": "travel_reimbursement_holiday_recall",
+      "clause": "Art. 15 c. 12, p. 22",
+      "text": 2,
+      "page": 22,
+      "quote": "il personale ha diritto al rimborso delle spese documentate per il viaggio di rientro",
+      "reason": "Actual documented expense reimbursement, not payroll remuneration."
+    },
+    {
+      "institute": "old_sickness_and_parental",
+      "clause": "Artt. 19-20, 23, pp. 25-29",
+      "text": 2,
+      "page": 25,
+      "quote": "I dirigenti o i professionisti non in prova assenti per malattia",
+      "reason": "Illness/lifesaving and parental rules replaced by 2023 agreement and surveyed there."
+    },
+    {
+      "institute": "administrative_leave_training",
+      "clause": "Artt. 24-26, pp. 29-30",
+      "text": 2,
+      "page": 29,
+      "quote": "Norme comuni sulle aspettative",
+      "reason": "Leave application sequence, personal files and training policy; no additional directly payable amounts."
+    },
+    {
+      "institute": "training_ispesl_and_attendance_funds",
+      "clause": "Artt. 26-29, pp. 31-33",
+      "text": 2,
+      "page": 32,
+      "quote": "al personale dell’ex ISPESL transitato all’INAIL",
+      "reason": "Older temporary research-entity classification, fund management and training; replaced or not direct individual payroll."
+    },
+    {
+      "institute": "insurance_legal_and_discipline_policy",
+      "clause": "Artt. 31-34, pp. 34-38",
+      "text": 2,
+      "page": 34,
+      "quote": "Le amministrazioni assumono le iniziative necessarie per la copertura assicurativa",
+      "reason": "Insurance/legal defence employer expenses and professional conduct rules; pay consequences of discipline separately recorded."
+    },
+    {
+      "institute": "disciplinary_proceedings",
+      "clause": "Artt. 36 cc. 9-12, 39-40, pp. 42-47",
+      "text": 2,
+      "page": 47,
+      "quote": "La sanzione concordemente determinata in esito alla procedura conciliativa",
+      "reason": "Offence classification and dispute/conciliation procedure; related actual pay consequences separately surveyed."
+    },
+    {
+      "institute": "manager_scope_2020",
+      "clause": "Sezione dirigenti, pp. 49-50",
+      "text": 2,
+      "page": 50,
+      "quote": "La presente sezione si applica ai dirigenti con rapporto di lavoro",
+      "reason": "Section divider and eligibility only."
+    },
+    {
+      "institute": "managerial_negotiation_2020",
+      "clause": "Artt. 43-45, pp. 51-53",
+      "text": 2,
+      "page": 51,
+      "quote": "Sono oggetto di confronto:",
+      "reason": "Union bargaining and appointments, no direct nationally determined worker amount; superseded by later agreement."
+    },
+    {
+      "institute": "superseded_2020_levels_and_funds",
+      "clause": "Artt. 46-52, pp. 54-58",
+      "text": 2,
+      "page": 54,
+      "quote": "€ 57.892,87.",
+      "reason": "Older salary and position amounts replaced by 2025 renewal; collective pools not per-worker pay; general assignment art. 53 surveyed separately."
+    },
+    {
+      "institute": "healthcare_positions_policy",
+      "clause": "Artt. 55-60, pp. 61-63",
+      "text": 2,
+      "page": 63,
+      "quote": "L’amministrazione definisce la graduazione delle posizioni dirigenziali",
+      "reason": "Appointment and local position ranking policy, not nationally fixed employee amount; hours separately surveyed."
+    },
+    {
+      "institute": "historical_salaries_and_fund",
+      "clause": "Artt. 62-69, pp. 64-70",
+      "text": 2,
+      "page": 64,
+      "quote": "La struttura della retribuzione dei dirigenti di cui alla presente sezione si compone",
+      "reason": "Earlier salary/specificity fixed values replaced by later CCNL; employer fund rules not per-person pay; surviving cohort differential and complex structure indemnity separately surveyed."
+    },
+    {
+      "institute": "old_medical_leave_probation_and_enac",
+      "clause": "Artt. 74-82, pp. 73-80",
+      "text": 2,
+      "page": 73,
+      "quote": "Assenze per l’espletamento di visite, terapie, prestazioni specialistiche od esami",
+      "reason": "Medical visit rule replaced by 2025, probation/employment scope are procedure, ENAC salary replaced by 2025; group funds not individual pay."
+    },
+    {
+      "institute": "old_professional_negotiation_and_pay",
+      "clause": "Artt. 82-97, pp. 81-90",
+      "text": 2,
+      "page": 81,
+      "quote": "tecnico-professionale, si armonizzi con le logiche che governano l’attività dell’ente",
+      "reason": "Coverage, bargaining and earlier salary tables superseded by 2025 renewal; group funds not worker-level pay; specialist training continuing in 2023 text."
+    },
+    {
+      "institute": "old_medical_visits_and_2020_tables",
+      "clause": "Artt. 99-105 and tables 1-9, pp. 91-100",
+      "text": 2,
+      "page": 91,
+      "quote": "le amministrazioni possono\nautorizzare il comando finalizzato stabilendo se ed in quale misura",
+      "reason": "Earlier salary tables and visit rules replaced by 2025 renewal; older general references and fund mechanics not separate employee entitlements."
+    },
+    {
+      "institute": "professional_registration_refund",
+      "clause": "Art. 106, p. 96",
+      "text": 2,
+      "page": 96,
+      "quote": "La contrattazione integrativa può prevedere la rimborsabilità della quota annuale di\niscrizione agli albi professionali",
+      "reason": "Optional local reimbursement of documented membership expense, not national salary."
+    },
+    {
+      "institute": "declarations_2020",
+      "clause": "Dichiarazioni congiunte n. 2-9, 11, pp. 101-103",
+      "text": 2,
+      "page": 102,
+      "quote": "Le parti, nel condividere gli obiettivi stabiliti per la diffusione del lavoro agile",
+      "reason": "Clarifications of already surveyed leave/sickness and aspirational future action; no separate payable amount. TFS declaration 10 separately surveyed."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 259 pages of the three signed texts read; the earlier agreements these texts refer to are not yet acquired."
+}

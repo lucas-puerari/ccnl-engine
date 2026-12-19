@@ -1,5 +1,1827 @@
 {
   "schema_version": 1,
   "ccnl_id": "consorzi-agrari-assocap",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_after_eight_years",
+      "institute": "annual_leave",
+      "variant": "after_eight_years",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 30 c. 1"
+      },
+      "discriminant": "after_eight_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm 30 days / 195 hours after eight years and test."
+    },
+    {
+      "id": "annual_leave_donated_leave",
+      "institute": "annual_leave",
+      "variant": "donated_leave",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 30-bis"
+      },
+      "discriminant": "donated_leave",
+      "rule": "ccnl/consorzi-agrari-assocap:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transfer at most 10 accrued days per year above statutory minimum to qualifying worker, maximum 30 received; no cash-out; test."
+    },
+    {
+      "id": "annual_leave_first_eight_years",
+      "institute": "annual_leave",
+      "variant": "first_eight_years",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 30 c. 1"
+      },
+      "discriminant": "first_eight_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm 25 days / 162.5 hours in first 8 years and test."
+    },
+    {
+      "id": "annual_leave_five_day_week_factor",
+      "institute": "annual_leave",
+      "variant": "five_day_week_factor",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 30 c. 2"
+      },
+      "discriminant": "five_day_week_factor",
+      "rule": "ccnl/consorzi-agrari-assocap:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply 1.2 days per working day on five-day week except Saturday holiday; test."
+    },
+    {
+      "id": "annual_leave_termination_unused",
+      "institute": "annual_leave",
+      "variant": "termination_unused",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 30 c. 8"
+      },
+      "discriminant": "termination_unused",
+      "rule": "ccnl/consorzi-agrari-assocap:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unused holidays as 1/26 monthly pay per day; fraction >15 days rounds to month; test."
+    },
+    {
+      "id": "base_salary_contingency_five",
+      "institute": "base_salary",
+      "variant": "contingency_five",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 5° livello"
+      },
+      "discriminant": "contingency_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 524,41; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_four",
+      "institute": "base_salary",
+      "variant": "contingency_four",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 4° livello"
+      },
+      "discriminant": "contingency_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 526,95; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_four_super",
+      "institute": "base_salary",
+      "variant": "contingency_four_super",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 4° livello super"
+      },
+      "discriminant": "contingency_four_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 528,57; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_one",
+      "institute": "base_salary",
+      "variant": "contingency_one",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 1° livello"
+      },
+      "discriminant": "contingency_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 542,43; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_q",
+      "institute": "base_salary",
+      "variant": "contingency_q",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 1° livello"
+      },
+      "discriminant": "contingency_q",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 542,43; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_six",
+      "institute": "base_salary",
+      "variant": "contingency_six",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 6° livello"
+      },
+      "discriminant": "contingency_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 521,73; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_three",
+      "institute": "base_salary",
+      "variant": "contingency_three",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 3° livello"
+      },
+      "discriminant": "contingency_three",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 530,19; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_three_super",
+      "institute": "base_salary",
+      "variant": "contingency_three_super",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 3° livello super"
+      },
+      "discriminant": "contingency_three_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 532,94; collect level-specific test."
+    },
+    {
+      "id": "base_salary_contingency_two",
+      "institute": "base_salary",
+      "variant": "contingency_two",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato B, 2° livello"
+      },
+      "discriminant": "contingency_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle frozen contingency € 538,73; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_five",
+      "institute": "base_salary",
+      "variant": "level_five",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 5° livello"
+      },
+      "discriminant": "level_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 1.233,03, 2027 € 1.268,27 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_four",
+      "institute": "base_salary",
+      "variant": "level_four",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 4° livello"
+      },
+      "discriminant": "level_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 1.375,68, 2027 € 1.415,00 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_four_super",
+      "institute": "base_salary",
+      "variant": "level_four_super",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 4° livello super"
+      },
+      "discriminant": "level_four_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 1.468,82, 2027 € 1.510,80 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_one",
+      "institute": "base_salary",
+      "variant": "level_one",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 1° livello"
+      },
+      "discriminant": "level_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 2.212,99, 2027 € 2.276,24 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_q",
+      "institute": "base_salary",
+      "variant": "level_q",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 1° livello"
+      },
+      "discriminant": "level_q",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 2.212,99, 2027 € 2.276,24 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_six",
+      "institute": "base_salary",
+      "variant": "level_six",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 6° livello"
+      },
+      "discriminant": "level_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 1.070,87, 2027 € 1.101,48 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_three",
+      "institute": "base_salary",
+      "variant": "level_three",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 3° livello"
+      },
+      "discriminant": "level_three",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 1.574,42, 2027 € 1.619,42 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_three_super",
+      "institute": "base_salary",
+      "variant": "level_three_super",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 3° livello super"
+      },
+      "discriminant": "level_three_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 1.710,74, 2027 € 1.759,64 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_level_two",
+      "institute": "base_salary",
+      "variant": "level_two",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato A, 2° livello"
+      },
+      "discriminant": "level_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle 2026 € 2.002,97, 2027 € 2.060,22 match annex A; collect level-specific test."
+    },
+    {
+      "id": "base_salary_occasional_hourly",
+      "institute": "base_salary",
+      "variant": "occasional_hourly",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 33 c. 7"
+      },
+      "discriminant": "occasional_hourly",
+      "rule": "ccnl/consorzi-agrari-assocap:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply hourly 1/169 to occasional and sub-month employment; test."
+    },
+    {
+      "id": "bonus_pdr_guaranteed_two_percent",
+      "institute": "bonus_pdr",
+      "variant": "guaranteed_two_percent",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 2 c. 10"
+      },
+      "discriminant": "guaranteed_two_percent",
+      "rule": "ccnl/consorzi-agrari-assocap:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2% of base salary for fourteen months when no objectives achieved; model objectives and guarantee; add collected test."
+    },
+    {
+      "id": "cash_allowance_cashier",
+      "institute": "cash_allowance",
+      "variant": "cashier",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 35 cc. 1–2"
+      },
+      "discriminant": "cashier",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[*].fixed_allowances",
+      "calculation": "cash_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle €55 cashier allowance incorrectly applies to levels Q, 1, 2 (Art.35 c.5 excludes first two levels); restrict and test."
+    },
+    {
+      "id": "child_sickness_hospital_day_and_four_hours",
+      "institute": "child_sickness",
+      "variant": "hospital_day_and_four_hours",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 27 c) c. 12"
+      },
+      "discriminant": "hospital_day_and_four_hours",
+      "rule": "ccnl/consorzi-agrari-assocap:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay child hospitalization day and 4 annual paid hours for illness under age 3; unpaid other days, test."
+    },
+    {
+      "id": "death_benefit_notice_and_tfr",
+      "institute": "death_benefit",
+      "variant": "notice_and_tfr",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 49"
+      },
+      "discriminant": "notice_and_tfr",
+      "rule": "ccnl/consorzi-agrari-assocap:death_benefit",
+      "calculation": "death_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Settle notice and TFR to statutory beneficiaries, plus grandfathered fund balance; test."
+    },
+    {
+      "id": "degree_allowance_master",
+      "institute": "degree_allowance",
+      "variant": "master",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 35 c. 9"
+      },
+      "discriminant": "master",
+      "rule": "ccnl/consorzi-agrari-assocap:degree_allowance",
+      "calculation": "degree_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one level-specific seniority increment for degree; test."
+    },
+    {
+      "id": "degree_allowance_three_year",
+      "institute": "degree_allowance",
+      "variant": "three_year",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 35 c. 9"
+      },
+      "discriminant": "three_year",
+      "rule": "ccnl/consorzi-agrari-assocap:degree_allowance",
+      "calculation": "degree_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 60% of degree allowance for three-year degree; test."
+    },
+    {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 32 c. 1 c)"
+      },
+      "discriminant": "four_hours",
+      "rule": "ccnl/consorzi-agrari-assocap:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap authorized disciplinary deduction at 4 contractual hourly wages; test."
+    },
+    {
+      "id": "family_leave_bereavement_and_illness",
+      "institute": "family_leave",
+      "variant": "bereavement_and_illness",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 27 a) c. 1"
+      },
+      "discriminant": "bereavement_and_illness",
+      "rule": "ccnl/consorzi-agrari-assocap:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 3 days for eligible close relatives, 1 day for other Art.433 relatives; test."
+    },
+    {
+      "id": "family_leave_elder_care_four_hours",
+      "institute": "family_leave",
+      "variant": "elder_care_four_hours",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 27 a) c. 4-bis"
+      },
+      "discriminant": "elder_care_four_hours",
+      "rule": "ccnl/consorzi-agrari-assocap:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 4 hours for documented elder/seriously ill relative appointments; test."
+    },
+    {
+      "id": "family_leave_unpaid_long",
+      "institute": "family_leave",
+      "variant": "unpaid_long",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 27 a) c. 5"
+      },
+      "discriminant": "unpaid_long",
+      "rule": "ccnl/consorzi-agrari-assocap:family_leave",
+      "calculation": "family_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend pay and contractual seniority on qualifying unpaid family leave of up to three years; test."
+    },
+    {
+      "id": "fourteenth_month_prior_year_easter_august",
+      "institute": "fourteenth_month",
+      "variant": "prior_year_easter_august",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 41 cc. 2–3"
+      },
+      "discriminant": "prior_year_easter_august",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle only declares 14 monthly payments, not prior-year accrual and settlement at current rate at Easter/August; implement and test."
+    },
+    {
+      "id": "function_allowance_level_one",
+      "institute": "function_allowance",
+      "variant": "level_one",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 35 c. 7"
+      },
+      "discriminant": "level_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[1].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pay €192.50 monthly 1st level and test."
+    },
+    {
+      "id": "function_allowance_level_two",
+      "institute": "function_allowance",
+      "variant": "level_two",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 35 c. 7"
+      },
+      "discriminant": "level_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[2].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pay €115.50 monthly 2nd level and test."
+    },
+    {
+      "id": "function_allowance_quadri",
+      "institute": "function_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 35 c. 7"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#levels[Q].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle Q INDENNITA_DI_FUNZIONE is €335.50, signed text €335.00; correct and collect a test."
+    },
+    {
+      "id": "health_fund_filcoop_permanent",
+      "institute": "health_fund",
+      "variant": "filcoop_permanent",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 37 c. 3"
+      },
+      "discriminant": "filcoop_permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_consorzi_agrari.py::test_filcoop_sanitario_charges_a_twelfth_of_each_share"
+      ],
+      "remediation": "Recheck linked text and collected scenario at next renewal."
+    },
+    {
+      "id": "health_leave_thermal_one_third",
+      "institute": "health_leave",
+      "variant": "thermal_one_third",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 25 cc. 5–6"
+      },
+      "discriminant": "thermal_one_third",
+      "rule": "ccnl/consorzi-agrari-assocap:health_leave",
+      "calculation": "health_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay one third of authorized preventive thermal care; test."
+    },
+    {
+      "id": "marriage_leave_fifteen_calendar_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_calendar_days",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 25 c. 4"
+      },
+      "discriminant": "fifteen_calendar_days",
+      "rule": "ccnl/consorzi-agrari-assocap:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15 calendar days for marriage including religious ceremony, no holiday reduction; test."
+    },
+    {
+      "id": "maternity_full_pay_indefinite",
+      "institute": "maternity",
+      "variant": "full_pay_indefinite",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 38 c. 2 c), f)"
+      },
+      "discriminant": "full_pay_indefinite",
+      "rule": "ccnl/consorzi-agrari-assocap:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay employer top-up to 100% INPS benefit for 5 months and authorized early maternity, permanent workers past probation; test."
+    },
+    {
+      "id": "national_bonus_post_1989_level_table",
+      "institute": "national_bonus",
+      "variant": "post_1989_level_table",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato D"
+      },
+      "discriminant": "post_1989_level_table",
+      "rule": "ccnl/consorzi-agrari-assocap:national_bonus",
+      "calculation": "national_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use national bonus table by level for hired after Jan 1989: Q 965.81, 1 939.77, 2 875.74, 3S 779.27, 3 746.28, 4S 727.80, 4 709.31, 5 679.24, 6 648.54; add degree allowance and test."
+    },
+    {
+      "id": "night_work_exclusive",
+      "institute": "night_work",
+      "variant": "exclusive",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 9"
+      },
+      "discriminant": "exclusive",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check exclusive-night 10% in lieu of 40% with collected test."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 9"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check 40% on 22–6 and role eligibility with collected test."
+    },
+    {
+      "id": "night_work_regular_shift",
+      "institute": "night_work",
+      "variant": "regular_shift",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 12"
+      },
+      "discriminant": "regular_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm 20% shift band and test."
+    },
+    {
+      "id": "overtime_night_and_holiday",
+      "institute": "overtime",
+      "variant": "night_and_holiday",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 10"
+      },
+      "discriminant": "night_and_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle OT_NOTTURNO 40% vs 50% text; OT_FESTIVO 50%; fix night, confirm exclusions and non-cumulation; test."
+    },
+    {
+      "id": "overtime_supplementary_and_weekday",
+      "institute": "overtime",
+      "variant": "supplementary_and_weekday",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 cc. 1–2, 7"
+      },
+      "discriminant": "supplementary_and_weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle OT_DIURNO 20% differs from text 25%; correct band and distinguish supplementary 39–40 from overtime above 40; test."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 22 c. 5"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/consorzi-agrari-assocap:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 4 days / 26 hours abolished-holiday leave (1.2 convention), cash unused balance year end; test."
+    },
+    {
+      "id": "paid_leave_training_eight_hours",
+      "institute": "paid_leave",
+      "variant": "training_eight_hours",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 22 c. 6 bis"
+      },
+      "discriminant": "training_eight_hours",
+      "rule": "ccnl/consorzi-agrari-assocap:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 8 hours professional training leave if requested, with eligibility; test."
+    },
+    {
+      "id": "paid_leave_working_time_reduction",
+      "institute": "paid_leave",
+      "variant": "working_time_reduction",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 22 c. 6"
+      },
+      "discriminant": "working_time_reduction",
+      "rule": "ccnl/consorzi-agrari-assocap:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 8 annual paid reduction hours, plus 4 or 8 shift-worker hours depending on schedule; test."
+    },
+    {
+      "id": "paid_training_apprentice_hours",
+      "institute": "paid_training",
+      "variant": "apprentice_hours",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 4 f)"
+      },
+      "discriminant": "apprentice_hours",
+      "rule": "ccnl/consorzi-agrari-assocap:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay mandatory apprentice training attendance and exams without withholding; test."
+    },
+    {
+      "id": "paid_training_dual_internal_ten_percent",
+      "institute": "paid_training",
+      "variant": "dual_internal_ten_percent",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E accordo qualifica c. 4"
+      },
+      "discriminant": "dual_internal_ten_percent",
+      "rule": "ccnl/consorzi-agrari-assocap:paid_training",
+      "calculation": "paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 10% of applicable working wage for internal dual apprentice training, zero for external education including indirect and deferred pay; test."
+    },
+    {
+      "id": "parental_leave_daily_nursing_rest",
+      "institute": "parental_leave",
+      "variant": "daily_nursing_rest",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 38 c. 4"
+      },
+      "discriminant": "daily_nursing_rest",
+      "rule": "ccnl/consorzi-agrari-assocap:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Paid daily nursing rest 2h, 1h for <6h, half hour company nursery, double multiple births; test."
+    },
+    {
+      "id": "parental_leave_first_month_half_pay",
+      "institute": "parental_leave",
+      "variant": "first_month_half_pay",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 38 c. 2 e)"
+      },
+      "discriminant": "first_month_half_pay",
+      "rule": "ccnl/consorzi-agrari-assocap:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up first optional parental month to 50% pay for eligible mother or father; test."
+    },
+    {
+      "id": "parental_leave_hourly_minimum_four",
+      "institute": "parental_leave",
+      "variant": "hourly_minimum_four",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 27 b) c. 11"
+      },
+      "discriminant": "hourly_minimum_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Model four-hour minimum block with test; not a day-to-hour conversion."
+    },
+    {
+      "id": "part_time_pro_rata",
+      "institute": "part_time",
+      "variant": "pro_rata",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 17 cc. 3, 13"
+      },
+      "discriminant": "pro_rata",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify pro rata contract amounts with collected text-specific test."
+    },
+    {
+      "id": "part_time_supplementary_excess_fifty",
+      "institute": "part_time",
+      "variant": "supplementary_excess_fifty",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 17 c. 7"
+      },
+      "discriminant": "supplementary_excess_fifty",
+      "rule": "ccnl/consorzi-agrari-assocap:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% when supplementary-hour limits exceeded; test."
+    },
+    {
+      "id": "part_time_supplementary_thirty",
+      "institute": "part_time",
+      "variant": "supplementary_thirty",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 17 c. 7"
+      },
+      "discriminant": "supplementary_thirty",
+      "rule": "ccnl/consorzi-agrari-assocap:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay supplementary hours with 30% including indirect and deferred pay except TFR; enforce hour limits; test."
+    },
+    {
+      "id": "part_time_temporary_schedule_ten",
+      "institute": "part_time",
+      "variant": "temporary_schedule_ten",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 17 c. 8"
+      },
+      "discriminant": "temporary_schedule_ten",
+      "rule": "ccnl/consorzi-agrari-assocap:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 10% for temporary relocation of part-time hours with parent exclusions; test."
+    },
+    {
+      "id": "paternity_leave_extra_two_days",
+      "institute": "paternity_leave",
+      "variant": "extra_two_days",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 27 b) c. 9"
+      },
+      "discriminant": "extra_two_days",
+      "rule": "ccnl/consorzi-agrari-assocap:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay two additional days on birth/adoption/foster placement; test."
+    },
+    {
+      "id": "pension_fund_filcoop_contributions",
+      "institute": "pension_fund",
+      "variant": "filcoop_contributions",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 44 cc. 1–3"
+      },
+      "discriminant": "filcoop_contributions",
+      "rule": "ccnl/consorzi-agrari-assocap:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer and worker 1% TFR base and TFR transfer 2% for pre-1993, 100% post-1993 on opt-in; test."
+    },
+    {
+      "id": "pension_fund_nonmember_replacement_four_percent",
+      "institute": "pension_fund",
+      "variant": "nonmember_replacement_four_percent",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 44 cc. 4–6"
+      },
+      "discriminant": "nonmember_replacement_four_percent",
+      "rule": "ccnl/consorzi-agrari-assocap:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay non-FILCOOP member 4% of prior-year base+seniority+degree over 14 months each January, prorated joining/leaving; offset employer fund contribution where joined; test."
+    },
+    {
+      "id": "personal_leave_short_paid_24_hours",
+      "institute": "personal_leave",
+      "variant": "short_paid_24_hours",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 25 c. 3"
+      },
+      "discriminant": "short_paid_24_hours",
+      "rule": "ccnl/consorzi-agrari-assocap:personal_leave",
+      "calculation": "personal_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 24h motivated brief leave, usable until next March; test."
+    },
+    {
+      "id": "production_bonus_national_frozen_1990",
+      "institute": "production_bonus",
+      "variant": "national_frozen_1990",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 42"
+      },
+      "discriminant": "national_frozen_1990",
+      "rule": "ccnl/consorzi-agrari-assocap:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve individual frozen 1990 national production award annual with 1/12 per worked month; acquire 1987 formula for post-1989 joiners; test."
+    },
+    {
+      "id": "relocation_allowance_married_and_dependents",
+      "institute": "relocation_allowance",
+      "variant": "married_and_dependents",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 40 c. 4 b)–c)"
+      },
+      "discriminant": "married_and_dependents",
+      "rule": "ccnl/consorzi-agrari-assocap:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 25/30ths for married + 5/30ths for each moving dependent, 1/5 if housing provided; test."
+    },
+    {
+      "id": "relocation_allowance_single",
+      "institute": "relocation_allowance",
+      "variant": "single",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 40 c. 4 a)"
+      },
+      "discriminant": "single",
+      "rule": "ccnl/consorzi-agrari-assocap:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 15/30ths of base+contingency for transferred single worker, 1/5 if housing provided; test."
+    },
+    {
+      "id": "saturday_work_levels_one_two",
+      "institute": "saturday_work",
+      "variant": "levels_one_two",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 22 c. 4"
+      },
+      "discriminant": "levels_one_two",
+      "rule": "ccnl/consorzi-agrari-assocap:saturday_work",
+      "calculation": "saturday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 1st/2nd level Saturday additional hours at normal hourly rate subject to absorbable existing allowances; test."
+    },
+    {
+      "id": "seniority_bonus_pre_1997_cohort",
+      "institute": "seniority_bonus",
+      "variant": "pre_1997_cohort",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 43 cc. 1–2"
+      },
+      "discriminant": "pre_1997_cohort",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.loyalty_premium",
+      "calculation": "seniority_bonus",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle loyalty_premium models 25th anniversary and early exit; collected early-exit tests do not prove 25th anniversary or full pay basis; add test."
+    },
+    {
+      "id": "seniority_increments_biennial_five",
+      "institute": "seniority_increments",
+      "variant": "biennial_five",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 5° livello"
+      },
+      "discriminant": "biennial_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 41,32, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_four",
+      "institute": "seniority_increments",
+      "variant": "biennial_four",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 4° livello"
+      },
+      "discriminant": "biennial_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 43,12, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_four_super",
+      "institute": "seniority_increments",
+      "variant": "biennial_four_super",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 4° livello super"
+      },
+      "discriminant": "biennial_four_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 44,16, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_one",
+      "institute": "seniority_increments",
+      "variant": "biennial_one",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 1° livello"
+      },
+      "discriminant": "biennial_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 53,20, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_q",
+      "institute": "seniority_increments",
+      "variant": "biennial_q",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 1° livello"
+      },
+      "discriminant": "biennial_q",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 53,20, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_six",
+      "institute": "seniority_increments",
+      "variant": "biennial_six",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 6° livello"
+      },
+      "discriminant": "biennial_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 39,51, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_three",
+      "institute": "seniority_increments",
+      "variant": "biennial_three",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 3° livello"
+      },
+      "discriminant": "biennial_three",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 45,19, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_three_super",
+      "institute": "seniority_increments",
+      "variant": "biennial_three_super",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 3° livello super"
+      },
+      "discriminant": "biennial_three_super",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 47,00, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "seniority_increments_biennial_two",
+      "institute": "seniority_increments",
+      "variant": "biennial_two",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 34; Allegato C, 2° livello"
+      },
+      "discriminant": "biennial_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle two-year increment € 50,61, maximum five; collect level-specific test of amount and 1st/16th effective date."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 8"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/consorzi-agrari-assocap:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up apprentice net pay 100% first three months, 50% next three, with 6-month comporto; test."
+    },
+    {
+      "id": "sickness_fixed_term_four_month_exclusion",
+      "institute": "sickness",
+      "variant": "fixed_term_four_month_exclusion",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 36 c. 15"
+      },
+      "discriminant": "fixed_term_four_month_exclusion",
+      "rule": "ccnl/consorzi-agrari-assocap:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude company top-up for fixed-term sickness in initial 4 months, then only through contract end; test."
+    },
+    {
+      "id": "sickness_part_time_comporto",
+      "institute": "sickness",
+      "variant": "part_time_comporto",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 17 c. 14"
+      },
+      "discriminant": "part_time_comporto",
+      "rule": "ccnl/consorzi-agrari-assocap:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate sickness coverage and job protection to part-time duration; test."
+    },
+    {
+      "id": "sickness_seniority_bands",
+      "institute": "sickness",
+      "variant": "seniority_bands",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 36 cc. 4–7"
+      },
+      "discriminant": "seniority_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle band from 108 months keeps comporto 360 days but table states 12 months; investigate correct top-up and test net calculation."
+    },
+    {
+      "id": "sickness_terminal_additional_year",
+      "institute": "sickness",
+      "variant": "terminal_additional_year",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 36 c. 12"
+      },
+      "discriminant": "terminal_additional_year",
+      "rule": "ccnl/consorzi-agrari-assocap:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Continue full wages up to 12 months beyond comporto for certified terminal disease where INPS disability rejected; test."
+    },
+    {
+      "id": "sickness_tuberculosis",
+      "institute": "sickness",
+      "variant": "tuberculosis",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 36 cc. 8–9"
+      },
+      "discriminant": "tuberculosis",
+      "rule": "ccnl/consorzi-agrari-assocap:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top-up after six months service and 18-month job-protection for TB; test."
+    },
+    {
+      "id": "study_leave_triennial_250",
+      "institute": "study_leave",
+      "variant": "triennial_250",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 26 cc. 1–4"
+      },
+      "discriminant": "triennial_250",
+      "rule": "ccnl/consorzi-agrari-assocap:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 250h per three years, max 150/year, plus 50 exam year, 5% simultaneous and shared pool; test."
+    },
+    {
+      "id": "sunday_holiday_coincident",
+      "institute": "sunday_holiday",
+      "variant": "coincident",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 24 c. 2"
+      },
+      "discriminant": "coincident",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm holiday coincidence 1/26 and 4 November first Sunday, instead of fixed November 4; test."
+    },
+    {
+      "id": "sunday_holiday_holiday_shift",
+      "institute": "sunday_holiday",
+      "variant": "holiday_shift",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 12"
+      },
+      "discriminant": "holiday_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 20% holiday shift and role-specific tests."
+    },
+    {
+      "id": "sunday_holiday_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 24 c. 4"
+      },
+      "discriminant": "rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify rest-day-only festive 50% with compensatory day and test."
+    },
+    {
+      "id": "sunday_holiday_sunday_shift",
+      "institute": "sunday_holiday",
+      "variant": "sunday_shift",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 12"
+      },
+      "discriminant": "sunday_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 20% Sunday shift with compensatory rest and test."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 3 c. 3"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay contractual notice at end of apprenticeship if terminating or give proper notice; test."
+    },
+    {
+      "id": "termination_notice_dismissal_after_five_years",
+      "institute": "termination_notice",
+      "variant": "dismissal_after_five_years",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 47 c. 2 b)"
+      },
+      "discriminant": "dismissal_after_five_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-6-61-dismissal-3]"
+      ],
+      "remediation": "Recheck linked text and collected scenario at next renewal."
+    },
+    {
+      "id": "termination_notice_dismissal_up_to_five_years",
+      "institute": "termination_notice",
+      "variant": "dismissal_up_to_five_years",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 47 c. 2 a)"
+      },
+      "discriminant": "dismissal_up_to_five_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-Q-60-dismissal-2]"
+      ],
+      "remediation": "Recheck linked text and collected scenario at next renewal."
+    },
+    {
+      "id": "termination_notice_historical_1972",
+      "institute": "termination_notice",
+      "variant": "historical_1972",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 47 c. 3"
+      },
+      "discriminant": "historical_1972",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grandfather superior 1970 notice for still-serving pre-1973 workers; acquire historic table and test."
+    },
+    {
+      "id": "termination_notice_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "maternity_resignation",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 38 c. 8"
+      },
+      "discriminant": "maternity_resignation",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay dismissal-equivalent entitlements on protected maternity/adoption resignation; test."
+    },
+    {
+      "id": "termination_notice_resignation_half",
+      "institute": "termination_notice",
+      "variant": "resignation_half",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 47 c. 4"
+      },
+      "discriminant": "resignation_half",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute worker resignation notice at half employer period and employer-side absence indemnity; test."
+    },
+    {
+      "id": "termination_tfr_advance_marriage_thirty_percent",
+      "institute": "termination_tfr",
+      "variant": "advance_marriage_thirty_percent",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato F c. 8-bis"
+      },
+      "discriminant": "advance_marriage_thirty_percent",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow once-only advance for wedding expenses up to 30% of accrued TFR; test."
+    },
+    {
+      "id": "termination_tfr_advance_maternity_gap",
+      "institute": "termination_tfr",
+      "variant": "advance_maternity_gap",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato F c. 10"
+      },
+      "discriminant": "advance_maternity_gap",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Permit TFR advance bridging INPS maternity indemnity and full net salary during post-maternity leave or adoption; test."
+    },
+    {
+      "id": "termination_tfr_advance_priority",
+      "institute": "termination_tfr",
+      "variant": "advance_priority",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato F cc. 1–8"
+      },
+      "discriminant": "advance_priority",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement priority for TFR advances, eligibility for housing, health, loans, other cases, annual cap and queue; test."
+    },
+    {
+      "id": "termination_tfr_historic_fund_1986",
+      "institute": "termination_tfr",
+      "variant": "historic_fund_1986",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 48 c. 3"
+      },
+      "discriminant": "historic_fund_1986",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay historical individual fund balance if applicable and backed by worker data; test."
+    },
+    {
+      "id": "termination_tfr_included_pay",
+      "institute": "termination_tfr",
+      "variant": "included_pay",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 48 cc. 1–2"
+      },
+      "discriminant": "included_pay",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "TFR base includes Art.33 a–e, 13th, 14th, fund replacement, national bonus, commissions, allowances, accommodation and fixed ongoing overtime; test."
+    },
+    {
+      "id": "termination_tfr_training_leave_advance",
+      "institute": "termination_tfr",
+      "variant": "training_leave_advance",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 12 c. 8"
+      },
+      "discriminant": "training_leave_advance",
+      "rule": "ccnl/consorzi-agrari-assocap:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training-leave TFR advance exception to ordinary statutory threshold; test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 41 cc. 1, 3"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pay December monthly base Art.33 incl allowances and pro rata when hired or left; test."
+    },
+    {
+      "id": "training_leave_unpaid",
+      "institute": "training_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 12 c. 5"
+      },
+      "discriminant": "unpaid",
+      "rule": "ccnl/consorzi-agrari-assocap:training_leave",
+      "calculation": "training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recognize unpaid training leave and suspend seniority and contractual accruals; test."
+    },
+    {
+      "id": "travel_allowance_delegated_daily",
+      "institute": "travel_allowance",
+      "variant": "delegated_daily",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 39 c. 2"
+      },
+      "discriminant": "delegated_daily",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.capability_basis.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle records delegated_to_second_level and engine variable_pay/travel/handlers.py accepts TravelAllowanceEvent.daily_amount; missing a collected consorzi-agrari-assocap test for a delegated daily rate and eligibility beyond normal hours."
+    },
+    {
+      "id": "union_contributions_delegated_dues",
+      "institute": "union_contributions",
+      "variant": "delegated_dues",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 7"
+      },
+      "discriminant": "delegated_dues",
+      "rule": "ccnl/consorzi-agrari-assocap:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Read annex G to establish amount and authorized delegation withholding; add tests."
+    },
+    {
+      "id": "union_contributions_one_percent_base",
+      "institute": "union_contributions",
+      "variant": "one_percent_base",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato G, nota a verbale"
+      },
+      "discriminant": "one_percent_base",
+      "rule": "ccnl/consorzi-agrari-assocap:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold one percent of base pay each month only with signed worker delegation, remit to designated union; test."
+    },
+    {
+      "id": "violence_leave_four_month_full_pay",
+      "institute": "violence_leave",
+      "variant": "four_month_full_pay",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 11 c. 6"
+      },
+      "discriminant": "four_month_full_pay",
+      "rule": "ccnl/consorzi-agrari-assocap:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four-month salary indemnity for qualifying violence leave, daily/hourly usage and accruals; collect test."
+    },
+    {
+      "id": "worker_category_apprentice_second_half",
+      "institute": "worker_category",
+      "variant": "apprentice_second_half",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 6 c. 2"
+      },
+      "discriminant": "apprentice_second_half",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement phase-dependent apprentice rate: two levels below target first half, one below second; reconcile initial framing and target level; test."
+    },
+    {
+      "id": "worker_category_apprentice_target_five",
+      "institute": "worker_category",
+      "variant": "apprentice_target_five",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 6 c. 3"
+      },
+      "discriminant": "apprentice_target_five",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 90% target level first 12 months and 95% next 12 for target level 5; test."
+    },
+    {
+      "id": "worker_category_apprentice_two_levels_below",
+      "institute": "worker_category",
+      "variant": "apprentice_two_levels_below",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 2 c. 1"
+      },
+      "discriminant": "apprentice_two_levels_below",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Set apprentice pay to two levels below target; graduation and seniority exception; test."
+    },
+    {
+      "id": "worker_category_first_level_45_55",
+      "institute": "worker_category",
+      "variant": "first_level_45_55",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E accordo qualifica c. 4"
+      },
+      "discriminant": "first_level_45_55",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 45% of conventional target in year 1 and 55% in year 2 for dual apprentice work hours; test."
+    },
+    {
+      "id": "worker_category_first_level_60_70",
+      "institute": "worker_category",
+      "variant": "first_level_60_70",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E accordo qualifica c. 4"
+      },
+      "discriminant": "first_level_60_70",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 60% in third year and 70% in fourth of conventional target for dual apprentice; test."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 21 c. 2"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay difference in base pay for higher duties; promote after two months except substitution; test."
+    },
+    {
+      "id": "worker_category_level_six_after_one_year",
+      "institute": "worker_category",
+      "variant": "level_six_after_one_year",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 19, 6° livello"
+      },
+      "discriminant": "level_six_after_one_year",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Automatically pass level 6 workers to level 5 after one year except apprenticeship; test."
+    },
+    {
+      "id": "worker_category_operaio_sickness_profiles",
+      "institute": "worker_category",
+      "variant": "operaio_sickness_profiles",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 19, dichiarazione finale"
+      },
+      "discriminant": "operaio_sickness_profiles",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map listed operative profiles by level to worker category for sickness, not only level; test."
+    },
+    {
+      "id": "worker_category_seasonal_apprentice",
+      "institute": "worker_category",
+      "variant": "seasonal_apprentice",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E art. 11"
+      },
+      "discriminant": "seasonal_apprentice",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model recurring seasonal apprenticeship stages and prorated training period; test."
+    },
+    {
+      "id": "worker_category_third_level_70_80",
+      "institute": "worker_category",
+      "variant": "third_level_70_80",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Allegato E accordo qualifica c. 5"
+      },
+      "discriminant": "third_level_70_80",
+      "rule": "ccnl/consorzi-agrari-assocap:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 70% for higher-training paths >1y, 80% for paths <=1y; test."
+    },
+    {
+      "id": "working_time_hourly_divisor_169",
+      "institute": "working_time",
+      "variant": "hourly_divisor_169",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 23 c. 13"
+      },
+      "discriminant": "hourly_divisor_169",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.hourly_divisor",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle divisor 169 equals text but lacks collected dedicated scenario; collect text-specific test."
+    },
+    {
+      "id": "working_time_hours_40_to_45",
+      "institute": "working_time",
+      "variant": "hours_40_to_45",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 22 c. 3"
+      },
+      "discriminant": "hours_40_to_45",
+      "rule": "ccnl/consorzi-agrari-assocap:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay extra 39–45 weekly hours for exceptional category b at 100% standard hourly rate; test."
+    },
+    {
+      "id": "working_time_weekly_39_45",
+      "institute": "working_time",
+      "variant": "weekly_39_45",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 22 cc. 1–2"
+      },
+      "discriminant": "weekly_39_45",
+      "rule": "ccnl/consorzi-agrari-assocap:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model weekly 39h/45h by job, annual 2028/2340, and 40h threshold for overtime; test."
+    },
+    {
+      "id": "workplace_injury_sickness_bands",
+      "institute": "workplace_injury",
+      "variant": "sickness_bands",
+      "source": {
+        "document_id": "consorzi-agrari-ccnl-2024-2027",
+        "section": "Art. 36 c. 10"
+      },
+      "discriminant": "sickness_bands",
+      "rule": "ccnl/consorzi-agrari-assocap:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply same sickness treatment to workplace injury/occupational illness with INAIL recovery; test."
+    }
+  ]
 }

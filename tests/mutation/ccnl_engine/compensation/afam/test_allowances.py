@@ -50,6 +50,7 @@ def _allowances(level: str, months: int) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("afam-aran")
 @pytest.mark.parametrize(
     ("months", "rpd"),
     [(100, "231.28"), (180, "283.91"), (335, "283.91"), (336, "351.92")],
@@ -59,6 +60,7 @@ def test_rpd_band_of_the_seniority(months: int, rpd: str) -> None:
     assert _allowances("DOCENTE_PRIMA_FASCIA", months)["total"] == Decimal(rpd)
 
 
+@pytest.mark.census("afam-aran")
 def test_cia_of_an_assistente() -> None:
     """The CIA is paid whatever the seniority."""
     assert _allowances("ASSISTENTE", 12)["total"] == Decimal("126.98")

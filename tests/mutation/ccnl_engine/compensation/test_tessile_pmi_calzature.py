@@ -14,6 +14,7 @@ from ccnl_engine import EmployerProfile, Headcount
 from tests.knowledge.ccnl_engine.support import regular_period
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 @pytest.mark.parametrize(
     ("subsector", "base"), [(None, "2497.90"), ("calzature", "2507.94")]
 )
