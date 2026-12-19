@@ -1275,7 +1275,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/laterizi-industria-f021",
       "ruleset_version": "2026.2",
-      "source_hash": "5c8d983c57475be61d6fe5f32fb5a07ec7496024c2263d7ed3955f99a8cda785",
+      "source_hash": "a6c7ad38c566f487d37d722a787fb8fce8969044d8452fe3e7e29a4645942ef1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/laterizi-industria-f021.json.gz"
