@@ -529,11 +529,14 @@
         "section": "Capitolo VII Art. 65"
       },
       "discriminant": "quadri_ear_ex_chimici",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels[A].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ceramica_sanitaria_quadri_ear_text.py::test_the_quadri_of_categoria_a_take_172_a_month[A]",
+        "tests/knowledge/ccnl_engine/compensation/test_ceramica_sanitaria_quadri_ear_text.py::test_the_ear_enters_the_thirteenth"
+      ],
+      "remediation": "Recheck Cap. VII art. 65 at the next renewal."
     },
     {
       "id": "higher_duties_temporary",
