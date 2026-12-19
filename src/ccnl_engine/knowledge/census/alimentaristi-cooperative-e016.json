@@ -1,5 +1,2462 @@
 {
   "schema_version": 1,
   "ccnl_id": "alimentaristi-cooperative-e016",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_accrual",
+      "institute": "annual_leave",
+      "variant": "accrual",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 35"
+      },
+      "discriminant": "accrual",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.accrual_rule is for extra months, not the Art. 35 vacation accrual threshold. Encode the vacation-specific 15-day rule in leave_rules, connect leave accrual, and collect an E016 14/15-day boundary test."
+    },
+    {
+      "id": "annual_leave_annex_2001_residual_deadline",
+      "institute": "annual_leave",
+      "variant": "annex_2001_residual_deadline",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Allegato 10"
+      },
+      "discriminant": "unused vacation after 2000",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "First establish whether the 2001 residual-vacation deadline still governs any leave in 2026–27; if so encode the 30-month deadline, connect the engine, and collect an E016 test."
+    },
+    {
+      "id": "annual_leave_apprentice",
+      "institute": "annual_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 24"
+      },
+      "discriminant": "apprentice",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for annual_leave/apprentice (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "annual_leave_five_six_day",
+      "institute": "annual_leave",
+      "variant": "five_six_day",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 35"
+      },
+      "discriminant": "five_six_day",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.leave_rules is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 17"
+      },
+      "discriminant": "fixed_term",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for annual_leave/fixed_term (Art. 17); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "annual_leave_sugar_discontinuous",
+      "institute": "annual_leave",
+      "variant": "sugar_discontinuous",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 9"
+      },
+      "discriminant": "sugar_discontinuous",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for annual_leave/sugar_discontinuous (Saccarifero 9); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "annual_leave_sugar_seniority_tiers",
+      "institute": "annual_leave",
+      "variant": "sugar_seniority_tiers",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 14"
+      },
+      "discriminant": "sugar_seniority_tiers",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for annual_leave/sugar_seniority_tiers (Saccarifero 14); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "apprenticeship_classification_periods",
+      "institute": "apprenticeship",
+      "variant": "classification_periods",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 24"
+      },
+      "discriminant": "classification_periods",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#apprenticeship is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "base_salary_contingency_edr",
+      "institute": "base_salary",
+      "variant": "contingency_edr",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45 B"
+      },
+      "discriminant": "contingency_edr",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45 A"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.absence_rules.daily_divisor_method is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "base_salary_frozen_1991",
+      "institute": "base_salary",
+      "variant": "frozen_1991",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 5 A"
+      },
+      "discriminant": "frozen_1991",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for base_salary/frozen_1991 (Art. 5 A); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 22"
+      },
+      "discriminant": "higher_duties",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for base_salary/higher_duties (Art. 22); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45 A"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "base_salary_iar_2027",
+      "institute": "base_salary",
+      "variant": "iar_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45 E"
+      },
+      "discriminant": "iar_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "base_salary_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "levels_2026_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45 A"
+      },
+      "discriminant": "levels_2026_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4.py::TestLoadAlimentaristiCooperativeE016::test_e016_level_3_base_salary_2025",
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4.py::TestLoadAlimentaristiCooperativeE016::test_e016_level_3_base_salary_2026"
+      ],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4.py::TestLoadAlimentaristiCooperativeE016::test_e016_level_3_base_salary_2025, tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_4.py::TestLoadAlimentaristiCooperativeE016::test_e016_level_3_base_salary_2026."
+    },
+    {
+      "id": "base_salary_sugar_higher_duties",
+      "institute": "base_salary",
+      "variant": "sugar_higher_duties",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 10"
+      },
+      "discriminant": "sugar_higher_duties",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for base_salary/sugar_higher_duties (Saccarifero 10); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "base_salary_sugar_hourly_divisor_174",
+      "institute": "base_salary",
+      "variant": "sugar_hourly_divisor_174",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 16"
+      },
+      "discriminant": "sugar_hourly_divisor_174",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for base_salary/sugar_hourly_divisor_174 (Saccarifero 16); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "base_salary_sugar_zone_genova_milano_roma",
+      "institute": "base_salary",
+      "variant": "sugar_zone_genova_milano_roma",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 28"
+      },
+      "discriminant": "sugar_zone_genova_milano_roma",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for base_salary/sugar_zone_genova_milano_roma (Saccarifero 28); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "base_salary_travelling_salespeople",
+      "institute": "base_salary",
+      "variant": "travelling_salespeople",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45 A"
+      },
+      "discriminant": "travelling_salespeople",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "bilateral_funds_filcoop_employer_2025",
+      "institute": "bilateral_funds",
+      "variant": "filcoop_employer_2025",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 7 B"
+      },
+      "discriminant": "filcoop_employer_2025",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for bilateral_funds/filcoop_employer_2025 (Art. 7 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "board_lodging_in_kind",
+      "institute": "board_lodging",
+      "variant": "in_kind",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 53"
+      },
+      "discriminant": "in_kind",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for board_lodging/in_kind (Art. 53); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 5 A"
+      },
+      "discriminant": "company",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for bonus_pdr/company (Art. 5 A); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "bonus_pdr_sugar_fixed",
+      "institute": "bonus_pdr",
+      "variant": "sugar_fixed",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 19"
+      },
+      "discriminant": "sugar_fixed",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for bonus_pdr/sugar_fixed (Saccarifero 19); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "bonus_pdr_sugar_quintal",
+      "institute": "bonus_pdr",
+      "variant": "sugar_quintal",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 19"
+      },
+      "discriminant": "sugar_quintal",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for bonus_pdr/sugar_quintal (Saccarifero 19); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "cadre_allowance_levels_1a_1",
+      "institute": "cadre_allowance",
+      "variant": "levels_1a_1",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 23"
+      },
+      "discriminant": "levels_1a_1",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: cadre_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1A-120.00]",
+        "tests/mutation/ccnl_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1-90.00]",
+        "tests/mutation/ccnl_engine/compensation/test_e016_quadri.py::test_the_level_alone_does_not_pay_it"
+      ],
+      "remediation": "None: collected E016 payroll nodes cover both quoted amounts and absence of quadro qualification."
+    },
+    {
+      "id": "cash_handling_salespeople_650",
+      "institute": "cash_handling",
+      "variant": "salespeople_650",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 6"
+      },
+      "discriminant": "salespeople_650",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#levels.fixed_allowances is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "cash_handling_seven_percent",
+      "institute": "cash_handling",
+      "variant": "seven_percent",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 48"
+      },
+      "discriminant": "seven_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for cash_handling/seven_percent (Art. 48); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "cash_handling_sugar_five_percent",
+      "institute": "cash_handling",
+      "variant": "sugar_five_percent",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 20"
+      },
+      "discriminant": "sugar_five_percent",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for cash_handling/sugar_five_percent (Saccarifero 20); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "commissions_earned_sales",
+      "institute": "commissions",
+      "variant": "earned_sales",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 4"
+      },
+      "discriminant": "earned_sales",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.commission_levels",
+      "calculation": "src/ccnl_engine: commissions",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/commission/test_role_and_runs.py::test_the_tredicesima_of_a_vp_holds_the_average"
+      ],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.commission_levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/mutation/ccnl_engine/variable_pay/commission/test_role_and_runs.py::test_the_tredicesima_of_a_vp_holds_the_average."
+    },
+    {
+      "id": "contract_vacancy_annex_1993_30_50_percent",
+      "institute": "contract_vacancy",
+      "variant": "annex_1993_30_50_percent",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Allegato 5, Indennità di vacanza contrattuale"
+      },
+      "discriminant": "1993 protocol historical applicability",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: contract_vacancy",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "First establish that the 1993 vacancy provision still applies in 2026–27 (later renewals may supersede it); if applicable encode the 30/50% rule, connect the engine, and collect an E016 test."
+    },
+    {
+      "id": "disciplinary_deduction_fines_and_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fines_and_suspension",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 55 B"
+      },
+      "discriminant": "fines_and_suspension",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for disciplinary_deduction/fines_and_suspension (Art. 55 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "equalisation_element_no_second_level_2026",
+      "institute": "equalisation_element",
+      "variant": "no_second_level_2026",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 5 C"
+      },
+      "discriminant": "no_second_level_2026",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for equalisation_element/no_second_level_2026 (Art. 5 C); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "equalisation_element_no_second_level_2027",
+      "institute": "equalisation_element",
+      "variant": "no_second_level_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 5 C"
+      },
+      "discriminant": "no_second_level_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for equalisation_element/no_second_level_2027 (Art. 5 C); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "flexibility_eighty_eight_hours_20",
+      "institute": "flexibility",
+      "variant": "eighty_eight_hours_20",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 28"
+      },
+      "discriminant": "eighty_eight_hours_20",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: flexibility",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for flexibility/eighty_eight_hours_20 (Art. 28); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "fourteenth_month_fixed_term",
+      "institute": "fourteenth_month",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 17"
+      },
+      "discriminant": "fixed_term",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for fourteenth_month/fixed_term (Art. 17); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "fourteenth_month_ordinary_edr_excluded",
+      "institute": "fourteenth_month",
+      "variant": "ordinary_edr_excluded",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 47"
+      },
+      "discriminant": "ordinary_edr_excluded",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "fourteenth_month_salesperson_special_base",
+      "institute": "fourteenth_month",
+      "variant": "salesperson_special_base",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 5"
+      },
+      "discriminant": "salesperson_special_base",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_run_of_a_vp_leaves_the_iar_out"
+      ],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/mutation/ccnl_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_run_of_a_vp_leaves_the_iar_out."
+    },
+    {
+      "id": "fourteenth_month_sugar_226_hours",
+      "institute": "fourteenth_month",
+      "variant": "sugar_226_hours",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 18"
+      },
+      "discriminant": "sugar_226_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for fourteenth_month/sugar_226_hours (Saccarifero 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "hardship_allowance_grandfathered",
+      "institute": "hardship_allowance",
+      "variant": "grandfathered",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 50"
+      },
+      "discriminant": "grandfathered",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for hardship_allowance/grandfathered (Art. 50); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "health_fund_employer_2025",
+      "institute": "health_fund",
+      "variant": "employer_2025",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 64"
+      },
+      "discriminant": "employer_2025",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for health_fund/employer_2025 (Art. 64); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "health_fund_nonmember_edr",
+      "institute": "health_fund",
+      "variant": "nonmember_edr",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 64"
+      },
+      "discriminant": "nonmember_edr",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for health_fund/nonmember_edr (Art. 64); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "health_fund_nonmember_part_time_apprentice",
+      "institute": "health_fund",
+      "variant": "nonmember_part_time_apprentice",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 64"
+      },
+      "discriminant": "nonmember_part_time_apprentice",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for health_fund/nonmember_part_time_apprentice (Art. 64); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "interruption_wages_force_majeure",
+      "institute": "interruption_wages",
+      "variant": "force_majeure",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 33"
+      },
+      "discriminant": "force_majeure",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: interruption_wages",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for interruption_wages/force_majeure (Art. 33); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "late_wages_interest_and_damages",
+      "institute": "late_wages",
+      "variant": "interest_and_damages",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 45, pagamento"
+      },
+      "discriminant": "interest_and_damages",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: late_wages",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for late_wages/interest_and_damages (Art. 45, pagamento); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 38"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for marriage_leave/fifteen_days (Art. 38); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "maternity_full_net",
+      "institute": "maternity",
+      "variant": "full_net",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 43"
+      },
+      "discriminant": "full_net",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for maternity/full_net (Art. 43); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "meal_break_continuous_650",
+      "institute": "meal_break",
+      "variant": "continuous_650",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 30"
+      },
+      "discriminant": "continuous_650",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: meal_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for meal_break/continuous_650 (Art. 30); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "night_work_night_shift_30",
+      "institute": "night_work",
+      "variant": "night_shift_30",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "night_shift_30",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "night_work_outside_shift_40",
+      "institute": "night_work",
+      "variant": "outside_shift_40",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "outside_shift_40",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "night_work_sugar_guard_10",
+      "institute": "night_work",
+      "variant": "sugar_guard_10",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_guard_10",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for night_work/sugar_guard_10 (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "night_work_sugar_shift_30",
+      "institute": "night_work",
+      "variant": "sugar_shift_30",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_shift_30",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for night_work/sugar_shift_30 (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "normal_hours_thirty_nine_week",
+      "institute": "normal_hours",
+      "variant": "thirty_nine_week",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "thirty_nine_week",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: normal_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for normal_hours/thirty_nine_week (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "discontinuous",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/discontinuous (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_discontinuous_60",
+      "institute": "overtime",
+      "variant": "discontinuous_60",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 29"
+      },
+      "discriminant": "discontinuous_60",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/discontinuous_60 (Art. 29); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_feed_industry_flex_50",
+      "institute": "overtime",
+      "variant": "feed_industry_flex_50",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27, mangimistica"
+      },
+      "discriminant": "feed_industry_flex_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/feed_industry_flex_50 (Art. 27, mangimistica); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_holiday_60",
+      "institute": "overtime",
+      "variant": "holiday_60",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "holiday_60",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.overtime_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "overtime_night_50",
+      "institute": "overtime",
+      "variant": "night_50",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "night_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.overtime_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "overtime_seasonal",
+      "institute": "overtime",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "seasonal",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/seasonal (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_slaughter_50",
+      "institute": "overtime",
+      "variant": "slaughter_50",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, quarta nota"
+      },
+      "discriminant": "slaughter_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/slaughter_50 (Art. 29, quarta nota); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_sugar_callback_80",
+      "institute": "overtime",
+      "variant": "sugar_callback_80",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_callback_80",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/sugar_callback_80 (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_sugar_discontinuous_40_50_60",
+      "institute": "overtime",
+      "variant": "sugar_discontinuous_40_50_60",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 9"
+      },
+      "discriminant": "sugar_discontinuous_40_50_60",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/sugar_discontinuous_40_50_60 (Saccarifero 9); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_sugar_overtime_50",
+      "institute": "overtime",
+      "variant": "sugar_overtime_50",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_overtime_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/sugar_overtime_50 (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_sugar_supplemental_40",
+      "institute": "overtime",
+      "variant": "sugar_supplemental_40",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_supplemental_40",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for overtime/sugar_supplemental_40 (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "overtime_weekday_45",
+      "institute": "overtime",
+      "variant": "weekday_45",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "weekday_45",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.overtime_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "paid_leave_basic_education",
+      "institute": "paid_leave",
+      "variant": "basic_education",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 36"
+      },
+      "discriminant": "basic_education",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/basic_education (Art. 36); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_bereavement_four_days",
+      "institute": "paid_leave",
+      "variant": "bereavement_four_days",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 63 A"
+      },
+      "discriminant": "bereavement_four_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/bereavement_four_days (Art. 63 A); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_disabled_child",
+      "institute": "paid_leave",
+      "variant": "disabled_child",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 62 A"
+      },
+      "discriminant": "disabled_child",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/disabled_child (Art. 62 A); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_disabled_family_30_24h",
+      "institute": "paid_leave",
+      "variant": "disabled_family_30_24h",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 44"
+      },
+      "discriminant": "disabled_family_30_24h",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/disabled_family_30_24h (Art. 44); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_domestic_violence",
+      "institute": "paid_leave",
+      "variant": "domestic_violence",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 62 E"
+      },
+      "discriminant": "domestic_violence",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/domestic_violence (Art. 62 E); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_elder_care",
+      "institute": "paid_leave",
+      "variant": "elder_care",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 62 F"
+      },
+      "discriminant": "elder_care",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/elder_care (Art. 62 F); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_father_birth",
+      "institute": "paid_leave",
+      "variant": "father_birth",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 62 A"
+      },
+      "discriminant": "father_birth",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/father_birth (Art. 62 A); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_former_holidays",
+      "institute": "paid_leave",
+      "variant": "former_holidays",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "former_holidays",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/former_holidays (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_italian_language",
+      "institute": "paid_leave",
+      "variant": "italian_language",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 36"
+      },
+      "discriminant": "italian_language",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/italian_language (Art. 36); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_office_unused_rol_cash",
+      "institute": "paid_leave",
+      "variant": "office_unused_rol_cash",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "office_unused_rol_cash",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/office_unused_rol_cash (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_rls_by_size",
+      "institute": "paid_leave",
+      "variant": "rls_by_size",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Allegato 7 bis, 5.1-5.2"
+      },
+      "discriminant": "RLS unit size 1-5, 6-15, >15",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/rls_by_size (Allegato 7 bis, 5.1-5.2); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_rls_training",
+      "institute": "paid_leave",
+      "variant": "rls_training",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 8 d-bis"
+      },
+      "discriminant": "rls_training",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/rls_training (Art. 8 d-bis); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_rol_general_2027",
+      "institute": "paid_leave",
+      "variant": "rol_general_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "rol_general_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/rol_general_2027 (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_salespeople_annual_days",
+      "institute": "paid_leave",
+      "variant": "salespeople_annual_days",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 10"
+      },
+      "discriminant": "salespeople_annual_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/salespeople_annual_days (Protocollo V.P. art. 10); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_salesperson_union_reps",
+      "institute": "paid_leave",
+      "variant": "salesperson_union_reps",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "V.P. artt. 18-21"
+      },
+      "discriminant": "salesperson_union_reps",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/salesperson_union_reps (V.P. artt. 18-21); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_severe_child_two_days",
+      "institute": "paid_leave",
+      "variant": "severe_child_two_days",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 63 A"
+      },
+      "discriminant": "severe_child_two_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/severe_child_two_days (Art. 63 A); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_shift_nights_accrual_2026_2027",
+      "institute": "paid_leave",
+      "variant": "shift_nights_accrual_2026_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27, quarta nota"
+      },
+      "discriminant": "shift_nights_accrual_2026_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/shift_nights_accrual_2026_2027 (Art. 27, quarta nota); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_sick_child_3_12",
+      "institute": "paid_leave",
+      "variant": "sick_child_3_12",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "sick_child_3_12",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/sick_child_3_12 (Art. 62 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_specialisation",
+      "institute": "paid_leave",
+      "variant": "specialisation",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 9, Patto formativo"
+      },
+      "discriminant": "specialisation",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/specialisation (Art. 9, Patto formativo); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_student_exam",
+      "institute": "paid_leave",
+      "variant": "student_exam",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 36"
+      },
+      "discriminant": "student_exam",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/student_exam (Art. 36); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_study_standard",
+      "institute": "paid_leave",
+      "variant": "study_standard",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 36"
+      },
+      "discriminant": "study_standard",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/study_standard (Art. 36); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_sugar_assembly_12h",
+      "institute": "paid_leave",
+      "variant": "sugar_assembly_12h",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 4"
+      },
+      "discriminant": "sugar_assembly_12h",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/sugar_assembly_12h (Saccarifero 4); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_sugar_night_shift_30_min",
+      "institute": "paid_leave",
+      "variant": "sugar_night_shift_30_min",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_night_shift_30_min",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/sugar_night_shift_30_min (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_sugar_safety_rep",
+      "institute": "paid_leave",
+      "variant": "sugar_safety_rep",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 23"
+      },
+      "discriminant": "sugar_safety_rep",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/sugar_safety_rep (Saccarifero 23); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_sugar_union_120h",
+      "institute": "paid_leave",
+      "variant": "sugar_union_120h",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 5"
+      },
+      "discriminant": "sugar_union_120h",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/sugar_union_120h (Saccarifero 5); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_three_shift_5_days",
+      "institute": "paid_leave",
+      "variant": "three_shift_5_days",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "three_shift_5_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/three_shift_5_days (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_three_shift_6_days_2026_2027",
+      "institute": "paid_leave",
+      "variant": "three_shift_6_days_2026_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "three_shift_6_days_2026_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/three_shift_6_days_2026_2027 (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_three_shift_7_days_2026_2027",
+      "institute": "paid_leave",
+      "variant": "three_shift_7_days_2026_2027",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 27"
+      },
+      "discriminant": "three_shift_7_days_2026_2027",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/three_shift_7_days_2026_2027 (Art. 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_training_general",
+      "institute": "paid_leave",
+      "variant": "training_general",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 9"
+      },
+      "discriminant": "training_general",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/training_general (Art. 9); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 11 B"
+      },
+      "discriminant": "union_assembly",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/union_assembly (Art. 11 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_union_assembly_annex_2003",
+      "institute": "paid_leave",
+      "variant": "union_assembly_annex_2003",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Allegato 9"
+      },
+      "discriminant": "one hour per union within existing assembly budget",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/union_assembly_annex_2003 (Allegato 9); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_leave_union_representative",
+      "institute": "paid_leave",
+      "variant": "union_representative",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 11 C"
+      },
+      "discriminant": "union_representative",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_leave/union_representative (Art. 11 C); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "paid_training_apprentice",
+      "institute": "paid_training",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 24"
+      },
+      "discriminant": "apprentice",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for paid_training/apprentice (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 62 A"
+      },
+      "discriminant": "hourly",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.parental_hourly.regulated only records that hourly leave is regulated; it does not encode or enforce the quoted four-hour minimum. Add minimum hours and engine validation plus an E016 boundary test."
+    },
+    {
+      "id": "part_time_elastic_15_20",
+      "institute": "part_time",
+      "variant": "elastic_15_20",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 18"
+      },
+      "discriminant": "elastic_15_20",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for part_time/elastic_15_20 (Art. 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "part_time_overtime_45",
+      "institute": "part_time",
+      "variant": "overtime_45",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 18"
+      },
+      "discriminant": "overtime_45",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for part_time/overtime_45 (Art. 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 18"
+      },
+      "discriminant": "proportional",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for part_time/proportional (Art. 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "part_time_sugar_elastic_40",
+      "institute": "part_time",
+      "variant": "sugar_elastic_40",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 18"
+      },
+      "discriminant": "sugar_elastic_40",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for part_time/sugar_elastic_40 (Art. 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "part_time_supplemental_15_30",
+      "institute": "part_time",
+      "variant": "supplemental_15_30",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 18"
+      },
+      "discriminant": "supplemental_15_30",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for part_time/supplemental_15_30 (Art. 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "pension_fund_employee_and_tfr",
+      "institute": "pension_fund",
+      "variant": "employee_and_tfr",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 61"
+      },
+      "discriminant": "employee_and_tfr",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for pension_fund/employee_and_tfr (Art. 61); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "pension_fund_employer_2025",
+      "institute": "pension_fund",
+      "variant": "employer_2025",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 61"
+      },
+      "discriminant": "employer_2025",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for pension_fund/employer_2025 (Art. 61); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "pension_fund_sugar_legacy_cassa_cohort",
+      "institute": "pension_fund",
+      "variant": "sugar_legacy_cassa_cohort",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Allegato B"
+      },
+      "discriminant": "sugar_legacy_cassa_cohort",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for pension_fund/sugar_legacy_cassa_cohort (Allegato B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "probation_level_duration",
+      "institute": "probation",
+      "variant": "level_duration",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 16"
+      },
+      "discriminant": "level_duration",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for probation/level_duration (Art. 16); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "probation_sugar_operai_six_days",
+      "institute": "probation",
+      "variant": "sugar_operai_six_days",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 7"
+      },
+      "discriminant": "sugar_operai_six_days",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: probation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for probation/sugar_operai_six_days (Saccarifero 7); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "relocation_family_and_housing",
+      "institute": "relocation",
+      "variant": "family_and_housing",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 40"
+      },
+      "discriminant": "family_and_housing",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for relocation/family_and_housing (Art. 40); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "relocation_sugar_hours_family",
+      "institute": "relocation",
+      "variant": "sugar_hours_family",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 22"
+      },
+      "discriminant": "sugar_hours_family",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for relocation/sugar_hours_family (Saccarifero 22); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "seniority_five_biennial_scatti",
+      "institute": "seniority",
+      "variant": "five_biennial_scatti",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 46"
+      },
+      "discriminant": "five_biennial_scatti",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.seniority_increments is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "seniority_passage_recalculation",
+      "institute": "seniority",
+      "variant": "passage_recalculation",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 46"
+      },
+      "discriminant": "passage_recalculation",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for seniority/passage_recalculation (Art. 46); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "seniority_sugar_category",
+      "institute": "seniority",
+      "variant": "sugar_category",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 17"
+      },
+      "discriminant": "sugar_category",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for seniority/sugar_category (Saccarifero 17); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "seniority_sugar_twenty_five_year_gratuity",
+      "institute": "seniority",
+      "variant": "sugar_twenty_five_year_gratuity",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 27"
+      },
+      "discriminant": "sugar_twenty_five_year_gratuity",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for seniority/sugar_twenty_five_year_gratuity (Saccarifero 27); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_apprentice_50",
+      "institute": "sickness",
+      "variant": "apprentice_50",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 24"
+      },
+      "discriminant": "apprentice_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/apprentice_50 (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_comporto_186_365",
+      "institute": "sickness",
+      "variant": "comporto_186_365",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 41.1"
+      },
+      "discriminant": "comporto_186_365",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.sickness_rules.cumulation.bands is 183, signed 2024 text is 186; correct the bundle and collect an E016 payroll boundary test for this exact clause (days 183–186 and following 179 days)."
+    },
+    {
+      "id": "sickness_disabled_comporto",
+      "institute": "sickness",
+      "variant": "disabled_comporto",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 41.1"
+      },
+      "discriminant": "disabled_comporto",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/disabled_comporto (Art. 41.1); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_economic_186_179",
+      "institute": "sickness",
+      "variant": "economic_186_179",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 41.3"
+      },
+      "discriminant": "economic_186_179",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.sickness_rules.cumulation.bands is 183, signed 2024 text is 186; correct the bundle and collect an E016 payroll boundary test for this exact clause (days 183–186 and following 179 days)."
+    },
+    {
+      "id": "sickness_fixed_term_four_months",
+      "institute": "sickness",
+      "variant": "fixed_term_four_months",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 41"
+      },
+      "discriminant": "fixed_term_four_months",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/fixed_term_four_months (Art. 41); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_salesperson_5_3_6_6",
+      "institute": "sickness",
+      "variant": "salesperson_5_3_6_6",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 11"
+      },
+      "discriminant": "salesperson_5_3_6_6",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/salesperson_5_3_6_6 (Protocollo V.P. art. 11); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_seasonal_carenza",
+      "institute": "sickness",
+      "variant": "seasonal_carenza",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 41"
+      },
+      "discriminant": "seasonal_carenza",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/seasonal_carenza (Art. 41); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_sugar_impiegati_6_8_12",
+      "institute": "sickness",
+      "variant": "sugar_impiegati_6_8_12",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 15"
+      },
+      "discriminant": "sugar_impiegati_6_8_12",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/sugar_impiegati_6_8_12 (Saccarifero 15); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_sugar_operai_no_carenza",
+      "institute": "sickness",
+      "variant": "sugar_operai_no_carenza",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 15"
+      },
+      "discriminant": "sugar_operai_no_carenza",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/sugar_operai_no_carenza (Saccarifero 15); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sickness_vacation_interruption",
+      "institute": "sickness",
+      "variant": "vacation_interruption",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 41.2"
+      },
+      "discriminant": "vacation_interruption",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sickness/vacation_interruption (Art. 41.2); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sunday_holiday_holiday_50",
+      "institute": "sunday_holiday",
+      "variant": "holiday_50",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "holiday_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "sunday_holiday_patron",
+      "institute": "sunday_holiday",
+      "variant": "patron",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 32"
+      },
+      "discriminant": "patron",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sunday_holiday/patron (Art. 32); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sunday_holiday_sugar_holiday_60",
+      "institute": "sunday_holiday",
+      "variant": "sugar_holiday_60",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 12"
+      },
+      "discriminant": "sugar_holiday_60",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for sunday_holiday/sugar_holiday_60 (Saccarifero 12); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence_1_26",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence_1_26",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 32"
+      },
+      "discriminant": "sunday_coincidence_1_26",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.sunday_holidays.divisor",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.sunday_holidays.divisor is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "sunday_holiday_sunday_compensatory_10",
+      "institute": "sunday_holiday",
+      "variant": "sunday_compensatory_10",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "sunday_compensatory_10",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "sunday_holiday_sunday_rest_50",
+      "institute": "sunday_holiday",
+      "variant": "sunday_rest_50",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 29, tabella"
+      },
+      "discriminant": "sunday_rest_50",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.time_supplements.supplement_bands is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 24"
+      },
+      "discriminant": "apprentice",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/apprentice (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_notice_gross_misconduct",
+      "institute": "termination_notice",
+      "variant": "gross_misconduct",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 55 B"
+      },
+      "discriminant": "gross_misconduct",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/gross_misconduct (Art. 55 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_notice_level_and_seniority",
+      "institute": "termination_notice",
+      "variant": "level_and_seniority",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 56"
+      },
+      "discriminant": "level_and_seniority",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/level_and_seniority (Art. 56); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 16"
+      },
+      "discriminant": "probation",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/probation (Art. 16); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_notice_sugar_categories",
+      "institute": "termination_notice",
+      "variant": "sugar_categories",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 24"
+      },
+      "discriminant": "sugar_categories",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/sugar_categories (Saccarifero 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_notice_sugar_discontinuous",
+      "institute": "termination_notice",
+      "variant": "sugar_discontinuous",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 9"
+      },
+      "discriminant": "sugar_discontinuous",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_notice/sugar_discontinuous (Saccarifero 9); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_tfr_advances",
+      "institute": "termination_tfr",
+      "variant": "advances",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 57 B"
+      },
+      "discriminant": "advances",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_tfr/advances (Art. 57 B); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_tfr_annual_quota",
+      "institute": "termination_tfr",
+      "variant": "annual_quota",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 57"
+      },
+      "discriminant": "annual_quota",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_tfr/annual_quota (Art. 57); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_tfr_fixed_term",
+      "institute": "termination_tfr",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 17"
+      },
+      "discriminant": "fixed_term",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_tfr/fixed_term (Art. 17); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_tfr_included_components",
+      "institute": "termination_tfr",
+      "variant": "included_components",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 57"
+      },
+      "discriminant": "included_components",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_tfr/included_components (Art. 57); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "termination_tfr_sugar_components",
+      "institute": "termination_tfr",
+      "variant": "sugar_components",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 25"
+      },
+      "discriminant": "sugar_components",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for termination_tfr/sugar_components (Saccarifero 25); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "thirteenth_month_commissioned_salesperson",
+      "institute": "thirteenth_month",
+      "variant": "commissioned_salesperson",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 2"
+      },
+      "discriminant": "commissioned_salesperson",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "thirteenth_month_fixed_term",
+      "institute": "thirteenth_month",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 17"
+      },
+      "discriminant": "fixed_term",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for thirteenth_month/fixed_term (Art. 17); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 47"
+      },
+      "discriminant": "ordinary",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "thirteenth_month_sugar_174_hours",
+      "institute": "thirteenth_month",
+      "variant": "sugar_174_hours",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 18"
+      },
+      "discriminant": "sugar_174_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for thirteenth_month/sugar_174_hours (Saccarifero 18); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "training_recovery_early_exit",
+      "institute": "training_recovery",
+      "variant": "early_exit",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 9, Patto formativo"
+      },
+      "discriminant": "early_exit",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: training_recovery",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for training_recovery/early_exit (Art. 9, Patto formativo); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "travel_allowance_reimbursement",
+      "institute": "travel_allowance",
+      "variant": "reimbursement",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 39"
+      },
+      "discriminant": "reimbursement",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.capability_basis.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.capability_basis.travel_allowance is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+    },
+    {
+      "id": "travel_allowance_salesperson_diaria",
+      "institute": "travel_allowance",
+      "variant": "salesperson_diaria",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 8"
+      },
+      "discriminant": "salesperson_diaria",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for travel_allowance/salesperson_diaria (Protocollo V.P. art. 8); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "travel_allowance_salesperson_missed_trip",
+      "institute": "travel_allowance",
+      "variant": "salesperson_missed_trip",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 8"
+      },
+      "discriminant": "salesperson_missed_trip",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for travel_allowance/salesperson_missed_trip (Protocollo V.P. art. 8); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "travel_allowance_sugar_diaria",
+      "institute": "travel_allowance",
+      "variant": "sugar_diaria",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 21"
+      },
+      "discriminant": "sugar_diaria",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for travel_allowance/sugar_diaria (Saccarifero 21); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "travel_allowance_travel_hours",
+      "institute": "travel_allowance",
+      "variant": "travel_hours",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 39"
+      },
+      "discriminant": "travel_hours",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for travel_allowance/travel_hours (Art. 39); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "union_dues_sugar_voluntary_080",
+      "institute": "union_dues",
+      "variant": "sugar_voluntary_080",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 6"
+      },
+      "discriminant": "sugar_voluntary_080",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for union_dues/sugar_voluntary_080 (Saccarifero 6); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "union_dues_voluntary_085",
+      "institute": "union_dues",
+      "variant": "voluntary_085",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 11 F"
+      },
+      "discriminant": "voluntary_085",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for union_dues/voluntary_085 (Art. 11 F); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "wage_advance_cigs",
+      "institute": "wage_advance",
+      "variant": "cigs",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 34"
+      },
+      "discriminant": "cigs",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: wage_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for wage_advance/cigs (Art. 34); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "wage_integration_sugar_seasonal",
+      "institute": "wage_integration",
+      "variant": "sugar_seasonal",
+      "source": {
+        "document_id": "flai-cooperative-2024-05-14",
+        "section": "Art. 34"
+      },
+      "discriminant": "sugar_seasonal",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: wage_integration",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for wage_integration/sugar_seasonal (Art. 34); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "worker_category_level_6_to_5",
+      "institute": "worker_category",
+      "variant": "level_6_to_5",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 21 II"
+      },
+      "discriminant": "level_6_to_5",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for worker_category/level_6_to_5 (Art. 21 II); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "worker_category_piazzista_third_level",
+      "institute": "worker_category",
+      "variant": "piazzista_third_level",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 1"
+      },
+      "discriminant": "piazzista_third_level",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for worker_category/piazzista_third_level (Protocollo V.P. art. 1); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "workplace_injury_apprentice_100",
+      "institute": "workplace_injury",
+      "variant": "apprentice_100",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 24"
+      },
+      "discriminant": "apprentice_100",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/apprentice_100 (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "workplace_injury_operai_100",
+      "institute": "workplace_injury",
+      "variant": "operai_100",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Art. 42"
+      },
+      "discriminant": "operai_100",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/operai_100 (Art. 42); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "workplace_injury_salespeople_insurance",
+      "institute": "workplace_injury",
+      "variant": "salespeople_insurance",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Protocollo V.P. art. 11"
+      },
+      "discriminant": "salespeople_insurance",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/salespeople_insurance (Protocollo V.P. art. 11); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "workplace_injury_sugar_impiegati_100",
+      "institute": "workplace_injury",
+      "variant": "sugar_impiegati_100",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 15"
+      },
+      "discriminant": "sugar_impiegati_100",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/sugar_impiegati_100 (Saccarifero 15); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "workplace_injury_sugar_impiegati_insurance",
+      "institute": "workplace_injury",
+      "variant": "sugar_impiegati_insurance",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 29"
+      },
+      "discriminant": "sugar_impiegati_insurance",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/sugar_impiegati_insurance (Saccarifero 29); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    },
+    {
+      "id": "workplace_injury_sugar_operai_100",
+      "institute": "workplace_injury",
+      "variant": "sugar_operai_100",
+      "source": {
+        "document_id": "flai-cooperative-2020-12-02",
+        "section": "Saccarifero 15"
+      },
+      "discriminant": "sugar_operai_100",
+      "rule": "repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/sugar_operai_100 (Saccarifero 15); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+    }
+  ]
 }

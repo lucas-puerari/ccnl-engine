@@ -11,6 +11,7 @@ from ccnl_engine.working_time.hourly.components import components
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 
+@pytest.mark.census("autorimesse-ic35")
 @pytest.mark.parametrize(("level", "amount"), [("Q1", "67.00"), ("Q2", "51.00")])
 def test_function_allowance_in_month_extra_months_and_tfr(
     level: str, amount: str

@@ -1,0 +1,928 @@
+{
+  "ccnl_id": "autostrade-trafori",
+  "texts": [
+    {
+      "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+      "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7",
+      "version": "Accordo rinnovo 26 giugno 2026",
+      "signed_on": "2026-06-26"
+    },
+    {
+      "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+      "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5",
+      "version": "Stesura firmata 5 luglio 2024",
+      "signed_on": "2024-07-05"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_bonus",
+      "variant": "june",
+      "clause": "Art. 38 c. 1",
+      "text": 1,
+      "page": 59,
+      "quote": "unitamente alle competenze del mese di giugno, un premio annuo",
+      "requirement_ids": [
+        "annual_bonus_june"
+      ]
+    },
+    {
+      "id": "annual_bonus",
+      "variant": "section_1_shift_night",
+      "clause": "Art. 78 c. 1",
+      "text": 1,
+      "page": 150,
+      "quote": "quota forfettizzata per lavoro notturno",
+      "requirement_ids": [
+        "annual_bonus_section_1_shift_night"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_six_days",
+      "clause": "Art. 18 c. 1",
+      "text": 1,
+      "page": 34,
+      "quote": "venti giorni in caso di prestazione distribuita su cinque giorni",
+      "requirement_ids": [
+        "annual_leave_five_six_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "fixed_term_toll_operator",
+      "clause": "Art. 63 ferie",
+      "text": 1,
+      "page": 103,
+      "quote": "giorni 1,65 della retribuzione globale",
+      "requirement_ids": [
+        "annual_leave_fixed_term_toll_operator"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "part_time",
+      "clause": "Art. 18 c. 13",
+      "text": 1,
+      "page": 36,
+      "quote": "1/12 della sua prestazione minima annua",
+      "requirement_ids": [
+        "annual_leave_part_time"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_100_euro",
+      "clause": "Art. 79 c. 11",
+      "text": 1,
+      "page": 151,
+      "quote": "un rimborso giornaliero pari a 100 euro lordi",
+      "requirement_ids": [
+        "annual_leave_recall_100_euro"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "section_1_part_time_seniority",
+      "clause": "Art. 79 c. 17",
+      "text": 1,
+      "page": 152,
+      "quote": "Tale periodo viene aumentato del 25%",
+      "requirement_ids": [
+        "annual_leave_section_1_part_time_seniority"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "section_1_seniority_bands",
+      "clause": "Art. 79 c. 1",
+      "text": 1,
+      "page": 150,
+      "quote": "20 gg. lavorativi per anzianità di servizio fino ad 8 anni;",
+      "requirement_ids": [
+        "annual_leave_section_1_seniority_bands"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_first_year",
+      "clause": "Art. 10 c. 8",
+      "text": 1,
+      "page": 21,
+      "quote": "- 80% per i primi1l2 mesi;",
+      "requirement_ids": [
+        "base_salary_apprentice_first_year"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_second_third_year",
+      "clause": "Art. 10 c. 8",
+      "text": 1,
+      "page": 21,
+      "quote": "- 85% per i secondi 12 mesi;",
+      "requirement_ids": [
+        "base_salary_apprentice_second_third_year"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency_level_values",
+      "clause": "Tabella B",
+      "text": 1,
+      "page": 173,
+      "quote": "€ 539,82",
+      "requirement_ids": [
+        "base_salary_contingency_level_values"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "edr_1992",
+      "clause": "Art. 33 E.D.R. 1992",
+      "text": 1,
+      "page": 55,
+      "quote": "l'importo di € 10,33 mensili, per 13 mensilità",
+      "requirement_ids": [
+        "base_salary_edr_1992"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "edr_1997_exclusions",
+      "clause": "Art. 75 c. 3",
+      "text": 1,
+      "page": 146,
+      "quote": "Non è utile ai fini del trattamento per lavoro straordinario",
+      "requirement_ids": [
+        "base_salary_edr_1997_exclusions"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "idr_2021_level_values",
+      "clause": "Tabella I.D.R. 2021",
+      "text": 1,
+      "page": 169,
+      "quote": "€ 25,00",
+      "requirement_ids": [
+        "base_salary_idr_2021_level_values"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "idr_2021_tfr_from_2024",
+      "clause": "Art. 75 c. 5",
+      "text": 1,
+      "page": 146,
+      "quote": "a partire dalla medesima data, l’importo",
+      "requirement_ids": [
+        "base_salary_idr_2021_tfr_from_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "late_renewal_coverage",
+      "clause": "Art. 50 c. 4",
+      "text": 1,
+      "page": 69,
+      "quote": "una copertura economica pari al 30%",
+      "requirement_ids": [
+        "base_salary_late_renewal_coverage"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_monthly",
+      "clause": "Art. 8 c. 7",
+      "text": 1,
+      "page": 17,
+      "quote": "Il personale a tempo parziale è retribuito in base alle retribuzioni minime",
+      "requirement_ids": [
+        "base_salary_part_time_monthly"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "section_1_2025_table",
+      "clause": "Tabella minimi",
+      "text": 1,
+      "page": 168,
+      "quote": "€1.910,70",
+      "requirement_ids": [
+        "base_salary_section_1_2025_table"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "section_1_2026_2027",
+      "clause": "Parte economica",
+      "text": 0,
+      "page": 47,
+      "quote": "€ 65,00 con la retribuzione del mese di agosto 2026",
+      "requirement_ids": [
+        "base_salary_section_1_2026_2027"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "substitute_2027",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 51,
+      "quote": "gli importi di cui all’articolo 48, commi 2 e 3, sono elevati da € 7 a €",
+      "requirement_ids": [
+        "bilateral_funds_substitute_2027"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "meal_substitute",
+      "clause": "Art. 82 lett. g",
+      "text": 1,
+      "page": 160,
+      "quote": "€ 2,58 giornaliere.",
+      "requirement_ids": [
+        "board_lodging_meal_substitute"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 50 c. 11",
+      "text": 1,
+      "page": 71,
+      "quote": "Gli importi, i parametri ed i meccanismi utili alla determinazione del premio",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "toll_collection_company",
+      "clause": "Art. 83",
+      "text": 1,
+      "page": 163,
+      "quote": "nelle misure stabilite in separati accordi",
+      "requirement_ids": [
+        "bonus_pdr_toll_collection_company"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "toll_and_cashiers",
+      "clause": "Art. 82 lett. d",
+      "text": 1,
+      "page": 159,
+      "quote": "indennità maneggio denaro pari",
+      "requirement_ids": [
+        "cash_handling_toll_and_cashiers"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "without_company_agreement",
+      "clause": "Art. 50 c. 7",
+      "text": 1,
+      "page": 70,
+      "quote": "una erogazione pari al 3% del minimo tabellare",
+      "requirement_ids": [
+        "equalisation_element_without_company_agreement"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "quadri",
+      "clause": "Art. 4 quadri",
+      "text": 1,
+      "page": 14,
+      "quote": "lordi mensili. Tale indennità è utile ai soli fini del computo del Trattamento",
+      "requirement_ids": [
+        "function_allowance_quadri"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "section_1_quadri_72_30",
+      "clause": "Art. 73 quadri",
+      "text": 1,
+      "page": 145,
+      "quote": "indennità di funzione nella misura di € 72,30",
+      "requirement_ids": [
+        "function_allowance_section_1_quadri_72_30"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "substitute_2027",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 51,
+      "quote": "gli importi di cui all’articolo 47, commi 1 e 2, sono elevati da € 13 a €",
+      "requirement_ids": [
+        "health_fund_substitute_2027"
+      ]
+    },
+    {
+      "id": "hygiene_allowance",
+      "variant": "acap_sewer_work",
+      "clause": "Art. 82 lett. i",
+      "text": 1,
+      "page": 161,
+      "quote": "una indennità nella misura del 6,70%",
+      "requirement_ids": [
+        "hygiene_allowance_acap_sewer_work"
+      ]
+    },
+    {
+      "id": "lump_sum",
+      "variant": "july_2026",
+      "clause": "Una tantum 26 giugno 2026",
+      "text": 0,
+      "page": 49,
+      "quote": "Ai lavoratori a tempo indeterminato in forza al 26 giugno 2026",
+      "requirement_ids": [
+        "lump_sum_july_2026"
+      ]
+    },
+    {
+      "id": "mountain_allowance",
+      "variant": "altitude_bands",
+      "clause": "Art. 82 lett. h",
+      "text": 1,
+      "page": 161,
+      "quote": "oltre i 1200 mt. s.l.m. viene riconosciuta nella misura",
+      "requirement_ids": [
+        "mountain_allowance_altitude_bands"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "continuous_shift_40_percent",
+      "clause": "Art. 68 c. 10",
+      "text": 1,
+      "page": 121,
+      "quote": "rispettivamente del 40% e dell’80%",
+      "requirement_ids": [
+        "night_work_continuous_shift_40_percent"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "pre_2026_weekday_weekend",
+      "clause": "Art. 82 lett. f",
+      "text": 1,
+      "page": 160,
+      "quote": "al 13,50% della retribuzione",
+      "requirement_ids": [
+        "on_call_pre_2026_weekday_weekend"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "weekday_weekend_holiday",
+      "clause": "Art. 82 lett. f",
+      "text": 0,
+      "page": 9,
+      "quote": "al 15,00% della retribuzione",
+      "requirement_ids": [
+        "on_call_weekday_weekend_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "call_back_min_four_hours",
+      "clause": "Art. 68 c. 13",
+      "text": 1,
+      "page": 122,
+      "quote": "un compenso non inferiore alla retribuzione di 4 ore",
+      "requirement_ids": [
+        "overtime_call_back_min_four_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "four_bands",
+      "clause": "Art. 68 c. 7",
+      "text": 1,
+      "page": 121,
+      "quote": "a) diurno feriale 30%;",
+      "requirement_ids": [
+        "overtime_four_bands"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "shift_divisor_170",
+      "clause": "Art. 35 c. 1",
+      "text": 1,
+      "page": 56,
+      "quote": "per il personale turnista il divisore orario è fissato in 170.",
+      "requirement_ids": [
+        "overtime_shift_divisor_170"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "childcare_grandparent_2027",
+      "clause": "Art. 17 cc. 3bis-3quinquies",
+      "text": 0,
+      "page": 11,
+      "quote": "3ter. A decorrere dall’1.1.2027 è riconosciuta una giornata di permesso",
+      "requirement_ids": [
+        "paid_leave_childcare_grandparent_2027"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_and_birth",
+      "clause": "Art. 17 cc. 2-3",
+      "text": 0,
+      "page": 11,
+      "quote": "15 giorni consecutivi con corresponsione della retribuzione",
+      "requirement_ids": [
+        "paid_leave_marriage_and_birth"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study",
+      "clause": "Art. 20 c. 1",
+      "text": 0,
+      "page": 15,
+      "quote": "150 ore triennali pro-capite",
+      "requirement_ids": [
+        "paid_leave_study"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly",
+      "clause": "Art. 56 lett. I",
+      "text": 0,
+      "page": 44,
+      "quote": "durante l'orario di lavoro, nei limiti di 10ore annue,",
+      "requirement_ids": [
+        "paid_leave_union_assembly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_negotiation_travel",
+      "clause": "Art. 56 cc. 18-19",
+      "text": 0,
+      "page": 41,
+      "quote": "Il tempo necessario per il viaggio viene retribuito con quote orarie normali",
+      "requirement_ids": [
+        "paid_leave_union_negotiation_travel"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_representative",
+      "clause": "Art. 56 c. 17",
+      "text": 0,
+      "page": 40,
+      "quote": "ore di permessi sindacali retribuiti globalmente attribuibili",
+      "requirement_ids": [
+        "paid_leave_union_representative"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_shift_assembly",
+      "clause": "Art. 56 lett. I",
+      "text": 0,
+      "page": 45,
+      "quote": "alla corresponsione di due quote orarie normali di retribuzione",
+      "requirement_ids": [
+        "paid_leave_union_shift_assembly"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "unused_non_shift",
+      "clause": "Art. 71 c. 13",
+      "text": 1,
+      "page": 128,
+      "quote": "un compenso pari alla normale retribuzione",
+      "requirement_ids": [
+        "paid_leave_unused_non_shift"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_10_percent",
+      "clause": "Art. 8 c. 4",
+      "text": 1,
+      "page": 16,
+      "quote": "compete al lavoratore la maggiorazione del 10% della quota oraria",
+      "requirement_ids": [
+        "part_time_elastic_10_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_excess_bank",
+      "clause": "Art. 64 c. 6",
+      "text": 1,
+      "page": 107,
+      "quote": "maggiorazione del 50% della retribuzione oraria",
+      "requirement_ids": [
+        "part_time_supplementary_excess_bank"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "section_1_contractual",
+      "clause": "Art. 85 c. 8",
+      "text": 0,
+      "page": 36,
+      "quote": "A decorrere dal mese di gennaio 2027, la quota a carico del datore di lavoro è",
+      "requirement_ids": [
+        "pension_fund_section_1_contractual"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "section_1_voluntary_2027",
+      "clause": "Art. 85 cc. 4-5",
+      "text": 0,
+      "page": 35,
+      "quote": "A decorrere dal mese di gennaio 2027, la quota a carico del datore di lavoro è",
+      "requirement_ids": [
+        "pension_fund_section_1_voluntary_2027"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "part_time_service_60_70",
+      "clause": "Art. 64 c. 10",
+      "text": 1,
+      "page": 108,
+      "quote": "i periodi di servizio prestati a tempo parziale vengono computati",
+      "requirement_ids": [
+        "seniority_part_time_service_60_70"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "tenth_year_same_level_early",
+      "clause": "Art. 76 c. 5",
+      "text": 1,
+      "page": 148,
+      "quote": "al compimento del 10° anno di permanenza nello",
+      "requirement_ids": [
+        "seniority_tenth_year_same_level_early"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "moved_rest_12_91",
+      "clause": "Art. 66 c. 11",
+      "text": 1,
+      "page": 114,
+      "quote": "un importo pari a € 12,91",
+      "requirement_ids": [
+        "shift_allowance_moved_rest_12_91"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "shift_change_15_percent",
+      "clause": "Art. 66 c. 12",
+      "text": 1,
+      "page": 115,
+      "quote": "un importo pari al 15% della retribuzione giornaliera",
+      "requirement_ids": [
+        "shift_allowance_shift_change_15_percent"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "split_shifts",
+      "clause": "Art. 82 lett. b",
+      "text": 1,
+      "page": 158,
+      "quote": "18% della retribuzione giornaliera",
+      "requirement_ids": [
+        "shift_allowance_split_shifts"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "toll_operator_2027",
+      "clause": "Art. 82 lett. a",
+      "text": 0,
+      "page": 8,
+      "quote": "il 17,5%",
+      "requirement_ids": [
+        "shift_allowance_toll_operator_2027"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term",
+      "clause": "Art. 21 c. 15",
+      "text": 0,
+      "page": 19,
+      "quote": "a 7 giorni a retribuzione intera ed a 7 giorni",
+      "requirement_ids": [
+        "sickness_fixed_term"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "part_time",
+      "clause": "Art. 21 cc. 17-19",
+      "text": 0,
+      "page": 19,
+      "quote": "conservazione del posto per un periodo pari alla sua prestazione minima annua",
+      "requirement_ids": [
+        "sickness_part_time"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_over_ten",
+      "clause": "Art. 21 c. 5",
+      "text": 0,
+      "page": 17,
+      "quote": "per anzianità di servizio oltre 10 anni: conservazione del posto per 426 giorni",
+      "requirement_ids": [
+        "sickness_seniority_over_ten"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_upto_ten",
+      "clause": "Art. 21 c. 5",
+      "text": 0,
+      "page": 17,
+      "quote": "per anzianità di servizio fino a 10 anni: conservazione del posto per 365 giorni",
+      "requirement_ids": [
+        "sickness_seniority_upto_ten"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_disease",
+      "clause": "Art. 21 c. 5",
+      "text": 0,
+      "page": 18,
+      "quote": "sarà corrisposta l’intera retribuzione per i periodi interi",
+      "requirement_ids": [
+        "sickness_severe_disease"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_turn_2026",
+      "clause": "Artt. 91bis/96bis/101bis/106bis",
+      "text": 0,
+      "page": 28,
+      "quote": "un importo pari a € 10,00",
+      "requirement_ids": [
+        "sunday_holiday_sunday_turn_2026"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "over_ten_b_level",
+      "clause": "Art. 45 c. 1 lett. c",
+      "text": 1,
+      "page": 65,
+      "quote": "mesi 2 e giorni 15 per il personale di livello BI, B",
+      "requirement_ids": [
+        "termination_notice_over_ten_b_level"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_half",
+      "clause": "Art. 45 c. 2",
+      "text": 1,
+      "page": 65,
+      "quote": "i termini di preavviso dovuti dal lavoratore sono",
+      "requirement_ids": [
+        "termination_notice_resignation_half"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "full_time",
+      "clause": "Art. 37 c. 1",
+      "text": 1,
+      "page": 58,
+      "quote": "una tredicesima mensilità pari alla",
+      "requirement_ids": [
+        "thirteenth_month_full_time"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "section_1_shift_night",
+      "clause": "Art. 77 c. 1",
+      "text": 1,
+      "page": 149,
+      "quote": "quota forfettizzata per lavoro notturno",
+      "requirement_ids": [
+        "thirteenth_month_section_1_shift_night"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "over_twelve_hours",
+      "clause": "Art. 40 c. 1 lett. c",
+      "text": 1,
+      "page": 60,
+      "quote": "una indennità di trasferta pari a 20 euro lordi giorni",
+      "requirement_ids": [
+        "travel_allowance_over_twelve_hours"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "overnight",
+      "clause": "Art. 40 c. 1 lett. c",
+      "text": 1,
+      "page": 60,
+      "quote": "una indennità di trasferta pari a 30 euro lordi giorno",
+      "requirement_ids": [
+        "travel_allowance_overnight"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "private_vehicle_2026",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 21,
+      "quote": "€ 0,15 a km per incidenza",
+      "requirement_ids": [
+        "travel_allowance_private_vehicle_2026"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "toll_operator_over_35km",
+      "clause": "Art. 80 c. 3",
+      "text": 1,
+      "page": 154,
+      "quote": "un compenso forfettario pari a € 9,04.",
+      "requirement_ids": [
+        "travel_allowance_toll_operator_over_35km"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "member_2027",
+      "clause": "Art. 56 c. 14",
+      "text": 0,
+      "page": 40,
+      "quote": "allo 0,80 % calcolato sulle medesime voci retributive",
+      "requirement_ids": [
+        "union_dues_member_2027"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "nonmember_service_fee_2026",
+      "clause": "Art. 57 cc. 1-5",
+      "text": 0,
+      "page": 46,
+      "quote": "L'importo una tantum della quota di servizio trattenuta è pari al 2% delle voci retributive mensili",
+      "requirement_ids": [
+        "union_dues_nonmember_service_fee_2026"
+      ]
+    },
+    {
+      "id": "welfare_benefit",
+      "variant": "ongoing_30_month",
+      "clause": "Aumenti economici 2023 — welfare",
+      "text": 1,
+      "page": 170,
+      "quote": "I valori economici di cui sopra avranno carattere di continuità",
+      "requirement_ids": [
+        "welfare_benefit_ongoing_30_month"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "full_time",
+      "clause": "Art. 22 c. 2",
+      "text": 1,
+      "page": 41,
+      "quote": "assicura la retribuzione al 100% per tutta la durata",
+      "requirement_ids": [
+        "workplace_injury_full_time"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "part_time",
+      "clause": "Art. 22 c. 6",
+      "text": 1,
+      "page": 42,
+      "quote": "una retribuzione pari al 100% della retribuzione minima",
+      "requirement_ids": [
+        "workplace_injury_part_time"
+      ]
+    },
+    {
+      "id": "zone_allowance",
+      "variant": "distance_bands",
+      "clause": "Art. 82 lett. c",
+      "text": 1,
+      "page": 158,
+      "quote": "6,85% per una zona di lavoro fino a 65 Km;",
+      "requirement_ids": [
+        "zone_allowance_distance_bands"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "smart_work_access",
+      "clause": "Art. 11, pp. 3-5",
+      "text": 0,
+      "page": 3,
+      "quote": "Il lavoro agile è una modalità di lavoro “da remoto”",
+      "reason": "Access, location and individual agreement are organisational rules; the separate meal-ticket entitlement is inventoried."
+    },
+    {
+      "institute": "safety_policy",
+      "clause": "Art. 58, pp. 22-22",
+      "text": 0,
+      "page": 22,
+      "quote": "La prevenzione deve essere anteposta in ogni forma di confronto",
+      "reason": "Safety obligations are normative and do not set a calculable wage."
+    },
+    {
+      "institute": "other_sections_wage_tables",
+      "clause": "Art. 4, pp. 23-24",
+      "text": 0,
+      "page": 23,
+      "quote": "Sezione 2",
+      "reason": "Tables for Sections 2-5 are outside the concessionaire Section 1 of this ccnl_id."
+    },
+    {
+      "institute": "future_company_working_time",
+      "clause": "Art. 66, pp. 29-29",
+      "text": 0,
+      "page": 29,
+      "quote": "sperimentare sia forme di riduzione dell’orario",
+      "reason": "Only a future possibility of company-level experiments, not a 2026-27 payable entitlement."
+    },
+    {
+      "institute": "union_elections",
+      "clause": "Art. 56, pp. 42-43",
+      "text": 0,
+      "page": 42,
+      "quote": "Alla costituzione della R.S.U. si procede mediante elezione",
+      "reason": "Election procedures do not create payroll amounts."
+    },
+    {
+      "institute": "section_2_5_pension",
+      "clause": "Art. 49, pp. 67-68",
+      "text": 1,
+      "page": 67,
+      "quote": "Con esclusione della Sezione Speciale n. 1",
+      "reason": "This contribution specifically excludes Section 1; Section 1 pension rights are under Art. 85."
+    },
+    {
+      "institute": "company_sections_2_5",
+      "clause": "Premessa, pp. 3-6",
+      "text": 1,
+      "page": 3,
+      "quote": "Attività di supporto alla persona e attività accessorie di supporto all’utenza",
+      "reason": "Special Sections 2-5 are distinct activities and not within the concessionaire Section 1 perimeter."
+    },
+    {
+      "institute": "other_sections_2024",
+      "clause": "pp. 178-197",
+      "text": 1,
+      "page": 178,
+      "quote": "ATTIVITÀ DI SUPPORTO ALLA PERSONA",
+      "reason": "Sections 2–5 are different branches; concessionaire bundle is Section 1."
+    },
+    {
+      "institute": "old_lump_sum_2023",
+      "clause": "pp. 171-171",
+      "text": 1,
+      "page": 171,
+      "quote": "unitamente alla retribuzione del mese di luglio 2023",
+      "reason": "July 2023 one-off arrears were paid before 2026–27; the 2026 renewal has its own new one-off."
+    },
+    {
+      "institute": "union_election_2024",
+      "clause": "Art. 56, pp. 86-88",
+      "text": 1,
+      "page": 86,
+      "quote": "Alla costituzione della R.S.U. si procede mediante elezione",
+      "reason": "Representative election procedures do not create an employee pay amount."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All supplied signed PDF pages read; additional company-specific annexes and reproduction-only clauses have not been established in independently signed source documents or verified for 2026–27, so the inventory remains incomplete."
+}

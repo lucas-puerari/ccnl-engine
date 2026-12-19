@@ -24,6 +24,7 @@ _CED = load_ccnl("ced-assoced")
 _ROLE = frozenset({"turno_fisso_notturno_festivo"})
 
 
+@pytest.mark.census("ced-assoced")
 @pytest.mark.parametrize(
     ("level", "roles", "amount"),
     [

@@ -77,6 +77,7 @@ def _holiday(kind: HolidayWorkKind = HolidayWorkKind.HOLIDAY) -> HolidayWorkEven
     return HolidayWorkEvent(date(2026, 3, 19), hours=_HOURS, kind=kind)
 
 
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
     ("subsector", "roles", "amount"),
     [
@@ -110,6 +111,7 @@ def test_the_holiday_hours_of_a_comparto(subsector: str, amount: str) -> None:
     assert _supplement(subsector, _holiday()) == Decimal(amount)
 
 
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize("subsector", [None, "imprese_viaggi_turismo"])
 def test_the_sunday_allowance_is_of_every_comparto(subsector: str | None) -> None:
     """10% of the hourly paga base on a Sunday with the rest on another day."""

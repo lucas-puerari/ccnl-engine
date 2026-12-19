@@ -1,5 +1,2440 @@
 {
   "schema_version": 1,
   "ccnl_id": "attivita-minerarie-assorisorse",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice_minor",
+      "institute": "annual_leave",
+      "variant": "apprentice_minor",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D8"
+      },
+      "discriminant": "apprentice_minor",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D8",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/apprentice_minor (Art. 25 D8) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "annual_leave_impiegato_pre_2004",
+      "institute": "annual_leave",
+      "variant": "impiegato_pre_2004",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 4"
+      },
+      "discriminant": "impiegato_pre_2004",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 4",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/impiegato_pre_2004 (Parte impiegati art. 4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "annual_leave_intermedio_pre_2004",
+      "institute": "annual_leave",
+      "variant": "intermedio_pre_2004",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi art. 5"
+      },
+      "discriminant": "intermedio_pre_2004",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte intermedi art. 5",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/intermedio_pre_2004 (Parte intermedi art. 5) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "annual_leave_new_hires_service_bands",
+      "institute": "annual_leave",
+      "variant": "new_hires_service_bands",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 29 bis cc. 1-2"
+      },
+      "discriminant": "new_hires_service_bands",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 29 bis cc. 1-2",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/new_hires_service_bands (Art. 29 bis cc. 1-2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "annual_leave_pay_base",
+      "institute": "annual_leave",
+      "variant": "pay_base",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 29 bis c. 3"
+      },
+      "discriminant": "pay_base",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 29 bis c. 3",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/pay_base (Art. 29 bis c. 3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "annual_leave_pre_2004",
+      "institute": "annual_leave",
+      "variant": "pre_2004",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 7"
+      },
+      "discriminant": "pre_2004",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 7",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/pre_2004 (Parte operai art. 7) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 29 bis c. 6"
+      },
+      "discriminant": "termination",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 29 bis c. 6",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for annual_leave/termination (Art. 29 bis c. 6) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "base_salary_apprentice",
+      "institute": "base_salary",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D9"
+      },
+      "discriminant": "apprentice",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D9",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for base_salary/apprentice (Art. 25 D9) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "base_salary_apprentice_2017",
+      "institute": "base_salary",
+      "variant": "apprentice_2017",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Apprendistato professionalizzante, Trattamento economico"
+      },
+      "discriminant": "apprentice_2017",
+      "rule": "no matching bundle value or clause-specific engine computation for Apprendistato professionalizzante, Trattamento economico",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for base_salary/apprentice_2017 (Apprendistato professionalizzante, Trattamento economico) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "base_salary_contingency",
+      "institute": "base_salary",
+      "variant": "contingency",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 19 c. 1"
+      },
+      "discriminant": "contingency",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 19 c. 1",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for base_salary/contingency (Art. 19 c. 1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "base_salary_daily_25",
+      "institute": "base_salary",
+      "variant": "daily_25",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 10"
+      },
+      "discriminant": "daily_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Monthly daily quota /25; category-specific hourly rules still need comparison. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_daily_25 via src/ccnl_engine/absence/policies.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "base_salary_half_month",
+      "institute": "base_salary",
+      "variant": "half_month",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 9 c. 5"
+      },
+      "discriminant": "half_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.half_month_categories",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Operai half-month threshold is encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_half_month via src/ccnl_engine/compensation/proration/services.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 4"
+      },
+      "discriminant": "higher_duties",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 4",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for base_salary/higher_duties (Parte operai art. 4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "base_salary_higher_duties_impiegato",
+      "institute": "base_salary",
+      "variant": "higher_duties_impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 3"
+      },
+      "discriminant": "higher_duties_impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 3",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for base_salary/higher_duties_impiegato (Parte impiegati art. 3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "base_salary_impiegato_divisors",
+      "institute": "base_salary",
+      "variant": "impiegato_divisors",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 6"
+      },
+      "discriminant": "impiegato_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Monthly daily quota /25; category-specific hourly rules still need comparison. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_impiegato_divisors via src/ccnl_engine/absence/policies.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "base_salary_legacy_2004",
+      "institute": "base_salary",
+      "variant": "legacy_2004",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 17"
+      },
+      "discriminant": "legacy_2004",
+      "rule": "historical-only: Art. 17",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2004 wage table ceased to set 2026–2027 pay. Verify the 2025–2028 wage schedule separately."
+    },
+    {
+      "id": "base_salary_legacy_2010",
+      "institute": "base_salary",
+      "variant": "legacy_2010",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Art. 17 Minimi di retribuzione"
+      },
+      "discriminant": "legacy_2010",
+      "rule": "historical-only: Art. 17 Minimi di retribuzione",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "November 2010 wage table ceased to set 2026–2027 pay. Verify the 2025–2028 wage schedule separately."
+    },
+    {
+      "id": "base_salary_legacy_2017_2019",
+      "institute": "base_salary",
+      "variant": "legacy_2017_2019",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Aumento dei minimi"
+      },
+      "discriminant": "legacy_2017_2019",
+      "rule": "historical-only: Aumento dei minimi",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2017–2019 wage tranches ceased to set 2026–2027 pay. Verify the 2025–2028 wage schedule separately."
+    },
+    {
+      "id": "base_salary_levels_2025",
+      "institute": "base_salary",
+      "variant": "levels_2025",
+      "source": {
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2022-2025",
+        "section": "Art. 17 Minimi di Retribuzione"
+      },
+      "discriminant": "levels_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Nine level salaries are stored; 2025 figures are not proof of 2026 renewal or of full classification. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_levels_2025 via src/ccnl_engine/compensation with the quoted values; no exact node id established."
+    },
+    {
+      "id": "base_salary_monthly_173",
+      "institute": "base_salary",
+      "variant": "monthly_173",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai artt. 9-10"
+      },
+      "discriminant": "monthly_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.hourly_divisor.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "173.33-hour divisor; compare the exact printed fraction. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and base_salary_monthly_173 via src/ccnl_engine/compensation/hourly with the quoted values; no exact node id established."
+    },
+    {
+      "id": "base_salary_scatti_25",
+      "institute": "base_salary",
+      "variant": "scatti_25",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Scatti di anzianità"
+      },
+      "discriminant": "scatti_25",
+      "rule": "historical-only: Scatti di anzianità",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The one-off 2017 €25 increase is historical, not a 2026–2027 accrual. Verify the 2025–2028 wage schedule separately."
+    },
+    {
+      "id": "base_salary_trial_floor",
+      "institute": "base_salary",
+      "variant": "trial_floor",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 1 c. 2"
+      },
+      "discriminant": "trial_floor",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 1 c. 2",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for base_salary/trial_floor (Parte operai art. 1 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 9 Premio di risultato"
+      },
+      "discriminant": "company",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 9 Premio di risultato",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for bonus_pdr/company (Art. 9 Premio di risultato) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "bonus_pdr_welfare_conversion",
+      "institute": "bonus_pdr",
+      "variant": "welfare_conversion",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Protocollo sul Welfare aziendale"
+      },
+      "discriminant": "welfare_conversion",
+      "rule": "no matching bundle value or clause-specific engine computation for Protocollo sul Welfare aziendale",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for bonus_pdr/welfare_conversion (Protocollo sul Welfare aziendale) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "call_out_short_call",
+      "institute": "call_out",
+      "variant": "short_call",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 27 c. 2"
+      },
+      "discriminant": "short_call",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 27 c. 2",
+      "calculation": "call_out",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for call_out/short_call (Art. 27 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "cash_allowance_impiegato",
+      "institute": "cash_allowance",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 5"
+      },
+      "discriminant": "impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 5",
+      "calculation": "cash_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for cash_allowance/impiegato (Parte impiegati art. 5) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "company_supplement_derogation",
+      "institute": "company_supplement",
+      "variant": "derogation",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Intese temporanee modificative"
+      },
+      "discriminant": "derogation",
+      "rule": "no matching bundle value or clause-specific engine computation for Intese temporanee modificative",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for company_supplement/derogation (Intese temporanee modificative) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "disciplinary_deduction_impiegato",
+      "institute": "disciplinary_deduction",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 13"
+      },
+      "discriminant": "impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 13",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for disciplinary_deduction/impiegato (Parte impiegati art. 13) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "disciplinary_deduction_operai",
+      "institute": "disciplinary_deduction",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 17 c. 2"
+      },
+      "discriminant": "operai",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 17 c. 2",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for disciplinary_deduction/operai (Parte operai art. 17 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "edr_absorption_fourteenth",
+      "institute": "edr",
+      "variant": "absorption_fourteenth",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Norme da inserire nell’articolato"
+      },
+      "discriminant": "absorption_fourteenth",
+      "rule": "no matching bundle value or clause-specific engine computation for Norme da inserire nell’articolato",
+      "calculation": "edr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for edr/absorption_fourteenth (Norme da inserire nell’articolato) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "edr_all",
+      "institute": "edr",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 19 c. 2"
+      },
+      "discriminant": "all",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 19 c. 2",
+      "calculation": "edr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for edr/all (Art. 19 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "equalisation_element_no_company_pdr_2010",
+      "institute": "equalisation_element",
+      "variant": "no_company_pdr_2010",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Art. 9 Contrattazione aziendale"
+      },
+      "discriminant": "no_company_pdr_2010",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 9 Contrattazione aziendale",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for equalisation_element/no_company_pdr_2010 (Art. 9 Contrattazione aziendale) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "er_supplement_levels_1_2",
+      "institute": "er_supplement",
+      "variant": "levels_1_2",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 18"
+      },
+      "discriminant": "levels_1_2",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 18",
+      "calculation": "er_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for er_supplement/levels_1_2 (Art. 18) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "fixed_term_prorated",
+      "institute": "fixed_term",
+      "variant": "prorated",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Contratto di lavoro a tempo determinato"
+      },
+      "discriminant": "prorated",
+      "rule": "no matching bundle value or clause-specific engine computation for Contratto di lavoro a tempo determinato",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for fixed_term/prorated (Contratto di lavoro a tempo determinato) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "function_allowance_quadro",
+      "institute": "function_allowance",
+      "variant": "quadro",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 15 c. 9"
+      },
+      "discriminant": "quadro",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 15 c. 9",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for function_allowance/quadro (Art. 15 c. 9) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "gender_violence_leave_statutory",
+      "institute": "gender_violence_leave",
+      "variant": "statutory",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Azioni sociali 8"
+      },
+      "discriminant": "statutory",
+      "rule": "no matching bundle value or clause-specific engine computation for Azioni sociali 8",
+      "calculation": "gender_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for gender_violence_leave/statutory (Azioni sociali 8) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "hardship_allowance_company",
+      "institute": "hardship_allowance",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 9, rinvio art. 36"
+      },
+      "discriminant": "company",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 9, rinvio art. 36",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for hardship_allowance/company (Art. 9, rinvio art. 36) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "health_fund_faschim_2011",
+      "institute": "health_fund",
+      "variant": "faschim_2011",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "8) Assistenza sanitaria complementare"
+      },
+      "discriminant": "faschim_2011",
+      "rule": "no matching bundle value or clause-specific engine computation for 8) Assistenza sanitaria complementare",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for health_fund/faschim_2011 (8) Assistenza sanitaria complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "late_payment_interest_5",
+      "institute": "late_payment",
+      "variant": "interest_5",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 7"
+      },
+      "discriminant": "interest_5",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 7",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for late_payment/interest_5 (Parte impiegati art. 7) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "loyalty_bonus_grandfathered",
+      "institute": "loyalty_bonus",
+      "variant": "grandfathered",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 43 c. 2"
+      },
+      "discriminant": "grandfathered",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 43 c. 2",
+      "calculation": "loyalty_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for loyalty_bonus/grandfathered (Art. 43 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 30 cc. 1-4"
+      },
+      "discriminant": "all",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 30 cc. 1-4",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for marriage_leave/all (Art. 30 cc. 1-4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "marriage_leave_civil_union",
+      "institute": "marriage_leave",
+      "variant": "civil_union",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Congedo matrimoniale o per unione civile"
+      },
+      "discriminant": "civil_union",
+      "rule": "no matching bundle value or clause-specific engine computation for Congedo matrimoniale o per unione civile",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for marriage_leave/civil_union (Congedo matrimoniale o per unione civile) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "maternity_first_five_months",
+      "institute": "maternity",
+      "variant": "first_five_months",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 38 c. 2"
+      },
+      "discriminant": "first_five_months",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 38 c. 2",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for maternity/first_five_months (Art. 38 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "maternity_paternity_100",
+      "institute": "maternity",
+      "variant": "paternity_100",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Maternità e paternità"
+      },
+      "discriminant": "paternity_100",
+      "rule": "no matching bundle value or clause-specific engine computation for Maternità e paternità",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for maternity/paternity_100 (Maternità e paternità) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "night_work_holiday",
+      "institute": "night_work",
+      "variant": "holiday",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 9 e"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and night_work_holiday via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "night_work_outside_shifts",
+      "institute": "night_work",
+      "variant": "outside_shifts",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 9 b"
+      },
+      "discriminant": "outside_shifts",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and night_work_outside_shifts via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "overtime_bank_hours",
+      "institute": "overtime",
+      "variant": "bank_hours",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 Conto Ore"
+      },
+      "discriminant": "bank_hours",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 Conto Ore",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for overtime/bank_hours (Art. 22 Conto Ore) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "overtime_bank_hours_2010",
+      "institute": "overtime",
+      "variant": "bank_hours_2010",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Art. 22 Conto Ore"
+      },
+      "discriminant": "bank_hours_2010",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 Conto Ore",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for overtime/bank_hours_2010 (Art. 22 Conto Ore) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "overtime_flexible_6months_feriale",
+      "institute": "overtime",
+      "variant": "flexible_6months_feriale",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 Flessibilità"
+      },
+      "discriminant": "flexible_6months_feriale",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 Flessibilità",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for overtime/flexible_6months_feriale (Art. 22 Flessibilità) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "overtime_flexible_6months_holiday",
+      "institute": "overtime",
+      "variant": "flexible_6months_holiday",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 Flessibilità"
+      },
+      "discriminant": "flexible_6months_holiday",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 Flessibilità",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for overtime/flexible_6months_holiday (Art. 22 Flessibilità) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "overtime_flexible_6months_saturday",
+      "institute": "overtime",
+      "variant": "flexible_6months_saturday",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 Flessibilità"
+      },
+      "discriminant": "flexible_6months_saturday",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 Flessibilità",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for overtime/flexible_6months_saturday (Art. 22 Flessibilità) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 9 d"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and overtime_holiday via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "overtime_ordinary",
+      "institute": "overtime",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 9"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and overtime_ordinary via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "overtime_underground",
+      "institute": "overtime",
+      "variant": "underground",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 9 f"
+      },
+      "discriminant": "underground",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 24 c. 9 f",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for overtime/underground (Art. 24 c. 9 f) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_break_underground",
+      "institute": "paid_break",
+      "variant": "underground",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 28"
+      },
+      "discriminant": "underground",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 28",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_break/underground (Art. 28) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_interruption_operai",
+      "institute": "paid_interruption",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 6"
+      },
+      "discriminant": "operai",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 6",
+      "calculation": "paid_interruption",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_interruption/operai (Parte operai art. 6) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_apprentice_training",
+      "institute": "paid_leave",
+      "variant": "apprentice_training",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D4"
+      },
+      "discriminant": "apprentice_training",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D4",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/apprentice_training (Art. 25 D4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_apprentice_training_2017",
+      "institute": "paid_leave",
+      "variant": "apprentice_training_2017",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Apprendistato professionalizzante, Formazione"
+      },
+      "discriminant": "apprentice_training_2017",
+      "rule": "no matching bundle value or clause-specific engine computation for Apprendistato professionalizzante, Formazione",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/apprentice_training_2017 (Apprendistato professionalizzante, Formazione) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_continuous_shift",
+      "institute": "paid_leave",
+      "variant": "continuous_shift",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 c. 9 B"
+      },
+      "discriminant": "continuous_shift",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 c. 9 B",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/continuous_shift (Art. 22 c. 9 B) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_day_worker",
+      "institute": "paid_leave",
+      "variant": "day_worker",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 c. 9 A3"
+      },
+      "discriminant": "day_worker",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 c. 9 A3",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/day_worker (Art. 22 c. 9 A3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_donated",
+      "institute": "paid_leave",
+      "variant": "donated",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Azioni sociali 9"
+      },
+      "discriminant": "donated",
+      "rule": "no matching bundle value or clause-specific engine computation for Azioni sociali 9",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/donated (Azioni sociali 9) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_ex_holidays",
+      "institute": "paid_leave",
+      "variant": "ex_holidays",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 c. 9 A1"
+      },
+      "discriminant": "ex_holidays",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 c. 9 A1",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/ex_holidays (Art. 22 c. 9 A1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_safety_training",
+      "institute": "paid_leave",
+      "variant": "safety_training",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 45 c. 12"
+      },
+      "discriminant": "safety_training",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 45 c. 12",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/safety_training (Art. 45 c. 12) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "paid_leave_underground",
+      "institute": "paid_leave",
+      "variant": "underground",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 c. 9 C"
+      },
+      "discriminant": "underground",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 c. 9 C",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for paid_leave/underground (Art. 22 c. 9 C) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Maternità e paternità"
+      },
+      "discriminant": "hourly",
+      "rule": "no matching bundle value or clause-specific engine computation for Maternità e paternità",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for parental_leave/hourly (Maternità e paternità) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "part_time_elastic_10",
+      "institute": "part_time",
+      "variant": "elastic_10",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 C6"
+      },
+      "discriminant": "elastic_10",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 C6",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for part_time/elastic_10 (Art. 25 C6) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "part_time_elastic_15",
+      "institute": "part_time",
+      "variant": "elastic_15",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Contratto di lavoro a tempo parziale"
+      },
+      "discriminant": "elastic_15",
+      "rule": "no matching bundle value or clause-specific engine computation for Contratto di lavoro a tempo parziale",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for part_time/elastic_15 (Contratto di lavoro a tempo parziale) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "part_time_prorated",
+      "institute": "part_time",
+      "variant": "prorated",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 C4"
+      },
+      "discriminant": "prorated",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 C4",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for part_time/prorated (Art. 25 C4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "part_time_prorated_2017",
+      "institute": "part_time",
+      "variant": "prorated_2017",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Contratto di lavoro a tempo parziale"
+      },
+      "discriminant": "prorated_2017",
+      "rule": "no matching bundle value or clause-specific engine computation for Contratto di lavoro a tempo parziale",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for part_time/prorated_2017 (Contratto di lavoro a tempo parziale) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "part_time_supplementary_26",
+      "institute": "part_time",
+      "variant": "supplementary_26",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 C7"
+      },
+      "discriminant": "supplementary_26",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 C7",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for part_time/supplementary_26 (Art. 25 C7) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "piecework_continued_rate",
+      "institute": "piecework",
+      "variant": "continued_rate",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 8 cc. 20-21"
+      },
+      "discriminant": "continued_rate",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 8 cc. 20-21",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for piecework/continued_rate (Parte operai art. 8 cc. 20-21) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "piecework_guaranteed_floor",
+      "institute": "piecework",
+      "variant": "guaranteed_floor",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 8 cc. 1-4"
+      },
+      "discriminant": "guaranteed_floor",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 8 cc. 1-4",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for piecework/guaranteed_floor (Parte operai art. 8 cc. 1-4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "piecework_monthly_90_advance",
+      "institute": "piecework",
+      "variant": "monthly_90_advance",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 8 c. 19"
+      },
+      "discriminant": "monthly_90_advance",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 8 c. 19",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for piecework/monthly_90_advance (Parte operai art. 8 c. 19) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "piecework_settling_80_85",
+      "institute": "piecework",
+      "variant": "settling_80_85",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 8 c. 12"
+      },
+      "discriminant": "settling_80_85",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 8 c. 12",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for piecework/settling_80_85 (Parte operai art. 8 c. 12) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "production_bonus_legacy",
+      "institute": "production_bonus",
+      "variant": "legacy",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 9 Premio di risultato"
+      },
+      "discriminant": "legacy",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 9 Premio di risultato",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for production_bonus/legacy (Art. 9 Premio di risultato) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "relocation_allowance_family",
+      "institute": "relocation_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 35 cc. 4-5"
+      },
+      "discriminant": "family",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 35 cc. 4-5",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for relocation_allowance/family (Art. 35 cc. 4-5) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "relocation_allowance_retirement_return",
+      "institute": "relocation_allowance",
+      "variant": "retirement_return",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 15 c. 2"
+      },
+      "discriminant": "retirement_return",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 15 c. 2",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for relocation_allowance/retirement_return (Parte impiegati art. 15 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "seniority_abolished_2017",
+      "institute": "seniority",
+      "variant": "abolished_2017",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Scatti di anzianità"
+      },
+      "discriminant": "abolished_2017",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.seniority_increments.maximum_count",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Maximum count zero disables new increments; previously matured personal amounts must be supplied separately. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and seniority_abolished_2017 via src/ccnl_engine/seniority with the quoted values; no exact node id established."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D12"
+      },
+      "discriminant": "apprentice",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D12",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for seniority/apprentice (Art. 25 D12) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "seniority_promotion",
+      "institute": "seniority",
+      "variant": "promotion",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 21"
+      },
+      "discriminant": "promotion",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 21",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for seniority/promotion (Art. 21) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "seniority_qualification_transfer",
+      "institute": "seniority",
+      "variant": "qualification_transfer",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 16"
+      },
+      "discriminant": "qualification_transfer",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 16",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for seniority/qualification_transfer (Art. 16) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "seniority_steps",
+      "institute": "seniority",
+      "variant": "steps",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 20"
+      },
+      "discriminant": "steps",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 20",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for seniority/steps (Art. 20) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "shift_work_day",
+      "institute": "shift_work",
+      "variant": "day",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 10 a"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_day via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "shift_work_night_5_6",
+      "institute": "shift_work",
+      "variant": "night_5_6",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 10 b"
+      },
+      "discriminant": "night_5_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_night_5_6 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "shift_work_night_7",
+      "institute": "shift_work",
+      "variant": "night_7",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 10 c"
+      },
+      "discriminant": "night_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_night_7 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "shift_work_sunday_day_7",
+      "institute": "shift_work",
+      "variant": "sunday_day_7",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 10 d"
+      },
+      "discriminant": "sunday_day_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_sunday_day_7 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "shift_work_sunday_night_7",
+      "institute": "shift_work",
+      "variant": "sunday_night_7",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 10 e"
+      },
+      "discriminant": "sunday_night_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and shift_work_sunday_night_7 via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D11"
+      },
+      "discriminant": "apprentice",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D11",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sickness/apprentice (Art. 25 D11) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sickness_apprentice_2017",
+      "institute": "sickness",
+      "variant": "apprentice_2017",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Apprendistato professionalizzante"
+      },
+      "discriminant": "apprentice_2017",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "2017 equal treatment has generic 100%/50% bands; no apprentice-specific collected test. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_apprentice_2017 via src/ccnl_engine/sickness/day/rules.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sickness_cumulative_36_months",
+      "institute": "sickness",
+      "variant": "cumulative_36_months",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 cc. 16-17"
+      },
+      "discriminant": "cumulative_36_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Three-year rolling window, 90/120/150 full-pay days and 240/300/360 comporto days. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_cumulative_36_months via src/ccnl_engine/sickness/cumulation with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sickness_insurer_offset",
+      "institute": "sickness",
+      "variant": "insurer_offset",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 15"
+      },
+      "discriminant": "insurer_offset",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Net-basis 100% then 50% integration is stored; check insurer deduction and pay base separately. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_insurer_offset via src/ccnl_engine/sickness/day with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sickness_oncological_comporto",
+      "institute": "sickness",
+      "variant": "oncological_comporto",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Norme da inserire nell’articolato"
+      },
+      "discriminant": "oncological_comporto",
+      "rule": "no matching bundle value or clause-specific engine computation for Norme da inserire nell’articolato",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sickness/oncological_comporto (Norme da inserire nell’articolato) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sickness_over_six_years",
+      "institute": "sickness",
+      "variant": "over_six_years",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 13"
+      },
+      "discriminant": "over_six_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/ccnl_engine/sickness/day/rules.py:classify_days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_minerarie_sickness.py::test_the_days_of_full_and_half_pay[seven_years]"
+      ],
+      "remediation": "Recheck the linked 100%/50% days against Art. 40 after any renewal."
+    },
+    {
+      "id": "sickness_pay_base",
+      "institute": "sickness",
+      "variant": "pay_base",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 18"
+      },
+      "discriminant": "pay_base",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 40 c. 18",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sickness/pay_base (Art. 40 c. 18) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sickness_piecework",
+      "institute": "sickness",
+      "variant": "piecework",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 25"
+      },
+      "discriminant": "piecework",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 40 c. 25",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sickness/piecework (Art. 40 c. 25) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sickness_service_bands",
+      "institute": "sickness",
+      "variant": "service_bands",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 13"
+      },
+      "discriminant": "service_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Three-year rolling window, 90/120/150 full-pay days and 240/300/360 comporto days. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sickness_service_bands via src/ccnl_engine/sickness/cumulation with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sickness_up_to_three_years",
+      "institute": "sickness",
+      "variant": "up_to_three_years",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 13"
+      },
+      "discriminant": "up_to_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sickness_rules.cumulation.bands",
+      "calculation": "src/ccnl_engine/sickness/day/rules.py:classify_days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_minerarie_sickness.py::test_the_days_of_full_and_half_pay[two_years]"
+      ],
+      "remediation": "Recheck the linked 100%/50% days against Art. 40 after any renewal."
+    },
+    {
+      "id": "study_leave_exam_university",
+      "institute": "study_leave",
+      "variant": "exam_university",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 33 A1"
+      },
+      "discriminant": "exam_university",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 33 A1",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for study_leave/exam_university (Art. 33 A1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "study_leave_italian_language",
+      "institute": "study_leave",
+      "variant": "italian_language",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Art. 33 B"
+      },
+      "discriminant": "italian_language",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 33 B",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for study_leave/italian_language (Art. 33 B) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "study_leave_school",
+      "institute": "study_leave",
+      "variant": "school",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 33 A2"
+      },
+      "discriminant": "school",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 33 A2",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for study_leave/school (Art. 33 A2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "study_leave_triennial_150",
+      "institute": "study_leave",
+      "variant": "triennial_150",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 33 B"
+      },
+      "discriminant": "triennial_150",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 33 B",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for study_leave/triennial_150 (Art. 33 B) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sunday_holiday_calendar",
+      "institute": "sunday_holiday",
+      "variant": "calendar",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 26 c. 1"
+      },
+      "discriminant": "calendar",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 26 c. 1",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sunday_holiday/calendar (Art. 26 c. 1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sunday_holiday_calendar_2010",
+      "institute": "sunday_holiday",
+      "variant": "calendar_2010",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Articolo 26"
+      },
+      "discriminant": "calendar_2010",
+      "rule": "no matching bundle value or clause-specific engine computation for Articolo 26",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sunday_holiday/calendar_2010 (Articolo 26) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sunday_holiday_coincident_sunday",
+      "institute": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 26 c. 5"
+      },
+      "discriminant": "coincident_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_coincident_sunday via src/ccnl_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sunday_holiday_moved_festivities",
+      "institute": "sunday_holiday",
+      "variant": "moved_festivities",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 c. 9 A2"
+      },
+      "discriminant": "moved_festivities",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_moved_festivities via src/ccnl_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sunday_holiday_ordinary",
+      "institute": "sunday_holiday",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 24 c. 9 c"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.time_supplements",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare the matching named band and rate against Art. 24; underground-specific uplift is not separately priced. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_ordinary via src/ccnl_engine/working_time/supplement with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sunday_holiday_rest_day_moved",
+      "institute": "sunday_holiday",
+      "variant": "rest_day_moved",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 29 c. 4"
+      },
+      "discriminant": "rest_day_moved",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 29 c. 4",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sunday_holiday/rest_day_moved (Art. 29 c. 4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "sunday_holiday_santa_barbara",
+      "institute": "sunday_holiday",
+      "variant": "santa_barbara",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 26 c. 11"
+      },
+      "discriminant": "santa_barbara",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Named holidays include 12-04 and 11-04; coincident Sunday extra is one daily quota /25. Check variant-specific conditions. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and sunday_holiday_santa_barbara via src/ccnl_engine/compensation/sunday_holiday/rules.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "sunday_holiday_santa_barbara_all",
+      "institute": "sunday_holiday",
+      "variant": "santa_barbara_all",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Articolo 26"
+      },
+      "discriminant": "santa_barbara_all",
+      "rule": "no matching bundle value or clause-specific engine computation for Articolo 26",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for sunday_holiday/santa_barbara_all (Articolo 26) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "supplementary_pension_employer_2011",
+      "institute": "supplementary_pension",
+      "variant": "employer_2011",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "7) Previdenza complementare"
+      },
+      "discriminant": "employer_2011",
+      "rule": "no matching bundle value or clause-specific engine computation for 7) Previdenza complementare",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for supplementary_pension/employer_2011 (7) Previdenza complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "supplementary_pension_pre_1993",
+      "institute": "supplementary_pension",
+      "variant": "pre_1993",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "7) Previdenza complementare"
+      },
+      "discriminant": "pre_1993",
+      "rule": "no matching bundle value or clause-specific engine computation for 7) Previdenza complementare",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for supplementary_pension/pre_1993 (7) Previdenza complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "supplementary_pension_voluntary",
+      "institute": "supplementary_pension",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Relazioni industriali, 7) Previdenza complementare"
+      },
+      "discriminant": "voluntary",
+      "rule": "no matching bundle value or clause-specific engine computation for Relazioni industriali, 7) Previdenza complementare",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for supplementary_pension/voluntary (Relazioni industriali, 7) Previdenza complementare) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "termination_notice_impiegato",
+      "institute": "termination_notice",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 14"
+      },
+      "discriminant": "impiegato",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_impiegato via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "termination_notice_intermedio",
+      "institute": "termination_notice",
+      "variant": "intermedio",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi art. 6"
+      },
+      "discriminant": "intermedio",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_intermedio via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 20"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_operai via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "termination_tfr_eligible_components",
+      "institute": "termination_tfr",
+      "variant": "eligible_components",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 51 c. 2"
+      },
+      "discriminant": "eligible_components",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 51 c. 2",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for termination_tfr/eligible_components (Art. 51 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "termination_tfr_historic_cohorts",
+      "institute": "termination_tfr",
+      "variant": "historic_cohorts",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 21 c. 1 a-c"
+      },
+      "discriminant": "historic_cohorts",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 21 c. 1 a-c",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for termination_tfr/historic_cohorts (Parte operai art. 21 c. 1 a-c) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "termination_tfr_impiegato",
+      "institute": "termination_tfr",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 15"
+      },
+      "discriminant": "impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 15",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for termination_tfr/impiegato (Parte impiegati art. 15) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "termination_tfr_intermedio",
+      "institute": "termination_tfr",
+      "variant": "intermedio",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi art. 7"
+      },
+      "discriminant": "intermedio",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte intermedi art. 7",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for termination_tfr/intermedio (Parte intermedi art. 7) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "termination_tfr_operai",
+      "institute": "termination_tfr",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 21 c. 1 d"
+      },
+      "discriminant": "operai",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 21 c. 1 d",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for termination_tfr/operai (Parte operai art. 21 c. 1 d) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "termination_tfr_statutory",
+      "institute": "termination_tfr",
+      "variant": "statutory",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 51 c. 1"
+      },
+      "discriminant": "statutory",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 51 c. 1",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for termination_tfr/statutory (Art. 51 c. 1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "thirteenth_month_apprentice",
+      "institute": "thirteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D10"
+      },
+      "discriminant": "apprentice",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D10",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for thirteenth_month/apprentice (Art. 25 D10) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "thirteenth_month_impiegato",
+      "institute": "thirteenth_month",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 8"
+      },
+      "discriminant": "impiegato",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_impiegato via src/ccnl_engine/calendar/services.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "thirteenth_month_intermedio",
+      "institute": "thirteenth_month",
+      "variant": "intermedio",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi art. 8"
+      },
+      "discriminant": "intermedio",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_intermedio via src/ccnl_engine/calendar/services.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 11"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#parameters.additional_months.periods",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "13 monthly payments yields a thirteenth; category pay bases and exclusions need separate tests. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and thirteenth_month_operai via src/ccnl_engine/calendar/services.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "thirteenth_month_operai_exclusions",
+      "institute": "thirteenth_month",
+      "variant": "operai_exclusions",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 11 c. 3"
+      },
+      "discriminant": "operai_exclusions",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 11 c. 3",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for thirteenth_month/operai_exclusions (Parte operai art. 11 c. 3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "travel_allowance_impiegato",
+      "institute": "travel_allowance",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 10 c. 5"
+      },
+      "discriminant": "impiegato",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_impiegato via src/ccnl_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "travel_allowance_intermedio",
+      "institute": "travel_allowance",
+      "variant": "intermedio",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi art. 8"
+      },
+      "discriminant": "intermedio",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_intermedio via src/ccnl_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "travel_allowance_operai",
+      "institute": "travel_allowance",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 14"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_operai via src/ccnl_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "trial_pay_impiegato",
+      "institute": "trial_pay",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 1"
+      },
+      "discriminant": "impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 1",
+      "calculation": "trial_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for trial_pay/impiegato (Parte impiegati art. 1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "trial_pay_intermedio",
+      "institute": "trial_pay",
+      "variant": "intermedio",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi art. 3 c. 4"
+      },
+      "discriminant": "intermedio",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte intermedi art. 3 c. 4",
+      "calculation": "trial_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for trial_pay/intermedio (Parte intermedi art. 3 c. 4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "underground_allowance_day_hour",
+      "institute": "underground_allowance",
+      "variant": "day_hour",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 42 cc. 1-3"
+      },
+      "discriminant": "day_hour",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 42 cc. 1-3",
+      "calculation": "underground_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for underground_allowance/day_hour (Art. 42 cc. 1-3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "underground_allowance_tourist_exception",
+      "institute": "underground_allowance",
+      "variant": "tourist_exception",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Indennità di sottosuolo"
+      },
+      "discriminant": "tourist_exception",
+      "rule": "no matching bundle value or clause-specific engine computation for Indennità di sottosuolo",
+      "calculation": "underground_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for underground_allowance/tourist_exception (Indennità di sottosuolo) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "union_assembly_paid_hours",
+      "institute": "union_assembly",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 2 c. 4"
+      },
+      "discriminant": "paid_hours",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 2 c. 4",
+      "calculation": "union_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for union_assembly/paid_hours (Art. 2 c. 4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "union_dues_voluntary",
+      "institute": "union_dues",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 6 cc. 1-3"
+      },
+      "discriminant": "voluntary",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 6 cc. 1-3",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for union_dues/voluntary (Art. 6 cc. 1-3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "union_leave_elected_office",
+      "institute": "union_leave",
+      "variant": "elected_office",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 4 c. 1"
+      },
+      "discriminant": "elected_office",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 4 c. 1",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for union_leave/elected_office (Art. 4 c. 1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "union_leave_paid_hours",
+      "institute": "union_leave",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 1 c. 6"
+      },
+      "discriminant": "paid_hours",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 1 c. 6",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for union_leave/paid_hours (Art. 1 c. 6) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "union_leave_safety_representative",
+      "institute": "union_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 45 c. 10"
+      },
+      "discriminant": "safety_representative",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 45 c. 10",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for union_leave/safety_representative (Art. 45 c. 10) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "union_leave_unpaid_office",
+      "institute": "union_leave",
+      "variant": "unpaid_office",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 4 c. 3"
+      },
+      "discriminant": "unpaid_office",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 4 c. 3",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for union_leave/unpaid_office (Art. 4 c. 3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "unpaid_leave_aids_care",
+      "institute": "unpaid_leave",
+      "variant": "aids_care",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Azioni sociali 3"
+      },
+      "discriminant": "aids_care",
+      "rule": "no matching bundle value or clause-specific engine computation for Azioni sociali 3",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for unpaid_leave/aids_care (Azioni sociali 3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "unpaid_leave_expectation",
+      "institute": "unpaid_leave",
+      "variant": "expectation",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 31 bis"
+      },
+      "discriminant": "expectation",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 31 bis",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for unpaid_leave/expectation (Art. 31 bis) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "unpaid_leave_family_care",
+      "institute": "unpaid_leave",
+      "variant": "family_care",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Azioni sociali"
+      },
+      "discriminant": "family_care",
+      "rule": "no matching bundle value or clause-specific engine computation for Azioni sociali",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for unpaid_leave/family_care (Azioni sociali) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "unpaid_leave_impiegato",
+      "institute": "unpaid_leave",
+      "variant": "impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 11"
+      },
+      "discriminant": "impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 11",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for unpaid_leave/impiegato (Parte impiegati art. 11) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "unpaid_leave_justified",
+      "institute": "unpaid_leave",
+      "variant": "justified",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 31 c. 2"
+      },
+      "discriminant": "justified",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 31 c. 2",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for unpaid_leave/justified (Art. 31 c. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "unpaid_leave_post_comporto",
+      "institute": "unpaid_leave",
+      "variant": "post_comporto",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 40 c. 20"
+      },
+      "discriminant": "post_comporto",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 40 c. 20",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for unpaid_leave/post_comporto (Art. 40 c. 20) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_apprentice_2017",
+      "institute": "worker_category",
+      "variant": "apprentice_2017",
+      "source": {
+        "document_id": "rinnovo-2017.pdf",
+        "section": "Apprendistato professionalizzante"
+      },
+      "discriminant": "apprentice_2017",
+      "rule": "no matching bundle value or clause-specific engine computation for Apprendistato professionalizzante",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/apprentice_2017 (Apprendistato professionalizzante) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_apprentice_cohort",
+      "institute": "worker_category",
+      "variant": "apprentice_cohort",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 25 D2-3"
+      },
+      "discriminant": "apprentice_cohort",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 25 D2-3",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/apprentice_cohort (Art. 25 D2-3) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_company_scheme",
+      "institute": "worker_category",
+      "variant": "company_scheme",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 13"
+      },
+      "discriminant": "company_scheme",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 13",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/company_scheme (Art. 13) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai artt. 3-4"
+      },
+      "discriminant": "higher_duties",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai artt. 3-4",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/higher_duties (Parte operai artt. 3-4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_higher_duties_impiegato",
+      "institute": "worker_category",
+      "variant": "higher_duties_impiegato",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte impiegati art. 2"
+      },
+      "discriminant": "higher_duties_impiegato",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte impiegati art. 2",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/higher_duties_impiegato (Parte impiegati art. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_intermedio",
+      "institute": "worker_category",
+      "variant": "intermedio",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte intermedi artt. 1-2"
+      },
+      "discriminant": "intermedio",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte intermedi artt. 1-2",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/intermedio (Parte intermedi artt. 1-2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_level_profile",
+      "institute": "worker_category",
+      "variant": "level_profile",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 12"
+      },
+      "discriminant": "level_profile",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Nine level salaries are stored; 2025 figures are not proof of 2026 renewal or of full classification. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_level_profile via src/ccnl_engine/compensation with the quoted values; no exact node id established."
+    },
+    {
+      "id": "worker_category_new_profiles_2010",
+      "institute": "worker_category",
+      "variant": "new_profiles_2010",
+      "source": {
+        "document_id": "cnel-195",
+        "section": "Inserimento nuovi profili"
+      },
+      "discriminant": "new_profiles_2010",
+      "rule": "no matching bundle value or clause-specific engine computation for Inserimento nuovi profili",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/new_profiles_2010 (Inserimento nuovi profili) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_new_profiles_2022",
+      "institute": "worker_category",
+      "variant": "new_profiles_2022",
+      "source": {
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2022-2025",
+        "section": "Commissione classificazione"
+      },
+      "discriminant": "new_profiles_2022",
+      "rule": "no matching bundle value or clause-specific engine computation for Commissione classificazione",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for worker_category/new_profiles_2022 (Commissione classificazione) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "worker_category_quadro",
+      "institute": "worker_category",
+      "variant": "quadro",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 15 c. 2"
+      },
+      "discriminant": "quadro",
+      "rule": "src/ccnl_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.notice.bands",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Level 1S is assigned category quadro in notice; full classification rule is not encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_quadro via src/ccnl_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+    },
+    {
+      "id": "working_time_discontinuous",
+      "institute": "working_time",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Parte operai art. 2"
+      },
+      "discriminant": "discontinuous",
+      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 2",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for working_time/discontinuous (Parte operai art. 2) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "working_time_weekly_40",
+      "institute": "working_time",
+      "variant": "weekly_40",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 22 c. 1"
+      },
+      "discriminant": "weekly_40",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 22 c. 1",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for working_time/weekly_40 (Art. 22 c. 1) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "workplace_injury_comporto",
+      "institute": "workplace_injury",
+      "variant": "comporto",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 41 c. 4"
+      },
+      "discriminant": "comporto",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 41 c. 4",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for workplace_injury/comporto (Art. 41 c. 4) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "workplace_injury_death_grant",
+      "institute": "workplace_injury",
+      "variant": "death_grant",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 41 A"
+      },
+      "discriminant": "death_grant",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 41 A",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for workplace_injury/death_grant (Art. 41 A) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "workplace_injury_impiegati_intermedi",
+      "institute": "workplace_injury",
+      "variant": "impiegati_intermedi",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 41 B"
+      },
+      "discriminant": "impiegati_intermedi",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 41 B",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for workplace_injury/impiegati_intermedi (Art. 41 B) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "workplace_injury_operai",
+      "institute": "workplace_injury",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 41 A"
+      },
+      "discriminant": "operai",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 41 A",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for workplace_injury/operai (Art. 41 A) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    },
+    {
+      "id": "workplace_injury_underground_pay",
+      "institute": "workplace_injury",
+      "variant": "underground_pay",
+      "source": {
+        "document_id": "cnel-605-minerarie-2004",
+        "section": "Art. 41 A-B"
+      },
+      "discriminant": "underground_pay",
+      "rule": "no matching bundle value or clause-specific engine computation for Art. 41 A-B",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the clause-specific values/rule for workplace_injury/underground_pay (Art. 41 A-B) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+    }
+  ]
 }

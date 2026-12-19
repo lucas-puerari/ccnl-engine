@@ -70,6 +70,7 @@ def _leave(
     )
 
 
+@pytest.mark.census("autorimesse-ic35")
 @pytest.mark.parametrize(
     ("entry", "inps", "top_up"),
     [(_ENTRY, "746.67", None), (None, "280.00", "466.67")],
