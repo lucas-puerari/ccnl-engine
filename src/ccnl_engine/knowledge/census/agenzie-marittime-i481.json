@@ -1,5 +1,1359 @@
 {
   "schema_version": 1,
   "ccnl_id": "agenzie-marittime-i481",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_twenty_two_days",
+      "institute": "annual_leave",
+      "variant": "twenty_two_days",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 31"
+      },
+      "discriminant": "twenty_two_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle default annual days 22 match Art. 31; collect specific test of accrual and settlement."
+    },
+    {
+      "id": "base_salary_apprentice_levels_3_6",
+      "institute": "base_salary",
+      "variant": "apprentice_levels_3_6",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 8"
+      },
+      "discriminant": "apprentice_levels_3_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect tests for all three apprentice tracks and rates."
+    },
+    {
+      "id": "base_salary_entry_level",
+      "institute": "base_salary",
+      "variant": "entry_level",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 4"
+      },
+      "discriminant": "entry_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Level 1 entry-period transition after 12 months requires evidence of automatic progression; add a collected exact I481 test for base_salary/entry_level."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 13"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/agenzie-marittime-i481:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher-level pay during temporary substitution."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 20"
+      },
+      "discriminant": "hourly_daily_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Hourly divisor 168 matches Art. 20 and is read by pay logic, but work_rules.absence_rules.daily_divisor_method=by_26 disagrees with the quoted daily divisor 22. Correct the daily divisor and add an exact I481 daily/hourly pay test."
+    },
+    {
+      "id": "base_salary_monthly_levels",
+      "institute": "base_salary",
+      "variant": "monthly_levels",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 21"
+      },
+      "discriminant": "monthly_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Signed 2024 renewal gives level-4 tranche EUR 40 on 2026-01-01 and EUR 40 on 2026-09-01 but not the complete 2026 seven-level table; bundle level cells require independent signed-table proof and collected test."
+    },
+    {
+      "id": "base_salary_part_time_prorata",
+      "institute": "base_salary",
+      "variant": "part_time_prorata",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 9"
+      },
+      "discriminant": "part_time_prorata",
+      "rule": "ccnl/agenzie-marittime-i481:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportional monthly salary and period-specific accruals on part-time transition."
+    },
+    {
+      "id": "base_salary_tranches_2026",
+      "institute": "base_salary",
+      "variant": "tranches_2026",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ipotesi-accordo-ccnl-13-settembre-2024-pdf",
+        "section": "Aumento retributivo"
+      },
+      "discriminant": "tranches_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Signed 2024 renewal gives level-4 tranche EUR 40 on 2026-01-01 and EUR 40 on 2026-09-01 but not the complete 2026 seven-level table; bundle level cells require independent signed-table proof and collected test."
+    },
+    {
+      "id": "bilateral_funds_employer_contribution",
+      "institute": "bilateral_funds",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 3 bis"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/agenzie-marittime-i481:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer contribution 1.50% of fixed remuneration."
+    },
+    {
+      "id": "bilateral_funds_signatory_member",
+      "institute": "bilateral_funds",
+      "variant": "signatory_member",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 3 bis"
+      },
+      "discriminant": "signatory_member",
+      "rule": "ccnl/agenzie-marittime-i481:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement reduced employer contribution 0.90% for signatory-association members."
+    },
+    {
+      "id": "board_lodging_non_impiegati",
+      "institute": "board_lodging",
+      "variant": "non_impiegati",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 26"
+      },
+      "discriminant": "non_impiegati",
+      "rule": "ccnl/agenzie-marittime-i481:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test board_lodging/non_impiegati (Art. 26)"
+    },
+    {
+      "id": "bonus_pdr_company_agreement",
+      "institute": "bonus_pdr",
+      "variant": "company_agreement",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "company_agreement",
+      "rule": "ccnl/agenzie-marittime-i481:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test bonus_pdr/company_agreement (Art. 47)"
+    },
+    {
+      "id": "cash_handling_cassieri_5",
+      "institute": "cash_handling",
+      "variant": "cassieri_5",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 26"
+      },
+      "discriminant": "cassieri_5",
+      "rule": "ccnl/agenzie-marittime-i481:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test cash_handling/cassieri_5 (Art. 26)"
+    },
+    {
+      "id": "cash_handling_other_3",
+      "institute": "cash_handling",
+      "variant": "other_3",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 26"
+      },
+      "discriminant": "other_3",
+      "rule": "ccnl/agenzie-marittime-i481:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test cash_handling/other_3 (Art. 26)"
+    },
+    {
+      "id": "child_sickness_three_to_eight",
+      "institute": "child_sickness",
+      "variant": "three_to_eight",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "three_to_eight",
+      "rule": "ccnl/agenzie-marittime-i481:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test child_sickness/three_to_eight (Art. 34)"
+    },
+    {
+      "id": "child_sickness_under_three",
+      "institute": "child_sickness",
+      "variant": "under_three",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "under_three",
+      "rule": "ccnl/agenzie-marittime-i481:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test child_sickness/under_three (Art. 34)"
+    },
+    {
+      "id": "equalisation_element_no_second_level_2",
+      "institute": "equalisation_element",
+      "variant": "no_second_level_2",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "no_second_level_2",
+      "rule": "ccnl/agenzie-marittime-i481:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test equalisation_element/no_second_level_2 (Art. 47)"
+    },
+    {
+      "id": "fixed_allowance_quadri",
+      "institute": "fixed_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 5"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#levels[*].fixed_allowances",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a specific test for quadro EUR 51.65 monthly."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for fourteenth_month/all and verify bundle values."
+    },
+    {
+      "id": "fourteenth_month_july_to_june_accrual",
+      "institute": "fourteenth_month",
+      "variant": "july_to_june_accrual",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 25"
+      },
+      "discriminant": "july_to_june_accrual",
+      "rule": "ccnl/agenzie-marittime-i481:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/july_to_june_accrual clause Art. 25 with exact test."
+    },
+    {
+      "id": "health_fund_increase_5",
+      "institute": "health_fund",
+      "variant": "increase_5",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ipotesi-accordo-ccnl-13-settembre-2024-pdf",
+        "section": "Aumento retributivo"
+      },
+      "discriminant": "increase_5",
+      "rule": "ccnl/agenzie-marittime-i481:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 5/month increment from fourth quarter 2024, in addition to prior EUR 21/month."
+    },
+    {
+      "id": "health_fund_monthly_26",
+      "institute": "health_fund",
+      "variant": "monthly_26",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ipotesi-accordo-ccnl-13-settembre-2024-pdf",
+        "section": "Aumento retributivo, Cassa mutua"
+      },
+      "discriminant": "monthly_26",
+      "rule": "ccnl/agenzie-marittime-i481:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 26/month employer health fund: EUR 21 prior + EUR 5 from Q4 2024."
+    },
+    {
+      "id": "loyalty_bonus_twenty_five_years",
+      "institute": "loyalty_bonus",
+      "variant": "twenty_five_years",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 23 bis"
+      },
+      "discriminant": "twenty_five_years",
+      "rule": "ccnl/agenzie-marittime-i481:loyalty_bonus",
+      "calculation": "loyalty_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test loyalty_bonus/twenty_five_years (Art. 23 bis)"
+    },
+    {
+      "id": "maternity_mandatory",
+      "institute": "maternity",
+      "variant": "mandatory",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "mandatory",
+      "rule": "ccnl/agenzie-marittime-i481:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test maternity/mandatory (Art. 34)"
+    },
+    {
+      "id": "meal_voucher_presence_5_18",
+      "institute": "meal_voucher",
+      "variant": "presence_5_18",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 47 bis"
+      },
+      "discriminant": "presence_5_18",
+      "rule": "ccnl/agenzie-marittime-i481:meal_voucher",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test meal_voucher/presence_5_18 (Art. 47 bis)"
+    },
+    {
+      "id": "night_work_guardiani_turni_15",
+      "institute": "night_work",
+      "variant": "guardiani_turni_15",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "guardiani_turni_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[NOTTURNO_GUARDIANO]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for night_work/guardiani_turni_15 and verify bundle values."
+    },
+    {
+      "id": "night_work_non_turni_25",
+      "institute": "night_work",
+      "variant": "non_turni_25",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "non_turni_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[NOTTURNO]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for night_work/non_turni_25 and verify bundle values."
+    },
+    {
+      "id": "night_work_shift_15",
+      "institute": "night_work",
+      "variant": "shift_15",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "shift_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_1]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "0.15 for rotating night shifts; engine period/decision/override/bundle/services.py reads supplement_bands. Add an exact I481 night-shift calculation test."
+    },
+    {
+      "id": "on_call_company_agreement",
+      "institute": "on_call",
+      "variant": "company_agreement",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19 ter"
+      },
+      "discriminant": "company_agreement",
+      "rule": "ccnl/agenzie-marittime-i481:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test on_call/company_agreement (Art. 19 ter)"
+    },
+    {
+      "id": "overtime_holiday_day_65",
+      "institute": "overtime",
+      "variant": "holiday_day_65",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "holiday_day_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for overtime/holiday_day_65 and verify bundle values."
+    },
+    {
+      "id": "overtime_holiday_night_75",
+      "institute": "overtime",
+      "variant": "holiday_night_75",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "holiday_night_75",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for overtime/holiday_night_75 and verify bundle values."
+    },
+    {
+      "id": "overtime_weekday_day_25",
+      "institute": "overtime",
+      "variant": "weekday_day_25",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "weekday_day_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for overtime/weekday_day_25 and verify bundle values."
+    },
+    {
+      "id": "overtime_weekday_night_50",
+      "institute": "overtime",
+      "variant": "weekday_night_50",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "weekday_night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for overtime/weekday_night_50 and verify bundle values."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/bereavement (Art. 27)"
+    },
+    {
+      "id": "paid_leave_bilateral_training",
+      "institute": "paid_leave",
+      "variant": "bilateral_training",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "bilateral_training",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/bilateral_training (Art. 29 bis)"
+    },
+    {
+      "id": "paid_leave_child_care_extra",
+      "institute": "paid_leave",
+      "variant": "child_care_extra",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 34"
+      },
+      "discriminant": "child_care_extra",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/child_care_extra (Art. 34)"
+    },
+    {
+      "id": "paid_leave_disability_care",
+      "institute": "paid_leave",
+      "variant": "disability_care",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "disability_care",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/disability_care (Art. 33)"
+    },
+    {
+      "id": "paid_leave_ex_festivita_72",
+      "institute": "paid_leave",
+      "variant": "ex_festivita_72",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "ex_festivita_72",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/ex_festivita_72 (Art. 15)"
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ipotesi-accordo-ccnl-13-settembre-2024-pdf",
+        "section": "Art. 33 rinnovo"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/gender_violence (Art. 33 rinnovo)"
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 30"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/marriage (Art. 30)"
+    },
+    {
+      "id": "paid_leave_rol_impiegati",
+      "institute": "paid_leave",
+      "variant": "rol_impiegati",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "rol_impiegati",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40 annual paid leave hours for impiegati, adjusted for unpaid absences."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 29"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/study (Art. 29)"
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/union_officers (Art. 28)"
+    },
+    {
+      "id": "paid_leave_union_representatives",
+      "institute": "paid_leave",
+      "variant": "union_representatives",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 28"
+      },
+      "discriminant": "union_representatives",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/union_representatives (Art. 28)"
+    },
+    {
+      "id": "paid_leave_unused_cashout",
+      "institute": "paid_leave",
+      "variant": "unused_cashout",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "unused_cashout",
+      "rule": "ccnl/agenzie-marittime-i481:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test paid_leave/unused_cashout (Art. 15)"
+    },
+    {
+      "id": "part_time_elastic_20",
+      "institute": "part_time",
+      "variant": "elastic_20",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 9"
+      },
+      "discriminant": "elastic_20",
+      "rule": "ccnl/agenzie-marittime-i481:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement elastic-hours 20% premium including contractual/legal accruals."
+    },
+    {
+      "id": "part_time_supplementary_20",
+      "institute": "part_time",
+      "variant": "supplementary_20",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 9"
+      },
+      "discriminant": "supplementary_20",
+      "rule": "ccnl/agenzie-marittime-i481:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary-hours 20% premium."
+    },
+    {
+      "id": "part_time_supplementary_over_limit_35",
+      "institute": "part_time",
+      "variant": "supplementary_over_limit_35",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 9"
+      },
+      "discriminant": "supplementary_over_limit_35",
+      "rule": "ccnl/agenzie-marittime-i481:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 35% premium beyond supplementary-hour cap."
+    },
+    {
+      "id": "pension_fund_fasc",
+      "institute": "pension_fund",
+      "variant": "fasc",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "fasc",
+      "rule": "ccnl/agenzie-marittime-i481:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test pension_fund/fasc (Art. 42)"
+    },
+    {
+      "id": "pension_fund_previ_log",
+      "institute": "pension_fund",
+      "variant": "previ_log",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 42"
+      },
+      "discriminant": "previ_log",
+      "rule": "ccnl/agenzie-marittime-i481:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test pension_fund/previ_log (Art. 42)"
+    },
+    {
+      "id": "relocation_allowance_monthly_plus_family",
+      "institute": "relocation_allowance",
+      "variant": "monthly_plus_family",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 39"
+      },
+      "discriminant": "monthly_plus_family",
+      "rule": "ccnl/agenzie-marittime-i481:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test relocation_allowance/monthly_plus_family (Art. 39)"
+    },
+    {
+      "id": "relocation_allowance_rent",
+      "institute": "relocation_allowance",
+      "variant": "rent",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 39"
+      },
+      "discriminant": "rent",
+      "rule": "ccnl/agenzie-marittime-i481:relocation_allowance",
+      "calculation": "relocation_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test relocation_allowance/rent (Art. 39)"
+    },
+    {
+      "id": "saturday_work_impiegati_morning",
+      "institute": "saturday_work",
+      "variant": "impiegati_morning",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "impiegati_morning",
+      "rule": "ccnl/agenzie-marittime-i481:saturday_work",
+      "calculation": "saturday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Saturday-morning 25% premium for impiegati."
+    },
+    {
+      "id": "seniority_biennial_levels",
+      "institute": "seniority",
+      "variant": "biennial_levels",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "biennial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Values EUR 26.50/27.75/28.75/32/32.50/33 for levels 2–7 match signed Art. 23 and bundle parameters.seniority_increments; collect exact test including transition/level 1."
+    },
+    {
+      "id": "seniority_level_change",
+      "institute": "seniority",
+      "variant": "level_change",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 23"
+      },
+      "discriminant": "level_change",
+      "rule": "ccnl/agenzie-marittime-i481:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test seniority/level_change (Art. 23)"
+    },
+    {
+      "id": "sickness_over_seven_years",
+      "institute": "sickness",
+      "variant": "over_seven_years",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "over_seven_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[1]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "360-day comporto, 120 days full and 240 days half-pay for service over seven years; engine sickness/services.py reads the rule. Add an exact I481 calculation test for this band."
+    },
+    {
+      "id": "sickness_rolling_eighteen_months",
+      "institute": "sickness",
+      "variant": "rolling_eighteen_months",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "rolling_eighteen_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[*].window_months",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "18-month window in both bands; engine sickness/services.py and sickness/cumulation read the rule. Add an exact I481 rolling-history calculation test."
+    },
+    {
+      "id": "sickness_severe_disease",
+      "institute": "sickness",
+      "variant": "severe_disease",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "severe_disease",
+      "rule": "ccnl/agenzie-marittime-i481:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test sickness/severe_disease (Art. 32)"
+    },
+    {
+      "id": "sickness_up_to_seven_years",
+      "institute": "sickness",
+      "variant": "up_to_seven_years",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "up_to_seven_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sickness_rules.cumulation.bands[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "270-day comporto, 120 days full and 150 days half-pay for service through seven years; engine sickness/services.py reads the rule. Add an exact I481 calculation test for this band."
+    },
+    {
+      "id": "sunday_holiday_coincident_holiday",
+      "institute": "sunday_holiday",
+      "variant": "coincident_holiday",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 17"
+      },
+      "discriminant": "coincident_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle sets divisor 22 and Saturday/coincidence, but on_rest_day=false: reconcile with signed Art.17 Sunday overlap; collect test."
+    },
+    {
+      "id": "sunday_holiday_holiday_normal_50",
+      "institute": "sunday_holiday",
+      "variant": "holiday_normal_50",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "holiday_normal_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_5]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for sunday_holiday/holiday_normal_50 and verify bundle values."
+    },
+    {
+      "id": "sunday_holiday_non_cumulative",
+      "institute": "sunday_holiday",
+      "variant": "non_cumulative",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19"
+      },
+      "discriminant": "non_cumulative",
+      "rule": "ccnl/agenzie-marittime-i481:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday/non_cumulative clause Art. 19 with exact test."
+    },
+    {
+      "id": "sunday_holiday_rest_shift_impiegati",
+      "institute": "sunday_holiday",
+      "variant": "rest_shift_impiegati",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "rest_shift_impiegati",
+      "rule": "ccnl/agenzie-marittime-i481:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test sunday_holiday/rest_shift_impiegati (Art. 16)"
+    },
+    {
+      "id": "sunday_holiday_rest_shift_non_impiegati",
+      "institute": "sunday_holiday",
+      "variant": "rest_shift_non_impiegati",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "rest_shift_non_impiegati",
+      "rule": "ccnl/agenzie-marittime-i481:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test sunday_holiday/rest_shift_non_impiegati (Art. 16)"
+    },
+    {
+      "id": "sunday_holiday_sunday_day_20",
+      "institute": "sunday_holiday",
+      "variant": "sunday_day_20",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "sunday_day_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for sunday_holiday/sunday_day_20 and verify bundle values."
+    },
+    {
+      "id": "sunday_holiday_sunday_night_50",
+      "institute": "sunday_holiday",
+      "variant": "sunday_night_50",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "sunday_night_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_COMPENSATORY_REST_4]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for sunday_holiday/sunday_night_50 and verify bundle values."
+    },
+    {
+      "id": "termination_notice_impiegati_five_to_ten",
+      "institute": "termination_notice",
+      "variant": "impiegati_five_to_ten",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "impiegati_five_to_ten",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "7/6 = 3 months 15 days for five to ten years is in the bundle and read by termination/notice/rules.py; existing I481 test covers level 5 at 190 months, not the quoted 7/6 value. Add a collected exact I481 level-7 or level-6 test."
+    },
+    {
+      "id": "termination_notice_impiegati_over_ten",
+      "institute": "termination_notice",
+      "variant": "impiegati_over_ten",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "impiegati_over_ten",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "7/6 = 4 months 15 days beyond ten years is in the bundle and read by termination/notice/rules.py; existing I481 test covers level 5 at 270 months, not the quoted 7/6 value. Add a collected exact I481 level-7 or level-6 test."
+    },
+    {
+      "id": "termination_notice_impiegati_upto_five",
+      "institute": "termination_notice",
+      "variant": "impiegati_upto_five",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "impiegati_upto_five",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle models all tiers, but collected scenario only verifies level 4 (one month); collect level 5 and 6/7 scenarios before marking entire variant implemented; add a collected exact I481 test for termination_notice/impiegati_upto_five."
+    },
+    {
+      "id": "termination_notice_non_impiegati",
+      "institute": "termination_notice",
+      "variant": "non_impiegati",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "non_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[6-last0]",
+        "tests/mutation/ccnl_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[5-last1]"
+      ],
+      "remediation": "Recheck six working days from Monday if Art. 40 changes."
+    },
+    {
+      "id": "termination_notice_pre_2004",
+      "institute": "termination_notice",
+      "variant": "pre_2004",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 40 nota"
+      },
+      "discriminant": "pre_2004",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands[*].hired_until",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Pre-April-2004 cohort bands are read by termination/notice/rules.py; the collected I481 test covers only levels 4 and 5, not the entire cohort schedule. Add tests for pre-2004 levels 6 and 7."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 7"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/agenzie-marittime-i481:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement no notice during probation."
+    },
+    {
+      "id": "termination_notice_resignation_half",
+      "institute": "termination_notice",
+      "variant": "resignation_half",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "resignation_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.notice.bands[*].causes",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Resignation bands implement half-dismissal notice, read by termination/notice/rules.py; collected I481 tests cover levels 4, 5 and 7 up to five years only. Add tests for remaining levels and seniority bands."
+    },
+    {
+      "id": "termination_tfr_death_beneficiaries",
+      "institute": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "death_beneficiaries",
+      "rule": "ccnl/agenzie-marittime-i481:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test termination_tfr/death_beneficiaries (Art. 43)"
+    },
+    {
+      "id": "termination_tfr_excluded_components",
+      "institute": "termination_tfr",
+      "variant": "excluded_components",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "excluded_components",
+      "rule": "ccnl/agenzie-marittime-i481:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test termination_tfr/excluded_components (Art. 41)"
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 7"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/agenzie-marittime-i481:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement TFR and accrued additional months and holiday at probation exit."
+    },
+    {
+      "id": "termination_tfr_travel_continuous_half",
+      "institute": "termination_tfr",
+      "variant": "travel_continuous_half",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "travel_continuous_half",
+      "rule": "ccnl/agenzie-marittime-i481:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/travel_continuous_half clause Art. 41 with exact test."
+    },
+    {
+      "id": "thirteenth_month_accrual_more_than_15_days",
+      "institute": "thirteenth_month",
+      "variant": "accrual_more_than_15_days",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "accrual_more_than_15_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "min_days=15, comparison=more_than matches Art. 24; extra_month/qualification/services.py reads it. Add a collected exact I481 test for 15 versus 16 days of thirteenth-month accrual."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect specific test for thirteenth_month/all and verify bundle values."
+    },
+    {
+      "id": "time_bank_after_120_hours",
+      "institute": "time_bank",
+      "variant": "after_120_hours",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 19 bis"
+      },
+      "discriminant": "after_120_hours",
+      "rule": "ccnl/agenzie-marittime-i481:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test time_bank/after_120_hours (Art. 19 bis)"
+    },
+    {
+      "id": "training_cost_non_members_500",
+      "institute": "training_cost",
+      "variant": "non_members_500",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "non_members_500",
+      "rule": "ccnl/agenzie-marittime-i481:training_cost",
+      "calculation": "training_cost",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test training_cost/non_members_500 (Art. 29 bis)"
+    },
+    {
+      "id": "travel_allowance_per_diem_22",
+      "institute": "travel_allowance",
+      "variant": "per_diem_22",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 38"
+      },
+      "discriminant": "per_diem_22",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle >12 hours and EUR 22 match Art. 38; collect specific test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 51"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/agenzie-marittime-i481:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test union_dues/delegated (Art. 51)"
+    },
+    {
+      "id": "unpaid_leave_addiction",
+      "institute": "unpaid_leave",
+      "variant": "addiction",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "addiction",
+      "rule": "ccnl/agenzie-marittime-i481:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test unpaid_leave/addiction (Art. 33)"
+    },
+    {
+      "id": "unpaid_leave_driver_licence",
+      "institute": "unpaid_leave",
+      "variant": "driver_licence",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 37"
+      },
+      "discriminant": "driver_licence",
+      "rule": "ccnl/agenzie-marittime-i481:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test unpaid_leave/driver_licence (Art. 37)"
+    },
+    {
+      "id": "unpaid_leave_family",
+      "institute": "unpaid_leave",
+      "variant": "family",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/agenzie-marittime-i481:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test unpaid_leave/family (Art. 27)"
+    },
+    {
+      "id": "welfare_annual_60",
+      "institute": "welfare",
+      "variant": "annual_60",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ipotesi-accordo-ccnl-13-settembre-2024-pdf",
+        "section": "Aumento retributivo"
+      },
+      "discriminant": "annual_60",
+      "rule": "ccnl/agenzie-marittime-i481:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test welfare/annual_60 (Aumento retributivo)"
+    },
+    {
+      "id": "welfare_one_off_2026_150",
+      "institute": "welfare",
+      "variant": "one_off_2026_150",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ipotesi-accordo-ccnl-13-settembre-2024-pdf",
+        "section": "Aumento retributivo"
+      },
+      "discriminant": "one_off_2026_150",
+      "rule": "ccnl/agenzie-marittime-i481:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test welfare/one_off_2026_150 (Aumento retributivo)"
+    },
+    {
+      "id": "workplace_injury_outdoor_insurance",
+      "institute": "workplace_injury",
+      "variant": "outdoor_insurance",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "outdoor_insurance",
+      "rule": "ccnl/agenzie-marittime-i481:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test workplace_injury/outdoor_insurance (Art. 32)"
+    },
+    {
+      "id": "workplace_injury_ten_months",
+      "institute": "workplace_injury",
+      "variant": "ten_months",
+      "source": {
+        "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+        "section": "Art. 32"
+      },
+      "discriminant": "ten_months",
+      "rule": "ccnl/agenzie-marittime-i481:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test workplace_injury/ten_months (Art. 32)"
+    }
+  ]
 }
