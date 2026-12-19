@@ -1,0 +1,1113 @@
+{
+  "ccnl_id": "chimica-affini-pmi-unionchimica",
+  "texts": [
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+      "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7",
+      "version": "CCNL 17 dicembre 2009, testo condiviso per la stampa il 3 febbraio 2011",
+      "signed_on": "2009-12-17"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
+      "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3",
+      "version": "Rinnovo 26 luglio 2016",
+      "signed_on": "2016-07-26"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+      "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13",
+      "version": "Rinnovo 8 marzo 2019",
+      "signed_on": "2019-03-08"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+      "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c",
+      "version": "Rinnovo 6 dicembre 2023",
+      "signed_on": "2023-12-06"
+    },
+    {
+      "url": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
+      "sha256": "25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1",
+      "version": "Ipotesi di accordo 23 febbraio 2026",
+      "signed_on": "2026-02-23"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+      "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b",
+      "version": "Rinnovo 23 febbraio 2026",
+      "signed_on": "2026-02-23"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "apprentice_four_weeks",
+      "clause": "Art. 1, Ferie",
+      "text": 0,
+      "page": 23,
+      "quote": "La durata delle ferie è di 4 settimane.",
+      "requirement_ids": [
+        "annual_leave_apprentice_four_weeks"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "hours_in_week",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 150,
+      "quote": "La settimana è pari all'orario medio settimanale.",
+      "requirement_ids": [
+        "annual_leave_hours_in_week"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "non_operai_over_18_pre_1990",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 149,
+      "quote": "- lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2",
+      "requirement_ids": [
+        "annual_leave_non_operai_over_18_pre_1990"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_over_10_years",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 149,
+      "quote": "- lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997.",
+      "requirement_ids": [
+        "annual_leave_operai_over_10_years"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "qualification_change",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 44,
+      "quote": "considerata utile per il 50% della sua entità agli effetti delle ferie",
+      "requirement_ids": [
+        "annual_leave_qualification_change"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_chimica_concia",
+      "clause": "Art. 1, Retribuzione",
+      "text": 0,
+      "page": 22,
+      "quote": "La retribuzione dell'apprendista è composta dai minimo contrattuale",
+      "requirement_ids": [
+        "base_salary_apprentice_chimica_concia"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "chimica_concia_2027_tranches",
+      "clause": "Tabelle retributive",
+      "text": 4,
+      "page": 18,
+      "quote": "Chimica - Concia e Settori accorpati",
+      "requirement_ids": [
+        "base_salary_chimica_concia_2027_tranches"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "divisors_175_25",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 160,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175. La retribuzione\ngiornaliera si ottiene dividendo la retribuzione mensile per 25.",
+      "requirement_ids": [
+        "base_salary_divisors_175_25"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "january_february_2026_arrears",
+      "clause": "Dichiarazione delle parti",
+      "text": 4,
+      "page": 19,
+      "quote": "le aziende procederanno alla corresponsione degli aumenti relativi ai mesi di gennaio e febbraio",
+      "requirement_ids": [
+        "base_salary_january_february_2026_arrears"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "merit_in_hourly_base",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 161,
+      "quote": "3) eventuali aumenti di merito.",
+      "requirement_ids": [
+        "base_salary_merit_in_hourly_base"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monthly_normalization_37h30m",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 116,
+      "quote": "i\nlavoratori verranno retribuiti secondo i criteri previsti per la normale mensilizzazione",
+      "requirement_ids": [
+        "base_salary_monthly_normalization_37h30m"
+      ]
+    },
+    {
+      "id": "bilateral_welfare",
+      "variant": "nonmember_25_per_month_thirteen",
+      "clause": "Diritto alle prestazioni della bilateralità",
+      "text": 2,
+      "page": 8,
+      "quote": "un elemento retributivo aggiuntivo pari ad euro 25,00 lordi, mensili per tredici mensilità.",
+      "requirement_ids": [
+        "bilateral_welfare_nonmember_25_per_month_thirteen"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "company_meal",
+      "clause": "Art. 31",
+      "text": 4,
+      "page": 10,
+      "quote": "la fruizione del pasto 0 eventuale indennità sostitutiva.",
+      "requirement_ids": [
+        "board_lodging_company_meal"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "apprentice_company",
+      "clause": "Art. 1, Premio per obiettivi",
+      "text": 0,
+      "page": 23,
+      "quote": "E’ demandata alle parti al livello aziendale la definizione dell'eventuale applicabilità agli",
+      "requirement_ids": [
+        "bonus_pdr_apprentice_company"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "monthly_by_parameter",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 189,
+      "quote": "ha diritto ad un'indennità di cassa",
+      "requirement_ids": [
+        "cash_handling_monthly_by_parameter"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "polyvalence_company",
+      "clause": "§5",
+      "text": 4,
+      "page": 4,
+      "quote": "alle quali verrà attribuito in caso di polivalenza, un\nriconoscimento economico",
+      "requirement_ids": [
+        "fixed_allowances_polyvalence_company"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "quadro_h_function",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 55,
+      "quote": "parametro H\n+ indennità di funzione",
+      "requirement_ids": [
+        "fixed_allowances_quadro_h_function"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "five_months_full_pay",
+      "clause": "Art. 46 B",
+      "text": 2,
+      "page": 14,
+      "quote": "fino a raggiungere il 100% della normale retribuzione di fatto per i primi 5 mesi di",
+      "requirement_ids": [
+        "maternity_leave_five_months_full_pay"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "hours_22_to_6",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 132,
+      "quote": "dalle ore 22.00 alle ore 6.00.",
+      "requirement_ids": [
+        "night_work_hours_22_to_6"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_guardian_10_percent",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 137,
+      "quote": "si riconosce una maggiorazione del 10% da calcolare sulla paga oraria di fatto.",
+      "requirement_ids": [
+        "night_work_night_guardian_10_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift_34_percent",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 139,
+      "quote": "b) turno notturno 34%",
+      "requirement_ids": [
+        "night_work_night_shift_34_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_shift_fixed_5_no_tfr",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 140,
+      "quote": "la sua esclusione dal trattamento\ndi fine rapporto.",
+      "requirement_ids": [
+        "night_work_night_shift_fixed_5_no_tfr"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "retained_55_or_32_years",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 188,
+      "quote": "tanti centottantesimi dell'indennità di",
+      "requirement_ids": [
+        "night_work_retained_55_or_32_years"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "shift_average_in_indirect_pay",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 187,
+      "quote": "maggiorazione media relativa al ciclo completo dei turni",
+      "requirement_ids": [
+        "night_work_shift_average_in_indirect_pay"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "beyond_48_30_percent",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 139,
+      "quote": "2) oltre 48 ore settimanali 30%",
+      "requirement_ids": [
+        "overtime_beyond_48_30_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_48_60_10_percent",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 137,
+      "quote": "con quote orarie maggiorate del 10% se comprese fra questo limite e le 60 ore",
+      "requirement_ids": [
+        "overtime_discontinuous_48_60_10_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "exceed_2026_jan_apr",
+      "clause": "Art. 17",
+      "text": 4,
+      "page": 9,
+      "quote": "da oltre 38,5 a 48 settimanali 10%",
+      "requirement_ids": [
+        "overtime_exceed_2026_jan_apr"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "exceed_2026_may_10_percent",
+      "clause": "Art. 17",
+      "text": 4,
+      "page": 9,
+      "quote": "da oltre l'orario medio settimanale a 37,5 ore settimanali a 48 ore settimanali 10%",
+      "requirement_ids": [
+        "overtime_exceed_2026_may_10_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flexible_32_hours_10_percent",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 117,
+      "quote": "Solo per tali 32 ore verrà corrisposta la maggiorazione del 10%",
+      "requirement_ids": [
+        "overtime_flexible_32_hours_10_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_elastic",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 40,
+      "quote": "La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massimo del 30%",
+      "requirement_ids": [
+        "overtime_part_time_elastic"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_flexible",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 40,
+      "quote": "Per le ore prestate in orari diversi da quello iniziale (clausola flessibile), il lavoratore avrà diritto",
+      "requirement_ids": [
+        "overtime_part_time_flexible"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplement_16",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 41,
+      "quote": "saranno\nretribuite con la maggiorazione del 16%",
+      "requirement_ids": [
+        "overtime_part_time_supplement_16"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplement_excess_50",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 41,
+      "quote": "saranno retribuite\ncon una maggiorazione del 50%",
+      "requirement_ids": [
+        "overtime_part_time_supplement_excess_50"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "domestic_violence_five_months",
+      "clause": "Art. 7-bis",
+      "text": 3,
+      "page": 5,
+      "quote": "per un periodo retribuito della durata massima di 5 mesi",
+      "requirement_ids": [
+        "paid_leave_domestic_violence_five_months"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marrow_donor_three_days",
+      "clause": "Art. 57 F",
+      "text": 0,
+      "page": 258,
+      "quote": "legge, fino a raggiungere il 100% della normale retribuzione globale di fatto.",
+      "requirement_ids": [
+        "paid_leave_marrow_donor_three_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "oncology_ten_hours",
+      "clause": "Art. recepimento Legge 106/2025",
+      "text": 4,
+      "page": 13,
+      "quote": "a dieci ore annue di permesso per i periodi utilizzati per visite, esami strumentali",
+      "requirement_ids": [
+        "paid_leave_oncology_ten_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "partly_paid_family_or_migrant",
+      "clause": "Art. 57 D",
+      "text": 0,
+      "page": 257,
+      "quote": "nell'anno pari a 3 giornate di retribuzione.",
+      "requirement_ids": [
+        "paid_leave_partly_paid_family_or_migrant"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "shift_3x5_3x6_16_hours",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 116,
+      "quote": "Tali lavoratori matureranno numero sedici ore di ulteriore riduzione",
+      "requirement_ids": [
+        "paid_leave_shift_3x5_3x6_16_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "shift_3x7_30_days",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 117,
+      "quote": "La collocazione dei 30 giorni",
+      "requirement_ids": [
+        "paid_leave_shift_3x7_30_days"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "triennial_150_hours",
+      "clause": "Art. 51 B",
+      "text": 0,
+      "page": 251,
+      "quote": "permessi retribuiti nella misura massima di 150 ore triennali pro-capite,",
+      "requirement_ids": [
+        "paid_study_leave_triennial_150_hours"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "assembly_ten_hours",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 274,
+      "quote": "durante l'orario di lavoro, è limitato a 10 ore all'anno,",
+      "requirement_ids": [
+        "paid_union_leave_assembly_ten_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "three_months_2026_60_percent",
+      "clause": "Art. 46",
+      "text": 4,
+      "page": 12,
+      "quote": "Dal 1°marzo 2026, per il periodo di congedo parentale",
+      "requirement_ids": [
+        "parental_leave_three_months_2026_60_percent"
+      ]
+    },
+    {
+      "id": "pension_contributions",
+      "variant": "employer_2026",
+      "clause": "Art. A-4",
+      "text": 4,
+      "page": 6,
+      "quote": "A far data dal 1° gennaio 2026, la contribuzione a carico azienda è incrementata dello 0,10.",
+      "requirement_ids": [
+        "pension_contributions_employer_2026"
+      ]
+    },
+    {
+      "id": "pension_contributions",
+      "variant": "fondapi_tfr_cohorts",
+      "clause": "Fondapi appendix",
+      "text": 0,
+      "page": 281,
+      "quote": "- il 33% per i lavoratori con contribuzione previdenziale antecedente il 28.04.1993",
+      "requirement_ids": [
+        "pension_contributions_fondapi_tfr_cohorts"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "group_four_minimum_five_percent",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 169,
+      "quote": "un utile di cottimo non inferiore al 5% dei minimi di paga",
+      "requirement_ids": [
+        "piecework_group_four_minimum_five_percent"
+      ]
+    },
+    {
+      "id": "production_bonus",
+      "variant": "absence_of_company_award_2019",
+      "clause": "Art. 32",
+      "text": 2,
+      "page": 12,
+      "quote": "SETTORE CHIMICA — CONCIA E SETTORI ACCORPATI",
+      "requirement_ids": [
+        "production_bonus_absence_of_company_award_2019"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_no_accrual",
+      "clause": "Art. 1, Anzianità di servizio",
+      "text": 0,
+      "page": 23,
+      "quote": "Il periodo di apprendistato non è considerato utile per la maturazione degli istituti",
+      "requirement_ids": [
+        "seniority_apprentice_no_accrual"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion_preserves_steps",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 178,
+      "quote": "il lavoratore manterrà\n\nl'importo degli scatti maturati",
+      "requirement_ids": [
+        "seniority_promotion_preserves_steps"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 1, Malattia",
+      "text": 0,
+      "page": 23,
+      "quote": "Agli apprendisti assenti per malattia o infortunio non sul lavoro l'azienda riconoscerà",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disability_extra_90_days_unpaid",
+      "clause": "Art. 45",
+      "text": 4,
+      "page": 11,
+      "quote": "Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la\nretribuzione e l'anzianità in riferimento ad ogni istituto.",
+      "requirement_ids": [
+        "sickness_disability_extra_90_days_unpaid"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_quarter_max_six_months",
+      "clause": "Art. 3",
+      "text": 2,
+      "page": 11,
+      "quote": "è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di",
+      "requirement_ids": [
+        "sickness_fixed_term_quarter_max_six_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_extension_half_pay",
+      "clause": "Art. 45 B",
+      "text": 0,
+      "page": 209,
+      "quote": "massimo di giorni 65 lavorativi è pari al 50% della retribuzione.",
+      "requirement_ids": [
+        "sickness_hospital_extension_half_pay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "working_day_bands",
+      "clause": "Art. 45 B",
+      "text": 0,
+      "page": 209,
+      "quote": "- all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni",
+      "requirement_ids": [
+        "sickness_working_day_bands"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_short_notice",
+      "clause": "Art. 12",
+      "text": 0,
+      "page": 118,
+      "quote": "il lavoro disposto in tale giorno darà luogo al trattamento stabilito per lavoro festivo",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_short_notice"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_and_easter_included_in_minimum",
+      "clause": "Art. 19 nota a verbale",
+      "text": 0,
+      "page": 148,
+      "quote": "ricompreso nei minimi tabellari.",
+      "requirement_ids": [
+        "sunday_holiday_sunday_and_easter_included_in_minimum"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sunday_rest_30_percent",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 139,
+      "quote": "6) Lavoro domenicale con riposo compensativo 30%",
+      "requirement_ids": [
+        "sunday_holiday_sunday_rest_30_percent"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice",
+      "clause": "Art. 1, Preavviso",
+      "text": 0,
+      "page": 23,
+      "quote": "In caso di risoluzione dal rapporto di lavoro si intende applicabile per intero la normativa",
+      "requirement_ids": [
+        "termination_notice_apprentice"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_resignation",
+      "clause": "Art. 3",
+      "text": 0,
+      "page": 40,
+      "quote": "In caso di dimissioni precedenti la scadenza naturale del contratto, il lavoratore è tenuto a",
+      "requirement_ids": [
+        "termination_notice_fixed_term_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "funded_training_extra_month",
+      "clause": "Art. 62",
+      "text": 4,
+      "page": 15,
+      "quote": "i termini di preavviso sono incrementati di n. 1 mese",
+      "requirement_ids": [
+        "termination_notice_funded_training_extra_month"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_exempt",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 45,
+      "quote": "non fa ricorrere il reciproco\nobbligo del preavviso",
+      "requirement_ids": [
+        "termination_notice_probation_exempt"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "quadri_ownership_change",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 246,
+      "quote": "pari ad un terzo dell'indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_quadri_ownership_change"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "base_and_thirteen_point_five",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 266,
+      "quote": "La quota annua ottenuta dividendo per 13,5 i surriportati elementi retributivi corrisposti nell'anno",
+      "requirement_ids": [
+        "termination_tfr_base_and_thirteen_point_five"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "second_advance",
+      "clause": "Art. 63",
+      "text": 4,
+      "page": 16,
+      "quote": "è ammessa la concessione dell'anticipazione per una seconda volta",
+      "requirement_ids": [
+        "termination_tfr_second_advance"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "service_months_over_fifteen_days",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 186,
+      "quote": "computando come mese intero la frazione di mese superiore\na 15 giorni.",
+      "requirement_ids": [
+        "thirteenth_month_service_months_over_fifteen_days"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "coibenti_2024_italy_abroad",
+      "clause": "Art. 37",
+      "text": 3,
+      "page": 9,
+      "quote": "fissato in € 46,48 giornaliere per trasferte in Italia ed € 77,47 giornaliere per trasferte",
+      "requirement_ids": [
+        "travel_allowance_coibenti_2024_italy_abroad"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "day_trip_without_overnight",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 191,
+      "quote": "comporti il pernottamento fuori sede, le indennità giornaliere sono così determinate:",
+      "requirement_ids": [
+        "travel_allowance_day_trip_without_overnight"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "monthly_authorized_deduction",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 276,
+      "quote": "Le trattenute ed i relativi versamenti dovranno essere effettuati mensilmente.",
+      "requirement_ids": [
+        "union_dues_monthly_authorized_deduction"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_chimica_concia",
+      "clause": "Art. 1, Inquadramento",
+      "text": 0,
+      "page": 21,
+      "quote": "L'inquadramento del lavoratore non potrà essere inferiore per più di due parametri",
+      "requirement_ids": [
+        "worker_category_apprentice_chimica_concia"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "discontinuous_occupations",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 136,
+      "quote": "Per i lavoratori addetti a lavori discontinui o a mansioni di semplice attesa o custodia",
+      "requirement_ids": [
+        "worker_category_discontinuous_occupations"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_duties",
+      "clause": "Art. 8",
+      "text": 0,
+      "page": 44,
+      "quote": "dopo 45 giorni di effettivo servizio",
+      "requirement_ids": [
+        "worker_category_higher_duties"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_a_b_profiles",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 50,
+      "quote": "lavoratori svolgenti mansioni di cui al parametro B) limitatamente ai primi dodici mesi",
+      "requirement_ids": [
+        "worker_category_level_a_b_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "mixed_duties_higher",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 43,
+      "quote": "è riconosciuto il livello\ncorrispondente alla mansione superiore",
+      "requirement_ids": [
+        "worker_category_mixed_duties_higher"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "parameter_c_profiles",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 52,
+      "quote": "i lavoratori che coordinano semplicemente squadre di lavoratori sottoposti (parametro C)",
+      "requirement_ids": [
+        "worker_category_parameter_c_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "parameter_d_profiles",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 54,
+      "quote": "Profili parametro D:",
+      "requirement_ids": [
+        "worker_category_parameter_d_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "parameter_e_f_g_h",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 55,
+      "quote": "i lavoratori con funzioni direttive per l'attuazione delle disposizioni generali aziendali",
+      "requirement_ids": [
+        "worker_category_parameter_e_f_g_h"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "quadri_impiegati_speciali_operai",
+      "clause": "Art. 11",
+      "text": 0,
+      "page": 56,
+      "quote": "La distinzione tra quadri, impiegati, qualifiche speciali ed operai viene mantenuta",
+      "requirement_ids": [
+        "worker_category_quadri_impiegati_speciali_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "apprentice",
+      "clause": "Art. 1, Infortunio",
+      "text": 0,
+      "page": 23,
+      "quote": "Nei caso di infortunio sul lavoro o malattia professionale l'azienda integrerà",
+      "requirement_ids": [
+        "workplace_injury_apprentice"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "reinsertion_60_percent",
+      "clause": "Art. 48",
+      "text": 4,
+      "page": 14,
+      "quote": "è anticipata la retribuzione nella misura\npari al 60%.",
+      "requirement_ids": [
+        "workplace_injury_reinsertion_60_percent"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "contents",
+      "clause": "pp. 4-6",
+      "text": 0,
+      "page": 4,
+      "quote": "INDICE",
+      "reason": "front matter only: contents do not themselves create pay obligations"
+    },
+    {
+      "institute": "industrial_relations",
+      "clause": "pp. 9-17",
+      "text": 0,
+      "page": 9,
+      "quote": "RELAZIONI INDUSTRIALI",
+      "reason": "industry and union procedures; no nationally computable employee pay formula"
+    },
+    {
+      "institute": "apprentice_training_forms",
+      "clause": "pp. 24-37",
+      "text": 0,
+      "page": 24,
+      "quote": "Le materie strettamente collegate alla realtà aziendale/professionale",
+      "reason": "training programme and forms, not independent allowance"
+    },
+    {
+      "institute": "insertion_contract",
+      "clause": "pp. 38-39",
+      "text": 0,
+      "page": 38,
+      "quote": "Art.2. - Contratto di inserimento",
+      "reason": "historical legal employment type no longer available for 2026 new contracts"
+    },
+    {
+      "institute": "plastics_classification",
+      "clause": "pp. 57-61",
+      "text": 0,
+      "page": 57,
+      "quote": "I Livello",
+      "reason": "plastics and rubber classification, not the chimica-concia wage table used by this bundle"
+    },
+    {
+      "institute": "abrasives_classification",
+      "clause": "pp. 62-68",
+      "text": 0,
+      "page": 62,
+      "quote": "Abrasivi",
+      "reason": "abrasives classification differs from chimica-concia and is outside this bundle scope"
+    },
+    {
+      "institute": "ceramics_classification",
+      "clause": "pp. 69-87",
+      "text": 0,
+      "page": 69,
+      "quote": "Sistema classificatorio",
+      "reason": "ceramics subsector outside the chimica-concia bundle scope"
+    },
+    {
+      "institute": "glass_classification",
+      "clause": "pp. 88-115",
+      "text": 0,
+      "page": 88,
+      "quote": "Categorie Posizioni Qualifica Param.",
+      "reason": "glass subsector outside the chimica-concia bundle scope"
+    },
+    {
+      "institute": "renewal_industrial_relations",
+      "clause": "pp. 2-5",
+      "text": 4,
+      "page": 2,
+      "quote": "RELAZIONI INDUSTRIALI",
+      "reason": "union observatory, contractor organization and training paperwork; not fixed wage obligations"
+    },
+    {
+      "institute": "renewal_other_sector_probation",
+      "clause": "pp. 7-8",
+      "text": 4,
+      "page": 7,
+      "quote": "PLASTICA E GOMMA",
+      "reason": "probation for plastics and glass outside chimica-concia bundle scope"
+    },
+    {
+      "institute": "renewal_other_sector_profiles",
+      "clause": "pp. 20-22",
+      "text": 4,
+      "page": 20,
+      "quote": "NUOVI PROFILI PLASTICA E GOMMA:",
+      "reason": "plastics/composites, cables and biomedical level systems outside chimica-concia bundle scope"
+    },
+    {
+      "institute": "other_sector_premiums",
+      "clause": "pp. 141-146",
+      "text": 0,
+      "page": 141,
+      "quote": "Abrasivi",
+      "reason": "Plastica, abrasivi, ceramica and glass Art. 17 premiums do not govern Chimica–Concia."
+    },
+    {
+      "institute": "other_sector_annual_leave",
+      "clause": "pp. 150-155",
+      "text": 0,
+      "page": 150,
+      "quote": "Plastica e Gomma",
+      "reason": "Separate plastic, abrasive, ceramic and glass leave regimes do not govern Chimica–Concia."
+    },
+    {
+      "institute": "other_sector_salary_tables",
+      "clause": "pp. 156-160",
+      "text": 0,
+      "page": 156,
+      "quote": "Plastica e Gomma",
+      "reason": "Separate-sector historical pay tables are outside this bundle."
+    },
+    {
+      "institute": "piecework_other_sectors",
+      "clause": "pp. 171-177",
+      "text": 0,
+      "page": 171,
+      "quote": "Plastica e Gomma",
+      "reason": "Different piecework formulas of other sectors are outside Chimica–Concia."
+    },
+    {
+      "institute": "safety_provisions",
+      "clause": "pp. 219-245",
+      "text": 0,
+      "page": 219,
+      "quote": "CAPITOLO VII",
+      "reason": "Safety committee tasks and protective equipment are not amounts owed by payroll; other-sector chapters are outside scope."
+    },
+    {
+      "institute": "notice_other_sectors",
+      "clause": "pp. 262-265",
+      "text": 0,
+      "page": 262,
+      "quote": "Plastica e Gomma",
+      "reason": "Other-sector notice ladders are outside Chimica–Concia."
+    },
+    {
+      "institute": "tfr_other_sectors",
+      "clause": "pp. 267-269",
+      "text": 0,
+      "page": 267,
+      "quote": "Plastica e Gomma",
+      "reason": "Other-sector TFR inclusion lists are not this bundle’s TFR base."
+    },
+    {
+      "institute": "y2023_one_off",
+      "clause": "p. 14",
+      "text": 3,
+      "page": 14,
+      "quote": "novembre 2023",
+      "reason": "2023 one-off was payable in 2023, not newly due in 2026–2027."
+    },
+    {
+      "institute": "ceramics_safety",
+      "clause": "pp. 229-245",
+      "text": 0,
+      "page": 229,
+      "quote": "Abrasivi e Ceramica",
+      "reason": "Different subsectors and environmental procedures, not Chimica–Concia payroll."
+    },
+    {
+      "institute": "plastics_safety",
+      "clause": "pp. 224-228",
+      "text": 0,
+      "page": 224,
+      "quote": "Plastica e Gomma",
+      "reason": "Different subsector and normative environmental obligations."
+    },
+    {
+      "institute": "y2016_salary_other_sectors",
+      "clause": "pp. 19-21",
+      "text": 1,
+      "page": 19,
+      "quote": "Ceramica",
+      "reason": "Separate sector historical salary schedules, not Chimica–Concia payroll."
+    },
+    {
+      "institute": "y2019_child_illness_proposal",
+      "clause": "p. 15",
+      "text": 2,
+      "page": 15,
+      "quote": "di prevedere una",
+      "reason": "Proposal to Enfea for future benefit; no contractual pay amount established here."
+    },
+    {
+      "institute": "y2026_other_sector_salaries",
+      "clause": "pp. 17-19",
+      "text": 5,
+      "page": 17,
+      "quote": "Plastica e gomma",
+      "reason": "Separate plastics, abrasives, ceramics and glass pay scales are not this bundle’s Chimica–Concia schedule."
+    },
+    {
+      "institute": "y2026_new_subsector_profiles",
+      "clause": "pp. 20-22",
+      "text": 5,
+      "page": 20,
+      "quote": "NUOVI PROFILI PLASTICA E GOMMA",
+      "reason": "The materials-composites, cable and biomedical sector level classifications are not applicable to Chimica–Concia."
+    },
+    {
+      "institute": "dressing_time_first_ten_minutes",
+      "clause": "Art. 52",
+      "text": 4,
+      "page": 14,
+      "quote": "entro il limite di 10 minuti giornalieri, l'eventuale svolgimento delle anzidette attività\npreparatorie non ha incidenza retributiva",
+      "reason": "First ten minutes daily of obligatory changing have no additional payroll incidence beyond the monthly contractual minimum."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "All 386 pages of the six identified signed instruments have individual reading decisions in read.log (284 + 22 + 18 + 18 + 22 + 22); every applicable economic clause was classified by institute/variant or specifically excluded, with later signed amendments taking priority. The assessment of implementation remains separate: an absent or unverified engine rule does not imply the clause was omitted from the documentary perimeter."
+}

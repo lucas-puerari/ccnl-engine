@@ -1,5 +1,1418 @@
 {
   "schema_version": 1,
   "ccnl_id": "vetro-meccanizzato-assovetro",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_cavo_automatico_shift",
+      "institute": "annual_leave",
+      "variant": "cavo_automatico_shift",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 24"
+      },
+      "discriminant": "cavo_automatico_shift",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 24 annual_leave/cavo_automatico_shift clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "annual_leave_illness_interrupts",
+      "institute": "annual_leave",
+      "variant": "illness_interrupts",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 52, B"
+      },
+      "discriminant": "illness_interrupts",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 52, B annual_leave/illness_interrupts clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "annual_leave_seniority_tiers",
+      "institute": "annual_leave",
+      "variant": "seniority_tiers",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 24"
+      },
+      "discriminant": "seniority_tiers",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 24 annual_leave/seniority_tiers clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "annual_leave_termination_unused",
+      "institute": "annual_leave",
+      "variant": "termination_unused",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 24"
+      },
+      "discriminant": "termination_unused",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Art. 24 unused-leave settlement and >15-day fraction rule to a leave bundle and consuming engine path; parameters.accrual_rule alone does not settle unused leave. Collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 annual_leave/vertical_part_time clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "base_salary_discontinuous_work",
+      "institute": "base_salary",
+      "variant": "discontinuous_work",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 18"
+      },
+      "discriminant": "discontinuous_work",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 18 base_salary/discontinuous_work clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "base_salary_edr",
+      "institute": "base_salary",
+      "variant": "edr",
+      "source": {
+        "document_id": "filctem-vetro-2026-tabelle",
+        "section": "Tabella A, nota"
+      },
+      "discriminant": "edr",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the €10.33 EDR in a mechanised Tabella A payroll calculation; the collected loader test only checks the fixed allowance."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 14"
+      },
+      "discriminant": "higher_duties",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 14 base_salary/higher_duties clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 28"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test an hourly pay calculation at 1/173 for this CCNL; the collected loader test checks the parameter only."
+    },
+    {
+      "id": "base_salary_ipo_positions",
+      "institute": "base_salary",
+      "variant": "ipo_positions",
+      "source": {
+        "document_id": "filctem-vetro-2026-tabelle",
+        "section": "Tabella A"
+      },
+      "discriminant": "ipo_positions",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all 2026-27 organisational-position IPO amounts against Tabella A in payroll; existing D2 loader test covers one position/date only."
+    },
+    {
+      "id": "base_salary_level_f_january_2026",
+      "institute": "base_salary",
+      "variant": "level_f_january_2026",
+      "source": {
+        "document_id": "filctem-vetro-2026-tabelle",
+        "section": "Tabella A, categoria F posizione 1, colonna 1/1/26"
+      },
+      "discriminant": "level_f_january_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[F].base_salary.periods[2026-01-01]",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_vetro_subsector_levels.py::test_the_minimum_of_the_subsector_table[F-None-1683.88]"
+      ],
+      "remediation": "Retest upon change to the signed table."
+    },
+    {
+      "id": "base_salary_mechanised_2026",
+      "institute": "base_salary",
+      "variant": "mechanised_2026",
+      "source": {
+        "document_id": "filctem-vetro-2026-tabelle",
+        "section": "Tabella A"
+      },
+      "discriminant": "mechanised_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all levels and effective dates of 2026-27 Tabella A in payroll; collected F and D tests cover only individual dates."
+    },
+    {
+      "id": "base_salary_probation_floor",
+      "institute": "base_salary",
+      "variant": "probation_floor",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 10"
+      },
+      "discriminant": "probation_floor",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 10 base_salary/probation_floor clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "base_salary_quadri_function",
+      "institute": "base_salary",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Allegato 1, elemento aggiuntivo quadri"
+      },
+      "discriminant": "quadri_function",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test €60 quadro function allowance in a mechanised payroll calculation and its conditions; no collected test covers it."
+    },
+    {
+      "id": "base_salary_temporary_lower_position",
+      "institute": "base_salary",
+      "variant": "temporary_lower_position",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 14"
+      },
+      "discriminant": "temporary_lower_position",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 14 base_salary/temporary_lower_position clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "board_lodging_remote_location",
+      "institute": "board_lodging",
+      "variant": "remote_location",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 38"
+      },
+      "discriminant": "remote_location",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 38 board_lodging/remote_location clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 32"
+      },
+      "discriminant": "company",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 32 bonus_pdr/company clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "cash_handling_caution_interest",
+      "institute": "cash_handling",
+      "variant": "caution_interest",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 37"
+      },
+      "discriminant": "caution_interest",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 37 cash_handling/caution_interest clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "cash_handling_impiegati",
+      "institute": "cash_handling",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 37"
+      },
+      "discriminant": "impiegati",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 37 cash_handling/impiegati clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "disciplinary_deduction_fine_and_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_and_suspension",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 71"
+      },
+      "discriminant": "fine_and_suspension",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 71 disciplinary_deduction/fine_and_suspension clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "healthcare_fund_company_fund_exemption",
+      "institute": "healthcare_fund",
+      "variant": "company_fund_exemption",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Allegato 7, punto 5"
+      },
+      "discriminant": "company_fund_exemption",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato 7, punto 5 healthcare_fund/company_fund_exemption clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "healthcare_fund_fasie_contribution",
+      "institute": "healthcare_fund",
+      "variant": "fasie_contribution",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Allegato 7, punto 2"
+      },
+      "discriminant": "fasie_contribution",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato 7, punto 2 healthcare_fund/fasie_contribution clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "healthcare_fund_voluntary",
+      "institute": "healthcare_fund",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Capitolo III, Assistenza sanitaria integrativa"
+      },
+      "discriminant": "voluntary",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Capitolo III, Assistenza sanitaria integrativa healthcare_fund/voluntary clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "interruption_pay_impiegati_speciali",
+      "institute": "interruption_pay",
+      "variant": "impiegati_speciali",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 45"
+      },
+      "discriminant": "impiegati_speciali",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 45 interruption_pay/impiegati_speciali clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "interruption_pay_operai",
+      "institute": "interruption_pay",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 44"
+      },
+      "discriminant": "operai",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "interruption_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 44 interruption_pay/operai clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "legal_expenses_quadri",
+      "institute": "legal_expenses",
+      "variant": "quadri",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 12"
+      },
+      "discriminant": "quadri",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "legal_expenses",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 12 legal_expenses/quadri clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "marriage_leave_fourteen_days",
+      "institute": "marriage_leave",
+      "variant": "fourteen_days",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 49"
+      },
+      "discriminant": "fourteen_days",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 49 marriage_leave/fourteen_days clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "maternity_leave_five_month_topup",
+      "institute": "maternity_leave",
+      "variant": "five_month_topup",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 50"
+      },
+      "discriminant": "five_month_topup",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 50 maternity_leave/five_month_topup clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "night_work_fixed_shift_allowance",
+      "institute": "night_work",
+      "variant": "fixed_shift_allowance",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 20"
+      },
+      "discriminant": "fixed_shift_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_FIXED]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "2026 uses €7.50 (not the quoted 2022 €6.50); Test the 2026 calculation and reconcile the quote against the 2023 renewal and the per-shift minimum of six night hours."
+    },
+    {
+      "id": "night_work_shift_and_night",
+      "institute": "night_work",
+      "variant": "shift_and_night",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 20"
+      },
+      "discriminant": "shift_and_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all Art. 20 day/night shift percentages and qualifying conditions on this CCNL; the collected night test covers the fixed sum, not the complete percentage schedule."
+    },
+    {
+      "id": "overtime_discontinuous_last_hour",
+      "institute": "overtime",
+      "variant": "discontinuous_last_hour",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 18, nota a verbale"
+      },
+      "discriminant": "discontinuous_last_hour",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 18, nota a verbale overtime/discontinuous_last_hour clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_flexible_workweek",
+      "institute": "overtime",
+      "variant": "flexible_workweek",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 15"
+      },
+      "discriminant": "flexible_workweek",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 15 overtime/flexible_workweek clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "overtime_ordinary_weekday",
+      "institute": "overtime",
+      "variant": "ordinary_weekday",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 19"
+      },
+      "discriminant": "ordinary_weekday",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the Art. 19 18%/22%/30% weekly bands and thresholds in this CCNL, including actual pay; no collected full-band scenario."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 19"
+      },
+      "discriminant": "time_bank",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 19 overtime/time_bank clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_examination",
+      "institute": "paid_leave",
+      "variant": "examination",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 62, A"
+      },
+      "discriminant": "examination",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 62, A paid_leave/examination clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_fonchim_assembly",
+      "institute": "paid_leave",
+      "variant": "fonchim_assembly",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Capitolo III, previdenza complementare"
+      },
+      "discriminant": "fonchim_assembly",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Capitolo III, previdenza complementare paid_leave/fonchim_assembly clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_former_holidays",
+      "institute": "paid_leave",
+      "variant": "former_holidays",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 17"
+      },
+      "discriminant": "former_holidays",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 17 paid_leave/former_holidays clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_new_father",
+      "institute": "paid_leave",
+      "variant": "new_father",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 48"
+      },
+      "discriminant": "new_father",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 48 paid_leave/new_father clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_safety_delegates",
+      "institute": "paid_leave",
+      "variant": "safety_delegates",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 56"
+      },
+      "discriminant": "safety_delegates",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 56 paid_leave/safety_delegates clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_safety_representative",
+      "institute": "paid_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 55"
+      },
+      "discriminant": "safety_representative",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 55 paid_leave/safety_representative clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 62, B"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 62, B paid_leave/study_150_hours clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 2"
+      },
+      "discriminant": "union_assembly",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 2 paid_leave/union_assembly clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 3"
+      },
+      "discriminant": "union_officers",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 3 paid_leave/union_officers clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "paid_leave_union_rsu",
+      "institute": "paid_leave",
+      "variant": "union_rsu",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 1, comma 6"
+      },
+      "discriminant": "union_rsu",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 1, comma 6 paid_leave/union_rsu clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_elastic_10_percent",
+      "institute": "part_time",
+      "variant": "elastic_10_percent",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "elastic_10_percent",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 part_time/elastic_10_percent clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_elastic_20_percent",
+      "institute": "part_time",
+      "variant": "elastic_20_percent",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "elastic_20_percent",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 part_time/elastic_20_percent clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_monthly_and_hourly",
+      "institute": "part_time",
+      "variant": "monthly_and_hourly",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "monthly_and_hourly",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 part_time/monthly_and_hourly clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_supplementary_10_50_percent",
+      "institute": "part_time",
+      "variant": "supplementary_10_50_percent",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "supplementary_10_50_percent",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 part_time/supplementary_10_50_percent clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "part_time_vertical_paid_holidays",
+      "institute": "part_time",
+      "variant": "vertical_paid_holidays",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "vertical_paid_holidays",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 part_time/vertical_paid_holidays clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "pension_fund_fonchim",
+      "institute": "pension_fund",
+      "variant": "fonchim",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Capitolo III, Previdenza complementare"
+      },
+      "discriminant": "fonchim",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds[FONCHIM]",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 2026 and 2027 employer contributions on the TFR base and reconcile the 1.50% pension plus 0.25% insurance with the combined 1.75%/2.25% bundle rates and signed renewals."
+    },
+    {
+      "id": "pension_fund_fonchim_2022_insurance",
+      "institute": "pension_fund",
+      "variant": "fonchim_2022_insurance",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Capitolo III, Previdenza complementare"
+      },
+      "discriminant": "fonchim_2022_insurance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the 0.25% insurance share for this CCNL separately from the aggregate Fonchim employer rate; no collected test isolates it."
+    },
+    {
+      "id": "pension_fund_insurance",
+      "institute": "pension_fund",
+      "variant": "insurance",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Capitolo III, Previdenza complementare"
+      },
+      "discriminant": "insurance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the 0.25% insurance share and beneficiary conditions separately for this CCNL; the bundle only folds it into the aggregate employer rate."
+    },
+    {
+      "id": "piecework_concottimisti",
+      "institute": "piecework",
+      "variant": "concottimisti",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 31, punto 22"
+      },
+      "discriminant": "concottimisti",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31, punto 22 piecework/concottimisti clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "piecework_minimum_12_percent",
+      "institute": "piecework",
+      "variant": "minimum_12_percent",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 31, punto 2"
+      },
+      "discriminant": "minimum_12_percent",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31, punto 2 piecework/minimum_12_percent clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "piecework_nonattributable_shortfall",
+      "institute": "piecework",
+      "variant": "nonattributable_shortfall",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 31, punto 4"
+      },
+      "discriminant": "nonattributable_shortfall",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31, punto 4 piecework/nonattributable_shortfall clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "piecework_settling_guarantee",
+      "institute": "piecework",
+      "variant": "settling_guarantee",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 31"
+      },
+      "discriminant": "settling_guarantee",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 31 piecework/settling_guarantee clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "production_bonus_deduction_table",
+      "institute": "production_bonus",
+      "variant": "deduction_table",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Allegato 2, Tabella A"
+      },
+      "discriminant": "deduction_table",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato 2, Tabella A production_bonus/deduction_table clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "production_bonus_small_company",
+      "institute": "production_bonus",
+      "variant": "small_company",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 32 bis"
+      },
+      "discriminant": "small_company",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 32 bis production_bonus/small_company clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "relocation_family_and_category",
+      "institute": "relocation",
+      "variant": "family_and_category",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 41"
+      },
+      "discriminant": "family_and_category",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 41 relocation/family_and_category clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "seniority_five_biennial_steps",
+      "institute": "seniority",
+      "variant": "five_biennial_steps",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 35"
+      },
+      "discriminant": "five_biennial_steps",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test five actual biennial pay increments for this CCNL; the collected loader test checks only cadence=24 and maximum=5."
+    },
+    {
+      "id": "seniority_position_change",
+      "institute": "seniority",
+      "variant": "position_change",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 35"
+      },
+      "discriminant": "position_change",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 35 seniority/position_change clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "shift_work_former_shift_allowance",
+      "institute": "shift_work",
+      "variant": "former_shift_allowance",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 20 bis"
+      },
+      "discriminant": "former_shift_allowance",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 20 bis shift_work/former_shift_allowance clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "sickness_impiegati_speciali",
+      "institute": "sickness",
+      "variant": "impiegati_speciali",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 52, C"
+      },
+      "discriminant": "impiegati_speciali",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules_by_category",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all Art. 52 impiegati/speciali pay and seniority/comporto bands on this CCNL; the collected gross-basis test is partial."
+    },
+    {
+      "id": "sickness_operai",
+      "institute": "sickness",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 52, C"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the complete Art. 52 operaio schedule, cumulative sickness, seniority and comporto on this CCNL; the collected first-three-years test is partial."
+    },
+    {
+      "id": "sickness_vertical_part_time",
+      "institute": "sickness",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 59"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 59 sickness/vertical_part_time clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "special_bonus_deduction_table",
+      "institute": "special_bonus",
+      "variant": "deduction_table",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Allegato 2, Tabella A"
+      },
+      "discriminant": "deduction_table",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "special_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Allegato 2, Tabella A special_bonus/deduction_table clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "special_bonus_june",
+      "institute": "special_bonus",
+      "variant": "june",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 34"
+      },
+      "discriminant": "june",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "special_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 34 special_bonus/june clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "special_bonus_sickness_accrual",
+      "institute": "special_bonus",
+      "variant": "sickness_accrual",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 34"
+      },
+      "discriminant": "sickness_accrual",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "special_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 34 special_bonus/sickness_accrual clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "sunday_holiday_continuous_shift_holiday",
+      "institute": "sunday_holiday",
+      "variant": "continuous_shift_holiday",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 16, norme di attuazione"
+      },
+      "discriminant": "continuous_shift_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test continuous-shift holiday pay (base plus percentage) for this CCNL; no collected clause-specific test."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 17"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the August 8/175 November-fourth payment for this CCNL; no collected clause-specific test."
+    },
+    {
+      "id": "sunday_holiday_replacement_and_festive",
+      "institute": "sunday_holiday",
+      "variant": "replacement_and_festive",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Artt. 22-23"
+      },
+      "discriminant": "replacement_and_festive",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test holiday replacement and the 55% festive supplement for this CCNL; no collected combined-condition test."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 23"
+      },
+      "discriminant": "sunday_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the Art. 23 Sunday-coincidence 1/25 payment for this CCNL; the generic divisor alone does not establish this condition."
+    },
+    {
+      "id": "termination_notice_just_cause",
+      "institute": "termination_notice",
+      "variant": "just_cause",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 72"
+      },
+      "discriminant": "just_cause",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 72 termination_notice/just_cause clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 73"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test all 12/16/20 working-day tiers and both causes for this CCNL; the collected notice test checks only selected combinations."
+    },
+    {
+      "id": "termination_notice_probation_exemption",
+      "institute": "termination_notice",
+      "variant": "probation_exemption",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 10"
+      },
+      "discriminant": "probation_exemption",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 10 termination_notice/probation_exemption clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_notice_quadri_impiegati",
+      "institute": "termination_notice",
+      "variant": "quadri_impiegati",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 73"
+      },
+      "discriminant": "quadri_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the complete Art. 73 quadro/impiegato table including tenure and resignation for this CCNL; collected tests sample individual bands."
+    },
+    {
+      "id": "termination_notice_resignation_waiver",
+      "institute": "termination_notice",
+      "variant": "resignation_waiver",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 73"
+      },
+      "discriminant": "resignation_waiver",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 73 termination_notice/resignation_waiver clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_notice_speciali",
+      "institute": "termination_notice",
+      "variant": "speciali",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 73"
+      },
+      "discriminant": "speciali",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test every special-qualification notice tier and cause for this CCNL; collected tests sample only selected bands."
+    },
+    {
+      "id": "termination_tfr_advance",
+      "institute": "termination_tfr",
+      "variant": "advance",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 74"
+      },
+      "discriminant": "advance",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 74 termination_tfr/advance clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_tfr_annual_base_components",
+      "institute": "termination_tfr",
+      "variant": "annual_base_components",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 74"
+      },
+      "discriminant": "annual_base_components",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 74 termination_tfr/annual_base_components clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_tfr_death",
+      "institute": "termination_tfr",
+      "variant": "death",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 75"
+      },
+      "discriminant": "death",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 75 termination_tfr/death clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_tfr_end_of_contract_interruption",
+      "institute": "termination_tfr",
+      "variant": "end_of_contract_interruption",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 45"
+      },
+      "discriminant": "end_of_contract_interruption",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 45 termination_tfr/end_of_contract_interruption clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "termination_tfr_quadri_company_transfer",
+      "institute": "termination_tfr",
+      "variant": "quadri_company_transfer",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 12"
+      },
+      "discriminant": "quadri_company_transfer",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 12 termination_tfr/quadri_company_transfer clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 33"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test payment of one full monthly actual salary in December and proportional accrual for this CCNL; the bundle declares 13 months but not all Art. 33 conditions."
+    },
+    {
+      "id": "thirteenth_month_sickness_accrual",
+      "institute": "thirteenth_month",
+      "variant": "sickness_accrual",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 33"
+      },
+      "discriminant": "sickness_accrual",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 33 thirteenth_month/sickness_accrual clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "travel_allowance_groups_one",
+      "institute": "travel_allowance",
+      "variant": "groups_one",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 40"
+      },
+      "discriminant": "groups_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 40%, 12-hour threshold and discounted long/habitual missions on this CCNL; no collected complete travel scenario."
+    },
+    {
+      "id": "travel_allowance_operai_speciali",
+      "institute": "travel_allowance",
+      "variant": "operai_speciali",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 40"
+      },
+      "discriminant": "operai_speciali",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 25%, 24-hour threshold and discounted long/habitual missions on this CCNL; no collected complete travel scenario."
+    },
+    {
+      "id": "union_dues_authorised",
+      "institute": "union_dues",
+      "variant": "authorised",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 6"
+      },
+      "discriminant": "authorised",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6 union_dues/authorised clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 58"
+      },
+      "discriminant": "apprentice",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 58 worker_category/apprentice clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "worker_category_organisational_positions",
+      "institute": "worker_category",
+      "variant": "organisational_positions",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 11"
+      },
+      "discriminant": "organisational_positions",
+      "rule": "src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#levels[*]",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test the Art. 11 position-to-category mapping and its pay with this CCNL; levels include the positions but do not by themselves prove all classification conditions."
+    },
+    {
+      "id": "working_hours_continuous_shift",
+      "institute": "working_hours",
+      "variant": "continuous_shift",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 16"
+      },
+      "discriminant": "continuous_shift",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 16 working_hours/continuous_shift clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "workplace_injury_impiegati_speciali",
+      "institute": "workplace_injury",
+      "variant": "impiegati_speciali",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 53, C"
+      },
+      "discriminant": "impiegati_speciali",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 53, C workplace_injury/impiegati_speciali clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "workplace_injury_operai",
+      "institute": "workplace_injury",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 53, C"
+      },
+      "discriminant": "operai",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 53, C workplace_injury/operai clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "workplace_injury_relapse",
+      "institute": "workplace_injury",
+      "variant": "relapse",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 53, C"
+      },
+      "discriminant": "relapse",
+      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/ccnl_engine path)",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 53, C workplace_injury/relapse clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    }
+  ]
 }
