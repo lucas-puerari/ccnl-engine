@@ -396,6 +396,27 @@
         "findings": [
           "The bundle had no injury treatment: INAIL alone. Art. 26 gives six months of full pay and six of half pay for sickness and injury alike; added as top-up bands. The sum of sickness and injury within twelve months is not modelled."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-aia-agrifondo",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 55 of the signed CCNL of 14 November 2023 (pp. 55-56), the AGRIFONDO contributions.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          }
+        ],
+        "findings": [
+          "The bundle had no contractual pension fund. Art. 55 sets AGRIFONDO at 1.2% from each side on the TFR base, and no employer share for another fund."
+        ]
       }
     ]
   },
@@ -605,7 +626,58 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "AGRIFONDO",
+        "description": "Agrifondo - Fondo pensione complementare (art. 55)",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-11-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2023-11-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "aia-ccnl.pdf",
+              "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+              "kind": "associazione",
+              "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+              "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+            },
+            "page": "55-56",
+            "section": "Art. 55 - Previdenza complementare",
+            "quote": "In caso di adesione del lavoratore al fondo le contribuzioni dovute al fondo sono costituite da: • 1,2% a carico del datore di lavoro commisurato alla retribuzione utile per il calcolo del TFR nel periodo di riferimento; • 1,2% a carico del lavoratore dipendente commisurato alla retribuzione utile per il calcolo del TFR nel periodo di riferimento."
+          },
+          "transformation": "1.2% from the employer and 1.2% from the worker on the TFR base of the month, for a worker enrolled in AGRIFONDO; none to another fund.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T22:30:00Z",
+            "effective_from": "2023-11-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T22:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-aia-agrifondo"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [],
   "levels": [
@@ -2362,7 +2434,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "a04157ae31e7a1fcbb3d99e9138606d4e2dc49219b096762d6a7d6bd6a8c05d6",
+    "source_hash": "8b3ef82e392d087aebea428fab721ce373e3c97239648b429a296e999864924d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

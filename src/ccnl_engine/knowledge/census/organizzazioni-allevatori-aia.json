@@ -714,11 +714,13 @@
         "section": "Art. 55"
       },
       "discriminant": "agrifondo_employee_1_2_percent",
-      "rule": "ccnl/organizzazioni-allevatori-aia:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/agrifondo_employee_1_2_percent for this CCNL with dated facts and a collected text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employee]"
+      ],
+      "remediation": "Recheck the 1.2% of art. 55 against the signed text when it changes."
     },
     {
       "id": "pension_fund_agrifondo_employer_1_2_percent",
@@ -729,11 +731,13 @@
         "section": "Art. 55"
       },
       "discriminant": "agrifondo_employer_1_2_percent",
-      "rule": "ccnl/organizzazioni-allevatori-aia:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/agrifondo_employer_1_2_percent for this CCNL with dated facts and a collected text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_aia_agrifondo_text.py::test_one_point_two_percent_of_the_tfr_base[employer]"
+      ],
+      "remediation": "Recheck the 1.2% of art. 55 against the signed text when it changes."
     },
     {
       "id": "pension_fund_tfr_transfer",

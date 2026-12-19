@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "a04157ae31e7a1fcbb3d99e9138606d4e2dc49219b096762d6a7d6bd6a8c05d6",
+      "source_hash": "8b3ef82e392d087aebea428fab721ce373e3c97239648b429a296e999864924d",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -4321,7 +4321,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1a0b485558851490a144190a1d7ac557be950bb8ee43e7b62ed6a4f716bcb984",
+      "source_hash": "904448a56202fda378c0b82b892bc0ede1dae87954baea54ee81604b4ed6b9b6",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/organizzazioni-allevatori-aia.json.gz",
