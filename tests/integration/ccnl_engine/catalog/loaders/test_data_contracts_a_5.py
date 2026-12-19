@@ -361,6 +361,7 @@ class TestLoadDirigenzaSanitariaAreaSanitaAran:
         assert si.maximum_count == 0
 
 
+@pytest.mark.census("dirigenza-funzioni-locali-aran")
 class TestLoadDirigenzaFunzioniLocaliAran:
     """Tests for CCNL Area Dirigenza Funzioni Locali 2022-2024 (S125)."""
 

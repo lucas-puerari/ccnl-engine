@@ -1,5 +1,2154 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-funzioni-locali-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_accrual",
+      "institute": "annual_leave",
+      "variant": "accrual",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 c. 8"
+      },
+      "discriminant": "accrual",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement twelfths with >15 day rounding; test."
+    },
+    {
+      "id": "annual_leave_five_day_first_hire",
+      "institute": "annual_leave",
+      "variant": "five_day_first_hire",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 cc. 5-6"
+      },
+      "discriminant": "five_day_first_hire",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.leave_rules.entitlement_tiers[service_months_min=0].annual_days=26",
+      "calculation": "src/ccnl_engine:annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules.entitlement_tiers/default_annual_days is read by leave engine; no collected CCNL-specific test of this entitlement. Add five-day week hire/standard boundary payroll test."
+    },
+    {
+      "id": "annual_leave_five_day_standard",
+      "institute": "annual_leave",
+      "variant": "five_day_standard",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 c. 2"
+      },
+      "discriminant": "five_day_standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.leave_rules.default_annual_days=28, entitlement_tiers[service_months_min=36].annual_days=28",
+      "calculation": "src/ccnl_engine:annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules.entitlement_tiers/default_annual_days is read by leave engine; no collected CCNL-specific test of this entitlement. Add five-day week hire/standard boundary payroll test."
+    },
+    {
+      "id": "annual_leave_interrupted_expenses",
+      "institute": "annual_leave",
+      "variant": "interrupted_expenses",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 c. 14"
+      },
+      "discriminant": "interrupted_expenses",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement documented travel and prepaid unused vacation expenses reimbursements."
+    },
+    {
+      "id": "annual_leave_rest_days",
+      "institute": "annual_leave",
+      "variant": "rest_days",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 c. 7"
+      },
+      "discriminant": "rest_days",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement four additional rest days; test."
+    },
+    {
+      "id": "annual_leave_sick_suspension",
+      "institute": "annual_leave",
+      "variant": "sick_suspension",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 cc. 16-17"
+      },
+      "discriminant": "sick_suspension",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend leave after >3 days illness or hospitalisation; retain leave during paid sickness/injury."
+    },
+    {
+      "id": "annual_leave_six_day_first_hire",
+      "institute": "annual_leave",
+      "variant": "six_day_first_hire",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 cc. 5-6"
+      },
+      "discriminant": "six_day_first_hire",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30 days first three years, six-day week; test."
+    },
+    {
+      "id": "annual_leave_six_day_standard",
+      "institute": "annual_leave",
+      "variant": "six_day_standard",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 c. 3"
+      },
+      "discriminant": "six_day_standard",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid leave entitlement of 32 days for six-day week after first three years; test."
+    },
+    {
+      "id": "annual_leave_termination_payout",
+      "institute": "annual_leave",
+      "variant": "termination_payout",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Dichiarazione congiunta n. 2"
+      },
+      "discriminant": "termination_payout",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unused leave at termination only for reasons not attributable to employee (death, illness/injury, absolute unfitness, compulsory parental leave)."
+    },
+    {
+      "id": "base_salary_pta",
+      "institute": "base_salary",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 30 cc. 1-3"
+      },
+      "discriminant": "pta",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/ccnl_engine:base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+      ],
+      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+    },
+    {
+      "id": "base_salary_ral",
+      "institute": "base_salary",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 22 cc. 1-3"
+      },
+      "discriminant": "ral",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/ccnl_engine:base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+      ],
+      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+    },
+    {
+      "id": "base_salary_secretary_a",
+      "institute": "base_salary",
+      "variant": "secretary_a",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 35 c. 3"
+      },
+      "discriminant": "secretary_a",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/ccnl_engine:base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+      ],
+      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+    },
+    {
+      "id": "base_salary_secretary_b",
+      "institute": "base_salary",
+      "variant": "secretary_b",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 35 c. 3"
+      },
+      "discriminant": "secretary_b",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=DIRIGENTE].base_salary.periods[valid_from=2024-01-01].value=3846.60",
+      "calculation": "src/ccnl_engine:base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2"
+      ],
+      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_salary_tranche2, but 13 monthly payments total 50005.80 instead of signed 50005.77; reconcile annual rounding and add role-specific payroll test against signed annual value."
+    },
+    {
+      "id": "base_salary_secretary_c",
+      "institute": "base_salary",
+      "variant": "secretary_c",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 35 c. 3"
+      },
+      "discriminant": "secretary_c",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#levels[code=SEGRETARIO_C].base_salary.periods[valid_from=2024-01-01].value=3077.28",
+      "calculation": "src/ccnl_engine:base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_has_2_levels"
+      ],
+      "remediation": "Bundle monthly value is exercised by tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_has_2_levels, but 13 monthly payments total 40004.64 instead of signed 40004.59; reconcile annual rounding and add role-specific payroll test against signed annual value."
+    },
+    {
+      "id": "bilingual_allowance_pta",
+      "institute": "bilingual_allowance",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 95"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:bilingual_allowance",
+      "calculation": "bilingual_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add regionally entitled bilingual allowance; obtain referenced DPR amount and eligibility."
+    },
+    {
+      "id": "child_sickness_thirty_days",
+      "institute": "child_sickness",
+      "variant": "thirty_days",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "thirty_days",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:child_sickness",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 30 days per child-year to age three, shared across parents."
+    },
+    {
+      "id": "complex_structure_allowance_pta",
+      "institute": "complex_structure_allowance",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 32"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:complex_structure_allowance",
+      "calculation": "complex_structure_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual 11265 for complex structure assignment."
+    },
+    {
+      "id": "complex_structure_allowance_pta_lost_negative",
+      "institute": "complex_structure_allowance",
+      "variant": "pta_lost_negative",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 81 c. 2"
+      },
+      "discriminant": "pta_lost_negative",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:complex_structure_allowance",
+      "calculation": "complex_structure_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Remove complex-structure allowance on negative end-of-assignment evaluation."
+    },
+    {
+      "id": "consulting_pay_pta_external",
+      "institute": "consulting_pay",
+      "variant": "pta_external",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 84 c. 3"
+      },
+      "discriminant": "pta_external",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:consulting_pay",
+      "calculation": "consulting_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay manager 95% of fees invoiced to external clients in subsequent month."
+    },
+    {
+      "id": "contractual_advance_all_roles",
+      "institute": "contractual_advance",
+      "variant": "all_roles",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "all_roles",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:contractual_advance",
+      "calculation": "contractual_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement statutory advance amount, effective periods and offset against renewed rates; collect a specific test."
+    },
+    {
+      "id": "contractual_advance_historic_ipca",
+      "institute": "contractual_advance",
+      "variant": "historic_ipca",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 2 c. 6"
+      },
+      "discriminant": "historic_ipca",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:contractual_advance",
+      "calculation": "contractual_advance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30% IPCA inflation coverage and 50% after six months, if applicable under 2026 renewal provisions."
+    },
+    {
+      "id": "disciplinary_deduction_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "fine",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 35 c. 1 lett. a"
+      },
+      "discriminant": "fine",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold imposed disciplinary fine 200-500 EUR when authorized."
+    },
+    {
+      "id": "disciplinary_deduction_result_loss",
+      "institute": "disciplinary_deduction",
+      "variant": "result_loss",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 36 c. 6"
+      },
+      "discriminant": "result_loss",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For specified statutory violations exclude result payment corresponding to twice suspension duration."
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 36 cc. 5-8"
+      },
+      "discriminant": "suspension",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Withhold remuneration over disciplinary suspension, permitted periods dependent on specific sanction."
+    },
+    {
+      "id": "disciplinary_reinstatement_backpay_ral_pta",
+      "institute": "disciplinary_reinstatement",
+      "variant": "backpay_ral_pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 39 c. 4"
+      },
+      "discriminant": "backpay_ral_pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_reinstatement",
+      "calculation": "disciplinary_reinstatement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement restored salary on reinstatement following acquittal including position, not attendance supplements."
+    },
+    {
+      "id": "disciplinary_reinstatement_backpay_secretary",
+      "institute": "disciplinary_reinstatement",
+      "variant": "backpay_secretary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 39 cc. 5-7"
+      },
+      "discriminant": "backpay_secretary",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_reinstatement",
+      "calculation": "disciplinary_reinstatement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement secretary backpay and available-position floor, exclude office-linked compensation."
+    },
+    {
+      "id": "disciplinary_reinstatement_supplemental_indemnity_ral_pta",
+      "institute": "disciplinary_reinstatement",
+      "variant": "supplemental_indemnity_ral_pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 41 cc. 1-3"
+      },
+      "discriminant": "supplemental_indemnity_ral_pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_reinstatement",
+      "calculation": "disciplinary_reinstatement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement negotiated reinstatement substitute: notice plus 2 months to 24 months; age-linked 2-7 month additions."
+    },
+    {
+      "id": "disciplinary_suspension_acquittal_adjustment",
+      "institute": "disciplinary_suspension",
+      "variant": "acquittal_adjustment",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 38 cc. 8-9"
+      },
+      "discriminant": "acquittal_adjustment",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reconcile subsistence allowance with normal pay after acquittal, less non-entitled special-role supplements."
+    },
+    {
+      "id": "disciplinary_suspension_criminal_unpaid",
+      "institute": "disciplinary_suspension",
+      "variant": "criminal_unpaid",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "criminal_unpaid",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Stop ordinary remuneration for criminal protective suspension."
+    },
+    {
+      "id": "disciplinary_suspension_managerial_precautionary",
+      "institute": "disciplinary_suspension",
+      "variant": "managerial_precautionary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 49 c. 2"
+      },
+      "discriminant": "managerial_precautionary",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain full pay and seniority during precautionary manager responsibility investigation up to thirty days."
+    },
+    {
+      "id": "disciplinary_suspension_precautionary_full_pay",
+      "institute": "disciplinary_suspension",
+      "variant": "precautionary_full_pay",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 37"
+      },
+      "discriminant": "precautionary_full_pay",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Continue full remuneration for precautionary suspension up to 30/60 days; reconcile if final sanction imposed."
+    },
+    {
+      "id": "disciplinary_suspension_subsistence",
+      "institute": "disciplinary_suspension",
+      "variant": "subsistence",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 38 c. 7"
+      },
+      "discriminant": "subsistence",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% base salary plus existing individual seniority pay and eligible family allowances during criminal suspension."
+    },
+    {
+      "id": "interim_assignment_pta",
+      "institute": "interim_assignment",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 29 c. 1 lett. i"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add local supplementary result remuneration for substitution/interim PTA assignment."
+    },
+    {
+      "id": "interim_assignment_pta_complex_substitution",
+      "institute": "interim_assignment",
+      "variant": "pta_complex_substitution",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 73 c. 7"
+      },
+      "discriminant": "pta_complex_substitution",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 600/month including first two months if continuous substitution exceeds two months, 12 installments."
+    },
+    {
+      "id": "interim_assignment_pta_interim",
+      "institute": "interim_assignment",
+      "variant": "pta_interim",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 73 c. 8"
+      },
+      "discriminant": "pta_interim",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement additional negotiated result remuneration but no monthly substitution allowance for interim assignment."
+    },
+    {
+      "id": "interim_assignment_pta_simple_substitution",
+      "institute": "interim_assignment",
+      "variant": "pta_simple_substitution",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 73 c. 7"
+      },
+      "discriminant": "pta_simple_substitution",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 300/month including first two months if continuous substitution exceeds two months, 12 installments."
+    },
+    {
+      "id": "interim_assignment_ral",
+      "institute": "interim_assignment",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 58 c. 1"
+      },
+      "discriminant": "ral",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:interim_assignment",
+      "calculation": "interim_assignment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 15-30% of vacant position salary during assigned interim period, with negotiated percentage."
+    },
+    {
+      "id": "intramural_support_pta",
+      "institute": "intramural_support",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 29 c. 1 lett. j"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:intramural_support",
+      "calculation": "intramural_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement allocation of support proceeds under local agreement."
+    },
+    {
+      "id": "leave_donation_donor",
+      "institute": "leave_donation",
+      "variant": "donor",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 17 c. 1"
+      },
+      "discriminant": "donor",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:leave_donation",
+      "calculation": "leave_donation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement voluntary transfer of 8 excess days or four suppressed-holiday rest days."
+    },
+    {
+      "id": "leave_donation_recipient",
+      "institute": "leave_donation",
+      "variant": "recipient",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 17 cc. 2-9"
+      },
+      "discriminant": "recipient",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:leave_donation",
+      "calculation": "leave_donation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement granted transferred paid leave up to 30 days per request, after own leave exhausted."
+    },
+    {
+      "id": "legal_assistance_aggression",
+      "institute": "legal_assistance",
+      "variant": "aggression",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 14 c. 2"
+      },
+      "discriminant": "aggression",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay costs of legal representation and technical consultants upon third-party assault."
+    },
+    {
+      "id": "legal_assistance_pta_defence",
+      "institute": "legal_assistance",
+      "variant": "pta_defence",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 82 cc. 1-2"
+      },
+      "discriminant": "pta_defence",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cover PTA professional defence costs including advisers if no conflict; reimburse favorable cases per ceiling."
+    },
+    {
+      "id": "legal_assistance_pta_recovery",
+      "institute": "legal_assistance",
+      "variant": "pta_recovery",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 82 c. 4"
+      },
+      "discriminant": "pta_recovery",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recover advanced defence costs after final intentional or gross-negligence conviction."
+    },
+    {
+      "id": "legal_assistance_secretary_defence",
+      "institute": "legal_assistance",
+      "variant": "secretary_defence",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 104"
+      },
+      "discriminant": "secretary_defence",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:legal_assistance",
+      "calculation": "legal_assistance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cover office-related civil/criminal defence absent conflict, recover costs on final intentional/gross-negligence conviction."
+    },
+    {
+      "id": "legal_fees_lawyers",
+      "institute": "legal_fees",
+      "variant": "lawyers",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 21 c. 1 lett. h"
+      },
+      "discriminant": "lawyers",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:legal_fees",
+      "calculation": "legal_fees",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement negotiated lawyers professional compensation with statutory restrictions."
+    },
+    {
+      "id": "legal_fees_pta",
+      "institute": "legal_fees",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 29 c. 1 lett. h"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:legal_fees",
+      "calculation": "legal_fees",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement PTA lawyers professional fees subject to statute and earlier CCNL."
+    },
+    {
+      "id": "liability_insurance_pta",
+      "institute": "liability_insurance",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 83 c. 1"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:liability_insurance",
+      "calculation": "liability_insurance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Fund civil liability coverage or equivalent measure for PTA without recourse except intentional/gross negligence."
+    },
+    {
+      "id": "maternity_leave_full_pay",
+      "institute": "maternity_leave",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 12 c. 2"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full fixed salary, thirteenth accrual and position; result if performance measurable."
+    },
+    {
+      "id": "military_leave_difference",
+      "institute": "military_leave",
+      "variant": "difference",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 18 c. 2"
+      },
+      "discriminant": "difference",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:military_leave",
+      "calculation": "military_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute difference between civilian salary and military remuneration."
+    },
+    {
+      "id": "mobility_incentive_ral",
+      "institute": "mobility_incentive",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 52"
+      },
+      "discriminant": "ral",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:mobility_incentive",
+      "calculation": "mobility_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement optional one-off mobility award up to six monthly minimum position installments and vacancy months, recover on premature voluntary departure."
+    },
+    {
+      "id": "on_call_pta",
+      "institute": "on_call",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 29 c. 1 lett. k"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement on-call remuneration and callout range from signed 2024 text."
+    },
+    {
+      "id": "on_call_pta_base_shift",
+      "institute": "on_call",
+      "variant": "pta_base_shift",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 92 c. 6"
+      },
+      "discriminant": "pta_base_shift",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 20.66 for 12-hour shift; prorate shorter >=4 hours and increase 10%; respect future revised 2024 art. 53."
+    },
+    {
+      "id": "on_call_pta_callout",
+      "institute": "on_call",
+      "variant": "pta_callout",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 92 c. 6"
+      },
+      "discriminant": "pta_callout",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:on_call",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 70/140 callout amounts depending on duration, verify apparent reversed order in text and later 2024 amendment."
+    },
+    {
+      "id": "paid_absence_blood_marrow",
+      "institute": "paid_absence",
+      "variant": "blood_marrow",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 27 c. 4"
+      },
+      "discriminant": "blood_marrow",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_absence",
+      "calculation": "paid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain salary for legally protected blood/marrow donation permits."
+    },
+    {
+      "id": "paid_absence_disability_care",
+      "institute": "paid_absence",
+      "variant": "disability_care",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 27 c. 1"
+      },
+      "discriminant": "disability_care",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_absence",
+      "calculation": "paid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Maintain paid three-day Law 104 absence and thirteenth/leave accrual."
+    },
+    {
+      "id": "paid_absence_events",
+      "institute": "paid_absence",
+      "variant": "events",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 19 c. 1"
+      },
+      "discriminant": "events",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_absence",
+      "calculation": "paid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eight days exams/training; three bereavement; three family reasons at full pay."
+    },
+    {
+      "id": "paid_absence_marriage",
+      "institute": "paid_absence",
+      "variant": "marriage",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 19 cc. 2-4"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_absence",
+      "calculation": "paid_absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 continuous days at full pay including position remuneration."
+    },
+    {
+      "id": "paid_assembly_union",
+      "institute": "paid_assembly",
+      "variant": "union",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 11 c. 2"
+      },
+      "discriminant": "union",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_assembly",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pay for CCNQ-governed trade union assembly hours."
+    },
+    {
+      "id": "parental_leave_thirty_days",
+      "institute": "parental_leave",
+      "variant": "thirty_days",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 12 c. 3"
+      },
+      "discriminant": "thirty_days",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay first 30 days fully and preserve leave and seniority."
+    },
+    {
+      "id": "part_time_pta_pre_2020",
+      "institute": "part_time",
+      "variant": "pta_pre_2020",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 96 c. 3"
+      },
+      "discriminant": "pta_pre_2020",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Locate earlier signed reduced-hours agreement; preserve pay proration for grandfathered PTA reduced-commitment appointments."
+    },
+    {
+      "id": "pension_fund_secretary",
+      "institute": "pension_fund",
+      "variant": "secretary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 109"
+      },
+      "discriminant": "secretary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#parameters.employer_funds[code=PERSEO_SIRIO].rate=0.0100 and employee_min_rate=0.0100",
+      "calculation": "src/ccnl_engine:pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.employer_funds[code=PERSEO_SIRIO] supplies 1% employer/employee rates to contribution engine; signed clause names the fund but does not state rates. Collect CCNL-specific secretary contribution/payroll test and verify source, eligibility and TFR base."
+    },
+    {
+      "id": "performance_bonus_pta_delegated_duties",
+      "institute": "performance_bonus",
+      "variant": "pta_delegated_duties",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 73 c. 1"
+      },
+      "discriminant": "pta_delegated_duties",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include delegated structure director functions in result remuneration."
+    },
+    {
+      "id": "performance_bonus_pta_large_entity",
+      "institute": "performance_bonus",
+      "variant": "pta_large_entity",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 13 cc. 1-4"
+      },
+      "discriminant": "pta_large_entity",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement performance-based bonus and 30% minimum uplift (20% possible with objective-linked agreement); test."
+    },
+    {
+      "id": "performance_bonus_pta_positive_evaluation",
+      "institute": "performance_bonus",
+      "variant": "pta_positive_evaluation",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 77 c. 2"
+      },
+      "discriminant": "pta_positive_evaluation",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute PTA result pay only after positive evaluation and local fund award."
+    },
+    {
+      "id": "performance_bonus_pta_small_entity",
+      "institute": "performance_bonus",
+      "variant": "pta_small_entity",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 13 cc. 1-4"
+      },
+      "discriminant": "pta_small_entity",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement performance-based bonus and 25% minimum uplift (20% possible with objective-linked agreement); test."
+    },
+    {
+      "id": "performance_bonus_ral_large_entity",
+      "institute": "performance_bonus",
+      "variant": "ral_large_entity",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 13 cc. 1-4"
+      },
+      "discriminant": "ral_large_entity",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement performance-based bonus and 30% minimum uplift (20% possible with objective-linked agreement); test."
+    },
+    {
+      "id": "performance_bonus_ral_small_entity",
+      "institute": "performance_bonus",
+      "variant": "ral_small_entity",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 13 cc. 1-4"
+      },
+      "discriminant": "ral_small_entity",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement performance-based bonus and 25% minimum uplift (20% possible with objective-linked agreement); test."
+    },
+    {
+      "id": "performance_bonus_secretary_emergency",
+      "institute": "performance_bonus",
+      "variant": "secretary_emergency",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 39"
+      },
+      "discriminant": "secretary_emergency",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 20% cap for eligible metropolitan, emergency or receivership cases."
+    },
+    {
+      "id": "performance_bonus_secretary_metro_exception",
+      "institute": "performance_bonus",
+      "variant": "secretary_metro_exception",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 39"
+      },
+      "discriminant": "secretary_metro_exception",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow above-20% uplift capped by highest management pay in metropolitan body."
+    },
+    {
+      "id": "performance_bonus_secretary_special",
+      "institute": "performance_bonus",
+      "variant": "secretary_special",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 39"
+      },
+      "discriminant": "secretary_special",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15% cap for qualifying assignments."
+    },
+    {
+      "id": "performance_bonus_secretary_standard",
+      "institute": "performance_bonus",
+      "variant": "secretary_standard",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 39"
+      },
+      "discriminant": "secretary_standard",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement result bonus cap 10% salary of evaluation year."
+    },
+    {
+      "id": "police_judicial_allowance_pta",
+      "institute": "police_judicial_allowance",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 94 c. 3"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:police_judicial_allowance",
+      "calculation": "police_judicial_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay judicial police allowance 80 EUR/month for twelve months if qualified PTA."
+    },
+    {
+      "id": "position_pay_pta_complex",
+      "institute": "position_pay",
+      "variant": "pta_complex",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 30 c. 4"
+      },
+      "discriminant": "pta_complex",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual position fixed 20648 for 13 months; test."
+    },
+    {
+      "id": "position_pay_pta_director_department",
+      "institute": "position_pay",
+      "variant": "pta_director_department",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 70 c. 1 lett. a"
+      },
+      "discriminant": "pta_director_department",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement department director uplift when applicable, reference art. 89."
+    },
+    {
+      "id": "position_pay_pta_maxima",
+      "institute": "position_pay",
+      "variant": "pta_maxima",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 30 c. 5"
+      },
+      "discriminant": "pta_maxima",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce maximum total position 52648/43692/42968 by assignment."
+    },
+    {
+      "id": "position_pay_pta_negative_evaluation",
+      "institute": "position_pay",
+      "variant": "pta_negative_evaluation",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 81 c. 4"
+      },
+      "discriminant": "pta_negative_evaluation",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up-to-40% position reduction on negative PTA evaluation and reconcile overpayment."
+    },
+    {
+      "id": "position_pay_pta_professional",
+      "institute": "position_pay",
+      "variant": "pta_professional",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 30 c. 4"
+      },
+      "discriminant": "pta_professional",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual position fixed 6468 for 13 months; test."
+    },
+    {
+      "id": "position_pay_pta_simple",
+      "institute": "position_pay",
+      "variant": "pta_simple",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 30 c. 4"
+      },
+      "discriminant": "pta_simple",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual position fixed 13192 for 13 months; test."
+    },
+    {
+      "id": "position_pay_ral_bounds",
+      "institute": "position_pay",
+      "variant": "ral_bounds",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 22 c. 6"
+      },
+      "discriminant": "ral_bounds",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement min/max 14515.11/48084.81 annually."
+    },
+    {
+      "id": "position_pay_ral_covered",
+      "institute": "position_pay",
+      "variant": "ral_covered",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 22 c. 4"
+      },
+      "discriminant": "ral_covered",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1792.44 annual increment for positions covered at 2021-12-31."
+    },
+    {
+      "id": "position_pay_ral_uncovered",
+      "institute": "position_pay",
+      "variant": "ral_uncovered",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 22 c. 5"
+      },
+      "discriminant": "ral_uncovered",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discretionary adjustment for newly covered positions subject to fund."
+    },
+    {
+      "id": "position_pay_safeguard_ral_pta",
+      "institute": "position_pay",
+      "variant": "safeguard_ral_pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 31"
+      },
+      "discriminant": "safeguard_ral_pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 50-100% previous-position protection differential declining by thirds after previous appointment ends; excluded on negative evaluation."
+    },
+    {
+      "id": "position_pay_secretary_a_large",
+      "institute": "position_pay",
+      "variant": "secretary_a_large",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "secretary_a_large",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce annual min/max 38593 to 56668.99 by register band and population."
+    },
+    {
+      "id": "position_pay_secretary_a_metro",
+      "institute": "position_pay",
+      "variant": "secretary_a_metro",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "secretary_a_metro",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce annual min/max 46707 to 68139.96 by register band and population."
+    },
+    {
+      "id": "position_pay_secretary_a_small",
+      "institute": "position_pay",
+      "variant": "secretary_a_small",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "secretary_a_small",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce annual min/max 25507 to 37901.97 by register band and population."
+    },
+    {
+      "id": "position_pay_secretary_available",
+      "institute": "position_pay",
+      "variant": "secretary_available",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 cc. 3-6"
+      },
+      "discriminant": "secretary_available",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay band minimum on availability; exception for substitutions >=30 days."
+    },
+    {
+      "id": "position_pay_secretary_b_large",
+      "institute": "position_pay",
+      "variant": "secretary_b_large",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "secretary_b_large",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce annual min/max 18236 to 27532.22 by register band and population."
+    },
+    {
+      "id": "position_pay_secretary_b_small",
+      "institute": "position_pay",
+      "variant": "secretary_b_small",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "secretary_b_small",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce annual min/max 9374 to 14796.80 by register band and population."
+    },
+    {
+      "id": "position_pay_secretary_c_small",
+      "institute": "position_pay",
+      "variant": "secretary_c_small",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 c. 1"
+      },
+      "discriminant": "secretary_c_small",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce annual min/max 8829 to 11617.87 by register band and population."
+    },
+    {
+      "id": "position_pay_secretary_capitol",
+      "institute": "position_pay",
+      "variant": "secretary_capitol",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 cc. 3-6"
+      },
+      "discriminant": "secretary_capitol",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Permit up to 15% uplift in provincial capitals and provinces when budget allows."
+    },
+    {
+      "id": "position_pay_secretary_floor",
+      "institute": "position_pay",
+      "variant": "secretary_floor",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 cc. 3-6"
+      },
+      "discriminant": "secretary_floor",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce pay floor equal to highest local management / high qualification position."
+    },
+    {
+      "id": "position_pay_secretary_increment",
+      "institute": "position_pay",
+      "variant": "secretary_increment",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 36 c. 1"
+      },
+      "discriminant": "secretary_increment",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Acquire missing position increase table from original PDF (following page may omit table) and compute role increments."
+    },
+    {
+      "id": "position_pay_secretary_metro_cap",
+      "institute": "position_pay",
+      "variant": "secretary_metro_cap",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 38 cc. 3-6"
+      },
+      "discriminant": "secretary_metro_cap",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Permit 20% position cap uplift for metropolitan entities."
+    },
+    {
+      "id": "position_pay_secretary_regency",
+      "institute": "position_pay",
+      "variant": "secretary_regency",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 99 c. 1 lett. b"
+      },
+      "discriminant": "secretary_regency",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_pay",
+      "calculation": "position_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement agreed remuneration during secretary regency/substitution and office reclassification."
+    },
+    {
+      "id": "position_result_fund_absence_cap",
+      "institute": "position_result_fund",
+      "variant": "absence_cap",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 29 c. 1"
+      },
+      "discriminant": "absence_cap",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Block increase in variable fund if organizational absence target missed, except secretaries."
+    },
+    {
+      "id": "position_result_fund_pta",
+      "institute": "position_result_fund",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 33"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual 1630.02 position fund and 260 result fund per 2021 headcount; optional 0.22% supplement."
+    },
+    {
+      "id": "position_result_fund_pta_prior_base",
+      "institute": "position_result_fund",
+      "variant": "pta_prior_base",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Artt. 90-91"
+      },
+      "discriminant": "pta_prior_base",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement carried forward 2020 PTA fund base, RIA released by leavers and earlier increment; add 2026 renewal increases."
+    },
+    {
+      "id": "position_result_fund_pta_result_floor",
+      "institute": "position_result_fund",
+      "variant": "pta_result_floor",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 91 c. 11"
+      },
+      "discriminant": "pta_result_floor",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allocate >=70% of available result/accessory fund to result pay."
+    },
+    {
+      "id": "position_result_fund_ral",
+      "institute": "position_result_fund",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 24 cc. 1-3"
+      },
+      "discriminant": "ral",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3.05% 2021 payroll increase and optional 0.22% variable augmentation."
+    },
+    {
+      "id": "position_result_fund_ral_min_result",
+      "institute": "position_result_fund",
+      "variant": "ral_min_result",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 57 c. 3"
+      },
+      "discriminant": "ral_min_result",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allocate at least 15% of position/result fund to result pay."
+    },
+    {
+      "id": "position_result_fund_secretary",
+      "institute": "position_result_fund",
+      "variant": "secretary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 40"
+      },
+      "discriminant": "secretary",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:position_result_fund",
+      "calculation": "position_result_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 0.80% increase plus optional 0.22% of 2021 salary fund."
+    },
+    {
+      "id": "secretary_fees_statutory",
+      "institute": "secretary_fees",
+      "variant": "statutory",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 105 cc. 1, 3"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:secretary_fees",
+      "calculation": "secretary_fees",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement secretary fee base excluding result and the fees themselves; obtain statutory rates."
+    },
+    {
+      "id": "secretary_shared_office_position_offset",
+      "institute": "secretary_shared_office",
+      "variant": "position_offset",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 107 c. 3"
+      },
+      "discriminant": "position_offset",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:secretary_shared_office",
+      "calculation": "secretary_shared_office",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Offset higher-position differential against shared-seat supplement up to 3008 EUR A/B or 1964 EUR C."
+    },
+    {
+      "id": "seniority_pta_ria_existing",
+      "institute": "seniority",
+      "variant": "pta_ria_existing",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 86 c. 1"
+      },
+      "discriminant": "pta_ria_existing",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry acquired PTA individual seniority pay separately from base."
+    },
+    {
+      "id": "seniority_rehire_no_ria",
+      "institute": "seniority",
+      "variant": "rehire_no_ria",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 68 c. 2"
+      },
+      "discriminant": "rehire_no_ria",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On approved rehiring, reset PTA position to initial grade and exclude previous acquired RIA."
+    },
+    {
+      "id": "seniority_ria_existing",
+      "institute": "seniority",
+      "variant": "ria_existing",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 53 c. 1"
+      },
+      "discriminant": "ria_existing",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry forward acquired individual seniority pay as salary component for existing eligible cohort."
+    },
+    {
+      "id": "seniority_secretary_ria_existing",
+      "institute": "seniority",
+      "variant": "secretary_ria_existing",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 105 c. 1 lett. b"
+      },
+      "discriminant": "secretary_ria_existing",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry forward acquired secretary seniority payment."
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 20 cc. 1-2"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.comporto_windows and max_duration_days=540",
+      "calculation": "src/ccnl_engine:sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[dirigenza-funzioni-locali-aran-36-540]"
+      ],
+      "remediation": "36-month/540-day bundle window is asserted by the collected CCNL-specific node; add payroll episode tests for rolling-window boundaries."
+    },
+    {
+      "id": "sickness_lifesaving",
+      "institute": "sickness",
+      "variant": "lifesaving",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 11 cc. 1-3"
+      },
+      "discriminant": "lifesaving",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude certified lifesaving therapy and side effects from comporto; pay full remuneration."
+    },
+    {
+      "id": "sickness_pay_tiers",
+      "institute": "sickness",
+      "variant": "pay_tiers",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 20 c. 10"
+      },
+      "discriminant": "pay_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.sickness_rules.tiers: 100% first 9 months; 90% next 3; 50% next 6",
+      "calculation": "src/ccnl_engine:sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.sickness_rules.tiers is read by sickness integration; no collected CCNL-specific test of 100% first nine months, 90% next three and 50% next six. Add boundary and payroll tests."
+    },
+    {
+      "id": "sickness_third_party_recovery",
+      "institute": "sickness",
+      "variant": "third_party_recovery",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 20 c. 16"
+      },
+      "discriminant": "third_party_recovery",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recover third-party lost-income award up to employer sickness payment."
+    },
+    {
+      "id": "sunday_holiday_patron_falls_sunday",
+      "institute": "sunday_holiday",
+      "variant": "patron_falls_sunday",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 10 c. 10"
+      },
+      "discriminant": "patron_falls_sunday",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement no compensatory time or monetization for overlap; test."
+    },
+    {
+      "id": "technical_incentive_pta",
+      "institute": "technical_incentive",
+      "variant": "pta",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 29 c. 1 lett. m"
+      },
+      "discriminant": "pta",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:technical_incentive",
+      "calculation": "technical_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement locally negotiated technical incentives."
+    },
+    {
+      "id": "technical_incentive_ral",
+      "institute": "technical_incentive",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 21 c. 1 lett. m"
+      },
+      "discriminant": "ral",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:technical_incentive",
+      "calculation": "technical_incentive",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement technical-function incentives as negotiated in local agreement."
+    },
+    {
+      "id": "termination_notice_death_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_indemnity",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 7"
+      },
+      "discriminant": "death_indemnity",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay heirs indemnity replacing notice and eligible unused leave."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 cc. 3, 8"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands (role-specific notice duration); src/ccnl_engine/termination/notice/handlers.py",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice.bands supplies durations to the notice-indemnity engine; omitted-notice compensation base and role-specific exclusions are not sourced. Add CCNL-specific indemnity payroll test, verify referenced earlier CCNL base and waiver."
+    },
+    {
+      "id": "termination_notice_pta_dismissal",
+      "institute": "termination_notice",
+      "variant": "pta_dismissal",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "pta_dismissal",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=pta,causes=dismissal]",
+      "calculation": "src/ccnl_engine:termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]"
+      ],
+      "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
+    },
+    {
+      "id": "termination_notice_pta_resignation",
+      "institute": "termination_notice",
+      "variant": "pta_resignation",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "pta_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=pta,causes=resignation]",
+      "calculation": "src/ccnl_engine:termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
+    },
+    {
+      "id": "termination_notice_ral_dismissal",
+      "institute": "termination_notice",
+      "variant": "ral_dismissal",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "ral_dismissal",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=ral,causes=dismissal]",
+      "calculation": "src/ccnl_engine:termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]"
+      ],
+      "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
+    },
+    {
+      "id": "termination_notice_ral_resignation",
+      "institute": "termination_notice",
+      "variant": "ral_resignation",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "ral_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=ral,causes=resignation]",
+      "calculation": "src/ccnl_engine:termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
+    },
+    {
+      "id": "termination_notice_secretary_dismissal",
+      "institute": "termination_notice",
+      "variant": "secretary_dismissal",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "secretary_dismissal",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=secretary,causes=dismissal]",
+      "calculation": "src/ccnl_engine:termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
+    },
+    {
+      "id": "termination_notice_secretary_resignation",
+      "institute": "termination_notice",
+      "variant": "secretary_resignation",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 16 c. 1"
+      },
+      "discriminant": "secretary_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.notice.bands[roles=secretary,causes=resignation]",
+      "calculation": "src/ccnl_engine:termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice.bands is read by termination notice engine; no collected CCNL-specific payroll test for this role/cause. Add notice-duration test at each tier, with rounding and day-after start."
+    },
+    {
+      "id": "termination_tfr_pta_adjustments",
+      "institute": "termination_tfr",
+      "variant": "pta_adjustments",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 31"
+      },
+      "discriminant": "pta_adjustments",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use staged pay increases accrued at end of service in TFR and notice bases."
+    },
+    {
+      "id": "termination_tfr_ral_adjustments",
+      "institute": "termination_tfr",
+      "variant": "ral_adjustments",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 23"
+      },
+      "discriminant": "ral_adjustments",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include phased increases matured on termination in pension/TFR/notice calculation."
+    },
+    {
+      "id": "termination_tfr_secretary_adjustments",
+      "institute": "termination_tfr",
+      "variant": "secretary_adjustments",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 37"
+      },
+      "discriminant": "secretary_adjustments",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include phased increases accrued on termination in TFS and notice indemnity."
+    },
+    {
+      "id": "thirteenth_month_secretary",
+      "institute": "thirteenth_month",
+      "variant": "secretary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 105 c. 2"
+      },
+      "discriminant": "secretary",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#parameters.additional_months.periods[valid_from=2020-12-17].value=13",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaFunzioniLocaliAran::test_dirigenza_funzioni_locali_aran_additional_months"
+      ],
+      "remediation": "Bundle parameters.additional_months=13 is read by src/ccnl_engine/extra_month; collected loader test checks the number, not a secretary December thirteenth or its accrual/base. Add CCNL-specific secretary payroll test and verify secretary-specific applicability and salary base."
+    },
+    {
+      "id": "traffic_fines_local_police",
+      "institute": "traffic_fines",
+      "variant": "local_police",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 21 c. 1 lett. o"
+      },
+      "discriminant": "local_police",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:traffic_fines",
+      "calculation": "traffic_fines",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement local-police share of traffic fine proceeds per agreement."
+    },
+    {
+      "id": "training_reimbursement_ral",
+      "institute": "training_reimbursement",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 51 c. 7"
+      },
+      "discriminant": "ral",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:training_reimbursement",
+      "calculation": "training_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented costs of recognized relevant professional training if employer elects."
+    },
+    {
+      "id": "union_dues_voluntary",
+      "institute": "union_dues",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 10"
+      },
+      "discriminant": "voluntary",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement voluntary monthly withholding with union-authorized amount and first-day-next-month onset/revocation."
+    },
+    {
+      "id": "union_secondment_ral",
+      "institute": "union_secondment",
+      "variant": "ral",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 25 cc. 1-3"
+      },
+      "discriminant": "ral",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:union_secondment",
+      "calculation": "union_secondment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 60-90% guarantee of previous annual fund remuneration plus fixed pay."
+    },
+    {
+      "id": "union_secondment_ral_part_time",
+      "institute": "union_secondment",
+      "variant": "ral_part_time",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 25 c. 6"
+      },
+      "discriminant": "ral_part_time",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:union_secondment",
+      "calculation": "union_secondment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate guarantee for secondment fraction."
+    },
+    {
+      "id": "union_secondment_ral_pre_2016",
+      "institute": "union_secondment",
+      "variant": "ral_pre_2016",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 61 c. 5"
+      },
+      "discriminant": "ral_pre_2016",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:union_secondment",
+      "calculation": "union_secondment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Assess pre-2016 secondments against later 2026 replacement with 2021 baseline; avoid double count."
+    },
+    {
+      "id": "union_secondment_ral_pre_2022",
+      "institute": "union_secondment",
+      "variant": "ral_pre_2022",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 25 c. 5"
+      },
+      "discriminant": "ral_pre_2022",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:union_secondment",
+      "calculation": "union_secondment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 2021 average for secondments started before 2022."
+    },
+    {
+      "id": "unpaid_leave_family_ral_secretary",
+      "institute": "unpaid_leave",
+      "variant": "family_ral_secretary",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 25"
+      },
+      "discriminant": "family_ral_secretary",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend pay and service seniority for up to six months over two years, RAL/secretary."
+    },
+    {
+      "id": "unpaid_leave_phd",
+      "institute": "unpaid_leave",
+      "variant": "phd",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 28 c. 2"
+      },
+      "discriminant": "phd",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend salary during postgraduate research leave, subject to statutory exception."
+    },
+    {
+      "id": "unpaid_leave_serious_family",
+      "institute": "unpaid_leave",
+      "variant": "serious_family",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 28 c. 3"
+      },
+      "discriminant": "serious_family",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend pay and service seniority up to two years for documented serious family needs."
+    },
+    {
+      "id": "unpaid_leave_spouse_abroad",
+      "institute": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 23"
+      },
+      "discriminant": "spouse_abroad",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend remuneration for permitted spouse-abroad leave."
+    },
+    {
+      "id": "violence_leave_paid",
+      "institute": "violence_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 14 cc. 1-3"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to 90 paid working days in three years at maternity leave remuneration."
+    },
+    {
+      "id": "welfare_integrativo_company",
+      "institute": "welfare_integrativo",
+      "variant": "company",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 15 c. 1"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:welfare_integrativo",
+      "calculation": "welfare_integrativo",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement locally negotiated welfare grants or reimbursements where agreed."
+    },
+    {
+      "id": "welfare_integrativo_fund_ceiling",
+      "institute": "welfare_integrativo",
+      "variant": "fund_ceiling",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+        "section": "Art. 15 c. 2"
+      },
+      "discriminant": "fund_ceiling",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:welfare_integrativo",
+      "calculation": "welfare_integrativo",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RAL 2.5% and PTA 5% position/result fund limits, with local fund inputs."
+    },
+    {
+      "id": "workplace_injury_distinct_comporto",
+      "institute": "workplace_injury",
+      "variant": "distinct_comporto",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 22 c. 5"
+      },
+      "discriminant": "distinct_comporto",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude occupational injury from ordinary sickness comporto."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+        "section": "Art. 22 cc. 1-2"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/dirigenza-funzioni-locali-aran:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full salary during certified injury until cure within statutory job-preservation periods; result pay if evaluable."
+    }
+  ]
 }

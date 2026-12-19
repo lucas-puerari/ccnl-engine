@@ -129,6 +129,7 @@ def test_weekly_tier_starts_after_the_total_weekly_hours(
     assert not overtime_issues(event, rate)
 
 
+@pytest.mark.census("panificazione-assipan")
 def test_panificazione_pays_thirty_percent_from_the_41st_hour() -> None:
     """Art. 33: one 30% rate; the 20% tier ended on 1 February 2024."""
     event = _event("2", "40")

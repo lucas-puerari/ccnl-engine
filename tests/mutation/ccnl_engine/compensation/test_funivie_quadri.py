@@ -45,6 +45,7 @@ def _allowance(level: str, roles: frozenset[str]) -> Decimal | None:
     return amounts[0] if amounts else None
 
 
+@pytest.mark.census("funivie-anef")
 @pytest.mark.parametrize("level", ["1S", "1"])
 def test_a_quadro_of_level_1s_or_1_is_paid_the_allowance(level: str) -> None:
     """EUR 118.79 a month with the role."""
