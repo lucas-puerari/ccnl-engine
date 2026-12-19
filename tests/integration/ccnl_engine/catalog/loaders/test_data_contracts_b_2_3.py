@@ -6,6 +6,8 @@ Covers Funivie Anef, Federcasa, Fiori Recisi Ancef, Ooss Unsic Confsal.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipUnderClassification,
@@ -13,6 +15,7 @@ from ccnl_engine.apprenticeship.models import (
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
+@pytest.mark.census("funivie-anef")
 class TestLoadFunivieAnef:
     """Tests for CCNL Trasporto a Fune ANEF (I911)."""
 

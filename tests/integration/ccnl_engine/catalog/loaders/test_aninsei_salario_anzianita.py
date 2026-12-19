@@ -32,6 +32,7 @@ def _salario(hired_on: date | None, as_of: date) -> Decimal:
     return chain.for_hire_date(hired_on).allowances_total
 
 
+@pytest.mark.census("scuole-private-laiche-aninsei")
 @pytest.mark.parametrize(
     ("hired_on", "in_2024", "in_2025"),
     [

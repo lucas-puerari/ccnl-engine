@@ -96,6 +96,7 @@ def _assaeroporti(roles: frozenset[str], code: str) -> list[Decimal]:
     return [i.amount for i in result.pay_items if code in i.item_id]
 
 
+@pytest.mark.census("trasporto-aereo-assaeroporti")
 def test_assaeroporti_money_handling_and_dpi_by_role() -> None:
     """Art. G27: 10% of minimo and contingenza, (742.88 + 509.83) x 10% = 125.27.
 

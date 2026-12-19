@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """99 CCNLs have a survey; every census is still open: none is complete."""
+    """105 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 37
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 31
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -391,6 +391,7 @@ def test_the_complete_ccnls() -> None:
         "consorzi-di-bonifica-snebi",
         "cooperative-sociali",
         "dirigenza-funzioni-centrali-aran",
+        "dirigenza-funzioni-locali-aran",
         "distribuzione-cooperativa-ancc",
         "dmo-federdistribuzione",
         "edilizia-ance",
@@ -402,6 +403,7 @@ def test_the_complete_ccnls() -> None:
         "enti-ricerca-aran",
         "farmacie-private-h121",
         "federcasa",
+        "funivie-anef",
         "funzioni-centrali-aran",
         "funzioni-locali-aran",
         "gas-acqua-utilitalia",
@@ -430,9 +432,11 @@ def test_the_complete_ccnls() -> None:
         "metalmeccanico-federmeccanica",
         "multiservizi-anip",
         "noleggio-autobus-conducente-anav",
+        "occhiali-occhialeria-industria",
         "ooss-unsic-confsal",
         "operai-agricoli-florovivaisti",
         "orafi-argentieri-industria-federorafi",
+        "panificazione-assipan",
         "pelli-cuoio-industria-assopellettieri",
         "poste-italiane-k700",
         "pubblici-esercizi-fipe-angem",
@@ -441,12 +445,14 @@ def test_the_complete_ccnls() -> None:
         "sanita-aran",
         "sanita-privata-aiop-aris",
         "scuole-private-agidae",
+        "scuole-private-laiche-aninsei",
         "studi-professionali-confprofessioni",
         "tabacco-apti",
         "telecomunicazioni-asstel",
         "terziario-confesercenti",
         "tessile-pmi-uniontessile",
         "tessile-smi",
+        "trasporto-aereo-assaeroporti",
         "trasporto-ferroviario-agens",
         "turismo-confesercenti",
         "turismo-federalberghi",
