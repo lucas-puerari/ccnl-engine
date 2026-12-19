@@ -457,15 +457,12 @@
       "calculation": "extraordinary_leave",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_a_paid_congedo_keeps_the_whole_month",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_a_congedo_taken_from_the_permits_deducts_nothing",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-170-mandate]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-172]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-176]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-179]",
-        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days[art-205]"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_unpaid_aspettativa_deducts_its_working_days",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_aspettativa_over_half_a_month_takes_its_rateo[thirteenth-1818.75-1667.20]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_an_aspettativa_over_half_a_month_takes_its_rateo[fourteenth-891.88-743.23]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_extraordinary_leave_text.py::test_a_congedo_taken_from_the_permits_deducts_nothing"
       ],
-      "remediation": "Tested: the paid congedi of arts. 169, 170 c. 2, 171, 173 and 174 keep the month whole, art. 169 taken from the hours of art. 161 as a LeaveTakenEvent; the unpaid aspettative of arts. 170 c. 3, 172, 176, 179 and 205 deduct their working days at the daily quota and suspend the ratei (AbsenceEvent no_pay_due, suspends_accrual). Art. 177 owes no amount. Open: art. 17, the leave of the women victims of gender violence (art. 24 D.Lgs. 80/2015, up to 90 working days, 'un'indennità corrispondente all'ultima retribuzione' advanced by the employer and offset with the INPS contributions as for maternity, figurative contribution, the days counted for ferie, permessi, 13th, 14th and TFR): the engine has no such event, and how to compute the indemnity waits for the maintainer decision."
+      "remediation": "Tested: an unpaid aspettativa (arts. 170 c. 3, 172, 176, 179, 205), stated as an AbsenceEvent with no_pay_due and suspends_accrual, deducts its working days at one 26th (art. 214) and, past half a month, takes a twelfth of the 13th and the 14th (arts. 208, 224, 225); a congedo of art. 169 taken from the permits of art. 161 is a LeaveTakenEvent on the ROL and deducts nothing. The paid permits of arts. 169 c. 2, 171, 173 and 174 keep the month whole and need no event; the seniority arts. 172 and 176 leave out is the caller's SeniorityFact; art. 177 owes no amount. Open: (1) art. 17, the leave of the women victims of gender violence (art. 24 D.Lgs. 80/2015: up to 90 working days, 'un'indennità corrispondente all'ultima retribuzione' advanced by the employer and offset with the INPS contributions as for maternity, the days counted for ferie, permessi, 13th, 14th and TFR): no event computes it, and the indemnity waits for a maintainer decision; (2) art. 170 c. 2 with L. 69/1992 art. 1: the days at a polling station that fall on a rest day or a holiday give a compensatory rest or their pay, which no input carries."
     },
     {
       "id": "extraordinary_leave_part_time",
