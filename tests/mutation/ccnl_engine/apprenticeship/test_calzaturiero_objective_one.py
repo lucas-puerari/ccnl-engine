@@ -53,6 +53,7 @@ def _base(level: str, months: int, area: bool | None) -> Decimal:
     return item.amount
 
 
+@pytest.mark.census("calzaturiero-assocalzaturifici")
 @pytest.mark.parametrize(
     ("level", "months", "area", "amount"),
     [

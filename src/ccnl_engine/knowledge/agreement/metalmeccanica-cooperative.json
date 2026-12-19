@@ -339,6 +339,91 @@
         "findings": [
           "Every worker had 20 days from a secondary page. Art. 10 adds 1 day after 5 years of service, 2 after 16 and 5 after 22: 21, 22 and 25 days on a five-day week."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-overtime-bands",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime rates of art. 7 of the CCNL of 22 July 2025 (p. 100).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "The bundle had night overtime at 30%, holiday overtime at 30% and night holiday overtime at 50%, from a secondary page, and no 30% after the first two hours. The table of art. 7 sets 25% for the first 2 hours and 30% after; night overtime 50% (shift workers 40% for the first 2 hours, 45% after); holiday overtime 55%; night holiday overtime 75% (shift workers 65%). The variants with compensatory rest (35%, 55% / 50%) are not modelled."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-equalisation-element",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The elemento perequativo of Sez. Quarta Tit. IV art. 13.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element",
+          "parameters.equalisation_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "The bundle paid no elemento perequativo. Art. 13 pays 485 EUR in June until 2025 and, from 1 January 2026, 500 EUR with a floor of 200 up to a differential of 650 and 850 less the differential between 650 and 850."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-previdenza-cooperativa",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Previdenza Cooperativa contributions of Sez. Quarta Tit. IV art. 15.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "The bundle had no pension fund. Art. 15 sets Previdenza Cooperativa at 2% of the minimum from the employer (2.2% for a member under 35 enrolled from June 2021, 2.3% for all from June 2025) and at least 1.2% from the worker."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-dircoop",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Dircoop Open health fund of art. 16 and Allegati 6 and 6-bis.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "The bundle had no health fund. Art. 16 and Allegato 6 set Dircoop Open at 156 EUR a year from October 2017, 180 from 2025, 215.4 from 2026, 243 from 2027 and 270.6 from 2028, all from the employer."
+        ]
       }
     ]
   },
@@ -546,7 +631,215 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "equalisation_elements": [
+      {
+        "code": "elemento_perequativo_2026",
+        "yearly": "500",
+        "floor": "200",
+        "taper_until": "850",
+        "paid_in_month": 6,
+        "month_min_days": 16,
+        "paid_from_year": 2026,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-242519-decoded.pdf",
+              "title": "Sezione quarta, Titolo IV, Art. 13",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+              "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+            },
+            "page": "113",
+            "section": "Sezione quarta, Titolo IV, Art. 13 - Elemento perequativo",
+            "quote": "A decorrere dal 1° gennaio 2026: A) l’elemento perequativo è elevato a 500 euro lordi annui; B) nel caso in cui il differenziale tra la retribuzione annua lorda (vedi nota a verbale) e la paga base tabellare annua lorda (comprensiva degli scatti di anzianità) sia inferiore o uguale a 650 euro lordi annui, verrà riconosciuto un elemento perequativo annuo lordo non inferiore ad € 200. [...] C) nel caso in cui il differenziale di cui alla precedente lett. b) sia superiore a 650€ lordi annui, ma inferiore a 850€ lordi annui, l’elemento perequativo verrà riconosciuto per un importo corrispondente alla differenza tra 850€ ed il differenziale calcolato."
+          },
+          "transformation": "From June 2026: 500 EUR less the differential (the pay above the CCNL of the year before: PriorYearTaxFacts.pay_above_ccnl, or the individual elements of the run), at least 200 while the differential is at most 650, then 850 less it, nothing from 850; each amount over the months of the year before. The examples of the clause: differential 130 pays 370, 300 pays 200, 325 pays 200, 700 pays 150.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-metalcoop-equalisation-element"
+          }
+        }
+      }
+    ],
+    "equalisation_element": {
+      "code": "elemento_perequativo",
+      "yearly": "485",
+      "paid_in_month": 6,
+      "month_min_days": 16,
+      "paid_from_year": 2014,
+      "paid_until_year": 2025,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-242519-decoded.pdf",
+            "title": "Sezione quarta, Titolo IV, Art. 13",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          },
+          "page": "113",
+          "section": "Sezione quarta, Titolo IV, Art. 13 - Elemento perequativo",
+          "quote": "è corrisposta, a titolo perequativo, con la retribuzione del mese di giugno, una cifra annua pari a 455 euro, omnicomprensiva e non incidente sul t.f.r., ovvero una cifra inferiore fino a concorrenza, in caso di presenza di retribuzioni aggiuntive a quelle fissate dal c.c.n.l., in funzione della durata, anche non consecutiva, del rapporto di lavoro nel corso dell’anno precedente. La frazione di mese superiore a 15 giorni sarà considerata, a questi effetti, come mese intero. [...] A decorrere dal 1° gennaio 2014 l’elemento perequativo è elevato a 485 euro."
+        },
+        "transformation": "485 EUR paid in June 2014-2025 to the worker in service on 1 January of a cooperative without second-level bargaining with economic content, for the months of the year before over twelve, less the pay above the CCNL of that year; out of the TFR base; paid with the final settlement of an earlier termination.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2014-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-metalcoop-equalisation-element"
+        }
+      }
+    },
+    "employer_funds": [
+      {
+        "code": "PREVIDENZA_COOPERATIVA",
+        "description": "Previdenza Cooperativa - Fondo pensione negoziale dei lavoratori, soci e dipendenti, delle imprese cooperative",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2017-06-01",
+              "valid_until": "2025-06-01",
+              "value": "0.020"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": null,
+              "value": "0.023"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2017-06-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "young_member_rate": {
+          "periods": [
+            {
+              "valid_from": "2021-06-01",
+              "valid_until": "2025-06-01",
+              "value": "0.022"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": null,
+              "value": "0.023"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-242519-decoded.pdf",
+              "title": "Sezione quarta, Titolo IV, Art. 15",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+              "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+            },
+            "page": "114",
+            "section": "Sezione quarta, Titolo IV, Art. 15 - Previdenza complementare",
+            "quote": "A decorrere dal 1° giugno 2017, a favore dei lavoratori iscritti le aziende contribuiscono con un’aliquota pari al 2% dei minimi contrattuali. A decorrere dal 1° giugno 2017 i lavoratori iscritti hanno diritto alla contribuzione di cui al comma precedente versando una contribuzione almeno pari all’1,2% del minimo contrattuale [...] Per i lavoratori di nuova adesione dal 1° giugno 2021 e con età inferiore ai 35 anni compiuti, la contribuzione a carico del datore di lavoro, a decorrere dal 1° giugno 2021, è elevata al 2,2% dei minimi contrattuali. A favore di tutti i lavoratori in forza ed iscritti a Previdenza Cooperativa, nonché ai lavoratori di nuova adesione, con decorrenza dal 1° giugno 2025, il contributo a carico azienda verrà elevato al 2,3%."
+          },
+          "transformation": "Employer 2% of the contractual minimum from June 2017, 2.2% for a member enrolled from June 2021 under 35 (PensionFundEnrolment.young_member), 2.3% for every member from June 2025; worker at least 1.2% of the minimum. Not modelled: the one-off 50 EUR on the first enrolment of a worker under 35 from 1 July 2025 and the enrolment fee the fund sets.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2017-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-metalcoop-previdenza-cooperativa"
+          }
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "dircoop",
+        "description": "DIRCOOP OPEN - Cassa di Assistenza Cooperativa, Art. 16 Sez. Quarta Tit. IV e Allegato 6",
+        "minimum_fixed_term_months": 5,
+        "excludes_probation": true,
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2017-10-01",
+                "valid_until": "2025-01-01",
+                "value": "156"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "180"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "215.4"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "243"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "270.6"
+              }
+            ]
+          }
+        },
+        "extra_months": false,
+        "solidarity_rate": "0.1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-242519-decoded.pdf",
+              "title": "Sezione quarta, Titolo IV, Art. 16 e Allegati 6 e 6-bis",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+              "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+            },
+            "page": "115, 167-168",
+            "section": "Art. 16 - Assistenza sanitaria integrativa; Allegato 6; Allegato 6 bis",
+            "quote": "Hanno diritto all’iscrizione al Fondo i lavoratori, non in prova, con contratto a tempo indeterminato compresi i lavoratori part-time, con contratto di apprendistato e con contratto a tempo determinato di durata non inferiore a 5 mesi [...] una contribuzione pari a 156 euro annui (suddivisi in 12 quote mensili da 13 euro l’una) a totale carico dell’azienda [...] con decorrenza dal 1° gennaio 2025, il contributo a totale carico azienda è stato definito in euro 180 annui [...] con decorrenza dal 1° gennaio 2026, detto contributo sarà pari a 215,4 euro annui a totale carico dell’azienda, comprensiva del premio LTC. - con decorrenza dal 1° gennaio 2027, detto contributo sarà pari a 243 euro annui a totale carico dell’azienda, comprensiva del premio LTC. - con decorrenza dal 1° gennaio 2028, detto contributo sarà pari a 270,6 euro annui a totale carico dell’azien- da, comprensiva del premio LTC."
+          },
+          "transformation": "Employer only, a twelfth a month on the twelve monthly payments: 13 EUR from October 2017, 15 from 2025, 17.95 from 2026, 20.25 from 2027, 22.55 from 2028; permanent, part-time, apprentices and fixed terms of at least five months, not in probation; INPS solidarity 10% on the employer share (L. 166/1991). The written waiver of the worker is stated by leaving the fund out of EmployerProfile.contractual_funds.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2017-10-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-metalcoop-dircoop"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2062,7 +2355,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "37d4e54878a8284d0e28913d7862b85b0d9adebbe7bbb7ad6313826dbe1c6512",
+    "source_hash": "6df95cc7f390cb85576171d8e3c6c4bc63c29db8079284cd86046418d39ef624",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2072,15 +2365,14 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario, prime due ore",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-11-01",
-                "value": 0.25,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
@@ -2088,71 +2380,214 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-metalmeccanica-cooperative-2024",
-                "title": "CCNL Metalmeccanica Cooperative (Legacooproduzione) 2024-2028",
-                "kind": "tabella_retributiva",
-                "url": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/"
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
               },
-              "section": "Art. straordinario — maggiorazione 25%"
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "a) Lavoro straordinario: - prime 2 ore 25% 25%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "code": "OT_DIURNO_EXTRA",
+          "description": "Straordinario, ore successive alle prime due",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-11-01",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "hour_threshold_per_day": 2,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "- ore successive 30% 30%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "shift_workers": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-metalmeccanica-cooperative-2024",
-                "title": "CCNL Metalmeccanica Cooperative (Legacooproduzione) 2024-2028",
-                "kind": "tabella_retributiva",
-                "url": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/"
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
               },
-              "section": "Art. straordinario — notturno 30%"
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "g) Straordinario notturno (prime 2 ore) 50% 40% Straordinario notturno (ore successive) 50% 45%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
             }
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "code": "OT_NOTTURNO_TURNI",
+          "description": "Straordinario notturno dei turnisti, prime due ore",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-11-01",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "g) Straordinario notturno (prime 2 ore) 50% 40%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_TURNI_EXTRA",
+          "description": "Straordinario notturno dei turnisti, ore successive",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "hour_threshold_per_day": 2,
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "Straordinario notturno (ore successive) 50% 45%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo (oltre le 8 ore)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.55"
               }
             ]
           },
@@ -2160,57 +2595,114 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-metalmeccanica-cooperative-2024",
-                "title": "CCNL Metalmeccanica Cooperative (Legacooproduzione) 2024-2028",
-                "kind": "tabella_retributiva",
-                "url": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/"
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
               },
-              "section": "Art. straordinario — festivo 30%"
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "e) Straordinario festivo (oltre le 8 ore) 55% 55%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario notturno festivo (oltre le 8 ore)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-11-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.75"
               }
             ]
           },
           "applies_to_kinds": [
             "night_holiday"
           ],
+          "shift_workers": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-metalmeccanica-cooperative-2024",
-                "title": "CCNL Metalmeccanica Cooperative (Legacooproduzione) 2024-2028",
-                "kind": "tabella_retributiva",
-                "url": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/"
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
               },
-              "section": "Art. straordinario — notturno festivo 50%"
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "l) Straordinario notturno festivo (oltre le 8 ore) 75% 65%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_TURNI",
+          "description": "Straordinario notturno festivo dei turnisti (oltre le 8 ore)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-242519",
+                "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "100",
+              "section": "Disciplina generale, Sezione terza, Art. 7 - Lavoro straordinario, notturno e festivo",
+              "quote": "l) Straordinario notturno festivo (oltre le 8 ore) 75% 65%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2025-07-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-metalcoop-overtime-bands"
             }
           }
         }

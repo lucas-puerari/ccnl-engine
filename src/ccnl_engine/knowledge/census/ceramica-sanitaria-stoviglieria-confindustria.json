@@ -1,5 +1,3387 @@
 {
   "schema_version": 1,
   "ccnl_id": "ceramica-sanitaria-stoviglieria-confindustria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_hours_premium_annual",
+      "institute": "annual_hours_premium",
+      "variant": "annual",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21 §30"
+      },
+      "discriminant": "annual",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_hours_premium",
+      "calculation": "annual_hours_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_hours_premium_ex_chimici",
+      "institute": "annual_hours_premium",
+      "variant": "ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 21"
+      },
+      "discriminant": "ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_hours_premium",
+      "calculation": "annual_hours_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_hours_premium_updated_2024",
+      "institute": "annual_hours_premium",
+      "variant": "updated_2024",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "Art. 21 amended 2024"
+      },
+      "discriminant": "updated_2024",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_hours_premium",
+      "calculation": "annual_hours_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_ex_chimici",
+      "institute": "annual_leave",
+      "variant": "ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 36"
+      },
+      "discriminant": "ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_impiegati",
+      "institute": "annual_leave",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 36"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_operai",
+      "institute": "annual_leave",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 36"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_part_time_vertical",
+      "institute": "annual_leave",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_vertical",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_force_majeure_interruptions",
+      "institute": "base_salary",
+      "variant": "force_majeure_interruptions",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 30"
+      },
+      "discriminant": "force_majeure_interruptions",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_forty_hour_week",
+      "institute": "base_salary",
+      "variant": "forty_hour_week",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21"
+      },
+      "discriminant": "forty_hour_week",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_forty_hour_week_ex_chimici",
+      "institute": "base_salary",
+      "variant": "forty_hour_week_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 21"
+      },
+      "discriminant": "forty_hour_week_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 63"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "base_salary_increases_2026_2027",
+      "institute": "base_salary",
+      "variant": "increases_2026_2027",
+      "source": {
+        "document_id": "tables-2024-07-22",
+        "section": "Tabella Ceramica Sanitaria p. 2"
+      },
+      "discriminant": "increases_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The resulting 2026/2027 pay schedules are present, but tranche deltas require an exact collected test."
+    },
+    {
+      "id": "base_salary_levels_2026",
+      "institute": "base_salary",
+      "variant": "levels_2026",
+      "source": {
+        "document_id": "tables-2024-07-22",
+        "section": "Tabella Ceramica Sanitaria p. 1"
+      },
+      "discriminant": "levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "base_salary_levels_2027",
+      "institute": "base_salary",
+      "variant": "levels_2027",
+      "source": {
+        "document_id": "tables-2024-07-22",
+        "section": "Tabella Ceramica Sanitaria p. 3"
+      },
+      "discriminant": "levels_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[A-day1-2400.50-414.61]"
+      ],
+      "remediation": "None; the quoted pay-table cell is asserted by the collected CCNL-specific case."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_sanitary_2020_increments",
+      "institute": "base_salary",
+      "variant": "sanitary_2020_increments",
+      "source": {
+        "document_id": "renewal-2020-11-26",
+        "section": "Art. 65 as amended 2020"
+      },
+      "discriminant": "sanitary_2020_increments",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_sanitary_2023_increments",
+      "institute": "base_salary",
+      "variant": "sanitary_2023_increments",
+      "source": {
+        "document_id": "renewal-2020-11-26",
+        "section": "Tabella C 2020"
+      },
+      "discriminant": "sanitary_2023_increments",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "base_salary_sanitary_2024_tranches",
+      "institute": "base_salary",
+      "variant": "sanitary_2024_tranches",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "Tabella C 2024"
+      },
+      "discriminant": "sanitary_2024_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "base_salary_sanitary_2026_2027_increments",
+      "institute": "base_salary",
+      "variant": "sanitary_2026_2027_increments",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "Art. 65 amended 2024"
+      },
+      "discriminant": "sanitary_2026_2027_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "base_salary_unpaid_hour_divisor",
+      "institute": "base_salary",
+      "variant": "unpaid_hour_divisor",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 66"
+      },
+      "discriminant": "unpaid_hour_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "base_salary_unpaid_hour_divisor_ex_chimici",
+      "institute": "base_salary",
+      "variant": "unpaid_hour_divisor_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 66"
+      },
+      "discriminant": "unpaid_hour_divisor_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "board_lodging_company_canteen",
+      "institute": "board_lodging",
+      "variant": "company_canteen",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 4"
+      },
+      "discriminant": "company_canteen",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "bonus_pdr_agency_worker_ex_chimici",
+      "institute": "bonus_pdr",
+      "variant": "agency_worker_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Parte IV"
+      },
+      "discriminant": "agency_worker_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 6"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "bonus_pdr_ex_chimici",
+      "institute": "bonus_pdr",
+      "variant": "ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 6"
+      },
+      "discriminant": "ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "bonus_pdr_small_company_ex_chimici",
+      "institute": "bonus_pdr",
+      "variant": "small_company_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 6"
+      },
+      "discriminant": "small_company_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "cash_handling_impiegati",
+      "institute": "cash_handling",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 60"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "equalisation_element_no_company_agreement",
+      "institute": "equalisation_element",
+      "variant": "no_company_agreement",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 6"
+      },
+      "discriminant": "no_company_agreement",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "fixed_allowance_former_shift_worker",
+      "institute": "fixed_allowance",
+      "variant": "former_shift_worker",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 23"
+      },
+      "discriminant": "former_shift_worker",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "fixed_allowance_higher_position",
+      "institute": "fixed_allowance",
+      "variant": "higher_position",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 29"
+      },
+      "discriminant": "higher_position",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "fixed_allowance_ipo_2026",
+      "institute": "fixed_allowance",
+      "variant": "ipo_2026",
+      "source": {
+        "document_id": "tables-2024-07-22",
+        "section": "Tabella Ceramica Sanitaria p. 1"
+      },
+      "discriminant": "ipo_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[D1-day3-1732.44-310.06]"
+      ],
+      "remediation": "None; the quoted pay-table cell is asserted by the collected CCNL-specific case."
+    },
+    {
+      "id": "fixed_allowance_ipo_2027",
+      "institute": "fixed_allowance",
+      "variant": "ipo_2027",
+      "source": {
+        "document_id": "tables-2024-07-22",
+        "section": "Tabella Ceramica Sanitaria p. 3"
+      },
+      "discriminant": "ipo_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "fixed_allowance_ipo_increases_2026_2027",
+      "institute": "fixed_allowance",
+      "variant": "ipo_increases_2026_2027",
+      "source": {
+        "document_id": "tables-2024-07-22",
+        "section": "Tabella Ceramica Sanitaria p. 2"
+      },
+      "discriminant": "ipo_increases_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels.*.fixed_allowances",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "fixed_allowance_quadri_ear",
+      "institute": "fixed_allowance",
+      "variant": "quadri_ear",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 65"
+      },
+      "discriminant": "quadri_ear",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "fixed_allowance_quadri_ear_ex_chimici",
+      "institute": "fixed_allowance",
+      "variant": "quadri_ear_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 65"
+      },
+      "discriminant": "quadri_ear_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 27"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "holiday_bonus_all",
+      "institute": "holiday_bonus",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 44"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.holiday_bonus",
+      "calculation": "src/ccnl_engine: holiday_bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]"
+      ],
+      "remediation": "Recheck the linked test against Art. 44 on renewal"
+    },
+    {
+      "id": "late_payment_interest",
+      "institute": "late_payment",
+      "variant": "interest",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 68"
+      },
+      "discriminant": "interest",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:late_payment",
+      "calculation": "late_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "marriage_leave_general",
+      "institute": "marriage_leave",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 40"
+      },
+      "discriminant": "general",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "maternity_leave_topup",
+      "institute": "maternity",
+      "variant": "leave_topup",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 39"
+      },
+      "discriminant": "leave_topup",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "night_work_clock_ex_chimici",
+      "institute": "night_work",
+      "variant": "clock_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 25"
+      },
+      "discriminant": "clock_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:night_work",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "night_work_operai",
+      "institute": "night_work",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 25 A"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rate differs from quoted common-cohort rate; correct the bundle/cohort selection and collect an exact test."
+    },
+    {
+      "id": "night_work_operai_ex_chimici",
+      "institute": "night_work",
+      "variant": "operai_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 25 A"
+      },
+      "discriminant": "operai_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
+    },
+    {
+      "id": "overtime_cycle_average",
+      "institute": "overtime",
+      "variant": "cycle_average",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21"
+      },
+      "discriminant": "cycle_average",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_cycle_average_ex_chimici",
+      "institute": "overtime",
+      "variant": "cycle_average_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 21"
+      },
+      "discriminant": "cycle_average_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 22"
+      },
+      "discriminant": "discontinuous",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_discontinuous_ex_chimici",
+      "institute": "overtime",
+      "variant": "discontinuous_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 22"
+      },
+      "discriminant": "discontinuous_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_impiegati",
+      "institute": "overtime",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 25 B"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "overtime_impiegati_ex_chimici",
+      "institute": "overtime",
+      "variant": "impiegati_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 25 B"
+      },
+      "discriminant": "impiegati_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
+    },
+    {
+      "id": "overtime_operai",
+      "institute": "overtime",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 25 A"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "overtime_operai_ex_chimici",
+      "institute": "overtime",
+      "variant": "operai_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 25 A"
+      },
+      "discriminant": "operai_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
+    },
+    {
+      "id": "overtime_part_time_flexible",
+      "institute": "overtime",
+      "variant": "part_time_flexible",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_flexible",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_part_time_supplementary",
+      "institute": "overtime",
+      "variant": "part_time_supplementary",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_supplementary",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_time_bank",
+      "institute": "overtime",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21"
+      },
+      "discriminant": "time_bank",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "overtime_time_bank_ex_chimici",
+      "institute": "overtime",
+      "variant": "time_bank_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 21"
+      },
+      "discriminant": "time_bank_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_break_continuous_furnace",
+      "institute": "paid_break",
+      "variant": "continuous_furnace",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21"
+      },
+      "discriminant": "continuous_furnace",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_break_continuous_furnace_ex_chimici",
+      "institute": "paid_break",
+      "variant": "continuous_furnace_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 21"
+      },
+      "discriminant": "continuous_furnace_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_break_shift",
+      "institute": "paid_break",
+      "variant": "shift",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21 §19"
+      },
+      "discriminant": "shift",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_break",
+      "calculation": "paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_birth",
+      "institute": "paid_leave",
+      "variant": "birth",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 39"
+      },
+      "discriminant": "birth",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_birth_father_2020",
+      "institute": "paid_leave",
+      "variant": "birth_father_2020",
+      "source": {
+        "document_id": "renewal-2020-11-26",
+        "section": "Art. 39 as amended 2020"
+      },
+      "discriminant": "birth_father_2020",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_family_disability",
+      "institute": "paid_leave",
+      "variant": "family_disability",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 32"
+      },
+      "discriminant": "family_disability",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_gender_violence_extra_two_months",
+      "institute": "paid_leave",
+      "variant": "gender_violence_extra_two_months",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "Capitolo I Parte I 2024"
+      },
+      "discriminant": "gender_violence_extra_two_months",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_marrow_donation",
+      "institute": "paid_leave",
+      "variant": "marrow_donation",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 32"
+      },
+      "discriminant": "marrow_donation",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_rlssa_2024",
+      "institute": "paid_leave",
+      "variant": "rlssa_2024",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "Art. 2 amended 2024"
+      },
+      "discriminant": "rlssa_2024",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_safety_meeting_ex_chimici",
+      "institute": "paid_leave",
+      "variant": "safety_meeting_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 2"
+      },
+      "discriminant": "safety_meeting_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_safety_representative",
+      "institute": "paid_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 2"
+      },
+      "discriminant": "safety_representative",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_safety_representative_ex_chimici",
+      "institute": "paid_leave",
+      "variant": "safety_representative_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 2"
+      },
+      "discriminant": "safety_representative_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_safety_training_ex_chimici",
+      "institute": "paid_leave",
+      "variant": "safety_training_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 2"
+      },
+      "discriminant": "safety_training_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_student_exam",
+      "institute": "paid_leave",
+      "variant": "student_exam",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 5"
+      },
+      "discriminant": "student_exam",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 5"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 15"
+      },
+      "discriminant": "union_assembly",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_union_officer",
+      "institute": "paid_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 14"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_union_officer_ex_chimici",
+      "institute": "paid_leave",
+      "variant": "union_officer_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 14"
+      },
+      "discriminant": "union_officer_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "paid_leave_union_representative",
+      "institute": "paid_leave",
+      "variant": "union_representative",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 12"
+      },
+      "discriminant": "union_representative",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "piecework_former_pieceworker",
+      "institute": "piecework",
+      "variant": "former_pieceworker",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 26"
+      },
+      "discriminant": "former_pieceworker",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "piecework_minor_training",
+      "institute": "piecework",
+      "variant": "minor_training",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 26"
+      },
+      "discriminant": "minor_training",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "piecework_operai_minimum",
+      "institute": "piecework",
+      "variant": "operai_minimum",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 26"
+      },
+      "discriminant": "operai_minimum",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "relocation_transfer",
+      "institute": "relocation",
+      "variant": "transfer",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 43"
+      },
+      "discriminant": "transfer",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:relocation",
+      "calculation": "relocation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "rest_reduction_continuous_cycle",
+      "institute": "rest_reduction",
+      "variant": "continuous_cycle",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 21 §20"
+      },
+      "discriminant": "continuous_cycle",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:rest_reduction",
+      "calculation": "rest_reduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "rest_reduction_day_worker",
+      "institute": "rest_reduction",
+      "variant": "day_worker",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 35"
+      },
+      "discriminant": "day_worker",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:rest_reduction",
+      "calculation": "rest_reduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "rest_reduction_ex_chimici",
+      "institute": "rest_reduction",
+      "variant": "ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 35"
+      },
+      "discriminant": "ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:rest_reduction",
+      "calculation": "rest_reduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "rest_reduction_shift_worker",
+      "institute": "rest_reduction",
+      "variant": "shift_worker",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 35"
+      },
+      "discriminant": "shift_worker",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:rest_reduction",
+      "calculation": "rest_reduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "seniority_apprentice_credit",
+      "institute": "seniority",
+      "variant": "apprentice_credit",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 §9"
+      },
+      "discriminant": "apprentice_credit",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "seniority_apprentice_credit_signed",
+      "institute": "seniority",
+      "variant": "apprentice_credit_signed",
+      "source": {
+        "document_id": "apprenticeship-2012-07-17",
+        "section": "Art. 7 §9"
+      },
+      "discriminant": "apprentice_credit_signed",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "seniority_general",
+      "institute": "seniority",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 46"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "shift_premium_two_shifts",
+      "institute": "shift_premium",
+      "variant": "two_shifts",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 25 C"
+      },
+      "discriminant": "two_shifts",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:shift_premium",
+      "calculation": "src/ccnl_engine: shift_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "shift_premium_two_shifts_ex_chimici",
+      "institute": "shift_premium",
+      "variant": "two_shifts_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 25 C"
+      },
+      "discriminant": "two_shifts_ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:shift_premium",
+      "calculation": "src/ccnl_engine: shift_premium",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "sickness_compensation",
+      "institute": "sickness",
+      "variant": "compensation",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 37"
+      },
+      "discriminant": "compensation",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 37"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "sickness_hospital_extension",
+      "institute": "sickness",
+      "variant": "hospital_extension",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 37"
+      },
+      "discriminant": "hospital_extension",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "sickness_part_time_comporto",
+      "institute": "sickness",
+      "variant": "part_time_comporto",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte V"
+      },
+      "discriminant": "part_time_comporto",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "sickness_salvavita_2024",
+      "institute": "sickness",
+      "variant": "salvavita_2024",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "Art. 37 amended 2024"
+      },
+      "discriminant": "salvavita_2024",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "sunday_holiday_coincident_sunday",
+      "institute": "sunday_holiday",
+      "variant": "coincident_sunday",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 34"
+      },
+      "discriminant": "coincident_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "sunday_holiday_coincident_sunday_ex_chimici",
+      "institute": "sunday_holiday",
+      "variant": "coincident_sunday_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 34"
+      },
+      "discriminant": "coincident_sunday_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays.holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
+    },
+    {
+      "id": "sunday_holiday_operai",
+      "institute": "sunday_holiday",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 25 A"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rate differs from quoted common-cohort rate; correct the bundle/cohort selection and collect an exact test."
+    },
+    {
+      "id": "sunday_holiday_operai_ex_chimici",
+      "institute": "sunday_holiday",
+      "variant": "operai_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 25 A"
+      },
+      "discriminant": "operai_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has general bands but does not select and verify the historical ex-chimici rate; add cohort-specific bands/selection and an exact collected test."
+    },
+    {
+      "id": "sunday_holiday_operai_shift_change",
+      "institute": "sunday_holiday",
+      "variant": "operai_shift_change",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 57"
+      },
+      "discriminant": "operai_shift_change",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:sunday_holiday",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "supplementary_healthcare_fasie_enrolled",
+      "institute": "supplementary_healthcare",
+      "variant": "fasie_enrolled",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte IX B"
+      },
+      "discriminant": "fasie_enrolled",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_healthcare",
+      "calculation": "supplementary_healthcare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "supplementary_pension_ex_chimici_2023_increase",
+      "institute": "supplementary_pension",
+      "variant": "ex_chimici_2023_increase",
+      "source": {
+        "document_id": "renewal-2020-11-26",
+        "section": "TEC 2020"
+      },
+      "discriminant": "ex_chimici_2023_increase",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "supplementary_pension_ex_chimici_2027",
+      "institute": "supplementary_pension",
+      "variant": "ex_chimici_2027",
+      "source": {
+        "document_id": "renewal-2024-07-22",
+        "section": "TEC 2024"
+      },
+      "discriminant": "ex_chimici_2027",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "supplementary_pension_ex_chimici_foncer",
+      "institute": "supplementary_pension",
+      "variant": "ex_chimici_foncer",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Parte IX"
+      },
+      "discriminant": "ex_chimici_foncer",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "supplementary_pension_foncer_enrolled",
+      "institute": "supplementary_pension",
+      "variant": "foncer_enrolled",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Parte IX A"
+      },
+      "discriminant": "foncer_enrolled",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 52"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_impiegati",
+      "institute": "termination_notice",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 49 b"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle notice bands originate from ex-chimici; compare common-cohort notice, implement cohort selection, and collect an exact test."
+    },
+    {
+      "id": "termination_notice_impiegati_ex_chimici",
+      "institute": "termination_notice",
+      "variant": "impiegati_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 49 c"
+      },
+      "discriminant": "impiegati_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 49 a"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_operai_ex_chimici",
+      "institute": "termination_notice",
+      "variant": "operai_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 49 a"
+      },
+      "discriminant": "operai_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "termination_notice_quadri_change_of_ownership",
+      "institute": "termination_notice",
+      "variant": "quadri_change_of_ownership",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 61"
+      },
+      "discriminant": "quadri_change_of_ownership",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "termination_notice_qualifica_speciale_ex_chimici",
+      "institute": "termination_notice",
+      "variant": "qualifica_speciale_ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 49 b"
+      },
+      "discriminant": "qualifica_speciale_ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "termination_tfr_advances",
+      "institute": "termination_tfr",
+      "variant": "advances",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 67"
+      },
+      "discriminant": "advances",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 67"
+      },
+      "discriminant": "included_elements",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "termination_tfr_variable_company_bonus_excluded",
+      "institute": "termination_tfr",
+      "variant": "variable_company_bonus_excluded",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Protocollo 18 novembre 2011 §9"
+      },
+      "discriminant": "variable_company_bonus_excluded",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "thirteenth_month_general",
+      "institute": "thirteenth_month",
+      "variant": "general",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 45"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.additional_months.periods",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "transport_allowance_remote_site",
+      "institute": "transport_allowance",
+      "variant": "remote_site",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 55"
+      },
+      "discriminant": "remote_site",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:transport_allowance",
+      "calculation": "transport_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "travel_allowance_ex_chimici",
+      "institute": "travel_allowance",
+      "variant": "ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 42"
+      },
+      "discriminant": "ex_chimici",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "travel_allowance_impiegati",
+      "institute": "travel_allowance",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 42"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.travel_allowance.by_category.impiegato",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "travel_allowance_operai",
+      "institute": "travel_allowance",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 42"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.travel_allowance.daily_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 18"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "wage_base_retribuzione_di_fatto",
+      "institute": "wage_base",
+      "variant": "retribuzione_di_fatto",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 64"
+      },
+      "discriminant": "retribuzione_di_fatto",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:wage_base",
+      "calculation": "wage_base",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_95_pct",
+      "institute": "worker_category",
+      "variant": "apprentice_95_pct",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 §8"
+      },
+      "discriminant": "apprentice_95_pct",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#apprenticeship[0].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "worker_category_apprentice_95_pct_signed",
+      "institute": "worker_category",
+      "variant": "apprentice_95_pct_signed",
+      "source": {
+        "document_id": "apprenticeship-2012-07-17",
+        "section": "Art. 7 §8"
+      },
+      "discriminant": "apprentice_95_pct_signed",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#apprenticeship[0].periods",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "No collected exact test for this CCNL and clause."
+    },
+    {
+      "id": "worker_category_apprentice_profile_accountant_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_accountant_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_accountant_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_accounting_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_accounting_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_accounting_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_accounting_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_accounting_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_accounting_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_admin_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_admin_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_admin_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_admin_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_admin_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_admin_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_assistant_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_assistant_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_assistant_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_auto_plant_operator_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_auto_plant_operator_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_auto_plant_operator_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_ceramic_technology_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_ceramic_technology_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_ceramic_technology_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_commercial_assistant_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_commercial_assistant_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_commercial_assistant_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_commercial_clerk_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_commercial_clerk_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_commercial_clerk_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_complex_plant_operator_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_complex_plant_operator_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_complex_plant_operator_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_complex_plant_supervisor_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_complex_plant_supervisor_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_complex_plant_supervisor_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_customer_care_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_customer_care_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_customer_care_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_department_specialist_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_department_specialist_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_department_specialist_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_driver_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_driver_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_driver_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_electrician_maint_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_electrician_maint_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_electrician_maint_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_electronic_maint_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_electronic_maint_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_electronic_maint_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_fast_kiln_specialist_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_fast_kiln_specialist_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_fast_kiln_specialist_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_guard_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_guard_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_guard_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_hr_clerk_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_hr_clerk_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_hr_clerk_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_hr_coordinator_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_hr_coordinator_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_hr_coordinator_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_hr_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_hr_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_hr_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_it_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_it_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_it_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_laboratory_analyst_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_laboratory_analyst_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_laboratory_analyst_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_laboratory_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_laboratory_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_laboratory_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_laboratory_technician_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_laboratory_technician_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_laboratory_technician_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_logistics_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_logistics_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_logistics_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_maintenance_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_maintenance_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_maintenance_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_maintenance_operator_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_maintenance_operator_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_maintenance_operator_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_maintenance_team_leader_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_maintenance_team_leader_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_maintenance_team_leader_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_maintenance_technician_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_maintenance_technician_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_maintenance_technician_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_marketing_clerk_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_marketing_clerk_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_marketing_clerk_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_mechanical_shop_coordinator_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_mechanical_shop_coordinator_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_mechanical_shop_coordinator_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_modeller_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_modeller_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_modeller_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_multipurpose_maint_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_multipurpose_maint_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_multipurpose_maint_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_nurse_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_nurse_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_nurse_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_packing_inspector_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_packing_inspector_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_packing_inspector_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_plant_designer_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_plant_designer_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_plant_designer_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_plant_maintenance_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_plant_maintenance_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_plant_maintenance_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_procurement_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_procurement_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_procurement_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_product_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_product_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_product_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_product_researcher_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_product_researcher_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_product_researcher_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_production_coordinator_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_production_coordinator_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_production_coordinator_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_production_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_production_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_production_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_production_worker_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_production_worker_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_production_worker_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_programmer_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_programmer_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_programmer_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_programmer_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_programmer_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Allegato apprendistato"
+      },
+      "discriminant": "apprentice_profile_programmer_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_quality_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_quality_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_quality_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_receptionist_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_receptionist_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_receptionist_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_research_coordinator_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_research_coordinator_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_research_coordinator_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_safety_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_safety_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_safety_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_safety_officer_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_safety_officer_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_safety_officer_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sales_inspector_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sales_inspector_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sales_inspector_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sales_specialist_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sales_specialist_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sales_specialist_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_caster_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_caster_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_caster_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_caster_finisher_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_caster_finisher_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_caster_finisher_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_goods_inspector_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_goods_inspector_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_goods_inspector_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_kiln_loader_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_kiln_loader_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_kiln_loader_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_kiln_operator_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_kiln_operator_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_kiln_operator_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_mould_caster_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_mould_caster_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_mould_caster_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_mould_maker_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_mould_maker_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_mould_maker_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_moulding_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_moulding_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_moulding_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_multi_operator_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_multi_operator_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_multi_operator_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_plant_operator_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_plant_operator_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_plant_operator_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_plant_operator_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_plant_operator_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_plant_operator_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_repairer_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_repairer_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_repairer_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_sanitary_spray_glazer_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_sanitary_spray_glazer_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_sanitary_spray_glazer_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_semi_finished_inspector_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_semi_finished_inspector_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_semi_finished_inspector_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_services_manager_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_services_manager_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_services_manager_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_shipping_clerk_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_shipping_clerk_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_shipping_clerk_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_caster_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_caster_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_caster_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_decorator_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_decorator_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_decorator_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_finisher_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_finisher_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_finisher_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_glazer_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_glazer_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_glazer_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_multi_decorator_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_multi_decorator_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_multi_decorator_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_packer_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_packer_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_packer_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_tableware_shaper_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_tableware_shaper_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_tableware_shaper_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_team_leader_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_team_leader_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_team_leader_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_technical_department_head_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_technical_department_head_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_technical_department_head_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_technical_designer_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_technical_designer_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_technical_designer_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_technical_office_coord_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_technical_office_coord_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_technical_office_coord_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_technical_sales_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_technical_sales_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_technical_sales_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_test_specialist_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_test_specialist_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_test_specialist_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_time_methods_analyst_b",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_time_methods_analyst_b",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_time_methods_analyst_b",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_truck_driver_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_truck_driver_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_truck_driver_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_warehouse_coordinator_c",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_warehouse_coordinator_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_warehouse_coordinator_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_warehouse_operator_e",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_warehouse_operator_e",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_warehouse_operator_e",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_apprentice_profile_warehouse_worker_d",
+      "institute": "worker_category",
+      "variant": "apprentice_profile_warehouse_worker_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 7 annex"
+      },
+      "discriminant": "apprentice_profile_warehouse_worker_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_classification",
+      "institute": "worker_category",
+      "variant": "classification",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 62"
+      },
+      "discriminant": "classification",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_domestico_b_c",
+      "institute": "worker_category",
+      "variant": "domestico_b_c",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "domestico_b_c",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_domestico_c2_c3",
+      "institute": "worker_category",
+      "variant": "domestico_c2_c3",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "domestico_c2_c3",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_domestico_d",
+      "institute": "worker_category",
+      "variant": "domestico_d",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "domestico_d",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_domestico_d3_e1",
+      "institute": "worker_category",
+      "variant": "domestico_d3_e1",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "domestico_d3_e1",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_domestico_e2_e3",
+      "institute": "worker_category",
+      "variant": "domestico_e2_e3",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "domestico_e2_e3",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_domestico_f",
+      "institute": "worker_category",
+      "variant": "domestico_f",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "domestico_f",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_ex_chimici",
+      "institute": "worker_category",
+      "variant": "ex_chimici",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "ex_chimici",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_graduates",
+      "institute": "worker_category",
+      "variant": "graduates",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 47"
+      },
+      "discriminant": "graduates",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_sanitaria_a_b_c1",
+      "institute": "worker_category",
+      "variant": "sanitaria_a_b_c1",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "sanitaria_a_b_c1",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "worker_category_sanitaria_c2_c3",
+      "institute": "worker_category",
+      "variant": "sanitaria_c2_c3",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "sanitaria_c2_c3",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_sanitaria_d1_d2",
+      "institute": "worker_category",
+      "variant": "sanitaria_d1_d2",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "sanitaria_d1_d2",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_sanitaria_d3_e1",
+      "institute": "worker_category",
+      "variant": "sanitaria_d3_e1",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "sanitaria_d3_e1",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "worker_category_sanitaria_e2_e3_f",
+      "institute": "worker_category",
+      "variant": "sanitaria_e2_e3_f",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Capitolo VII Art. 62"
+      },
+      "discriminant": "sanitaria_e2_e3_f",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#levels",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only level codes are modeled; occupation/profile-specific classification or cohort selection requires additional mapping and an exact test."
+    },
+    {
+      "id": "workplace_injury_advance",
+      "institute": "workplace_injury",
+      "variant": "advance",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 38"
+      },
+      "discriminant": "advance",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    },
+    {
+      "id": "workplace_injury_compensation",
+      "institute": "workplace_injury",
+      "variant": "compensation",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "Art. 38"
+      },
+      "discriminant": "compensation",
+      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+    }
+  ]
 }

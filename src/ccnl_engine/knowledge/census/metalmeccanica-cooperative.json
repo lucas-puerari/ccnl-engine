@@ -743,11 +743,14 @@
         "section": "Art. 13"
       },
       "discriminant": "base_500",
-      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.equalisation_elements[elemento_perequativo_2026]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/base_500 from Art. 13 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[example-130]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[no-differential]"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal."
     },
     {
       "id": "equalisation_element_differenziale_650_850",
@@ -758,11 +761,14 @@
         "section": "Art. 13"
       },
       "discriminant": "differenziale_650_850",
-      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.equalisation_elements[elemento_perequativo_2026]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/differenziale_650_850 from Art. 13 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_from_650_to_850_it_pays_850_less_the_differential[example-700]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_from_650_to_850_it_pays_850_less_the_differential[from-850]"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal."
     },
     {
       "id": "equalisation_element_differenziale_fino_650",
@@ -773,11 +779,14 @@
         "section": "Art. 13"
       },
       "discriminant": "differenziale_fino_650",
-      "rule": "ccnl/metalmeccanica-cooperative:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.equalisation_elements[elemento_perequativo_2026]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/differenziale_fino_650 from Art. 13 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[example-300]",
+        "tests/knowledge/ccnl_engine/compensation/test_metalcoop_equalisation_text.py::test_up_to_650_the_element_is_at_least_200[example-325]"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal."
     },
     {
       "id": "family_leave_lutto_infermita_3_giorni",
@@ -923,11 +932,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "azienda_2026_215_4",
-      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.health_funds[dircoop]",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/azienda_2026_215_4 from Allegato 6 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_dircoop_text.py::test_dircoop_posts_a_twelfth_of_the_year[2026-215-40]"
+      ],
+      "remediation": "Recheck Allegato 6 at the next renewal."
     },
     {
       "id": "health_fund_azienda_2027_243",
@@ -938,11 +949,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "azienda_2027_243",
-      "rule": "ccnl/metalmeccanica-cooperative:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.health_funds[dircoop]",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/azienda_2027_243 from Allegato 6 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_dircoop_text.py::test_dircoop_posts_a_twelfth_of_the_year[2027-243]"
+      ],
+      "remediation": "Recheck Allegato 6 at the next renewal."
     },
     {
       "id": "health_fund_somministrati_termine_5",
@@ -1208,11 +1221,13 @@
         "section": "Art. 7"
       },
       "discriminant": "prime_2_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "25% weekday overtime is stored without the two-hour boundary; encode the threshold and collect an exact CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metalcoop_overtime_text.py::test_two_hours_of_each_kind[day-25]"
+      ],
+      "remediation": "Recheck art. 7 at the next renewal."
     },
     {
       "id": "overtime_sabato_oltre_2_50",
@@ -1628,11 +1643,14 @@
         "section": "Art. 15"
       },
       "discriminant": "azienda_2_3",
-      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.employer_funds[PREVIDENZA_COOPERATIVA]",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/azienda_2_3 from Art. 15 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[july-2026]",
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[march-2026]"
+      ],
+      "remediation": "Recheck art. 15 at the next renewal."
     },
     {
       "id": "pension_fund_lavoratore_1_2",
@@ -1643,11 +1661,14 @@
         "section": "Art. 15"
       },
       "discriminant": "lavoratore_1_2",
-      "rule": "ccnl/metalmeccanica-cooperative:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.employer_funds[PREVIDENZA_COOPERATIVA]",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/lavoratore_1_2 from Art. 15 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[july-2026]",
+        "tests/knowledge/ccnl_engine/fund/test_metalcoop_pension_fund_text.py::test_previdenza_cooperativa_on_the_minimum[march-2026]"
+      ],
+      "remediation": "Recheck art. 15 at the next renewal."
     },
     {
       "id": "pension_fund_under_35_50",
