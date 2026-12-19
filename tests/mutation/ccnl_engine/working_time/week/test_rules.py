@@ -135,3 +135,41 @@ def test_week_divisors_without_the_ccnl_week_are_accepted() -> None:
     """A divisor for every week but 42: no week of the CCNL divisor."""
     supplements = TimeSupplements(week_divisors=(_divisor(42),))
     assert supplements.hourly_divisor_weekly_hours is None
+
+
+def _level(ccnl: CCNL, code: str) -> tuple[Decimal, dict[str, Decimal]]:
+    (level,) = (lv for lv in ccnl.levels if lv.code == code)
+    return level.base_salary.value_at(_DAY), {
+        a.code: a.monthly.value_at(_DAY) for a in level.fixed_allowances
+    }
+
+
+def test_a_pay_share_scales_the_hourly_base_of_every_level() -> None:
+    """Laterizi at 50 hours: minimo and contingenza x 1.25, EDR kept."""
+    ccnl = load_ccnl("laterizi-industria-f021")
+    longer = with_week_divisor(ccnl, WeeklyHours(Decimal(50)))
+
+    assert longer.parameters.hourly_divisor.value_at(_DAY) == Decimal("217.5")
+    assert _level(longer, "D") == (
+        Decimal("1723.90"),
+        {"CONTINGENZA": Decimal("644.99"), "EDR": Decimal("10.33")},
+    )
+    assert _level(longer, "A")[0] == Decimal("2525.48")
+    assert _level(ccnl, "D")[0] == Decimal("1379.12")
+
+
+def test_a_week_without_a_pay_share_keeps_the_levels() -> None:
+    """Commercio at 45 hours: divisor 195, the same levels."""
+    ccnl = _ccnl()
+    assert with_week_divisor(ccnl, WeeklyHours(Decimal(45))).levels == ccnl.levels
+
+
+@pytest.mark.parametrize("share", [Decimal(1), Decimal("2.01")])
+def test_a_pay_share_is_above_one_and_at_most_two(share: Decimal) -> None:
+    """A share of the pay of a longer week: (1, 2]."""
+    rules = load_ccnl("laterizi-industria-f021").work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    week = rules.time_supplements.week_divisors[-1]
+    with pytest.raises(ValidationError):
+        WeekDivisor.model_validate({**week.model_dump(), "pay_share": share})

@@ -7,10 +7,13 @@ cui durata normale di lavoro è di 40 ore settimanali; 182, [...] di 42 ore;
 che di fatto", is then the monthly pay over the divisor of the worker's
 normal week: :func:`with_week_divisor` swaps it into the CCNL of the run,
 so the overtime, the supplements, the permits and the absences read the
-same divisor.  A level with a divisor of its own (Edilizia ANCE art. 11: the
-operai discontinui of the art. 6 tables b) and c), "1/208 dell'ex indennità di
-contingenza mensile") takes the place of the CCNL divisor in the same way
-(:func:`with_level_divisor`).
+same divisor; a week with a ``pay_share`` also pays the minimo and the
+allowances of the hourly base in that share (Laterizi art. 68), so the
+hourly quota stays the CCNL's and the 13th, the ferie and the holidays read
+the pay of the worker's own week.  A level with a divisor of its own
+(Edilizia ANCE art. 11: the operai discontinui of the art. 6 tables b)
+and c), "1/208 dell'ex indennità di contingenza mensile") takes the place
+of the CCNL divisor in the same way (:func:`with_level_divisor`).
 
 A CCNL may also set the daily divisor by the working days of the full-time
 week (Pulizia artigianato art. 34: 22 "nel caso di settimana corta", 26
@@ -25,9 +28,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Protocol
 
 from ccnl_engine.leave.permit.models import PermitHours
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.agreement.facade import CCNL, CCNLWorkRules
+    from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.leave.models import LeaveRules, WeekDaysLeave
@@ -85,10 +93,49 @@ def with_week_divisor(
     supplements = supplements.model_copy(
         update={"hourly_divisor_weekly_hours": week.weekly_hours}
     )
+    excluded = frozenset(supplements.hourly_base_excluded)
+    share = week.pay_share
     return ccnl.model_copy(
         update={
             "parameters": params.model_copy(update={"hourly_divisor": divisor}),
             "work_rules": rules.model_copy(update={"time_supplements": supplements}),
+            "levels": ccnl.levels
+            if share is None
+            else tuple(_long_week(level, share, excluded) for level in ccnl.levels),
+        }
+    )
+
+
+def _scaled(series: TimeSeries, share: Decimal) -> TimeSeries:
+    """Return ``series`` with every value times ``share``.
+
+    Returns:
+        The series, each value rounded to the cent.
+    """
+    periods = tuple(
+        p if p.value is None else p.model_copy(update={"value": money(p.value * share)})
+        for p in series.periods
+    )
+    return series.model_copy(update={"periods": periods})
+
+
+def _long_week(level: Level, share: Decimal, excluded: frozenset[str]) -> Level:
+    """Return ``level`` paid ``share`` of its minimo and hourly-base allowances.
+
+    Returns:
+        The level whose base salary and fixed allowances, but those the
+        hourly base leaves out, are times ``share``.
+    """
+    allowances = tuple(
+        a
+        if a.code in excluded
+        else a.model_copy(update={"monthly": _scaled(a.monthly, share)})
+        for a in level.fixed_allowances
+    )
+    return level.model_copy(
+        update={
+            "base_salary": _scaled(level.base_salary, share),
+            "fixed_allowances": allowances,
         }
     )
 
