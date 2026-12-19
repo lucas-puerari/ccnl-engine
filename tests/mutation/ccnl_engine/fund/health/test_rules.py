@@ -49,6 +49,7 @@ def _ctx(
                     date(2026, 1, 15), ends, probation_until=probation
                 ),
                 weekly_hours=None if hours is None else WeeklyHours(Decimal(hours)),
+                fund_opt_ins=None,
             ),
             contract=SimpleNamespace(tctx=SimpleNamespace(competence=competence)),
         ),

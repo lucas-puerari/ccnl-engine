@@ -209,6 +209,17 @@
       "description": "Indennità per lavori speciali disagiati degli operai edili (CCNL edilizia industria art. 20): ore dichiarate x elementi orari dell'art. 24 punto 3 x la percentuale maggiore delle condizioni concomitanti, più pioggia o neve"
     },
     {
+      "feature": "paid_training",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Ore di formazione fuori dal turno retribuite e non computate nell'orario di lavoro (apprendistato Turismo e Pubblici esercizi)"
+    },
+    {
       "feature": "termination_notice",
       "layer": "work_rules",
       "implementation": "native",

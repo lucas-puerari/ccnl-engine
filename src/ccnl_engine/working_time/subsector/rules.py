@@ -270,8 +270,13 @@ def _own_work_rules(
 
     Returns:
         ``work`` with the sickness, Sunday-holiday, trasferta, time-supplement,
-        notice, standby and ``absence`` rules of ``rules`` that are set.
+        notice, standby and ``absence`` rules of ``rules`` that are set, and
+        the leave rules with the flexibility of the sub-sector.
     """
+    leave = work.leave_rules
+    flex = rules.leave_flexibility
+    if flex is not None and leave is not None:
+        leave = leave.model_copy(update={"flexibility": flex})
     own = {
         "sickness_rules": rules.sickness_rules,
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
@@ -281,5 +286,6 @@ def _own_work_rules(
         "notice": rules.notice,
         "standby_rules": rules.standby_rules,
         "absence_rules": absence,
+        "leave_rules": None if flex is None else leave,
     }
     return work.model_copy(update={k: v for k, v in own.items() if v is not None})
