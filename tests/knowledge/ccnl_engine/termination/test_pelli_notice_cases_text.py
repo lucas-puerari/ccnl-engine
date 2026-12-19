@@ -14,6 +14,11 @@ Definitive text of 22 December 2023:
   the notice of arts. 81, 89 and 98, "Per i lavoratori con qualifica di
   operaio è confermato il preavviso di una settimana lavorativa": 7 days
   for an operaio, 22 for an impiegato of level 4;
+- art. 51 (PDF pp. 84-86): "Il lavoratore che non accetti il trasferimento
+  avrà diritto al preavviso, o alla relativa indennità sostitutiva", but the
+  impiegato of level 6 or 5 whose hiring reserved the transfer, who "non
+  avrà diritto, in caso di licenziamento, né al preavviso né alla relativa
+  indennità sostitutiva": a dismissal without just cause, or with it;
 - Allegato VIII with D.Lgs. 151/2001 art. 55: the mother who resigns in the
   protected period is paid the notice of a dismissal, two months and a half
   for an impiegato of level 4 over ten years (art. 98), from 16 March to
@@ -67,6 +72,8 @@ def _run(
     probation: date | None = None,
     case: NaspiCase | None = None,
     category: WorkerCategory = WorkerCategory.IMPIEGATO,
+    level: str = "4",
+    just_cause: bool = False,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -74,14 +81,14 @@ def _run(
             payment_date=date(2026, 3, 27),
             employment=Employment(
                 ccnl_id="pelli-cuoio-industria-assopellettieri",
-                level_code="4",
+                level_code=level,
                 category=category,
                 contract_type=contract,
                 employment_period=EmploymentPeriod(
                     hired,
                     _ACT,
                     cause,
-                    None if case else False,
+                    None if case else just_cause,
                     probation_until=probation,
                     naspi_case=case,
                 ),
@@ -163,3 +170,26 @@ def test_a_fixed_term_resigned_early_owes_the_notice(
 
     owed = _notice(result)["notice_withheld_from_worker"]
     assert owed["unworked_days"] == days
+
+
+@pytest.mark.parametrize(
+    ("level", "reserved", "reason"),
+    [
+        ("4", False, "notice_indemnity_due"),
+        ("6", True, "notice_not_owed"),
+    ],
+    ids=["refused-transfer", "reserved-at-hiring"],
+)
+def test_a_refused_transfer_is_a_dismissal(
+    level: str, *, reserved: bool, reason: str
+) -> None:
+    """Art. 51: the notice of a dismissal, none when the hiring reserved it."""
+    result = _run(
+        Permanent(),
+        date(2014, 1, 1),
+        TerminationCause.DISMISSAL,
+        level=level,
+        just_cause=reserved,
+    )
+
+    assert reason in _notice(result)

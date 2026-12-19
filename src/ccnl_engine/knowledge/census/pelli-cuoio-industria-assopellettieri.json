@@ -2374,11 +2374,14 @@
         "section": "Art. 51"
       },
       "discriminant": "refused_transfer",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[refused-transfer]",
+        "tests/knowledge/ccnl_engine/termination/test_pelli_notice_cases_text.py::test_a_refused_transfer_is_a_dismissal[reserved-at-hiring]"
+      ],
+      "remediation": "Art. 51: the caller states a refused transfer as a dismissal (EmploymentPeriod.ended_by), with just cause for an impiegato of level 6 or 5 whose hiring reserved the transfer and no force majeure; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_advance_two_times_large_employer",
