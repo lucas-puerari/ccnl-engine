@@ -311,11 +311,14 @@
         "section": "Aumento retributivo"
       },
       "discriminant": "increase_5",
-      "rule": "ccnl/agenzie-marittime-i481:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 5/month increment from fourth quarter 2024, in addition to prior EUR 21/month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_the_amount_by_date[before-the-renewal]",
+        "tests/knowledge/ccnl_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_the_amount_by_date[fourth-quarter-2024]"
+      ],
+      "remediation": "Recheck the Cassa Mutua amount at the next renewal."
     },
     {
       "id": "health_fund_monthly_26",
@@ -326,11 +329,13 @@
         "section": "Aumento retributivo, Cassa mutua"
       },
       "discriminant": "monthly_26",
-      "rule": "ccnl/agenzie-marittime-i481:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 26/month employer health fund: EUR 21 prior + EUR 5 from Q4 2024."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_agenzie_marittime_cassa_mutua_text.py::test_twenty_six_euro_a_month_in_2026"
+      ],
+      "remediation": "Recheck the Cassa Mutua amount at the next renewal."
     },
     {
       "id": "loyalty_bonus_twenty_five_years",

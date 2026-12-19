@@ -380,6 +380,31 @@
         "findings": [
           "The rule was derived from another copy; checked on the signed text: 1/22 on a Sunday, a Saturday or another holiday, nothing on the compensatory rest day. 4 October, a national holiday from 2026, was missing although art. 17 takes in every variation set by the authority."
         ]
+      },
+      {
+        "id": "2026-12-20-ai-agenzie-marittime-cassa-mutua",
+        "date": "2026-12-20",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 42 bis of the CCNL of 30 July 2021 (p. 42) and the renewal of 13 September 2024 (p. 11), the Cassa Mutua contribution.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ipotesi_accordo_ccnl_13_settembre_2024.pdf",
+            "sha256": "03189a99a516bbe1470e9489661f6f9f286564399fd9d2b3428cefc8b4c072b2"
+          }
+        ],
+        "findings": [
+          "The bundle had no Cassa Mutua: 21 euro a month from 2014 and 26 from October 2024, with the 10% solidarity contribution. The 2024 welfare (60 a year, 150 in January 2025 and 2026) is paid on a welfare platform or as ticket compliments: not a pay item."
+        ]
       }
     ]
   },
@@ -536,7 +561,72 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "cassa_mutua",
+        "description": "Cassa Mutua / assistenza sanitaria integrativa (art. 42 bis)",
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2009-07-01",
+                "valid_until": "2012-01-01",
+                "value": "14"
+              },
+              {
+                "valid_from": "2012-01-01",
+                "valid_until": "2013-01-01",
+                "value": "17"
+              },
+              {
+                "valid_from": "2013-01-01",
+                "valid_until": "2014-01-01",
+                "value": "19"
+              },
+              {
+                "valid_from": "2014-01-01",
+                "valid_until": "2024-10-01",
+                "value": "21"
+              },
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "26"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-marittime-2021",
+              "title": "CCNL Agenzie marittime e aeree, 30 luglio 2021",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+              "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+            },
+            "page": "42",
+            "section": "Art. 42 bis - Cassa Mutua / Assistenza sanitaria integrativa",
+            "quote": "il costo economico viene determinato in € 168,00 all’anno per lavoratore (oltre al contributo di solidarietà 10%) da pagarsi mensilmente (€ 14,00 * 12 mesi) a decorrere dal 1° luglio 2009. [...] a far data dal 1 gennaio 2012 aumento di 3 (tre) euro; a far data dal 1 gennaio 2013 aumento di 2 (due) euro; a far data dal 1 gennaio 2014 aumento di 2 (due) euro."
+          },
+          "transformation": "14 euro a month from 1 July 2009, 17 from 2012, 19 from 2013, 21 from 2014; the renewal of 13 September 2024 (p. 11: 'Con decorrenza dal 4° trimestre 2024 l'importo versato a favore della cassa mutua viene aumentato di €. 5 mensili') makes it 26 from 1 October 2024. Employer only, with the 10% INPS solidarity contribution.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-20T01:00:00Z",
+            "effective_from": "2009-07-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-20T01:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-20-ai-agenzie-marittime-cassa-mutua"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -1504,7 +1594,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "f61cc08411f9f103e87eb2c93597a8bd1197d1df22d0491fb137ecf7c915b439",
+    "source_hash": "85c4d965e6ea204115ec636c04077d326c0aea814b7c98750b2000aecff1aa96",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
