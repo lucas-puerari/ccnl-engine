@@ -3861,7 +3861,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c7c9e9fa93638f8e90fe3afb7830e233380be18f0f16449f4b97116509e81509",
+      "source_hash": "03cf317d48641d55886a6daadfe01b27807a688f349de5efabc28dc58917ae94",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/lapidei-industria.json.gz",
