@@ -1,5 +1,1935 @@
 {
   "schema_version": 1,
   "ccnl_id": "scuole-private-laiche-aninsei",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_accrual_partial",
+      "institute": "annual_leave",
+      "variant": "accrual_partial",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 39"
+      },
+      "discriminant": "accrual_partial",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/accrual_partial covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "annual_leave_fixed_term",
+      "institute": "annual_leave",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 8.11"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/fixed_term covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 16.a"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/part_time covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "annual_leave_probation",
+      "institute": "annual_leave",
+      "variant": "probation",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 15"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/probation covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "annual_leave_thirty_days",
+      "institute": "annual_leave",
+      "variant": "thirty_days",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 39"
+      },
+      "discriminant": "thirty_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for annual_leave/thirty_days covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "apprenticeship_year_1",
+      "institute": "apprenticeship",
+      "variant": "year_1",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 9.7"
+      },
+      "discriminant": "year_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for apprenticeship/year_1 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "apprenticeship_year_2",
+      "institute": "apprenticeship",
+      "variant": "year_2",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 9.7"
+      },
+      "discriminant": "year_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for apprenticeship/year_2 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "apprenticeship_year_3",
+      "institute": "apprenticeship",
+      "variant": "year_3",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 9.7"
+      },
+      "discriminant": "year_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for apprenticeship/year_3 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "base_salary_conglobated_contingency",
+      "institute": "base_salary",
+      "variant": "conglobated_contingency",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 23"
+      },
+      "discriminant": "conglobated_contingency",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/conglobated_contingency covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 27"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/daily_divisor covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "base_salary_downgraded_level",
+      "institute": "base_salary",
+      "variant": "downgraded_level",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 63"
+      },
+      "discriminant": "downgraded_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The referenced bundle field does not encode the base_salary/downgraded_level variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 6"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The referenced bundle field does not encode the base_salary/higher_duties variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_hourly_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_divisors",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 27"
+      },
+      "discriminant": "hourly_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only the 38-hour divisor 165 is present; implement schedule selection for printed 156, 147, 139, 104 and 78 (and resolve the unprinted 21-hour divisor), then test every schedule for this CCNL."
+    },
+    {
+      "id": "base_salary_levels_2026",
+      "institute": "base_salary",
+      "variant": "levels_2026",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 22"
+      },
+      "discriminant": "levels_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadScuolePrivatelaicheAninsei::test_scuole_private_laiche_aninsei_level4_salary_2026"
+      ],
+      "remediation": "Collected test covers only level IV (€1,491.38); add CCNL-specific 2026 payroll tests covering all other levels and full selection."
+    },
+    {
+      "id": "base_salary_levels_2027",
+      "institute": "base_salary",
+      "variant": "levels_2027",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 22"
+      },
+      "discriminant": "levels_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/levels_2027 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "base_salary_mixed_areas",
+      "institute": "base_salary",
+      "variant": "mixed_areas",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 7"
+      },
+      "discriminant": "mixed_areas",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The referenced bundle field does not encode the base_salary/mixed_areas variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_mixed_ata",
+      "institute": "base_salary",
+      "variant": "mixed_ata",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 7"
+      },
+      "discriminant": "mixed_ata",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The referenced bundle field does not encode the base_salary/mixed_ata variant or required value; implement its clause selection and calculation in the bundle and engine, then add a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_monthly_components",
+      "institute": "base_salary",
+      "variant": "monthly_components",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 19"
+      },
+      "discriminant": "monthly_components",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Base wages and seniority allowances are loaded; model/verify the other Art. 19 components and add a CCNL-specific full-pay-composition test."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 16.a"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for base_salary/part_time covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "bilateral_funds_employer_monthly",
+      "institute": "bilateral_funds",
+      "variant": "employer_monthly",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 3"
+      },
+      "discriminant": "employer_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 3 bilateral_funds/employer_monthly values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "bilateral_funds_non_member_ear",
+      "institute": "bilateral_funds",
+      "variant": "non_member_ear",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 3"
+      },
+      "discriminant": "non_member_ear",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 3 bilateral_funds/non_member_ear values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "bilateral_funds_part_time_half",
+      "institute": "bilateral_funds",
+      "variant": "part_time_half",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 3"
+      },
+      "discriminant": "part_time_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 3 bilateral_funds/part_time_half values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "board_lodging_night_supervision",
+      "institute": "board_lodging",
+      "variant": "night_supervision",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 19"
+      },
+      "discriminant": "night_supervision",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 19 board_lodging/night_supervision values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "board_lodging_priced_service",
+      "institute": "board_lodging",
+      "variant": "priced_service",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Artt. 31-32"
+      },
+      "discriminant": "priced_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Artt. 31-32 board_lodging/priced_service values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "bonus_pdr_institutional",
+      "institute": "bonus_pdr",
+      "variant": "institutional",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte I, Art. 21"
+      },
+      "discriminant": "institutional",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte I, Art. 21 bonus_pdr/institutional values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "bonus_pdr_regional",
+      "institute": "bonus_pdr",
+      "variant": "regional",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte I, Art. 21"
+      },
+      "discriminant": "regional",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte I, Art. 21 bonus_pdr/regional values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "compensatory_leave_support_teaching",
+      "institute": "compensatory_leave",
+      "variant": "support_teaching",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 34"
+      },
+      "discriminant": "support_teaching",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: compensatory_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 34 compensatory_leave/support_teaching values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 69"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 69 disciplinary_deduction/fine_four_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_six_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_six_days",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 69"
+      },
+      "discriminant": "suspension_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 69 disciplinary_deduction/suspension_six_days values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "elastic_clause_part_time",
+      "institute": "elastic_clause",
+      "variant": "part_time",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 16.c"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: elastic_clause",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 16.c elastic_clause/part_time values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "exam_allowance_extra_hours",
+      "institute": "exam_allowance",
+      "variant": "extra_hours",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 25"
+      },
+      "discriminant": "extra_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: exam_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 25 exam_allowance/extra_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "exam_allowance_first_five_hours",
+      "institute": "exam_allowance",
+      "variant": "first_five_hours",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 25"
+      },
+      "discriminant": "first_five_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: exam_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 25 exam_allowance/first_five_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "fixed_term_extension_first_ten_days",
+      "institute": "fixed_term_extension",
+      "variant": "first_ten_days",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 8.7"
+      },
+      "discriminant": "first_ten_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 8.7 fixed_term_extension/first_ten_days values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "fixed_term_extension_later_days",
+      "institute": "fixed_term_extension",
+      "variant": "later_days",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 8.7"
+      },
+      "discriminant": "later_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 8.7 fixed_term_extension/later_days values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "function_allowance_temporary",
+      "institute": "function_allowance",
+      "variant": "temporary",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 26"
+      },
+      "discriminant": "temporary",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 26 function_allowance/temporary values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "maternity_compulsory_full_pay",
+      "institute": "maternity",
+      "variant": "compulsory_full_pay",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 48"
+      },
+      "discriminant": "compulsory_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 48 maternity/compulsory_full_pay values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "night_work_regular",
+      "institute": "night_work",
+      "variant": "regular",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "regular",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for night_work/regular covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "overtime_annual_teacher_1091_25",
+      "institute": "overtime",
+      "variant": "annual_teacher_1091_25",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.b"
+      },
+      "discriminant": "annual_teacher_1091_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "25% ordinary overtime is consumed; the 1091-hour annual trigger is not stored. Add annual-threshold selection and a CCNL-specific 1091-hour pay test."
+    },
+    {
+      "id": "overtime_annual_teacher_1196_25",
+      "institute": "overtime",
+      "variant": "annual_teacher_1196_25",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.b"
+      },
+      "discriminant": "annual_teacher_1196_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "25% ordinary overtime is consumed; the 1196-hour annual trigger is not stored. Add annual-threshold selection and a CCNL-specific 1196-hour pay test."
+    },
+    {
+      "id": "overtime_annual_tutor_25",
+      "institute": "overtime",
+      "variant": "annual_tutor_25",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.a"
+      },
+      "discriminant": "annual_tutor_25",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "25% ordinary overtime is consumed; the tutor annual-hours trigger is not stored. Add annual-threshold selection and a CCNL-specific tutor pay test."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/holiday covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "overtime_night_ferial",
+      "institute": "overtime",
+      "variant": "night_ferial",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "night_ferial",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/night_ferial covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/night_holiday covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "overtime_ordinary_ferial",
+      "institute": "overtime",
+      "variant": "ordinary_ferial",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "ordinary_ferial",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for overtime/ordinary_ferial covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "overtime_solidarity_excess",
+      "institute": "overtime",
+      "variant": "solidarity_excess",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 2, C.10"
+      },
+      "discriminant": "solidarity_excess",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Overtime rate exists but the reduced solidarity annual-hours trigger does not. Model that trigger and add a CCNL-specific excess-hours pay test."
+    },
+    {
+      "id": "paid_hours_meal_supervision",
+      "institute": "paid_hours",
+      "variant": "meal_supervision",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 32"
+      },
+      "discriminant": "meal_supervision",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 32 paid_hours/meal_supervision values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_hours_night_presence",
+      "institute": "paid_hours",
+      "variant": "night_presence",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.c"
+      },
+      "discriminant": "night_presence",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 33.c paid_hours/night_presence values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_hours_offsite_municipality",
+      "institute": "paid_hours",
+      "variant": "offsite_municipality",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.b"
+      },
+      "discriminant": "offsite_municipality",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 33.b paid_hours/offsite_municipality values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_hours_offsite_province",
+      "institute": "paid_hours",
+      "variant": "offsite_province",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.b"
+      },
+      "discriminant": "offsite_province",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 33.b paid_hours/offsite_province values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_four",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_four",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 40"
+      },
+      "discriminant": "abolished_holidays_four",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 40 paid_leave/abolished_holidays_four values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_payout",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_payout",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 40"
+      },
+      "discriminant": "abolished_holidays_payout",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 40 paid_leave/abolished_holidays_payout values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_disabled_care",
+      "institute": "paid_leave",
+      "variant": "disabled_care",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 46"
+      },
+      "discriminant": "disabled_care",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 46 paid_leave/disabled_care values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_election_duties",
+      "institute": "paid_leave",
+      "variant": "election_duties",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 55"
+      },
+      "discriminant": "election_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 55 paid_leave/election_duties values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_family_six",
+      "institute": "paid_leave",
+      "variant": "family_six",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 53"
+      },
+      "discriminant": "family_six",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 53 paid_leave/family_six values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 47"
+      },
+      "discriminant": "marriage",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 47 paid_leave/marriage values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_rls_16_60",
+      "institute": "paid_leave",
+      "variant": "rls_16_60",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 3, Parte I"
+      },
+      "discriminant": "rls_16_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 3, Parte I paid_leave/rls_16_60 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_rls_course",
+      "institute": "paid_leave",
+      "variant": "rls_course",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 4, A.3-4"
+      },
+      "discriminant": "rls_course",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 4, A.3-4 paid_leave/rls_course values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_rls_over_60",
+      "institute": "paid_leave",
+      "variant": "rls_over_60",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 3, Parte I"
+      },
+      "discriminant": "rls_over_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 3, Parte I paid_leave/rls_over_60 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_rls_training",
+      "institute": "paid_leave",
+      "variant": "rls_training",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 3, Parte I.C.4"
+      },
+      "discriminant": "rls_training",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 3, Parte I.C.4 paid_leave/rls_training values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_rls_up_to_15",
+      "institute": "paid_leave",
+      "variant": "rls_up_to_15",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 3, Parte I"
+      },
+      "discriminant": "rls_up_to_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 3, Parte I paid_leave/rls_up_to_15 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_study_150",
+      "institute": "paid_leave",
+      "variant": "study_150",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 51"
+      },
+      "discriminant": "study_150",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 51 paid_leave/study_150 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_teacher_training_67",
+      "institute": "paid_leave",
+      "variant": "teacher_training_67",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 52"
+      },
+      "discriminant": "teacher_training_67",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 52 paid_leave/teacher_training_67 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_union_assembly",
+      "institute": "paid_leave",
+      "variant": "union_assembly",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte I, Art. 17"
+      },
+      "discriminant": "union_assembly",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte I, Art. 17 paid_leave/union_assembly values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_union_officer",
+      "institute": "paid_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte I, Art. 18"
+      },
+      "discriminant": "union_officer",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte I, Art. 18 paid_leave/union_officer values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_union_rep",
+      "institute": "paid_leave",
+      "variant": "union_rep",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 14"
+      },
+      "discriminant": "union_rep",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 14 paid_leave/union_rep values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "paid_leave_urgent_four_recovery",
+      "institute": "paid_leave",
+      "variant": "urgent_four_recovery",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 53"
+      },
+      "discriminant": "urgent_four_recovery",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 53 paid_leave/urgent_four_recovery values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "seniority_cohort_1996_2001",
+      "institute": "seniority",
+      "variant": "cohort_1996_2001",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_1996_2001",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on1-70.00-90.00]"
+      ],
+      "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
+    },
+    {
+      "id": "seniority_cohort_2002_2005",
+      "institute": "seniority",
+      "variant": "cohort_2002_2005",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_2002_2005",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on2-55.00-75.00]"
+      ],
+      "remediation": "Signed PDF p. 53 actually prints €755,00 for 2025, while bundle pays €75 inferred from €55+€20; obtain signed correction or authoritative interpretation before claiming equality, and collect a scenario for the resolved figure. The collected test test_band_total[hired_on2-55.00-75.00] confirms the bundle amount, not the signed €755.00."
+    },
+    {
+      "id": "seniority_cohort_2006_2009",
+      "institute": "seniority",
+      "variant": "cohort_2006_2009",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_2006_2009",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on3-45.00-65.00]"
+      ],
+      "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
+    },
+    {
+      "id": "seniority_cohort_2010_2011",
+      "institute": "seniority",
+      "variant": "cohort_2010_2011",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_2010_2011",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on4-35.00-55.00]"
+      ],
+      "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
+    },
+    {
+      "id": "seniority_cohort_2012_2013",
+      "institute": "seniority",
+      "variant": "cohort_2012_2013",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_2012_2013",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on5-25.00-45.00]"
+      ],
+      "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
+    },
+    {
+      "id": "seniority_cohort_2014_2020",
+      "institute": "seniority",
+      "variant": "cohort_2014_2020",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_2014_2020",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on6-15.00-35.00]"
+      ],
+      "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
+    },
+    {
+      "id": "seniority_cohort_2020_2023",
+      "institute": "seniority",
+      "variant": "cohort_2020_2023",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "cohort_2020_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on7-0.00-20.00]"
+      ],
+      "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
+    },
+    {
+      "id": "seniority_post_2025_no_accrual",
+      "institute": "seniority",
+      "variant": "post_2025_no_accrual",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "post_2025_no_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for seniority/post_2025_no_accrual covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "seniority_pre_1996",
+      "institute": "seniority",
+      "variant": "pre_1996",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 24"
+      },
+      "discriminant": "pre_1996",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for seniority/pre_1996 covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "sickness_days_11_180",
+      "institute": "sickness",
+      "variant": "days_11_180",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 42"
+      },
+      "discriminant": "days_11_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 100% full_pay_integration_rate is consumed; add a CCNL-specific test for payroll days 11–180 and INPS offsets (the existing comporto test only checks 180-day job protection)."
+    },
+    {
+      "id": "sickness_days_1_10",
+      "institute": "sickness",
+      "variant": "days_1_10",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 42"
+      },
+      "discriminant": "days_1_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The consumed carenza_integration_rate is 1.00, not the signed 75% total for days 1–10. Correct the band/INPS offsets and add a CCNL-specific days-1–10 payroll test; the existing comporto test checks only job protection."
+    },
+    {
+      "id": "solidarity_integration_lost_pay_half",
+      "institute": "solidarity_integration",
+      "variant": "lost_pay_half",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 2, A.7"
+      },
+      "discriminant": "lost_pay_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: solidarity_integration",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 2, A.7 solidarity_integration/lost_pay_half values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "solidarity_integration_zero_hour_months",
+      "institute": "solidarity_integration",
+      "variant": "zero_hour_months",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 2, C.5"
+      },
+      "discriminant": "zero_hour_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: solidarity_integration",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 2, C.5 solidarity_integration/zero_hour_months values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "solidarity_reduction_reduced_hours",
+      "institute": "solidarity_reduction",
+      "variant": "reduced_hours",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 2, A.1"
+      },
+      "discriminant": "reduced_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: solidarity_reduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 2, A.1 solidarity_reduction/reduced_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "strike_deduction_hourly",
+      "institute": "strike_deduction",
+      "variant": "hourly",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: strike_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 15 strike_deduction/hourly values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_sunday",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_sunday",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "holiday_on_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for sunday_holiday/holiday_on_sunday covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "sunday_holiday_patron_worked",
+      "institute": "sunday_holiday",
+      "variant": "patron_worked",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 39"
+      },
+      "discriminant": "patron_worked",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sunday_holidays.holidays;work_rules.time_supplements.supplement_bands[U_HOLIDAY_1].rate",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Patron is listed as a holiday and holiday work has a 40% band, but the Art. 39 choice of compensatory leave or 1/26 is not encoded. Model the choice and add a CCNL-specific patron-worked test."
+    },
+    {
+      "id": "sunday_holiday_regular",
+      "institute": "sunday_holiday",
+      "variant": "regular",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 38"
+      },
+      "discriminant": "regular",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for sunday_holiday/regular covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "supplemental_hours_annual_tutor",
+      "institute": "supplemental_hours",
+      "variant": "annual_tutor",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.a"
+      },
+      "discriminant": "annual_tutor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 33.a supplemental_hours/annual_tutor values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplemental_hours_excess_accessory",
+      "institute": "supplemental_hours",
+      "variant": "excess_accessory",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "excess_accessory",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 33 supplemental_hours/excess_accessory values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplemental_hours_extended_teaching",
+      "institute": "supplemental_hours",
+      "variant": "extended_teaching",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 35"
+      },
+      "discriminant": "extended_teaching",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 35 supplemental_hours/extended_teaching values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplemental_hours_part_time",
+      "institute": "supplemental_hours",
+      "variant": "part_time",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 16.b"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 16.b supplemental_hours/part_time values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplemental_hours_teacher_cover",
+      "institute": "supplemental_hours",
+      "variant": "teacher_cover",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 29"
+      },
+      "discriminant": "teacher_cover",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplemental_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 29 supplemental_hours/teacher_cover values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplementary_health_permanent_all",
+      "institute": "supplementary_health",
+      "variant": "permanent_all",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 12"
+      },
+      "discriminant": "permanent_all",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplementary_health",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 12 supplementary_health/permanent_all values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplementary_pension_employee_2027",
+      "institute": "supplementary_pension",
+      "variant": "employee_2027",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 10"
+      },
+      "discriminant": "employee_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 10 supplementary_pension/employee_2027 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "supplementary_pension_employer_2027",
+      "institute": "supplementary_pension",
+      "variant": "employer_2027",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 10"
+      },
+      "discriminant": "employer_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 10 supplementary_pension/employer_2027 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "termination_notice_death_beneficiaries",
+      "institute": "termination_notice",
+      "variant": "death_beneficiaries",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 60"
+      },
+      "discriminant": "death_beneficiaries",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Generic notice bands do not encode termination_notice/death_beneficiaries. Add the special clause selector/exception in the bundle and engine and a CCNL-specific termination test."
+    },
+    {
+      "id": "termination_notice_fixed_term_apprentice",
+      "institute": "termination_notice",
+      "variant": "fixed_term_apprentice",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 57"
+      },
+      "discriminant": "fixed_term_apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Generic notice bands do not encode termination_notice/fixed_term_apprentice. Add the special clause selector/exception in the bundle and engine and a CCNL-specific termination test."
+    },
+    {
+      "id": "termination_notice_indemnity_in_lieu",
+      "institute": "termination_notice",
+      "variant": "indemnity_in_lieu",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 57"
+      },
+      "discriminant": "indemnity_in_lieu",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands[*].indemnity_months",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The notice bands include indemnity months; add a CCNL-specific test for non-served notice, gross wage base and settlement."
+    },
+    {
+      "id": "termination_notice_levels_1_2_over_10",
+      "institute": "termination_notice",
+      "variant": "levels_1_2_over_10",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 57"
+      },
+      "discriminant": "levels_1_2_over_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-I-121-dismissal-2]"
+      ],
+      "remediation": "Reconfirm level and service-year threshold on renewal."
+    },
+    {
+      "id": "termination_notice_levels_1_2_under_10",
+      "institute": "termination_notice",
+      "variant": "levels_1_2_under_10",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 57"
+      },
+      "discriminant": "levels_1_2_under_10",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-II-120-resignation-1]"
+      ],
+      "remediation": "Reconfirm level and service-year threshold on renewal."
+    },
+    {
+      "id": "termination_notice_levels_3_7",
+      "institute": "termination_notice",
+      "variant": "levels_3_7",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 57"
+      },
+      "discriminant": "levels_3_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VII-1-dismissal-3]"
+      ],
+      "remediation": "Reconfirm level and service-year threshold on renewal."
+    },
+    {
+      "id": "termination_notice_levels_8",
+      "institute": "termination_notice",
+      "variant": "levels_8",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 57"
+      },
+      "discriminant": "levels_8",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VIII_B-1-resignation-4]"
+      ],
+      "remediation": "Reconfirm level and service-year threshold on renewal."
+    },
+    {
+      "id": "termination_notice_solidarity_resignation_waiver",
+      "institute": "termination_notice",
+      "variant": "solidarity_resignation_waiver",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 2, C.7"
+      },
+      "discriminant": "solidarity_resignation_waiver",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Generic notice bands do not encode termination_notice/solidarity_resignation_waiver. Add the special clause selector/exception in the bundle and engine and a CCNL-specific termination test."
+    },
+    {
+      "id": "termination_tfr_death_beneficiaries",
+      "institute": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 60"
+      },
+      "discriminant": "death_beneficiaries",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for death_beneficiaries."
+    },
+    {
+      "id": "termination_tfr_fixed_term",
+      "institute": "termination_tfr",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 8.11"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for fixed_term."
+    },
+    {
+      "id": "termination_tfr_probation",
+      "institute": "termination_tfr",
+      "variant": "probation",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 15"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for probation."
+    },
+    {
+      "id": "termination_tfr_statutory_formula_and_payment",
+      "institute": "termination_tfr",
+      "variant": "statutory_formula_and_payment",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 66"
+      },
+      "discriminant": "statutory_formula_and_payment",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.notice.tfr_base",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine calculates statutory TFR (src/ccnl_engine/severance/settlement/services.py), but notice.tfr_base is null and there is no ANINSEI-specific selection for this variant. Supply the clause-specific base/eligibility if needed and add an exact ANINSEI termination and settlement test for statutory_formula_and_payment."
+    },
+    {
+      "id": "thirteenth_month_changed_hours",
+      "institute": "thirteenth_month",
+      "variant": "changed_hours",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 21"
+      },
+      "discriminant": "changed_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has a >15-day accrual threshold, not the Art. 21 weighted-average-hours rule. Implement weighted hours at the December hourly rate and add a CCNL-specific changed-hours thirteenth-month test."
+    },
+    {
+      "id": "thirteenth_month_december",
+      "institute": "thirteenth_month",
+      "variant": "december",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 21"
+      },
+      "discriminant": "december",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/december covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "thirteenth_month_fixed_term",
+      "institute": "thirteenth_month",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 8.11"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/fixed_term covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "thirteenth_month_partial_year",
+      "institute": "thirteenth_month",
+      "variant": "partial_year",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 21"
+      },
+      "discriminant": "partial_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/partial_year covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "thirteenth_month_probation",
+      "institute": "thirteenth_month",
+      "variant": "probation",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 15"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add a collected CCNL-specific payroll/entitlement test for thirteenth_month/probation covering the signed values, applicability and boundary conditions; existing generic/load tests do not prove this complete variant."
+    },
+    {
+      "id": "travel_allowance_regional",
+      "institute": "travel_allowance",
+      "variant": "regional",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte I, Art. 21"
+      },
+      "discriminant": "regional",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.capability_basis.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle delegates the amount to second-level bargaining and the engine reads a caller-supplied daily amount; add a CCNL-specific regional agreement amount and TravelAllowanceEvent payroll test."
+    },
+    {
+      "id": "travel_reimbursement_rls_course",
+      "institute": "travel_reimbursement",
+      "variant": "rls_course",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Allegato 4, A.4"
+      },
+      "discriminant": "rls_course",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Allegato 4, A.4 travel_reimbursement/rls_course values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "tutoring_allowance_actual_hours",
+      "institute": "tutoring_allowance",
+      "variant": "actual_hours",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 9.2"
+      },
+      "discriminant": "actual_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: tutoring_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 9.2 tutoring_allowance/actual_hours values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "delegated",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Art. 16 union_dues/delegated values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    },
+    {
+      "id": "working_hours_accessory_100",
+      "institute": "working_hours",
+      "variant": "accessory_100",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "accessory_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/accessory_100 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_annual_teacher_1091",
+      "institute": "working_hours",
+      "variant": "annual_teacher_1091",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.b"
+      },
+      "discriminant": "annual_teacher_1091",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/annual_teacher_1091 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_annual_teacher_1196",
+      "institute": "working_hours",
+      "variant": "annual_teacher_1196",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33.b"
+      },
+      "discriminant": "annual_teacher_1196",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/annual_teacher_1196 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_annual_tutor",
+      "institute": "working_hours",
+      "variant": "annual_tutor",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "annual_tutor",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/annual_tutor roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_ata_directors_38",
+      "institute": "working_hours",
+      "variant": "ata_directors_38",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "ata_directors_38",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has 165 as the hourly divisor for a 38-hour schedule but does not assign the 38-hour weekly schedule to ATA/directors. Add schedule-by-role selection and a CCNL-specific weekly/annual-hours test."
+    },
+    {
+      "id": "working_hours_courses_23",
+      "institute": "working_hours",
+      "variant": "courses_23",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "courses_23",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/courses_23 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_educators_36",
+      "institute": "working_hours",
+      "variant": "educators_36",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "educators_36",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/educators_36 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_kindergarten_34",
+      "institute": "working_hours",
+      "variant": "kindergarten_34",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "kindergarten_34",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/kindergarten_34 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_level_7_21",
+      "institute": "working_hours",
+      "variant": "level_7_21",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "level_7_21",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/level_7_21 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_models_32",
+      "institute": "working_hours",
+      "variant": "models_32",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "models_32",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/models_32 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_primary_24",
+      "institute": "working_hours",
+      "variant": "primary_24",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "primary_24",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/primary_24 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_secondary_18",
+      "institute": "working_hours",
+      "variant": "secondary_18",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "secondary_18",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/secondary_18 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "working_hours_tutor_34",
+      "institute": "working_hours",
+      "variant": "tutor_34",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 33"
+      },
+      "discriminant": "tutor_34",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/tutor_34 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
+    },
+    {
+      "id": "workplace_injury_first_180",
+      "institute": "workplace_injury",
+      "variant": "first_180",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 44"
+      },
+      "discriminant": "first_180",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model the Parte II, Art. 44 workplace_injury/first_180 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+    }
+  ]
 }
