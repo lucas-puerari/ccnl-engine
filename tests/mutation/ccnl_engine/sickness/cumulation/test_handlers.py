@@ -129,6 +129,7 @@ def _ccnl_terms(
     exclude: bool = False,
     convalescence: int | None = None,
     pay_count: bool = False,
+    year_cap_exempts_stays: bool = False,
 ) -> SicknessTerms:
     cumulation = SimpleNamespace(
         serious_illness=object() if serious else None,
@@ -137,7 +138,12 @@ def _ccnl_terms(
         convalescence_max_days=convalescence,
         pay_count=object() if pay_count else None,
     )
-    rules = SimpleNamespace(ccnl=SimpleNamespace(cumulation=cumulation))
+    rules = SimpleNamespace(
+        ccnl=SimpleNamespace(
+            cumulation=cumulation,
+            integration_year_hospital_exempt=year_cap_exempts_stays,
+        )
+    )
     return SicknessTerms(rules=rules)  # type: ignore[arg-type]
 
 
@@ -180,6 +186,19 @@ def test_reduced_days_of_a_ccnl_without_those_rules_ask_nothing() -> None:
     )
 
     assert [i.code for i in issues] == [HOSPITAL_STAY_UNKNOWN]
+
+
+@pytest.mark.parametrize(
+    ("stated", "codes"), [(False, [HOSPITAL_STAY_UNKNOWN]), (True, [])]
+)
+def test_a_year_cap_that_exempts_stays_asks_for_them(
+    *, stated: bool, codes: list[str]
+) -> None:
+    """CED apprentices: a capped day could be a hospital day paid in full."""
+    episode = replace(_EPISODE, hospital_stays=()) if stated else _EPISODE
+    terms = _ccnl_terms(serious=False, hospital=False, year_cap_exempts_stays=True)
+
+    assert [i.code for i in cumulation_issues(episode, _REDUCED, terms)] == codes
 
 
 def test_excluded_hospital_days_require_stays_even_at_full_pay() -> None:

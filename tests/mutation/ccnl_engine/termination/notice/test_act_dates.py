@@ -29,8 +29,8 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import in_force
-from ccnl_engine.termination.notice.models import NoticeBand
 
 _CCNL = "pulizia-artigianato-confartigianato"
 _HIRED = date(2024, 1, 1)

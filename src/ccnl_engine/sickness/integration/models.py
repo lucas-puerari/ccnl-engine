@@ -76,6 +76,9 @@ class SicknessRules(BaseModel):
             no integration and no carenza, the comporto unchanged (Pulizia
             artigianato art. 44: "per la durata massima di 180 giorni
             nell'anno solare (1° gennaio - 31 dicembre)"); ``None`` for none.
+        integration_year_hospital_exempt: Whether the days of a hospital
+            stay neither count towards ``integration_year_days`` nor lose
+            the integration past it (CED apprentices, accordo 2012 art. 17).
         comporto_windows: Comporto summed over the months before the day,
             by seniority, on top of ``max_duration_days`` for one illness.
         comporto_bands: Comporto of one illness by seniority, in place of
@@ -186,6 +189,7 @@ class SicknessRules(BaseModel):
     excluded_treatment_days: bool = False
     comporto_calendar_year: bool = False
     integration_year_days: int | None = Field(default=None, ge=1)
+    integration_year_hospital_exempt: bool = False
     comporto_windows: tuple[ComportoWindow, ...] = ()
     comporto_bands: tuple[ComportoBand, ...] = ()
     comporto_by_equity: bool = False
