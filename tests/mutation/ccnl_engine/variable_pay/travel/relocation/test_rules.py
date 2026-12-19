@@ -16,6 +16,8 @@ import pytest
 
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
+from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
+from ccnl_engine.variable_pay.travel.relocation.rules import relocation_assessment
 from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
@@ -104,6 +106,16 @@ def test_a_ccnl_without_a_family_diaria_rejects_dependants() -> None:
     event = _trip(relocation=True, dependants=1, daily_amount=Decimal(60))
     with pytest.raises(MissingRuleError, match="for the family"):
         _run(event)
+
+
+def test_a_tax_year_without_the_transfer_exemption_is_missing() -> None:
+    """Without the art. 51 c. 7 TUIR record a transfer cannot be taxed."""
+    rules = load_variable_pay_rules(2026).travel_allowance.model_copy(
+        update={"relocation": None}
+    )
+    event = _trip(relocation=True)
+    with pytest.raises(MissingRuleError, match="exempt part of a transfer"):
+        relocation_assessment(event, rules, 2026, Decimal(60), None)
 
 
 def test_a_caller_amount_alone_is_half_exempt() -> None:
