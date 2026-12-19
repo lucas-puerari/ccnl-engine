@@ -545,6 +545,8 @@
       "calculation": "src/ccnl_engine: health_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_est_enrolment_text.py::test_the_hiring_month_charges_the_enrolment_fee[full-time-15]",
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_est_enrolment_text.py::test_the_hiring_month_charges_the_enrolment_fee[part-time-8]",
         "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2026-10.00]",
         "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2027-13.00]"
       ],

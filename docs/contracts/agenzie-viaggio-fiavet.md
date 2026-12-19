@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The hourly divisor of art. 146 for the 45-hour week. | corrected | Every worker took 172. Art. 146 sets 192 for the staff with a normal week of 45 hours (the discontinuous staff of art. 106 c. 4) and 172 for the 40-hour week. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Quadrifor contribution of art. 141. | corrected | The bundle had no Quadrifor contribution. Art. 141 enrols the quadri at 75 EUR a year, 50 from the employer and 25 from the quadro. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The apprentice training outside the shift of art. 65 c. 4. | corrected | The bundle did not pay the training hours outside the shift. Art. 65 c. 4 pays them, out of the working time. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The Fondo EST enrolment fees of art. 161 cc. 2-3. | corrected | The Fondo EST had no enrolment fee. Art. 161 c. 2 of the 2019 text (p. 62) charges 15 EUR for a full-time worker and c. 3 8 EUR for a part-timer, from the employer. |
 
 ## Salary table
 

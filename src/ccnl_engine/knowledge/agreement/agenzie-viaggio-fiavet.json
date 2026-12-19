@@ -318,7 +318,7 @@
             "section": "Articolo 161 - Assistenza sanitaria integrativa",
             "quote": "Dal 1 novembre 2019 per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, di cui 10 euro mensili a carico del datore di lavoro e di 2 euro mensili a carico del lavoratore. A decorrere da gennaio 2027, il contributo obbligatorio a favore del Fondo e incrementato di 3 euro mensili a carico del datore di lavoro."
           },
-          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The enrolment fees of 15 and 8 EUR (cc. 2-3) are not modelled.",
+          "transformation": "Permanent workers other than the quadri (cc. 2-3): employer 10 EUR a month, 13 from January 2027 (renewal of 26 July 2024, pp. 31-32); worker 1 EUR from July 2019 and 2 from November 2019 (2019 text, art. 161 c. 4, p. 62). The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund. A firm that does not pay owes an element of 16 EUR on 14 months, in the retribuzione of art. 143 and so in the TFR base (c. 12, p. 63). The employer owes the enrolment fee once, in the month of hiring: 15 EUR for a full-time worker, 8 for a part-timer (2019 text, art. 161 cc. 2-3, p. 62: \"una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro\"; \"una quota di iscrizione pari a otto euro a carico del datore di lavoro\").",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -328,6 +328,26 @@
             "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-fiavet-health-funds"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "part_time": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
           }
         }
       },
@@ -2726,7 +2746,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "348860d4b3cf955410f2053433d348f7b1656d46da4a7c7365918dadc416d324",
+    "source_hash": "85502f9e17f7e4cd5eb15be2214813a294c1d5c75370132a0411f9bd8b910282",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3817,6 +3837,27 @@
         ],
         "findings": [
           "The bundle did not pay the training hours outside the shift. Art. 65 c. 4 pays them, out of the working time."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-est-enrolment",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Fondo EST enrolment fees of art. 161 cc. 2-3.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The Fondo EST had no enrolment fee. Art. 161 c. 2 of the 2019 text (p. 62) charges 15 EUR for a full-time worker and c. 3 8 EUR for a part-timer, from the employer."
         ]
       }
     ]
