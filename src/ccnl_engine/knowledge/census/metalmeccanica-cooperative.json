@@ -1208,11 +1208,13 @@
         "section": "Art. 7"
       },
       "discriminant": "prime_2_25",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "25% weekday overtime is stored without the two-hour boundary; encode the threshold and collect an exact CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metalcoop_overtime_text.py::test_two_hours_of_each_kind[day-25]"
+      ],
+      "remediation": "Recheck art. 7 at the next renewal."
     },
     {
       "id": "overtime_sabato_oltre_2_50",
