@@ -109,4 +109,18 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "non-working day (Energia art. 42): there, unstated, the event "
         "without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.relocation": absence_is_fact(
+        "a trasferta; a transfer of the place of work is a fact the event "
+        "records, taxed as art. 51 c. 7 TUIR"
+    ),
+    "TravelAllowanceEvent.dependants": absence_is_fact(
+        "the worker moves alone; the dependants moving along are a fact of the transfer"
+    ),
+    "TravelAllowanceEvent.dependent_children": absence_is_fact(
+        "no children move along; they are a fact of the transfer"
+    ),
+    "TravelAllowanceEvent.relocation_exempt_used": absence_is_fact(
+        "the first payment of the transfer in the year; an exemption already "
+        "applied is a fact of the earlier runs"
+    ),
 }
