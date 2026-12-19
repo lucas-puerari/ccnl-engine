@@ -409,6 +409,62 @@
             "review_id": "2026-12-19-ai-fiavet-health-funds"
           }
         }
+      },
+      {
+        "code": "quadrifor",
+        "description": "Quadrifor, formazione dei quadri, Art. 141",
+        "levels": [
+          "QA",
+          "QB"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-fiavet-2019",
+              "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "56",
+            "section": "Articolo 141 - Formazione ed aggiornamento",
+            "quote": "I Quadri del Settore saranno iscritti all’Istituto per lo sviluppo della formazione dei quadri - Quadrifor. Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro."
+          },
+          "transformation": "Quadri A and B: 50 EUR a year from the employer and 25 from the quadro, as Commercio art. 109. A training fund: no health-fund solidarity and no IRPEF deduction of the worker share.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
+            "effective_from": "2019-07-24",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-fiavet-quadrifor"
+          }
+        }
       }
     ],
     "accrual_rule": {
@@ -2670,7 +2726,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "49df51e1b2b34f90686c22a4c3816cb525943c6a5d754a61c9c112dfb20a46d6",
+    "source_hash": "09c2bd5a361e05de9859abdbc81c42e544667ff2deaf1fbd97638dcd31d55681",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3690,6 +3746,27 @@
         ],
         "findings": [
           "Every worker took 172. Art. 146 sets 192 for the staff with a normal week of 45 hours (the discontinuous staff of art. 106 c. 4) and 172 for the 40-hour week."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-fiavet-quadrifor",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Quadrifor contribution of art. 141.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          }
+        ],
+        "findings": [
+          "The bundle had no Quadrifor contribution. Art. 141 enrols the quadri at 75 EUR a year, 50 from the employer and 25 from the quadro."
         ]
       }
     ]

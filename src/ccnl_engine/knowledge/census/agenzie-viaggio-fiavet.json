@@ -1587,11 +1587,13 @@
         "section": "Articolo 141"
       },
       "discriminant": "quadrifor",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds[quadrifor]",
       "calculation": "src/ccnl_engine: training_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Quadrifor EUR 50 employer and EUR 25 quadro; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_quadrifor_text.py::test_quadrifor_posts_a_twelfth_of_each_share"
+      ],
+      "remediation": "Recheck art. 141 at the next renewal."
     },
     {
       "id": "travel_allowance_domestic_full_day",
