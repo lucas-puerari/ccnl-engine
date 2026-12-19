@@ -3818,6 +3818,7 @@
               }
             ]
           },
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4412,7 +4413,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "d2ac525e0fc9776d2293de02f5c584ef70c335535aec639a8bee61ebf8044ad5",
+    "source_hash": "649626bf1c03355ff303da3741293c27f626d7452f88d5c0ad73db7da52b0959",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
