@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "3cdd80a19108e29781da49d79d9b7b996e16b3abd953a64a601de01322395819",
+    "source_hash": "77004a6a1d0c800a1a2cf067c678c7a43100ed2ac957712b1ded2d903159d2a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9601,8 +9601,8 @@
         ]
       },
       {
-        "id": "2026-12-20-ai-commercio-relocation-diaria",
-        "date": "2026-12-20",
+        "id": "2026-12-19-ai-commercio-relocation-diaria",
+        "date": "2026-12-19",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Art. 186 of the 2026 testo unico (PDF p. 204), the diaria of a transfer for the worker and the family.",

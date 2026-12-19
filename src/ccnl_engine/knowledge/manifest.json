@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "85c4d965e6ea204115ec636c04077d326c0aea814b7c98750b2000aecff1aa96",
+      "source_hash": "38c73661b458e4e3f9c0dc3880391200f08d80948a6ce5df5de1ba26e24faa0a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "3cdd80a19108e29781da49d79d9b7b996e16b3abd953a64a601de01322395819",
+      "source_hash": "77004a6a1d0c800a1a2cf067c678c7a43100ed2ac957712b1ded2d903159d2a8",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
