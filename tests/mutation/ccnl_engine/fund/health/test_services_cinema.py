@@ -50,6 +50,7 @@ def _funds(run: PayrollRun) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("cinema-audiovisivi-industria")
 def test_the_funds_of_a_regular_month() -> None:
     """0.2% of the minimo, 10 EUR and its 10% solidarity."""
     assert _funds(PayrollRun.regular(2026, 12)) == {

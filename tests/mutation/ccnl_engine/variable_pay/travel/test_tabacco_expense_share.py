@@ -67,6 +67,7 @@ def _daily(expenses: str | None, overnight: bool | None) -> object:
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("tabacco-apti")
 @pytest.mark.parametrize(
     ("expenses", "overnight", "daily"),
     [("150.00", True, "30.00"), ("87.35", True, "17.47"), ("150.00", False, "0")],

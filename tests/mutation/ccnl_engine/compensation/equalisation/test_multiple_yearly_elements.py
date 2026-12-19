@@ -7,6 +7,8 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
@@ -51,6 +53,7 @@ def _amounts(request: PeriodCalculationRequest) -> list[Decimal]:
     return [event.amount for event in outcome.events]
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 def test_two_yearly_elements_in_the_same_june() -> None:
     """Full 2025 and 2026: EUR 240 EGR + EUR 110 indemnity = EUR 350."""
     assert _amounts(_request(date(2020, 1, 1))) == [Decimal(240), Decimal(110)]
@@ -78,6 +81,7 @@ def test_premium_closes_both_elements() -> None:
     assert _amounts(_request(date(2020, 1, 1), premium=True)) == []
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 def test_part_time_and_payment_month_service() -> None:
     """Half-time: 240/2 + 110/2 = EUR 175; no June service: EUR 0."""
     assert _amounts(_request(date(2020, 1, 1), part_time=True)) == [

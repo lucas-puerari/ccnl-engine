@@ -12,6 +12,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.working_time.event_kinds import HolidayWorkKind
 from ccnl_engine.working_time.inputs import HolidayWorkEvent, NightShiftEvent
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
@@ -26,12 +28,14 @@ def _paid(event: object, capability: str) -> tuple[Decimal | None, object]:
     return decision.amount, decision.inputs.get("hours_amount")
 
 
+@pytest.mark.census("orafi-argentieri-industria-federorafi")
 def test_night_hours_outside_shifts_add_thirty_percent() -> None:
     """The hours sit in the monthly pay: the band adds the 30% alone."""
     event = NightShiftEvent(_DAY, hours=Decimal(8))
     assert _paid(event, "night_work") == (Decimal("24.06"), None)
 
 
+@pytest.mark.census("orafi-argentieri-industria-federorafi")
 def test_holiday_hours_are_paid_with_forty_five_percent_more() -> None:
     """The holiday hours themselves on top of the month, and 45% on them."""
     event = HolidayWorkEvent(_DAY, hours=Decimal(8), kind=HolidayWorkKind.HOLIDAY)

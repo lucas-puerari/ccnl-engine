@@ -1,5 +1,1542 @@
 {
   "schema_version": 1,
   "ccnl_id": "funivie-anef",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_seniority_two_four_years",
+      "institute": "annual_leave",
+      "variant": "seniority_two_four_years",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 25"
+      },
+      "discriminant": "seniority_two_four_years",
+      "rule": "ccnl/funivie-anef:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct work_rules.leave_rules flat 26 days: Art. 25 grants 24 days initially, 25 after 2 years, 26 after 4 years; collect tiered accrual tests."
+    },
+    {
+      "id": "annual_leave_standard",
+      "institute": "annual_leave",
+      "variant": "standard",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 25"
+      },
+      "discriminant": "standard",
+      "rule": "ccnl/funivie-anef:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct work_rules.leave_rules flat 26 days: Art. 25 grants 24 days initially, 25 after 2 years, 26 after 4 years; collect tiered accrual tests."
+    },
+    {
+      "id": "apprenticeship_level_four_36_months",
+      "institute": "apprenticeship",
+      "variant": "level_four_36_months",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 8"
+      },
+      "discriminant": "level_four_36_months",
+      "rule": "ccnl/funivie-anef:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level-specific 80/85/95 percent stages with 1S–3 12/12/12, 4 10/16/10, 5–6 6/12/6 months; bundle apprenticeship underclassification first 24 months is wrong."
+    },
+    {
+      "id": "apprenticeship_levels_five_six_24_months",
+      "institute": "apprenticeship",
+      "variant": "levels_five_six_24_months",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 8"
+      },
+      "discriminant": "levels_five_six_24_months",
+      "rule": "ccnl/funivie-anef:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level-specific 80/85/95 percent stages with 1S–3 12/12/12, 4 10/16/10, 5–6 6/12/6 months; bundle apprenticeship underclassification first 24 months is wrong."
+    },
+    {
+      "id": "apprenticeship_period_rates",
+      "institute": "apprenticeship",
+      "variant": "period_rates",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 cc. 8-9"
+      },
+      "discriminant": "period_rates",
+      "rule": "ccnl/funivie-anef:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Replace apprenticeship[0] under_classification 1-level-below first 24 months with Art. 11 80%/85%/95% of actual national and company pay, periods by level; include 1S and collect tests."
+    },
+    {
+      "id": "apprenticeship_seasonal_duration",
+      "institute": "apprenticeship",
+      "variant": "seasonal_duration",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 12"
+      },
+      "discriminant": "seasonal_duration",
+      "rule": "ccnl/funivie-anef:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model seasonal apprentice deemed duration winter 6 months, summer 3, both 12 and short season 3 (Art. 11 c.12); bundle apprenticeship lacks this; collect test."
+    },
+    {
+      "id": "apprenticeship_upper_levels_36_months",
+      "institute": "apprenticeship",
+      "variant": "upper_levels_36_months",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 8"
+      },
+      "discriminant": "upper_levels_36_months",
+      "rule": "ccnl/funivie-anef:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level-specific 80/85/95 percent stages with 1S–3 12/12/12, 4 10/16/10, 5–6 6/12/6 months; bundle apprenticeship underclassification first 24 months is wrong."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 4 c. 4"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/funivie-anef:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary_higher_duties using Art. 4 c. 4 with input facts and collect a test."
+    },
+    {
+      "id": "base_salary_level_1",
+      "institute": "base_salary",
+      "variant": "level_1",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 1"
+      },
+      "discriminant": "level_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[1].base_salary.periods matches €2.023,71 Oct 2025 and €2.117,85 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_level_1s",
+      "institute": "base_salary",
+      "variant": "level_1s",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 1s"
+      },
+      "discriminant": "level_1s",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1S].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[1S].base_salary.periods matches €2.179,27 Oct 2025 and €2.280,65 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_level_2",
+      "institute": "base_salary",
+      "variant": "level_2",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 2"
+      },
+      "discriminant": "level_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[2].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[2].base_salary.periods matches €1.826,76 Oct 2025 and €1.911,73 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_level_3",
+      "institute": "base_salary",
+      "variant": "level_3",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 3"
+      },
+      "discriminant": "level_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[3].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[3].base_salary.periods matches €1.660,39 Oct 2025 and €1.737,63 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_level_4",
+      "institute": "base_salary",
+      "variant": "level_4",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 4"
+      },
+      "discriminant": "level_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[4].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[4].base_salary.periods matches €1.504,59 Oct 2025 and €1.574,59 Mar 2027, but no collected specific test. Loader nodes tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_level4_salary_tranche2 and tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_level4_salary_tranche1 cover 2025/2026, but not the March 2027 tranche or salary calculation; collect those tests."
+    },
+    {
+      "id": "base_salary_level_5",
+      "institute": "base_salary",
+      "variant": "level_5",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 5"
+      },
+      "discriminant": "level_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[5].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[5].base_salary.periods matches €1.349,30 Oct 2025 and €1.412,06 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_level_6",
+      "institute": "base_salary",
+      "variant": "level_6",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 6"
+      },
+      "discriminant": "level_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[6].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[6].base_salary.periods matches €1.245,53 Oct 2025 and €1.303,46 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_level_7",
+      "institute": "base_salary",
+      "variant": "level_7",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1, livello 7"
+      },
+      "discriminant": "level_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[7].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[7].base_salary.periods matches €1.038,00 Oct 2025 and €1.086,28 Mar 2027, but no collected specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_monthly_levels",
+      "institute": "base_salary",
+      "variant": "monthly_levels",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 18"
+      },
+      "discriminant": "monthly_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes levels[*].base_salary.periods (8 levels, Oct 2025/Mar 2027) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "base_salary_tranche_2025_2027",
+      "institute": "base_salary",
+      "variant": "tranche_2025_2027",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 1"
+      },
+      "discriminant": "tranche_2025_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].base_salary.periods",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes levels[*].base_salary.periods (eight levels) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "board_lodging_meal_substitute",
+      "institute": "board_lodging",
+      "variant": "meal_substitute",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 22"
+      },
+      "discriminant": "meal_substitute",
+      "rule": "ccnl/funivie-anef:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging_meal_substitute using article Art. 22 and collect a matching test."
+    },
+    {
+      "id": "board_lodging_smart_work_no_meal_voucher",
+      "institute": "board_lodging",
+      "variant": "smart_work_no_meal_voucher",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 bis"
+      },
+      "discriminant": "smart_work_no_meal_voucher",
+      "rule": "ccnl/funivie-anef:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging_smart_work_no_meal_voucher using article Art. 11 bis and collect a matching test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 2.3 B c. 1"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/funivie-anef:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr_company using article Art. 2.3 B c. 1 and collect a matching test."
+    },
+    {
+      "id": "cash_handling_responsible",
+      "institute": "cash_handling",
+      "variant": "responsible",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 23"
+      },
+      "discriminant": "responsible",
+      "rule": "ccnl/funivie-anef:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling_responsible using article Art. 23 and collect a matching test."
+    },
+    {
+      "id": "equalisation_element_no_company_bargaining",
+      "institute": "equalisation_element",
+      "variant": "no_company_bargaining",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 39 p. 2"
+      },
+      "discriminant": "no_company_bargaining",
+      "rule": "ccnl/funivie-anef:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 39 conditional EUR 15 per eligible month for at most 12 months; excludes TFR/other bases; collect test."
+    },
+    {
+      "id": "fixed_allowances_contingenza",
+      "institute": "fixed_allowances",
+      "variant": "contingenza",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 18"
+      },
+      "discriminant": "contingenza",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes levels[*].fixed_allowances[contingenza] (all eight levels) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_1",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_1",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 1"
+      },
+      "discriminant": "contingenza_level_1",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[1].fixed_allowances[contingenza] matches €526,67; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_1s",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_1s",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 1s"
+      },
+      "discriminant": "contingenza_level_1s",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[1S].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[1S].fixed_allowances[contingenza] matches €528,67; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_2",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_2",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 2"
+      },
+      "discriminant": "contingenza_level_2",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[2].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[2].fixed_allowances[contingenza] matches €522,84; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_3",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_3",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 3"
+      },
+      "discriminant": "contingenza_level_3",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[3].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[3].fixed_allowances[contingenza] matches €520,34; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_4",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_4",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 4"
+      },
+      "discriminant": "contingenza_level_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[4].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[4].fixed_allowances[contingenza] matches €517,73; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_5",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_5",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 5"
+      },
+      "discriminant": "contingenza_level_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[5].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[5].fixed_allowances[contingenza] matches €515,65; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_6",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_6",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 6"
+      },
+      "discriminant": "contingenza_level_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[6].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[6].fixed_allowances[contingenza] matches €514,67; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_level_7",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_level_7",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2, livello 7"
+      },
+      "discriminant": "contingenza_level_7",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[7].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle levels[7].fixed_allowances[contingenza] matches €511,21; collect a level-specific test. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_contingenza_levels",
+      "institute": "fixed_allowances",
+      "variant": "contingenza_levels",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 2"
+      },
+      "discriminant": "contingenza_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:levels[*].fixed_allowances[contingenza].monthly.periods",
+      "calculation": "fixed_allowances",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes levels[*].fixed_allowances[contingenza] (all eight levels) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "fixed_allowances_pre_2016_hourly",
+      "institute": "fixed_allowances",
+      "variant": "pre_2016_hourly",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 12 c. 10"
+      },
+      "discriminant": "pre_2016_hourly",
+      "rule": "ccnl/funivie-anef:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_allowances_pre_2016_hourly using article Art. 12 c. 10 and collect a matching test."
+    },
+    {
+      "id": "fixed_allowances_quadri_function",
+      "institute": "fixed_allowances",
+      "variant": "quadri_function",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 5 c. 3"
+      },
+      "discriminant": "quadri_function",
+      "rule": "ccnl/funivie-anef:fixed_allowances",
+      "calculation": "fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]"
+      ],
+      "remediation": "Verified 118.79 against signed 2025 Art. 5 and levels[1S,1].fixed_allowances[IND_FUNZIONE_QUADRO] (EUR 118.79)."
+    },
+    {
+      "id": "fourteenth_month_apprentice",
+      "institute": "fourteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 15"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 11 c. 15: parameters.additional_months=14 and calendar/services.py reads it for extra-month scheduling, without a separate apprentice rule. Missing a collected funivie-anef apprentice June accrual/payment test."
+    },
+    {
+      "id": "fourteenth_month_ordinary",
+      "institute": "fourteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months (14, no separate June calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
+    },
+    {
+      "id": "healthcare_contributions_fontur",
+      "institute": "healthcare_contributions",
+      "variant": "fontur",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 48 B"
+      },
+      "discriminant": "fontur",
+      "rule": "ccnl/funivie-anef:healthcare_contributions",
+      "calculation": "healthcare_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement healthcare_contributions_fontur using article Art. 48 B and collect a matching test."
+    },
+    {
+      "id": "hourly_divisor_monthly",
+      "institute": "hourly_divisor",
+      "variant": "monthly",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 18"
+      },
+      "discriminant": "monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.hourly_divisor.periods",
+      "calculation": "hourly_divisor",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_hourly_divisor"
+      ],
+      "remediation": "Existing collected CCNL-specific node checks 173 in 2026; compensation/hourly/services.py uses the divisor."
+    },
+    {
+      "id": "marriage_leave_ordinary",
+      "institute": "marriage_leave",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/funivie-anef:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave_ordinary using article Art. 27 and collect a matching test."
+    },
+    {
+      "id": "maternity_early_interdiction",
+      "institute": "maternity",
+      "variant": "early_interdiction",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 42"
+      },
+      "discriminant": "early_interdiction",
+      "rule": "ccnl/funivie-anef:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity_early_interdiction using article Art. 42 and collect a matching test."
+    },
+    {
+      "id": "maternity_ordinary",
+      "institute": "maternity",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 42"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/funivie-anef:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity_ordinary using article Art. 42 and collect a matching test."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.time_supplements.supplement_bands[U_NIGHT_0] (25%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "overtime_holiday",
+      "institute": "overtime",
+      "variant": "holiday",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.time_supplements.overtime_bands[OT_FESTIVO] (50%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "overtime_multiperiod",
+      "institute": "overtime",
+      "variant": "multiperiod",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 17"
+      },
+      "discriminant": "multiperiod",
+      "rule": "ccnl/funivie-anef:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime_multiperiod using article Art. 17 and collect a matching test."
+    },
+    {
+      "id": "overtime_night",
+      "institute": "overtime",
+      "variant": "night",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "night",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.time_supplements.overtime_bands[OT_NOTTURNO] (50%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "overtime_weekly",
+      "institute": "overtime",
+      "variant": "weekly",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "weekly",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.time_supplements.overtime_bands[OT_DIURNO] (20%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "ccnl/funivie-anef:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave_abolished_holidays using article Art. 26 and collect a matching test."
+    },
+    {
+      "id": "paid_leave_rol_new_hire",
+      "institute": "paid_leave",
+      "variant": "rol_new_hire",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 12 cc. 7-8"
+      },
+      "discriminant": "rol_new_hire",
+      "rule": "ccnl/funivie-anef:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 12 72 annual paid hours from July 2025, 50% first hiring year, then 100%; collect test."
+    },
+    {
+      "id": "paid_leave_rol_pre_2016",
+      "institute": "paid_leave",
+      "variant": "rol_pre_2016",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 12 c. 9"
+      },
+      "discriminant": "rol_pre_2016",
+      "rule": "ccnl/funivie-anef:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 12 preserved 2016-cohort ROL rules, reconcile 64 vs 72 hours after July 2025; collect test."
+    },
+    {
+      "id": "paid_leave_solidarity_transfer",
+      "institute": "paid_leave",
+      "variant": "solidarity_transfer",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 41 bis"
+      },
+      "discriminant": "solidarity_transfer",
+      "rule": "ccnl/funivie-anef:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave_solidarity_transfer using article Art. 41 bis and collect a matching test."
+    },
+    {
+      "id": "paid_leave_weather_suspension",
+      "institute": "paid_leave",
+      "variant": "weather_suspension",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 16"
+      },
+      "discriminant": "weather_suspension",
+      "rule": "ccnl/funivie-anef:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_leave_weather_suspension using article Art. 16 and collect a matching test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 41 ter"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 41 ter: work_rules.parental_hourly regulates hourly leave with day_hours=null; absence/insured/parental/hourly/handlers.py reads it and uses average_daily_hours. Missing a collected funivie-anef test of daily-to-hourly pay and administrative 2-hour/operational half-day restrictions; the bundle does not yet encode those restrictions."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 10 lett. a"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/funivie-anef:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time_proportional using article Art. 10 lett. a and collect a matching test."
+    },
+    {
+      "id": "paternity_leave_extra_day",
+      "institute": "paternity_leave",
+      "variant": "extra_day",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 42 bis"
+      },
+      "discriminant": "extra_day",
+      "rule": "ccnl/funivie-anef:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement Art. 42 bis one additional employer-paid day in first five months (beyond statutory ten days); collect test."
+    },
+    {
+      "id": "pension_contributions_priamo",
+      "institute": "pension_contributions",
+      "variant": "priamo",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 48 A"
+      },
+      "discriminant": "priamo",
+      "rule": "ccnl/funivie-anef:pension_contributions",
+      "calculation": "pension_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contributions_priamo using article Art. 48 A and collect a matching test."
+    },
+    {
+      "id": "pension_contributions_tfr_cohort",
+      "institute": "pension_contributions",
+      "variant": "tfr_cohort",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 48 A"
+      },
+      "discriminant": "tfr_cohort",
+      "rule": "ccnl/funivie-anef:pension_contributions",
+      "calculation": "pension_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_contributions_tfr_cohort using article Art. 48 A and collect a matching test."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 13"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes parameters.seniority_increments.apprentice_level_amount (true) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "seniority_biennial",
+      "institute": "seniority",
+      "variant": "biennial",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "biennial",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.cadence_months/maximum_count",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_seniority_cadence"
+      ],
+      "remediation": "Existing collected CCNL-specific node checks 24-month cadence, maximum five increments; compensation/element/services.py reads these parameters."
+    },
+    {
+      "id": "seniority_level_amounts",
+      "institute": "seniority",
+      "variant": "level_amounts",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 3"
+      },
+      "discriminant": "level_amounts",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.seniority_increments.amount_by_level",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes parameters.seniority_increments.amount_by_level (70/65/60/55/50/45/40/35) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "seniority_pre_2016",
+      "institute": "seniority",
+      "variant": "pre_2016",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 19 norma transitoria"
+      },
+      "discriminant": "pre_2016",
+      "rule": "ccnl/funivie-anef:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Art. 19 and Annex 3.1 matured increment by level (81/75/68/62/56/50/47/39); ordinary bundle amounts omit cohort, external EarnedIncrements alone does not compute it; collect test."
+    },
+    {
+      "id": "seniority_pre_2016_level_amounts",
+      "institute": "seniority",
+      "variant": "pre_2016_level_amounts",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 3.1"
+      },
+      "discriminant": "pre_2016_level_amounts",
+      "rule": "ccnl/funivie-anef:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority_pre_2016_level_amounts using article Allegato 3.1 and collect a matching test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 18"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/funivie-anef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness_apprentice using article Art. 11 c. 18 and collect a matching test."
+    },
+    {
+      "id": "sickness_comporto_disability",
+      "institute": "sickness",
+      "variant": "comporto_disability",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 31 p. 4"
+      },
+      "discriminant": "comporto_disability",
+      "rule": "ccnl/funivie-anef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness_comporto_disability using article Art. 31 p. 4 and collect a matching test."
+    },
+    {
+      "id": "sickness_comporto_rolling",
+      "institute": "sickness",
+      "variant": "comporto_rolling",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 31 p. 4"
+      },
+      "discriminant": "comporto_rolling",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.sickness_rules.comporto_windows (180 days in 24 months) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "sickness_life_saving_therapy",
+      "institute": "sickness",
+      "variant": "life_saving_therapy",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 31 p. 4"
+      },
+      "discriminant": "life_saving_therapy",
+      "rule": "ccnl/funivie-anef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness_life_saving_therapy using Art. 31 p. 4 with input facts and collect a test."
+    },
+    {
+      "id": "sickness_ordinary",
+      "institute": "sickness",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 31 p. 5"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/funivie-anef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Correct work_rules.sickness_rules.carenza_integration_rate from 1.00 to signed Art. 31 first-three-day 0.50; fourth day onward 1.00; collect a specific test."
+    },
+    {
+      "id": "sickness_severe_pathology",
+      "institute": "sickness",
+      "variant": "severe_pathology",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 31 p. 5"
+      },
+      "discriminant": "severe_pathology",
+      "rule": "ccnl/funivie-anef:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness_severe_pathology using article Art. 31 p. 5 and collect a matching test."
+    },
+    {
+      "id": "study_leave_exam",
+      "institute": "study_leave",
+      "variant": "exam",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 27 bis"
+      },
+      "discriminant": "exam",
+      "rule": "ccnl/funivie-anef:study_leave",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave_exam using article Art. 27 bis and collect a matching test."
+    },
+    {
+      "id": "sunday_holiday_holiday",
+      "institute": "sunday_holiday",
+      "variant": "holiday",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_HOLIDAY_1]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.time_supplements.supplement_bands[U_HOLIDAY_1] (50%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "sunday_holiday_holiday_on_rest",
+      "institute": "sunday_holiday",
+      "variant": "holiday_on_rest",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "holiday_on_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.sunday_holidays.on_rest_day/divisor",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.sunday_holidays.on_rest_day/divisor (26) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "sunday_holiday_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.sunday_holidays.ex_november_fourth",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes work_rules.sunday_holidays.ex_november_fourth (1/26) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+    },
+    {
+      "id": "sunday_holiday_rest_missed",
+      "institute": "sunday_holiday",
+      "variant": "rest_missed",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 15 c. 5"
+      },
+      "discriminant": "rest_missed",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.supplement_bands[U_REST_DAY_2]",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 15 c. 5: work_rules.time_supplements.supplement_bands[U_REST_DAY_2] pays hours plus 50% on a missed rest day; compensation/supplement reads this band. Missing a collected funivie-anef test for this event and payment."
+    },
+    {
+      "id": "sunday_holiday_rest_shift",
+      "institute": "sunday_holiday",
+      "variant": "rest_shift",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 15"
+      },
+      "discriminant": "rest_shift",
+      "rule": "ccnl/funivie-anef:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday_rest_shift using article Art. 15 and collect a matching test."
+    },
+    {
+      "id": "sunday_holiday_sunday_daily",
+      "institute": "sunday_holiday",
+      "variant": "sunday_daily",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 24"
+      },
+      "discriminant": "sunday_daily",
+      "rule": "ccnl/funivie-anef:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sunday_holiday_sunday_daily using article Art. 24 and collect a matching test."
+    },
+    {
+      "id": "supplementary_work_part_time_above_quarter",
+      "institute": "supplementary_work",
+      "variant": "part_time_above_quarter",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 10 lett. d"
+      },
+      "discriminant": "part_time_above_quarter",
+      "rule": "ccnl/funivie-anef:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_work_part_time_above_quarter using article Art. 10 lett. d and collect a matching test."
+    },
+    {
+      "id": "supplementary_work_part_time_first_quarter",
+      "institute": "supplementary_work",
+      "variant": "part_time_first_quarter",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 10 lett. d"
+      },
+      "discriminant": "part_time_first_quarter",
+      "rule": "ccnl/funivie-anef:supplementary_work",
+      "calculation": "supplementary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_work_part_time_first_quarter using article Art. 10 lett. d and collect a matching test."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 36"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/funivie-anef:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice_death using article Art. 36 and collect a matching test."
+    },
+    {
+      "id": "termination_notice_level_four_seven",
+      "institute": "termination_notice",
+      "variant": "level_four_seven",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 34"
+      },
+      "discriminant": "level_four_seven",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/ccnl_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
+    },
+    {
+      "id": "termination_notice_level_one_super_one",
+      "institute": "termination_notice",
+      "variant": "level_one_super_one",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 34"
+      },
+      "discriminant": "level_one_super_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/ccnl_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
+    },
+    {
+      "id": "termination_notice_level_two_three",
+      "institute": "termination_notice",
+      "variant": "level_two_three",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 34"
+      },
+      "discriminant": "level_two_three",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.notice computes CCNL 60/30/15 days but dismissal of impiegati/quadri applies derived RDL 1825/1924 category mapping; collected tests/knowledge/ccnl_engine/termination/test_funivie_notice.py::test_the_band_of_each_case cover selected bands, not an independently verified legal reading for all variants."
+    },
+    {
+      "id": "termination_tfr_fixed_term",
+      "institute": "termination_tfr",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 8 c. 3"
+      },
+      "discriminant": "fixed_term",
+      "rule": "ccnl/funivie-anef:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr_fixed_term using Art. 8 c. 3 with input facts and collect a test."
+    },
+    {
+      "id": "termination_tfr_ordinary",
+      "institute": "termination_tfr",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 35 B"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/funivie-anef:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr_ordinary using article Art. 35 B and collect a matching test."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 35 A"
+      },
+      "discriminant": "pre_1982",
+      "rule": "ccnl/funivie-anef:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr_pre_1982 using article Art. 35 A and collect a matching test."
+    },
+    {
+      "id": "thirteenth_month_apprentice",
+      "institute": "thirteenth_month",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 15"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 11 c. 15: parameters.additional_months=14 and calendar/services.py reads it for extra-month scheduling, without a separate apprentice rule. Missing a collected funivie-anef apprentice December accrual/payment test."
+    },
+    {
+      "id": "thirteenth_month_ordinary",
+      "institute": "thirteenth_month",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 20"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle parameters.additional_months (14, no separate December calculation); exact accrual/timing not exercised in collected contract-specific test. Loader node tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_additional_months checks 14, not the month-specific payroll payment; collect a CCNL-specific payment test."
+    },
+    {
+      "id": "travel_allowance_reimbursement",
+      "institute": "travel_allowance",
+      "variant": "reimbursement",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "reimbursement",
+      "rule": "ccnl/funivie-anef:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "work_rules.capability_basis.travel_allowance currently none_in_ccnl; implement Art. 28 reimbursed actual documented travel, meals and lodging with company-policy option; collect test."
+    },
+    {
+      "id": "travel_allowance_relocation",
+      "institute": "travel_allowance",
+      "variant": "relocation",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "relocation",
+      "rule": "ccnl/funivie-anef:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_allowance_relocation using article Art. 29 and collect a matching test."
+    },
+    {
+      "id": "union_dues_minimum_percent",
+      "institute": "union_dues",
+      "variant": "minimum_percent",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "minimum_percent",
+      "rule": "ccnl/funivie-anef:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues_minimum_percent using article Art. 40 and collect a matching test."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_assembly using article Art. 40 and collect a matching test."
+    },
+    {
+      "id": "union_leave_assembly_outside_hours",
+      "institute": "union_leave",
+      "variant": "assembly_outside_hours",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 40 assemblea"
+      },
+      "discriminant": "assembly_outside_hours",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_assembly_outside_hours using Art. 40 assemblea with input facts and collect a test."
+    },
+    {
+      "id": "union_leave_cpo_members",
+      "institute": "union_leave",
+      "variant": "cpo_members",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "cpo_members",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_cpo_members using article Art. 40 and collect a matching test."
+    },
+    {
+      "id": "union_leave_delegate_small_employer",
+      "institute": "union_leave",
+      "variant": "delegate_small_employer",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "delegate_small_employer",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_delegate_small_employer using article Art. 40 and collect a matching test."
+    },
+    {
+      "id": "union_leave_officials",
+      "institute": "union_leave",
+      "variant": "officials",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "officials",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_officials using article Art. 40 and collect a matching test."
+    },
+    {
+      "id": "union_leave_onif_members",
+      "institute": "union_leave",
+      "variant": "onif_members",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 2.2 c. 8"
+      },
+      "discriminant": "onif_members",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_onif_members using article Art. 2.2 c. 8 and collect a matching test."
+    },
+    {
+      "id": "union_leave_rls_by_size",
+      "institute": "union_leave",
+      "variant": "rls_by_size",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Allegato 4 p. 6"
+      },
+      "discriminant": "rls_by_size",
+      "rule": "ccnl/funivie-anef:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave_rls_by_size using article Allegato 4 p. 6 and collect a matching test."
+    },
+    {
+      "id": "violence_leave_three_months",
+      "institute": "violence_leave",
+      "variant": "three_months",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 46 bis"
+      },
+      "discriminant": "three_months",
+      "rule": "ccnl/funivie-anef:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement violence_leave_three_months using article Art. 46 bis and collect a matching test."
+    },
+    {
+      "id": "welfare_ordinary_2026",
+      "institute": "welfare",
+      "variant": "ordinary_2026",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 49 appendice"
+      },
+      "discriminant": "ordinary_2026",
+      "rule": "ccnl/funivie-anef:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Art. 48 C annual 200 euros from 2025 plus 2025 renewal 75 euros = 275 euros in 2026, 285 if fully directed to pension; collect test."
+    },
+    {
+      "id": "welfare_ordinary_2027",
+      "institute": "welfare",
+      "variant": "ordinary_2027",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 49 appendice"
+      },
+      "discriminant": "ordinary_2027",
+      "rule": "ccnl/funivie-anef:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 2027 second 75-euro renewal tranche: annual 350 euros, 360 if fully directed to pension; 2026/27 tranches only; collect test."
+    },
+    {
+      "id": "welfare_seasonal_pro_rata",
+      "institute": "welfare",
+      "variant": "seasonal_pro_rata",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 48 C"
+      },
+      "discriminant": "seasonal_pro_rata",
+      "rule": "ccnl/funivie-anef:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare_seasonal_pro_rata using Art. 48 C with input facts and collect a test."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 11 c. 17"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/funivie-anef:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury_apprentice using article Art. 11 c. 17 and collect a matching test."
+    },
+    {
+      "id": "workplace_injury_ordinary",
+      "institute": "workplace_injury",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "funivie-anef-2025",
+        "section": "Art. 31 p. 7"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/funivie-anef:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury_ordinary using article Art. 31 p. 7 and collect a matching test."
+    }
+  ]
 }

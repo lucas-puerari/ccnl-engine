@@ -1,5 +1,1048 @@
 {
   "schema_version": 1,
   "ccnl_id": "comunicazione-artigianato-confartigianato",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_all",
+      "institute": "annual_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 32"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Replace 20/22 days with the signed 180 hours/year; test this CCNL’s 2026–27 accrual and settlement. The existing tests do not establish the corrected signed rule."
+    },
+    {
+      "id": "apprenticeship_administrative",
+      "institute": "apprenticeship",
+      "variant": "administrative",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 36 par. 7"
+      },
+      "discriminant": "administrative",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "apprenticeship_artisan_group_one",
+      "institute": "apprenticeship",
+      "variant": "artisan_group_one",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 36 par. 7"
+      },
+      "discriminant": "artisan_group_one",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "apprenticeship_artisan_group_two",
+      "institute": "apprenticeship",
+      "variant": "artisan_group_two",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 36 par. 7"
+      },
+      "discriminant": "artisan_group_two",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "apprenticeship_pre_2022_hires",
+      "institute": "apprenticeship",
+      "variant": "pre_2022_hires",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 36 par. 7"
+      },
+      "discriminant": "pre_2022_hires",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "banked_hours_four_percent_bonus",
+      "institute": "banked_hours",
+      "variant": "four_percent_bonus",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 28"
+      },
+      "discriminant": "four_percent_bonus",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:banked_hours",
+      "calculation": "src/ccnl_engine: banked_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the banked_hours_four_percent_bonus clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "base_salary_craft_2026",
+      "institute": "base_salary",
+      "variant": "craft_2026",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 33"
+      },
+      "discriminant": "craft_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 35 bis"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the base_salary_higher_duties clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 60"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "base_salary_internship",
+      "institute": "base_salary",
+      "variant": "internship",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 37"
+      },
+      "discriminant": "internship",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the base_salary_internship clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "base_salary_reinsertion",
+      "institute": "base_salary",
+      "variant": "reinsertion",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 38 bis"
+      },
+      "discriminant": "reinsertion",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the base_salary_reinsertion clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "base_salary_third_shift_divisor",
+      "institute": "base_salary",
+      "variant": "third_shift_divisor",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 60"
+      },
+      "discriminant": "third_shift_divisor",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The 156 divisor appears only in bundle provenance, not in a computed rate: add a 36-hour third-shift divisor, select it in the hourly engine path, and collect a CCNL-specific test."
+    },
+    {
+      "id": "bilateral_funds_ebna_monthly",
+      "institute": "bilateral_funds",
+      "variant": "ebna_monthly",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 17"
+      },
+      "discriminant": "ebna_monthly",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:bilateral_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the bilateral_funds_ebna_monthly clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "board_lodging_travel_expenses",
+      "institute": "board_lodging",
+      "variant": "travel_expenses",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 53"
+      },
+      "discriminant": "travel_expenses",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:board_lodging",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The expense rule appears only in travel_allowance provenance: add documented travel/board/lodging expense inputs and reimbursement computation, then collect a CCNL-specific test."
+    },
+    {
+      "id": "cash_handling_impiegati_seven_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_seven_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 68"
+      },
+      "discriminant": "impiegati_seven_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:cash_handling",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the cash_handling_impiegati_seven_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "equalisation_element_non_bilateral_twentyfive",
+      "institute": "equalisation_element",
+      "variant": "non_bilateral_twentyfive",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 17"
+      },
+      "discriminant": "non_bilateral_twentyfive",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:equalisation_element",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the equalisation_element_non_bilateral_twentyfive clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "function_allowance_quadri_post_august_2026",
+      "institute": "function_allowance",
+      "variant": "quadri_post_august_2026",
+      "source": {
+        "document_id": "comunicazione-quadri-2026",
+        "section": "Art. 71 Nota a verbale"
+      },
+      "discriminant": "quadri_post_august_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#levels[code=1A].fixed_allowances[code=IND_FUN].monthly",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_comunicazione_artigianato.py::test_the_quadri_allowance_starts_in_august[none-artigiana]",
+        "tests/mutation/ccnl_engine/compensation/test_comunicazione_artigianato.py::test_the_quadri_allowance_absorbs_half[none]"
+      ],
+      "remediation": "No test missing for this clause; retain signed-source review."
+    },
+    {
+      "id": "function_allowance_quadri_pre_august_2026",
+      "institute": "function_allowance",
+      "variant": "quadri_pre_august_2026",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 71"
+      },
+      "discriminant": "quadri_pre_august_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#levels[code=1A].fixed_allowances[code=IND_FUN].monthly",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct zero before August 2026: Art. 71 awards €51.65 since 1990; the existing August-start test asserts the conflicting zero. Add a pre-August signed-text test. The existing tests do not establish the corrected signed rule."
+    },
+    {
+      "id": "health_fund_monthly_contribution",
+      "institute": "health_fund",
+      "variant": "monthly_contribution",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 18"
+      },
+      "discriminant": "monthly_contribution",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:health_fund",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the health_fund_monthly_contribution clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "home_work_expenses_three_percent",
+      "institute": "home_work",
+      "variant": "expenses_three_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 54"
+      },
+      "discriminant": "expenses_three_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the home_work_expenses_three_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "home_work_indirect_twenty_two_percent",
+      "institute": "home_work",
+      "variant": "indirect_twenty_two_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 54"
+      },
+      "discriminant": "indirect_twenty_two_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the home_work_indirect_twenty_two_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "home_work_minimum_seven_percent",
+      "institute": "home_work",
+      "variant": "minimum_seven_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 54"
+      },
+      "discriminant": "minimum_seven_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the home_work_minimum_seven_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "home_work_piecework",
+      "institute": "home_work",
+      "variant": "piecework",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 54"
+      },
+      "discriminant": "piecework",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the home_work_piecework clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "home_work_tfr_seven_point_four_percent",
+      "institute": "home_work",
+      "variant": "tfr_seven_point_four_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 54"
+      },
+      "discriminant": "tfr_seven_point_four_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:home_work",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the home_work_tfr_seven_point_four_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_assembly",
+      "institute": "leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 6"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_assembly clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_bereavement",
+      "institute": "leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 41"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_bereavement clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_ex_festivities",
+      "institute": "leave",
+      "variant": "ex_festivities",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 59"
+      },
+      "discriminant": "ex_festivities",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_ex_festivities clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_exams",
+      "institute": "leave",
+      "variant": "exams",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 11"
+      },
+      "discriminant": "exams",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_exams clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_gender_violence",
+      "institute": "leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. nuovo - Congedi per vittime di violenza di genere"
+      },
+      "discriminant": "gender_violence",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_gender_violence clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_marriage",
+      "institute": "leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 45"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_marriage clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_rol",
+      "institute": "leave",
+      "variant": "rol",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 25"
+      },
+      "discriminant": "rol",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_rol clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_study",
+      "institute": "leave",
+      "variant": "study",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 10"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_study clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_training",
+      "institute": "leave",
+      "variant": "training",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 14"
+      },
+      "discriminant": "training",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_training clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "leave_union_officer",
+      "institute": "leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 7"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:leave",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the leave_union_officer clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "maternity_compulsory_topup",
+      "institute": "maternity",
+      "variant": "compulsory_topup",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 44"
+      },
+      "discriminant": "compulsory_topup",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:maternity",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the maternity_compulsory_topup clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "night_work_ordinary_forty_percent",
+      "institute": "night_work",
+      "variant": "ordinary_forty_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 27"
+      },
+      "discriminant": "ordinary_forty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[0]",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "overtime_holiday_fifty_percent",
+      "institute": "overtime",
+      "variant": "holiday_fifty_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 27"
+      },
+      "discriminant": "holiday_fifty_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[code=OT_FESTIVO]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "overtime_holiday_night_sixtyfive_percent",
+      "institute": "overtime",
+      "variant": "holiday_night_sixtyfive_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 27"
+      },
+      "discriminant": "holiday_night_sixtyfive_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the overtime_holiday_night_sixtyfive_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "overtime_weekday_thirtyfive_percent",
+      "institute": "overtime",
+      "variant": "weekday_thirtyfive_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 27"
+      },
+      "discriminant": "weekday_thirtyfive_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct OT_DIURNO 25% to signed 35%; add a CCNL-specific overtime test. The existing tests do not establish the corrected signed rule."
+    },
+    {
+      "id": "part_time_elastic_eight_percent",
+      "institute": "part_time",
+      "variant": "elastic_eight_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 39"
+      },
+      "discriminant": "elastic_eight_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:part_time",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the part_time_elastic_eight_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "part_time_proportional",
+      "institute": "part_time",
+      "variant": "proportional",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 39"
+      },
+      "discriminant": "proportional",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:part_time",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the part_time_proportional clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "part_time_supplementary_ten_percent",
+      "institute": "part_time",
+      "variant": "supplementary_ten_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 39"
+      },
+      "discriminant": "supplementary_ten_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:part_time",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the part_time_supplementary_ten_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "pension_fund_employee_and_employer_one_percent",
+      "institute": "pension_fund",
+      "variant": "employee_and_employer_one_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 55"
+      },
+      "discriminant": "employee_and_employer_one_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:pension_fund",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the pension_fund_employee_and_employer_one_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 36 par. 19"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "seniority_impiegati",
+      "institute": "seniority",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 67"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "seniority_operai",
+      "institute": "seniority",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 58"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "shift_work_first_second_six_percent",
+      "institute": "shift_work",
+      "variant": "first_second_six_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 26"
+      },
+      "discriminant": "first_second_six_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[6]",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "shift_work_third_twentyfour_percent",
+      "institute": "shift_work",
+      "variant": "third_twentyfour_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 26"
+      },
+      "discriminant": "third_twentyfour_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[7]",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "sickness_disability_extra_ninety_days",
+      "institute": "sickness",
+      "variant": "disability_extra_ninety_days",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 62"
+      },
+      "discriminant": "disability_extra_ninety_days",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the sickness_disability_extra_ninety_days clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "sickness_impiegati_over_six_years",
+      "institute": "sickness",
+      "variant": "impiegati_over_six_years",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_over_six_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add impiegati tenure-based 6 months full + 4 months half (the common 180-day full-pay rule is insufficient); add a CCNL-specific test. The existing tests do not establish the corrected signed rule."
+    },
+    {
+      "id": "sickness_impiegati_upto_six_years",
+      "institute": "sickness",
+      "variant": "impiegati_upto_six_years",
+      "source": {
+        "document_id": "comunicazione-rinnovo-2024-fistel",
+        "section": "Art. 69"
+      },
+      "discriminant": "impiegati_upto_six_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add impiegati up-to-six-years 6 months full and category-specific computation; add a CCNL-specific test. The existing tests do not establish the corrected signed rule."
+    },
+    {
+      "id": "sickness_operai",
+      "institute": "sickness",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 62"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Add operai-specific day bands and INPS integration instead of the undifferentiated 180-day rule; add a CCNL-specific test. The existing tests do not establish the corrected signed rule."
+    },
+    {
+      "id": "solidarity_fund_ordinary",
+      "institute": "solidarity_fund",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 17"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.solidarity_fund",
+      "calculation": "src/ccnl_engine: solidarity_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "sunday_holiday_holiday_fortyfive_percent",
+      "institute": "sunday_holiday",
+      "variant": "holiday_fortyfive_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 27"
+      },
+      "discriminant": "holiday_fortyfive_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[1]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "sunday_holiday_impiegati_sunday_26th",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_sunday_26th",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 64"
+      },
+      "discriminant": "impiegati_sunday_26th",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "sunday_holiday_operai_sunday_sixth",
+      "institute": "sunday_holiday",
+      "variant": "operai_sunday_sixth",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 59"
+      },
+      "discriminant": "operai_sunday_sixth",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.sunday_holidays.by_category.operaio",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "sunday_holiday_rest_elsewhere_ten_percent",
+      "institute": "sunday_holiday",
+      "variant": "rest_elsewhere_ten_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 27"
+      },
+      "discriminant": "rest_elsewhere_ten_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands[5]",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "termination_notice_closure",
+      "institute": "termination_notice",
+      "variant": "closure",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 49"
+      },
+      "discriminant": "closure",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_comunicazione.py::test_the_band_by_sector_level_and_category[None-6-operaio-closure-expected1]"
+      ],
+      "remediation": "No test missing for this clause; retain signed-source review."
+    },
+    {
+      "id": "termination_notice_impiegati",
+      "institute": "termination_notice",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 70"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 63"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "termination_tfr_ordinary",
+      "institute": "termination_tfr",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 50"
+      },
+      "discriminant": "ordinary",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the termination_tfr_ordinary clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 66"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 61"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+    },
+    {
+      "id": "travel_allowance_ten_euro_ten_days",
+      "institute": "travel_allowance",
+      "variant": "ten_euro_ten_days",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 53"
+      },
+      "discriminant": "ten_euro_ten_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_comunicazione_artigianato.py::test_the_trasferta_stops_at_ten_days_a_month"
+      ],
+      "remediation": "Recheck the signed clause against the collected scenario"
+    },
+    {
+      "id": "union_dues_delegated_one_percent",
+      "institute": "union_dues",
+      "variant": "delegated_one_percent",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 9"
+      },
+      "discriminant": "delegated_one_percent",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:union_dues",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the union_dues_delegated_one_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "worker_category_level_5_progression",
+      "institute": "worker_category",
+      "variant": "level_5_progression",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 24"
+      },
+      "discriminant": "level_5_progression",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:worker_category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the worker_category_level_5_progression clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "worker_category_level_6_progression",
+      "institute": "worker_category",
+      "variant": "level_6_progression",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 24"
+      },
+      "discriminant": "level_6_progression",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:worker_category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the worker_category_level_6_progression clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "working_time_flexibility_supplement",
+      "institute": "working_time",
+      "variant": "flexibility_supplement",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 30"
+      },
+      "discriminant": "flexibility_supplement",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:working_time",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the working_time_flexibility_supplement clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    },
+    {
+      "id": "workplace_injury_operai_topup",
+      "institute": "workplace_injury",
+      "variant": "operai_topup",
+      "source": {
+        "document_id": "ccnl-area-comunicazione-2018",
+        "section": "Art. 62"
+      },
+      "discriminant": "operai_topup",
+      "rule": "ccnl/comunicazione-artigianato-confartigianato:workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the workplace_injury_operai_topup clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+    }
+  ]
 }

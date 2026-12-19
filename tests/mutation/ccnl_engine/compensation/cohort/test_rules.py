@@ -32,6 +32,7 @@ def _d100(hired_on: date | None) -> Decimal:
     return ccnl.level_by_code("D100").base_salary.value_at(_JANUARY)
 
 
+@pytest.mark.census("consorzi-di-bonifica-snebi")
 @pytest.mark.parametrize(
     ("hired_on", "salary"),
     [

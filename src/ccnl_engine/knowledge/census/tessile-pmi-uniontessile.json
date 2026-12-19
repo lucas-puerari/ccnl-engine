@@ -1,5 +1,2824 @@
 {
   "schema_version": 1,
   "ccnl_id": "tessile-pmi-uniontessile",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_impiegati_tenure",
+      "institute": "annual_leave",
+      "variant": "impiegati_tenure",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 4 impiegati"
+      },
+      "discriminant": "impiegati_tenure",
+      "rule": "ccnl/tessile-pmi-uniontessile:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 4 weeks through 10 years, 4 weeks plus 1 day through 18 years, then 5 weeks, plus 2025 CIG accrual; test each tenure boundary."
+    },
+    {
+      "id": "annual_leave_intermedi_accrual",
+      "institute": "annual_leave",
+      "variant": "intermedi_accrual",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 3 intermedi"
+      },
+      "discriminant": "intermedi_accrual",
+      "rule": "ccnl/tessile-pmi-uniontessile:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave-specific 1/12 accrual and two-week threshold; parameters.accrual_rule is for the thirteenth month, not leave. Collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_intermedi_tenure",
+      "institute": "annual_leave",
+      "variant": "intermedi_tenure",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 3 intermedi"
+      },
+      "discriminant": "intermedi_tenure",
+      "rule": "ccnl/tessile-pmi-uniontessile:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 4 weeks through 12 years, 4 weeks plus 1 day through 20 years, then 5 weeks, plus CIG accrual; test boundaries."
+    },
+    {
+      "id": "annual_leave_operai_cig",
+      "institute": "annual_leave",
+      "variant": "operai_cig",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 12 operai"
+      },
+      "discriminant": "operai_cig",
+      "rule": "ccnl/tessile-pmi-uniontessile:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 4 weeks yearly including up to 2 weeks CIG per month from March 2025; test CIG and 14-day month threshold."
+    },
+    {
+      "id": "annual_leave_qualification_transition",
+      "institute": "annual_leave",
+      "variant": "qualification_transition",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 57"
+      },
+      "discriminant": "qualification_transition",
+      "rule": "ccnl/tessile-pmi-uniontessile:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Credit prior-category service toward leave entitlement and notice on qualification change."
+    },
+    {
+      "id": "apprenticeship_three_stage_pay",
+      "institute": "apprenticeship",
+      "variant": "three_stage_pay",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2016-10-12",
+        "section": "Art. 31"
+      },
+      "discriminant": "three_stage_pay",
+      "rule": "ccnl/tessile-pmi-uniontessile:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement two levels below for first 12 months, one below for next 12, destination level for last 12, exceptions for final level 2/2bis; collect payroll tests."
+    },
+    {
+      "id": "base_salary_apparel_profile_classification",
+      "institute": "base_salary",
+      "variant": "apparel_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Confezioni abbigliamento classificazioni pp. 188-198"
+      },
+      "discriminant": "apparel_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify garment, linen, leather garment and accessories operai by duty level; test."
+    },
+    {
+      "id": "base_salary_bottoni_profile_classification",
+      "institute": "base_salary",
+      "variant": "bottoni_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Bottoni classificazioni pp. 226-228"
+      },
+      "discriminant": "bottoni_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map button-making worker profiles to pay levels, including promotion conditions; test."
+    },
+    {
+      "id": "base_salary_calzature",
+      "institute": "base_salary",
+      "variant": "calzature",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 46"
+      },
+      "discriminant": "calzature",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.calzature",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_tessile_pmi_calzature.py::test_the_calzature_table_of_level_8[calzature-2507.94]"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "base_salary_calzature_profile_classification",
+      "institute": "base_salary",
+      "variant": "calzature_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Calzature classificazioni pp. 228-235"
+      },
+      "discriminant": "calzature_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map footwear CAD, management, production jobs to levels 8-1 and period promotions; test."
+    },
+    {
+      "id": "base_salary_canapa_corderia_profile_classification",
+      "institute": "base_salary",
+      "variant": "canapa_corderia_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Canapa lino corderia e trecce pp. 164-174"
+      },
+      "discriminant": "canapa_corderia_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map hemp, linen, cordage, straw goods job classifications and timed level upgrades; test."
+    },
+    {
+      "id": "base_salary_cappelli_profile_classification",
+      "institute": "base_salary",
+      "variant": "cappelli_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Feltro e cappello classificazioni pp. 218-224"
+      },
+      "discriminant": "cappelli_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map wool/fur felt hats and headwear manufacturing roles to level-linked salary; test."
+    },
+    {
+      "id": "base_salary_cotone_profile_classification",
+      "institute": "base_salary",
+      "variant": "cotone_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Cotone classificazioni pp. 142-151"
+      },
+      "discriminant": "cotone_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map cotton-worker duty profiles to salary levels (including 3-bis/2-bis) and test."
+    },
+    {
+      "id": "base_salary_elastic_textiles_profile_classification",
+      "institute": "base_salary",
+      "variant": "elastic_textiles_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Nastri tessuti elastici pp. 205-208"
+      },
+      "discriminant": "elastic_textiles_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map elastic textile and hosiery worker duties to salary levels and tenure transitions; test."
+    },
+    {
+      "id": "base_salary_feltro_profile_classification",
+      "institute": "base_salary",
+      "variant": "feltro_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Feltro classificazioni pp. 159-165"
+      },
+      "discriminant": "feltro_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map feltro tessuto, feltro battuto and hunting-goods worker profiles by level; test."
+    },
+    {
+      "id": "base_salary_giocattoli",
+      "institute": "base_salary",
+      "variant": "giocattoli",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 46"
+      },
+      "discriminant": "giocattoli",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.giocattoli",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific test verifying the quoted amount and conditions."
+    },
+    {
+      "id": "base_salary_giocattoli_profile_classification",
+      "institute": "base_salary",
+      "variant": "giocattoli_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Giocattoli classificazioni pp. 247-252"
+      },
+      "discriminant": "giocattoli_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map toys sector job roles to grades 1-7, six-month entry limit, category equivalences; test."
+    },
+    {
+      "id": "base_salary_graduate_minimum_level",
+      "institute": "base_salary",
+      "variant": "graduate_minimum_level",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 1 impiegati"
+      },
+      "discriminant": "graduate_minimum_level",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enforce graduate/diploma hiring levels including bottoni exceptions; test."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2016-10-12",
+        "section": "Art. 55"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute higher-duty pay differential and retained 50% difference after qualifying substitution; add duty and duration facts."
+    },
+    {
+      "id": "base_salary_impiegati_quadri_profile_classification",
+      "institute": "base_salary",
+      "variant": "impiegati_quadri_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Classificazione impiegati e quadri, pp. 137-139"
+      },
+      "discriminant": "impiegati_quadri_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify roles into levels 8-2 by duties and apply sector salary grid; add profile tests."
+    },
+    {
+      "id": "base_salary_impiegati_suspension_full",
+      "institute": "base_salary",
+      "variant": "impiegati_suspension_full",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 2 impiegati"
+      },
+      "discriminant": "impiegati_suspension_full",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve full pay on employer-ordered non-CIG reduction/suspension; test."
+    },
+    {
+      "id": "base_salary_interfodere_juta_profile_classification",
+      "institute": "base_salary",
+      "variant": "interfodere_juta_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Interfodere juta amianto e tende pp. 213-217"
+      },
+      "discriminant": "interfodere_juta_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map interfodere, jute, historical asbestos/friction and waterproof goods worker roles to level/pay, with current applicability checked; test."
+    },
+    {
+      "id": "base_salary_intermedi_profile_classification",
+      "institute": "base_salary",
+      "variant": "intermedi_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Classificazione intermedi, pp. 139-141"
+      },
+      "discriminant": "intermedi_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map intermediate profiles to duty levels, assistants to impiegati level-5 treatment; test."
+    },
+    {
+      "id": "base_salary_intermedi_suspension_full",
+      "institute": "base_salary",
+      "variant": "intermedi_suspension_full",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 1 intermedi"
+      },
+      "discriminant": "intermedi_suspension_full",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve full monthly actual pay for employer-ordered non-CIG interruption or reduction of intermedi work; test."
+    },
+    {
+      "id": "base_salary_jolly_level",
+      "institute": "base_salary",
+      "variant": "jolly_level",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 10 operai"
+      },
+      "discriminant": "jolly_level",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode higher level assignment for qualifying jolly job profile and test."
+    },
+    {
+      "id": "base_salary_lana_profile_classification",
+      "institute": "base_salary",
+      "variant": "lana_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Lana classificazioni pp. 151-160"
+      },
+      "discriminant": "lana_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map wool workers' jobs to levels 5 through 1 including bis levels and test."
+    },
+    {
+      "id": "base_salary_maglieria_profile_classification",
+      "institute": "base_salary",
+      "variant": "maglieria_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Maglieria calzetteria classificazioni pp. 195-200"
+      },
+      "discriminant": "maglieria_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map knitwear, hosiery and knitted-textile roles to level/pay, including temporary entry and promotions; test."
+    },
+    {
+      "id": "base_salary_national_pay_components",
+      "institute": "base_salary",
+      "variant": "national_pay_components",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 47"
+      },
+      "discriminant": "national_pay_components",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Include qualifying contractual wage components in direct and deferred remuneration bases; test."
+    },
+    {
+      "id": "base_salary_nonwoven_profile_classification",
+      "institute": "base_salary",
+      "variant": "nonwoven_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Tessuto non tessuto classificazioni pp. 223-225"
+      },
+      "discriminant": "nonwoven_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map nonwoven textile operai to wage level, including temporary level 1; test."
+    },
+    {
+      "id": "base_salary_occhiali_corrected",
+      "institute": "base_salary",
+      "variant": "occhiali_corrected",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Verbale 21 febbraio 2025"
+      },
+      "discriminant": "occhiali_corrected",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.occhiali",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific test verifying the quoted amount and conditions."
+    },
+    {
+      "id": "base_salary_occhiali_profile_classification",
+      "institute": "base_salary",
+      "variant": "occhiali_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Occhiali classificazioni pp. 244-247"
+      },
+      "discriminant": "occhiali_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map eyewear roles to levels including 6 quadri, 4 special and six-month entry period; test."
+    },
+    {
+      "id": "base_salary_operai_absence_deduction",
+      "institute": "base_salary",
+      "variant": "operai_absence_deduction",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 1 operai"
+      },
+      "discriminant": "operai_absence_deduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Monthly working-hours divisor for absence deductions; collect an operai absence calculation with actual monthly hours."
+    },
+    {
+      "id": "base_salary_pelli_cuoio_corrected",
+      "institute": "base_salary",
+      "variant": "pelli_cuoio_corrected",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Verbale 21 febbraio 2025"
+      },
+      "discriminant": "pelli_cuoio_corrected",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.pelli_cuoio",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific test verifying the quoted amount and conditions."
+    },
+    {
+      "id": "base_salary_pelli_cuoio_profile_classification",
+      "institute": "base_salary",
+      "variant": "pelli_cuoio_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Pelli cuoio classificazioni pp. 235-240"
+      },
+      "discriminant": "pelli_cuoio_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map leather industry role profiles including 4S, category and salary levels; test."
+    },
+    {
+      "id": "base_salary_penne_corrected",
+      "institute": "base_salary",
+      "variant": "penne_corrected",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Verbale 21 febbraio 2025"
+      },
+      "discriminant": "penne_corrected",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary_by_subsector.penne",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific test verifying the quoted amount and conditions."
+    },
+    {
+      "id": "base_salary_penne_profile_classification",
+      "institute": "base_salary",
+      "variant": "penne_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Penne spazzole pennelli classificazioni pp. 241-246"
+      },
+      "discriminant": "penne_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map pen, brush and paintbrush roles to levels and quadro status; test."
+    },
+    {
+      "id": "base_salary_serico_profile_classification",
+      "institute": "base_salary",
+      "variant": "serico_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Serico seta classificazioni pp. 178-190"
+      },
+      "discriminant": "serico_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map silk finishing, weaving, synthetic fibers and twisting worker profiles to wage levels; test."
+    },
+    {
+      "id": "base_salary_tessile",
+      "institute": "base_salary",
+      "variant": "tessile",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 46"
+      },
+      "discriminant": "tessile",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific test verifying the quoted amount and conditions."
+    },
+    {
+      "id": "base_salary_tessili_vari_profile_classification",
+      "institute": "base_salary",
+      "variant": "tessili_vari_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Tessili vari classificazioni pp. 201-208"
+      },
+      "discriminant": "tessili_vari_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map miscellaneous textile worker sub-sector profiles into salary levels; test."
+    },
+    {
+      "id": "base_salary_tintoria_profile_classification",
+      "institute": "base_salary",
+      "variant": "tintoria_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Tintoria stamperia classificazioni pp. 172-177"
+      },
+      "discriminant": "tintoria_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map textile dyeing, printing and finishing profiles to wage levels; test."
+    },
+    {
+      "id": "base_salary_tulli_ricami_profile_classification",
+      "institute": "base_salary",
+      "variant": "tulli_ricami_profile_classification",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Tulli ricami e accessori pp. 208-214"
+      },
+      "discriminant": "tulli_ricami_profile_classification",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map lace, embroidery, curtains and weaving accessories worker profiles to levels; test."
+    },
+    {
+      "id": "base_salary_untrained_adult_training",
+      "institute": "base_salary",
+      "variant": "untrained_adult_training",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 31"
+      },
+      "discriminant": "untrained_adult_training",
+      "rule": "ccnl/tessile-pmi-uniontessile:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement exceptional newly hired untrained adult pay progression with the signed wage rules; test."
+    },
+    {
+      "id": "bilateral_funds_enfea_opnc",
+      "institute": "bilateral_funds",
+      "variant": "enfea_opnc",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2020-01-24",
+        "section": "Art. 13"
+      },
+      "discriminant": "enfea_opnc",
+      "rule": "ccnl/tessile-pmi-uniontessile:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly ENFEA EUR 4.50 (part-time <=20h EUR 4.25) and OPNC EUR 1.50 without RLS / EUR 0.50 with RLS; test."
+    },
+    {
+      "id": "bilateral_funds_historic_2010_twelve_euros",
+      "institute": "bilateral_funds",
+      "variant": "historic_2010_twelve_euros",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 10"
+      },
+      "discriminant": "historic_2010_twelve_euros",
+      "rule": "ccnl/tessile-pmi-uniontessile:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "euro 12,00"
+    },
+    {
+      "id": "bilateral_funds_non_member_ear",
+      "institute": "bilateral_funds",
+      "variant": "non_member_ear",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2020-01-24",
+        "section": "Art. 13"
+      },
+      "discriminant": "non_member_ear",
+      "rule": "ccnl/tessile-pmi-uniontessile:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 25 x 13 on missing any ENFEA, OPNC, or ENFEA Salute membership, proportional part-time/apprentices; exclude TFR; test."
+    },
+    {
+      "id": "bilateral_funds_safety_18_or_6_employee",
+      "institute": "bilateral_funds",
+      "variant": "safety_18_or_6_employee",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 13 art. 16"
+      },
+      "discriminant": "safety_18_or_6_employee",
+      "rule": "ccnl/tessile-pmi-uniontessile:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute annual safety fund employer contribution 18 without RLS vs 6 with RLS; reconcile renewal and test."
+    },
+    {
+      "id": "board_lodging_missing_canteen",
+      "institute": "board_lodging",
+      "variant": "missing_canteen",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 66"
+      },
+      "discriminant": "missing_canteen",
+      "rule": "ccnl/tessile-pmi-uniontessile:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly EUR 0.33 cash meal substitution if no canteen or unable to use it; test."
+    },
+    {
+      "id": "cash_handling_impiegati_six_percent",
+      "institute": "cash_handling",
+      "variant": "impiegati_six_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 6 impiegati"
+      },
+      "discriminant": "impiegati_six_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:cash_handling",
+      "calculation": "cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 6% of ERN to qualifying cash handlers; test."
+    },
+    {
+      "id": "equalisation_element_egr_240",
+      "institute": "equalisation_element",
+      "variant": "egr_240",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2020-01-24",
+        "section": "Art. 12 bis"
+      },
+      "discriminant": "egr_240",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_two_yearly_elements_in_the_same_june"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "equalisation_element_june_110",
+      "institute": "equalisation_element",
+      "variant": "june_110",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2020-01-24",
+        "section": "Art. 12 ter"
+      },
+      "discriminant": "june_110",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_elements[0]",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "expense_reimbursement_home_workers_two_percent",
+      "institute": "expense_reimbursement",
+      "variant": "home_workers_two_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 par. 6(d)"
+      },
+      "discriminant": "home_workers_two_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:expense_reimbursement",
+      "calculation": "expense_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse machinery/premises/energy/accessories at 2% of earnings; test."
+    },
+    {
+      "id": "flexible_hours_premium_17_20_percent",
+      "institute": "flexible_hours",
+      "variant": "premium_17_20_percent",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2020-01-24",
+        "section": "Art. 39"
+      },
+      "discriminant": "premium_17_20_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement first 48 hours at 17%, further hours at 20%, maximum 104 yearly (112 if agreed), compensatory rest; test."
+    },
+    {
+      "id": "flexible_hours_recovery_17_20_percent",
+      "institute": "flexible_hours",
+      "variant": "recovery_17_20_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 39"
+      },
+      "discriminant": "recovery_17_20_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:flexible_hours",
+      "calculation": "flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the 17% first 48 hours and 20% remainder flexible-work premium and recovery treatment; test."
+    },
+    {
+      "id": "health_fund_enfea_salute",
+      "institute": "health_fund",
+      "variant": "enfea_salute",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2020-01-24",
+        "section": "Sanità integrativa"
+      },
+      "discriminant": "enfea_salute",
+      "rule": "ccnl/tessile-pmi-uniontessile:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement EUR 10 employer monthly health fund after probation for eligible permanent, apprentice or fixed-term >=6 months; test."
+    },
+    {
+      "id": "hourly_divisor_calzature_36_hours",
+      "institute": "hourly_divisor",
+      "variant": "calzature_36_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 48"
+      },
+      "discriminant": "calzature_36_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "calculation": "hourly_divisor",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle uses 173 versus 156 for calzature 6x6; implement regime-dependent divisor and test."
+    },
+    {
+      "id": "hourly_divisor_calzature_39_hours",
+      "institute": "hourly_divisor",
+      "variant": "calzature_39_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 48"
+      },
+      "discriminant": "calzature_39_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "calculation": "hourly_divisor",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle uses 173 versus 169 for the calzature 39-hour regime; implement regime-dependent divisor and test."
+    },
+    {
+      "id": "hourly_divisor_giocattoli_173_33",
+      "institute": "hourly_divisor",
+      "variant": "giocattoli_173_33",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 48"
+      },
+      "discriminant": "giocattoli_173_33",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "calculation": "hourly_divisor",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle uses 173 versus signed giocattoli 173.33; implement subsector-dependent divisor and test."
+    },
+    {
+      "id": "hourly_divisor_penne_173_33",
+      "institute": "hourly_divisor",
+      "variant": "penne_173_33",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 48"
+      },
+      "discriminant": "penne_173_33",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.hourly_divisor",
+      "calculation": "hourly_divisor",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle `parameters.hourly_divisor` uses 173, whereas the signed penne text says 173.33; implement subsector-dependent divisor and test."
+    },
+    {
+      "id": "late_wage_interest_after_ten_days",
+      "institute": "late_wage_interest",
+      "variant": "after_ten_days",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 51"
+      },
+      "discriminant": "after_ten_days",
+      "rule": "ccnl/tessile-pmi-uniontessile:late_wage_interest",
+      "calculation": "late_wage_interest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute late salary payment interest after exceptional extension, 5% over official rate where prescribed; test."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 62"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "ccnl/tessile-pmi-uniontessile:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide 15 consecutive paid days (operai/intermedi 100% net less INPS benefit)."
+    },
+    {
+      "id": "maternity_leave_impiegati_1995_cohort",
+      "institute": "maternity_leave",
+      "variant": "impiegati_1995_cohort",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 8 impiegati nota 2"
+      },
+      "discriminant": "impiegati_1995_cohort",
+      "rule": "ccnl/tessile-pmi-uniontessile:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay legacy 27% of monthly pay in first optional postpartum month; test."
+    },
+    {
+      "id": "maternity_leave_impiegati_full_five_months",
+      "institute": "maternity_leave",
+      "variant": "impiegati_full_five_months",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 8 impiegati"
+      },
+      "discriminant": "impiegati_full_five_months",
+      "rule": "ccnl/tessile-pmi-uniontessile:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate statutory maternity to full pay in first five months; test."
+    },
+    {
+      "id": "maternity_leave_intermedi_1995_cohort",
+      "institute": "maternity_leave",
+      "variant": "intermedi_1995_cohort",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 6 intermedi nota 2"
+      },
+      "discriminant": "intermedi_1995_cohort",
+      "rule": "ccnl/tessile-pmi-uniontessile:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Legacy optional postpartum 27% in first month; test."
+    },
+    {
+      "id": "maternity_leave_intermedi_full_five_months",
+      "institute": "maternity_leave",
+      "variant": "intermedi_full_five_months",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 6 intermedi"
+      },
+      "discriminant": "intermedi_full_five_months",
+      "rule": "ccnl/tessile-pmi-uniontessile:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Top up to full actual pay in first five months; test."
+    },
+    {
+      "id": "maternity_leave_operai_net_full",
+      "institute": "maternity_leave",
+      "variant": "operai_net_full",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 15 operai"
+      },
+      "discriminant": "operai_net_full",
+      "rule": "ccnl/tessile-pmi-uniontessile:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate compulsory maternity to 100% of net normal pay; collect test."
+    },
+    {
+      "id": "night_work_contract_night_hours",
+      "institute": "night_work",
+      "variant": "contract_night_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 43"
+      },
+      "discriminant": "contract_night_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.supplement_bands[TEX_NIGHT,TEX_NIGHT_6X6]",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect 22:00–06:00 night and rotating 6x6 night premium tests; verify night-hour classification."
+    },
+    {
+      "id": "night_work_home_workers_night_holiday",
+      "institute": "night_work",
+      "variant": "home_workers_night_holiday",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 par. 8"
+      },
+      "discriminant": "home_workers_night_holiday",
+      "rule": "ccnl/tessile-pmi-uniontessile:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply internal-worker night/holiday premium to indispensable 22-06/home holiday hours; test."
+    },
+    {
+      "id": "overtime_discontinuous_operai",
+      "institute": "overtime",
+      "variant": "discontinuous_operai",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Arts. 4-5 operai"
+      },
+      "discriminant": "discontinuous_operai",
+      "rule": "ccnl/tessile-pmi-uniontessile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement discontinuous worker schedule and overtime rate selection; test."
+    },
+    {
+      "id": "overtime_historic_inclusive_rates",
+      "institute": "overtime",
+      "variant": "historic_inclusive_rates",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 5 note tabella 2.2"
+      },
+      "discriminant": "historic_inclusive_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The current 35/45/56/61/66% bands are read; test that post-1996 inclusive rates replace rather than stack with historic rates."
+    },
+    {
+      "id": "overtime_individual_time_bank",
+      "institute": "overtime",
+      "variant": "individual_time_bank",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 41"
+      },
+      "discriminant": "individual_time_bank",
+      "rule": "ccnl/tessile-pmi-uniontessile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue elected overtime to individual time bank preserving premium and payout when due; test."
+    },
+    {
+      "id": "overtime_occhiali_2025",
+      "institute": "overtime",
+      "variant": "occhiali_2025",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 40"
+      },
+      "discriminant": "occhiali_2025",
+      "rule": "ccnl/tessile-pmi-uniontessile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the 27% occhiali daytime overtime rate effective March 2025; the bundle has only textile 35/45% overtime bands. Collect a CCNL occhiali test."
+    },
+    {
+      "id": "overtime_part_time_24_percent",
+      "institute": "overtime",
+      "variant": "part_time_24_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 44"
+      },
+      "discriminant": "part_time_24_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the missing 24% part-time supplementary band (not in work_rules.time_supplements), and collect a CCNL-specific test."
+    },
+    {
+      "id": "overtime_part_time_supplementary",
+      "institute": "overtime",
+      "variant": "part_time_supplementary",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2016-10-12",
+        "section": "Art. 44"
+      },
+      "discriminant": "part_time_supplementary",
+      "rule": "ccnl/tessile-pmi-uniontessile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24% up to 40 hours, consent and indirect-pay treatment; collect a CCNL-specific test."
+    },
+    {
+      "id": "overtime_quadri_level_seven_forfait",
+      "institute": "overtime",
+      "variant": "quadri_level_seven_forfait",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 40"
+      },
+      "discriminant": "quadri_level_seven_forfait",
+      "rule": "ccnl/tessile-pmi-uniontessile:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement contractual treatment of 7th-level staff and quadri overtime beyond normal hours; test."
+    },
+    {
+      "id": "overtime_sector_rate_matrix",
+      "institute": "overtime",
+      "variant": "sector_rate_matrix",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 40"
+      },
+      "discriminant": "sector_rate_matrix",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Textile 35/45/56/61/66% bands are present, but other subsector matrices are missing; implement those overrides and collect sector-specific non-stacking tests."
+    },
+    {
+      "id": "overtime_weekly_contract_threshold",
+      "institute": "overtime",
+      "variant": "weekly_contract_threshold",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 40"
+      },
+      "discriminant": "weekly_contract_threshold",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.overtime_bands[OT_TEX_DAY_AFTER_FIVE].hour_threshold_per_week",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Textile 45-hour tier is tested; add tests and overrides for non-textile weekly contractual thresholds."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 59"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to three paid days per year for bereavement or certified serious family illness."
+    },
+    {
+      "id": "paid_leave_bone_marrow_donor",
+      "institute": "paid_leave",
+      "variant": "bone_marrow_donor",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 59"
+      },
+      "discriminant": "bone_marrow_donor",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay bone-marrow donor tests for medically necessary duration."
+    },
+    {
+      "id": "paid_leave_continuing_training",
+      "institute": "paid_leave",
+      "variant": "continuing_training",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 67"
+      },
+      "discriminant": "continuing_training",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid continuing-training leave subject to 150 hours per person and employer annual hour pool."
+    },
+    {
+      "id": "paid_leave_home_workers_22_percent",
+      "institute": "paid_leave",
+      "variant": "home_workers_22_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 par. 6(a)"
+      },
+      "discriminant": "home_workers_22_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 22% of full pay as substitute for annual leave, thirteenth and public holidays; test."
+    },
+    {
+      "id": "paid_leave_student_exam_days",
+      "institute": "paid_leave",
+      "variant": "student_exam_days",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 68"
+      },
+      "discriminant": "student_exam_days",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Grant paid student examination day and preceding two working days, observing contract conditions; test."
+    },
+    {
+      "id": "paid_time_off_calzature_52_hours",
+      "institute": "paid_time_off",
+      "variant": "calzature_52_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "calzature_52_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement footwear shift-worker annual reduction with non-shift and 6x6 schedule distinctions; test."
+    },
+    {
+      "id": "paid_time_off_giocattoli_annual_reduction",
+      "institute": "paid_time_off",
+      "variant": "giocattoli_annual_reduction",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "giocattoli_annual_reduction",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement toy-sector annual reduction with schedule and tenure conditions; test."
+    },
+    {
+      "id": "paid_time_off_impiegati_ex_holidays",
+      "institute": "paid_time_off",
+      "variant": "impiegati_ex_holidays",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 3 impiegati"
+      },
+      "discriminant": "impiegati_ex_holidays",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue four eight-hour or five six-hour days; test."
+    },
+    {
+      "id": "paid_time_off_intermedi_ex_holidays",
+      "institute": "paid_time_off",
+      "variant": "intermedi_ex_holidays",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 2 intermedi"
+      },
+      "discriminant": "intermedi_ex_holidays",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model four 8-hour rest days on 5-day week or five 6-hour days on 6-day week; test."
+    },
+    {
+      "id": "paid_time_off_occhiali_day_56_hours",
+      "institute": "paid_time_off",
+      "variant": "occhiali_day_56_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 occhiali"
+      },
+      "discriminant": "occhiali_day_56_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 56 annual paid reduction hours for occhiali daily workers."
+    },
+    {
+      "id": "paid_time_off_occhiali_five_by_eight_64_hours",
+      "institute": "paid_time_off",
+      "variant": "occhiali_five_by_eight_64_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 occhiali 5x8"
+      },
+      "discriminant": "occhiali_five_by_eight_64_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 64 annual hours for rolling-rest 5x8 schedule."
+    },
+    {
+      "id": "paid_time_off_occhiali_nights_50_extra_8_hours",
+      "institute": "paid_time_off",
+      "variant": "occhiali_nights_50_extra_8_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 occhiali 5x8"
+      },
+      "discriminant": "occhiali_nights_50_extra_8_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test eight additional annual hours upon 50 worked nights in preceding year."
+    },
+    {
+      "id": "paid_time_off_occhiali_shift_52_hours",
+      "institute": "paid_time_off",
+      "variant": "occhiali_shift_52_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 occhiali"
+      },
+      "discriminant": "occhiali_shift_52_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 52 annual hours for occhiali teams; confirm the sector's OCR of 52 hours in source scan."
+    },
+    {
+      "id": "paid_time_off_occhiali_six_day_36",
+      "institute": "paid_time_off",
+      "variant": "occhiali_six_day_36",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "occhiali_six_day_36",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 36-hour eyewear shift six-day schedule at unchanged salary and annual reduction; test."
+    },
+    {
+      "id": "paid_time_off_pelli_cuoio_56_hours",
+      "institute": "paid_time_off",
+      "variant": "pelli_cuoio_56_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 pelli e cuoio"
+      },
+      "discriminant": "pelli_cuoio_56_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 56 annual paid hours for ordinary pelli/cuoio employees with holiday absorption."
+    },
+    {
+      "id": "paid_time_off_pelli_sellerie_52_60_hours",
+      "institute": "paid_time_off",
+      "variant": "pelli_sellerie_52_60_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 10 p. 313"
+      },
+      "discriminant": "pelli_sellerie_52_60_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 52 annual hours plus 8 for 3-shift or fixed-night employees at 50 night threshold; test."
+    },
+    {
+      "id": "paid_time_off_pelli_two_personal_days",
+      "institute": "paid_time_off",
+      "variant": "pelli_two_personal_days",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 12"
+      },
+      "discriminant": "pelli_two_personal_days",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Permit two individual paid ex-holiday/worktime reduction days subject to 48h notice and 3% limit; test."
+    },
+    {
+      "id": "paid_time_off_penne_day_56_hours",
+      "institute": "paid_time_off",
+      "variant": "penne_day_56_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 penne"
+      },
+      "discriminant": "penne_day_56_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test penne/spazzole daily workers' 56-hour paid reduction."
+    },
+    {
+      "id": "paid_time_off_penne_nights_50_extra_8_hours",
+      "institute": "paid_time_off",
+      "variant": "penne_nights_50_extra_8_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 penne"
+      },
+      "discriminant": "penne_nights_50_extra_8_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test additional 8 paid hours after 50 worked night shifts, evaluated in preceding calendar year."
+    },
+    {
+      "id": "paid_time_off_penne_shift_48_hours",
+      "institute": "paid_time_off",
+      "variant": "penne_shift_48_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 penne"
+      },
+      "discriminant": "penne_shift_48_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 48-hour paid reduction for penne shift workers."
+    },
+    {
+      "id": "paid_time_off_penne_six_day_24_hours",
+      "institute": "paid_time_off",
+      "variant": "penne_six_day_24_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 penne 6x6"
+      },
+      "discriminant": "penne_six_day_24_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 24 annual paid hours (12 plus additional 12) under the penne 6x6 schedule rather than ordinary ROL."
+    },
+    {
+      "id": "paid_time_off_tessile_64_hours",
+      "institute": "paid_time_off",
+      "variant": "tessile_64_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "tessile_64_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 64-hour annual reduction under textile shift schedule and 8-hour night-work extra at qualifying threshold; test."
+    },
+    {
+      "id": "paid_time_off_tessile_night_50_threshold",
+      "institute": "paid_time_off",
+      "variant": "tessile_night_50_threshold",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "tessile_night_50_threshold",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue extra 8 annual PTO hours only upon at least 50 nights in the year; test."
+    },
+    {
+      "id": "paid_time_off_tessile_six_day_24_hours",
+      "institute": "paid_time_off",
+      "variant": "tessile_six_day_24_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38 tessile 6x6"
+      },
+      "discriminant": "tessile_six_day_24_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_time_off",
+      "calculation": "paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test 24 annual paid hours for six-day 36-hour regime, distinguishing the ordinary tessile ROL."
+    },
+    {
+      "id": "paid_training_leave_rls_training_hours",
+      "institute": "paid_training_leave",
+      "variant": "rls_training_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 13 art. 10"
+      },
+      "discriminant": "rls_training_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_training_leave",
+      "calculation": "paid_training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 36 initial and 8 annual RLS safety training hours within working time; assess current laws; test."
+    },
+    {
+      "id": "paid_union_leave_home_workers_sixteen_hours",
+      "institute": "paid_union_leave",
+      "variant": "home_workers_sixteen_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 par. 7"
+      },
+      "discriminant": "home_workers_sixteen_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay designated home workers up to 16 union-meeting hours annually on qualified-worker convention pay; test."
+    },
+    {
+      "id": "paid_union_leave_rls_safety_forty_hours",
+      "institute": "paid_union_leave",
+      "variant": "rls_safety_forty_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 13 art. 3"
+      },
+      "discriminant": "rls_safety_forty_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 40 hours annually to safety representative, excluding separately paid statutory duties; test."
+    },
+    {
+      "id": "paid_union_leave_rsu_hours",
+      "institute": "paid_union_leave",
+      "variant": "rsu_hours",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Arts. 20-21"
+      },
+      "discriminant": "rsu_hours",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid release entitlement by workforce and employee representative category; test."
+    },
+    {
+      "id": "paid_union_leave_union_officers",
+      "institute": "paid_union_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 25"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_union_leave",
+      "calculation": "paid_union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union-office leave and applicable annual limit; test."
+    },
+    {
+      "id": "paid_working_time_steam_boiler_startup",
+      "institute": "paid_working_time",
+      "variant": "steam_boiler_startup",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Cotone operai livello 4"
+      },
+      "discriminant": "steam_boiler_startup",
+      "rule": "ccnl/tessile-pmi-uniontessile:paid_working_time",
+      "calculation": "paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay boiler startup and shutdown as working time; test."
+    },
+    {
+      "id": "parental_leave_employer_topup",
+      "institute": "parental_leave",
+      "variant": "employer_topup",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 15 operai"
+      },
+      "discriminant": "employer_topup",
+      "rule": "ccnl/tessile-pmi-uniontessile:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement March 2025 employer top-up from statutory 30% to 60% for up to 3 months only where no higher statutory indemnity; test."
+    },
+    {
+      "id": "parental_leave_paternity_extra_day",
+      "institute": "parental_leave",
+      "variant": "paternity_extra_day",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 58"
+      },
+      "discriminant": "paternity_extra_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_uniontessile_paternity.py::test_the_day_after_the_statutory_ones_is_the_employer_s[eleventh_day]"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "part_time_elastic_15_percent",
+      "institute": "part_time",
+      "variant": "elastic_15_percent",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2016-10-12",
+        "section": "Art. 44"
+      },
+      "discriminant": "elastic_15_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer-triggered elastic work placement/hour changes at 15% unless requested by worker; test."
+    },
+    {
+      "id": "part_time_proportional_pay",
+      "institute": "part_time",
+      "variant": "proportional_pay",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 44"
+      },
+      "discriminant": "proportional_pay",
+      "rule": "ccnl/tessile-pmi-uniontessile:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement proportional wages and accruing contractual benefits for reduced part-time schedule; test."
+    },
+    {
+      "id": "pension_fund_first_job_tfr_all",
+      "institute": "pension_fund",
+      "variant": "first_job_tfr_all",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 5 contribuzione"
+      },
+      "discriminant": "first_job_tfr_all",
+      "rule": "ccnl/tessile-pmi-uniontessile:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For post-28 April 1993 first occupation transfer all accruing TFR to Fondapi; test."
+    },
+    {
+      "id": "pension_fund_fondapi_employee_2018_1_6",
+      "institute": "pension_fund",
+      "variant": "fondapi_employee_2018_1_6",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2016-2019",
+        "section": "Art. 33bis/Protocollo 5; rinnovo 2025 Art. 33"
+      },
+      "discriminant": "fondapi_employee_2018_1_6",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.employer_funds[0].employee_min_rate.periods[0].value",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Signed 2010 1.50% plus 2016 renewal +0.10% from 2018 = 1.60% employee; bundle matches 0.0160 from 2026 but lacks a collected contract-specific employee contribution test."
+    },
+    {
+      "id": "pension_fund_fondapi_employer",
+      "institute": "pension_fund",
+      "variant": "fondapi_employer",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 33"
+      },
+      "discriminant": "fondapi_employer",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.employer_funds[0].rate",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[tessile]"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "pension_fund_legacy_tfr_ern_two_percent",
+      "institute": "pension_fund",
+      "variant": "legacy_tfr_ern_two_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 5 verbale 2002"
+      },
+      "discriminant": "legacy_tfr_ern_two_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Redirect 2% annual ERN of TFR where applicable, coordinate later law; test."
+    },
+    {
+      "id": "pension_fund_thirteen_installments",
+      "institute": "pension_fund",
+      "variant": "thirteen_installments",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 5 norme contribuzione"
+      },
+      "discriminant": "thirteen_installments",
+      "rule": "ccnl/tessile-pmi-uniontessile:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate employee and employer pension contributions on each of 13 ERN installments; test."
+    },
+    {
+      "id": "piecework_home_workers_tariff",
+      "institute": "piecework",
+      "variant": "home_workers_tariff",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 parr. 1-5"
+      },
+      "discriminant": "home_workers_tariff",
+      "rule": "ccnl/tessile-pmi-uniontessile:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate home-worker full piecework tariff from equivalent internal wages, piecework premium, accessories and measured time; test."
+    },
+    {
+      "id": "piecework_minimum_guarantee",
+      "institute": "piecework",
+      "variant": "minimum_guarantee",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 8 operai"
+      },
+      "discriminant": "minimum_guarantee",
+      "rule": "ccnl/tessile-pmi-uniontessile:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model individually negotiated piecework tariffs and documented minimum-earnings protection; test."
+    },
+    {
+      "id": "piecework_operai_incentive_tariffs",
+      "institute": "piecework",
+      "variant": "operai_incentive_tariffs",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Arts. 6-8 operai"
+      },
+      "discriminant": "operai_incentive_tariffs",
+      "rule": "ccnl/tessile-pmi-uniontessile:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement operai piecework earnings and premium from actual unit tariffs and minimum guaranteed pay; test."
+    },
+    {
+      "id": "piecework_post_1996_conversion",
+      "institute": "piecework",
+      "variant": "post_1996_conversion",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 5 p. 291"
+      },
+      "discriminant": "post_1996_conversion",
+      "rule": "ccnl/tessile-pmi-uniontessile:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reconcile post-1996 piecework percentage against final conversion tables and earlier asserted 7.5%; implement correct rates and test."
+    },
+    {
+      "id": "production_bonus_giocattoli_legacy_lire_table",
+      "institute": "production_bonus",
+      "variant": "giocattoli_legacy_lire_table",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 13 p. 315"
+      },
+      "discriminant": "giocattoli_legacy_lire_table",
+      "rule": "ccnl/tessile-pmi-uniontessile:production_bonus",
+      "calculation": "production_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine whether level-linked legacy monthly production prize continues in 2026, convert lire to EUR at official rate, implement and test if owed."
+    },
+    {
+      "id": "school_allowance_children",
+      "institute": "school_allowance",
+      "variant": "children",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 68"
+      },
+      "discriminant": "children",
+      "rule": "ccnl/tessile-pmi-uniontessile:school_allowance",
+      "calculation": "school_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add documented school/transport and qualifying vocational study facts, company-set rate and ENFEA interactions; test."
+    },
+    {
+      "id": "seniority_calzature",
+      "institute": "seniority",
+      "variant": "calzature",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 50"
+      },
+      "discriminant": "calzature",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.calzature",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[calzature-6-96-39.76]"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "seniority_giocattoli",
+      "institute": "seniority",
+      "variant": "giocattoli",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 50 giocattoli"
+      },
+      "discriminant": "giocattoli",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.giocattoli",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[giocattoli-7-240-64.30]"
+      ],
+      "remediation": "Five biennial increments; tested at level 7."
+    },
+    {
+      "id": "seniority_giocattoli_pre_1980_legacy",
+      "institute": "seniority",
+      "variant": "giocattoli_pre_1980_legacy",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 14 pp. 315-316"
+      },
+      "discriminant": "giocattoli_pre_1980_legacy",
+      "rule": "ccnl/tessile-pmi-uniontessile:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve pre-July 1980 toy-sector seniority amounts and category-dependent 14/8 maxima, absorb operai at first two steps; test."
+    },
+    {
+      "id": "seniority_occhiali",
+      "institute": "seniority",
+      "variant": "occhiali",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 50 occhiali"
+      },
+      "discriminant": "occhiali",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.occhiali",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[occhiali-4s-120-41.30]"
+      ],
+      "remediation": "Five biennial increments; tested at level 4S."
+    },
+    {
+      "id": "seniority_pelli_cuoio",
+      "institute": "seniority",
+      "variant": "pelli_cuoio",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 50 pelli e cuoio"
+      },
+      "discriminant": "pelli_cuoio",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.pelli_cuoio",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[pelli_cuoio-4s-120-34.60]"
+      ],
+      "remediation": "Four biennial increments; tested at level 4S."
+    },
+    {
+      "id": "seniority_pelli_pre_1979_legacy",
+      "institute": "seniority",
+      "variant": "pelli_pre_1979_legacy",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 8 pp. 311-312"
+      },
+      "discriminant": "pelli_pre_1979_legacy",
+      "rule": "ccnl/tessile-pmi-uniontessile:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve historical seniority steps of pelli e cuoio workers active since June 1979 and apply absorption; test."
+    },
+    {
+      "id": "seniority_penne",
+      "institute": "seniority",
+      "variant": "penne",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 50"
+      },
+      "discriminant": "penne",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments_by_subsector.penne",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[penne-4s-48-15.78]"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "seniority_penne_pre_1979_legacy",
+      "institute": "seniority",
+      "variant": "penne_pre_1979_legacy",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 12 pp. 314-315"
+      },
+      "discriminant": "penne_pre_1979_legacy",
+      "rule": "ccnl/tessile-pmi-uniontessile:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve historic scatti of pen/brush workers hired by June 1979 including 14 impiegati/8 intermedi maxima; test."
+    },
+    {
+      "id": "seniority_pre_1979_legacy",
+      "institute": "seniority",
+      "variant": "pre_1979_legacy",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 2 p. 289"
+      },
+      "discriminant": "pre_1979_legacy",
+      "rule": "ccnl/tessile-pmi-uniontessile:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry forward pre-1979 contractual scatti for still-active legacy cohorts (up to 12, bottoni 10); test."
+    },
+    {
+      "id": "seniority_tessile",
+      "institute": "seniority",
+      "variant": "tessile",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 50 tessile-abbigliamento-moda"
+      },
+      "discriminant": "tessile",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[None-8-96-51.65]"
+      ],
+      "remediation": "Four biennial increments; tested at level 8."
+    },
+    {
+      "id": "shift_work_pelli_sellerie_1_05_percent",
+      "institute": "shift_work",
+      "variant": "pelli_sellerie_1_05_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 10 p. 313"
+      },
+      "discriminant": "pelli_sellerie_1_05_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 1.05% on shift hours including paid 30-minute break under eligible duration conditions; test."
+    },
+    {
+      "id": "shift_work_pelli_sellerie_piecework_break",
+      "institute": "shift_work",
+      "variant": "pelli_sellerie_piecework_break",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 10 p. 312"
+      },
+      "discriminant": "pelli_sellerie_piecework_break",
+      "rule": "ccnl/tessile-pmi-uniontessile:shift_work",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay half-hour of realized piecework utility during paid shift break in auto/motorcycle saddlery; test."
+    },
+    {
+      "id": "shift_work_squadre",
+      "institute": "shift_work",
+      "variant": "squadre",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 42"
+      },
+      "discriminant": "squadre",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.time_supplements.supplement_bands[TEX_DAY_SHIFT]",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a contract-specific 1.38% squad-hour and paid half-hour calculation, including the art. 42 exclusions."
+    },
+    {
+      "id": "sickness_apprentice_integration",
+      "institute": "sickness",
+      "variant": "apprentice_integration",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 31"
+      },
+      "discriminant": "apprentice_integration",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice sickness integration with INPS and distinguish injury not at work; test."
+    },
+    {
+      "id": "sickness_calzature_twelve_month_comporto",
+      "institute": "sickness",
+      "variant": "calzature_twelve_month_comporto",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 64"
+      },
+      "discriminant": "calzature_twelve_month_comporto",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply footwear-specific continuous and multiple-episode sickness limits and 28-month window; test."
+    },
+    {
+      "id": "sickness_cig_impiegati_coordination",
+      "institute": "sickness",
+      "variant": "cig_impiegati_coordination",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 8 pp. 276-277"
+      },
+      "discriminant": "cig_impiegati_coordination",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay category sickness within CIG caps, distinguishing pre-existing vs newly onset and CIGS; test."
+    },
+    {
+      "id": "sickness_cig_operai_coordination",
+      "institute": "sickness",
+      "variant": "cig_operai_coordination",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 8 pp. 274-276"
+      },
+      "discriminant": "cig_operai_coordination",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply conditional CIG illness integration by timing, site/team scope, zero/short hours; test."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 30"
+      },
+      "discriminant": "fixed_term_comporto",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add fixed-term comporto of half contract length, minimum 30 days, and stop employer sick pay at comporto; test."
+    },
+    {
+      "id": "sickness_giocattoli_thirteen_month_comporto",
+      "institute": "sickness",
+      "variant": "giocattoli_thirteen_month_comporto",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 64"
+      },
+      "discriminant": "giocattoli_thirteen_month_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.giocattoli.sickness_rules.comporto_windows[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a giocattoli-specific 394/912-day rolling comporto calculation."
+    },
+    {
+      "id": "sickness_home_workers_half_percent",
+      "institute": "sickness",
+      "variant": "home_workers_half_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 par. 6(b)"
+      },
+      "discriminant": "home_workers_half_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay additional 0.50% of aggregate earnings for incapacity periods; test."
+    },
+    {
+      "id": "sickness_impiegati_four_months",
+      "institute": "sickness",
+      "variant": "impiegati_four_months",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 7 impiegati"
+      },
+      "discriminant": "impiegati_four_months",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full pay first four months, half after, include planned shift premiums; test."
+    },
+    {
+      "id": "sickness_intermedi_cig",
+      "institute": "sickness",
+      "variant": "intermedi_cig",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 5 intermedi"
+      },
+      "discriminant": "intermedi_cig",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No sickness top-up where INPS pays CIG; test."
+    },
+    {
+      "id": "sickness_intermedi_four_months",
+      "institute": "sickness",
+      "variant": "intermedi_four_months",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 5 intermedi"
+      },
+      "discriminant": "intermedi_four_months",
+      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full net pay first four months, half thereafter, insurer deduction; test."
+    },
+    {
+      "id": "sickness_occhiali_thirteen_month_comporto",
+      "institute": "sickness",
+      "variant": "occhiali_thirteen_month_comporto",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 64"
+      },
+      "discriminant": "occhiali_thirteen_month_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.occhiali.sickness_rules.comporto_windows[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect an occhiali-specific 394/912-day rolling comporto calculation."
+    },
+    {
+      "id": "sickness_operai_first_three_half_then_full",
+      "institute": "sickness",
+      "variant": "operai_first_three_half_then_full",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 14 operai"
+      },
+      "discriminant": "operai_first_three_half_then_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uniontessile_sickness.py::test_an_ordinary_episode_of_ten_days"
+      ],
+      "remediation": "The tested 50% first three days / full net days 4–10 match; add a test through day 180 and later half-pay bands."
+    },
+    {
+      "id": "sickness_pelli_cuoio_comporto",
+      "institute": "sickness",
+      "variant": "pelli_cuoio_comporto",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 64"
+      },
+      "discriminant": "pelli_cuoio_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules.comporto_windows[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Default 394 days and 909-day rolling window apply to pelli; collect a pelli-specific computation including 455-day serious disease."
+    },
+    {
+      "id": "sickness_penne_thirteen_month_comporto",
+      "institute": "sickness",
+      "variant": "penne_thirteen_month_comporto",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 64"
+      },
+      "discriminant": "penne_thirteen_month_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.subsector_rules.penne.sickness_rules.comporto_windows[0]",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a penne-specific 394/912-day rolling comporto calculation."
+    },
+    {
+      "id": "sickness_serious_illness",
+      "institute": "sickness",
+      "variant": "serious_illness",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 63"
+      },
+      "discriminant": "serious_illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uniontessile_sickness.py::test_a_serious_illness_reaches_fifteen_months"
+      ],
+      "remediation": "Recheck the signed clause with the collected test."
+    },
+    {
+      "id": "sickness_tessile_thirteen_month_comporto",
+      "institute": "sickness",
+      "variant": "tessile_thirteen_month_comporto",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 64"
+      },
+      "discriminant": "tessile_thirteen_month_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.sickness_rules.comporto_windows[0]",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_uniontessile_sickness.py::test_past_the_window_the_comporto_ends"
+      ],
+      "remediation": "394 days / rolling 909 days are tested in the textile default; collect a full 13-month window and sector-specific tests."
+    },
+    {
+      "id": "sunday_holiday_impiegati_holiday_overlap",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_holiday_overlap",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 3 impiegati e quadri"
+      },
+      "discriminant": "impiegati_holiday_overlap",
+      "rule": "ccnl/tessile-pmi-uniontessile:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add missing 1/26 and patron-saint 2/26 overlap provisions; test impiegati/quadri for this CCNL."
+    },
+    {
+      "id": "sunday_holiday_intermedi_holiday_overlap",
+      "institute": "sunday_holiday",
+      "variant": "intermedi_holiday_overlap",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 2 intermedi"
+      },
+      "discriminant": "intermedi_holiday_overlap",
+      "rule": "ccnl/tessile-pmi-uniontessile:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add missing 1/26 and patron-saint 2/26 overlap provisions; test intermedi for this CCNL."
+    },
+    {
+      "id": "sunday_holiday_operai_1_26_overlap",
+      "institute": "sunday_holiday",
+      "variant": "operai_1_26_overlap",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 11 operai"
+      },
+      "discriminant": "operai_1_26_overlap",
+      "rule": "ccnl/tessile-pmi-uniontessile:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add missing 1/26 and patron-saint 2/26 overlap provisions; the bundle lists only three civil holiday dates. Collect a CCNL payroll test."
+    },
+    {
+      "id": "sunday_holiday_operai_holiday_overlap",
+      "institute": "sunday_holiday",
+      "variant": "operai_holiday_overlap",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 11 operai"
+      },
+      "discriminant": "operai_holiday_overlap",
+      "rule": "ccnl/tessile-pmi-uniontessile:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode 1/26 overlap pay for Saturday/Sunday and applicable double overlap; work_rules.sunday_holidays has only three dates, not the pay rate. Collect a CCNL test."
+    },
+    {
+      "id": "task_allowance_apparel_cutters_5_16457",
+      "institute": "task_allowance",
+      "variant": "apparel_cutters_5_16457",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Confezioni indennità di mansione"
+      },
+      "discriminant": "apparel_cutters_5_16457",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 5.16457 monthly to level-3 marked garment cutters; test."
+    },
+    {
+      "id": "task_allowance_apparel_utility_conversion",
+      "institute": "task_allowance",
+      "variant": "apparel_utility_conversion",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Allegato 5 pp. 291-293"
+      },
+      "discriminant": "apparel_utility_conversion",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reconcile provisional 7.78% vs definitive table 2.2 (1996) with older 18.75% apparel utility rate and test current applicable amount."
+    },
+    {
+      "id": "task_allowance_apparel_utility_worker_18_75",
+      "institute": "task_allowance",
+      "variant": "apparel_utility_worker_18_75",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Confezioni operaio livello 3"
+      },
+      "discriminant": "apparel_utility_worker_18_75",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 18.75% to economy or piecework wages of qualifying utility/roving workers; test."
+    },
+    {
+      "id": "task_allowance_bottoni_fresisti_5_16456",
+      "institute": "task_allowance",
+      "variant": "bottoni_fresisti_5_16456",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Bottoni indennità di mansione"
+      },
+      "discriminant": "bottoni_fresisti_5_16456",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 5.16456 monthly to level-3 specialist milling operai with restricted collective absorption; test."
+    },
+    {
+      "id": "task_allowance_calzature_quadro_51_64",
+      "institute": "task_allowance",
+      "variant": "calzature_quadro_51_64",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Calzature declaratorie 8° livello"
+      },
+      "discriminant": "calzature_quadro_51_64",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay gross EUR 51.64 monthly to footwear quadro with absorption of enterprise allowance; test."
+    },
+    {
+      "id": "task_allowance_corderia_weavers_5_16457",
+      "institute": "task_allowance",
+      "variant": "corderia_weavers_5_16457",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Canapa corderia indennità di mansione"
+      },
+      "discriminant": "corderia_weavers_5_16457",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 5.16457 monthly to level-2 weavers outside wool and feltro; test."
+    },
+    {
+      "id": "task_allowance_cotone_weavers_5_16457",
+      "institute": "task_allowance",
+      "variant": "cotone_weavers_5_16457",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Cotone indennità di mansione"
+      },
+      "discriminant": "cotone_weavers_5_16457",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 5.16457 monthly to qualifying level-2 weavers, subject to later promotions; test."
+    },
+    {
+      "id": "task_allowance_maglieria_machines_5_16457",
+      "institute": "task_allowance",
+      "variant": "maglieria_machines_5_16457",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Maglieria indennità di mansione"
+      },
+      "discriminant": "maglieria_machines_5_16457",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay monthly EUR 5.16457 to designated level-2 circular or rectilinear machine operai; test."
+    },
+    {
+      "id": "task_allowance_multiple_duties",
+      "institute": "task_allowance",
+      "variant": "multiple_duties",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2016-10-12",
+        "section": "Art. 55"
+      },
+      "discriminant": "multiple_duties",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement monthly EUR 6.1974 (level 2) or EUR 7.7468 (level 3) for four distinct qualifying duties; test."
+    },
+    {
+      "id": "task_allowance_nonwoven_weavers_5_16456",
+      "institute": "task_allowance",
+      "variant": "nonwoven_weavers_5_16456",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Tessuto non tessuto indennità di mansione"
+      },
+      "discriminant": "nonwoven_weavers_5_16456",
+      "rule": "ccnl/tessile-pmi-uniontessile:task_allowance",
+      "calculation": "task_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay EUR 5.16456 monthly to qualifying level-2 weavers, test exact amount and eligibility."
+    },
+    {
+      "id": "task_allowance_quadro_51_6456",
+      "institute": "task_allowance",
+      "variant": "quadro_51_6456",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 11 impiegati"
+      },
+      "discriminant": "quadro_51_6456",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#levels[8].fixed_allowances[IND_FUN].monthly",
+      "calculation": "task_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle rounds contractual EUR 51.6456 to EUR 51.65; collect a CCNL-specific payroll test for a quadro including allowance and absorption."
+    },
+    {
+      "id": "termination_notice_fixed_term_early",
+      "institute": "termination_notice",
+      "variant": "fixed_term_early",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 30"
+      },
+      "discriminant": "fixed_term_early",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement half indefinite-term notice on early resignation except 1 week for operai levels 1-2, 2 weeks for levels 3-5; test."
+    },
+    {
+      "id": "termination_notice_impiegati_quadri",
+      "institute": "termination_notice",
+      "variant": "impiegati_quadri",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 12 impiegati"
+      },
+      "discriminant": "impiegati_quadri",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement level/tenure notice grid of 1–4 months, mid-/end-month commencement, and 1 month certified training extension; test."
+    },
+    {
+      "id": "termination_notice_intermedi",
+      "institute": "termination_notice",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 8 intermedi"
+      },
+      "discriminant": "intermedi",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1, 1.5 or 2 months for service <=5, <=10, >10 years, mid-/end-month commencement and training extension; test."
+    },
+    {
+      "id": "termination_notice_operai_training",
+      "institute": "termination_notice",
+      "variant": "operai_training",
+      "source": {
+        "document_id": "uniontessile-rinnovo-2024-2027",
+        "section": "Art. 16 operai"
+      },
+      "discriminant": "operai_training",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement operai 1 or 2 working weeks plus 1 month for qualifying employer-paid certified training; test."
+    },
+    {
+      "id": "termination_notice_qualification_transition",
+      "institute": "termination_notice",
+      "variant": "qualification_transition",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 57"
+      },
+      "discriminant": "qualification_transition",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve prior service across operai, intermedi and impiegati qualification changes when computing notice; test."
+    },
+    {
+      "id": "termination_tfr_death_beneficiaries",
+      "institute": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 80"
+      },
+      "discriminant": "death_beneficiaries",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Determine TFR entitlement and statutory beneficiaries on death of worker; test."
+    },
+    {
+      "id": "termination_tfr_home_workers_7_4_percent",
+      "institute": "termination_tfr",
+      "variant": "home_workers_7_4_percent",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1 par. 6(c)"
+      },
+      "discriminant": "home_workers_7_4_percent",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 7.4% substitute TFR on full home-worker earnings; test."
+    },
+    {
+      "id": "termination_tfr_intermedi_legacy",
+      "institute": "termination_tfr",
+      "variant": "intermedi_legacy",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 9 intermedi"
+      },
+      "discriminant": "intermedi_legacy",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate statutory and pre-1982 accrued TFR; test."
+    },
+    {
+      "id": "termination_tfr_operai_legacy_cohorts",
+      "institute": "termination_tfr",
+      "variant": "operai_legacy_cohorts",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 17 operai"
+      },
+      "discriminant": "operai_legacy_cohorts",
+      "rule": "ccnl/tessile-pmi-uniontessile:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate retained historic operative severance accrual by service-year tranche if still due for legacy cohorts; test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 5 impiegati"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect impiegati December payment and 14-day partial-month accrual for this exact CCNL."
+    },
+    {
+      "id": "thirteenth_month_intermedi",
+      "institute": "thirteenth_month",
+      "variant": "intermedi",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 4 intermedi"
+      },
+      "discriminant": "intermedi",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect intermedi December payment and 14-day partial-month accrual for this exact CCNL."
+    },
+    {
+      "id": "thirteenth_month_job_share_accrual",
+      "institute": "thirteenth_month",
+      "variant": "job_share_accrual",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 45"
+      },
+      "discriminant": "job_share_accrual",
+      "rule": "ccnl/tessile-pmi-uniontessile:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement missing job-share-specific allocation of thirteenth-month accrual to each employee and collect CCNL tests."
+    },
+    {
+      "id": "thirteenth_month_operai",
+      "institute": "thirteenth_month",
+      "variant": "operai",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 13 operai"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.additional_months;parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect operai December payment and 14-day partial-month accrual for this exact CCNL."
+    },
+    {
+      "id": "travel_allowance_calzature_pelli_cuoio",
+      "institute": "travel_allowance",
+      "variant": "calzature_pelli_cuoio",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 52"
+      },
+      "discriminant": "calzature_pelli_cuoio",
+      "rule": "ccnl/tessile-pmi-uniontessile:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement qualifying travel hours and allowances for footwear and leather subsectors; test."
+    },
+    {
+      "id": "travel_allowance_relocation_indemnity",
+      "institute": "travel_allowance",
+      "variant": "relocation_indemnity",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Arts. 53-55"
+      },
+      "discriminant": "relocation_indemnity",
+      "rule": "ccnl/tessile-pmi-uniontessile:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement eligible involuntary relocation indemnity, reimbursements and exclusion for employee-requested move; test."
+    },
+    {
+      "id": "union_dues_voluntary_deduction",
+      "institute": "union_dues",
+      "variant": "voluntary_deduction",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 28"
+      },
+      "discriminant": "voluntary_deduction",
+      "rule": "ccnl/tessile-pmi-uniontessile:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement authorized union dues on net wages subject to employee mandate; test."
+    },
+    {
+      "id": "wage_deductions_damage_cap",
+      "institute": "wage_deductions",
+      "variant": "damage_cap",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 58"
+      },
+      "discriminant": "damage_cap",
+      "rule": "ccnl/tessile-pmi-uniontessile:wage_deductions",
+      "calculation": "wage_deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Cap documented employer damage repayment at 10% of actual pay per period, with termination exception."
+    },
+    {
+      "id": "working_hours_giocattoli_six_day_36",
+      "institute": "working_hours",
+      "variant": "giocattoli_six_day_36",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "giocattoli_six_day_36",
+      "rule": "ccnl/tessile-pmi-uniontessile:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement toy sector six-day shift schedule of 36 weekly paid hours and overtime threshold; test."
+    },
+    {
+      "id": "working_hours_tessile_forty",
+      "institute": "working_hours",
+      "variant": "tessile_forty",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "tessile_forty",
+      "rule": "ccnl/tessile-pmi-uniontessile:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Encode the 40-hour week and 8-hour day explicitly (the bundle has only a 45-hour overtime-tier boundary); collect schedule tests."
+    },
+    {
+      "id": "working_hours_tessile_six_day_36",
+      "institute": "working_hours",
+      "variant": "tessile_six_day_36",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 38"
+      },
+      "discriminant": "tessile_six_day_36",
+      "rule": "ccnl/tessile-pmi-uniontessile:working_hours",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid 36-hour individual schedule for six-day operation and preserve monthly salary; test."
+    },
+    {
+      "id": "workplace_injury_inail_topup",
+      "institute": "workplace_injury",
+      "variant": "inail_topup",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 63"
+      },
+      "discriminant": "inail_topup",
+      "rule": "ccnl/tessile-pmi-uniontessile:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Integrate INAIL benefit to 100% of net normal pay from first absence day through clinical recovery."
+    }
+  ]
 }

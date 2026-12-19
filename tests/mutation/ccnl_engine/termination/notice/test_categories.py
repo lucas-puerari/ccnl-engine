@@ -33,6 +33,7 @@ def _notice(
     )
 
 
+@pytest.mark.census("tabacco-apti")
 @pytest.mark.parametrize(
     ("category", "amount"),
     [

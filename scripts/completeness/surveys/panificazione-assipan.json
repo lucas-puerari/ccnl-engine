@@ -1,0 +1,933 @@
+{
+  "ccnl_id": "panificazione-assipan",
+  "texts": [
+    {
+      "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+      "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf",
+      "version": "Testo Unico CCNL della Panificazione 26 febbraio 2025, inclusi allegati sottoscritti",
+      "signed_on": "2025-02-26"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "accrual_more_than_15_days",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 55,
+      "quote": "la frazione di mese superiore a 15 giorni.",
+      "requirement_ids": [
+        "annual_leave_accrual_more_than_15_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "all_26_days",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 55,
+      "quote": "un periodo di riposo retribuito di giorni\n26 lavorativi.",
+      "requirement_ids": [
+        "annual_leave_all_26_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_industrial_percent",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 46,
+      "quote": "- 70% primi dodici mesi;\n- 80% dal tredicesimo al ventiquattresimo mese;\n- 90% dal venticinquesimo al quarantottesimo mese;\n- 95% al quarantanovesimo fino alla cessazione del contratto.",
+      "requirement_ids": [
+        "base_salary_apprentice_industrial_percent"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_underlevel_option",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 43,
+      "quote": "un inquadramento iniziale del\nlavoratore apprendista fino a due livelli inferiori",
+      "requirement_ids": [
+        "base_salary_apprentice_underlevel_option"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "industrial_hourly_divisor",
+      "clause": "Art. 31 bis",
+      "text": 0,
+      "page": 51,
+      "quote": "sulla retribuzione mensile di fatto divisa per 173",
+      "requirement_ids": [
+        "base_salary_industrial_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "industrial_levels",
+      "clause": "Art. 50 bis",
+      "text": 0,
+      "page": 64,
+      "quote": "Panifici industriali quarta tranche di aumento",
+      "requirement_ids": [
+        "base_salary_industrial_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_apprentice_training",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 49,
+      "quote": "Per le ore di formazione svolte nella istituzione formativa il datore di lavoro è esonerato da ogni obbligo\nretributivo.",
+      "requirement_ids": [
+        "base_salary_school_apprentice_training"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_long_term",
+      "clause": "Art. 4 ter",
+      "text": 0,
+      "page": 12,
+      "quote": "Il finanziamento della bilateralità, da corrispondersi ad Ebipan, è stabilito in € 20,00 per 12 mensilità per",
+      "requirement_ids": [
+        "bilateral_funds_employer_long_term"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_short_term",
+      "clause": "Art. 4 ter",
+      "text": 0,
+      "page": 12,
+      "quote": "€ 10,00 mensili per ogni dipendente assunto con contratto di lavoro a tempo",
+      "requirement_ids": [
+        "bilateral_funds_employer_short_term"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_contributing_ear",
+      "clause": "Art. 4 quater",
+      "text": 0,
+      "page": 12,
+      "quote": "un importo forfetario pari a euro 20 lordi mensili per quattordici mensilità.",
+      "requirement_ids": [
+        "bilateral_funds_non_contributing_ear"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "territorial_or_company",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 23,
+      "quote": "Tali importi sono variabili e non predeterminabili",
+      "requirement_ids": [
+        "bonus_pdr_territorial_or_company"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "industrial_production_prize",
+      "clause": "Art. 50 bis tabella premio",
+      "text": 0,
+      "page": 64,
+      "quote": "Il premio di produzione nazionale è determinato in cifra come da tabella seguente",
+      "requirement_ids": [
+        "fixed_allowance_industrial_production_prize"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "industrial_weekday",
+      "clause": "Art. 31 bis",
+      "text": 0,
+      "page": 51,
+      "quote": "la\nmaggiorazione del 20%, da calcolarsi sulla retribuzione mensile di fatto divisa per 173",
+      "requirement_ids": [
+        "flexibility_industrial_weekday"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "all",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 66,
+      "quote": "ad una 14ª\nmensilità da corrispondere entro il 1° luglio di ogni anno",
+      "requirement_ids": [
+        "fourteenth_month_all"
+      ]
+    },
+    {
+      "id": "hazard_pay",
+      "variant": "manual_work_power_outage",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 72,
+      "quote": "un compenso complementare del\n25% sulla retribuzione normale.",
+      "requirement_ids": [
+        "hazard_pay_manual_work_power_outage"
+      ]
+    },
+    {
+      "id": "military_bonus",
+      "variant": "called_up_4_days",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 56,
+      "quote": "saranno corrisposte a titolo di premio 4 giornate di retribuzione.",
+      "requirement_ids": [
+        "military_bonus_called_up_4_days"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "hours_21_to_04",
+      "clause": "Art. 34 bis",
+      "text": 0,
+      "page": 54,
+      "quote": "Il lavoro svolto tra le ore 21 e fino alle ore 4, sarà compensato con una maggiorazione del 50 % sulla\nretribuzione normale.",
+      "requirement_ids": [
+        "night_work_hours_21_to_04"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "cumulative_cap_55_percent",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 55,
+      "quote": "non sono cumulabili in misura superiore al 55%.",
+      "requirement_ids": [
+        "overtime_cumulative_cap_55_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "daily_over_eight",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 53,
+      "quote": "oltre le 40 ore\nsettimanali e/o oltre le 8 ore giornaliere",
+      "requirement_ids": [
+        "overtime_daily_over_eight"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_30_percent",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 53,
+      "quote": "Il lavoro straordinario sarà compensato con una maggiorazione del 30% sulla retribuzione normale.",
+      "requirement_ids": [
+        "overtime_weekday_30_percent"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "annual_28_hours",
+      "clause": "Art. 29 lett. D",
+      "text": 0,
+      "page": 50,
+      "quote": "tutti i lavoratori matureranno\n      per dodicesimi 28 ore annue di permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_annual_28_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "child_sickness_2_days",
+      "clause": "Art. 39 lett. B",
+      "text": 0,
+      "page": 56,
+      "quote": "due giorni di congedo\nannui sono retribuiti.",
+      "requirement_ids": [
+        "paid_leave_child_sickness_2_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "flex_extra_9_hours",
+      "clause": "Art. 31 bis",
+      "text": 0,
+      "page": 51,
+      "quote": "ulteriori 9 ore di permessi annuali",
+      "requirement_ids": [
+        "paid_leave_flex_extra_9_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "former_holidays_32_hours",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 56,
+      "quote": "giornate di riposo compensativo, pari a complessive 32 ore",
+      "requirement_ids": [
+        "paid_leave_former_holidays_32_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "industrial_meal_break",
+      "clause": "Art. 31 ter",
+      "text": 0,
+      "page": 51,
+      "quote": "un’ulteriore mezz’ora retribuita.",
+      "requirement_ids": [
+        "paid_leave_industrial_meal_break"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_15_days",
+      "clause": "Art. 39 lett. A",
+      "text": 0,
+      "page": 56,
+      "quote": "un congedo retribuito di quindici giorni di calendario.",
+      "requirement_ids": [
+        "paid_leave_marriage_15_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "night_worker_8_hours",
+      "clause": "Art. 34 bis",
+      "text": 0,
+      "page": 54,
+      "quote": "verranno riconosciute 8 ore annuali di permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_night_worker_8_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_150_hours",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 56,
+      "quote": "un massimo di 150 ore pro-capite nel triennio",
+      "requirement_ids": [
+        "paid_leave_student_150_hours"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "maternity_accruals",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 60,
+      "quote": "maturano tutti i diritti relativi a ferie, trattamento di fine\nrapporto, 13ª e 14ª mensilità",
+      "requirement_ids": [
+        "parental_leave_maternity_accruals"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "parental_no_employer_wage",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 60,
+      "quote": "Nel periodo di congedo parentale non sono previste retribuzioni a carico del datore di lavoro",
+      "requirement_ids": [
+        "parental_leave_parental_no_employer_wage"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_10_15_20_percent",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 53,
+      "quote": "10% se prestato con preavviso di 8 giorni,",
+      "requirement_ids": [
+        "part_time_elastic_10_15_20_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_2_percent",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 53,
+      "quote": "maggiorazione del\n2% da calcolare sulla retribuzione oraria",
+      "requirement_ids": [
+        "part_time_elastic_2_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "pro_rata",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 53,
+      "quote": "il suo\ntrattamento economico e normativo è riproporzionato in ragione della ridotta entità della prestazione lavorativa.",
+      "requirement_ids": [
+        "part_time_pro_rata"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_5_percent",
+      "clause": "Art. 32",
+      "text": 0,
+      "page": 52,
+      "quote": "retribuzione oraria globale di fatto pari al 5%.",
+      "requirement_ids": [
+        "part_time_supplemental_5_percent"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "industrial_five_biennia",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 65,
+      "quote": "hanno diritto a maturare cinque aumenti biennali di anzianità",
+      "requirement_ids": [
+        "seniority_industrial_five_biennia"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_180_days_12_months",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 58,
+      "quote": "per un periodo massimo di 180 giorni, anche in caso di diverse malattie,\nnei 12 mesi precedenti.",
+      "requirement_ids": [
+        "sickness_comporto_180_days_12_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disability_oncology_60_extra",
+      "clause": "Art. 46",
+      "text": 0,
+      "page": 59,
+      "quote": "sono aumentati di 60 giorni per le lavoratrici / i lavoratori\ncon disabilità certificata",
+      "requirement_ids": [
+        "sickness_disability_oncology_60_extra"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_over_10_years",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 57,
+      "quote": "l’intera retribuzione nei primi due mesi e la metà di essa per\ni successivi quattro mesi.",
+      "requirement_ids": [
+        "sickness_impiegati_over_10_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_upto_10_years",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 57,
+      "quote": "l’intera retribuzione per il primo mese e la metà di essa per i successivi due mesi",
+      "requirement_ids": [
+        "sickness_impiegati_upto_10_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "regional_cassa_nonmember_100_percent",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 60,
+      "quote": "all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.",
+      "requirement_ids": [
+        "sickness_regional_cassa_nonmember_100_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "waiting_days_100_percent",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 57,
+      "quote": "le prime tre giornate saranno compensate con il 100%\ndella retribuzione normale.",
+      "requirement_ids": [
+        "sickness_waiting_days_100_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "without_cassa_days_4_to_20",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 60,
+      "quote": "assenze dal 4° fino al 20° giorno compreso: 25% della retribuzione",
+      "requirement_ids": [
+        "sickness_without_cassa_days_4_to_20"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "without_cassa_from_day_21",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 60,
+      "quote": "assenze dal 21° giorno: 30% della retribuzione",
+      "requirement_ids": [
+        "sickness_without_cassa_from_day_21"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "bread_75_percent",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 55,
+      "quote": "una maggiorazione del 75% della retribuzione normale",
+      "requirement_ids": [
+        "sunday_holiday_bread_75_percent"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "other_products_30_percent",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 55,
+      "quote": "una maggiorazione del 30% sulla retribuzione normale.",
+      "requirement_ids": [
+        "sunday_holiday_other_products_30_percent"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "public_holiday_20_percent",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 54,
+      "quote": "con la maggiorazione del 20% sulla retribuzione normale.",
+      "requirement_ids": [
+        "sunday_holiday_public_holiday_20_percent"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "second_level_override",
+      "clause": "Art. 9 lett. c",
+      "text": 0,
+      "page": 24,
+      "quote": "maggiorazioni retributive relative all’attività lavorativa prestata in giornate domenicali e/o festive",
+      "requirement_ids": [
+        "sunday_holiday_second_level_override"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "member_employer",
+      "clause": "Art. 4 quinquies",
+      "text": 0,
+      "page": 13,
+      "quote": "A decorrere dal 1° gennaio 2025 il contributo a carico del datore di lavoro viene innalzato al 1,5%.",
+      "requirement_ids": [
+        "supplementary_pension_member_employer"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "member_tfr_cohort",
+      "clause": "Art. 4 quinquies",
+      "text": 0,
+      "page": 13,
+      "quote": "nella misura minima annua del\n28,94% per i già occupati al 28 aprile 1993 e del 100% per coloro che a tale data non avevano\noccupazione.",
+      "requirement_ids": [
+        "supplementary_pension_member_tfr_cohort"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 28 lett. g",
+      "text": 0,
+      "page": 45,
+      "quote": "il preavviso decorre dalla data di scadenza del contratto\ndi apprendistato.",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 66,
+      "quote": "di 30 giorni di calendario per il personale impiegatizio e di 15 giorni di calendario per il restante personale.",
+      "requirement_ids": [
+        "termination_notice_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_levels_iii_to_vi",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 66,
+      "quote": "di 30 giorni di calendario per il personale impiegatizio e di 15 giorni di calendario per il restante personale.",
+      "requirement_ids": [
+        "termination_notice_impiegati_levels_iii_to_vi"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 66,
+      "quote": "di 30 giorni di calendario per il personale impiegatizio e di 15 giorni di calendario per il restante personale.",
+      "requirement_ids": [
+        "termination_notice_operai"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "advance_first_home",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 67,
+      "quote": "costruzione e/o ristrutturazione della prima casa di abitazione per sé o per i figli.",
+      "requirement_ids": [
+        "termination_tfr_advance_first_home"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "annual_divisor_13_5",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 67,
+      "quote": "La quota annua da accantonare si otterrà dividendo per 13,5",
+      "requirement_ids": [
+        "termination_tfr_annual_divisor_13_5"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "contractual_inclusions",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 67,
+      "quote": "maggiorazioni corrisposte in via continuativa e sistematica.",
+      "requirement_ids": [
+        "termination_tfr_contractual_inclusions"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1983_cohort",
+      "clause": "Art. 55 dichiarazione",
+      "text": 0,
+      "page": 67,
+      "quote": "Per l’anzianità maturata fino al 31 dicembre 1982 valgono i seguenti criteri:",
+      "requirement_ids": [
+        "termination_tfr_pre_1983_cohort"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 66,
+      "quote": "Il lavoratore ha diritto ad una 13ª mensilità da corrispondere entro il 20 dicembre di ogni anno",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "turnist_premium",
+      "variant": "replacement_37_percent",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 68,
+      "quote": "un compenso aggiuntivo alle spettanze dovute per la prestazione\ndi lavoro pari in valori globali al 37 % delle spettanze medesime.",
+      "requirement_ids": [
+        "turnist_premium_replacement_37_percent"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "authorised",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 35,
+      "quote": "il valore del contributo è fissato nell' 1% sull' ammontare virtuale lordo",
+      "requirement_ids": [
+        "union_dues_authorised"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 34,
+      "quote": "12 ore annue retribuite",
+      "requirement_ids": [
+        "union_leave_assembly"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "industrial_delegates",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 35,
+      "quote": "ore 1 all'anno ogni due dipendenti in aggiunta a quelle previste dalla legge",
+      "requirement_ids": [
+        "union_leave_industrial_delegates"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rls_large",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 29,
+      "quote": "non potrà essere superiore a 30 ore all’anno",
+      "requirement_ids": [
+        "union_leave_rls_large"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rls_small",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 29,
+      "quote": "specificatamente allo svolgimento delle proprie funzioni e che sarà di 15 ore annue.",
+      "requirement_ids": [
+        "union_leave_rls_small"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rls_training_industrial",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 30,
+      "quote": "ulteriori 10 ore di formazione retribuita.",
+      "requirement_ids": [
+        "union_leave_rls_training_industrial"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsu",
+      "clause": "Art. 7 bis",
+      "text": 0,
+      "page": 17,
+      "quote": "Alla R.S.U. è attribuito un monte ore di permessi retribuiti",
+      "requirement_ids": [
+        "union_leave_rsu"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "industrial_levels",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 38,
+      "quote": "I lavoratori occupati nei panifici ad indirizzo produttivo industriale sono inquadrati in una classificazione di sei\nlivelli",
+      "requirement_ids": [
+        "worker_category_industrial_levels"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_advance",
+      "clause": "Art. 44-45",
+      "text": 0,
+      "page": 57,
+      "quote": "Le indennità a carico dell’Istituto assicuratore saranno anticipate",
+      "requirement_ids": [
+        "workplace_injury_inail_advance"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "afac_assorbito",
+      "clause": "Allegato 4, pp. 79-80",
+      "text": 0,
+      "page": 79,
+      "quote": "Nelle more del rinnovo del CCNL",
+      "reason": "2024 advance already included in the subsequently signed salary tables; no second payment."
+    },
+    {
+      "institute": "ambito_e_relazioni",
+      "clause": "pp. 8-10",
+      "text": 0,
+      "page": 8,
+      "quote": "Art. 1 - Sfera di applicazione",
+      "reason": "Scope, union relations and hypothetical future renewal: no defined present amount."
+    },
+    {
+      "institute": "apprendistato_formazione",
+      "clause": "pp. 43-49",
+      "text": 0,
+      "page": 47,
+      "quote": "Piano formativo",
+      "reason": "Training procedures rather than extra pay; apprentice wage separately inventoried."
+    },
+    {
+      "institute": "classificazione_e_cassa_artigiani",
+      "clause": "Art. 22, pp. 35-37",
+      "text": 0,
+      "page": 36,
+      "quote": "Gruppo A: personale operaio addetto alla panificazione",
+      "reason": "Artisan A/B categories and B2 cashier allowance are not industrial levels; see Art. 23."
+    },
+    {
+      "institute": "contrattazione_procedure",
+      "clause": "pp. 23-27",
+      "text": 0,
+      "page": 25,
+      "quote": "Art. 11 - Esame congiunto territoriale (regionale o provinciale)",
+      "reason": "Negotiation procedure; local variable pay is listed separately."
+    },
+    {
+      "institute": "contratti_termine",
+      "clause": "pp. 30-33",
+      "text": 0,
+      "page": 31,
+      "quote": "a) Forma del contratto a tempo determinato",
+      "reason": "Hiring quotas, duration and formalities, not a payroll entitlement."
+    },
+    {
+      "institute": "disciplina_e_appalti",
+      "clause": "pp. 68-70",
+      "text": 0,
+      "page": 69,
+      "quote": "LICENZIAMENTO PER CAUSE DISCIPLINARI",
+      "reason": "Disciplinary procedure and third-party subcontractors; not CCNL payroll entitlement."
+    },
+    {
+      "institute": "elemento_perequativo_industriale",
+      "clause": "Art. 11 bis",
+      "text": 0,
+      "page": 27,
+      "quote": "Tale verifica non riguarderà i panifici ad indirizzo produttivo\nindustriale.",
+      "reason": "Explicitly excludes industrial bakeries; no defined 2026 amount."
+    },
+    {
+      "institute": "elezioni_rsu",
+      "clause": "pp. 15-22",
+      "text": 0,
+      "page": 15,
+      "quote": "Art. 7 bis - RSU nelle aziende con più di 15 dipendenti",
+      "reason": "Elections, representation and voting, not payroll; paid leave separately inventoried."
+    },
+    {
+      "institute": "flessibilita_artigiani",
+      "clause": "Art. 31, p. 50",
+      "text": 0,
+      "page": 50,
+      "quote": "Art. 31 - Flessibilità dell'orario di lavoro per i panifici ad indirizzo artigiano",
+      "reason": "Industrial bakeries are governed by Art. 31 bis instead."
+    },
+    {
+      "institute": "intermittente_solo_artigiani",
+      "clause": "Art. 15 bis, pp. 33-34",
+      "text": 0,
+      "page": 33,
+      "quote": "i datori di lavoro ad indirizzo artigianale rientranti nella sfera di applicazione del CCNL",
+      "reason": "Restricted to artisan bakeries, not the industrial panificazione-assipan bundle."
+    },
+    {
+      "institute": "osservatorio_e_commissioni",
+      "clause": "pp. 14-15",
+      "text": 0,
+      "page": 14,
+      "quote": "L’Osservatorio è costituito pariteticamente dalle Organizzazioni sindacali firmatarie",
+      "reason": "Procedural bodies, not employee pay."
+    },
+    {
+      "institute": "paghe_base_artigiani",
+      "clause": "Art. 50, pp. 61-63",
+      "text": 0,
+      "page": 62,
+      "quote": "Tabelle retributive Panifici artigiani e relativi aumenti retributivi mensili",
+      "reason": "Artisan A/B tables are not the industrial I–VI tables of panificazione-assipan."
+    },
+    {
+      "institute": "perequativo_2023_2024",
+      "clause": "Allegato 3, pp. 77-78",
+      "text": 0,
+      "page": 77,
+      "quote": "1°       TRANCE 2°       TRANCE",
+      "reason": "November 2023 and November 2024 tranches elapsed; no recurring 2026–27 amount."
+    },
+    {
+      "institute": "permessi_sindacali_artigiani",
+      "clause": "Art. 20, p. 35",
+      "text": 0,
+      "page": 35,
+      "quote": "Art. 20 - Permessi sindacali relativamente ai lavoratori dipendenti da panifici a indirizzo artigianale",
+      "reason": "Artisan-only union leave; industrial delegates follow Art. 21."
+    },
+    {
+      "institute": "precedenti_norme_cessate",
+      "clause": "Allegato 6, pp. 83-85",
+      "text": 0,
+      "page": 83,
+      "quote": "cesseranno di avere efficacia dalla data di sottoscrizione del presente Testo",
+      "reason": "Pre-2025 provisions ceased, except pre-existing arrangements; current clauses separately recorded."
+    },
+    {
+      "institute": "primo_ingresso_e_reimpiego_artigiani",
+      "clause": "Art. 26 bis-ter, pp. 41-42",
+      "text": 0,
+      "page": 41,
+      "quote": "Tale istituto si applica esclusivamente ai panifici ad indirizzo produttivo artigianale",
+      "reason": "Reduced pay restricted to artisan bakeries."
+    },
+    {
+      "institute": "protocollo_scaglioni_scaduti",
+      "clause": "Allegato 2, pp. 75-76",
+      "text": 0,
+      "page": 75,
+      "quote": "20% per le prestazioni di Iavoro dalla 41º alla 48º ora settimanale;",
+      "reason": "Superseded from February 2024 by 30% overtime; not owed in 2026–27."
+    },
+    {
+      "institute": "sicurezza_e_rlst_condizionato",
+      "clause": "pp. 28-30",
+      "text": 0,
+      "page": 29,
+      "quote": "L’obbligo di contribuzione è subordinato all’approvazione del predetto Regolamento.",
+      "reason": "RLST contribution conditional on a separate regulation not evidenced as in force; RLS leave separately recorded."
+    },
+    {
+      "institute": "sottoscrizioni_e_indice",
+      "clause": "pp. 1-7",
+      "text": 0,
+      "page": 2,
+      "quote": "è stata sottoscritta la stesura del CCNL “unico” della Panificazione",
+      "reason": "Signatures, title and contents, no computation."
+    },
+    {
+      "institute": "una_tantum_2024",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 61,
+      "quote": "la prima pari ad euro 50 con la retribuzione del mese di agosto 2024;",
+      "reason": "Payable only in August/October 2024, not owed in 2026–27."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "Read each of 85 PDF pages and logged every page, including signed appendices; industrial and artisan scopes distinguished; no other signed PDF cited by this bundle."
+}
