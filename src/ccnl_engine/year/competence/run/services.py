@@ -38,6 +38,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.calendar.models import WorkCalendar
     from ccnl_engine.calendar.payment.models import PaymentId
@@ -118,12 +119,14 @@ def plan_year(
     extra_month_share: Decimal | None = None,
     parental: ParentalLeaveAccrual | None = None,
     extra_payment_dates: dict[str, date] | None = None,
+    ccnl: CCNL | None = None,
 ) -> YearPlan:
     """Select the runs of the year and the ratei their requests carry.
 
     The ratei are counted with ``accrual_rule``, the CCNL rule of the year;
     the parental leave days ``parental`` names accrue none of its extra
-    months.
+    months, nor the days of a work injury past the last day the injury
+    clause of ``ccnl`` lets accrue.
 
     ``plan.periods`` or ``plan.payment_dates`` naming a run the year does
     not compute (an adjustment or an extra month the calendar lacks, or a
@@ -155,7 +158,7 @@ def plan_year(
     opening = plan.opening_state
     windows = () if opening is None else opening.accrual.extra_month_windows
     stated, unstated = window_days(windows)
-    non_accruing = non_accruing_days(events) | stated
+    non_accruing = non_accruing_days(events, ccnl) | stated
     unknown_days = unknown_accrual_days(events) | unstated
     kind_days = kind_non_accruing(parental, events)
     return YearPlan(

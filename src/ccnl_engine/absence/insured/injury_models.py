@@ -81,12 +81,18 @@ class InjuryRules(BaseModel):
         inail_indemnity: Whether INAIL pays the temporary indemnity; ``False``
             for the employees of the State it insures in the gestione per
             conto dello Stato, whom the employer pays in full instead.
+        extra_months_until: The last day of the injury, the day of the
+            injury being the first, that accrues the ratei of the extra
+            months; ``None`` when it accrues them throughout (Commercio art.
+            193: "resta esclusa la maturazione [...] di tutti gli istituti
+            contrattuali" after the 180th day).
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     holiday: SicknessHoliday | None = None
+    extra_months_until: int | None = Field(default=None, ge=1)
     inail_indemnity: bool = True
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
