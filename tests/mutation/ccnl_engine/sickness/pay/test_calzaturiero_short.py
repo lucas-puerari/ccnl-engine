@@ -60,6 +60,7 @@ def test_operaio_short_sickness(
     )
 
 
+@pytest.mark.census("calzaturiero-assocalzaturifici")
 def test_certified_disability_extends_both_comporto_limits() -> None:
     """The signed clarification prints 455, although 394 + 60 is 454."""
     work = load_ccnl("calzaturiero-assocalzaturifici").work_rules
