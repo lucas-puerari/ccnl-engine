@@ -66,6 +66,7 @@ def _notice(
     return due[0].amount, str(due[0].inputs["notice_days"]), codes
 
 
+@pytest.mark.census("pulizia-artigianato-confartigianato")
 @pytest.mark.parametrize(
     ("received", "amount", "days"),
     [

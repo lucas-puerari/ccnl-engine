@@ -1,0 +1,808 @@
+{
+  "ccnl_id": "pulizia-artigianato-confartigianato",
+  "texts": [
+    {
+      "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+      "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691",
+      "version": "CCNL 18 settembre 2014 (FILCAMS)",
+      "signed_on": "2014-09-18"
+    },
+    {
+      "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+      "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424",
+      "version": "Accordo di rinnovo 27 ottobre 2022",
+      "signed_on": "2022-10-27"
+    },
+    {
+      "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+      "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416",
+      "version": "Ipotesi di accordo firmata 17 dicembre 2025",
+      "signed_on": "2025-12-17"
+    },
+    {
+      "url": "https://www.informaimpresa.it/wp-content/uploads/2014/09/CCNL-Pulizie-18-sette-2014_Firmato-84b.pdf",
+      "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e",
+      "version": "CCNL 18 settembre 2014 (altra copia firmata)",
+      "signed_on": "2014-09-18"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "ex_festivity_32_hours",
+      "clause": "Art. 23",
+      "text": 3,
+      "page": 13,
+      "quote": "Per i lavoratori nuovi assunti, i dimissionari e i licenziati, la maturazione delle 32 ore avverrà secondo i criteri di\nmaturazione previsti per le ferie (in dodicesimi). La frazione di mese pari o superiore a 15 giorni sarà considerata mese\nintero.",
+      "requirement_ids": [
+        "annual_leave_ex_festivity_32_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_days",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 13,
+      "quote": "- pari a 22 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su cinque giornate (settimana corta);",
+      "requirement_ids": [
+        "annual_leave_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "flex_16_hours",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 12,
+      "quote": "Tali permessi verranno utilizzati nel corso dell'anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore.",
+      "requirement_ids": [
+        "annual_leave_flex_16_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "flex_extra_8_hours",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 12,
+      "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l'anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore.",
+      "requirement_ids": [
+        "annual_leave_flex_extra_8_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "six_days",
+      "clause": "Art. 24",
+      "text": 3,
+      "page": 13,
+      "quote": "- pari a 26 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su sei giornate.",
+      "requirement_ids": [
+        "annual_leave_six_days"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_group_one",
+      "clause": "Art. 58 punto 7",
+      "text": 1,
+      "page": 21,
+      "quote": "          4 anni                70%           80%          90%            100%",
+      "requirement_ids": [
+        "base_salary_apprentice_group_one"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_group_three",
+      "clause": "Art. 58 punto 7",
+      "text": 1,
+      "page": 21,
+      "quote": "     1 anno e 6 mesi            65%           80%          90%",
+      "requirement_ids": [
+        "base_salary_apprentice_group_three"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_group_two",
+      "clause": "Art. 58 punto 7",
+      "text": 1,
+      "page": 21,
+      "quote": "          3 anni                70%           80%          90%",
+      "requirement_ids": [
+        "base_salary_apprentice_group_two"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_impiegati",
+      "clause": "Art. 58 punto 7",
+      "text": 1,
+      "page": 21,
+      "quote": "      2 anni e 6 mesi           70%           80%             90%",
+      "requirement_ids": [
+        "base_salary_apprentice_impiegati"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time",
+      "clause": "Art. 25 lett. h",
+      "text": 1,
+      "page": 10,
+      "quote": "h) Per i lavoratori a tempo parziale la quota oraria della retribuzione, si ottiene dividendo la\nretribuzione mensile globale che sarebbe spettata in caso di svolgimento del rapporto di lavoro a\ntempo pieno per il divisore 173.",
+      "requirement_ids": [
+        "base_salary_part_time"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_allowance",
+      "clause": "Art. 16, normativa quadri, punto 6",
+      "text": 0,
+      "page": 10,
+      "quote": "6. A decorrere dalla data di riconoscimento della qualifica di quadro da parte dell'azienda verrà corrisposta ai lavoratori interessati una indennità di funzione di importo pari a euro 25,82 mensili lorde da computarsi su tutti gli istituti contrattuali.",
+      "requirement_ids": [
+        "base_salary_quadri_allowance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "special_allowance_level_five",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 28,
+      "quote": "5         88,17",
+      "requirement_ids": [
+        "base_salary_special_allowance_level_five"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "special_allowance_other_levels",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 28,
+      "quote": "In caso di rapporto di lavoro part-time l'indennità speciale va riproporzionata all'orario di lavoro effettivamente prestato.",
+      "requirement_ids": [
+        "base_salary_special_allowance_other_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tabellare_2026_2027",
+      "clause": "Art. 35 tabelle",
+      "text": 2,
+      "page": 7,
+      "quote": "5 1.264,97 la0,00 [1.304,97 |",
+      "requirement_ids": [
+        "base_salary_tabellare_2026_2027"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_contributing_ear",
+      "clause": "Art. 7 punto 4",
+      "text": 3,
+      "page": 5,
+      "quote": "4. a decorrere dal 1° ottobre 2014, le imprese non aderenti alla bilateralità e che non versano il relativo\ncontributo dovranno erogare a ciascun lavoratore un importo forfetario pari a € 25 lordi mensili per tredici mensilità.",
+      "requirement_ids": [
+        "bilateral_funds_non_contributing_ear"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "free_on_call",
+      "clause": "Art. 53",
+      "text": 3,
+      "page": 30,
+      "quote": "AI personale cui per esigenze di servizio, la ditta chiede di restare a disposizione nei locali dell'azienda, la concessione dell'alloggio sarà gratuita.",
+      "requirement_ids": [
+        "board_lodging_free_on_call"
+      ]
+    },
+    {
+      "id": "bonus_one_off",
+      "variant": "apprentice_2026",
+      "clause": "Art. 35 Una Tantum",
+      "text": 2,
+      "page": 6,
+      "quote": "Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite.",
+      "requirement_ids": [
+        "bonus_one_off_apprentice_2026"
+      ]
+    },
+    {
+      "id": "bonus_one_off",
+      "variant": "february_june_2026",
+      "clause": "Art. 35 Una Tantum",
+      "text": 2,
+      "page": 6,
+      "quote": "importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del\nrapporto nel periodo interessato, pari a 104,00 euro.",
+      "requirement_ids": [
+        "bonus_one_off_february_june_2026"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "airport_territorial",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 37,
+      "quote": "In sede territoriale le parti stipulanti potranno concordare per i lavoratori che svolgono la propria attività esclusivamente nell'ambito aeroportuale un'indennità giornaliera il cui importo assorbirà fino a concorrenza eventuali;",
+      "requirement_ids": [
+        "hardship_allowance_airport_territorial"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "cash_handling_three_percent",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 36,
+      "quote": "del 3% sulla retribuzione tabellare della sua categoria di appartenenza. Gli interessi derivanti da eventuale cauzion",
+      "requirement_ids": [
+        "hardship_allowance_cash_handling_three_percent"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "collections_five_percent",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 36,
+      "quote": "retribuzione base.",
+      "requirement_ids": [
+        "hardship_allowance_collections_five_percent"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "industrial_cleaning",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 36,
+      "quote": "una indennità di lire 92 per ogni ora di lavoro.",
+      "requirement_ids": [
+        "hardship_allowance_industrial_cleaning"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "metro_work",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 37,
+      "quote": "personale un'indennità oraria di lire 60 non cumulabile con l'indennità per lavori nel sottosuolo.",
+      "requirement_ids": [
+        "hardship_allowance_metro_work"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "radioactive_cleaning",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 37,
+      "quote": "indennità di lire 315 per ogni ora di lavoro prestata in specifiche zone controllate (reattori nucleari in funzione -",
+      "requirement_ids": [
+        "hardship_allowance_radioactive_cleaning"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "underground_work",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 37,
+      "quote": "indennità di lire 75 per ogni ora di lavoro, non cumulabile con altre analoghe indennità.",
+      "requirement_ids": [
+        "hardship_allowance_underground_work"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_employer",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 11,
+      "quote": "Con pari decorrenza è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità.",
+      "requirement_ids": [
+        "health_fund_sanarti_employer"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "inps_eighty_percent",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 13,
+      "quote": "del D.Lgs. 151/2001, pari all'80% della retribuzione, posta a carico dell'Inps dall'art. 74, legge 23.12.1978, n. 833, secondo le modalità stabilite, e anticipata dal datore di lavoro ai sensi dell'art. 1 della legge 29.2.1980, n. 33.",
+      "requirement_ids": [
+        "maternity_leave_inps_eighty_percent"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "non_rotating_30",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "7) lavoro notturno, non compreso in turni avvicendati: 30%.",
+      "requirement_ids": [
+        "night_work_non_rotating_30"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "rotating_20",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "6) lavoro notturno, compreso in turni avvicendati: 20%;",
+      "requirement_ids": [
+        "night_work_rotating_20"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_65",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "3) lavoro straordinario festivo: 65%;",
+      "requirement_ids": [
+        "overtime_holiday_65"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_50",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "2) lavoro straordinario notturno: 50%;",
+      "requirement_ids": [
+        "overtime_night_50"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday_75",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "4) lavoro straordinario notturno festivo: 75%;",
+      "requirement_ids": [
+        "overtime_night_holiday_75"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "supplementary_part_time_25",
+      "clause": "Art. 26",
+      "text": 2,
+      "page": 4,
+      "quote": "| lavoro supplementare non potrà superare il 50% dell'orario part-time pattuito. Per il lavoro supplementare sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione tabellare che forfettariamente e convenzionalmente sono determinate nella misura del 25%.",
+      "requirement_ids": [
+        "overtime_supplementary_part_time_25"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "time_bank_extra_five_percent",
+      "clause": "Art. 28",
+      "text": 3,
+      "page": 17,
+      "quote": "un'ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate come previsto pal comma",
+      "requirement_ids": [
+        "overtime_time_bank_extra_five_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_25",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "1) lavoro straordinario diurno feriale: 25%;",
+      "requirement_ids": [
+        "overtime_weekday_25"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 56",
+      "text": 3,
+      "page": 31,
+      "quote": "Se l'evento luttuoso si verifica nel corso della prestazione, al lavoratore sarà concesso di assentarsi immediatamente dal posto di lavoro con diritto all'intera retribuzione giornaliera, in aggiunta a quanto previsto dal precedente comma.",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_civil_union",
+      "clause": "Art. 57",
+      "text": 1,
+      "page": 16,
+      "quote": "In caso di matrimonio e/o unione civile compete ai lavoratori non in prova un periodo di congedo\nretribuito di 15 giorni lavorativi durante il quale il lavoratore è considerato a tutti gli effetti in\nservizio.",
+      "requirement_ids": [
+        "paid_leave_marriage_civil_union"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study_150_hours",
+      "clause": "Art. 14",
+      "text": 3,
+      "page": 7,
+      "quote": "Tale monte-ore viene costituito al fine di permettere che ogni lavoratore possa frequentare corsi di studio presso istituti pubblici o legalmente riconosciuti.",
+      "requirement_ids": [
+        "paid_leave_study_150_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly_10_hours",
+      "clause": "Art. 10",
+      "text": 3,
+      "page": 6,
+      "quote": "Vengono riconosciute a titolo di diritto di assemblea 10 ore annue di permessi retribuiti per ogni lavoratore\ndipendente da usufruirsi collettivamente.",
+      "requirement_ids": [
+        "paid_leave_union_assembly_10_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "violence_extra_70",
+      "clause": "Art. 12 bis",
+      "text": 2,
+      "page": 2,
+      "quote": "Come condizione di miglior favore il contratto collettivo stabilisce, su richiesta della lavoratrice, ulteriori 3 mesi di aspettativa retribuiti con una indennità erogata dall'azienda, pari al 70% della",
+      "requirement_ids": [
+        "paid_leave_violence_extra_70"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "inps_thirty_percent",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 15,
+      "quote": "L'indennità pari al 30% della retribuzione è dovuta, per il periodo massimo complessivo previsto dall'art. 34 D.Lgs. 151/2001, entro i dodici anni dall'ingresso del minore in famiglia.",
+      "requirement_ids": [
+        "parental_leave_inps_thirty_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_10",
+      "clause": "Art. 25 lett. d",
+      "text": 1,
+      "page": 9,
+      "quote": "Le variazioni della collocazione temporale, nonché le variazioni in aumento della prestazione,\ncomportano, per il periodo in cui le stesse vengono effettuate, una maggiorazione retributiva del\n10% da calcolarsi sulla retribuzione oraria globale di fatto.",
+      "requirement_ids": [
+        "part_time_elastic_10"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_emergency_15",
+      "clause": "Art. 25 lett. d",
+      "text": 1,
+      "page": 9,
+      "quote": "In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a\n2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15% da calcolarsi sulla\nretribuzione oraria globale di fatto.",
+      "requirement_ids": [
+        "part_time_elastic_emergency_15"
+      ]
+    },
+    {
+      "id": "paternity_leave",
+      "variant": "ten_days_full_pay",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 13,
+      "quote": "Durante il congedo, al padre lavoratore è riconosciuta per tutto il periodo un'indennità giornaliera pari al 100% della retribuzione, posta a carico dell'Inps ed anticipata dal datore di lavoro.",
+      "requirement_ids": [
+        "paternity_leave_ten_days_full_pay"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fonte_employer_one_percent",
+      "clause": "Art. 32",
+      "text": 3,
+      "page": 19,
+      "quote": "- 1% a carico dell'impresa.",
+      "requirement_ids": [
+        "pension_fund_fonte_employer_one_percent"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprentice_2026",
+      "clause": "Art. 58 punto 7-bis",
+      "text": 2,
+      "page": 5,
+      "quote": "L'importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 6 euro, non rapportato alla percentuale di progressione retributiva.",
+      "requirement_ids": [
+        "seniority_apprentice_2026"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "incoming_contractor",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 23,
+      "quote": "Il lavoratore avrà successivamente diritto a maturare tanti ulteriori scatti di anzianità (n24) fino al raggiungimento del numero massimo maturabile secondo la presente normativa.",
+      "requirement_ids": [
+        "seniority_incoming_contractor"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "qualified",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 22,
+      "quote": "Gli aumenti periodici decorreranno dal 1° giorno del mese immediatamente successivo a quello in cui si compie il\nbiennio di anzianità.",
+      "requirement_ids": [
+        "seniority_qualified"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "net_100_day_one",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 26,
+      "quote": "Tale integrazione verrà corrisposta a partire dal 1° giorno di malattia.",
+      "requirement_ids": [
+        "sickness_net_100_day_one"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "holiday_work_50",
+      "clause": "Art. 22",
+      "text": 3,
+      "page": 12,
+      "quote": "5) lavoro compiuto nei giorni considerati festivi: 50%;",
+      "requirement_ids": [
+        "sunday_holiday_holiday_work_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day_coincidence",
+      "clause": "Art. 23",
+      "text": 3,
+      "page": 13,
+      "quote": "Soltanto nel caso in cui le ricorrenze festive di cui alle lettere b) e c) cadono in giornata di riposo settimanale (art. 30)\nspetta, in aggiunta al normale trattamento economico, un importo pari alle quote giornaliere degli elementi della\nretribuzione globale mensile.",
+      "requirement_ids": [
+        "sunday_holiday_rest_day_coincidence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_shift_7",
+      "clause": "Art. 30",
+      "text": 3,
+      "page": 18,
+      "quote": "il lavoratore avrà diritto ad una indennità pari al 7% della retribuzione base di una giornata lavorativa.",
+      "requirement_ids": [
+        "sunday_holiday_rest_shift_7"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati",
+      "clause": "Art. 49",
+      "text": 3,
+      "page": 29,
+      "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.",
+      "requirement_ids": [
+        "termination_notice_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_feb_2026",
+      "clause": "Art. 50",
+      "text": 2,
+      "page": 5,
+      "quote": "- 12 giorni in caso di anzianità di servizio presso l'impresa fino a 5 anni;",
+      "requirement_ids": [
+        "termination_notice_operai_feb_2026"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_pay_components",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 30,
+      "quote": "Sono elementi utili ai fini della determinazione del trattamento di fine rapporto di lavoro gli istituti tassativamente\nsotto indicati:",
+      "requirement_ids": [
+        "termination_tfr_included_pay_components"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "excluding_special_allowance",
+      "clause": "Art. 37-38",
+      "text": 0,
+      "page": 22,
+      "quote": "L'impresa corrisponderà entro il 20 dicembre una tredicesima mensilità pari alla retribuzione mensile globale percepita dal lavoratore.",
+      "requirement_ids": [
+        "thirteenth_month_excluding_special_allowance"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "actual_costs",
+      "clause": "Art. 40",
+      "text": 3,
+      "page": 23,
+      "quote": "a) al rimborso delle spese effettive di viaggio corrispondenti ai normali mezzi di trasporto;",
+      "requirement_ids": [
+        "travel_expenses_actual_costs"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "daily_divisor",
+      "clause": "Art. 34",
+      "text": 3,
+      "page": 19,
+      "quote": "La determinazione della retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 nel caso di\nsettimana corta e per 26 nel caso di prestazione su sei giorni settimanali.",
+      "requirement_ids": [
+        "working_time_daily_divisor"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "flex_10_percent",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 12,
+      "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10% da liquidare nei periodi di superamento dei medesimi.",
+      "requirement_ids": [
+        "working_time_flex_10_percent"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "forty_weekly",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 11,
+      "quote": "La durata dell'orario contrattuale di lavoro è di 40 ore settimanali, salvo quanto disposto al successivo art. 25.",
+      "requirement_ids": [
+        "working_time_forty_weekly"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "hourly_divisor",
+      "clause": "Art. 34",
+      "text": 3,
+      "page": 19,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "working_time_hourly_divisor"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "sixth_day_20_percent",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 11,
+      "quote": "Nel caso di prestazione nel 62 giorno sarà corrisposta la retribuzione globale oraria per le ore lavorate, con la\nmaggiorazione del 20 per cento, calcolata sulla retribuzione tabellare.",
+      "requirement_ids": [
+        "working_time_sixth_day_20_percent"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "net_100",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 27,
+      "quote": "Relativamente al trattamento economico per infortunio sul lavoro, le parti concordano che l'azienda integra, a partire dal 12 giorno di assenza, l'indennità per inabilità temporanea erogata dall'INAIL ai sensi di legge, fino a raggiungere il 100% della retribuzione globale netta.",
+      "requirement_ids": [
+        "workplace_injury_net_100"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "appalto_notification",
+      "clause": "Articolo 43",
+      "text": 1,
+      "page": 26,
+      "quote": "3. In tutti i casi di cessione di appalto",
+      "reason": "Notification to unions and incoming contractor; separate wages/accruals recorded as institutes."
+    },
+    {
+      "institute": "apprenticeship_training_plan",
+      "clause": "Art. 58 punto 8",
+      "text": 1,
+      "page": 22,
+      "quote": "Il Piano Formativo Individuale redatto in forma sintetica definisce il percorso formativo",
+      "reason": "Training documentation, not the paid apprenticeship progression."
+    },
+    {
+      "institute": "contract_scope",
+      "clause": "Art. 1",
+      "text": 2,
+      "page": 2,
+      "quote": "Il presente contratto si applica al personale dipendente dalle imprese artigiane aventi i requisiti",
+      "reason": "Defines employer perimeter, not a payroll entitlement."
+    },
+    {
+      "institute": "disciplinary_procedure",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 25,
+      "quote": "Le mancanze del lavoratore possono essere punite, a seconda della gravità, con i seguenti",
+      "reason": "Procedural disciplinary sanctions, not ordinary payroll calculation."
+    },
+    {
+      "institute": "edar_2014",
+      "clause": "Art. 36",
+      "text": 0,
+      "page": 21,
+      "quote": "pari a 5 euro per 30 mesi",
+      "reason": "2014-2017 temporary payment expired before 2026."
+    },
+    {
+      "institute": "edar_2022",
+      "clause": "Art. 36",
+      "text": 1,
+      "page": 27,
+      "quote": "pari a 15 euro per 26 mesi consecutivi a partire dall’1.11.2022.",
+      "reason": "26 months from November 2022 ends December 2024; not owed in 2026-27."
+    },
+    {
+      "institute": "future_allowance_commission",
+      "clause": "Art. 62",
+      "text": 2,
+      "page": 6,
+      "quote": "A far data dal 1° febbraio 2026 viene istituita una commissione finalizzata ad avviare un monitoraggio",
+      "reason": "Prospective review creates no new allowance in 2026-27."
+    },
+    {
+      "institute": "procurement_hourly_cost",
+      "clause": "p. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "Avviso comune sul costo medio orario del settore dei Servizi di Pulizie",
+      "reason": "Procurement tender cost, not individual payroll or minimum wage."
+    },
+    {
+      "institute": "trade_union_observatory",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 4,
+      "quote": "Gli Osservatori, sulla base dei compiti sopra stabiliti, potranno valutare la possibilità di promuovere studi o indagini su",
+      "reason": "Monitoring and industrial relations, not individual pay."
+    },
+    {
+      "institute": "training_state_regions",
+      "clause": "Art. 58 punto 9",
+      "text": 1,
+      "page": 23,
+      "quote": "Le Parti si danno reciprocamente atto che le ore relative alla formazione in sicurezza",
+      "reason": "Stato-Regioni mandatory training, not a wage rule."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Not certified: 1988 interconfederal agreement incorporated by art. 5 potentially governs paid leave, 17 December 2021 interconfederal agreement received in 2022 renewal, and 27 January 2011 Artifond-to-Fon.Te. transfer agreement governing pension contribution have not been obtained as signed texts; bilateral FSBA accords 2015/2016/2022 and 21 September 2010 SAN.ARTI. constitutive agreement also cited for payroll-effect funds."
+}

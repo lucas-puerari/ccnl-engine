@@ -14,6 +14,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.fixed_term.rules import (
@@ -54,6 +56,7 @@ def _pay(contract: FixedTerm) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("ortofrutticoli-agrumari")
 def test_a_seasonal_worker_is_paid_the_hours_and_the_indemnity() -> None:
     """1,147.08 for the hours, 395.17 of indemnity, TFR 106.42."""
     pay = _pay(_SEASONAL)
@@ -76,6 +79,7 @@ def test_the_indemnity_leaves_out_the_overtime() -> None:
     assert overtime_hours(ccnl, events) == 0
 
 
+@pytest.mark.census("ortofrutticoli-agrumari")
 def test_the_seasonal_worker_takes_no_sunday_holiday_quota() -> None:
     """Art. 55: the holidays of the seasonal staff are in the art. 72 percentage."""
     seasonal = with_fixed_term_pay(

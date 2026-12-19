@@ -124,6 +124,7 @@ def test_ced_rates_of_articles_104_to_118() -> None:
     }
 
 
+@pytest.mark.census("ortofrutticoli-agrumari")
 def test_ortofrutticoli_rates_of_articles_48_to_55() -> None:
     """35/42/50/60% overtime; shift night 15%, Sunday and rest day 30%."""
     assert _rates("ortofrutticoli-agrumari") == {
