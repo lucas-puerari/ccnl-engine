@@ -145,7 +145,9 @@ def load_contract(
     )
     ccnl, sector_unknown = with_employer_sector(ccnl, request.employer.inps_sector)
     ccnl = with_window_counting(
-        sickness_variant.with_sickness_in_force(ccnl, period_id),
+        sickness_variant.with_sickness_in_force(
+            ccnl, period_id, request.employer.legacy_section_applicable
+        ),
         request.employer.sickness_window_counting,
     )
     ccnl, subsector_unknown = with_subsector(

@@ -14,6 +14,7 @@ from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
 _AGREEMENT = "dirigenza-funzioni-centrali-aran"
 
 
+@pytest.mark.census("dirigenza-funzioni-centrali-aran")
 def test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor() -> None:
     """Art. 71 cc. 3-4: one daytime hour is 115% of the stated hourly base."""
     ccnl = load_ccnl(_AGREEMENT)

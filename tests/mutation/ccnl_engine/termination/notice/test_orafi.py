@@ -50,6 +50,7 @@ def _terms(
     )
 
 
+@pytest.mark.census("orafi-argentieri-industria-federorafi")
 @pytest.mark.parametrize(
     ("level", "category", "roles", "expected"),
     [

@@ -1,0 +1,622 @@
+{
+  "ccnl_id": "afam-aran",
+  "texts": [
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
+      "sha256": "8bced4eb922070bfc30ee5ec9aaa3f4644a6b251b1b48da492843be2a4758904",
+      "version": "CCNL 1 luglio 2026",
+      "signed_on": "2026-07-01"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+      "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a",
+      "version": "CCNL 23 dicembre 2025",
+      "signed_on": "2025-12-23"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+      "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d",
+      "version": "CCNL 18 gennaio 2024",
+      "signed_on": "2024-01-18"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+      "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59",
+      "version": "CCNL AFAM 16 febbraio 2005",
+      "signed_on": "2005-02-16"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/02/CCNL-Istruzione-e-Ricerca-del-19_4_2018-firmato-SNALS-il-06_9_2018.pdf",
+      "sha256": "01412bd8eb7ce17d029392c4aee131609c8379b9cbe50c1ffe53d9c3e4846cfc",
+      "version": "CCNL Istruzione e Ricerca 19 aprile 2018, SNALS accession 6 settembre 2018",
+      "signed_on": "2018-04-19"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "five_day_teaching_26_28",
+      "clause": "Art. 9(5)",
+      "text": 3,
+      "page": 8,
+      "quote": "sono ridotti, rispettivamente, a 28\ne 26",
+      "requirement_ids": [
+        "annual_leave_five_day_teaching_26_28"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_technical_admin_30_32",
+      "clause": "Art. 9(2)-(5)",
+      "text": 3,
+      "page": 8,
+      "quote": "tranne che per il personale tecnico e amministrativo",
+      "requirement_ids": [
+        "annual_leave_five_day_technical_admin_30_32"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "four_additional_rest_days",
+      "clause": "Art. 9(6)",
+      "text": 3,
+      "page": 8,
+      "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo",
+      "requirement_ids": [
+        "annual_leave_four_additional_rest_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "normal_pay_and_pro_rata",
+      "clause": "Art. 9",
+      "text": 3,
+      "page": 8,
+      "quote": "Durante tale periodo spetta la normale retribuzione",
+      "requirement_ids": [
+        "annual_leave_normal_pay_and_pro_rata"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "administrative_2024",
+      "clause": "Art. 176, Tabella E3.1",
+      "text": 2,
+      "page": 261,
+      "quote": "16.507,23",
+      "requirement_ids": [
+        "base_salary_administrative_2024"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_2024_2025_baseline",
+      "clause": "Art. 31, Tabella D2",
+      "text": 1,
+      "page": 45,
+      "quote": "Gli importi annui lordi degli stipendi tabellari, risultanti dall’applicazione del\n   comma 1, terzo alinea, sono rideterminati nelle misure e con le decorrenze di cui\n   alle allegate Tabelle D2.",
+      "requirement_ids": [
+        "base_salary_afam_2024_2025_baseline"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "afam_all_levels_2025_2027",
+      "clause": "Art. 16, Tabella D2",
+      "text": 0,
+      "page": 14,
+      "quote": "Gli importi annui lordi degli stipendi tabellari, risultanti dall’applicazione del\ncomma 1, sono rideterminati nelle misure ed alle decorrenze stabilite dall’allegata\nTabella D2.",
+      "requirement_ids": [
+        "base_salary_afam_all_levels_2025_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "researcher_2024",
+      "clause": "Art. 175, Tabella E3.3",
+      "text": 2,
+      "page": 262,
+      "quote": "21.876,90",
+      "requirement_ids": [
+        "base_salary_researcher_2024"
+      ]
+    },
+    {
+      "id": "child_sickness_leave",
+      "variant": "thirty_days_each_age_year",
+      "clause": "Art. 150(4)",
+      "text": 2,
+      "page": 181,
+      "quote": "trenta giorni per ciascun anno di età del bambino",
+      "requirement_ids": [
+        "child_sickness_leave_thirty_days_each_age_year"
+      ]
+    },
+    {
+      "id": "disability_leave",
+      "variant": "admin_3_days_or_18_hours",
+      "clause": "Art. 169",
+      "text": 2,
+      "page": 200,
+      "quote": "nel limite massimo di 18 ore",
+      "requirement_ids": [
+        "disability_leave_admin_3_days_or_18_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "afam_teacher_four_hours",
+      "clause": "Art. 101(3)",
+      "text": 4,
+      "page": 128,
+      "quote": "multa di importo pari a quattro ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_afam_teacher_four_hours"
+      ]
+    },
+    {
+      "id": "individual_allowance",
+      "variant": "admin_2022",
+      "clause": "Art. 174, Tabella E3.7",
+      "text": 2,
+      "page": 263,
+      "quote": "116,78",
+      "requirement_ids": [
+        "individual_allowance_admin_2022"
+      ]
+    },
+    {
+      "id": "individual_allowance",
+      "variant": "assistants_2026",
+      "clause": "Tabella D6",
+      "text": 1,
+      "page": 66,
+      "quote": "Assistenti / Funzionari                                 5,80                                10,20                               126,98",
+      "requirement_ids": [
+        "individual_allowance_assistants_2026"
+      ]
+    },
+    {
+      "id": "individual_allowance",
+      "variant": "technical_administrative",
+      "clause": "Art. 18, Tabelle D3-D6",
+      "text": 0,
+      "page": 15,
+      "quote": "il compenso individuale accessorio per il personale amministrativo e tecnico di",
+      "requirement_ids": [
+        "individual_allowance_technical_administrative"
+      ]
+    },
+    {
+      "id": "individual_allowance",
+      "variant": "temporary_eligibility_and_daily_proration",
+      "clause": "Art. 69",
+      "text": 3,
+      "page": 55,
+      "quote": "1/30 per ciascun giorno di",
+      "requirement_ids": [
+        "individual_allowance_temporary_eligibility_and_daily_proration"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "full_fixed_pay",
+      "clause": "Art. 150(2)",
+      "text": 2,
+      "page": 181,
+      "quote": "Nel periodo di congedo di maternità e di paternità di cui agli articoli 16, 17 e 28\n   del d.lgs. n. 151 del 2001 alla lavoratrice o al lavoratore spetta l'intera retribuzione",
+      "requirement_ids": [
+        "maternity_leave_full_fixed_pay"
+      ]
+    },
+    {
+      "id": "medical_visit_leave",
+      "variant": "admin_2018_hourly_daily",
+      "clause": "Art. 104(1)-(7)",
+      "text": 4,
+      "page": 135,
+      "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio",
+      "requirement_ids": [
+        "medical_visit_leave_admin_2018_hourly_daily"
+      ]
+    },
+    {
+      "id": "medical_visit_leave",
+      "variant": "hourly_vs_daily_deduction",
+      "clause": "Art. 170",
+      "text": 2,
+      "page": 201,
+      "quote": "non sono assoggettati alla decurtazione",
+      "requirement_ids": [
+        "medical_visit_leave_hourly_vs_daily_deduction"
+      ]
+    },
+    {
+      "id": "notice_period",
+      "variant": "seniority_2_3_4_months",
+      "clause": "Art. 16",
+      "text": 3,
+      "page": 16,
+      "quote": "2 mesi per dipendenti con anzianità di servizio fino a 5 anni",
+      "requirement_ids": [
+        "notice_period_seniority_2_3_4_months"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "authorized_work_or_compensatory_rest",
+      "clause": "Art. 37",
+      "text": 3,
+      "page": 28,
+      "quote": "le stesse devono comunque essere retribuite",
+      "requirement_ids": [
+        "overtime_authorized_work_or_compensatory_rest"
+      ]
+    },
+    {
+      "id": "paid_personal_family_leave",
+      "variant": "admin_18_hours",
+      "clause": "Art. 168",
+      "text": 2,
+      "page": 199,
+      "quote": "18 ore di permesso retribuito",
+      "requirement_ids": [
+        "paid_personal_family_leave_admin_18_hours"
+      ]
+    },
+    {
+      "id": "paid_personal_family_leave",
+      "variant": "admin_2018_18_hours",
+      "clause": "Art. 102(1),(3)-(4)",
+      "text": 4,
+      "page": 133,
+      "quote": "18 ore di permesso retribuito nell'anno accademico",
+      "requirement_ids": [
+        "paid_personal_family_leave_admin_2018_18_hours"
+      ]
+    },
+    {
+      "id": "paid_sabbatical",
+      "variant": "teacher_ten_unused_periods",
+      "clause": "Art. 29",
+      "text": 3,
+      "page": 23,
+      "quote": "in congedo retribuito per la durata di un intero anno solare",
+      "requirement_ids": [
+        "paid_sabbatical_teacher_ten_unused_periods"
+      ]
+    },
+    {
+      "id": "paid_special_leave",
+      "variant": "marriage_and_bereavement",
+      "clause": "Art. 10",
+      "text": 3,
+      "page": 10,
+      "quote": "quindici giorni",
+      "requirement_ids": [
+        "paid_special_leave_marriage_and_bereavement"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "first_thirty_days",
+      "clause": "Art. 150(3)",
+      "text": 2,
+      "page": 181,
+      "quote": "i primi trenta giorni, computati complessivamente per entrambi i genitori e\n   fruibili anche in modo frazionato, sono retribuiti per intero",
+      "requirement_ids": [
+        "parental_leave_first_thirty_days"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_pay_and_leave",
+      "clause": "Art. 42",
+      "text": 3,
+      "page": 31,
+      "quote": "è proporzionale alla prestazione lavorativa",
+      "requirement_ids": [
+        "part_time_proportional_pay_and_leave"
+      ]
+    },
+    {
+      "id": "personal_allowance",
+      "variant": "former_ep2_13_months",
+      "clause": "Art. 176(2)",
+      "text": 2,
+      "page": 205,
+      "quote": "non riassorbibile",
+      "requirement_ids": [
+        "personal_allowance_former_ep2_13_months"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "eq_fixed",
+      "clause": "Art. 18, Tabelle D3-D6",
+      "text": 0,
+      "page": 15,
+      "quote": "la retribuzione di posizione parte fissa di cui all'art. 159, comma 6, del CCNL",
+      "requirement_ids": [
+        "position_allowance_eq_fixed"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "eq_variable_5000_15000",
+      "clause": "Art. 159(6)",
+      "text": 2,
+      "page": 192,
+      "quote": "un minimo di 5.000 Euro",
+      "requirement_ids": [
+        "position_allowance_eq_variable_5000_15000"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "accompanist_lab_technician",
+      "clause": "Art. 177, Tabella E3.2",
+      "text": 2,
+      "page": 262,
+      "quote": "214,24",
+      "requirement_ids": [
+        "professional_allowance_accompanist_lab_technician"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "researchers",
+      "clause": "Art. 18, Tabelle D3-D6",
+      "text": 0,
+      "page": 15,
+      "quote": "la retribuzione professionale ricercatori di cui all’art. 175 del CCNL",
+      "requirement_ids": [
+        "professional_allowance_researchers"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "researchers_2024",
+      "clause": "Art. 175, Tabella E3.4",
+      "text": 2,
+      "page": 262,
+      "quote": "136,22",
+      "requirement_ids": [
+        "professional_allowance_researchers_2024"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "teachers",
+      "clause": "Art. 18, Tabelle D3-D6",
+      "text": 0,
+      "page": 15,
+      "quote": "la retribuzione professionale docenti di cui all’art. 70 del CCNL 16/02/2005,",
+      "requirement_ids": [
+        "professional_allowance_teachers"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "teachers_2022",
+      "clause": "Art. 174, Tabella E3.5",
+      "text": 2,
+      "page": 263,
+      "quote": "219,78",
+      "requirement_ids": [
+        "professional_allowance_teachers_2022"
+      ]
+    },
+    {
+      "id": "professional_allowance",
+      "variant": "teachers_2026",
+      "clause": "Tabella D3",
+      "text": 1,
+      "page": 64,
+      "quote": "Da 0 a 14 anni                                    5,50                      11,50                     231,28",
+      "requirement_ids": [
+        "professional_allowance_teachers_2026"
+      ]
+    },
+    {
+      "id": "responsibility_allowance",
+      "variant": "local_technical_staff",
+      "clause": "Art. 161",
+      "text": 2,
+      "page": 194,
+      "quote": "una specifica indennità",
+      "requirement_ids": [
+        "responsibility_allowance_local_technical_staff"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "administrative_seniority_and_suspension",
+      "clause": "Art. 157",
+      "text": 2,
+      "page": 191,
+      "quote": "incrementi stabili dello stipendio tabellare",
+      "requirement_ids": [
+        "salary_step_administrative_seniority_and_suspension"
+      ]
+    },
+    {
+      "id": "salary_step",
+      "variant": "teacher_suspension_two_year_delay",
+      "clause": "Art. 101(8)",
+      "text": 4,
+      "page": 131,
+      "quote": "comporta un ritardo di due anni nella progressione sconomica di carriera.",
+      "requirement_ids": [
+        "salary_step_teacher_suspension_two_year_delay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_first_month_full_next_two_half",
+      "clause": "Art. 13",
+      "text": 3,
+      "page": 13,
+      "quote": "50% nel secondo e terzo mese",
+      "requirement_ids": [
+        "sickness_fixed_term_first_month_full_next_two_half"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "permanent_9_3_6_month_tiers",
+      "clause": "Art. 11",
+      "text": 3,
+      "page": 11,
+      "quote": "90% della retribuzione",
+      "requirement_ids": [
+        "sickness_permanent_9_3_6_month_tiers"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_pathology_full_pay",
+      "clause": "Art. 11(9)",
+      "text": 3,
+      "page": 11,
+      "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
+      "requirement_ids": [
+        "sickness_serious_pathology_full_pay"
+      ]
+    },
+    {
+      "id": "suspension_indemnity",
+      "variant": "criminal_pending",
+      "clause": "Art. 27(7)-(9)",
+      "text": 2,
+      "page": 42,
+      "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità\n   pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la\n   retribuzione individuale di anzianità, ove spettanti.",
+      "requirement_ids": [
+        "suspension_indemnity_criminal_pending"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "salary_increase_at_cessation",
+      "clause": "Art. 17(2)",
+      "text": 0,
+      "page": 14,
+      "quote": "si considerano solo gli aumenti\nmaturati alla data di cessazione del rapporto di lavoro.",
+      "requirement_ids": [
+        "termination_tfr_salary_increase_at_cessation"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "monthly_proration",
+      "clause": "Art. 67",
+      "text": 3,
+      "page": 54,
+      "quote": "un dodicesimo per ogni mese di servizio prestato",
+      "requirement_ids": [
+        "thirteenth_month_monthly_proration"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "historic_domestic_daily_and_meals",
+      "clause": "Art. 14",
+      "text": 3,
+      "page": 14,
+      "quote": "Euro 20,65 per ogni periodo di 24 ore",
+      "requirement_ids": [
+        "travel_allowance_historic_domestic_daily_and_meals"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "maternity_equivalent",
+      "clause": "Art. 17(1),(3)-(5),(9)",
+      "text": 2,
+      "page": 28,
+      "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo\n   di maternità, secondo la disciplina di riferimento.",
+      "requirement_ids": [
+        "violence_leave_maternity_equivalent"
+      ]
+    },
+    {
+      "id": "work_injury",
+      "variant": "full_salary_until_recovery",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 15,
+      "quote": "al dipendente spetta l'intera retribuzione",
+      "requirement_ids": [
+        "work_injury_full_salary_until_recovery"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "future_negotiation",
+      "clause": "Dichiarazione congiunta n. 1",
+      "text": 0,
+      "page": 35,
+      "quote": "non si considera\nconcluso il negoziato relativo al triennio 2025-2027",
+      "reason": "Commitment to negotiate, no present employee entitlement."
+    },
+    {
+      "institute": "future_contract_2025_2027",
+      "clause": "Dichiarazione congiunta n. 2",
+      "text": 1,
+      "page": 67,
+      "quote": "concordano, ciascuno\nper la parte di propria competenza, di porre in essere sin da subito ogni azione utile a\nconsentire un rapido avvio delle trattative",
+      "reason": "Negotiation intent, not an independently owed payroll item; subsequent agreement signed 2026."
+    },
+    {
+      "institute": "equalization_2018",
+      "clause": "Art. 107, Tabelle D5, pp. 139, 172-173",
+      "text": 4,
+      "page": 139,
+      "quote": "nel periodo 1/3/2018 - 31/12/2018.",
+      "reason": "One-time equalization restricted to 2018; no entitlement for payroll in 2026-2027."
+    },
+    {
+      "institute": "school_section_2018",
+      "clause": "Arts. 22-41, pp. 35-57",
+      "text": 4,
+      "page": 35,
+      "quote": "SEZIONE SCUOLA",
+      "reason": "School-only section is not the AFAM employment perimeter."
+    },
+    {
+      "institute": "university_section_2018",
+      "clause": "Arts. 42-67, pp. 58-91",
+      "text": 4,
+      "page": 58,
+      "quote": "UNIVERSITÀ E AZIENDE",
+      "reason": "University-specific provisions, not applicable to AFAM."
+    },
+    {
+      "institute": "research_section_2018",
+      "clause": "Arts. 68-96, pp. 92-122",
+      "text": 4,
+      "page": 92,
+      "quote": "ISTTTUZIONI ED ENTI DI RICERCA E",
+      "reason": "Research/ASI employment and salary section, not AFAM."
+    },
+    {
+      "institute": "union_bargaining_2018",
+      "clause": "Art. 97, pp. 124-125",
+      "text": 4,
+      "page": 124,
+      "quote": "La contrattazione integrativa per le Istituzioni di alta formazione artistica e",
+      "reason": "Sets union-negotiation subjects and institution-specific award criteria, not an individual national amount."
+    },
+    {
+      "institute": "future_teacher_valuation_2018",
+      "clause": "Dichiarazione congiunta n. 6",
+      "text": 4,
+      "page": 179,
+      "quote": "Le parti si impegnano a prevedere una fase istruttoria",
+      "reason": "Promise to investigate future professional valuation; no enacted payment."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 435 pages of the four signed texts read; the signed AFAM agreements of 2006, 2010 and the intermediate renewals that these texts keep in force are not yet acquired."
+}

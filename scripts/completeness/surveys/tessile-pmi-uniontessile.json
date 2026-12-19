@@ -1,0 +1,2233 @@
+{
+  "ccnl_id": "tessile-pmi-uniontessile",
+  "texts": [
+    {
+      "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2013//18777.pdf",
+      "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f",
+      "version": "CCNL 7 ottobre 2013",
+      "signed_on": "2013-10-07"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+      "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c",
+      "version": "Rinnovo 12 ottobre 2016",
+      "signed_on": "2016-10-12"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/118136",
+      "sha256": "dd8f5900d5743b286874940766cb524303e63f80477c766b555600ea4b22681d",
+      "version": "Rinnovo 24 gennaio 2020",
+      "signed_on": "2020-01-24"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+      "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e",
+      "version": "Rinnovo 18 febbraio 2025 e verbale 21 febbraio 2025",
+      "signed_on": "2025-02-18"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "impiegati_tenure",
+      "clause": "Art. 4 impiegati",
+      "text": 3,
+      "page": 18,
+      "quote": "- 5 settimane in caso di anzianità di servizio di oltre 18 anni alla data di maturazione delle ferie.",
+      "requirement_ids": [
+        "annual_leave_impiegati_tenure"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "intermedi_accrual",
+      "clause": "Art. 3 intermedi",
+      "text": 0,
+      "page": 122,
+      "quote": "All'intermedio che non abbia maturato Il diritto alle ferie intere spetterà",
+      "requirement_ids": [
+        "annual_leave_intermedi_accrual"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "intermedi_tenure",
+      "clause": "Art. 3 intermedi",
+      "text": 3,
+      "page": 16,
+      "quote": "— 4 settimane più 1 giorno lavorativo per anzianità da oltre 12 fino a 20 anni;",
+      "requirement_ids": [
+        "annual_leave_intermedi_tenure"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_cig",
+      "clause": "Art. 12 operai",
+      "text": 3,
+      "page": 15,
+      "quote": "Dal 1° marzo 2025 daranno diritto alla maturazione del rateo di ferie le",
+      "requirement_ids": [
+        "annual_leave_operai_cig"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "qualification_transition",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 85,
+      "quote": "Settore tessile-abbigliamento-moda",
+      "requirement_ids": [
+        "annual_leave_qualification_transition"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "three_stage_pay",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 6,
+      "quote": "nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto",
+      "requirement_ids": [
+        "apprenticeship_three_stage_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apparel_profile_classification",
+      "clause": "Confezioni abbigliamento classificazioni pp. 188-198",
+      "text": 0,
+      "page": 188,
+      "quote": "3.7 » DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_apparel_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "bottoni_profile_classification",
+      "clause": "Bottoni classificazioni pp. 226-228",
+      "text": 0,
+      "page": 226,
+      "quote": "3.15 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_bottoni_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "calzature",
+      "clause": "Art. 46",
+      "text": 3,
+      "page": 21,
+      "quote": "SETTORE CALZATURE",
+      "requirement_ids": [
+        "base_salary_calzature"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "calzature_profile_classification",
+      "clause": "Calzature classificazioni pp. 228-235",
+      "text": 0,
+      "page": 229,
+      "quote": "6° livello",
+      "requirement_ids": [
+        "base_salary_calzature_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "canapa_corderia_profile_classification",
+      "clause": "Canapa lino corderia e trecce pp. 164-174",
+      "text": 0,
+      "page": 164,
+      "quote": "3.4 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_canapa_corderia_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "cappelli_profile_classification",
+      "clause": "Feltro e cappello classificazioni pp. 218-224",
+      "text": 0,
+      "page": 218,
+      "quote": "3.13 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_cappelli_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "cotone_profile_classification",
+      "clause": "Cotone classificazioni pp. 142-151",
+      "text": 0,
+      "page": 142,
+      "quote": "ADDETTI ALL'INDUSTRIA DEL COTONE",
+      "requirement_ids": [
+        "base_salary_cotone_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "elastic_textiles_profile_classification",
+      "clause": "Nastri tessuti elastici pp. 205-208",
+      "text": 0,
+      "page": 205,
+      "quote": "3.10 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_elastic_textiles_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "feltro_profile_classification",
+      "clause": "Feltro classificazioni pp. 159-165",
+      "text": 0,
+      "page": 159,
+      "quote": "3.3 - DEGLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_feltro_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "giocattoli",
+      "clause": "Art. 46",
+      "text": 3,
+      "page": 22,
+      "quote": "SETTORE GIOCATTOLI",
+      "requirement_ids": [
+        "base_salary_giocattoli"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "giocattoli_profile_classification",
+      "clause": "Giocattoli classificazioni pp. 247-252",
+      "text": 0,
+      "page": 247,
+      "quote": "8 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_giocattoli_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "graduate_minimum_level",
+      "clause": "Art. 1 impiegati",
+      "text": 0,
+      "page": 125,
+      "quote": "L'impiegato laureato assunto in primo impiego",
+      "requirement_ids": [
+        "base_salary_graduate_minimum_level"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 55",
+      "text": 1,
+      "page": 12,
+      "quote": "Il lavoratore che venga temporaneamente adibito per comprovate esigenze di ordine tecnico a",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_quadri_profile_classification",
+      "clause": "Classificazione impiegati e quadri, pp. 137-139",
+      "text": 0,
+      "page": 137,
+      "quote": "8° livello (Quadro)",
+      "requirement_ids": [
+        "base_salary_impiegati_quadri_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "impiegati_suspension_full",
+      "clause": "Art. 2 impiegati",
+      "text": 0,
+      "page": 125,
+      "quote": "la retribuzione mensile di",
+      "requirement_ids": [
+        "base_salary_impiegati_suspension_full"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "interfodere_juta_profile_classification",
+      "clause": "Interfodere juta amianto e tende pp. 213-217",
+      "text": 0,
+      "page": 213,
+      "quote": "3.12 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_interfodere_juta_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "intermedi_profile_classification",
+      "clause": "Classificazione intermedi, pp. 139-141",
+      "text": 0,
+      "page": 139,
+      "quote": "2- DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_intermedi_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "intermedi_suspension_full",
+      "clause": "Art. 1 intermedi",
+      "text": 0,
+      "page": 120,
+      "quote": "in caso di diversa sospensione di lavoro o di riduzione della durata dell'orario di lavoro, disposta dall'azienda, la retribuzione mensile di fatto non subirà riduzioni.",
+      "requirement_ids": [
+        "base_salary_intermedi_suspension_full"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "jolly_level",
+      "clause": "Art. 10 operai",
+      "text": 0,
+      "page": 114,
+      "quote": "Vengono considerati jolly quei lavoratori cui l'azienda non assegna una",
+      "requirement_ids": [
+        "base_salary_jolly_level"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "lana_profile_classification",
+      "clause": "Lana classificazioni pp. 151-160",
+      "text": 0,
+      "page": 152,
+      "quote": "4° livello",
+      "requirement_ids": [
+        "base_salary_lana_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "maglieria_profile_classification",
+      "clause": "Maglieria calzetteria classificazioni pp. 195-200",
+      "text": 0,
+      "page": 195,
+      "quote": "3.8 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_maglieria_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "national_pay_components",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 59,
+      "quote": "Costituiscono la retribuzione nazionale anche gli importi",
+      "requirement_ids": [
+        "base_salary_national_pay_components"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "nonwoven_profile_classification",
+      "clause": "Tessuto non tessuto classificazioni pp. 223-225",
+      "text": 0,
+      "page": 223,
+      "quote": "3.14 DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_nonwoven_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "occhiali_corrected",
+      "clause": "Verbale 21 febbraio 2025",
+      "text": 3,
+      "page": 24,
+      "quote": "SETTORE OCCHIALI",
+      "requirement_ids": [
+        "base_salary_occhiali_corrected"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "occhiali_profile_classification",
+      "clause": "Occhiali classificazioni pp. 244-247",
+      "text": 0,
+      "page": 244,
+      "quote": "7 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_occhiali_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "operai_absence_deduction",
+      "clause": "Art. 1 operai",
+      "text": 0,
+      "page": 110,
+      "quote": "ad un mese, o comunque per parte dell'orario contrattuale, verrà detratia",
+      "requirement_ids": [
+        "base_salary_operai_absence_deduction"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pelli_cuoio_corrected",
+      "clause": "Verbale 21 febbraio 2025",
+      "text": 3,
+      "page": 25,
+      "quote": "PELLI E CUOIO",
+      "requirement_ids": [
+        "base_salary_pelli_cuoio_corrected"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pelli_cuoio_profile_classification",
+      "clause": "Pelli cuoio classificazioni pp. 235-240",
+      "text": 0,
+      "page": 235,
+      "quote": "PELLI E CUOIO",
+      "requirement_ids": [
+        "base_salary_pelli_cuoio_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "penne_corrected",
+      "clause": "Verbale 21 febbraio 2025",
+      "text": 3,
+      "page": 24,
+      "quote": "SETTORE PENNE SPAZZOLE E PENNARELLI",
+      "requirement_ids": [
+        "base_salary_penne_corrected"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "penne_profile_classification",
+      "clause": "Penne spazzole pennelli classificazioni pp. 241-246",
+      "text": 0,
+      "page": 241,
+      "quote": "6 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_penne_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "serico_profile_classification",
+      "clause": "Serico seta classificazioni pp. 178-190",
+      "text": 0,
+      "page": 178,
+      "quote": "3.6 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_serico_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tessile",
+      "clause": "Art. 46",
+      "text": 3,
+      "page": 21,
+      "quote": "SETTORE TESSILI E ABBIGLIAMENTO",
+      "requirement_ids": [
+        "base_salary_tessile"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tessili_vari_profile_classification",
+      "clause": "Tessili vari classificazioni pp. 201-208",
+      "text": 0,
+      "page": 201,
+      "quote": "3.9 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_tessili_vari_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tintoria_profile_classification",
+      "clause": "Tintoria stamperia classificazioni pp. 172-177",
+      "text": 0,
+      "page": 172,
+      "quote": "ADDETTI ALL’INDUSTRIA DELLA TINTORIA",
+      "requirement_ids": [
+        "base_salary_tintoria_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tulli_ricami_profile_classification",
+      "clause": "Tulli ricami e accessori pp. 208-214",
+      "text": 0,
+      "page": 208,
+      "quote": "3.11 - DECLARATORIE ED ESEMPLIFICAZIONI",
+      "requirement_ids": [
+        "base_salary_tulli_ricami_profile_classification"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "untrained_adult_training",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 30,
+      "quote": "con la retribuzione contrattuale del 1° livello.",
+      "requirement_ids": [
+        "base_salary_untrained_adult_training"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "enfea_opnc",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 3,
+      "quote": "Euro 4,5/mese x lavoratore a tempo pieno, x 12 mensilità",
+      "requirement_ids": [
+        "bilateral_funds_enfea_opnc"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "historic_2010_twelve_euros",
+      "clause": "Protocollo 10",
+      "text": 0,
+      "page": 277,
+      "quote": "importo annuo peri a",
+      "requirement_ids": [
+        "bilateral_funds_historic_2010_twelve_euros"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_member_ear",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 2,
+      "quote": "Euro 25,00 lordi, mensili per tredici mensilità.",
+      "requirement_ids": [
+        "bilateral_funds_non_member_ear"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "safety_18_or_6_employee",
+      "clause": "Protocollo 13 art. 16",
+      "text": 0,
+      "page": 284,
+      "quote": "misura arnua pari ad euro 18,00",
+      "requirement_ids": [
+        "bilateral_funds_safety_18_or_6_employee"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "missing_canteen",
+      "clause": "Art. 66",
+      "text": 0,
+      "page": 100,
+      "quote": "nella misura mensile di E",
+      "requirement_ids": [
+        "board_lodging_missing_canteen"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "impiegati_six_percent",
+      "clause": "Art. 6 impiegati",
+      "text": 0,
+      "page": 127,
+      "quote": "diritto ad una particolare indennità mensile pari al 6% dell'ERN",
+      "requirement_ids": [
+        "cash_handling_impiegati_six_percent"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "egr_240",
+      "clause": "Art. 12 bis",
+      "text": 2,
+      "page": 12,
+      "quote": "Tale importo, pari a 220 euro lordi ed elevato ad euro 240 dal 1° gennaio 2017,",
+      "requirement_ids": [
+        "equalisation_element_egr_240"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "june_110",
+      "clause": "Art. 12 ter",
+      "text": 2,
+      "page": 12,
+      "quote": "un elemento retributivo di euro 110 lorde, con la retribuzione del mese di giugno di ogni singolo anno.",
+      "requirement_ids": [
+        "equalisation_element_june_110"
+      ]
+    },
+    {
+      "id": "expense_reimbursement",
+      "variant": "home_workers_two_percent",
+      "clause": "Protocollo 1 par. 6(d)",
+      "text": 0,
+      "page": 257,
+      "quote": "nella misura del 2%",
+      "requirement_ids": [
+        "expense_reimbursement_home_workers_two_percent"
+      ]
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "premium_17_20_percent",
+      "clause": "Art. 39",
+      "text": 2,
+      "page": 10,
+      "quote": "maggiorati del 17% per le prime 48 ore di supero, del 20% per le successive.",
+      "requirement_ids": [
+        "flexible_hours_premium_17_20_percent"
+      ]
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "recovery_17_20_percent",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 47,
+      "quote": "flessibilità, maggiorati del 17% per le prime 48 ore di supero, del 20% per",
+      "requirement_ids": [
+        "flexible_hours_recovery_17_20_percent"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "enfea_salute",
+      "clause": "Sanità integrativa",
+      "text": 2,
+      "page": 4,
+      "quote": "La contribuzione annua dovuta ad Enfea Salute è fissata in euro 120,00 anno",
+      "requirement_ids": [
+        "health_fund_enfea_salute"
+      ]
+    },
+    {
+      "id": "hourly_divisor",
+      "variant": "calzature_36_hours",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 63,
+      "quote": "©) 156 - nel regime di orario normale contrattuale di 36 ore settimanali",
+      "requirement_ids": [
+        "hourly_divisor_calzature_36_hours"
+      ]
+    },
+    {
+      "id": "hourly_divisor",
+      "variant": "calzature_39_hours",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 63,
+      "quote": "b) 169 - nel regime di orario normale contrattuale di 39 ore settimanali.",
+      "requirement_ids": [
+        "hourly_divisor_calzature_39_hours"
+      ]
+    },
+    {
+      "id": "hourly_divisor",
+      "variant": "giocattoli_173_33",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 64,
+      "quote": "Settore giocattoli",
+      "requirement_ids": [
+        "hourly_divisor_giocattoli_173_33"
+      ]
+    },
+    {
+      "id": "hourly_divisor",
+      "variant": "penne_173_33",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 63,
+      "quote": "Settore penne, spazzole e pennelli",
+      "requirement_ids": [
+        "hourly_divisor_penne_173_33"
+      ]
+    },
+    {
+      "id": "late_wage_interest",
+      "variant": "after_ten_days",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 69,
+      "quote": "decorreranno a favore dei lavoratori gli interessi sulla somma corrisposta",
+      "requirement_ids": [
+        "late_wage_interest_after_ten_days"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "fifteen_days",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 88,
+      "quote": "un periodo di congedo di 15 giorni",
+      "requirement_ids": [
+        "marriage_leave_fifteen_days"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "impiegati_1995_cohort",
+      "clause": "Art. 8 impiegati nota 2",
+      "text": 0,
+      "page": 129,
+      "quote": "Per le lavoratrici impiegate già in forza al 27 settembre 1995",
+      "requirement_ids": [
+        "maternity_leave_impiegati_1995_cohort"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "impiegati_full_five_months",
+      "clause": "Art. 8 impiegati",
+      "text": 0,
+      "page": 128,
+      "quote": "integrare il trattamento mutualistico per ll periodo di assenza fino a",
+      "requirement_ids": [
+        "maternity_leave_impiegati_full_five_months"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "intermedi_1995_cohort",
+      "clause": "Art. 6 intermedi nota 2",
+      "text": 0,
+      "page": 124,
+      "quote": "Per le lavoratrici intermedie già in forza al 27 settembre 1995",
+      "requirement_ids": [
+        "maternity_leave_intermedi_1995_cohort"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "intermedi_full_five_months",
+      "clause": "Art. 6 intermedi",
+      "text": 0,
+      "page": 123,
+      "quote": "l'azienda deve",
+      "requirement_ids": [
+        "maternity_leave_intermedi_full_five_months"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "operai_net_full",
+      "clause": "Art. 15 operai",
+      "text": 0,
+      "page": 119,
+      "quote": "Dal 1° gennaio 2005 il trattamento mutualistico per i periodi di assenza",
+      "requirement_ids": [
+        "maternity_leave_operai_net_full"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "contract_night_hours",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 53,
+      "quote": "Ai soli fini delle maggiorazioni contrattuali è considerato lavoro notturno",
+      "requirement_ids": [
+        "night_work_contract_night_hours"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "home_workers_night_holiday",
+      "clause": "Protocollo 1 par. 8",
+      "text": 0,
+      "page": 257,
+      "quote": "con le corrispondenti maggiorazioni",
+      "requirement_ids": [
+        "night_work_home_workers_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_operai",
+      "clause": "Arts. 4-5 operai",
+      "text": 0,
+      "page": 111,
+      "quote": "Per i lavoratori discontinui le ore prestate oltre l'orario contratiuale degli",
+      "requirement_ids": [
+        "overtime_discontinuous_operai"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "historic_inclusive_rates",
+      "clause": "Allegato 5 note tabella 2.2",
+      "text": 0,
+      "page": 293,
+      "quote": "comprendono l'incidenza sulla retribuzione",
+      "requirement_ids": [
+        "overtime_historic_inclusive_rates"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "individual_time_bank",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 51,
+      "quote": "Ciascun lavoratore potrà far confluire in una banca individuale delle ore le",
+      "requirement_ids": [
+        "overtime_individual_time_bank"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "occhiali_2025",
+      "clause": "Art. 40",
+      "text": 3,
+      "page": 14,
+      "quote": "lavoro straordinario diurno: 25%, 27% dal 1°marzo 2025.",
+      "requirement_ids": [
+        "overtime_occhiali_2025"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_24_percent",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 55,
+      "quote": "nelta misura del 24% per comprendervi l'incidenza e",
+      "requirement_ids": [
+        "overtime_part_time_24_percent"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "part_time_supplementary",
+      "clause": "Art. 44",
+      "text": 1,
+      "page": 11,
+      "quote": "maggiorata forfettariamente nella misura del 24% per comprendervi",
+      "requirement_ids": [
+        "overtime_part_time_supplementary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "quadri_level_seven_forfait",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 50,
+      "quote": "Sempre per detti impiegati di 7° livello e per i quadri ove si effettui",
+      "requirement_ids": [
+        "overtime_quadri_level_seven_forfait"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sector_rate_matrix",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 49,
+      "quote": "Le suddette percentuali di maggiorazione non sono cumulabili né tra loro,",
+      "requirement_ids": [
+        "overtime_sector_rate_matrix"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekly_contract_threshold",
+      "clause": "Art. 40",
+      "text": 0,
+      "page": 48,
+      "quote": "È considerato straordinario contrattuale il lavoro prestato oltre l'orario",
+      "requirement_ids": [
+        "overtime_weekly_contract_threshold"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 86,
+      "quote": "permesso retribuito di massimo 3 giorni",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bone_marrow_donor",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 87,
+      "quote": "AI lavoratore donaiore di midollo osseo saranno riconosciuti permessi",
+      "requirement_ids": [
+        "paid_leave_bone_marrow_donor"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "continuing_training",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 101,
+      "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore",
+      "requirement_ids": [
+        "paid_leave_continuing_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "home_workers_22_percent",
+      "clause": "Protocollo 1 par. 6(a)",
+      "text": 0,
+      "page": 256,
+      "quote": "una maggiorazione del 22%",
+      "requirement_ids": [
+        "paid_leave_home_workers_22_percent"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "student_exam_days",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 102,
+      "quote": "e per i due giorni lavorativi precedenti la sessione di esami.",
+      "requirement_ids": [
+        "paid_leave_student_exam_days"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "calzature_52_hours",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 39,
+      "quote": "b - adcietti ai tumi: 52 ore",
+      "requirement_ids": [
+        "paid_time_off_calzature_52_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "giocattoli_annual_reduction",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 45,
+      "quote": "Fermo restando l'orario di 40 ore settimanali, la riduzione di orario annuo",
+      "requirement_ids": [
+        "paid_time_off_giocattoli_annual_reduction"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "impiegati_ex_holidays",
+      "clause": "Art. 3 impiegati",
+      "text": 0,
+      "page": 126,
+      "quote": "compensativi pari a 8 ore per 4 giorni in regime di prestazione su 5 giorni",
+      "requirement_ids": [
+        "paid_time_off_impiegati_ex_holidays"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "intermedi_ex_holidays",
+      "clause": "Art. 2 intermedi",
+      "text": 0,
+      "page": 121,
+      "quote": "Il lavoratore maturerà annualmente il diritto a fluire di riposi",
+      "requirement_ids": [
+        "paid_time_off_intermedi_ex_holidays"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "occhiali_day_56_hours",
+      "clause": "Art. 38 occhiali",
+      "text": 0,
+      "page": 43,
+      "quote": "_ Giornalieri: 56 ore",
+      "requirement_ids": [
+        "paid_time_off_occhiali_day_56_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "occhiali_five_by_eight_64_hours",
+      "clause": "Art. 38 occhiali 5x8",
+      "text": 0,
+      "page": 44,
+      "quote": "_ Riduzione annua dell'orario di lavoro pari a 64 ore.",
+      "requirement_ids": [
+        "paid_time_off_occhiali_five_by_eight_64_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "occhiali_nights_50_extra_8_hours",
+      "clause": "Art. 38 occhiali 5x8",
+      "text": 0,
+      "page": 44,
+      "quote": "_ Riduzione annua di 8 ore al raggiungimento di almeno 50 notti l'anno di",
+      "requirement_ids": [
+        "paid_time_off_occhiali_nights_50_extra_8_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "occhiali_shift_52_hours",
+      "clause": "Art. 38 occhiali",
+      "text": 0,
+      "page": 43,
+      "quote": "_ Addetti alle squadre dî cui al comma 4 dell'art. 42 - PARTE",
+      "requirement_ids": [
+        "paid_time_off_occhiali_shift_52_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "occhiali_six_day_36",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 43,
+      "quote": "a 36 ore settimanali per tumo, a parità di refribuzione.",
+      "requirement_ids": [
+        "paid_time_off_occhiali_six_day_36"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "pelli_cuoio_56_hours",
+      "clause": "Art. 38 pelli e cuoio",
+      "text": 0,
+      "page": 40,
+      "quote": "— 56 ore in ragione di anno dal 1° gennaio 1990.",
+      "requirement_ids": [
+        "paid_time_off_pelli_cuoio_56_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "pelli_sellerie_52_60_hours",
+      "clause": "Allegato 10 p. 313",
+      "text": 0,
+      "page": 313,
+      "quote": "presenza effettiva di 50 notti",
+      "requirement_ids": [
+        "paid_time_off_pelli_sellerie_52_60_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "pelli_two_personal_days",
+      "clause": "Protocollo 12",
+      "text": 0,
+      "page": 278,
+      "quote": "due giornate complessive di permesso per",
+      "requirement_ids": [
+        "paid_time_off_pelli_two_personal_days"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "penne_day_56_hours",
+      "clause": "Art. 38 penne",
+      "text": 0,
+      "page": 41,
+      "quote": "- 56 ore annue per i lavoratori giornalieri,",
+      "requirement_ids": [
+        "paid_time_off_penne_day_56_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "penne_nights_50_extra_8_hours",
+      "clause": "Art. 38 penne",
+      "text": 0,
+      "page": 41,
+      "quote": "una ulteriore riduzione di orario pari ad 8 ore con decorrenza",
+      "requirement_ids": [
+        "paid_time_off_penne_nights_50_extra_8_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "penne_shift_48_hours",
+      "clause": "Art. 38 penne",
+      "text": 0,
+      "page": 41,
+      "quote": "- 48 ore annue per i lavoratori turnisti.",
+      "requirement_ids": [
+        "paid_time_off_penne_shift_48_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "penne_six_day_24_hours",
+      "clause": "Art. 38 penne 6x6",
+      "text": 0,
+      "page": 42,
+      "quote": "di complessive 12 ore, con assorbimento del trattamento",
+      "requirement_ids": [
+        "paid_time_off_penne_six_day_24_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "tessile_64_hours",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "- Riduzione annua dell'orario di lavoro pari a 64 ore.",
+      "requirement_ids": [
+        "paid_time_off_tessile_64_hours"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "tessile_night_50_threshold",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 37,
+      "quote": "- Riduzione annua di 8 ore al raggiungimento di almeno 50 notti l'anno di",
+      "requirement_ids": [
+        "paid_time_off_tessile_night_50_threshold"
+      ]
+    },
+    {
+      "id": "paid_time_off",
+      "variant": "tessile_six_day_24_hours",
+      "clause": "Art. 38 tessile 6x6",
+      "text": 0,
+      "page": 38,
+      "quote": "La riduzione annua dell'orario di lavoro è di 24 ore.",
+      "requirement_ids": [
+        "paid_time_off_tessile_six_day_24_hours"
+      ]
+    },
+    {
+      "id": "paid_training_leave",
+      "variant": "rls_training_hours",
+      "clause": "Protocollo 13 art. 10",
+      "text": 0,
+      "page": 282,
+      "quote": "La durata minima del corso è di 36 ore",
+      "requirement_ids": [
+        "paid_training_leave_rls_training_hours"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "home_workers_sixteen_hours",
+      "clause": "Protocollo 1 par. 7",
+      "text": 0,
+      "page": 257,
+      "quote": "16 ore annue pro-caplte",
+      "requirement_ids": [
+        "paid_union_leave_home_workers_sixteen_hours"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "rls_safety_forty_hours",
+      "clause": "Protocollo 13 art. 3",
+      "text": 0,
+      "page": 280,
+      "quote": "permessi retribuiti pari a 40",
+      "requirement_ids": [
+        "paid_union_leave_rls_safety_forty_hours"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "rsu_hours",
+      "clause": "Arts. 20-21",
+      "text": 0,
+      "page": 20,
+      "quote": "Ai singoli componenti la R.S.U. sono attribuite le seguenti ore di permesso",
+      "requirement_ids": [
+        "paid_union_leave_rsu_hours"
+      ]
+    },
+    {
+      "id": "paid_union_leave",
+      "variant": "union_officers",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 21,
+      "quote": "dei Sindacati provinciali tessili saranno concessi permessi retribuiti, fino ad",
+      "requirement_ids": [
+        "paid_union_leave_union_officers"
+      ]
+    },
+    {
+      "id": "paid_working_time",
+      "variant": "steam_boiler_startup",
+      "clause": "Cotone operai livello 4",
+      "text": 0,
+      "page": 143,
+      "quote": "il tempo impiegato alla mossa in pressione ed allo spegnimento delle caldaie",
+      "requirement_ids": [
+        "paid_working_time_steam_boiler_startup"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "employer_topup",
+      "clause": "Art. 15 operai",
+      "text": 3,
+      "page": 15,
+      "quote": "l'indennità prevista nella misura del 30 % della retribuzione èintegrata fino al 60% della retribuzione stessa",
+      "requirement_ids": [
+        "parental_leave_employer_topup"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "paternity_extra_day",
+      "clause": "Art. 58",
+      "text": 3,
+      "page": 7,
+      "quote": "è incrementato, a far data dal 1° marzo 2025 di una giornata retribuita a carico azienda.",
+      "requirement_ids": [
+        "parental_leave_paternity_extra_day"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_15_percent",
+      "clause": "Art. 44",
+      "text": 1,
+      "page": 11,
+      "quote": "pagamento di una maggiorazione forfettaria del 15%.",
+      "requirement_ids": [
+        "part_time_elastic_15_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "proportional_pay",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 55,
+      "quote": "nelta misura del 24% per comprendervi l'incidenza e",
+      "requirement_ids": [
+        "part_time_proportional_pay"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "first_job_tfr_all",
+      "clause": "Protocollo 5 contribuzione",
+      "text": 0,
+      "page": 263,
+      "quote": "la quota da versare al Fondo è del 100%.",
+      "requirement_ids": [
+        "pension_fund_first_job_tfr_all"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fondapi_employee_2018_1_6",
+      "clause": "Art. 33bis/Protocollo 5, rinnovo 2016; Art. 33 rinnovo 2025",
+      "text": 1,
+      "page": 9,
+      "quote": "Il contributo paritetico a carico dell'azienda e del lavoratore è incrementato rispettivamente dello",
+      "requirement_ids": [
+        "pension_fund_fondapi_employee_2018_1_6"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fondapi_employer",
+      "clause": "Art. 33",
+      "text": 3,
+      "page": 6,
+      "quote": "Dal 1° gennaio 2026 l’aliquota contributiva a carico dell'azienda viene elevata dal 1,90% al 2%.",
+      "requirement_ids": [
+        "pension_fund_fondapi_employer"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "legacy_tfr_ern_two_percent",
+      "clause": "Protocollo 5 verbale 2002",
+      "text": 0,
+      "page": 265,
+      "quote": "2% dell'ERN annuo (13 mensilità)",
+      "requirement_ids": [
+        "pension_fund_legacy_tfr_ern_two_percent"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "thirteen_installments",
+      "clause": "Protocollo 5 norme contribuzione",
+      "text": 0,
+      "page": 264,
+      "quote": "per 13 mensilità.",
+      "requirement_ids": [
+        "pension_fund_thirteen_installments"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "home_workers_tariff",
+      "clause": "Protocollo 1 parr. 1-5",
+      "text": 0,
+      "page": 255,
+      "quote": "REGOLAMENTO DEL LAVORO A DOMICILIO",
+      "requirement_ids": [
+        "piecework_home_workers_tariff"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "minimum_guarantee",
+      "clause": "Art. 8 operai",
+      "text": 0,
+      "page": 113,
+      "quote": "l'azienda dovrà ricercare ed eliminare la causa del fatto",
+      "requirement_ids": [
+        "piecework_minimum_guarantee"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "operai_incentive_tariffs",
+      "clause": "Arts. 6-8 operai",
+      "text": 0,
+      "page": 112,
+      "quote": "A) Tutti gli operai dovranno essere retribuiti ad economia oppure a cottimo",
+      "requirement_ids": [
+        "piecework_operai_incentive_tariffs"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "post_1996_conversion",
+      "clause": "Allegato 5 p. 291",
+      "text": 0,
+      "page": 291,
+      "quote": "Percentuale dal 1/1/06 = 3,14%",
+      "requirement_ids": [
+        "piecework_post_1996_conversion"
+      ]
+    },
+    {
+      "id": "production_bonus",
+      "variant": "giocattoli_legacy_lire_table",
+      "clause": "Allegato 13 p. 315",
+      "text": 0,
+      "page": 315,
+      "quote": "TABELLA DEI VALORI MENSILI DEL PREMIO DI PRODUZIONE",
+      "requirement_ids": [
+        "production_bonus_giocattoli_legacy_lire_table"
+      ]
+    },
+    {
+      "id": "school_allowance",
+      "variant": "children",
+      "clause": "Art. 68",
+      "text": 3,
+      "page": 10,
+      "quote": "Il datore di lavoro corrisponderà al lavoratore una indennità scolastica per i figli",
+      "requirement_ids": [
+        "school_allowance_children"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "calzature",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 65,
+      "quote": "Gli aumenti periodici decorreranno dal primo giorno del mese successivo a",
+      "requirement_ids": [
+        "seniority_calzature"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "giocattoli",
+      "clause": "Art. 50 giocattoli",
+      "text": 0,
+      "page": 68,
+      "quote": "AI fine del computo degli aumenti periodici, si considera un massimo di 5 bienni.",
+      "requirement_ids": [
+        "seniority_giocattoli"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "giocattoli_pre_1980_legacy",
+      "clause": "Allegato 14 pp. 315-316",
+      "text": 0,
+      "page": 315,
+      "quote": "AUMENTI PERIODICI DI ANZIANITÀ”",
+      "requirement_ids": [
+        "seniority_giocattoli_pre_1980_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "occhiali",
+      "clause": "Art. 50 occhiali",
+      "text": 0,
+      "page": 67,
+      "quote": "6° livello €11,65",
+      "requirement_ids": [
+        "seniority_occhiali"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "pelli_cuoio",
+      "clause": "Art. 50 pelli e cuoio",
+      "text": 0,
+      "page": 66,
+      "quote": "Gli aumenti periodici decorreranno dal primo giorno del mese successivo a quello în cui si compie il biennio di anzianità.",
+      "requirement_ids": [
+        "seniority_pelli_cuoio"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "pelli_pre_1979_legacy",
+      "clause": "Allegato 8 pp. 311-312",
+      "text": 0,
+      "page": 311,
+      "quote": "ALLEGATO 8",
+      "requirement_ids": [
+        "seniority_pelli_pre_1979_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "penne",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 67,
+      "quote": "Settore penne, spazzole e pennelli",
+      "requirement_ids": [
+        "seniority_penne"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "penne_pre_1979_legacy",
+      "clause": "Allegato 12 pp. 314-315",
+      "text": 0,
+      "page": 314,
+      "quote": "AUMENTI PERIODICI DI ANZIANITA”",
+      "requirement_ids": [
+        "seniority_penne_pre_1979_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "pre_1979_legacy",
+      "clause": "Allegato 2 p. 289",
+      "text": 0,
+      "page": 289,
+      "quote": "conserveranno in cifra gli importi di aumenti periodici di anzianità",
+      "requirement_ids": [
+        "seniority_pre_1979_legacy"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "tessile",
+      "clause": "Art. 50 tessile-abbigliamento-moda",
+      "text": 0,
+      "page": 64,
+      "quote": "1javoratori per l'anzianità maturata presso una stessa azienda a partite dal 1 luglio 1979 avranno diritto, indipendentemente da qualsiasi aumento di merito, a maturare quattro aumenti biennali periodici di anzianità fissati nelle misure seguenti:",
+      "requirement_ids": [
+        "seniority_tessile"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "pelli_sellerie_1_05_percent",
+      "clause": "Allegato 10 p. 313",
+      "text": 0,
+      "page": 313,
+      "quote": "maggiorazione pari all'1,05% della retribuzione di fatto.",
+      "requirement_ids": [
+        "shift_work_pelli_sellerie_1_05_percent"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "pelli_sellerie_piecework_break",
+      "clause": "Allegato 10 p. 312",
+      "text": 0,
+      "page": 312,
+      "quote": "una mezza quota oraria dell'ulila di cottimo",
+      "requirement_ids": [
+        "shift_work_pelli_sellerie_piecework_break"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "squadre",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 52,
+      "quote": "verrà corrisposta una maggiorazione pari all'1,38% della retribuzione di fatto.",
+      "requirement_ids": [
+        "shift_work_squadre"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice_integration",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 28,
+      "quote": "In caso di malattia e di infortunio non sul lavoro spetta all’apprendista",
+      "requirement_ids": [
+        "sickness_apprentice_integration"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "calzature_twelve_month_comporto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 92,
+      "quote": "al primo comma del presente articolo non può essere superiore a 12 mesi.",
+      "requirement_ids": [
+        "sickness_calzature_twelve_month_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cig_impiegati_coordination",
+      "clause": "Protocollo 8 pp. 276-277",
+      "text": 0,
+      "page": 276,
+      "quote": "trattamento di malattia",
+      "requirement_ids": [
+        "sickness_cig_impiegati_coordination"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cig_operai_coordination",
+      "clause": "Protocollo 8 pp. 274-276",
+      "text": 0,
+      "page": 274,
+      "quote": "CASISTICA MALATTIA NEI CASI DI CIG E CIGS",
+      "requirement_ids": [
+        "sickness_cig_operai_coordination"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_comporto",
+      "clause": "Art. 30",
+      "text": 3,
+      "page": 5,
+      "quote": "pari alla metà della durata del contratto a termine con un minimo di 30 giorni;",
+      "requirement_ids": [
+        "sickness_fixed_term_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "giocattoli_thirteen_month_comporto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 99,
+      "quote": "trattuali opera nei limiti di 13 mesi.",
+      "requirement_ids": [
+        "sickness_giocattoli_thirteen_month_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "home_workers_half_percent",
+      "clause": "Protocollo 1 par. 6(b)",
+      "text": 0,
+      "page": 256,
+      "quote": "una indennità nella misura dello 0,50%",
+      "requirement_ids": [
+        "sickness_home_workers_half_percent"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "impiegati_four_months",
+      "clause": "Art. 7 impiegati",
+      "text": 0,
+      "page": 128,
+      "quote": "corresponsione dell'intera retribuzione di fatto per i primi 4 mesi",
+      "requirement_ids": [
+        "sickness_impiegati_four_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "intermedi_cig",
+      "clause": "Art. 5 intermedi",
+      "text": 0,
+      "page": 123,
+      "quote": "Se l'INPS, al contrario, corrisponde al lavoratore ammalato il trattamento",
+      "requirement_ids": [
+        "sickness_intermedi_cig"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "intermedi_four_months",
+      "clause": "Art. 5 intermedi",
+      "text": 0,
+      "page": 123,
+      "quote": "corresponsione dell'intera retribuzione netta per i primi 4 mesi",
+      "requirement_ids": [
+        "sickness_intermedi_four_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "occhiali_thirteen_month_comporto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 97,
+      "quote": "trattuali opera nei fimiti di 13 mesi.",
+      "requirement_ids": [
+        "sickness_occhiali_thirteen_month_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "operai_first_three_half_then_full",
+      "clause": "Art. 14 operai",
+      "text": 0,
+      "page": 118,
+      "quote": "50% della retribuzione normale di fatto.",
+      "requirement_ids": [
+        "sickness_operai_first_three_half_then_full"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "pelli_cuoio_comporto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 95,
+      "quote": "Il periodo di conservazione del posto di 13 mesi è parì a 394 giorni",
+      "requirement_ids": [
+        "sickness_pelli_cuoio_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "penne_thirteen_month_comporto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 96,
+      "quote": "trattuali opera nei limiti di 13 mesi.",
+      "requirement_ids": [
+        "sickness_penne_thirteen_month_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness",
+      "clause": "Art. 63",
+      "text": 3,
+      "page": 8,
+      "quote": "Estensione comporto a mesi 15 per lavoratori affetti da gravi patologie.",
+      "requirement_ids": [
+        "sickness_serious_illness"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "tessile_thirteen_month_comporto",
+      "clause": "Art. 64",
+      "text": 0,
+      "page": 91,
+      "quote": "dell'anzianità a tutti gli effetti contrattuali per 13 mesi.",
+      "requirement_ids": [
+        "sickness_tessile_thirteen_month_comporto"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "impiegati_holiday_overlap",
+      "clause": "Art. 3 impiegati e quadri",
+      "text": 0,
+      "page": 125,
+      "quote": "Nel caso di coincidenza della festa del Santo Patrono con altra festività cadente in domenica o in sabato, verranno corrisposti in aggiunta alla retribuzione di fatto, 2/26 di tale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_impiegati_holiday_overlap"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "intermedi_holiday_overlap",
+      "clause": "Art. 2 intermedi",
+      "text": 0,
+      "page": 120,
+      "quote": "Nel caso di coincidenza della festa del Santo Patrono con altra festività cadente in domenica © in sabato, verranno corrisposti in aggiunta alla retribuzione di fatto, 2/26 di tale retribuzione.",
+      "requirement_ids": [
+        "sunday_holiday_intermedi_holiday_overlap"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_1_26_overlap",
+      "clause": "Art. 11 operai",
+      "text": 0,
+      "page": 115,
+      "quote": "alla retribuzione mensile 2/26.",
+      "requirement_ids": [
+        "sunday_holiday_operai_1_26_overlap"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_holiday_overlap",
+      "clause": "Art. 11 operai",
+      "text": 0,
+      "page": 115,
+      "quote": "In caso di festività coincidente con la domenica o con il sabato e con",
+      "requirement_ids": [
+        "sunday_holiday_operai_holiday_overlap"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "apparel_cutters_5_16457",
+      "clause": "Confezioni indennità di mansione",
+      "text": 0,
+      "page": 195,
+      "quote": "un'indennità di mansione di Euro",
+      "requirement_ids": [
+        "task_allowance_apparel_cutters_5_16457"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "apparel_utility_conversion",
+      "clause": "Allegato 5 pp. 291-293",
+      "text": 0,
+      "page": 292,
+      "quote": "7,78%.",
+      "requirement_ids": [
+        "task_allowance_apparel_utility_conversion"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "apparel_utility_worker_18_75",
+      "clause": "Confezioni operaio livello 3",
+      "text": 0,
+      "page": 191,
+      "quote": "18,75% di maggiorazione sulla",
+      "requirement_ids": [
+        "task_allowance_apparel_utility_worker_18_75"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "bottoni_fresisti_5_16456",
+      "clause": "Bottoni indennità di mansione",
+      "text": 0,
+      "page": 228,
+      "quote": "una indennità di mansione di",
+      "requirement_ids": [
+        "task_allowance_bottoni_fresisti_5_16456"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "calzature_quadro_51_64",
+      "clause": "Calzature declaratorie 8° livello",
+      "text": 0,
+      "page": 228,
+      "quote": "indennità di € 51,64",
+      "requirement_ids": [
+        "task_allowance_calzature_quadro_51_64"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "corderia_weavers_5_16457",
+      "clause": "Canapa corderia indennità di mansione",
+      "text": 0,
+      "page": 172,
+      "quote": "un'indennità di mansione di Euro",
+      "requirement_ids": [
+        "task_allowance_corderia_weavers_5_16457"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "cotone_weavers_5_16457",
+      "clause": "Cotone indennità di mansione",
+      "text": 0,
+      "page": 151,
+      "quote": "indennità di mansione di Euro",
+      "requirement_ids": [
+        "task_allowance_cotone_weavers_5_16457"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "maglieria_machines_5_16457",
+      "clause": "Maglieria indennità di mansione",
+      "text": 0,
+      "page": 200,
+      "quote": "INDENNITÀ DI MANSIONE",
+      "requirement_ids": [
+        "task_allowance_maglieria_machines_5_16457"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "multiple_duties",
+      "clause": "Art. 55",
+      "text": 1,
+      "page": 13,
+      "quote": "una “indennità per pluralità di mansioni” pari ad € 6,1974",
+      "requirement_ids": [
+        "task_allowance_multiple_duties"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "nonwoven_weavers_5_16456",
+      "clause": "Tessuto non tessuto indennità di mansione",
+      "text": 0,
+      "page": 225,
+      "quote": "indennità di mansione",
+      "requirement_ids": [
+        "task_allowance_nonwoven_weavers_5_16456"
+      ]
+    },
+    {
+      "id": "task_allowance",
+      "variant": "quadro_51_6456",
+      "clause": "Art. 11 impiegati",
+      "text": 0,
+      "page": 130,
+      "quote": "indennità di E 51,6456",
+      "requirement_ids": [
+        "task_allowance_quadro_51_6456"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_early",
+      "clause": "Art. 30",
+      "text": 3,
+      "page": 5,
+      "quote": "sono ridotte alla metà; fanno eccezione le durate previste per i lavoratori con qualifica di operaio,",
+      "requirement_ids": [
+        "termination_notice_fixed_term_early"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "impiegati_quadri",
+      "clause": "Art. 12 impiegati",
+      "text": 3,
+      "page": 20,
+      "quote": "Fino a 5 anni 2 mesi 1 mese e mezzo 1 mese",
+      "requirement_ids": [
+        "termination_notice_impiegati_quadri"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "intermedi",
+      "clause": "Art. 8 intermedi",
+      "text": 3,
+      "page": 17,
+      "quote": "1 mese per anzianità di servizio fino a 5 anni.",
+      "requirement_ids": [
+        "termination_notice_intermedi"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "operai_training",
+      "clause": "Art. 16 operai",
+      "text": 3,
+      "page": 16,
+      "quote": "i termini di preavviso sono incrementati di n. 1 mese,",
+      "requirement_ids": [
+        "termination_notice_operai_training"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "qualification_transition",
+      "clause": "Art. 57",
+      "text": 0,
+      "page": 85,
+      "quote": "valere agli effetti del preavviso e delle ferie.",
+      "requirement_ids": [
+        "termination_notice_qualification_transition"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "death_beneficiaries",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 109,
+      "quote": "Codice Civile deve corrispondere al coniuge superstite, ai figli e, se",
+      "requirement_ids": [
+        "termination_tfr_death_beneficiaries"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "home_workers_7_4_percent",
+      "clause": "Protocollo 1 par. 6(c)",
+      "text": 0,
+      "page": 257,
+      "quote": "nella misura del 7,4% dell'ammontare complessivo",
+      "requirement_ids": [
+        "termination_tfr_home_workers_7_4_percent"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "intermedi_legacy",
+      "clause": "Art. 9 intermedi",
+      "text": 0,
+      "page": 124,
+      "quote": "All'intermedio licenziato 0 dimissionario sarà corrisposto il trattamento",
+      "requirement_ids": [
+        "termination_tfr_intermedi_legacy"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "operai_legacy_cohorts",
+      "clause": "Art. 17 operai",
+      "text": 0,
+      "page": 120,
+      "quote": "dai 1° al 4° anno 8,32/30",
+      "requirement_ids": [
+        "termination_tfr_operai_legacy_cohorts"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "impiegati",
+      "clause": "Art. 5 impiegati",
+      "text": 0,
+      "page": 127,
+      "quote": "In occasione della ricorrenza natalizia verrà corrisposta all'impiegato una",
+      "requirement_ids": [
+        "thirteenth_month_impiegati"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "intermedi",
+      "clause": "Art. 4 intermedi",
+      "text": 0,
+      "page": 122,
+      "quote": "In occasione della ricorrenza natalizia verrà corrisposta all'intermedio una",
+      "requirement_ids": [
+        "thirteenth_month_intermedi"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "job_share_accrual",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 57,
+      "quote": "maturazione dei ratei mensili di tredicesima mensilità, di ferie, di permessi",
+      "requirement_ids": [
+        "thirteenth_month_job_share_accrual"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "operai",
+      "clause": "Art. 13 operai",
+      "text": 0,
+      "page": 117,
+      "quote": "La liquidazione della tredicesima mensilità sarà effettuata in occasione",
+      "requirement_ids": [
+        "thirteenth_month_operai"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "calzature_pelli_cuoio",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 70,
+      "quote": "Ai lavoratori occasionalmente inviati in trasferta, le ore di viaggio eccedenti",
+      "requirement_ids": [
+        "travel_allowance_calzature_pelli_cuoio"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "relocation_indemnity",
+      "clause": "Arts. 53-55",
+      "text": 0,
+      "page": 71,
+      "quote": "Le indennità di cui sopra non competono al lavoratore trasferito dietro sua",
+      "requirement_ids": [
+        "travel_allowance_relocation_indemnity"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "voluntary_deduction",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 23,
+      "quote": "— Le trattenute verranno effettuate sulle competenze nette del lavoratore.",
+      "requirement_ids": [
+        "union_dues_voluntary_deduction"
+      ]
+    },
+    {
+      "id": "wage_deductions",
+      "variant": "damage_cap",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 86,
+      "quote": "misura massima del 10% della retribuzione di",
+      "requirement_ids": [
+        "wage_deductions_damage_cap"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "giocattoli_six_day_36",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 46,
+      "quote": "36 ore settimanali per turno, a parità di retribuzione.",
+      "requirement_ids": [
+        "working_hours_giocattoli_six_day_36"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "tessile_forty",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 36,
+      "quote": "L'orario normale contrattuale di iavoro è di 40 ore settimanali, 8 ore",
+      "requirement_ids": [
+        "working_hours_tessile_forty"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "tessile_six_day_36",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 38,
+      "quote": "- L'orario individuale di fatto è di 36 ore settimanali a parità di retribuzione.",
+      "requirement_ids": [
+        "working_hours_tessile_six_day_36"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_topup",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 89,
+      "quote": "fino a raggiungere il 100% della",
+      "requirement_ids": [
+        "workplace_injury_inail_topup"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "ysignature_and_scope",
+      "clause": "pp. 1-4",
+      "text": 0,
+      "page": 1,
+      "quote": "UNIONTESSILE - CONFAPI CONTRATTO COLLETTIVO NAZIONALE DI LAVORO",
+      "reason": "Identification, sector scope and signatories; no payroll formula."
+    },
+    {
+      "institute": "yinformation_and_training_bodies",
+      "clause": "pp. 10-19",
+      "text": 0,
+      "page": 10,
+      "quote": "SISTEMA DI INFORMAZIONI",
+      "reason": "Observatory, training bodies and consultation obligations only."
+    },
+    {
+      "institute": "yemployer_consultation",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 2,
+      "quote": "Monitoraggio e studio sulle malattie professionali, infortuni sul",
+      "reason": "Research mandate, not sick or injury pay."
+    },
+    {
+      "institute": "ycontract_hiring_limits",
+      "clause": "Art. 30",
+      "text": 3,
+      "page": 4,
+      "quote": "non superiore al 30%, rispetto al numero dei lavoratori con contratto a",
+      "reason": "Headcount ceiling; not an amount payable to an employee."
+    },
+    {
+      "institute": "y2025_signing_lump_sum",
+      "clause": "p. 23",
+      "text": 3,
+      "page": 23,
+      "quote": "UNA TANTUM",
+      "reason": "EUR 100 payable only with February 2025 wages, not owed in 2026–2027."
+    },
+    {
+      "institute": "yremote_working_arrangement",
+      "clause": "pp. 12-13",
+      "text": 3,
+      "page": 12,
+      "quote": "Il lavoro agile o smart working",
+      "reason": "Workplace organization, not a nationally quantified payment."
+    },
+    {
+      "institute": "y2016_industrial_policy",
+      "clause": "pp. 2-3",
+      "text": 1,
+      "page": 2,
+      "quote": "PREMESSA",
+      "reason": "Policy statements without a computable employee payment."
+    },
+    {
+      "institute": "y2013_historical_ern_and_lump_sum",
+      "clause": "pp. 132-135",
+      "text": 0,
+      "page": 132,
+      "quote": "UNA TANTUM",
+      "reason": "2013 salary tables superseded by subsequent signed renewals; 2013 signing lump sums paid 2013-14 only."
+    },
+    {
+      "institute": "yinternational_trade_code",
+      "clause": "pp. 259-261",
+      "text": 0,
+      "page": 259,
+      "quote": "Traffico di Perfezionamento",
+      "reason": "International labor and supply-chain responsibility principles, not nationally determined payroll entitlements."
+    },
+    {
+      "institute": "yindustrial_policy_and_public_finance",
+      "clause": "pp. 262-263",
+      "text": 0,
+      "page": 262,
+      "quote": "ACCESSO Al FINANZIAMENTI PUBBLICI AGEVOLATI",
+      "reason": "Government policy and enterprise public-funding proposals, without employee-pay calculation."
+    },
+    {
+      "institute": "yunion_levy_protocol_undefined",
+      "clause": "p. 266",
+      "text": 0,
+      "page": 266,
+      "quote": "Da definire con le 00.SS.",
+      "reason": "A later agreement is explicitly required; no fixed payroll levy in this protocol."
+    },
+    {
+      "institute": "yobsolete_mezzogiorno_wage_deferrals",
+      "clause": "pp. 269-271",
+      "text": 0,
+      "page": 270,
+      "quote": "1.2.2001 1.11.2001",
+      "reason": "Temporary wage deferral dates 2000-01 and signing payment April 2000 cannot affect 2026-27 pay."
+    },
+    {
+      "institute": "y1998_regional_wage_alignment",
+      "clause": "pp. 272-274",
+      "text": 0,
+      "page": 273,
+      "quote": "entro il 31 dicembre 2001.",
+      "reason": "Historical provincial progression target expired in 2001; current nationwide minima apply, no fixed 2026-27 reduction."
+    },
+    {
+      "institute": "ycompany_negotiated_fourteenth_month",
+      "clause": "pp. 293-295",
+      "text": 0,
+      "page": 294,
+      "quote": "quattordicesima.",
+      "reason": "Only where an employer independently grants a fourteenth month; no universal national entitlement."
+    },
+    {
+      "institute": "y1995_professional_education_policy",
+      "clause": "pp. 296-301",
+      "text": 0,
+      "page": 296,
+      "quote": "sistemi formativi",
+      "reason": "Institutional reform, publicly funded training and student internship arrangements, no fixed employee payroll payment."
+    },
+    {
+      "institute": "yenfea_association_statutes",
+      "clause": "pp. 302-305",
+      "text": 0,
+      "page": 302,
+      "quote": "Gli Enti Regionali trasmetteranno all'ENFEA",
+      "reason": "Association governance, project funding and training organization, not a national employee payment."
+    },
+    {
+      "institute": "ylegacy_training_employment_contract",
+      "clause": "p. 305",
+      "text": 0,
+      "page": 305,
+      "quote": "20% della retribuzione prevista",
+      "reason": "Historic contratto di formazione e lavoro program superseded by later apprenticeship agreements; verify cohort before applying old illness rule."
+    },
+    {
+      "institute": "y1995_safety_representative_quotas",
+      "clause": "pp. 308-309",
+      "text": 0,
+      "page": 308,
+      "quote": "12 ore all'anno",
+      "reason": "Superseded by 2011 interconfederal Protocol 13 Art. 3 uniform 40-hour annual RLS allowance."
+    },
+    {
+      "institute": "yindex_of_agreement",
+      "clause": "pp. 316-318",
+      "text": 0,
+      "page": 316,
+      "quote": "INDICE",
+      "reason": "Table of contents; all substantive provisions cited to signed pages where they occur."
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "All 377 pages read; the clauses logged in earlier rounds are not yet reconciled row by row with the current variants."
+}

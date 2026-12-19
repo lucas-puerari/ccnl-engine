@@ -40,6 +40,7 @@ def test_tabacco_operai_keep_the_general_rule() -> None:
     assert rules.cumulation is None
 
 
+@pytest.mark.census("tabacco-apti")
 def test_tabacco_impiegati_and_quadri_take_the_twelve_months() -> None:
     """4+4, 5+5, 6+6 months over 365 days of comporto, counted over the chain."""
     for category in (WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO):
@@ -117,6 +118,7 @@ def test_a_permanent_impiegato_takes_the_twelve_months() -> None:
     assert rules.cumulation is not None
 
 
+@pytest.mark.census("tabacco-apti")
 def test_a_tabacco_apprentice_takes_full_pay_six_months_a_year() -> None:
     """Art. 6 as renewed in 2025: 100% of the normal pay, 6 months a year."""
     apprentice = Apprentice(months_elapsed=3)

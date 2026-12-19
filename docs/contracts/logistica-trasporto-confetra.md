@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-18 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -113,6 +113,7 @@ minimo contrattuale.
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 51 and 52 of the signed consolidated text of 25 September 2025 (pp. 64-65), read on the page images: Sanilog, Ebilog and the EAR. | corrected | Sanilog left the apprentices out: art. 51 c. 2 covers the permanent workers 'ivi compreso l'apprendistato'.<br>Sanilog and Ebilog were charged in the probation: art. 51 c. 2 covers the workers 'non in prova' and art. 52 c. 2 funds Ebilog 'per ciascun lavoratore in forza, non in prova'. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 50 (Previdenza complementare, pp. 63-64) of the signed consolidated text of 25 September 2025, read on the page images: the base of the Priamo contributions. | corrected | Priamo was charged on the 13th and the 14th too: the 1% of each party is 'calcolato sugli elementi della retribuzione mensile', so the extra months now pay none.<br>Open: the engine reads the TFR base of the month, which may hold items the clause does not list (the EDR of art. 60 c. 8): a residual difference of cents. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 56 cc. 7-17 of the signed consolidated text of 25 September 2025 (pp. 70-71), read on the page images: elastic clauses and supplementary hours. | corrected | The 15% of the elastic clauses (art. 56 c. 13) was not encoded: an elastic hour had no band and the run asked the caller for the rate. Added for moved hours (premium alone) and added hours (hour plus 15%). |
+| 2026-12-19 | claude-opus-5-5 (ai) | The sickness of section two, art. 77 cc. 7-8. | corrected | An employer of section two paid the sickness of section one (art. 63). Art. 77 c. 8 pays the net pay in full for 6 months and at half for 6 more, within 30 months; c. 7 keeps the job 15 months. |
 
 ## Salary table
 

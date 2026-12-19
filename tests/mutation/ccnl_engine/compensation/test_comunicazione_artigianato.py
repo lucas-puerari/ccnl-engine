@@ -87,6 +87,7 @@ def test_the_pmi_table(subsector: str | None, minimum: str) -> None:
     assert _amounts(result, "base_salary_") == [Decimal(minimum)]
 
 
+@pytest.mark.census("comunicazione-artigianato-confartigianato")
 @pytest.mark.parametrize(
     ("element", "allowance"),
     [
@@ -113,6 +114,7 @@ def test_the_quadri_allowance_absorbs_half(
 
 
 @pytest.mark.parametrize("subsector", [None, "pmi"], ids=["artigiana", "pmi"])
+@pytest.mark.census("comunicazione-artigianato-confartigianato")
 @pytest.mark.parametrize(
     ("element", "july", "august"),
     [
@@ -168,6 +170,7 @@ def _trip(day: int, days: int, amount: Decimal | None = None) -> TravelAllowance
     )
 
 
+@pytest.mark.census("comunicazione-artigianato-confartigianato")
 def test_the_trasferta_stops_at_ten_days_a_month() -> None:
     """Six, six and two days: 60.00, 40.00 and nothing."""
     result = _november("4", events=(_trip(3, 6), _trip(17, 6), _trip(25, 2)))

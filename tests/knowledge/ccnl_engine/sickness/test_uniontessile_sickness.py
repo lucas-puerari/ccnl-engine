@@ -13,6 +13,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
@@ -56,6 +58,7 @@ def _days(
     }
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 def test_an_ordinary_episode_of_ten_days() -> None:
     """Half on the waiting days, then the full pay."""
     days = _days(
@@ -68,6 +71,7 @@ def test_an_ordinary_episode_of_ten_days() -> None:
     }
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 def test_past_the_window_the_comporto_ends() -> None:
     """390 earlier days: the fifth day of the new episode is the 395th."""
     earlier = SicknessEpisode("old", date(2024, 6, 1), date(2025, 6, 25))
@@ -78,6 +82,7 @@ def test_past_the_window_the_comporto_ends() -> None:
     assert days[5][0] is SickDayKind.BEYOND_COMPORTO
 
 
+@pytest.mark.census("tessile-pmi-uniontessile")
 def test_a_serious_illness_reaches_fifteen_months() -> None:
     """One long illness: ordinary past day 394, serious past day 455."""
     first_past = []

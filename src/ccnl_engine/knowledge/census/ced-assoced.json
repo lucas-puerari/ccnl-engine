@@ -806,11 +806,14 @@
         "section": "Art. 90"
       },
       "discriminant": "elastic_hours",
-      "rule": "ccnl/ced-assoced:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15% premium for hours changed under written elastic clause and limit 25% of annual part-time hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ced_elastic_clauses_text.py::test_elastic_hours_take_15[added]",
+        "tests/knowledge/ccnl_engine/employment/test_ced_elastic_clauses_text.py::test_elastic_hours_take_15[moved]"
+      ],
+      "remediation": "Recheck art. 90 at the next renewal; the 25% cap on the yearly hours is the employer's."
     },
     {
       "id": "part_time_quadri_special",

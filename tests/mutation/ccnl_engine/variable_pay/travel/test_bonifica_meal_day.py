@@ -65,6 +65,7 @@ def _daily(meals: int | None, overnight: bool | None, **kwargs: bool) -> object:
     return decision.inputs["daily_amount"]
 
 
+@pytest.mark.census("consorzi-di-bonifica-snebi")
 @pytest.mark.parametrize(
     ("meals", "overnight", "outside", "daily"),
     [

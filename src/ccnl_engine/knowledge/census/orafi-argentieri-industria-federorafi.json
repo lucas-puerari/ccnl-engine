@@ -1,5 +1,1505 @@
 {
   "schema_version": 1,
   "ccnl_id": "orafi-argentieri-industria-federorafi",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_late_arrival_quarters",
+      "institute": "absence",
+      "variant": "late_arrival_quarters",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 37"
+      },
+      "discriminant": "late_arrival_quarters",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement absence/late_arrival_quarters clause-specific inputs and a collected test."
+    },
+    {
+      "id": "annual_leave_apprentice_first_level",
+      "institute": "annual_leave",
+      "variant": "apprentice_first_level",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Apprendistato primo livello art. 6"
+      },
+      "discriminant": "apprentice_first_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement annual_leave/apprentice_first_level clause-specific inputs and a collected test."
+    },
+    {
+      "id": "annual_leave_impiegati_senior_18years",
+      "institute": "annual_leave",
+      "variant": "impiegati_senior_18years",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte III art. 10"
+      },
+      "discriminant": "impiegati_senior_18years",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle work_rules.leave_rules only gives 24 days for all service bands; add 5 days after 18 years for impiegati/quadri and test."
+    },
+    {
+      "id": "annual_leave_operai_four_weeks",
+      "institute": "annual_leave",
+      "variant": "operai_four_weeks",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 11"
+      },
+      "discriminant": "operai_four_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes annual_leave/operai_four_weeks via work_rules.leave_rules; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "apprentice_first_level_training_and_work",
+      "institute": "apprentice",
+      "variant": "first_level_training_and_work",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Apprendistato primo livello art. 5"
+      },
+      "discriminant": "first_level_training_and_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: apprentice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice/first_level_training_and_work clause-specific inputs and a collected test."
+    },
+    {
+      "id": "apprentice_higher_education",
+      "institute": "apprentice",
+      "variant": "higher_education",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Apprendistato alta formazione art. 5"
+      },
+      "discriminant": "higher_education",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: apprentice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice/higher_education clause-specific inputs and a collected test."
+    },
+    {
+      "id": "apprentice_pct_85_90_95",
+      "institute": "apprentice",
+      "variant": "pct_85_90_95",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Allegato 9 art. 6"
+      },
+      "discriminant": "pct_85_90_95",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#apprenticeship[0].periods",
+      "calculation": "src/ccnl_engine: apprentice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Percentages 85/90/95 match; bundle destination_levels erroneously include 2, 7 and 7Q whereas signed Annex 9 art. 1 restricts final grades to 3–6; correct eligibility and test 24/48-month tracks."
+    },
+    {
+      "id": "apprentice_prior_employer_service",
+      "institute": "apprentice",
+      "variant": "prior_employer_service",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Allegato 9 art. 3"
+      },
+      "discriminant": "prior_employer_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: apprentice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement apprentice/prior_employer_service clause-specific inputs and a collected test."
+    },
+    {
+      "id": "apprentice_short_and_artisan_tracks",
+      "institute": "apprentice",
+      "variant": "short_and_artisan_tracks",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Allegato 9 art. 4"
+      },
+      "discriminant": "short_and_artisan_tracks",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#apprenticeship[0].periods",
+      "calculation": "src/ccnl_engine: apprentice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes apprentice/short_and_artisan_tracks via apprenticeship[0].periods; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "base_salary_hourly_divisor_173",
+      "institute": "base_salary",
+      "variant": "hourly_divisor_173",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 4"
+      },
+      "discriminant": "hourly_divisor_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary/hourly_divisor_173 via parameters.hourly_divisor; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "base_salary_ipca_adjustment",
+      "institute": "base_salary",
+      "variant": "ipca_adjustment",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 47"
+      },
+      "discriminant": "ipca_adjustment",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle stores fixed schedule but not dynamic IPCA floor for annual official inflation above tranches; add parameterised adjustment with ISTAT data and test."
+    },
+    {
+      "id": "base_salary_level_2_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_2_2026_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 47 table"
+      },
+      "discriminant": "level_2_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels[code=2].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_orafi_renewal_2026.py::test_the_minimums_follow_the_2026_table[2-1574.39-1617.24-1665.23-1717.48]"
+      ],
+      "remediation": "Recheck the linked oracle if signed text changes."
+    },
+    {
+      "id": "base_salary_level_5_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_5_2026_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 47 table"
+      },
+      "discriminant": "level_5_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels[code=5].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_orafi_renewal_2026.py::test_the_minimums_follow_the_2026_table[5-1928.22-1980.70-2039.47-2103.47]"
+      ],
+      "remediation": "Recheck the linked dated minimum test against the signed renewal."
+    },
+    {
+      "id": "base_salary_level_5s_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_5s_2026_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 47 table"
+      },
+      "discriminant": "level_5s_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels[code=5S].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_orafi_renewal_2026.py::test_the_minimums_follow_the_2026_table[5S-2058.07-2114.08-2176.81-2245.12]"
+      ],
+      "remediation": "Recheck the linked dated minimum test against the signed renewal."
+    },
+    {
+      "id": "base_salary_level_7q_2026_2027",
+      "institute": "base_salary",
+      "variant": "level_7q_2026_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 47 table"
+      },
+      "discriminant": "level_7q_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels[code=7Q].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_orafi_renewal_2026.py::test_the_minimums_follow_the_2026_table[7Q-2405.58-2471.05-2544.37-2624.22]"
+      ],
+      "remediation": "Recheck the linked dated minimum test against the signed renewal."
+    },
+    {
+      "id": "base_salary_monthly_to_hourly_173",
+      "institute": "base_salary",
+      "variant": "monthly_to_hourly_173",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 3"
+      },
+      "discriminant": "monthly_to_hourly_173",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes base_salary/monthly_to_hourly_173 via parameters.hourly_divisor; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "base_salary_october_2026_june_2027",
+      "institute": "base_salary",
+      "variant": "october_2026_june_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 47, table"
+      },
+      "discriminant": "october_2026_june_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The printed 2, 5, 5S, 7 values match bundle minima; level 2 tested separately; collect individual tests for remaining level/date variants."
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 45"
+      },
+      "discriminant": "three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: bereavement_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bereavement_leave/three_days clause-specific inputs and a collected test."
+    },
+    {
+      "id": "board_lodging_company_mensa",
+      "institute": "board_lodging",
+      "variant": "company_mensa",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 12"
+      },
+      "discriminant": "company_mensa",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement board_lodging/company_mensa clause-specific inputs and a collected test."
+    },
+    {
+      "id": "bonus_pdr_agency_and_fixed_term",
+      "institute": "bonus_pdr",
+      "variant": "agency_and_fixed_term",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 7"
+      },
+      "discriminant": "agency_and_fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/agency_and_fixed_term clause-specific inputs and a collected test."
+    },
+    {
+      "id": "bonus_pdr_company_defined",
+      "institute": "bonus_pdr",
+      "variant": "company_defined",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "company_defined",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement bonus_pdr/company_defined clause-specific inputs and a collected test."
+    },
+    {
+      "id": "cash_handling_six_percent",
+      "institute": "cash_handling",
+      "variant": "six_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 36"
+      },
+      "discriminant": "six_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement cash_handling/six_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "company_supplement_grandfathered_1994",
+      "institute": "company_supplement",
+      "variant": "grandfathered_1994",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 10"
+      },
+      "discriminant": "grandfathered_1994",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company_supplement/grandfathered_1994 clause-specific inputs and a collected test."
+    },
+    {
+      "id": "deductions_damage_cap_10_percent",
+      "institute": "deductions",
+      "variant": "damage_cap_10_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 16"
+      },
+      "discriminant": "damage_cap_10_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: deductions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement deductions/damage_cap_10_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 21"
+      },
+      "discriminant": "three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement disciplinary_fine/three_hours clause-specific inputs and a collected test."
+    },
+    {
+      "id": "equalisation_element_annual_250",
+      "institute": "equalisation_element",
+      "variant": "annual_250",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 47 Elemento perequativo"
+      },
+      "discriminant": "annual_250",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/annual_250 clause-specific inputs and a collected test."
+    },
+    {
+      "id": "flexible_hours_excess_10_12_percent",
+      "institute": "flexible_hours",
+      "variant": "excess_10_12_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 5 bis"
+      },
+      "discriminant": "excess_10_12_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: flexible_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexible_hours/excess_10_12_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "function_allowance_quadri_114",
+      "institute": "function_allowance",
+      "variant": "quadri_114",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 4 B.6"
+      },
+      "discriminant": "quadri_114",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels[code=7Q].fixed_allowances",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes function_allowance/quadri_114 via levels[code=7Q].fixed_allowances; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "health_fund_metasalute_13_monthly",
+      "institute": "health_fund",
+      "variant": "metasalute_13_monthly",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 42"
+      },
+      "discriminant": "metasalute_13_monthly",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/metasalute_13_monthly clause-specific inputs and a collected test."
+    },
+    {
+      "id": "home_work_full_piecework_tariff",
+      "institute": "home_work",
+      "variant": "full_piecework_tariff",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Allegato 3 clause 4"
+      },
+      "discriminant": "full_piecework_tariff",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_work/full_piecework_tariff clause-specific inputs and a collected test."
+    },
+    {
+      "id": "home_work_holiday_22_and_tfr_7_4",
+      "institute": "home_work",
+      "variant": "holiday_22_and_tfr_7_4",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Allegato 3 clause 5"
+      },
+      "discriminant": "holiday_22_and_tfr_7_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement home_work/holiday_22_and_tfr_7_4 clause-specific inputs and a collected test."
+    },
+    {
+      "id": "idle_time_interruptions_over_60",
+      "institute": "idle_time",
+      "variant": "interruptions_over_60",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 40"
+      },
+      "discriminant": "interruptions_over_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: idle_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement idle_time/interruptions_over_60 clause-specific inputs and a collected test."
+    },
+    {
+      "id": "marriage_leave_fifteen_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_days",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 33 ter"
+      },
+      "discriminant": "fifteen_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement marriage_leave/15_days clause-specific inputs and a collected test."
+    },
+    {
+      "id": "maternity_full_pay_five_months",
+      "institute": "maternity",
+      "variant": "full_pay_five_months",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 33"
+      },
+      "discriminant": "full_pay_five_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/full_pay_five_months clause-specific inputs and a collected test."
+    },
+    {
+      "id": "night_work_night_definition",
+      "institute": "night_work",
+      "variant": "night_definition",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "night_definition",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes night_work/night_definition via work_rules.time_supplements.supplement_bands; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "night_work_nonshift_30_percent",
+      "institute": "night_work",
+      "variant": "nonshift_30_percent",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "nonshift_30_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_federorafi_night_holiday.py::test_night_hours_outside_shifts_add_thirty_percent"
+      ],
+      "remediation": "Recheck the linked oracle if signed text changes."
+    },
+    {
+      "id": "night_work_shift_and_nonshift",
+      "institute": "night_work",
+      "variant": "shift_and_nonshift",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "shift_and_nonshift",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes night_work/shift_and_nonshift via work_rules.time_supplements.supplement_bands; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "on_call_callout_and_travel",
+      "institute": "on_call",
+      "variant": "callout_and_travel",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. Reperibilità"
+      },
+      "discriminant": "callout_and_travel",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No CCNL-specific standby/callout rates are in the bundle; add the 2026 callout and travel rules to standby_rules and collect an exact CCNL test (generic working_time/standby handlers alone do not compute this clause)."
+    },
+    {
+      "id": "on_call_standby_2027",
+      "institute": "on_call",
+      "variant": "standby_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. Reperibilità"
+      },
+      "discriminant": "standby_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 2027 standby turn amounts and effective dates to this CCNL's standby_rules, wire the existing working_time/standby handler and collect a CCNL-specific test."
+    },
+    {
+      "id": "overtime_bank_hours_20_percent",
+      "institute": "overtime",
+      "variant": "bank_hours_20_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 6"
+      },
+      "discriminant": "bank_hours_20_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/bank_hours_20_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "overtime_first_two_and_later",
+      "institute": "overtime",
+      "variant": "first_two_and_later",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "first_two_and_later",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The first-hour 25% CCNL rate is collected in test_overtime_rates_by_text.py, but the 30% weekday rate after two hours is not tested as a paid weekday event; collect a CCNL-specific two-tier pay test, including the applicable actual-pay base."
+    },
+    {
+      "id": "overtime_saturday_40_percent",
+      "institute": "overtime",
+      "variant": "saturday_40_percent",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "saturday_40_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The Saturday 40% rate is exercised by tests/mutation/ccnl_engine/working_time/test_overtime_rates_by_text.py::test_orafi_night_overtime_adds_the_two_premiums[saturday-None-1.40-OT_SABATO], but that multiplier test does not check the clause's paga base di fatto including individual premiums; add a CCNL-specific full-pay-base test (bundle hourly_base_method=minimo_tabellare)."
+    },
+    {
+      "id": "paid_break_shift_meal_30_min",
+      "institute": "paid_break",
+      "variant": "shift_meal_30_min",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 5"
+      },
+      "discriminant": "shift_meal_30_min",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_break/shift_meal_30_min clause-specific inputs and a collected test."
+    },
+    {
+      "id": "paid_time_off_annual_104_hours",
+      "institute": "paid_time_off",
+      "variant": "annual_104_hours",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5"
+      },
+      "discriminant": "annual_104_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle leave_rules.default_annual_days=24 covers vacation, not the separate 13×8=104 PAR hours; add a CCNL-specific PAR entitlement and collected accrual test."
+    },
+    {
+      "id": "paid_time_off_cashout_24_months",
+      "institute": "paid_time_off",
+      "variant": "cashout_24_months",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5"
+      },
+      "discriminant": "cashout_24_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle lacks the 24-month unused-PAR expiry and cashout; add a PAR balance deadline and payment rule and collect a CCNL-specific test."
+    },
+    {
+      "id": "paid_time_off_donated_hours_conversion",
+      "institute": "paid_time_off",
+      "variant": "donated_hours_conversion",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. Banca ore Solidale"
+      },
+      "discriminant": "donated_hours_conversion",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/donated_hours_conversion clause-specific inputs and a collected test."
+    },
+    {
+      "id": "paid_time_off_turnists_cashout",
+      "institute": "paid_time_off",
+      "variant": "turnists_cashout",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 5"
+      },
+      "discriminant": "turnists_cashout",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: paid_time_off",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid_time_off/turnists_cashout clause-specific inputs and a collected test."
+    },
+    {
+      "id": "parental_leave_hourly_divisor",
+      "institute": "parental_leave",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 33 bis"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes parental_leave/hourly_divisor via work_rules.parental_hourly; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "part_time_elastic_relocation_10_percent",
+      "institute": "part_time",
+      "variant": "elastic_relocation_10_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 6"
+      },
+      "discriminant": "elastic_relocation_10_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/elastic_relocation_10_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "part_time_supplementary_and_elastic",
+      "institute": "part_time",
+      "variant": "supplementary_and_elastic",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 6"
+      },
+      "discriminant": "supplementary_and_elastic",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement part_time/supplementary_and_elastic clause-specific inputs and a collected test."
+    },
+    {
+      "id": "piecework_conversion_to_time",
+      "institute": "piecework",
+      "variant": "conversion_to_time",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 2"
+      },
+      "discriminant": "conversion_to_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/conversion_to_time clause-specific inputs and a collected test."
+    },
+    {
+      "id": "piecework_minimum_percentage",
+      "institute": "piecework",
+      "variant": "minimum_percentage",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 2"
+      },
+      "discriminant": "minimum_percentage",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement piecework/minimum_percentage clause-specific inputs and a collected test."
+    },
+    {
+      "id": "seniority_apprentice_no_increments",
+      "institute": "seniority",
+      "variant": "apprentice_no_increments",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Allegato 9 art. 9"
+      },
+      "discriminant": "apprentice_no_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle apprentice_amount is 0.00 and src/ccnl_engine/seniority/rules.py reads it; add a collected test for this CCNL's apprentice receiving no periodic increment."
+    },
+    {
+      "id": "seniority_biennial_levels",
+      "institute": "seniority",
+      "variant": "biennial_levels",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 46"
+      },
+      "discriminant": "biennial_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Amounts 21.59/25.05/26.75/29.64/32.43/36.41/40.96 and 5 biennia equal signed art. 46; collect a specific pay test."
+    },
+    {
+      "id": "seniority_five_biennia_and_promotion",
+      "institute": "seniority",
+      "variant": "five_biennia_and_promotion",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 46"
+      },
+      "discriminant": "five_biennia_and_promotion",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle cadence_months=24 and maximum_count=5 are read by src/ccnl_engine/seniority/rules.py; collect a CCNL-specific test for five biennia and verify the promotion treatment."
+    },
+    {
+      "id": "seniority_fixed_term_prior_service",
+      "institute": "seniority",
+      "variant": "fixed_term_prior_service",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 7"
+      },
+      "discriminant": "fixed_term_prior_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/fixed_term_prior_service clause-specific inputs and a collected test."
+    },
+    {
+      "id": "seniority_higher_education_65_percent",
+      "institute": "seniority",
+      "variant": "higher_education_65_percent",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Apprendistato alta formazione art. 7"
+      },
+      "discriminant": "higher_education_65_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/higher_education_65_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "seniority_intermediate_transition_50_percent",
+      "institute": "seniority",
+      "variant": "intermediate_transition_50_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte II art. 2"
+      },
+      "discriminant": "intermediate_transition_50_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/intermediate_transition_50_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "seniority_transition_50_100_percent",
+      "institute": "seniority",
+      "variant": "transition_50_100_percent",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte III artt. 2-3"
+      },
+      "discriminant": "transition_50_100_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority/transition_50_100_percent clause-specific inputs and a collected test."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Allegato 9 art. 10"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/apprentice clause-specific inputs and a collected test."
+    },
+    {
+      "id": "sickness_disabled_2027",
+      "institute": "sickness",
+      "variant": "disabled_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 35"
+      },
+      "discriminant": "disabled_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add certified disability input, extended 2027 comporto and 75% salary integration."
+    },
+    {
+      "id": "sickness_fixed_term",
+      "institute": "sickness",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 7"
+      },
+      "discriminant": "fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/fixed_term clause-specific inputs and a collected test."
+    },
+    {
+      "id": "sickness_repeated_short_absence",
+      "institute": "sickness",
+      "variant": "repeated_short_absence",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 35"
+      },
+      "discriminant": "repeated_short_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.sickness_rules.cumulation.short_absences",
+      "calculation": "src/ccnl_engine/sickness/cumulation/rules.py",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains max_days=7, from_event=4, first_days=3, rates=0.66/0.50; engine reads these fields. Collect an exact clause-specific test for this ID and the 2026 Art. 35 eligibility."
+    },
+    {
+      "id": "sickness_seniority_bands",
+      "institute": "sickness",
+      "variant": "seniority_bands",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 35"
+      },
+      "discriminant": "seniority_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "61/91/122 full days and 274/365/456 total comporto match; 2027 disability supplement not modeled; collect a sick-pay test."
+    },
+    {
+      "id": "sickness_single_and_multiple_comporto",
+      "institute": "sickness",
+      "variant": "single_and_multiple_comporto",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 35"
+      },
+      "discriminant": "single_and_multiple_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sickness/single_and_multiple_comporto via work_rules.sickness_rules.cumulation; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "study_leave_exam_days",
+      "institute": "study_leave",
+      "variant": "exam_days",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 28"
+      },
+      "discriminant": "exam_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/exam_days clause-specific inputs and a collected test."
+    },
+    {
+      "id": "study_leave_one_hundred_fifty_two_hundred_fifty_hours",
+      "institute": "study_leave",
+      "variant": "one_hundred_fifty_two_hundred_fifty_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 27 bis"
+      },
+      "discriminant": "one_hundred_fifty_two_hundred_fifty_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement study_leave/150_250_hours clause-specific inputs and a collected test."
+    },
+    {
+      "id": "sunday_holiday_festive_45_percent",
+      "institute": "sunday_holiday",
+      "variant": "festive_45_percent",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 5 ter"
+      },
+      "discriminant": "festive_45_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/supplement/test_federorafi_night_holiday.py::test_holiday_hours_are_paid_with_forty_five_percent_more"
+      ],
+      "remediation": "Check 45% on the selected 2026 contract against the signed renewal if updated."
+    },
+    {
+      "id": "sunday_holiday_impiegati_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_sunday_coincidence",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte III art. 5"
+      },
+      "discriminant": "impiegati_sunday_coincidence",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sunday_holiday/impiegati_sunday_coincidence via work_rules.sunday_holidays; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "sunday_holiday_patron_and_november_fourth",
+      "institute": "sunday_holiday",
+      "variant": "patron_and_november_fourth",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 5"
+      },
+      "discriminant": "patron_and_november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes sunday_holiday/patron_and_november_fourth via work_rules.sunday_holidays; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "supplementary_pension_cometa_signup_fee",
+      "institute": "supplementary_pension",
+      "variant": "cometa_signup_fee",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 44"
+      },
+      "discriminant": "cometa_signup_fee",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary_pension/cometa_signup_fee clause-specific inputs and a collected test."
+    },
+    {
+      "id": "supplementary_pension_cometa_under_35",
+      "institute": "supplementary_pension",
+      "variant": "cometa_under_35",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 44"
+      },
+      "discriminant": "cometa_under_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add COMETA employer-fund enrollment including 2.2% for new joiners under 35 from December 2024, base including function allowance; no COMETA fund in parameters.employer_funds."
+    },
+    {
+      "id": "termination_notice_apprentice_15_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_15_days",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Allegato 9 art. 11"
+      },
+      "discriminant": "apprentice_15_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_notice/apprentice_15_days clause-specific inputs and a collected test."
+    },
+    {
+      "id": "termination_notice_impiegati_levels",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte III art. 11"
+      },
+      "discriminant": "impiegati_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes termination_notice/impiegati_levels via work_rules.notice.bands; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Parte prima art. 7"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "15 and 30 working-day bands match the signed table but need own collected tests; 20-day band tested in separate row."
+    },
+    {
+      "id": "termination_notice_operai_five_to_ten_years",
+      "institute": "termination_notice",
+      "variant": "operai_five_to_ten_years",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Parte prima art. 7"
+      },
+      "discriminant": "operai_five_to_ten_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_orafi.py::test_the_band_by_part_and_category[5-operaio-roles0-expected0]"
+      ],
+      "remediation": "Recheck the linked oracle if signed text changes."
+    },
+    {
+      "id": "termination_tfr_historic_annual_hours",
+      "institute": "termination_tfr",
+      "variant": "historic_annual_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 9"
+      },
+      "discriminant": "historic_annual_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_tfr/historic_annual_hours clause-specific inputs and a collected test."
+    },
+    {
+      "id": "thirteenth_month_impiegati",
+      "institute": "thirteenth_month",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte III art. 8"
+      },
+      "discriminant": "impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes thirteenth_month/impiegati via parameters.additional_months; collect a variant-specific test; if the clause contains additional dimensions not modeled, implement those separately."
+    },
+    {
+      "id": "thirteenth_month_operai_173_hours",
+      "institute": "thirteenth_month",
+      "variant": "operai_173_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte I art. 12"
+      },
+      "discriminant": "operai_173_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.additional_months; #parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle pays month 13 and uses 173 as hourly divisor; collect a CCNL-specific operaio test of 173 hours of full actual pay, including applicable pay elements."
+    },
+    {
+      "id": "training_leave_paid_two_thirds",
+      "institute": "training_leave",
+      "variant": "paid_two_thirds",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "paid_two_thirds",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training_leave/paid_two_thirds clause-specific inputs and a collected test."
+    },
+    {
+      "id": "training_leave_training_cost_cap_300",
+      "institute": "training_leave",
+      "variant": "training_cost_cap_300",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "training_cost_cap_300",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: training_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training_leave/training_cost_cap_300 clause-specific inputs and a collected test."
+    },
+    {
+      "id": "travel_allowance_forfait_2027",
+      "institute": "travel_allowance",
+      "variant": "forfait_2027",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. Trasferta"
+      },
+      "discriminant": "forfait_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle's capability_basis.travel_allowance incorrectly says none_in_ccnl based on 2021; add the signed 2026 Art. Trasferta rates (50.33 EUR full trip from 2027), effective dates and a collected test for this CCNL."
+    },
+    {
+      "id": "travel_allowance_sickness_and_leave",
+      "institute": "travel_allowance",
+      "variant": "sickness_and_leave",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. Trasferta"
+      },
+      "discriminant": "sickness_and_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bundle has no CCNL travel-allowance rule (capability_basis incorrectly says none_in_ccnl); add the signed trip interruption/sickness/leave conditions and a collected test."
+    },
+    {
+      "id": "travel_time_fifty_five_percent",
+      "institute": "travel_time",
+      "variant": "fifty_five_percent",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. Trasferta"
+      },
+      "discriminant": "fifty_five_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: travel_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the signed 55% travel-time pay on hours beyond the normal schedule to this CCNL's travel rules; collect a specific event/pay test. The generic travel engine has no rate for this bundle."
+    },
+    {
+      "id": "union_dues_one_percent_13_months",
+      "institute": "union_dues",
+      "variant": "one_percent_13_months",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Sez. II art. 6"
+      },
+      "discriminant": "one_percent_13_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_dues/one_percent_13_months clause-specific inputs and a collected test."
+    },
+    {
+      "id": "union_leave_assembly_8_hours",
+      "institute": "union_leave",
+      "variant": "assembly_8_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Sez. II art. 1"
+      },
+      "discriminant": "assembly_8_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/assembly_8_hours clause-specific inputs and a collected test."
+    },
+    {
+      "id": "union_leave_officers_24_hours",
+      "institute": "union_leave",
+      "variant": "officers_24_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Sez. II art. 4"
+      },
+      "discriminant": "officers_24_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/officers_24_hours clause-specific inputs and a collected test."
+    },
+    {
+      "id": "union_leave_rls_12_30_40_hours",
+      "institute": "union_leave",
+      "variant": "rls_12_30_40_hours",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Allegato 8 art. 5"
+      },
+      "discriminant": "rls_12_30_40_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rls_12_30_40_hours clause-specific inputs and a collected test."
+    },
+    {
+      "id": "union_leave_rsu_additional_30_min",
+      "institute": "union_leave",
+      "variant": "rsu_additional_30_min",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Allegato 7 clause 4"
+      },
+      "discriminant": "rsu_additional_30_min",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/rsu_additional_30_min clause-specific inputs and a collected test."
+    },
+    {
+      "id": "welfare_credit_annual_2026",
+      "institute": "welfare_credit",
+      "variant": "annual_2026",
+      "source": {
+        "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+        "section": "Art. 43"
+      },
+      "discriminant": "annual_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model noncash annual welfare credit of 200 EUR and its eligibility, not as ordinary salary."
+    },
+    {
+      "id": "welfare_credit_eligibility_part_time",
+      "institute": "welfare_credit",
+      "variant": "eligibility_part_time",
+      "source": {
+        "document_id": "uploads-2022-01-20211223-ccnl-orafi-ipotesi-di-rinnovo-apprendistato-firmato-pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "eligibility_part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: welfare_credit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement welfare_credit/eligibility_part_time clause-specific inputs and a collected test."
+    },
+    {
+      "id": "worker_category_agency_grade",
+      "institute": "worker_category",
+      "variant": "agency_grade",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 7 B"
+      },
+      "discriminant": "agency_grade",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/agency_grade clause-specific inputs and a collected test."
+    },
+    {
+      "id": "worker_category_higher_duty",
+      "institute": "worker_category",
+      "variant": "higher_duty",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 13"
+      },
+      "discriminant": "higher_duty",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/higher_duty clause-specific inputs and a collected test."
+    },
+    {
+      "id": "worker_category_higher_duty_impiegati",
+      "institute": "worker_category",
+      "variant": "higher_duty_impiegati",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Parte III art. 7"
+      },
+      "discriminant": "higher_duty_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/higher_duty_impiegati clause-specific inputs and a collected test."
+    },
+    {
+      "id": "worker_category_level_2_3_profiles",
+      "institute": "worker_category",
+      "variant": "level_2_3_profiles",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 4"
+      },
+      "discriminant": "level_2_3_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#levels",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm bundle matches worker_category/level_2_3_profiles and collect a test proving this variant."
+    },
+    {
+      "id": "worker_category_level_5s_special_profiles",
+      "institute": "worker_category",
+      "variant": "level_5s_special_profiles",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 4"
+      },
+      "discriminant": "level_5s_special_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/level_5s_special_profiles clause-specific inputs and a collected test."
+    },
+    {
+      "id": "worker_category_professional_mobility",
+      "institute": "worker_category",
+      "variant": "professional_mobility",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 4 C"
+      },
+      "discriminant": "professional_mobility",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/professional_mobility clause-specific inputs and a collected test."
+    },
+    {
+      "id": "worker_category_quadri_profile",
+      "institute": "worker_category",
+      "variant": "quadri_profile",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 4"
+      },
+      "discriminant": "quadri_profile",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/quadri_profile clause-specific inputs and a collected test."
+    },
+    {
+      "id": "workplace_injury_integration_and_first_day",
+      "institute": "workplace_injury",
+      "variant": "integration_and_first_day",
+      "source": {
+        "document_id": "ccnl-orafi-argentieri-industria-2017",
+        "section": "Art. 34"
+      },
+      "discriminant": "integration_and_first_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement workplace_injury/integration_and_first_day clause-specific inputs and a collected test."
+    }
+  ]
 }

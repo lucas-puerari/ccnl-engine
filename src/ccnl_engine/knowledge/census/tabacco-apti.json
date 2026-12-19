@@ -1,5 +1,1263 @@
 {
   "schema_version": 1,
   "ccnl_id": "tabacco-apti",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_apprentice",
+      "institute": "annual_leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 6"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/tabacco-apti:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_five_day_week",
+      "institute": "annual_leave",
+      "variant": "five_day_week",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 31"
+      },
+      "discriminant": "five_day_week",
+      "rule": "ccnl/tabacco-apti:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_permanent",
+      "institute": "annual_leave",
+      "variant": "permanent",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 31"
+      },
+      "discriminant": "permanent",
+      "rule": "ccnl/tabacco-apti:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_seasonal",
+      "institute": "annual_leave",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 31"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/tabacco-apti:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
+    },
+    {
+      "id": "annual_leave_seasonal_percentage",
+      "institute": "annual_leave",
+      "variant": "seasonal_percentage",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 42"
+      },
+      "discriminant": "seasonal_percentage",
+      "rule": "ccnl/tabacco-apti:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti leave entitlement/accrual rules (26 days, five-day conversion, seasonal 2.166 days/month and 8.67% or apprentice pro-rata as applicable), wire the leave engine, and collect a CCNL-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_level_5",
+      "institute": "base_salary",
+      "variant": "apprentice_level_5",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 6"
+      },
+      "discriminant": "apprentice_level_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#apprenticeship[2].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "base_salary_apprentice_levels_1_to_4",
+      "institute": "base_salary",
+      "variant": "apprentice_levels_1_to_4",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 6"
+      },
+      "discriminant": "apprentice_levels_1_to_4",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#apprenticeship[0].periods; apprenticeship[1].periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "base_salary_canteen_incorporated",
+      "institute": "base_salary",
+      "variant": "canteen_incorporated",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2021",
+        "section": "Articolo 15"
+      },
+      "discriminant": "canteen_incorporated",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the historical €0.40/day -> €10.40/month consolidation against tabacco-apti salary tranches; collect a test proving it is included once, not paid again daily."
+    },
+    {
+      "id": "base_salary_contingency_by_level",
+      "institute": "base_salary",
+      "variant": "contingency_by_level",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Allegato B"
+      },
+      "discriminant": "contingency_by_level",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[*].fixed_allowances[code=CONTINGENZA].monthly.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "base_salary_general_levels",
+      "institute": "base_salary",
+      "variant": "general_levels",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Allegato A"
+      },
+      "discriminant": "general_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[*].base_salary.periods",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/element/rules.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 25"
+      },
+      "discriminant": "hourly_daily_divisors",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.hourly_divisor.periods; work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The hourly divisor is 173; daily_divisor_method is by_26. Collect a tabacco-apti test asserting both hourly and daily pay conversions."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 26"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/tabacco-apti:bonus_pdr",
+      "calculation": "src/ccnl_engine: bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add company-dependent PDR inputs and Art. 27 integration amounts/rules, then test tabacco-apti with a company agreement."
+    },
+    {
+      "id": "cash_handling_responsible",
+      "institute": "cash_handling",
+      "variant": "responsible",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 38"
+      },
+      "discriminant": "responsible",
+      "rule": "ccnl/tabacco-apti:cash_handling",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the 6% cash-handling allowance on minimum plus contingency and its eligible duty flag, then test tabacco-apti."
+    },
+    {
+      "id": "equalisation_element_no_second_level",
+      "institute": "equalisation_element",
+      "variant": "no_second_level",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 26 Bis"
+      },
+      "discriminant": "no_second_level",
+      "rule": "ccnl/tabacco-apti:equalisation_element",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the €30 monthly no-second-level element (12 months, no indirect/TFR) and OTD daily proration when applicable, then test tabacco-apti."
+    },
+    {
+      "id": "equalisation_element_seasonal_daily",
+      "institute": "equalisation_element",
+      "variant": "seasonal_daily",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 26 Bis"
+      },
+      "discriminant": "seasonal_daily",
+      "rule": "ccnl/tabacco-apti:equalisation_element",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the €30 monthly no-second-level element (12 months, no indirect/TFR) and OTD daily proration when applicable, then test tabacco-apti."
+    },
+    {
+      "id": "fourteenth_month_permanent",
+      "institute": "fourteenth_month",
+      "variant": "permanent",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 33"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.additional_months.periods",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/extra_month/entitlement/models.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "fourteenth_month_seasonal_percentage",
+      "institute": "fourteenth_month",
+      "variant": "seasonal_percentage",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 42"
+      },
+      "discriminant": "seasonal_percentage",
+      "rule": "ccnl/tabacco-apti:fourteenth_month",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add seasonal fourteenth-month percentage/accrual to tabacco-apti (the 14-month permanent setting is not a seasonal percentage), then test it."
+    },
+    {
+      "id": "healthcare_fund_permanent",
+      "institute": "healthcare_fund",
+      "variant": "permanent",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 48"
+      },
+      "discriminant": "permanent",
+      "rule": "ccnl/tabacco-apti:healthcare_fund",
+      "calculation": "src/ccnl_engine: healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add separate permanent €52/year and seasonal €36/year healthcare contributions and eligibility, then test tabacco-apti."
+    },
+    {
+      "id": "healthcare_fund_seasonal",
+      "institute": "healthcare_fund",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 48"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/tabacco-apti:healthcare_fund",
+      "calculation": "src/ccnl_engine: healthcare_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add separate permanent €52/year and seasonal €36/year healthcare contributions and eligibility, then test tabacco-apti."
+    },
+    {
+      "id": "heavy_work_operai",
+      "institute": "heavy_work",
+      "variant": "operai",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 18"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/tabacco-apti:heavy_work",
+      "calculation": "src/ccnl_engine: heavy_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the €0.07489 hourly heavy-work allowance and qualifying hours, then test tabacco-apti."
+    },
+    {
+      "id": "maternity_leave_permanent",
+      "institute": "maternity_leave",
+      "variant": "permanent",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "permanent",
+      "rule": "ccnl/tabacco-apti:maternity_leave",
+      "calculation": "src/ccnl_engine: maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the five-month compulsory maternity pay/integration rule and absence inputs, then test tabacco-apti."
+    },
+    {
+      "id": "night_work_outside_shift",
+      "institute": "night_work",
+      "variant": "outside_shift",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "outside_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_0].rate.periods",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/supplement/policies.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "night_work_shift",
+      "institute": "night_work",
+      "variant": "shift",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_4].rate.periods",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/supplement/policies.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "overtime_holiday_daytime",
+      "institute": "overtime",
+      "variant": "holiday_daytime",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "holiday_daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_FESTIVO].rate.periods",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "overtime_holiday_night",
+      "institute": "overtime",
+      "variant": "holiday_night",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "holiday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO_FESTIVO].rate.periods",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "overtime_weekday_daytime",
+      "institute": "overtime",
+      "variant": "weekday_daytime",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "weekday_daytime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate.periods",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "overtime_weekday_night",
+      "institute": "overtime",
+      "variant": "weekday_night",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "weekday_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate.periods",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "paid_leave_assembly",
+      "institute": "paid_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 65"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_caregiver_16_hours",
+      "institute": "paid_leave",
+      "variant": "caregiver_16_hours",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "caregiver_16_hours",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_family_emergency",
+      "institute": "paid_leave",
+      "variant": "family_emergency",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 10"
+      },
+      "discriminant": "family_emergency",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 27"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_military_recall",
+      "institute": "paid_leave",
+      "variant": "military_recall",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 28"
+      },
+      "discriminant": "military_recall",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_nursery_16_hours",
+      "institute": "paid_leave",
+      "variant": "nursery_16_hours",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "nursery_16_hours",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_rsu",
+      "institute": "paid_leave",
+      "variant": "rsu",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 61"
+      },
+      "discriminant": "rsu",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_safety_representative",
+      "institute": "paid_leave",
+      "variant": "safety_representative",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 60"
+      },
+      "discriminant": "safety_representative",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_sick_child_3_to_14",
+      "institute": "paid_leave",
+      "variant": "sick_child_3_to_14",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "sick_child_3_to_14",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_sick_child_under_three",
+      "institute": "paid_leave",
+      "variant": "sick_child_under_three",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "sick_child_under_three",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 29"
+      },
+      "discriminant": "study",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_study_italian",
+      "institute": "paid_leave",
+      "variant": "study_italian",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 30"
+      },
+      "discriminant": "study_italian",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_leave_union_officer",
+      "institute": "paid_leave",
+      "variant": "union_officer",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 63"
+      },
+      "discriminant": "union_officer",
+      "rule": "ccnl/tabacco-apti:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the Art. 6/paid-permit entitlement and event limits for this variant to tabacco-apti leave rules, wire the paid-leave computation, and test the exact event for tabacco-apti."
+    },
+    {
+      "id": "paid_working_time_flexible_hours",
+      "institute": "paid_working_time",
+      "variant": "flexible_hours",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 15"
+      },
+      "discriminant": "flexible_hours",
+      "rule": "ccnl/tabacco-apti:paid_working_time",
+      "calculation": "src/ccnl_engine: paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
+    },
+    {
+      "id": "paid_working_time_seasonal_existing_rol",
+      "institute": "paid_working_time",
+      "variant": "seasonal_existing_rol",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 15"
+      },
+      "discriminant": "seasonal_existing_rol",
+      "rule": "ccnl/tabacco-apti:paid_working_time",
+      "calculation": "src/ccnl_engine: paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
+    },
+    {
+      "id": "paid_working_time_seasonal_rol_2026",
+      "institute": "paid_working_time",
+      "variant": "seasonal_rol_2026",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 15"
+      },
+      "discriminant": "seasonal_rol_2026",
+      "rule": "ccnl/tabacco-apti:paid_working_time",
+      "calculation": "src/ccnl_engine: paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
+    },
+    {
+      "id": "paid_working_time_single_shift_rol_2026",
+      "institute": "paid_working_time",
+      "variant": "single_shift_rol_2026",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 15"
+      },
+      "discriminant": "single_shift_rol_2026",
+      "rule": "ccnl/tabacco-apti:paid_working_time",
+      "calculation": "src/ccnl_engine: paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
+    },
+    {
+      "id": "paid_working_time_six_day_shift_rol",
+      "institute": "paid_working_time",
+      "variant": "six_day_shift_rol",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 15"
+      },
+      "discriminant": "six_day_shift_rol",
+      "rule": "ccnl/tabacco-apti:paid_working_time",
+      "calculation": "src/ccnl_engine: paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
+    },
+    {
+      "id": "paid_working_time_stoppage",
+      "institute": "paid_working_time",
+      "variant": "stoppage",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 19"
+      },
+      "discriminant": "stoppage",
+      "rule": "ccnl/tabacco-apti:paid_working_time",
+      "calculation": "src/ccnl_engine: paid_working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the tabacco-apti ROL/paid-time or flexible-hour rate and effective date/shift/seasonal eligibility for this variant, wire the working-time balance or pay calculation, and test it."
+    },
+    {
+      "id": "paternity_leave_father",
+      "institute": "paternity_leave",
+      "variant": "father",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 50"
+      },
+      "discriminant": "father",
+      "rule": "ccnl/tabacco-apti:paternity_leave",
+      "calculation": "src/ccnl_engine: paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the two paid days/year for the father and event eligibility, then test tabacco-apti."
+    },
+    {
+      "id": "seniority_biennial_category_changes",
+      "institute": "seniority",
+      "variant": "biennial_category_changes",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 32"
+      },
+      "discriminant": "biennial_category_changes",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The amount_by_level entries exist, but no tabacco-apti on_promotion repricing setting is encoded. Add that setting and collect a category-change recalculation test."
+    },
+    {
+      "id": "seniority_confirmed_apprentice_credit",
+      "institute": "seniority",
+      "variant": "confirmed_apprentice_credit",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 6"
+      },
+      "discriminant": "confirmed_apprentice_credit",
+      "rule": "No tabacco-apti bundle field for parameters.seniority_increments.apprenticeship_credit_share",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The bundle only sets apprentice_amount=0, not Art. 32 one-third post-confirmation seniority credit. Add parameters.seniority_increments.apprenticeship_credit_share=1/3 and test confirmed tabacco-apti apprentice seniority."
+    },
+    {
+      "id": "seniority_impiegati_levels",
+      "institute": "seniority",
+      "variant": "impiegati_levels",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 32"
+      },
+      "discriminant": "impiegati_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/seniority/services.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "seniority_operai_levels",
+      "institute": "seniority",
+      "variant": "operai_levels",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 32"
+      },
+      "discriminant": "operai_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/seniority/services.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 6"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.apprentice_sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
+      ],
+      "remediation": "Recheck when signed text or test changes."
+    },
+    {
+      "id": "sickness_impiegati_5_to_10_years",
+      "institute": "sickness",
+      "variant": "impiegati_5_to_10_years",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 34"
+      },
+      "discriminant": "impiegati_5_to_10_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+      ],
+      "remediation": "Recheck when signed text or test changes."
+    },
+    {
+      "id": "sickness_impiegati_over_10_years",
+      "institute": "sickness",
+      "variant": "impiegati_over_10_years",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 34"
+      },
+      "discriminant": "impiegati_over_10_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+      ],
+      "remediation": "Recheck when signed text or test changes."
+    },
+    {
+      "id": "sickness_impiegati_under_5_years",
+      "institute": "sickness",
+      "variant": "impiegati_under_5_years",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 34"
+      },
+      "discriminant": "impiegati_under_5_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+      ],
+      "remediation": "Recheck when signed text or test changes."
+    },
+    {
+      "id": "sickness_operai",
+      "institute": "sickness",
+      "variant": "operai",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 34"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 180-day general rule has a collected category test, but its 100% integration from day 1 is not asserted. Collect a tabacco-apti operai pay-rate and duration test."
+    },
+    {
+      "id": "sickness_quadri_permanent",
+      "institute": "sickness",
+      "variant": "quadri_permanent",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 12"
+      },
+      "discriminant": "quadri_permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sickness_rules_by_category.quadro",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct levels[code=1S].category (currently impiegato) and collect a tabacco-apti level-1S permanent quadro end-to-end sickness test; category-only tests do not prove this mapping."
+    },
+    {
+      "id": "sunday_holiday_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 17"
+      },
+      "discriminant": "rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_REST_DAY_2].rate.periods",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/sunday_holiday/services.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "sunday_holiday_rome_patron",
+      "institute": "sunday_holiday",
+      "variant": "rome_patron",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 16"
+      },
+      "discriminant": "rome_patron",
+      "rule": "ccnl/tabacco-apti:sunday_holiday",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing tabacco-apti patron/locality or seasonal holiday percentage rule and calendar/seasonal inputs, then test it."
+    },
+    {
+      "id": "sunday_holiday_seasonal_percentage",
+      "institute": "sunday_holiday",
+      "variant": "seasonal_percentage",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 42"
+      },
+      "discriminant": "seasonal_percentage",
+      "rule": "ccnl/tabacco-apti:sunday_holiday",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the missing tabacco-apti patron/locality or seasonal holiday percentage rule and calendar/seasonal inputs, then test it."
+    },
+    {
+      "id": "sunday_holiday_sunday_falling_holiday",
+      "institute": "sunday_holiday",
+      "variant": "sunday_falling_holiday",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 16"
+      },
+      "discriminant": "sunday_falling_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test tabacco-apti 1/26 for an actual Sunday-falling holiday, including shifted celebrations; correct the bundle’s standalone 11-04 holiday if needed."
+    },
+    {
+      "id": "sunday_holiday_worked_holiday",
+      "institute": "sunday_holiday",
+      "variant": "worked_holiday",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 16"
+      },
+      "discriminant": "worked_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.supplement_bands[code=U_HOLIDAY_1].rate.periods",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/compensation/sunday_holiday/services.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "supplementary_pension_voluntary",
+      "institute": "supplementary_pension",
+      "variant": "voluntary",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 47"
+      },
+      "discriminant": "voluntary",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.employer_funds[code=ALIFOND].employee_min_rate.periods",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/pension_fund/enrolment/rules.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "termination_notice_impiegati_quadri",
+      "institute": "termination_notice",
+      "variant": "impiegati_quadri",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 39"
+      },
+      "discriminant": "impiegati_quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect tabacco-apti tests for all 2/3/4-month bands and a quadro level, not only the 3B impiegato two-month case; correct 1S category mapping."
+    },
+    {
+      "id": "termination_notice_just_cause_resignation",
+      "institute": "termination_notice",
+      "variant": "just_cause_resignation",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 45"
+      },
+      "discriminant": "just_cause_resignation",
+      "rule": "ccnl/tabacco-apti:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the just-cause resignation notice indemnity override and cause input to tabacco-apti notice rules, then test it."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 39"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.notice.bands[0]",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
+      ],
+      "remediation": "Recheck the one-week operai notice on source or test change."
+    },
+    {
+      "id": "termination_tfr_parental_leave_advance",
+      "institute": "termination_tfr",
+      "variant": "parental_leave_advance",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 50"
+      },
+      "discriminant": "parental_leave_advance",
+      "rule": "ccnl/tabacco-apti:termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
+    },
+    {
+      "id": "termination_tfr_permanent_components",
+      "institute": "termination_tfr",
+      "variant": "permanent_components",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 40"
+      },
+      "discriminant": "permanent_components",
+      "rule": "ccnl/tabacco-apti:termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
+    },
+    {
+      "id": "termination_tfr_seasonal_campaign",
+      "institute": "termination_tfr",
+      "variant": "seasonal_campaign",
+      "source": {
+        "document_id": "tabacco-apti-rinnovo-2025",
+        "section": "Articolo 41"
+      },
+      "discriminant": "seasonal_campaign",
+      "rule": "ccnl/tabacco-apti:termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
+    },
+    {
+      "id": "termination_tfr_seasonal_components",
+      "institute": "termination_tfr",
+      "variant": "seasonal_components",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 41"
+      },
+      "discriminant": "seasonal_components",
+      "rule": "ccnl/tabacco-apti:termination_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add tabacco-apti TFR component/seasonal campaign/parental advance parameters for this variant, wire TFR computation, then test it."
+    },
+    {
+      "id": "thirteenth_month_permanent",
+      "institute": "thirteenth_month",
+      "variant": "permanent",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 33"
+      },
+      "discriminant": "permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#parameters.additional_months.periods",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/extra_month/entitlement/models.py; existing collected tests do not cover this exact variant."
+    },
+    {
+      "id": "thirteenth_month_seasonal_percentage",
+      "institute": "thirteenth_month",
+      "variant": "seasonal_percentage",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 42"
+      },
+      "discriminant": "seasonal_percentage",
+      "rule": "ccnl/tabacco-apti:thirteenth_month",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add seasonal thirteenth-month percentage/accrual (the permanent 14-month count is not a seasonal percentage), then test tabacco-apti."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 36"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/tabacco-apti:transfer_allowance",
+      "calculation": "src/ccnl_engine: transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add family/single transfer lump sum (100+10 or 70 hours of actual pay) and household/transfer inputs, then test tabacco-apti."
+    },
+    {
+      "id": "transfer_allowance_single",
+      "institute": "transfer_allowance",
+      "variant": "single",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 36"
+      },
+      "discriminant": "single",
+      "rule": "ccnl/tabacco-apti:transfer_allowance",
+      "calculation": "src/ccnl_engine: transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add family/single transfer lump sum (100+10 or 70 hours of actual pay) and household/transfer inputs, then test tabacco-apti."
+    },
+    {
+      "id": "travel_allowance_overnight",
+      "institute": "travel_allowance",
+      "variant": "overnight",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 37"
+      },
+      "discriminant": "overnight",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
+      ],
+      "remediation": "Recheck when signed text or test changes."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 64"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/tabacco-apti:union_dues",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add delegated 1% minimum-plus-contingency union deduction, delegation input, and test tabacco-apti."
+    },
+    {
+      "id": "worker_category_fifth_sixth_experience",
+      "institute": "worker_category",
+      "variant": "fifth_sixth_experience",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 12"
+      },
+      "discriminant": "fifth_sixth_experience",
+      "rule": "ccnl/tabacco-apti:worker_category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the service or higher-duties progression rule and qualifying history for this variant, then test tabacco-apti."
+    },
+    {
+      "id": "worker_category_grade_3b",
+      "institute": "worker_category",
+      "variant": "grade_3b",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 12"
+      },
+      "discriminant": "grade_3b",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[code=3B].category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The level 3B category is null and its description does not establish the quoted operaio responsible for plant operation. Encode the role-specific category and collect a tabacco-apti classification test; the notice 3B category-input test does not prove the job mapping."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 14"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/tabacco-apti:worker_category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the service or higher-duties progression rule and qualifying history for this variant, then test tabacco-apti."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 12"
+      },
+      "discriminant": "quadri",
+      "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#levels[code=1S].category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 12 puts quadri in 1° Super, but levels[code=1S].category is impiegato. Correct it to quadro and collect a tabacco-apti test selecting the quadro category and its sickness/notice treatment."
+    },
+    {
+      "id": "workplace_injury_apprentice",
+      "institute": "workplace_injury",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 6"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/tabacco-apti:workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the INAIL integration to 100% normal net pay for this variant (including apprentice eligibility as appropriate), wire injury absence, and test tabacco-apti."
+    },
+    {
+      "id": "workplace_injury_operai",
+      "institute": "workplace_injury",
+      "variant": "operai",
+      "source": {
+        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "section": "Articolo 35"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/tabacco-apti:workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the INAIL integration to 100% normal net pay for this variant (including apprentice eligibility as appropriate), wire injury absence, and test tabacco-apti."
+    }
+  ]
 }

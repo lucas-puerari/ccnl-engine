@@ -1,0 +1,81 @@
+"""Logistica, section two (ex magazzini generali), art. 77 c. 8 (p. 95).
+
+"Nel caso di infortunio sul lavoro, l'azienda integrerà per tutti i
+lavoratori il trattamento erogato dall'istituto assicuratore fino al cento
+per cento della retribuzione netta di fatto, dal primo giorno fino alla
+guarigione clinica."
+
+Level 3, injured from 9 January 2026 to the end of the year.  In March
+(days 51-81) section one tops up to the gross pay of art. 63 and section two
+to the net pay, less.  In November section one has stopped (3 + 5 months at
+most), section two still tops up to the net.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.events import WorkInjuryEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+
+pytestmark = pytest.mark.census("logistica-trasporto-confetra")
+
+_HIRED = date(2025, 1, 1)
+
+
+def _top_up(month: int, *, legacy: bool) -> Decimal:
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, month),
+            payment_date=date(2026, month, 27),
+            employment=Employment(
+                ccnl_id="logistica-trasporto-confetra",
+                level_code="3",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(20), legacy_section_applicable=legacy
+            ),
+            facts=PeriodFacts(
+                events=(WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31)),)
+            ),
+        )
+    )
+    return sum(
+        (i.amount for i in result.pay_items if i.item_id.endswith("_intg")),
+        Decimal(0),
+    )
+
+
+def test_section_two_tops_up_to_the_net_pay() -> None:
+    """March: section two tops up less than section one, to the net."""
+    one, two = _top_up(3, legacy=False), _top_up(3, legacy=True)
+    assert one > two > 0
+
+
+def test_section_two_tops_up_until_recovery() -> None:
+    """November: section one has stopped, section two still tops up."""
+    assert _top_up(11, legacy=False) == 0
+    assert _top_up(11, legacy=True) > 0

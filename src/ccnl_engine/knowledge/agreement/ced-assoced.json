@@ -2679,7 +2679,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "e19f9093edf7ff33bfed0b5743dd47c71f1fc3ef4630affbe8d23bebce89681e",
+    "source_hash": "5307daac44557b02be2afa94f96d736637f1a1738be01faee6ea4967c3f6bf9a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2900,6 +2900,94 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Ore spostate per clausola elastica (art. 90), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-03-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "78",
+              "section": "Art. 90 (Clausole elastiche)",
+              "quote": "Le ore di lavoro ordinarie richieste, a seguito dell’applicazione di clausole elastiche verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione del 15% da calcolare sulla quota di retribuzione di fatto di cui all’art. 171 del presente CCNL."
+            },
+            "transformation": "Hours moved under an elastic clause are already in the monthly pay: the 15% premium alone, on the hourly quota of art. 171 (monthly pay / 173).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2022-03-09",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-ced-elastic-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Ore aggiunte per clausola elastica (art. 90), maggiorazione del 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-03-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "78",
+              "section": "Art. 90 (Clausole elastiche)",
+              "quote": "Le ore di lavoro ordinarie richieste, a seguito dell’applicazione di clausole elastiche verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione del 15% da calcolare sulla quota di retribuzione di fatto di cui all’art. 171 del presente CCNL."
+            },
+            "transformation": "Hours added under an elastic clause are ordinary hours not in the monthly pay: the hourly quota of art. 171 plus the 15% premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "effective_from": "2022-03-09",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-19T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-19-ai-ced-elastic-clauses"
             }
           }
         }
@@ -4549,6 +4637,27 @@
         ],
         "findings": [
           "Arts. 188, 193 and 194: the notice was not encoded; the resignation notice grows after the training the employer gave, now EmploymentPeriod.training_hours."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-ced-elastic-clauses",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Elastic clauses of part time, art. 90.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "The bundle had no premium for the hours of an elastic clause; art. 90 pays 15% of the hourly quota of art. 171."
         ]
       }
     ]

@@ -1,5 +1,1120 @@
 {
   "schema_version": 1,
   "ccnl_id": "cinema-audiovisivi-industria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_darkroom_six_months",
+      "institute": "annual_leave",
+      "variant": "darkroom_six_months",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 31, nota a verbale"
+      },
+      "discriminant": "darkroom_six_months",
+      "rule": "ccnl/cinema-audiovisivi-industria:annual_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add darkroom service duration and two extra days."
+    },
+    {
+      "id": "annual_leave_darkroom_three_months",
+      "institute": "annual_leave",
+      "variant": "darkroom_three_months",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 31, nota a verbale"
+      },
+      "discriminant": "darkroom_three_months",
+      "rule": "ccnl/cinema-audiovisivi-industria:annual_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add darkroom service duration and one extra day."
+    },
+    {
+      "id": "annual_leave_standard",
+      "institute": "annual_leave",
+      "variant": "standard",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 31"
+      },
+      "discriminant": "standard",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct bundle 26 to signed 24 working days; verify five-day schedule 1.2-day debit; collect an exact cinema-audiovisivi-industria leave accrual test."
+    },
+    {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 31"
+      },
+      "discriminant": "termination",
+      "rule": "ccnl/cinema-audiovisivi-industria:annual_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay residual leave on termination with pro-rata accrual."
+    },
+    {
+      "id": "apprentice_first_period",
+      "institute": "apprentice",
+      "variant": "first_period",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "first_period",
+      "rule": "ccnl/cinema-audiovisivi-industria:apprentice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model apprentice first period at two levels below destination."
+    },
+    {
+      "id": "apprentice_second_period",
+      "institute": "apprentice",
+      "variant": "second_period",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 21"
+      },
+      "discriminant": "second_period",
+      "rule": "ccnl/cinema-audiovisivi-industria:apprentice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model second period one level below and the level-2 exception."
+    },
+    {
+      "id": "base_salary_discontinuous_workers",
+      "institute": "base_salary",
+      "variant": "discontinuous_workers",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "discontinuous_workers",
+      "rule": "ccnl/cinema-audiovisivi-industria:base_salary",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support ordinary pay for hours 41-48 for discontinuous work."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 25"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a test showing divisor 173 for this CCNL. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "base_salary_interruption",
+      "institute": "base_salary",
+      "variant": "interruption",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 51"
+      },
+      "discriminant": "interruption",
+      "rule": "ccnl/cinema-audiovisivi-industria:base_salary",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid force-majeure interruption and presence recording."
+    },
+    {
+      "id": "base_salary_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "levels_2026_2027",
+      "source": {
+        "document_id": "uil-ccnl-cineaudiovisivo-2025",
+        "section": "Tabella A"
+      },
+      "discriminant": "levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Review each 2026-27 level/tranche and collect pay-table tests. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#levels[*].base_salary",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The engine scales level pay by weekly/full-time hours (compensation/element/services.py); collect an exact cinema-audiovisivi-industria part-time salary and indirect-pay test."
+    },
+    {
+      "id": "bilateral_funds_asfor_cinema",
+      "institute": "bilateral_funds",
+      "variant": "asfor_cinema",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 70"
+      },
+      "discriminant": "asfor_cinema",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
+      ],
+      "remediation": "Recheck 0.2% employer contribution."
+    },
+    {
+      "id": "board_lodging_studios_basket",
+      "institute": "board_lodging",
+      "variant": "studios_basket",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa, vitto"
+      },
+      "discriminant": "studios_basket",
+      "rule": "ccnl/cinema-audiovisivi-industria:board_lodging",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Provide/pay basket when canteen unavailable or meal break omitted after 21:00."
+    },
+    {
+      "id": "cash_handling_allowance_levels_3_7s",
+      "institute": "cash_handling_allowance",
+      "variant": "levels_3_7s",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 5"
+      },
+      "discriminant": "levels_3_7s",
+      "rule": "ccnl/cinema-audiovisivi-industria:cash_handling_allowance",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model cash-handling eligibility and level table 103-154.29 EUR for twelve months."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 27"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months; src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.accrual_rule",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test cinema-audiovisivi-industria 14th payment in June–July, actual monthly wage and strict >15-day accrual; the bundle states 14 months and accrual_rule but not its payment window."
+    },
+    {
+      "id": "hazardous_work_development_company",
+      "institute": "hazardous_work",
+      "variant": "development_company",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Sviluppo e stampa, indennità"
+      },
+      "discriminant": "development_company",
+      "rule": "ccnl/cinema-audiovisivi-industria:hazardous_work",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support separate company-agreed hazardous-working premium."
+    },
+    {
+      "id": "hazardous_work_studios_health_area",
+      "institute": "hazardous_work",
+      "variant": "studios_health_area",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa, lavoro fuori stabilimento"
+      },
+      "discriminant": "studios_health_area",
+      "rule": "ccnl/cinema-audiovisivi-industria:hazardous_work",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add authority-designated hazardous zone flag and 100% daily premium."
+    },
+    {
+      "id": "health_fund_salute_sempre",
+      "institute": "health_fund",
+      "variant": "salute_sempre",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Allegato n. 1"
+      },
+      "discriminant": "salute_sempre",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
+      ],
+      "remediation": "Recheck 10 EUR monthly after probation for permanent employment."
+    },
+    {
+      "id": "inconvenient_workplace_impiegati",
+      "institute": "inconvenient_workplace",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 6"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/cinema-audiovisivi-industria:inconvenient_workplace",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Introduce jointly agreed indemnity when housing and public transport unavailable."
+    },
+    {
+      "id": "late_pay_interest_impiegati",
+      "institute": "late_pay_interest",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 1"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/cinema-audiovisivi-industria:late_pay_interest",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate interest after ten days with statutory-usury cap."
+    },
+    {
+      "id": "marriage_leave_all",
+      "institute": "marriage_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 9"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/cinema-audiovisivi-industria:marriage_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 15 paid consecutive days net of INPS indemnity."
+    },
+    {
+      "id": "night_work_development",
+      "institute": "night_work",
+      "variant": "development",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Sviluppo e stampa"
+      },
+      "discriminant": "development",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 25% from 22 to 06 and no premium for night watchmen. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "night_work_distribution",
+      "institute": "night_work",
+      "variant": "distribution",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Distribuzione film"
+      },
+      "discriminant": "distribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 25% from 21 to 06 in distribution. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "night_work_dubbing",
+      "institute": "night_work",
+      "variant": "dubbing",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Doppiaggio film, percentuali"
+      },
+      "discriminant": "dubbing",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Record night-work 25% from 21 to 06 in dubbing and test. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "night_work_production",
+      "institute": "night_work",
+      "variant": "production",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Produzione cinematografica, percentuali"
+      },
+      "discriminant": "production",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Record night-work 25% from 21 to 06 in film production and test. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "night_work_studios_ordinary",
+      "institute": "night_work",
+      "variant": "studios_ordinary",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa, orario notturno"
+      },
+      "discriminant": "studios_ordinary",
+      "rule": "ccnl/cinema-audiovisivi-industria:night_work",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Differentiate ordinary night hours and regular night shifts; test premiums."
+    },
+    {
+      "id": "night_work_studios_shift",
+      "institute": "night_work",
+      "variant": "studios_shift",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa"
+      },
+      "discriminant": "studios_shift",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify studios night shift 30% with dedicated test. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "night_work_watchmen_development",
+      "institute": "night_work",
+      "variant": "watchmen_development",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Sviluppo e stampa, eccezione"
+      },
+      "discriminant": "watchmen_development",
+      "rule": "ccnl/cinema-audiovisivi-industria:night_work",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude development-sector night watchmen from night premium and test zero."
+    },
+    {
+      "id": "overtime_development",
+      "institute": "overtime",
+      "variant": "development",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Sviluppo e stampa"
+      },
+      "discriminant": "development",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement development sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria development overtime test."
+    },
+    {
+      "id": "overtime_distribution_production",
+      "institute": "overtime",
+      "variant": "distribution_production",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Distribuzione / Produzione"
+      },
+      "discriminant": "distribution_production",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement distribution_production sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria distribution_production overtime test."
+    },
+    {
+      "id": "overtime_dubbing",
+      "institute": "overtime",
+      "variant": "dubbing",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Doppiaggio film"
+      },
+      "discriminant": "dubbing",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement dubbing sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria dubbing overtime test."
+    },
+    {
+      "id": "overtime_sixth_day_development",
+      "institute": "overtime",
+      "variant": "sixth_day_development",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Sviluppo e stampa, percentuali"
+      },
+      "discriminant": "sixth_day_development",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_development sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_development overtime test."
+    },
+    {
+      "id": "overtime_sixth_day_distribution",
+      "institute": "overtime",
+      "variant": "sixth_day_distribution",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Distribuzione film, percentuali"
+      },
+      "discriminant": "sixth_day_distribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_distribution sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_distribution overtime test."
+    },
+    {
+      "id": "overtime_sixth_day_dubbing",
+      "institute": "overtime",
+      "variant": "sixth_day_dubbing",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Doppiaggio film, percentuali"
+      },
+      "discriminant": "sixth_day_dubbing",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_dubbing sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_dubbing overtime test."
+    },
+    {
+      "id": "overtime_sixth_day_studios_impiegati",
+      "institute": "overtime",
+      "variant": "sixth_day_studios_impiegati",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa, nota a verbale"
+      },
+      "discriminant": "sixth_day_studios_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_studios_impiegati sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_studios_impiegati overtime test."
+    },
+    {
+      "id": "overtime_studios_impiegati",
+      "institute": "overtime",
+      "variant": "studios_impiegati",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa, nota a verbale"
+      },
+      "discriminant": "studios_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement studios_impiegati sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria studios_impiegati overtime test."
+    },
+    {
+      "id": "overtime_studios_operai",
+      "institute": "overtime",
+      "variant": "studios_operai",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Teatri di posa"
+      },
+      "discriminant": "studios_operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement studios_operai sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria studios_operai overtime test."
+    },
+    {
+      "id": "paid_break_continuous_shift",
+      "institute": "paid_break",
+      "variant": "continuous_shift",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "continuous_shift",
+      "rule": "ccnl/cinema-audiovisivi-industria:paid_break",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Record paid 30-minute break for shifts/continuous work except short Saturdays."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_elsewhere",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_elsewhere",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "abolished_holidays_elsewhere",
+      "rule": "ccnl/cinema-audiovisivi-industria:paid_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 32 paid hours elsewhere and expiration payout."
+    },
+    {
+      "id": "paid_leave_abolished_holidays_rome",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays_rome",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 29"
+      },
+      "discriminant": "abolished_holidays_rome",
+      "rule": "ccnl/cinema-audiovisivi-industria:paid_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 24 paid hours and expiration payout for Rome."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "elastic_hours",
+      "rule": "ccnl/cinema-audiovisivi-industria:part_time",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 10% on additional elastic hours."
+    },
+    {
+      "id": "part_time_flexible_hours",
+      "institute": "part_time",
+      "variant": "flexible_hours",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "flexible_hours",
+      "rule": "ccnl/cinema-audiovisivi-industria:part_time",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add 10% for hours whose timing is moved under flexible clause."
+    },
+    {
+      "id": "part_time_supplementary_hours",
+      "institute": "part_time",
+      "variant": "supplementary_hours",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 19"
+      },
+      "discriminant": "supplementary_hours",
+      "rule": "ccnl/cinema-audiovisivi-industria:part_time",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement supplementary-hours premium 22% and its inclusive incidence."
+    },
+    {
+      "id": "rol_annual_50_hours",
+      "institute": "rol",
+      "variant": "annual_50_hours",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "annual_50_hours",
+      "rule": "ccnl/cinema-audiovisivi-industria:rol",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 50 hours per year proportional to service and part time."
+    },
+    {
+      "id": "rol_unused_payout",
+      "institute": "rol",
+      "variant": "unused_payout",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 14"
+      },
+      "discriminant": "unused_payout",
+      "rule": "ccnl/cinema-audiovisivi-industria:rol",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay unused ROL in January following the 12-month carryover."
+    },
+    {
+      "id": "seniority_levels_all",
+      "institute": "seniority",
+      "variant": "levels_all",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 30"
+      },
+      "discriminant": "levels_all",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.seniority_increments.amount_by_level",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Correct 4S €14.46 to €15.22 and 6S €17.56 to €18.34; collect exact cinema-audiovisivi-industria per-level increment tests."
+    },
+    {
+      "id": "sickness_five_to_ten_years",
+      "institute": "sickness",
+      "variant": "five_to_ten_years",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 35"
+      },
+      "discriminant": "five_to_ten_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 5+4 months and 24-month cumulative episodes. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "sickness_lifesaving_treatment",
+      "institute": "sickness",
+      "variant": "lifesaving_treatment",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 35, nota a verbale"
+      },
+      "discriminant": "lifesaving_treatment",
+      "rule": "ccnl/cinema-audiovisivi-industria:sickness",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 60 lifesaving-treatment days at full rate outside economic bands."
+    },
+    {
+      "id": "sickness_over_ten_years",
+      "institute": "sickness",
+      "variant": "over_ten_years",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 35"
+      },
+      "discriminant": "over_ten_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 8+4 months and 24-month cumulative episodes. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "sickness_up_to_five_years",
+      "institute": "sickness",
+      "variant": "up_to_five_years",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 35"
+      },
+      "discriminant": "up_to_five_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 3+3 months, 24-month cumulation and net-of-INPS integration. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "study_leave_exam_days",
+      "institute": "study_leave",
+      "variant": "exam_days",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 39"
+      },
+      "discriminant": "exam_days",
+      "rule": "ccnl/cinema-audiovisivi-industria:study_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid exam days for students."
+    },
+    {
+      "id": "study_leave_one_hundred_fifty_hours",
+      "institute": "study_leave",
+      "variant": "one_hundred_fifty_hours",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 40"
+      },
+      "discriminant": "one_hundred_fifty_hours",
+      "rule": "ccnl/cinema-audiovisivi-industria:study_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track 150 hours over three years and enterprise quota."
+    },
+    {
+      "id": "sunday_holiday_saint_francis_rocco",
+      "institute": "sunday_holiday",
+      "variant": "saint_francis_rocco",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "saint_francis_rocco",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sunday_holidays.holidays",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Calendar contains other art. 28 holidays but omits 10-04 and 08-16 (and the applicable Rome patron); add them and collect an exact cinema-audiovisivi-industria 2026/27 test."
+    },
+    {
+      "id": "sunday_holiday_sunday_festival",
+      "institute": "sunday_holiday",
+      "variant": "sunday_festival",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 28"
+      },
+      "discriminant": "sunday_festival",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test festival on Sunday including patron, Saint Rocco and 4 November. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "sunday_holiday_work_dubbing",
+      "institute": "sunday_holiday",
+      "variant": "work_dubbing",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Doppiaggio film"
+      },
+      "discriminant": "work_dubbing",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test holiday and rest-day work 50% in dubbing separately from Sunday. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "sunday_holiday_work_other_sectors",
+      "institute": "sunday_holiday",
+      "variant": "work_other_sectors",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Distribuzione film"
+      },
+      "discriminant": "work_other_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 60% festive work and Sunday/rest day separately. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "supplementary_pension_byblos_employer",
+      "institute": "supplementary_pension",
+      "variant": "byblos_employer",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 75"
+      },
+      "discriminant": "byblos_employer",
+      "rule": "ccnl/cinema-audiovisivi-industria:supplementary_pension",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model voluntary Byblos adherence and employer 1% on contracted annual pay."
+    },
+    {
+      "id": "supplementary_pension_tfr_post_1993",
+      "institute": "supplementary_pension",
+      "variant": "tfr_post_1993",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 75"
+      },
+      "discriminant": "tfr_post_1993",
+      "rule": "ccnl/cinema-audiovisivi-industria:supplementary_pension",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transfer all accruing TFR for first employment after 28 April 1993."
+    },
+    {
+      "id": "supplementary_pension_tfr_pre_1993",
+      "institute": "supplementary_pension",
+      "variant": "tfr_pre_1993",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 75"
+      },
+      "discriminant": "tfr_pre_1993",
+      "rule": "ccnl/cinema-audiovisivi-industria:supplementary_pension",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transfer 27% of TFR for earlier first employment on fund adhesion."
+    },
+    {
+      "id": "termination_notice_fonici",
+      "institute": "termination_notice",
+      "variant": "fonici",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 2"
+      },
+      "discriminant": "fonici",
+      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Select 6th-level notice for fonici irrespective of pay level."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_1_4s",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_1_4s",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 2"
+      },
+      "discriminant": "impiegati_levels_1_4s",
+      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1/2/3 months by service band; resignations half; begins mid or end month."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_5_5s",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_5_5s",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 2"
+      },
+      "discriminant": "impiegati_levels_5_5s",
+      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 1.5/2.5/4 months by service and resignation halves."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_6_7s",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_6_7s",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 2"
+      },
+      "discriminant": "impiegati_levels_6_7s",
+      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 2/4/5 months and fonici exception."
+    },
+    {
+      "id": "termination_notice_operai_over_five",
+      "institute": "termination_notice",
+      "variant": "operai_over_five",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 2"
+      },
+      "discriminant": "operai_over_five",
+      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement operai 30 working days for >5 years."
+    },
+    {
+      "id": "termination_notice_operai_under_five",
+      "institute": "termination_notice",
+      "variant": "operai_under_five",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Testo unificato, art. 2"
+      },
+      "discriminant": "operai_under_five",
+      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement operai 15 working days, including Saturday on five-day week."
+    },
+    {
+      "id": "termination_tfr_post_1982",
+      "institute": "termination_tfr",
+      "variant": "post_1982",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 54"
+      },
+      "discriminant": "post_1982",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine contribution/tfr/services.py reads the spettacolo sector 13.5 divisor and the CCNL additional months; verify eligible pay, 13th/14th, seniority and exclusions in an exact cinema-audiovisivi-industria termination TFR test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 26"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.additional_months; src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test 13th amount, December payment and strict >15-day accrual."
+    },
+    {
+      "id": "transfer_allowance_family",
+      "institute": "transfer_allowance",
+      "variant": "family",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 47"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/cinema-audiovisivi-industria:transfer_allowance",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full monthly minimum for relocation with dependent family."
+    },
+    {
+      "id": "transfer_allowance_individual",
+      "institute": "transfer_allowance",
+      "variant": "individual",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 47"
+      },
+      "discriminant": "individual",
+      "rule": "ccnl/cinema-audiovisivi-industria:transfer_allowance",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay half a monthly minimum after relocation beyond 50km in province."
+    },
+    {
+      "id": "travel_allowance_mission_12_hours",
+      "institute": "travel_allowance",
+      "variant": "mission_12_hours",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 48"
+      },
+      "discriminant": "mission_12_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect exact 12-hour and multi-day travel allowance tests. Collect an exact cinema-audiovisivi-industria pytest test exercising this clause and its stated values/boundaries."
+    },
+    {
+      "id": "union_dues_delegate",
+      "institute": "union_dues",
+      "variant": "delegate",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 65"
+      },
+      "discriminant": "delegate",
+      "rule": "ccnl/cinema-audiovisivi-industria:union_dues",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct 1% of tabular minimum only on signed delegation."
+    },
+    {
+      "id": "union_leave_assembly",
+      "institute": "union_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 68"
+      },
+      "discriminant": "assembly",
+      "rule": "ccnl/cinema-audiovisivi-industria:union_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track ten paid assembly hours for qualifying establishments."
+    },
+    {
+      "id": "union_leave_representatives",
+      "institute": "union_leave",
+      "variant": "representatives",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 64"
+      },
+      "discriminant": "representatives",
+      "rule": "ccnl/cinema-audiovisivi-industria:union_leave",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid union duty hours with monthly cap."
+    },
+    {
+      "id": "workplace_injury_all",
+      "institute": "workplace_injury",
+      "variant": "all",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 34"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/cinema-audiovisivi-industria:workplace_injury",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full wage through recovery net of INAIL; cap fixed-term at contract end."
+    }
+  ]
 }
