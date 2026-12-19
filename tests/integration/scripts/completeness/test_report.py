@@ -351,11 +351,11 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """93 CCNLs have a survey; every census is still open: none is complete."""
+    """97 CCNLs have a survey; every census is still open: none is complete."""
     built = report.build_report()
 
     assert not built.complete
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 43
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 39
     assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -379,6 +379,7 @@ def test_the_complete_ccnls() -> None:
         "ced-assoced",
         "cemento-calce-gesso-industria",
         "ceramica-industria-confindustria",
+        "ceramica-sanitaria-stoviglieria-confindustria",
         "chimica-farmaceutica-federchimica",
         "cinema-audiovisivi-industria",
         "commercio-confcommercio",
@@ -411,6 +412,7 @@ def test_the_complete_ccnls() -> None:
         "istituzioni-servizi-socio-assistenziali-anaste",
         "istruzione-ricerca-aran",
         "lapidei-industria",
+        "laterizi-industria-f021",
         "lavanderie-industriali-assosistema",
         "lavoro-domestico-convivente",
         "lavoro-domestico-convivente-orario-ridotto",
@@ -429,6 +431,7 @@ def test_the_complete_ccnls() -> None:
         "ooss-unsic-confsal",
         "operai-agricoli-florovivaisti",
         "orafi-argentieri-industria-federorafi",
+        "pelli-cuoio-industria-assopellettieri",
         "poste-italiane-k700",
         "pubblici-esercizi-fipe-angem",
         "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
@@ -447,6 +450,7 @@ def test_the_complete_ccnls() -> None:
         "turismo-federalberghi",
         "uneba-uneba",
         "universita-aran",
+        "vetro-meccanizzato-assovetro",
         "vigilanza-privata-assiv",
         "vigilanza-privata-assiv-sf",
         "vigilanza-privata-federdat-gpg",

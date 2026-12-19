@@ -367,6 +367,7 @@ class TestLoadCeramicaIndustriaConfindustria:
         assert track.periods[0].months_until is None
 
 
+@pytest.mark.census("ceramica-sanitaria-stoviglieria-confindustria")
 class TestLoadCeramicaSanitariaStoviglieriaConfindustria:
     """The CERAMICA SANITARIA E STOVIGLIERIA table, p. 3 of the 2024 renewal."""
 
