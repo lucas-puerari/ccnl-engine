@@ -4347,7 +4347,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "611d5e9e6020f5e838e36a20df1e7301e5c6d7edfe608722e24d8292d00c2db4",
+    "source_hash": "dc95b92e8b4fc872b8c54cf553e256bb4e5e4d70c9a94da021a0aeb1e9f12682",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5141,7 +5141,7 @@
         },
         "transformation": "Months at 365/12 rounded half up: comporto 243, 304, 365 days over 3 years; net pay in full for 91, 122, 213 days, at 66% up to day 183 or 213, at 50% up to the comporto. Hospital stays left out of the comporto up to 60 days (hospital_comporto more_than_days 0): the 50% runs to the comporto they extend, i.e. it is prolonged by the stays. Letter b) as amended on 22 July 2024 (renewal p. 4): the therapy days of oncological illnesses, SLA, Parkinson and Alzheimer left out of the comporto up to 100% of it (therapy_cap_share 1, excluded_treatment_days); the pay is prolonged only by the stays, so the days those therapy days add are unpaid (therapy_unpaid). Two months of work = 61 days (reset_after_days). Seniority bands from 36 and 72 completed months, as the comporto had.",
         "extraction": {
-          "method": "manual",
+          "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-19T00:00:00Z",
           "verified_by": "claude-opus-5-5",

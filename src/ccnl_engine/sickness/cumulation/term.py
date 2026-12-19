@@ -26,6 +26,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.sickness.cumulation import events
+from ccnl_engine.sickness.cumulation import limits as lim
 
 if TYPE_CHECKING:
     from datetime import date
@@ -103,15 +105,29 @@ def therapy_left_out(cumulation: SicknessCumulation, days: int, limit: int) -> i
 def therapy_day(
     treatment: CumulativeTreatment, day: date, ccnl_day: CcnlDay
 ) -> CcnlDay:
-    """Return ``ccnl_day``, unpaid past the comporto the therapy days extend.
+    """Return ``ccnl_day``, unpaid past the pay that only the stays prolong.
+
+    The pay runs for the comporto's days of the treatment chain, plus the
+    hospital days of the chain the comporto leaves out: the days the therapy
+    days add to the comporto keep the job, not the pay.  A chain that starts
+    anew is paid anew within that comporto.
 
     Returns:
         ``ccnl_day`` at no rate when the CCNL leaves those days unpaid
-        (``therapy_unpaid``) and ``day`` is past the comporto counted with
-        the therapy days; ``ccnl_day`` otherwise.
+        (``therapy_unpaid``) and ``day`` is within the comporto but past
+        that pay; ``ccnl_day`` otherwise.
     """
-    if not treatment.cumulation.therapy_unpaid or ccnl_day.beyond_comporto:
+    cumulation = treatment.cumulation
+    if not cumulation.therapy_unpaid or ccnl_day.beyond_comporto:
         return ccnl_day
-    if treatment.comporto_count(day, therapy=False) <= treatment.comporto_limit():
+    stays = events.hospital_left_out(
+        cumulation,
+        [*treatment.earlier, treatment.episode],
+        treatment.chain[1],
+        day,
+        serious=treatment.special_eligible(),
+        days=lim.counter(cumulation, treatment.worker),
+    )
+    if treatment.chain_days(day) - stays <= treatment.comporto_limit():
         return ccnl_day
     return replace(ccnl_day, rate=Decimal(0), carenza_rate=Decimal(0))

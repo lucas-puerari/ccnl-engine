@@ -80,3 +80,67 @@ def test_paid_at_half_through_the_comporto_without_the_flag() -> None:
 def test_the_flag_defaults_to_paid() -> None:
     """A CCNL that does not set the flag pays the days."""
     assert not SicknessCumulation.model_fields["therapy_unpaid"].default
+
+
+def _treatment(
+    episode: SicknessEpisode, earlier: tuple[SicknessEpisode, ...] = ()
+) -> CumulativeTreatment:
+    rules = load_ccnl("ceramica-sanitaria-stoviglieria-confindustria").work_rules
+    assert rules is not None
+    assert rules.sickness_rules is not None
+    return CumulativeTreatment(
+        rules.sickness_rules, _cumulation(), episode, earlier, SicknessWorker()
+    )
+
+
+def _on(n: int) -> date:
+    return _START + timedelta(days=n - 1)
+
+
+def _therapy(first: int, last: int) -> tuple[date, ...]:
+    return tuple(_on(n) for n in range(first, last + 1))
+
+
+def test_a_chain_that_starts_anew_is_paid_anew() -> None:
+    """200 sick days, 61 of work, then 150 days of therapy: 100% to day 91.
+
+    The window holds 200 + n days, beyond 243 from the new day 44 without
+    the therapy days; the new chain counts n.
+    """
+    earlier = SicknessEpisode("a", _on(1), _on(200))
+    later = SicknessEpisode(
+        "b", _on(262), _on(411), excluded_comporto_days=_therapy(262, 411)
+    )
+    treatment = _treatment(later, (earlier,))
+
+    rates = [treatment.day(n, _on(261 + n)).rate for n in (44, 91, 92)]
+
+    assert rates == [Decimal(1), Decimal(1), Decimal("0.66")]
+
+
+def test_the_stays_of_the_chain_prolong_the_pay() -> None:
+    """30 days in hospital and 400 of therapy: paid at 50% to day 273."""
+    episode = SicknessEpisode(
+        "a",
+        _START,
+        _on(700),
+        hospital_stays=((_on(11), _on(40)),),
+        excluded_comporto_days=_therapy(1, 400),
+    )
+    treatment = _treatment(episode)
+
+    rates = [treatment.day(n, _on(n)).rate for n in (273, 274)]
+
+    assert rates == [Decimal("0.50"), Decimal(0)]
+
+
+def test_the_stated_therapy_days_are_left_out_without_a_serious_illness() -> None:
+    """The caller states the days of the listed illnesses; no flag is checked."""
+    episode = SicknessEpisode(
+        "a", _START, _on(400), excluded_comporto_days=_therapy(1, 100)
+    )
+    treatment = _treatment(episode)
+
+    days = [treatment.day(n, _on(n)) for n in (343, 344)]
+
+    assert [d.beyond_comporto for d in days] == [False, True]
